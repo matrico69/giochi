@@ -89,6 +89,7 @@ export const sfx = {
   correct: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, { dur: .16, type: 'triangle', when: i * .07 })); },
   wrong: () => { tone(300, { dur: .25, type: 'sawtooth', vol: .1, slide: .7 }); tone(220, { dur: .35, type: 'sawtooth', vol: .1, when: .15, slide: .7 }); },
   buzz: () => tone(180, { dur: .35, type: 'square', vol: .12 }),
+  bip: () => { [0, .18, .36].forEach(w => { tone(1250, { dur: .14, type: 'square', vol: .16, when: w }); tone(940, { dur: .14, type: 'sawtooth', vol: .08, when: w }); }); tone(320, { dur: .5, type: 'sawtooth', vol: .1, when: .55, slide: .55 }); },
   fanfare: () => { [[523, 0], [659, .12], [784, .24], [1047, .36], [784, .52], [1047, .64]].forEach(([f, w]) => tone(f, { dur: .22, type: 'triangle', when: w, vol: .2 })); },
   timeUp: () => { tone(880, { dur: .5, type: 'square', vol: .1 }); tone(660, { dur: .6, type: 'square', vol: .1, when: .25 }); },
 };
@@ -149,14 +150,20 @@ export function bottoneSchermoIntero(btn, { testo = '' } = {}) {
   agg();
   document.addEventListener('fullscreenchange', agg);
   document.addEventListener('webkitfullscreenchange', agg);
-  btn.onclick = () => (puoSchermoIntero() ? toggleFullscreen() : spiegaHome());
+  btn.onclick = () => {
+    if (fsEl()) return toggleFullscreen();
+    if (!puoSchermoIntero() || iPad()) return spiegaHome();
+    toggleFullscreen();
+  };
 }
+const iPad = () => /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function spiegaHome() {
   if (document.querySelector('.fs-sheet')) return;
+  const pad = iPad(), puo = puoSchermoIntero();
   const box = el(`<div class="fs-sheet"><div class="fs-card card">
     <div class="fs-e">📲</div>
-    <h2>Schermo intero su iPhone</h2>
-    <p>Safari sull'iPhone non lo permette dal sito, ma c'è il trucco:</p>
+    <h2>Schermo intero su ${pad ? 'iPad' : 'iPhone'}</h2>
+    <p>${pad ? 'Lo schermo intero di Safari lascia una barra sopra. Per averlo perfetto:' : 'Safari sull\'iPhone non lo permette dal sito, ma c\'è il trucco:'}</p>
     <ol>
       <li>Tocca <b>Condividi</b> <span class="fs-ic">⬆️</span> in basso</li>
       <li>Scegli <b>Aggiungi alla schermata Home</b></li>
@@ -164,8 +171,12 @@ function spiegaHome() {
     </ol>
     <p class="fs-n">La prima volta ti chiederà di nuovo il personaggio.</p>
     <button class="btn lilla">Ok!</button>
+    ${puo ? '<button class="btn panna fs-safari">Usa lo schermo intero di Safari</button>' : ''}
   </div></div>`);
-  box.onclick = e => { if (e.target === box || e.target.closest('button')) box.remove(); };
+  box.onclick = e => {
+    if (e.target.closest('.fs-safari')) { box.remove(); toggleFullscreen(); return; }
+    if (e.target === box || e.target.closest('button')) box.remove();
+  };
   document.body.appendChild(box);
 }
 

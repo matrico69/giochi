@@ -46,8 +46,11 @@ export default {
     const SQ = SQUADRE_BASE.map((s, i) => ({ ...s, ...(cfg.squadre?.[i] || {}) }));
     const { esc, sfx, renderBust } = ctx;
 
-    let mazzo = shuffle(cfg.carte), im = 0;
-    const pesca = () => { if (im >= mazzo.length) { mazzo = shuffle(cfg.carte); im = 0; } return mazzo[im++]; };
+    // tutte le parole in MAIUSCOLO
+    const MAIU = w => String(w).toLocaleUpperCase('it-IT');
+    const CARTE = cfg.carte.map(c => ({ parola: MAIU(c.parola), vietate: c.vietate.map(MAIU) }));
+    let mazzo = shuffle(CARTE), im = 0;
+    const pesca = () => { if (im >= mazzo.length) { mazzo = shuffle(CARTE); im = 0; } return mazzo[im++]; };
 
     const squadra = new Map();        // pid -> 0 | 1
     const punti = [0, 0];
@@ -208,18 +211,14 @@ export default {
       if (fase !== 'gioco' || !carta) return;
       fase = 'voto'; tmr.run = false;
       bipper = pid ? ctx.player(pid) : null;
-      voti = new Map(); votoRest = TEMPO_VOTO;
-      sfx.buzz ? sfx.buzz() : sfx.wrong();
+      voti = new Map(); votoRest = TEMPO_VOTO; gmUlt = '';
+      sfx.bip ? sfx.bip() : sfx.buzz();
       if (bipper) ctx.emote(bipper.id, 'arrabbiato', 2500);
       disegnaTimer();
       disegnaVoto();
       for (const p of ctx.players()) if (!p.local) inviaVista(p);
       ctx.setInfo(`🚨 BIP${bipper ? ' di ' + bipper.name : ''} · votazione in corso`);
-      ctx.setQuestion({ titolo: `🚨 BIP${bipper ? ' di ' + bipper.name : ''} · si vota`, testo: carta.parola, vietate: carta.vietate, nota: 'Puoi decidere tu senza aspettare i voti' });
-      ctx.setControls([
-        { id: 'voto-si', label: 'Togli il punto', icon: '👎', style: 'corallo' },
-        { id: 'voto-no', label: 'Non vale, si continua', icon: '👍', style: 'menta' },
-      ]);
+      gmVoto();
       clearInterval(votoInt);
       votoInt = setInterval(() => {
         if (!ctx.alive) return clearInterval(votoInt);
@@ -267,7 +266,7 @@ export default {
         clearInterval(tickInt); tickInt = setInterval(tick, 1000);
         disegnaTimer();
         nuovaCarta();   // la carta bippata si scarta sempre
-      }, 2800);
+      }, 4800);   // il risultato resta sulla TV ~5 secondi
     }
 
     // ---------- fine turno / partita ----------
@@ -411,6 +410,27 @@ export default {
       }
       const t = b.querySelector('.tb-esito .t');
       if (t) t.textContent = `${voti.size}/${votanti().length} · ${votoRest}s`;
+      gmVoto();
+    }
+    // sull'iPad: quanti votano cosa, chi manca, e i due bottoni per decidere subito
+    let gmUlt = '';
+    function gmVoto() {
+      if (fase !== 'voto' || !carta) return;
+      const nomi = v => [...voti].filter(([, x]) => x === v).map(([id]) => ctx.player(id)?.name).filter(Boolean);
+      const si = nomi(true), no = nomi(false), manca = votanti().filter(p => !voti.has(p.id)).map(p => p.name);
+      const chiave = si.join() + '|' + no.join() + '|' + manca.join();
+      ctx.setInfo(`🚨 Votazione · 👎 ${si.length} togli · 👍 ${no.length} non vale · ⏱ ${votoRest}s`);
+      if (chiave === gmUlt) return;
+      gmUlt = chiave;
+      ctx.setQuestion({
+        titolo: `🚨 BIP${bipper ? ' di ' + bipper.name : ''} · votazione ${voti.size}/${votanti().length}`,
+        testo: carta.parola, vietate: carta.vietate,
+        nota: `👎 Togli il punto: ${si.length}${si.length ? ' (' + si.join(', ') + ')' : ''}  ·  👍 Non vale: ${no.length}${no.length ? ' (' + no.join(', ') + ')' : ''}${manca.length ? '  ·  ⏳ Mancano: ' + manca.join(', ') : ''}`,
+      });
+      ctx.setControls([
+        { id: 'voto-si', label: `Togli il punto · ${si.length} vot${si.length === 1 ? 'o' : 'i'}`, icon: '👎', style: 'corallo' },
+        { id: 'voto-no', label: `Non vale · ${no.length} vot${no.length === 1 ? 'o' : 'i'}`, icon: '👍', style: 'menta' },
+      ]);
     }
 
     // ======================================================
@@ -565,7 +585,7 @@ export default {
         ${cartaHTML(data.carta)}
         <button class="tp-bip" id="tp-b">🚨 BIP!</button>
       </div>`;
-      tap('#tp-b', b => { b.disabled = true; api.vibrate(200); api.send({ a: 'bip', n: data.n }); });
+      tap('#tp-b', b => { b.disabled = true; api.vibrate([120, 60, 120]); (api.sfx.bip || api.sfx.buzz)(); api.send({ a: 'bip', n: data.n }); });
     } else if (view === 'vota') {
       root.innerHTML = `<div class="tp tp-play">
         <p class="tp-top">🚨 <b>${esc(data.da)}</b> ha bippato ${esc(data.chi)}</p>

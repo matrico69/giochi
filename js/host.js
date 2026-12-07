@@ -230,6 +230,7 @@ function renderGames() {
     }
     box.appendChild(card);
   });
+  box.querySelector('.sel')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 function playersList() { return [...S.players.values()]; }

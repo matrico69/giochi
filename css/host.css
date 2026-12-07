@@ -56,7 +56,9 @@
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 14px; }
 .panel-head h2 { font-size: 36px; }
 .panel-head span { opacity: .6; font-size: 18px; }
-.games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; overflow: visible; }
+.games-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 196px); grid-auto-columns: calc((100% - 60px) / 4); gap: 20px;
+  overflow-x: auto; overflow-y: hidden; padding: 14px 14px 22px; margin: -14px -14px -22px; scroll-behavior: smooth; scrollbar-width: none; }
+.games-grid::-webkit-scrollbar { display: none; }
 .game-card {
   height: 196px; border-radius: 26px; background: var(--card); color: var(--ink); text-align: left;
   display: flex; flex-direction: column; overflow: hidden; position: relative;
@@ -86,6 +88,8 @@
 .game-card.soon { opacity: .45; pointer-events: none; filter: saturate(.3); }
 .game-card.soon .art { --gc: #9B90B8; }
 
+.players-bar.glass { background: color-mix(in srgb, var(--bg-2) 94%, transparent); border-color: rgba(255,255,255,.14); z-index: 2; }
+.lobby-main { z-index: 1; }
 .players-bar { position: absolute; left: 48px; right: 48px; bottom: 30px; height: 238px; padding: 22px 30px; display: flex; flex-direction: column; gap: 14px; }
 .pb-head { display: flex; align-items: center; gap: 16px; }
 .pb-head h3 { font-size: 30px; }
