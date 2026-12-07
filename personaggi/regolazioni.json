@@ -12,7 +12,12 @@
  },
  "marco__base": {
   "skin": "Base",
-  "speciale": "cowboy"
+  "speciale": "cowboy",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "marco__ilre": {
   "skin": "Il Re",
@@ -20,14 +25,29 @@
    "base": "corona",
    "nome": "Inchino reale",
    "pioggia": "👑"
-  }
+  },
+  "faccia": [
+   490,
+   280,
+   245
+  ]
  },
  "giulia__base": {
   "skin": "Base",
-  "speciale": "slay"
+  "speciale": "slay",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
  },
  "giulia__bigbabol": {
   "skin": "Big Babol",
-  "speciale": "bolla"
+  "speciale": "bolla",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
  }
 }
