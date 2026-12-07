@@ -103,13 +103,13 @@ Dopo ogni partita compare la classifica del torneo; in lobby sotto ogni giocator
 Ogni telefono ha il tasto **😀** in alto: apre le emote (😂 🎉 👏 😮 💃 😢 😡 🔥 💨). Sulla TV l'avatar fa l'emote, vola l'emoji e parte un suono.
 Massimo **una ogni 2 secondi** a testa: se ne mandi un'altra prima, parte appena scadono i 2 secondi. Il game master può silenziarle tutte col tasto **🔊 Emote** in alto.
 
-**⭐ Emote speciale**: in cima al vassoio c'è quella della tua skin. Sulla TV il personaggio entra in grande con il suo suono e una pioggia di emoji.
+**⭐ Emote speciale**: in cima al vassoio c'è quella della tua skin. Funziona come le altre (l'avatar si muove, vola l'emoji, parte il suono), ma movimento, emoji e suono sono quelli della tua skin.
 Ogni skin ne ha una (per ora assegnata a sorte); per sceglierla scrivi in `personaggi/regolazioni.json`, per esempio:
 ```json
 { "marco__re": { "skin": "Il Re", "speciale": "corona" } }
 ```
 Pronte: `corona`, `magia`, `cuori`, `razzo`, `disco`, `kaboom`, `fantasma`, `ninja`, `soldi`, `pizza`. Oppure su misura:
-`"speciale": { "nome": "Inchino reale", "emoji": "👑", "suono": "fanfara", "anim": "gloria", "pioggia": "✨" }` (suoni e animazioni disponibili sono elencati in `js/emote.js`).
+`"speciale": { "nome": "Inchino reale", "emoji": "👑", "suono": "fanfara", "anim": "gloria" }` (suoni e animazioni disponibili sono elencati in `js/emote.js`).
 
 ## Struttura
 

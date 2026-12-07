@@ -23,8 +23,7 @@
   "skin": "Il Re",
   "speciale": {
    "base": "corona",
-   "nome": "Inchino reale",
-   "pioggia": "👑"
+   "nome": "Inchino reale"
   },
   "faccia": [
    490,

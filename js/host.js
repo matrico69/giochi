@@ -591,7 +591,7 @@ function riceviEmote(p, id) {
 }
 function mostraEmote(p, em) {
   emoteUltima.set(p.id, Date.now());
-  if (em.id === 'speciale') { sfx.speciale(em.suono); mostraSpeciale(p, em); }
+  if (em.id === 'speciale') sfx.speciale(em.suono);   // suono della skin
   else sfx.emote(em.id);
   const anim = em.av || em.id;
   if (S.screen === 'game') {
@@ -605,19 +605,6 @@ function mostraEmote(p, em) {
     clearTimeout(bub._t); bub._t = setTimeout(() => { if (bub.isConnected) bub.innerHTML = renderBust(p.avatar, { size: 84 }); }, 2200);
     emojiVolante(pl, em.emoji);
   }
-}
-// emote speciale: il personaggio entra in grande sulla TV, con pioggia di emoji
-function mostraSpeciale(p, em) {
-  $$('.sp-show').forEach(x => x.remove());
-  const pioggia = Array.from({ length: 16 }, (_, i) => `<i style="left:${4 + Math.random() * 92}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;font-size:${40 + Math.random() * 40}px">${em.pioggia}</i>`).join('');
-  const box = el(`<div class="sp-show sp-${em.anim}">
-    <div class="sp-raggi"></div><div class="sp-pioggia">${pioggia}</div>
-    <div class="sp-pg">${renderAvatar(p.avatar, { size: 380, emote: 'esulta' })}</div>
-    <div class="sp-nome"><span class="e">${em.emoji}</span><b>${esc(em.nome)}</b><small>${esc(p.name)}</small></div>
-  </div>`);
-  $('#app').appendChild(box);
-  setTimeout(() => box.classList.add('out'), 2900);
-  setTimeout(() => box.remove(), 3300);
 }
 function emojiVolante(box, emoji) {
   if (!box) return;

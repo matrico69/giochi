@@ -23,29 +23,30 @@ export const trovaEmote = id => EMOTE.find(e => e.id === id);
 
 // ============================================================
 //  EMOTE SPECIALE: una per ogni skin (e per ogni specie di mostrino).
-//  Sulla TV il personaggio compare in grande con suono e pioggia di emoji.
+//  Funziona come le altre emote (avatar che si muove + emoji + suono),
+//  ma movimento, emoji e suono sono quelli della skin.
 //  Si personalizza in personaggi/regolazioni.json, per esempio:
 //    "marco__re": { "skin": "Il Re", "speciale": "corona" }
 //  oppure tutta su misura:
 //    "marco__re": { "speciale": { "nome": "Inchino reale", "emoji": "👑",
-//                   "suono": "fanfara", "anim": "gloria", "pioggia": "✨" } }
+//                   "suono": "fanfara", "anim": "gloria" } }
 //  suoni: fanfara magia cuore razzo disco boom fantasma ninja cassa mandolino bolla galoppo
 //  animazioni: gloria gira batti decolla disco esplodi svanisci ninja gonfia galoppo
 // ============================================================
 export const SPECIALI = {
-  corona:   { nome: 'Momento reale', emoji: '👑', suono: 'fanfara', anim: 'gloria', pioggia: '✨' },
-  magia:    { nome: 'Abracadabra', emoji: '🪄', suono: 'magia', anim: 'gira', pioggia: '✨' },
-  cuori:    { nome: 'Cuoricini', emoji: '💖', suono: 'cuore', anim: 'batti', pioggia: '💖' },
-  razzo:    { nome: 'Decollo!', emoji: '🚀', suono: 'razzo', anim: 'decolla', pioggia: '⭐' },
-  disco:    { nome: 'Febbre del sabato sera', emoji: '🪩', suono: 'disco', anim: 'disco', pioggia: '🎶' },
-  kaboom:   { nome: 'Kaboom', emoji: '💥', suono: 'boom', anim: 'esplodi', pioggia: '💥' },
-  fantasma: { nome: 'Buuuh!', emoji: '👻', suono: 'fantasma', anim: 'svanisci', pioggia: '👻' },
-  ninja:    { nome: 'Mossa ninja', emoji: '🥷', suono: 'ninja', anim: 'ninja', pioggia: '💨' },
-  soldi:    { nome: 'Pioggia di soldi', emoji: '💸', suono: 'cassa', anim: 'gloria', pioggia: '💸' },
-  pizza:    { nome: 'Mamma mia!', emoji: '🤌', suono: 'mandolino', anim: 'batti', pioggia: '🍕' },
-  bolla:    { nome: 'Bolla gigante', emoji: '🫧', suono: 'bolla', anim: 'gonfia', pioggia: '🫧' },
-  cowboy:   { nome: 'Yeehaw!', emoji: '🤠', suono: 'galoppo', anim: 'galoppo', pioggia: '🐎' },
-  slay:     { nome: 'Slay', emoji: '💅', suono: 'disco', anim: 'disco', pioggia: '✨' },
+  corona:   { nome: 'Momento reale', emoji: '👑', suono: 'fanfara', anim: 'gloria' },
+  magia:    { nome: 'Abracadabra', emoji: '🪄', suono: 'magia', anim: 'gira' },
+  cuori:    { nome: 'Cuoricini', emoji: '💖', suono: 'cuore', anim: 'batti' },
+  razzo:    { nome: 'Decollo!', emoji: '🚀', suono: 'razzo', anim: 'decolla' },
+  disco:    { nome: 'Febbre del sabato sera', emoji: '🪩', suono: 'disco', anim: 'disco' },
+  kaboom:   { nome: 'Kaboom', emoji: '💥', suono: 'boom', anim: 'esplodi' },
+  fantasma: { nome: 'Buuuh!', emoji: '👻', suono: 'fantasma', anim: 'svanisci' },
+  ninja:    { nome: 'Mossa ninja', emoji: '🥷', suono: 'ninja', anim: 'ninja' },
+  soldi:    { nome: 'Pioggia di soldi', emoji: '💸', suono: 'cassa', anim: 'gloria' },
+  pizza:    { nome: 'Mamma mia!', emoji: '🤌', suono: 'mandolino', anim: 'batti' },
+  bolla:    { nome: 'Bolla gigante', emoji: '🫧', suono: 'bolla', anim: 'gonfia' },
+  cowboy:   { nome: 'Yeehaw!', emoji: '🤠', suono: 'galoppo', anim: 'galoppo' },
+  slay:     { nome: 'Slay', emoji: '💅', suono: 'disco', anim: 'disco' },
 };
 export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo'];
 export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo'];
@@ -62,5 +63,5 @@ export function specialeDi(av = {}) {
   if (!sp) { const k = Object.keys(SPECIALI); sp = SPECIALI[k[hash(chiave) % k.length]]; }
   if (!SUONI_SPECIALI.includes(sp.suono)) sp = { ...sp, suono: 'fanfara' };
   if (!ANIM_SPECIALI.includes(sp.anim)) sp = { ...sp, anim: 'gloria' };
-  return { id: 'speciale', av: 'esulta', label: 'Speciale', pioggia: sp.emoji, ...sp };
+  return { id: 'speciale', label: 'Speciale', ...sp, av: 'sp-' + sp.anim };
 }
