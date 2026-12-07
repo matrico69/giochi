@@ -30,7 +30,7 @@ SRC = os.path.join(ROOT, 'personaggi', 'originali')
 OUT = os.path.join(ROOT, 'personaggi')
 TELA, ALTEZZA, MARGINE = 1024, 990, 14
 # cerchio del mezzo busto per tutti: centro (x, y) e raggio, in pixel sulla tela 1024
-BUSTO = {'x': 512, 'y': 365, 'r': 265}
+BUSTO = {'x': 506, 'y': 275, 'r': 245}
 
 
 def togli_sfondo(im):

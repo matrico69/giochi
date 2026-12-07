@@ -8,93 +8,173 @@
   <link rel="stylesheet" href="css/theme.css">
   <style>
     body { overflow: auto; padding: 24px; }
-    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+    .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
     h1 { font-size: 34px; margin: 0; }
-    .sub { opacity: .75; margin: -8px 0 0; }
+    h2 { font-size: 22px; margin: 0 0 12px; }
+    .sub { opacity: .75; margin: -8px 0 0; line-height: 1.45; }
     .panel { background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.12); border-radius: 26px; padding: 18px 22px; }
-    .ctl { display: grid; grid-template-columns: 170px 1fr 64px; gap: 10px 16px; align-items: center; font-size: 18px; }
+    .ctl { display: grid; grid-template-columns: 150px 1fr 52px; gap: 8px 14px; align-items: center; font-size: 17px; }
     .ctl input[type=range] { width: 100%; accent-color: var(--giallo); height: 28px; }
-    .ctl output { font-family: var(--font-title); font-size: 22px; text-align: right; }
-    .preset { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .preset .btn { font-size: 16px; padding: .55em 1em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .pg { background: rgba(255,255,255,.06); border-radius: 24px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .ctl output { font-family: var(--font-title); font-size: 20px; text-align: right; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .pg { background: rgba(255,255,255,.06); border: 2px solid transparent; border-radius: 24px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: border-color .2s; }
+    .pg.suo { border-color: var(--rosa); background: rgba(255,143,184,.1); }
     .pg h3 { margin: 0; font-size: 20px; }
-    .full { position: relative; width: 220px; height: 220px; background: repeating-conic-gradient(#ffffff10 0 25%, transparent 0 50%) 0 0 / 20px 20px; border-radius: 16px; }
+    .full { position: relative; width: 220px; height: 220px; overflow: hidden; border-radius: 16px; background: repeating-conic-gradient(#ffffff10 0 25%, transparent 0 50%) 0 0 / 20px 20px; }
     .full img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .full i { position: absolute; border: 3px dashed var(--giallo); border-radius: 50%; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
-    .full { overflow: hidden; }
+    .pg.suo .full i { border-color: var(--rosa); }
     .sizes { display: flex; align-items: flex-end; gap: 6px; }
     .sizes small { display: block; text-align: center; opacity: .55; font-size: 12px; margin-top: 4px; }
     .phone { display: flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); border-radius: 999px; padding: 4px 16px 4px 4px; font-family: var(--font-title); }
-    .out { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-    .out code { background: rgba(0,0,0,.3); padding: 10px 14px; border-radius: 14px; font-size: 17px; }
+    .tog { display: flex; gap: 8px; }
+    .tog .btn { font-size: 15px; padding: .5em .9em; }
+    .pg .ctl { width: 100%; grid-template-columns: 92px 1fr 44px; font-size: 15px; }
+    .pg .ctl output { font-size: 17px; }
+    .out { display: flex; flex-direction: column; gap: 12px; }
+    .steps { margin: 0; padding-left: 1.3em; line-height: 1.8; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row a.btn { text-decoration: none; }
+    textarea { width: 100%; height: 150px; border-radius: 14px; border: 0; padding: 12px; font: 14px/1.4 ui-monospace, Menlo, monospace; background: rgba(0,0,0,.35); color: #fff; resize: vertical; }
+    .stato { opacity: .8; }
   </style>
 </head>
 <body>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <h1>⭕ Cerchio del mezzo busto</h1>
-    <p class="sub">Muovi i cursori e guarda tutti i personaggi insieme. Il cerchio vale <b>uguale per tutti</b>. Quando ti piace, premi “Copia” e mandami il testo.</p>
+    <p class="sub">In alto il cerchio <b>base</b>, uguale per tutti. Se una skin non ti torna, premi “🎯 Cerchio suo” sulla sua carta e regolala da sola (diventa rosa).<br>
+      Alla fine, in fondo alla pagina: <b>Copia</b> → <b>Apri il file su GitHub</b> → incolla e salva. Dopo 1-2 minuti è nel gioco.</p>
 
     <div class="panel">
-      <div class="ctl">
-        <label for="r">🔍 Zoom</label><input id="r" type="range" min="140" max="460" step="5"><output id="ro"></output>
-        <label for="y">↕️ Altezza</label><input id="y" type="range" min="150" max="700" step="5"><output id="yo"></output>
-        <label for="x">↔️ Destra/sinistra</label><input id="x" type="range" min="412" max="612" step="2"><output id="xo"></output>
-      </div>
-      <div class="preset">
-        <button class="btn panna" data-p="230,315,512">🙂 Solo faccia</button>
-        <button class="btn panna" data-p="265,365,512">🧑 Testa e spalle (attuale)</button>
-        <button class="btn panna" data-p="330,420,512">👕 Mezzo busto</button>
-        <button class="btn panna" data-p="400,500,512">🧍 Più largo</button>
+      <h2>🟡 Cerchio base (tutti)</h2>
+      <div class="ctl" data-chi="_busto">
+        <label>🔍 Zoom</label><input type="range" data-k="r" min="140" max="460" step="5"><output data-o="r"></output>
+        <label>↕️ Altezza</label><input type="range" data-k="y" min="120" max="700" step="5"><output data-o="y"></output>
+        <label>↔️ Lato</label><input type="range" data-k="x" min="412" max="612" step="2"><output data-o="x"></output>
       </div>
     </div>
 
     <div class="grid" id="grid"></div>
 
     <div class="panel out">
-      <code id="val"></code>
-      <button class="btn menta" id="copia">📋 Copia</button>
-      <span id="ok" style="opacity:.7"></span>
+      <h2>💾 Salva nel gioco</h2>
+      <ol class="steps">
+        <li>Premi <b>📋 Copia</b> (copia il file delle regolazioni già aggiornato).</li>
+        <li>Premi <b>✏️ Apri il file su GitHub</b>: si apre <code>regolazioni.json</code> in modifica.</li>
+        <li>Lì seleziona tutto (<b>⌘A</b>), incolla (<b>⌘V</b>) e premi <b>Commit changes</b>.</li>
+      </ol>
+      <div class="row">
+        <button class="btn menta" id="copia">📋 Copia</button>
+        <a class="btn cielo" target="_blank" rel="noopener" href="https://github.com/matrico69/giochi/edit/main/personaggi/regolazioni.json">✏️ Apri il file su GitHub</a>
+        <span class="stato" id="ok"></span>
+      </div>
+      <textarea id="json" readonly></textarea>
     </div>
   </div>
 
   <script type="module">
     import { PG, renderBust, BUSTO_BASE } from './js/avatar.js';
     const $ = s => document.querySelector(s);
-    const start = { ...BUSTO_BASE, ...(PG.busto || {}) };
-    const v = { r: start.r, y: start.y, x: start.x };
-    for (const k of ['r', 'y', 'x']) { $('#' + k).value = v[k]; $('#' + k).oninput = e => { v[k] = Number(e.target.value); draw(); }; }
-    document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const [r, y, x] = b.dataset.p.split(',').map(Number); Object.assign(v, { r, y, x }); for (const k of ['r', 'y', 'x']) $('#' + k).value = v[k]; draw(); });
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    const skins = Object.entries(PG.personaggi).flatMap(([pg, p]) => Object.entries(p.skin).map(([sk, s]) => ({ pg, sk, nome: `${p.nome} · ${s.nome}`, img: s.img })));
-    if (!skins.length) $('#grid').innerHTML = '<p>Nessun personaggio caricato.</p>';
+    // regolazioni attuali (nomi, speciali…): si tengono tutte, cambiano solo i cerchi
+    let regol = {};
+    try { regol = await (await fetch('personaggi/regolazioni.json', { cache: 'no-store' })).json(); } catch (e) {}
+    const base = { ...BUSTO_BASE, ...(regol._busto || PG.busto || {}) };
 
-    function draw() {
-      window.__bustoProva = { ...v };
-      $('#ro').textContent = v.r; $('#yo').textContent = v.y; $('#xo').textContent = v.x;
-      const T = PG.tela || 1024, k = 220 / T;
-      $('#grid').innerHTML = skins.map(s => {
-        const av = { pg: s.pg, skin: s.sk };
-        return `<div class="pg"><h3>${s.nome}</h3>
-          <div class="full"><img src="${s.img}" alt=""><i style="left:${(v.x - v.r) * k}px;top:${(v.y - v.r) * k}px;width:${2 * v.r * k}px;height:${2 * v.r * k}px"></i></div>
-          <div class="sizes">
-            <div>${renderBust(av, { size: 104, animato: false })}<small>grande</small></div>
-            <div>${renderBust(av, { size: 84, animato: false })}<small>lobby</small></div>
-            <div>${renderBust(av, { size: 62, animato: false })}<small>punteggi</small></div>
-          </div>
-          <div class="phone">${renderBust(av, { size: 44, animato: false })}<span>${s.nome.split(' · ')[0]}</span></div>
-        </div>`;
-      }).join('');
-      $('#val').textContent = `busto: zoom ${v.r} · altezza ${v.y} · lato ${v.x}`;
+    const skins = Object.entries(PG.personaggi).flatMap(([pg, p]) => Object.entries(p.skin).map(([sk, s]) => {
+      const f = regol[`${pg}__${sk}`]?.faccia;
+      return { pg, sk, key: `${pg}__${sk}`, nome: `${p.nome} · ${s.nome}`, img: s.img, suo: Array.isArray(f) ? { x: f[0], y: f[1], r: f[2] } : null };
+    }));
+
+    const cerchio = s => s.suo || base;
+    function applica() {
+      // anteprima: il gioco usa s.faccia (cerchio suo) oppure il base
+      window.__bustoProva = { ...base };
+      for (const s of skins) {
+        const e = PG.personaggi[s.pg].skin[s.sk];
+        if (s.suo) e.faccia = [s.suo.x, s.suo.y, s.suo.r]; else delete e.faccia;
+      }
+    }
+
+    const slider = (chi, v) => `<div class="ctl" data-chi="${chi}">
+      <label>🔍 Zoom</label><input type="range" data-k="r" min="140" max="460" step="5" value="${v.r}"><output data-o="r">${v.r}</output>
+      <label>↕️ Altezza</label><input type="range" data-k="y" min="120" max="700" step="5" value="${v.y}"><output data-o="y">${v.y}</output>
+      <label>↔️ Lato</label><input type="range" data-k="x" min="412" max="612" step="2" value="${v.x}"><output data-o="x">${v.x}</output></div>`;
+
+    function card(s) {
+      const v = cerchio(s), k = 220 / (PG.tela || 1024), av = { pg: s.pg, skin: s.sk };
+      return `<div class="pg ${s.suo ? 'suo' : ''}" data-key="${s.key}"><h3>${esc(s.nome)}</h3>
+        <div class="full"><img src="${s.img}" alt=""><i style="left:${(v.x - v.r) * k}px;top:${(v.y - v.r) * k}px;width:${2 * v.r * k}px;height:${2 * v.r * k}px"></i></div>
+        <div class="sizes">
+          <div>${renderBust(av, { size: 104, animato: false })}<small>grande</small></div>
+          <div>${renderBust(av, { size: 84, animato: false })}<small>lobby</small></div>
+          <div>${renderBust(av, { size: 62, animato: false })}<small>punteggi</small></div>
+        </div>
+        <div class="phone">${renderBust(av, { size: 44, animato: false })}<span>${esc(s.nome.split(' · ')[0])}</span></div>
+        <div class="tog">${s.suo
+          ? `<button class="btn panna" data-a="base">↩️ Torna al base</button>`
+          : `<button class="btn rosa" data-a="suo">🎯 Cerchio suo</button>`}</div>
+        ${s.suo ? slider(s.key, s.suo) : ''}
+      </div>`;
+    }
+
+    function disegnaCarta(s) {
+      applica();
+      const old = document.querySelector(`.pg[data-key="${s.key}"]`);
+      const n = document.createElement('div'); n.innerHTML = card(s);
+      const nuovo = n.firstElementChild;
+      if (old) old.replaceWith(nuovo); else $('#grid').appendChild(nuovo);
+      collega(nuovo, s);
+    }
+    function aggiornaAnteprima(s) {
+      // solo immagini e cerchio, i cursori restano (così si trascinano bene)
+      const el = document.querySelector(`.pg[data-key="${s.key}"]`);
+      applica();
+      const tmp = document.createElement('div'); tmp.innerHTML = card(s);
+      for (const sel of ['.full', '.sizes', '.phone']) el.querySelector(sel).replaceWith(tmp.querySelector(sel));
+    }
+    function collega(el, s) {
+      el.querySelector('[data-a]')?.addEventListener('click', e => {
+        s.suo = e.currentTarget.dataset.a === 'suo' ? { ...base } : null;
+        disegnaCarta(s); scrivi();
+      });
+      el.querySelectorAll('.ctl input').forEach(inp => inp.oninput = () => {
+        s.suo[inp.dataset.k] = Number(inp.value);
+        el.querySelector(`[data-o="${inp.dataset.k}"]`).textContent = inp.value;
+        aggiornaAnteprima(s); scrivi();
+      });
+    }
+
+    // cursori del cerchio base
+    document.querySelectorAll('[data-chi="_busto"] input').forEach(inp => {
+      const out = document.querySelector(`[data-chi="_busto"] [data-o="${inp.dataset.k}"]`);
+      inp.value = base[inp.dataset.k]; out.textContent = inp.value;
+      inp.oninput = () => {
+        base[inp.dataset.k] = Number(inp.value); out.textContent = inp.value;
+        skins.filter(s => !s.suo).forEach(aggiornaAnteprima); scrivi();
+      };
+    });
+
+    function scrivi() {
+      const r = { _busto: { x: base.x, y: base.y, r: base.r } };
+      for (const [k, v] of Object.entries(regol)) if (k !== '_busto') r[k] = { ...v };
+      for (const s of skins) {
+        const cur = { ...(r[s.key] || {}) };
+        if (s.suo) cur.faccia = [s.suo.x, s.suo.y, s.suo.r]; else delete cur.faccia;
+        if (Object.keys(cur).length) r[s.key] = cur; else delete r[s.key];
+      }
+      $('#json').value = JSON.stringify(r, null, 1);
     }
     $('#copia').onclick = async () => {
-      const t = $('#val').textContent;
-      try { await navigator.clipboard.writeText(t); $('#ok').textContent = 'Copiato! Incollalo nella chat ✓'; }
-      catch (e) { $('#ok').textContent = 'Seleziona il testo e copialo a mano'; }
+      try { await navigator.clipboard.writeText($('#json').value); $('#ok').textContent = '✓ Copiato! Ora apri il file su GitHub e incolla'; }
+      catch (e) { $('#json').select(); $('#ok').textContent = 'Copia a mano il testo qui sotto (è già selezionato)'; }
     };
-    draw();
+
+    if (!skins.length) $('#grid').innerHTML = '<p>Nessun personaggio caricato.</p>';
+    skins.forEach(disegnaCarta);
+    scrivi();
   </script>
 </body>
 </html>

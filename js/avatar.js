@@ -224,7 +224,7 @@ const PG_BG = ['#BFE3FF', '#FFD3E6', '#D8F5C8', '#FFE7B3', '#E3D6FF', '#C8F0EA']
 const pgBg = name => PG_BG[[...String(name)].reduce((h, c) => h + c.charCodeAt(0), 0) % PG_BG.length];
 
 // cerchio del mezzo busto: uguale per tutti (scelto con busto.html), salvo "faccia" su misura per una skin
-export const BUSTO_BASE = { x: 512, y: 365, r: 265 };
+export const BUSTO_BASE = { x: 506, y: 275, r: 245 };
 export function bustoDi(s) {
   if (Array.isArray(s?.faccia)) return { x: s.faccia[0], y: s.faccia[1], r: s.faccia[2] };
   return { ...BUSTO_BASE, ...(window.__bustoProva || PG.busto || {}) };
