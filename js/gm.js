@@ -46,6 +46,8 @@ const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function draw() {
   if (!st) return;
   $('#g-room').textContent = 'Stanza ' + st.code;
+  if (st.tema) document.documentElement.dataset.tema = st.tema;
+  $('#g-tema').textContent = '🎨 ' + (st.tema || 'notte');
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
   drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
 }
@@ -149,4 +151,5 @@ function drawPlayers() {
 }
 
 // ------------------------------------------------------------
+$('#g-tema').onclick = () => cmd('tema');
 if (code.length === 4 && pin.length === 4) { login(); connect(); } else login();

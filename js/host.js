@@ -166,7 +166,8 @@ function sendYou(p) { if (p.peer) net?.send(p.peer, { t: 'you', player: pub(p) }
 function show(screen) {
   S.screen = screen;
   $$('.screen').forEach(s => s.classList.add('hidden'));
-  $('#s-' + screen).classList.remove('hidden');
+  const sc = $('#s-' + screen);
+  sc.classList.remove('hidden', 'enter'); void sc.offsetWidth; sc.classList.add('enter');
   gmSync();
 }
 
@@ -222,7 +223,11 @@ function renderGames() {
         <div class="chips">${g.presto ? '<span class="chip">🔒 Presto</span>' :
           `<span class="chip">${g.collegamento ? '📱 Telefoni' : '📺 Solo TV'}</span><span class="chip">👥 ${g.minGiocatori || 1}+</span>`}</div></div>
     </button>`);
-    if (!g.presto) card.onclick = () => { S.selected = g.id; sfx.pop(); renderGames(); updateStart(); gmSync(); };
+    if (!g.presto) {
+      card.onclick = () => selectGame(g.id);
+      card.onmousemove = e => { const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`; };
+      card.onmouseleave = () => { card.style.transform = ''; };
+    }
     box.appendChild(card);
   });
 }
@@ -276,6 +281,32 @@ function canStart() {
   return n >= (g.minGiocatori || 1);
 }
 function updateStart() { const b = $('#b-start'); if (b) b.disabled = !canStart(); }
+
+function selectGame(id) {
+  if (S.selected === id) return;
+  S.selected = id; sfx.pop(); renderGames(); updateStart(); gmSync();
+}
+function moveSelection(dx, dy) {
+  const ok = S.games.filter(g => !g.presto);
+  if (!ok.length) return;
+  const all = S.games, cols = 4;
+  let i = Math.max(0, all.findIndex(g => g.id === S.selected));
+  for (let tries = 0; tries < all.length; tries++) {
+    i = (i + dx + dy * cols + all.length) % all.length;
+    if (!all[i].presto) return selectGame(all[i].id);
+  }
+}
+
+// ---------- temi colore ----------
+const TEMI = ['notte', 'tramonto', 'oceano', 'bosco', 'caramella'];
+function setTema(t, announce) {
+  if (!TEMI.includes(t)) t = 'notte';
+  document.documentElement.dataset.tema = t;
+  localStorage.setItem('caciara-tema', t);
+  if (announce) { sfx.pop(); toast(`🎨 Tema <b>${t}</b>`, 1400); }
+  gmSync();
+}
+function nextTema() { setTema(TEMI[(TEMI.indexOf(document.documentElement.dataset.tema || 'notte') + 1) % TEMI.length], true); }
 
 // ---------- giocatori senza telefono ----------
 function addLocalPlayer() {
@@ -488,9 +519,13 @@ async function podium() {
   const list = playersList().sort((a, b) => b.score - a.score);
   const [a, b, c] = list;
   const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${p.score} punti</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
-  openOverlay('podium', `<div class="podium"><h1 class="logo">Vince ${esc(a?.name || '…')}!</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div></div>`);
+  const med = [];
+  for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
+  const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
+  openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">Vince ${esc(a?.name || '…')}!</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}</div>`);
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
-  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: p === a ? { title: 'HAI VINTO! 🏆', text: `${p.score} punti`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${p.score} punti`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
+  const myMed = p => (S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  ');
+  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${p.score} punti · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${p.score} punti`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${p.score} punti`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
   await waitNext();
   closeOverlay();
 }
@@ -536,6 +571,7 @@ async function startGame(id) {
   stage.innerHTML = '';
   $('#scorebar').innerHTML = '';
   S.current = { meta, handlers: {}, controls: [], info: '', question: null };
+  S.medaglie = new Map();
   S.paused = false;
   renderScorebar();
 
@@ -594,6 +630,8 @@ function makeCtx(meta) {
     // domanda visibile solo al game master: { testo, risposte:[], corretta, numero, nota, prossima }
     setQuestion: q => { if (alive()) { S.current.question = q || null; gmSync(); } },
     // grafica
+    // medaglia di fine partita: ctx.medaglia(id, { emoji, nome, desc })
+    medaglia: (pid, m) => { if (!S.players.has(pid)) return; if (!S.medaglie.has(pid)) S.medaglie.set(pid, []); S.medaglie.get(pid).push(m); },
     showScores, podium, confetti, sfx, renderAvatar, renderBust, esc, el, toast,
     // emote sull'avatar della barra punti: ctx.emote(id, 'esulta'|'triste'|'balla'|..., ms)
     emote,
@@ -636,7 +674,8 @@ function handleGM(m) {
       break;
     case 'pause': setPaused(!S.paused); break;
     case 'lobby': lobby(); break;
-    case 'select': S.selected = m.id; renderGames(); updateStart(); break;
+    case 'select': selectGame(m.id); break;
+    case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
     case 'title': if (S.screen === 'title') { audio.unlock(); lobby(); } break;
@@ -660,6 +699,7 @@ function gmSync(now) {
       games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
       game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info, question: S.current.question } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
+      tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
   };
@@ -676,6 +716,11 @@ addEventListener('keydown', e => {
   if (S.screen === 'title' && (k === 'enter' || k === ' ')) { e.preventDefault(); audio.unlock(); sfx.whoosh(); lobby(); return; }
   if (k === 'f') toggleFullscreen();
   else if (k === 'm') { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; }
+  else if (k === 't' && !S.overlay) nextTema();
+  else if (S.screen === 'lobby' && !S.overlay && ['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(k)) {
+    e.preventDefault();
+    moveSelection(k === 'arrowleft' ? -1 : k === 'arrowright' ? 1 : 0, k === 'arrowup' ? -1 : k === 'arrowdown' ? 1 : 0);
+  }
   else if (S.screen === 'lobby' && k === 'enter' && !S.overlay && canStart()) startGame(S.selected);
   else if (k === 'escape') {
     if (S.overlay && S.overlay !== 'pause' && S.overlay !== 'scores' && S.overlay !== 'podium') closeOverlay();
@@ -700,6 +745,7 @@ $('#b-mute').textContent = audio.muted ? '🔇' : '🔊';
 $('#b-mute').onclick = () => { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; };
 document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')) $$('.popover').forEach(x => x.remove()); });
 
+setTema(localStorage.getItem('caciara-tema') || 'notte');
 restore();
 titleScreen();
 renderTicket();
@@ -708,4 +754,4 @@ loadGames();
 startNet();
 
 // per i test dalla console
-window.caciara = { S, startGame, lobby, addPoints, timer };
+window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo };

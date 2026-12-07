@@ -36,6 +36,8 @@ export default {
     const { esc, renderAvatar, sfx } = ctx;
 
     let n = -1, phase = 'idle', answers = new Map(), t0 = 0, revealDone = null, skipped = false;
+    const stats = new Map(); // pid -> { giuste, serie, serieMax, piuVeloce }
+    const st = pid => { if (!stats.has(pid)) stats.set(pid, { giuste: 0, serie: 0, serieMax: 0, piuVeloce: Infinity }); return stats.get(pid); };
 
     const phonePlayers = () => ctx.players({ conTelefono: true }).filter(p => p.connected);
 
@@ -100,10 +102,12 @@ export default {
         if (ans && ans.a === q.corretta) {
           const pts = Math.round(1000 - 500 * Math.min(1, ans.t / (tempo * 1000)));
           ctx.addPoints(p.id, pts); anyRight = true; ctx.emote(p.id, 'esulta');
+          const s = st(p.id); s.giuste++; s.serie++; s.serieMax = Math.max(s.serieMax, s.serie); s.piuVeloce = Math.min(s.piuVeloce, ans.t);
           ctx.sendTo(p.id, 'result', { ok: true, pts, giusta: q.risposte[q.corretta] });
         } else {
           ctx.sendTo(p.id, 'result', { ok: false, giusta: q.risposte[q.corretta], nessuna: !ans });
           ctx.emote(p.id, ans ? 'triste' : 'sorpreso');
+          st(p.id).serie = 0;
         }
       }
       anyRight ? sfx.correct() : sfx.wrong();
@@ -129,10 +133,22 @@ export default {
       if (!ctx.alive) return;
       ctx.phoneWait(null, { title: 'Fine!', text: 'Ecco i risultati…', emoji: '🏁' });
       ctx.setControls([]); ctx.setQuestion(null);
+      assegnaMedaglie();
       await ctx.intermezzo('classifica', { titolo: 'E il vincitore è…' });
       await ctx.showScores({ title: 'Classifica finale' });
       ctx.end();
     }
+    function assegnaMedaglie() {
+      const list = ctx.players({ conTelefono: true }).map(p => ({ p, s: st(p.id) }));
+      if (!list.length) return;
+      const best = (f, min) => { const v = Math.max(...list.map(x => f(x.s))); return v >= min ? list.filter(x => f(x.s) === v) : []; };
+      const veloce = list.filter(x => x.s.piuVeloce < Infinity).sort((a, b) => a.s.piuVeloce - b.s.piuVeloce)[0];
+      if (veloce) ctx.medaglia(veloce.p.id, { emoji: '⚡', nome: 'Fulmine', desc: `${(veloce.s.piuVeloce / 1000).toFixed(1)}s` });
+      best(s => s.giuste, 1).forEach(x => ctx.medaglia(x.p.id, { emoji: '🎯', nome: 'Cecchino', desc: `${x.s.giuste} giuste` }));
+      best(s => s.serieMax, 3).forEach(x => ctx.medaglia(x.p.id, { emoji: '🔥', nome: 'In fiamme', desc: `${x.s.serieMax} di fila` }));
+      list.filter(x => x.s.giuste === 0).forEach(x => ctx.medaglia(x.p.id, { emoji: '🍀', nome: 'Sarà per la prossima' }));
+    }
+
     run();
 
     return {
@@ -149,7 +165,7 @@ export default {
       onAction(id) {
         if (id === 'reveal' || (id === 'next' && phase === 'question')) reveal();
         else if (id === 'skip' && phase === 'question') { skipped = true; ctx.phoneWait(null, { title: 'Domanda saltata', emoji: '⏭️' }); reveal(); }
-        else if (id === 'end') { phase = 'ended'; ctx.timer.stop(); ctx.setControls([]); ctx.setQuestion(null); ctx.showScores({ title: 'Classifica finale' }).then(() => ctx.end()); }
+        else if (id === 'end') { phase = 'ended'; ctx.timer.stop(); ctx.setControls([]); ctx.setQuestion(null); assegnaMedaglie(); ctx.showScores({ title: 'Classifica finale' }).then(() => ctx.end()); }
       },
       onPlayerJoin(p) {
         if (phase === 'question' && !p.local && !answers.has(p.id)) ctx.sendTo(p.id, 'answer', { n, risposte: domande[n].risposte, domanda: domande[n].domanda });
