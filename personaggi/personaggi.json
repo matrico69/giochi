@@ -12,11 +12,21 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/giulia/base.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
      "speciale": "slay"
     },
     "bigbabol": {
      "nome": "Big Babol",
      "img": "personaggi/giulia/bigbabol.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
      "speciale": "bolla"
     }
    }
@@ -27,11 +37,21 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/marco/base.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": "cowboy"
     },
     "ilre": {
      "nome": "Il Re",
      "img": "personaggi/marco/ilre.webp",
+     "faccia": [
+      490,
+      280,
+      245
+     ],
      "speciale": {
       "base": "corona",
       "nome": "Inchino reale",
