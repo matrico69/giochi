@@ -71,6 +71,7 @@ export default {
         { id: 'skip', label: 'Salta domanda', icon: '⏭️' },
         { id: 'end', label: 'Termina quiz', icon: '🏁', style: 'corallo' },
       ]);
+      ctx.setQuestion({ numero: `${n + 1}/${domande.length}`, testo: q.domanda, risposte: q.risposte, corretta: q.corretta, nota: q.nota, prossima: domande[n + 1]?.domanda });
       ctx.sendAll('answer', { n, risposte: q.risposte, domanda: q.domanda }, p => !p.local);
       ctx.players().filter(p => p.local).forEach(p => ctx.phoneWait(p.id, { title: 'Guarda la TV', emoji: '📺' }));
       t0 = Date.now();
@@ -123,7 +124,7 @@ export default {
       }
       if (!ctx.alive) return;
       ctx.phoneWait(null, { title: 'Fine!', text: 'Ecco i risultati…', emoji: '🏁' });
-      ctx.setControls([]);
+      ctx.setControls([]); ctx.setQuestion(null);
       await ctx.showScores({ title: 'Classifica finale' });
       ctx.end();
     }
@@ -143,7 +144,7 @@ export default {
       onAction(id) {
         if (id === 'reveal' || (id === 'next' && phase === 'question')) reveal();
         else if (id === 'skip' && phase === 'question') { skipped = true; ctx.phoneWait(null, { title: 'Domanda saltata', emoji: '⏭️' }); reveal(); }
-        else if (id === 'end') { phase = 'ended'; ctx.timer.stop(); ctx.setControls([]); ctx.showScores({ title: 'Classifica finale' }).then(() => ctx.end()); }
+        else if (id === 'end') { phase = 'ended'; ctx.timer.stop(); ctx.setControls([]); ctx.setQuestion(null); ctx.showScores({ title: 'Classifica finale' }).then(() => ctx.end()); }
       },
       onPlayerJoin(p) {
         if (phase === 'question' && !p.local && !answers.has(p.id)) ctx.sendTo(p.id, 'answer', { n, risposte: domande[n].risposte, domanda: domande[n].domanda });

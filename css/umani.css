@@ -1,0 +1,72 @@
+/* ============================================================
+   umani.css — animazioni (emote) dei personaggi
+   ============================================================ */
+.umano, .umano-busto { overflow: visible; display: block; }
+.umano *, .umano-busto * { transform-box: view-box; }
+.umano .corpo { transform-origin: 100px 238px; }
+.umano .head, .umano-busto .head { transform-origin: 100px 130px; }
+.umano .arm-L, .umano-busto .arm-L { transform-origin: 71px 142px; }
+.umano .arm-R, .umano-busto .arm-R { transform-origin: 129px 142px; }
+.occhi { transform-origin: 100px 88px; animation: u-blink 4.2s infinite; }
+
+@keyframes u-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes u-bob { 0%,100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-3px) scale(1.01,.99); } }
+@keyframes u-head { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+/* fermo */
+.em-idle .corpo { animation: u-bob 2.4s ease-in-out infinite; }
+.em-idle .head { animation: u-head 4.8s ease-in-out infinite; }
+
+/* saluta */
+.em-saluto .corpo { animation: u-bob 1.2s ease-in-out infinite; }
+.em-saluto .arm-R { animation: u-wave .5s ease-in-out infinite alternate; }
+.em-saluto .head { transform: rotate(-5deg); }
+@keyframes u-wave { from { transform: rotate(-95deg); } to { transform: rotate(-135deg); } }
+
+/* esulta */
+.em-esulta .corpo { animation: u-jump .7s cubic-bezier(.3,0,.4,1) infinite; }
+.em-esulta .arm-L { animation: u-armsL .35s ease-in-out infinite alternate; }
+.em-esulta .arm-R { animation: u-armsR .35s ease-in-out infinite alternate; }
+@keyframes u-jump { 0%,100% { transform: translateY(0) scale(1.06,.94); } 15% { transform: translateY(0) scale(.96,1.04); } 50% { transform: translateY(-26px) scale(1,1); } 85% { transform: translateY(0) scale(1,1); } }
+@keyframes u-armsL { from { transform: rotate(100deg); } to { transform: rotate(128deg); } }
+@keyframes u-armsR { from { transform: rotate(-100deg); } to { transform: rotate(-128deg); } }
+
+/* balla */
+.em-balla .corpo { animation: u-sway .8s ease-in-out infinite alternate; }
+.em-balla .arm-L { animation: u-danceL .4s ease-in-out infinite alternate; }
+.em-balla .arm-R { animation: u-danceR .4s ease-in-out infinite alternate-reverse; }
+.em-balla .head { animation: u-head .4s ease-in-out infinite; }
+@keyframes u-sway { from { transform: rotate(-7deg) translateX(-4px); } to { transform: rotate(7deg) translateX(4px); } }
+@keyframes u-danceL { from { transform: rotate(15deg); } to { transform: rotate(115deg); } }
+@keyframes u-danceR { from { transform: rotate(-15deg); } to { transform: rotate(-115deg); } }
+
+/* ride */
+.em-ride .corpo { animation: u-laugh .25s ease-in-out infinite alternate; }
+.em-ride .head { transform: rotate(-6deg); }
+.em-ride .arm-L { transform: rotate(-20deg); } .em-ride .arm-R { transform: rotate(150deg); }
+@keyframes u-laugh { from { transform: translateY(0); } to { transform: translateY(-4px) rotate(1.5deg); } }
+
+/* pensa */
+.em-pensa .corpo { animation: u-bob 3s ease-in-out infinite; }
+.em-pensa .head { animation: u-think 3s ease-in-out infinite; }
+.em-pensa .arm-R { transform: rotate(158deg); }
+@keyframes u-think { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(9deg) translateY(-2px); } }
+
+/* triste */
+.em-triste .corpo { animation: u-sad 3s ease-in-out infinite; }
+.em-triste .head { transform: rotate(-7deg) translateY(5px); }
+.em-triste .arm-L { transform: rotate(-6deg); } .em-triste .arm-R { transform: rotate(6deg); }
+@keyframes u-sad { 0%,100% { transform: translateY(2px) scale(1,.98); } 50% { transform: translateY(4px) scale(1,.97); } }
+
+/* arrabbiato */
+.em-arrabbiato .corpo { animation: u-angry .12s linear infinite alternate; }
+.em-arrabbiato .arm-L { transform: rotate(30deg); } .em-arrabbiato .arm-R { transform: rotate(-30deg); }
+@keyframes u-angry { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+
+/* sorpreso */
+.em-sorpreso .corpo { animation: u-surprise 1.6s ease-out infinite; }
+.em-sorpreso .arm-L { transform: rotate(78deg); } .em-sorpreso .arm-R { transform: rotate(-78deg); }
+@keyframes u-surprise { 0% { transform: translateY(0); } 10% { transform: translateY(-16px) scale(.96,1.05); } 25%,100% { transform: translateY(0) scale(1); } }
+
+/* busto: solo testa che dondola */
+.umano-busto.em-idle .head { animation: u-head 4.8s ease-in-out infinite; }

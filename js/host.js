@@ -486,7 +486,7 @@ async function startGame(id) {
   const stage = $('#stage');
   stage.innerHTML = '';
   $('#scorebar').innerHTML = '';
-  S.current = { meta, handlers: {}, controls: [], info: '' };
+  S.current = { meta, handlers: {}, controls: [], info: '', question: null };
   S.paused = false;
   renderScorebar();
 
@@ -542,6 +542,8 @@ function makeCtx(meta) {
     // game master
     setControls: controls => { if (alive()) { S.current.controls = controls || []; gmSync(); } },
     setInfo: info => { if (alive()) { S.current.info = info || ''; gmSync(); } },
+    // domanda visibile solo al game master: { testo, risposte:[], corretta, numero, nota, prossima }
+    setQuestion: q => { if (alive()) { S.current.question = q || null; gmSync(); } },
     // grafica
     showScores, podium, confetti, sfx, renderAvatar, esc, el, toast,
     markPlayers: marks => renderScorebar(marks),
@@ -603,7 +605,7 @@ function gmSync(now) {
       selected: S.selected,
       players: playersList().map(pub),
       games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
-      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info } : null,
+      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info, question: S.current.question } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });

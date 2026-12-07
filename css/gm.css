@@ -3,6 +3,7 @@
    ============================================================ */
 body.gm { overflow: auto; font-size: 16px; }
 .gscreen { position: relative; z-index: 1; min-height: 100%; padding: calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 20px); }
+#g-panel { padding-bottom: calc(env(safe-area-inset-bottom) + 120px); }
 #g-login { display: grid; place-items: center; }
 .login { width: min(420px, 100%); padding: 34px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .login .big { font-size: 64px; }
@@ -28,15 +29,37 @@ body.gm { overflow: auto; font-size: 16px; }
 .info { margin: -4px 0 12px; opacity: .8; }
 .btn.sm { font-size: .95em; padding: .55em .9em; border-radius: 16px; }
 
-.cmd-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-.cmd-grid .next { grid-column: 1 / -1; font-size: 1.6em; padding: .7em; }
-.cmd-grid .btn { font-size: 1em; padding: .8em .5em; }
+/* barra comandi in basso (pollici) */
+.dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 20;
+  width: min(760px, calc(100% - 24px)); display: flex; gap: 10px; align-items: stretch; padding: 10px;
+  background: rgba(22, 18, 44, .82); border: 1.5px solid rgba(255,255,255,.12); border-radius: 28px; backdrop-filter: blur(16px); box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); }
+.dock .dk { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; border-radius: 20px; font-size: .85em; font-weight: 800; opacity: .9; }
+.dock .dk span { font-size: 1.6em; line-height: 1; }
+.dock .dk:active { background: rgba(255,255,255,.1); }
+.dock .dk.on { background: rgba(255,210,92,.18); }
+.dock .dk[disabled] { opacity: .3; }
+.dock .next { flex: 2.2; font-size: 1.5em; border-radius: 20px; }
+.dock .wide { flex: 1; }
+
+/* domanda per il game master */
+.qhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.qhead h3 { margin: 0; }
+.qtext { font-family: var(--font-title); font-size: 1.45em; line-height: 1.2; margin: 6px 0 14px; }
+.qans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qa { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.06); border: 2px solid transparent; font-size: 1.05em; position: relative; }
+.qa b { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; background: var(--r0); }
+.qa.a1 b { background: var(--r1); } .qa.a2 b { background: var(--r2); color: var(--ink); } .qa.a3 b { background: var(--r3); }
+.qa.ok { border-color: var(--menta); background: rgba(94,214,168,.16); }
+.qa i { margin-left: auto; font-style: normal; color: var(--menta); font-size: 1.3em; }
+.qnote { margin: 12px 0 0; opacity: .85; }
+.qnext { margin: 12px 0 0; opacity: .5; font-size: .9em; }
 .glow { animation: pulse 1.2s ease-in-out infinite; }
 
 .ctl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ctl-grid .btn { font-size: 1.05em; padding: .85em .6em; }
 .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gbtn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.08); font-weight: 800; text-align: left; border: 2.5px solid transparent; }
+.gbtn small { display: block; opacity: .6; font-size: .8em; }
 .gbtn span { font-size: 26px; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--gc); flex: none; }
 .gbtn.sel { border-color: var(--giallo); background: rgba(255,210,92,.14); }
 

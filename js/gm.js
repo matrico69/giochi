@@ -47,43 +47,57 @@ function draw() {
   if (!st) return;
   $('#g-room').textContent = 'Stanza ' + st.code;
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
-  drawCmd(); drawGame(); drawTimer(); drawPlayers();
+  drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
 }
 
+// barra fissa in basso: i comandi che si usano di più, a portata di pollice
 function drawCmd() {
   const c = $('#c-cmd');
   const inGame = st.screen === 'game';
-  c.innerHTML = `<h3>Comandi</h3>
-    <div class="cmd-grid">
-      <button class="btn big menta next ${st.waitingNext ? 'glow' : ''}" data-c="next" ${inGame ? '' : 'disabled'}>▶ Avanti</button>
-      <button class="btn cielo" data-c="scores">🏆 Classifica</button>
-      <button class="btn ${st.paused ? 'rosa' : 'panna'}" data-c="pause" ${inGame ? '' : 'disabled'}>${st.paused ? '▶ Riprendi' : '⏸ Pausa'}</button>
-      <button class="btn ghost" data-c="lobby" ${st.screen === 'lobby' ? 'disabled' : ''}>🏠 Lobby</button>
-    </div>`;
+  if (st.screen === 'title') {
+    c.innerHTML = `<button class="btn big lilla wide" data-c="title">✨ Apri la lobby sulla TV</button>`;
+  } else {
+    c.innerHTML = `
+      <button class="dk" data-c="lobby" ${st.screen === 'lobby' ? 'disabled' : ''}><span>🏠</span>Lobby</button>
+      <button class="dk ${st.paused ? 'on' : ''}" data-c="pause" ${inGame ? '' : 'disabled'}><span>${st.paused ? '▶️' : '⏸️'}</span>${st.paused ? 'Riprendi' : 'Pausa'}</button>
+      <button class="dk ${st.overlay === 'scores' ? 'on' : ''}" data-c="scores"><span>🏆</span>Classifica</button>
+      <button class="btn menta next ${st.waitingNext ? 'glow' : ''}" data-c="next" ${inGame ? '' : 'disabled'}>Avanti ▶</button>`;
+  }
   c.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     if (b.dataset.c === 'lobby' && st.screen === 'game' && !confirm('Tornare alla lobby? Il gioco finisce.')) return;
     cmd(b.dataset.c);
   });
-  if (st.screen === 'title') {
-    const b = el('<button class="btn big lilla" style="width:100%;margin-top:12px">✨ Apri la lobby sulla TV</button>');
-    b.onclick = () => cmd('title'); c.appendChild(b);
-  }
+}
+
+// cosa c'è sullo schermo: domanda e risposte (la giusta solo qui)
+function drawScreen() {
+  const c = $('#c-screen');
+  const q = st.game?.question;
+  if (st.screen !== 'game' || !q) { c.classList.add('hidden'); return; }
+  c.classList.remove('hidden');
+  const L = ['A', 'B', 'C', 'D', 'E', 'F'];
+  c.innerHTML = `<div class="qhead"><h3>Domanda ${esc(q.numero || '')}</h3><span class="chip dark">solo tu vedi la risposta</span></div>
+    <p class="qtext">${esc(q.testo || '')}</p>
+    ${q.risposte?.length ? `<div class="qans">${q.risposte.map((r, i) => `<div class="qa a${i} ${i === q.corretta ? 'ok' : ''}"><b>${L[i]}</b><span>${esc(r)}</span>${i === q.corretta ? '<i>✓</i>' : ''}</div>`).join('')}</div>` : ''}
+    ${q.nota ? `<p class="qnote">💡 ${esc(q.nota)}</p>` : ''}
+    ${q.prossima ? `<p class="qnext">Prossima: ${esc(q.prossima)}</p>` : ''}`;
 }
 
 function drawGame() {
   const c = $('#c-game');
   if (st.screen === 'game' && st.game) {
     const g = st.game;
+    const ctl = (g.controls || []).filter(x => x.id !== 'next');
     c.innerHTML = `<h3>${g.icona} ${esc(g.nome)}</h3>
       ${g.info ? `<p class="info">${esc(g.info)}</p>` : ''}
-      <div class="ctl-grid">${(g.controls || []).map(x => `<button class="btn ${x.style || 'panna'}" data-a="${esc(x.id)}">${x.icon || ''} ${esc(x.label)}</button>`).join('') || '<p class="muted">Nessun comando speciale</p>'}</div>`;
+      <div class="ctl-grid">${ctl.map(x => `<button class="btn ${x.style || 'panna'}" data-a="${esc(x.id)}">${x.icon || ''} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
     c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
-      b.dataset.a === 'next' ? cmd('next') : cmd('action', { id: b.dataset.a });
+      cmd('action', { id: b.dataset.a });
     });
   } else {
     c.innerHTML = `<h3>Scegli il gioco</h3>
-      <div class="games">${st.games.map(g => `<button class="gbtn ${st.selected === g.id ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore}"><span>${g.icona}</span>${esc(g.nome)}</button>`).join('')}</div>
+      <div class="games">${st.games.map(g => `<button class="gbtn ${st.selected === g.id ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore}"><span>${g.icona}</span><div>${esc(g.nome)}<small>${g.collegamento ? '📱 con telefoni' : '📺 solo TV'}</small></div></button>`).join('')}</div>
       <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>`;
     c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => cmd('select', { id: b.dataset.g }));
     $('#b-gstart').onclick = () => cmd('start', { id: st.selected });
