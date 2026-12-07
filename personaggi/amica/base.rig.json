@@ -1,0 +1,67 @@
+{
+ "parti": {
+  "corpo": {
+   "img": "personaggi/amica/base/corpo.webp",
+   "x": 372.2,
+   "y": 474.0,
+   "w": 264,
+   "h": 536
+  },
+  "testa": {
+   "img": "personaggi/amica/base/testa.webp",
+   "x": 281.7,
+   "y": 20.0,
+   "w": 461,
+   "h": 454
+  },
+  "braccioSx": {
+   "img": "personaggi/amica/base/braccioSx.webp",
+   "x": 388.0,
+   "y": 484.2,
+   "w": 112,
+   "h": 275
+  },
+  "braccioDx": {
+   "img": "personaggi/amica/base/braccioDx.webp",
+   "x": 520.4,
+   "y": 484.2,
+   "w": 113,
+   "h": 275
+  },
+  "occhiChiusi": {
+   "img": "personaggi/amica/base/occhiChiusi.webp",
+   "x": 377.8,
+   "y": 203.6,
+   "w": 214,
+   "h": 88
+  },
+  "boccaAperta": {
+   "img": "personaggi/amica/base/boccaAperta.webp",
+   "x": 448.6,
+   "y": 299.7,
+   "w": 73,
+   "h": 40
+  },
+  "boccaTriste": {
+   "img": "personaggi/amica/base/boccaTriste.webp",
+   "x": 453.3,
+   "y": 300.6,
+   "w": 64,
+   "h": 34
+  }
+ },
+ "perni": {
+  "testa": [
+   512.0,
+   474.0
+  ],
+  "braccioSx": [
+   443.9,
+   497.3
+  ],
+  "braccioDx": [
+   577.3,
+   497.3
+  ]
+ }
+}

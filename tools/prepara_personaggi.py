@@ -19,6 +19,7 @@ Regolazioni a mano (facoltative) in  personaggi/regolazioni.json , per esempio:
 Uso:  python3 tools/prepara_personaggi.py
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -90,7 +91,7 @@ def main():
     if os.path.exists(rp):
         regol = json.load(open(rp, encoding='utf-8'))
     pers = {}
-    files = sorted(f for f in os.listdir(SRC) if re.search(r'\.(png|jpe?g|webp)$', f, re.I))
+    files = sorted(f for f in os.listdir(SRC) if re.search(r'\.(png|jpe?g|webp)$', f, re.I) and '__pezzi' not in f)
     for f in files:
         base = os.path.splitext(f)[0].lower()
         pg, _, skin = base.partition('__')
@@ -105,6 +106,23 @@ def main():
         p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
         p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'faccia': faccia}
         print(f'✓ {pg} / {skin}  faccia={faccia}')
+    # pupazzi animabili (fogli dei pezzi): vedi tools/prepara_pupazzo.py
+    import prepara_pupazzo
+    prepara_pupazzo.main()
+    for pg in sorted(os.listdir(OUT)):
+        d = os.path.join(OUT, pg)
+        if not os.path.isdir(d) or pg == 'originali':
+            continue
+        for f in sorted(os.listdir(d)):
+            if not f.endswith('.rig.json'):
+                continue
+            skin = f[:-len('.rig.json')]
+            r = regol.get(f'{pg}__{skin}', {})
+            p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
+            entry = p['skin'].setdefault(skin, {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp'})
+            entry['faccia'] = r.get('faccia') or trova_faccia(Image.open(os.path.join(d, skin + '.webp')))
+            entry['rig'] = json.load(open(os.path.join(d, f)))
+            print(f'✓ {pg} / {skin}  animato')
     json.dump({'tela': TELA, 'personaggi': pers}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(files)} immagini, {len(pers)} personaggi')
 
