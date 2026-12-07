@@ -3,8 +3,8 @@
  "tempo": 60,
  "turniPerSquadra": 3,
  "passiPerTurno": 3,
- "puntiParola": 100,
- "penalitaBip": 100,
+ "puntiParola": 1,
+ "penalitaBip": 1,
  "tempoVoto": 15,
  "squadre": [
   {

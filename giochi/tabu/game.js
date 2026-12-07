@@ -40,8 +40,8 @@ export default {
     const TEMPO = cfg.tempo || 60;
     const TURNI = cfg.turniPerSquadra || 3;
     const PASSI = cfg.passiPerTurno ?? 3;          // 0 = illimitati
-    const PUNTI = cfg.puntiParola || 100;           // punti in classifica a ogni membro
-    const PEN = cfg.penalitaBip || 100;
+    const PUNTI = cfg.puntiParola ?? 1;             // punti a ogni membro della squadra per ogni parola
+    const PEN = cfg.penalitaBip ?? 1;
     const TEMPO_VOTO = cfg.tempoVoto || 15;
     const SQ = SQUADRE_BASE.map((s, i) => ({ ...s, ...(cfg.squadre?.[i] || {}) }));
     const { esc, sfx, renderBust } = ctx;

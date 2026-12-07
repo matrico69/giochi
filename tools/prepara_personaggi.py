@@ -12,6 +12,8 @@ Lo script, per ogni immagine:
   4. salva  personaggi/<personaggio>/<skin>.webp
 e scrive  personaggi/personaggi.json  (l'elenco che legge il gioco).
 
+Emote speciale della skin: "speciale" in regolazioni.json (vedi js/emote.js).
+
 Regolazioni a mano (facoltative) in  personaggi/regolazioni.json , per esempio:
   { "marco": { "nome": "Marco" }, "marco__re": { "skin": "Il Re", "faccia": [512, 330, 170] } }
   faccia = [x, y, raggio] del cerchio del mezzo busto, in pixel sulla tela 1024.
@@ -111,6 +113,8 @@ def main():
         faccia = r.get('faccia') or trova_faccia(im)
         p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
         p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'faccia': faccia}
+        if r.get('speciale'):
+            p['skin'][skin]['speciale'] = r['speciale']   # emote speciale (vedi js/emote.js)
         print(f'✓ {pg} / {skin}  faccia={faccia}')
     json.dump({'tela': TELA, 'personaggi': pers}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(files)} immagini, {len(pers)} personaggi')

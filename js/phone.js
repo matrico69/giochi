@@ -5,7 +5,7 @@ import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar } from './avatar.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero } from './ui.js';
 import { mountCreator } from './creator.js';
-import { EMOTE } from './emote.js';
+import { EMOTE, specialeDi } from './emote.js';
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
@@ -187,7 +187,17 @@ $$('#em-grid .em-b').forEach(b => b.onclick = () => {
   mandaEmote(b.dataset.id);
   setTimeout(() => $('#em-tray').classList.add('hidden'), 250);
 });
-$('#b-em').onclick = () => { sfx.pop(); $('#em-tray').classList.toggle('hidden'); };
+// la speciale dipende dalla skin che hai scelto
+function disegnaSpeciale() {
+  const sp = specialeDi(me?.avatar || profile?.avatar);
+  $('#em-sp').innerHTML = `<span class="e">${sp.emoji}</span><span class="t"><small>⭐ La tua speciale</small><b>${esc(sp.nome)}</b></span>`;
+}
+$('#em-sp').onclick = () => {
+  const b = $('#em-sp'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+  mandaEmote('speciale');
+  setTimeout(() => $('#em-tray').classList.add('hidden'), 300);
+};
+$('#b-em').onclick = () => { sfx.pop(); disegnaSpeciale(); $('#em-tray').classList.toggle('hidden'); };
 $('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').classList.add('hidden'); };
 
 // ------------------------------------------------------------

@@ -1,8 +1,8 @@
 {
  "tempo": 150,
- "puntiGiusta": 100,
- "bonusPerfetto": 500,
- "bonusVittoria": 300,
+ "puntiGiusta": 1,
+ "bonusPerfetto": 0,
+ "bonusVittoria": 0,
  "mostraDefinizione": true,
  "categorie": {
   "Generale": {

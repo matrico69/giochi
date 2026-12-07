@@ -8,7 +8,7 @@ import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIn
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
 let pin = params.get('pin') || '';
-let room = null, st = null, step = Number(localStorage.getItem('caciara-gm-step') || 10), ok = false;
+let room = null, st = null, step = Number(localStorage.getItem('caciara-gm-passo') || 1), ok = false;
 
 const screen = id => $$('.gscreen').forEach(s => s.classList.toggle('hidden', s.id !== id));
 addEventListener('pointerdown', () => { audio.unlock(); window.__wantAwake = true; keepAwake(); }, { once: true });
@@ -103,7 +103,17 @@ function drawGame() {
   } else {
     c.innerHTML = `<h3>Scegli il gioco</h3>
       <div class="games">${st.games.map(g => `<button class="gbtn ${st.selected === g.id ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore}"><span>${g.icona}</span><div>${esc(g.nome)}<small>${g.collegamento ? '📱 con telefoni' : '📺 solo TV'}</small></div></button>`).join('')}</div>
-      <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>`;
+      <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>
+      <div class="torneo-box ${st.torneo ? 'on' : ''}">${st.torneo ? `
+        <div class="tr-h"><b>🏆 Torneo in corso</b><span>${st.torneo.partite.length} ${st.torneo.partite.length === 1 ? 'partita' : 'partite'}</span></div>
+        ${st.torneo.partite.length ? `<p class="tr-p">${st.torneo.partite.map(esc).join(' · ')}</p>` : '<p class="tr-p">Le partite che giocate ora si sommano</p>'}
+        <ol class="tr-cl">${st.torneo.classifica.slice(0, 5).map(r => `<li><span>${esc(r.name)}</span><b>${r.punti}</b></li>`).join('')}</ol>
+        <div class="tr-row"><button class="btn cielo" data-tr="classifica">📊 Classifica sulla TV</button><button class="btn corallo" data-tr="chiudi">🏁 Chiudi e premia</button></div>`
+      : `<button class="btn giallo" data-tr="inizia" style="width:100%">🏆 Modalità torneo</button><p class="tr-p">Somma più partite in un'unica classifica: la chiudi tu quando volete.</p>`}</div>`;
+    c.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => {
+      if (b.dataset.tr === 'chiudi' && !confirm('Chiudere il torneo e mostrare il podio finale?')) return;
+      cmd('torneo', { azione: b.dataset.tr });
+    });
     c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => cmd('select', { id: b.dataset.g }));
     $('#b-gstart').onclick = () => cmd('start', { id: st.selected });
   }
@@ -143,7 +153,7 @@ function drawPlayers() {
         <button class="pm plus" data-p="${p.id}" data-d="1">+${step}</button>
         ${st.screen !== 'game' ? `<button class="kick" data-k="${p.id}" title="Rimuovi">✕</button>` : ''}
       </div>`).join('') : '<p class="muted" style="text-align:center;padding:30px 0">Nessuno ancora… fate scansionare il QR sulla TV!</p>'}</div>`;
-  c.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { step = Number(b.dataset.step); localStorage.setItem('caciara-gm-step', step); sfx.click(); drawPlayers(); });
+  c.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { step = Number(b.dataset.step); localStorage.setItem('caciara-gm-passo', step); sfx.click(); drawPlayers(); });
   c.querySelectorAll('[data-p]').forEach(b => b.onclick = () => cmd('points', { pid: b.dataset.p, delta: step * Number(b.dataset.d) }));
   c.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
     const p = st.players.find(x => x.id === b.dataset.set);

@@ -95,3 +95,16 @@ body.gm { overflow: auto; font-size: 16px; }
 .qviet span { padding: 7px 12px; border-radius: 999px; background: rgba(255,122,107,.16); border: 1.5px solid rgba(255,122,107,.45); font-weight: 800; font-size: 1.05em; }
 
 #g-emote.muto { background: rgba(255,122,107,.3); }
+
+/* torneo (pannello giochi in lobby) */
+.torneo-box { margin-top: 14px; padding: 14px; border-radius: 20px; background: rgba(255,210,92,.08); border: 1.5px dashed rgba(255,210,92,.4); }
+.torneo-box.on { border-style: solid; background: rgba(255,210,92,.14); }
+.tr-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.15em; }
+.tr-h span { opacity: .7; font-size: .85em; }
+.tr-p { margin: 8px 0 0; font-size: .9em; opacity: .75; }
+.tr-cl { margin: 10px 0; padding-left: 1.4em; }
+.tr-cl li { padding: 3px 0; }
+.tr-cl li span { display: inline-block; min-width: 60%; }
+.tr-cl li b { color: var(--giallo); }
+.tr-row { display: flex; gap: 8px; }
+.tr-row .btn { flex: 1; font-size: .95em; padding: .6em .5em; }

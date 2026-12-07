@@ -89,9 +89,25 @@ Consigli: personaggio intero, in piedi, ben staccato dallo sfondo; tutte le imma
 Il personaggio respira e ondeggia appena. Le emote (esulta, triste, arrabbiato, sorpreso, balla, scorreggia…) muovono un po' l'immagine e aggiungono un effetto (✨ 💧 💢 ❗ 🎵 💨) senza toccare il disegno.
 Per togliere un personaggio basta cancellare la sua immagine da `personaggi/originali`: il robot lo toglie dal gioco.
 
+## Punteggi e modalità torneo 🏆
+Ogni partita ha la sua classifica: si parte da 0 e il podio finale è solo di quella partita.
+Quiz Lampo dà punti in base alla velocità, Passaparola 1 punto per lettera, Tabù 1 punto a parola a tutta la squadra (−1 se il BIP vale).
+
+**Torneo**: in lobby premi **🏆 Torneo** (sulla TV o dall'iPad). Da quel momento, a fine di ogni partita, la posizione vale punti torneo:
+1° 10 · 2° 8 · 3° 6 · 4° 5 · 5° 4 · 6° 3 · 7° 2 · dall'8° 1 (chi fa 0 punti non prende niente).
+Dopo ogni partita compare la classifica del torneo; in lobby sotto ogni giocatore vedi 🏆 i suoi punti. Il game master lo chiude con **🏁 Chiudi e premia**: podio finale e medaglie per le partite vinte.
+
 ## Emote dai telefoni 😀
 Ogni telefono ha il tasto **😀** in alto: apre le emote (😂 🎉 👏 😮 💃 😢 😡 🔥 💨). Sulla TV l'avatar fa l'emote, vola l'emoji e parte un suono.
 Massimo **una ogni 2 secondi** a testa: se ne mandi un'altra prima, parte appena scadono i 2 secondi. Il game master può silenziarle tutte col tasto **🔊 Emote** in alto.
+
+**⭐ Emote speciale**: in cima al vassoio c'è quella della tua skin. Sulla TV il personaggio entra in grande con il suo suono e una pioggia di emoji.
+Ogni skin ne ha una (per ora assegnata a sorte); per sceglierla scrivi in `personaggi/regolazioni.json`, per esempio:
+```json
+{ "marco__re": { "skin": "Il Re", "speciale": "corona" } }
+```
+Pronte: `corona`, `magia`, `cuori`, `razzo`, `disco`, `kaboom`, `fantasma`, `ninja`, `soldi`, `pizza`. Oppure su misura:
+`"speciale": { "nome": "Inchino reale", "emoji": "👑", "suono": "fanfara", "anim": "gloria", "pioggia": "✨" }` (suoni e animazioni disponibili sono elencati in `js/emote.js`).
 
 ## Struttura
 

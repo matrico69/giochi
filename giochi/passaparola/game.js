@@ -38,7 +38,7 @@ export default {
     css();
     document.body.classList.add('pp-on');
     const cfg = await ctx.loadJSON('domande.json');
-    const TEMPO = cfg.tempo || 150, PUNTI = cfg.puntiGiusta || 100, BONUS = cfg.bonusPerfetto || 500, VITTORIA = cfg.bonusVittoria || 300;
+    const TEMPO = cfg.tempo || 150, PUNTI = cfg.puntiGiusta ?? 1, BONUS = cfg.bonusPerfetto ?? 0, VITTORIA = cfg.bonusVittoria ?? 0;
     const CAT = cfg.categorie || { Generale: { emoji: '🎲', lettere: cfg.lettere } };
     const NOMI_CAT = Object.keys(CAT);
     const LETTERE = ALFABETO.filter(l => NOMI_CAT.some(c => CAT[c].lettere[l]?.length));
@@ -265,7 +265,7 @@ export default {
       if (motivo !== 'tempo') e.rem = ctx.timer.remaining;
       ctx.timer.stop();
       e.done = true;
-      if (e.giuste === LETTERE.length) { ctx.addPoints(e.p.id, BONUS); ctx.medaglia(e.p.id, { emoji: '⭐', nome: 'Ruota perfetta' }); ctx.confetti(); }
+      if (e.giuste === LETTERE.length) { if (BONUS) ctx.addPoints(e.p.id, BONUS); ctx.medaglia(e.p.id, { emoji: '⭐', nome: 'Ruota perfetta' }); ctx.confetti(); }
       const altri = match.g.slice(match.a + 1);
       if (!altri.length) return fineSfida(motivo);
       // tra un turno e l'altro (1 contro 1)
@@ -294,7 +294,7 @@ export default {
       if (g.length === 2) {
         const [a, b] = g;
         vince = a.giuste !== b.giuste ? (a.giuste > b.giuste ? a : b) : a.sbagliate !== b.sbagliate ? (a.sbagliate < b.sbagliate ? a : b) : a.rem !== b.rem ? (a.rem > b.rem ? a : b) : null;
-        if (vince) { ctx.addPoints(vince.p.id, VITTORIA); ctx.emote(vince.p.id, 'esulta', 4000); }
+        if (vince) { if (VITTORIA) ctx.addPoints(vince.p.id, VITTORIA); ctx.emote(vince.p.id, 'esulta', 4000); }
       }
       storico.push({ g: g.map(e => ({ pid: e.p.id, giuste: e.giuste, sbagliate: e.sbagliate })), vince: vince?.p.id });
       sfx.fanfare(); ctx.confetti({ count: 120 });
@@ -302,7 +302,7 @@ export default {
       ctx.stage.querySelector('.pp-final')?.remove();
       ctx.stage.querySelector('.pp-main').insertAdjacentHTML('beforeend', `<div class="pp-final card">
         <div class="pp-tag">${g.length === 2 ? (vince ? '🏆 Vince la sfida' : '🤝 Pareggio perfetto!') : motivo === 'tempo' ? '⏰ Tempo finito' : '🏁 Ruota finita'}</div>
-        ${vince ? `<div class="pp-win">${renderBust(vince.p.avatar, { size: 90, emote: 'esulta' })}<b>${esc(vince.p.name)}</b><span>+${VITTORIA} bonus</span></div>`
+        ${vince ? `<div class="pp-win">${renderBust(vince.p.avatar, { size: 90, emote: 'esulta' })}<b>${esc(vince.p.name)}</b>${VITTORIA ? `<span>+${VITTORIA} bonus</span>` : ''}</div>`
           : g.length === 1 ? `<div class="pp-win">${renderBust(g[0].p.avatar, { size: 90, emote: 'esulta' })}<b>${esc(g[0].p.name)}</b></div>` : ''}
         <div class="pp-res">${g.map(e => `<div><span class="n">${esc(e.p.name)}</span><b>${e.giuste}</b><span>giuste · ${e.sbagliate} errori</span></div>`).join('')}</div>
         <p class="pp-wait">Dal game master: 🔁 Nuova partita oppure 🏁 Fine gioco</p>

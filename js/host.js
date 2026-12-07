@@ -8,7 +8,7 @@ import { renderAvatar, renderBust, COLORI, lighter } from './avatar.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
-import { ATTESA_EMOTE, trovaEmote } from './emote.js';
+import { ATTESA_EMOTE, trovaEmote, specialeDi } from './emote.js';
 
 const MAX_GIOCATORI = 12;
 
@@ -23,7 +23,8 @@ const S = {
   paused: false,
   overlay: null,        // tipo di overlay aperto
   nextWaiters: [],      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
-  emoteMute: false,     // il game master ha silenziato le emote
+  emoteMute: false,
+  torneo: null,         // modalità torneo: { totali: {pid: punti}, partite: [{ nome, icona, punti: {pid: n}, vince }] }     // il game master ha silenziato le emote
   gmPin: sessionStorage.getItem('caciara-pin') || String(1000 + Math.floor(Math.random() * 9000)),
 };
 sessionStorage.setItem('caciara-pin', S.gmPin);
@@ -44,11 +45,13 @@ addEventListener('resize', fit); fit();
 function save() {
   const arr = [...S.players.values()].map(({ id, name, avatar, score, local }) => ({ id, name, avatar, score, local }));
   sessionStorage.setItem('caciara-players', JSON.stringify(arr));
+  sessionStorage.setItem('caciara-torneo', JSON.stringify(S.torneo));
 }
 function restore() {
   try {
     for (const p of JSON.parse(sessionStorage.getItem('caciara-players') || '[]'))
       S.players.set(p.id, { ...p, connected: !!p.local, peer: null });
+    S.torneo = JSON.parse(sessionStorage.getItem('caciara-torneo') || 'null');
   } catch (e) {}
 }
 
@@ -292,6 +295,7 @@ function renderPlayers(newId) {
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
       <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
       <div class="nm">${esc(p.name)}</div>
+      ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
     </div>`);
     d.onclick = e => playerMenu(p, d);
@@ -327,7 +331,69 @@ function canStart() {
   const n = playersList().filter(p => g.collegamento ? !p.local : true).length;
   return n >= (g.minGiocatori || 1);
 }
-function updateStart() { const b = $('#b-start'); if (b) b.disabled = !canStart(); }
+function updateStart() {
+  const b = $('#b-start'); if (b) b.disabled = !canStart();
+  const t = $('#b-torneo');
+  if (t) { t.textContent = S.torneo ? `🏆 Torneo · ${S.torneo.partite.length} ${S.torneo.partite.length === 1 ? 'partita' : 'partite'}` : '🏆 Torneo: no'; t.classList.toggle('giallo', !!S.torneo); t.classList.toggle('panna', !S.torneo); }
+}
+
+// ------------------------------------------------------------
+//  MODALITÀ TORNEO
+//  Ogni partita ha la sua classifica (si riparte da 0). In torneo, a fine
+//  partita la posizione dà punti torneo: 1° 10, 2° 8, 3° 6, 4° 5, 5° 4,
+//  6° 3, 7° 2, dall'8° in giù 1; chi ha fatto 0 punti non prende niente.
+//  Lo chiude il game master, con la classifica finale e il podio.
+// ------------------------------------------------------------
+const PUNTI_POSIZIONE = [10, 8, 6, 5, 4, 3, 2, 1];
+function iniziaTorneo() {
+  if (S.torneo || S.screen === 'game') return;
+  S.torneo = { totali: {}, partite: [] };
+  save(); renderPlayers(); gmSync(); sfx.fanfare();
+  toast('🏆 Modalità torneo attiva: si sommano le partite!');
+}
+function classificaTorneo() {
+  const t = S.torneo; if (!t) return [];
+  return playersList().map(p => ({ p, punti: t.totali[p.id] || 0, vinte: t.partite.filter(g => g.vince?.includes(p.id)).length })).sort((a, b) => b.punti - a.punti || b.vinte - a.vinte);
+}
+async function torneoDopoPartita(meta) {
+  const t = S.torneo;
+  const lista = playersList().filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+  const punti = {};
+  let pos = 0;
+  lista.forEach((p, i) => { if (i === 0 || p.score < lista[i - 1].score) pos = i; punti[p.id] = PUNTI_POSIZIONE[pos] ?? 1; });
+  for (const [pid, n] of Object.entries(punti)) t.totali[pid] = (t.totali[pid] || 0) + n;
+  t.partite.push({ nome: meta.nome, icona: meta.icona, punti, vince: lista.filter(p => p.score === lista[0]?.score).map(p => p.id) });
+  save(); gmSync();
+  await showTorneo({ titolo: `Torneo · dopo ${meta.icona} ${meta.nome}`, nuovi: punti });
+}
+async function showTorneo({ titolo = 'Classifica del torneo', nuovi = null } = {}) {
+  if (!S.torneo) return;
+  const rows = classificaTorneo(), max = Math.max(1, ...rows.map(r => r.punti));
+  openOverlay('scores', `<div class="board card torneo">
+    <h2>🏆 ${esc(titolo)}</h2>
+    <p class="tsub">${S.torneo.partite.length ? S.torneo.partite.map(g => g.icona).join(' ') + ` · ${S.torneo.partite.length} ${S.torneo.partite.length === 1 ? 'partita' : 'partite'}` : 'Nessuna partita ancora'}</p>
+    <div class="rows">${rows.map((r, i) => `<div class="brow" style="animation-delay:${i * .07}s;--pc:${COLORI[r.p.avatar?.colore] || '#B98BFF'}">
+      <div class="pos">${i + 1}</div>${renderBust(r.p.avatar, { size: 70 })}<div class="nm">${esc(r.p.name)}${r.vinte ? ` <small>🥇×${r.vinte}</small>` : ''}</div>
+      <div class="bar"><i data-w="${(r.punti / max) * 100}"></i></div><div class="pt">${r.punti}</div>${nuovi ? `<div class="gain">${nuovi[r.p.id] ? '+' + nuovi[r.p.id] : ''}</div>` : ''}</div>`).join('')}</div>
+    <div class="press-next">Avanti: <b>SPAZIO</b> o dal game master</div>
+  </div>`);
+  setTimeout(() => $$('.board .bar i').forEach(i => i.style.width = i.dataset.w + '%'), 300);
+  sfx.whoosh();
+  for (const [i, r] of rows.entries()) sendScreen(r.p.id, { t: 'screen', view: 'wait', data: { title: `${i + 1}° nel torneo`, text: `${r.punti} punti torneo${nuovi?.[r.p.id] ? ` (+${nuovi[r.p.id]})` : ''}`, emoji: '🏆' } });
+  await waitNext();
+  closeOverlay();
+  if (S.screen === 'lobby') for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' });
+}
+async function chiudiTorneo() {
+  if (!S.torneo || S.screen === 'game') return;
+  const rows = classificaTorneo();
+  S.medaglie = new Map();
+  for (const r of rows) if (r.vinte) S.medaglie.set(r.p.id, [{ emoji: '🥇', nome: `${r.vinte} ${r.vinte === 1 ? 'partita vinta' : 'partite vinte'}` }]);
+  await intermezzo('classifica', { titolo: 'Chi vince il torneo?' });
+  await podium({ righe: rows, titolo: !rows[0] ? 'Fine torneo' : rows[1] && rows[1].punti === rows[0].punti && rows[1].vinte === rows[0].vinte ? 'Pareggio in testa!' : `${rows[0].p.name} vince il torneo!`, unita: 'punti torneo' });
+  S.torneo = null; S.medaglie = new Map();
+  save(); lobby(); gmSync();
+}
 
 function selectGame(id) {
   if (S.selected === id) return;
@@ -512,7 +578,7 @@ function emote(pid, em, ms = 2600) {
 // una ogni ATTESA_EMOTE ms per giocatore: se arriva prima, parte appena scade (tiene solo l'ultima)
 const emoteUltima = new Map(), emoteCoda = new Map();
 function riceviEmote(p, id) {
-  const em = trovaEmote(id);
+  const em = id === 'speciale' ? specialeDi(p.avatar) : trovaEmote(id);
   if (!em || S.emoteMute) return;
   const now = Date.now(), wait = (emoteUltima.get(p.id) || 0) + ATTESA_EMOTE - now;
   if (wait <= 0 && !emoteCoda.has(p.id)) return mostraEmote(p, em);
@@ -525,7 +591,8 @@ function riceviEmote(p, id) {
 }
 function mostraEmote(p, em) {
   emoteUltima.set(p.id, Date.now());
-  sfx.emote(em.id);
+  if (em.id === 'speciale') { sfx.speciale(em.suono); mostraSpeciale(p, em); }
+  else sfx.emote(em.id);
   const anim = em.av || em.id;
   if (S.screen === 'game') {
     emote(p.id, anim, 2200);
@@ -538,6 +605,19 @@ function mostraEmote(p, em) {
     clearTimeout(bub._t); bub._t = setTimeout(() => { if (bub.isConnected) bub.innerHTML = renderBust(p.avatar, { size: 84 }); }, 2200);
     emojiVolante(pl, em.emoji);
   }
+}
+// emote speciale: il personaggio entra in grande sulla TV, con pioggia di emoji
+function mostraSpeciale(p, em) {
+  $$('.sp-show').forEach(x => x.remove());
+  const pioggia = Array.from({ length: 16 }, (_, i) => `<i style="left:${4 + Math.random() * 92}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;font-size:${40 + Math.random() * 40}px">${em.pioggia}</i>`).join('');
+  const box = el(`<div class="sp-show sp-${em.anim}">
+    <div class="sp-raggi"></div><div class="sp-pioggia">${pioggia}</div>
+    <div class="sp-pg">${renderAvatar(p.avatar, { size: 380, emote: 'esulta' })}</div>
+    <div class="sp-nome"><span class="e">${em.emoji}</span><b>${esc(em.nome)}</b><small>${esc(p.name)}</small></div>
+  </div>`);
+  $('#app').appendChild(box);
+  setTimeout(() => box.classList.add('out'), 2900);
+  setTimeout(() => box.remove(), 3300);
 }
 function emojiVolante(box, emoji) {
   if (!box) return;
@@ -607,17 +687,19 @@ function showScores({ title = 'Classifica', wait = true } = {}) {
   return waitNext().then(() => { if (S.overlay === 'scores') closeOverlay(); gmSync(); });
 }
 
-async function podium() {
-  const list = playersList().sort((a, b) => b.score - a.score);
+async function podium({ righe = null, titolo = null, unita = 'punti' } = {}) {
+  // righe: [{ p, punti }] già in ordine (torneo); se manca, la partita appena finita
+  const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
+  const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${p.score} punti</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${unita}</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
-  openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">Vince ${esc(a?.name || '…')}!</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}</div>`);
+  openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">${esc(titolo || `Vince ${a?.name || '…'}!`)}</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}</div>`);
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
   const myMed = p => (S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  ');
-  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${p.score} punti · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${p.score} punti`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${p.score} punti`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
+  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${pt.get(p)} ${unita} · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${pt.get(p)} ${unita}`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${pt.get(p)} ${unita}`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
   await waitNext();
   closeOverlay();
 }
@@ -664,6 +746,9 @@ async function startGame(id) {
   $('#scorebar').innerHTML = '';
   S.current = { meta, handlers: {}, controls: [], info: '', question: null };
   S.medaglie = new Map();
+  // punteggio della singola partita: si riparte da zero
+  for (const p of S.players.values()) { p.score = 0; sendYou(p); }
+  save();
   S.paused = false;
   renderScorebar();
 
@@ -737,6 +822,7 @@ function makeCtx(meta) {
       if (!alive()) return;
       timer.stop();
       if (podio) await podium();
+      if (S.torneo && alive()) await torneoDopoPartita(meta);
       lobby();
     },
     get alive() { return alive(); },
@@ -767,6 +853,11 @@ function handleGM(m) {
     case 'pause': setPaused(!S.paused); break;
     case 'lobby': lobby(); break;
     case 'select': selectGame(m.id); break;
+    case 'torneo':
+      if (m.azione === 'inizia') iniziaTorneo();
+      else if (m.azione === 'classifica' && S.screen !== 'game' && !S.overlay) showTorneo();
+      else if (m.azione === 'chiudi' && !S.overlay) chiudiTorneo();
+      break;
     case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
@@ -794,6 +885,7 @@ function gmSync(now) {
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
       emoteMute: S.emoteMute,
+      torneo: S.torneo ? { partite: S.torneo.partite.map(g => g.icona + ' ' + g.nome), classifica: classificaTorneo().map(r => ({ id: r.p.id, name: r.p.name, punti: r.punti })) } : null,
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
   };
@@ -815,6 +907,8 @@ addEventListener('keydown', e => {
     e.preventDefault();
     moveSelection(k === 'arrowleft' ? -1 : k === 'arrowright' ? 1 : 0, k === 'arrowup' ? -1 : k === 'arrowdown' ? 1 : 0);
   }
+  // in lobby: classifica del torneo / podio finale aperti → Avanti
+  else if (S.screen === 'lobby' && S.nextWaiters.length && (k === ' ' || k === 'enter')) { e.preventDefault(); next(); }
   else if (S.screen === 'lobby' && k === 'enter' && !S.overlay && canStart()) startGame(S.selected);
   else if (k === 'escape') {
     if (S.overlay && S.overlay !== 'pause' && S.overlay !== 'scores' && S.overlay !== 'podium') closeOverlay();
@@ -833,6 +927,7 @@ addEventListener('keydown', e => {
 // ------------------------------------------------------------
 $('#b-gm').onclick = gmPanel;
 $('#b-add').onclick = addLocalPlayer;
+$('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;
 $('#b-mute').textContent = audio.muted ? '🔇' : '🔊';

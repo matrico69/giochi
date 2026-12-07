@@ -69,3 +69,13 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .em-b small { font-size: .85em; font-weight: 800; }
 .em-b:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6; }
 .em-b.hit span { animation: pop-in .35s cubic-bezier(.2,1.6,.4,1); }
+
+.em-sp { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 16px; margin-bottom: 12px; border-radius: 22px; text-align: left;
+  background: linear-gradient(120deg, #FFD25C, #FF8FB8 60%, #B98BFF); color: #fff; box-shadow: 0 5px 0 #C8557F; }
+.em-sp .e { font-size: 44px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+.em-sp .t { display: flex; flex-direction: column; }
+.em-sp small { font-size: .8em; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
+.em-sp b { font-family: var(--font-title); font-size: 1.35em; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.em-sp:active { transform: translateY(4px); box-shadow: 0 1px 0 #C8557F; }
+.em-sp.hit .e { animation: pop-in .4s cubic-bezier(.2,1.6,.4,1); }
+.em-grid.off ~ *, .em-sheet:has(.em-grid.off) .em-sp { opacity: .4; }

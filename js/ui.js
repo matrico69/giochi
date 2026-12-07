@@ -120,7 +120,32 @@ const SUONI_EMOTE = {
   scorreggia: () => prrr(),
   saluta: () => { tone(880, { dur: .12, type: 'sine', vol: .14 }); tone(1175, { dur: .2, type: 'sine', vol: .14, when: .1 }); },
 };
+// theremin: nota con vibrato (fantasma)
+function vibrato(freq, { dur = 1, vol = .15, when = 0, slide = 1, rate = 6, depth = 18, type = 'sine' } = {}) {
+  if (muted) return;
+  audio.unlock();
+  const t = actx.currentTime + when;
+  const o = actx.createOscillator(), l = actx.createOscillator(), lg = actx.createGain(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
+  l.frequency.value = rate; lg.gain.value = depth; l.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .15); g.gain.setValueAtTime(vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(actx.destination); o.start(t); l.start(t); o.stop(t + dur + .05); l.stop(t + dur + .05);
+}
+// suoni delle emote speciali (più lunghi e "da protagonista")
+const SUONI_SPECIALI = {
+  fanfara: () => { [[523, 0], [523, .12], [523, .24], [659, .36], [784, .6], [659, .78], [784, .9], [1047, 1.02]].forEach(([f, w]) => { tone(f, { dur: .2, type: 'square', vol: .07, when: w }); tone(f, { dur: .22, type: 'triangle', vol: .15, when: w }); }); noise({ dur: .8, vol: .05, when: 1, freq: 7000, type: 'highpass' }); },
+  magia: () => { for (let i = 0; i < 14; i++) tone(660 * Math.pow(2, i / 7), { dur: .25, type: 'sine', vol: .1, when: i * .05 }); tone(1760, { dur: .9, type: 'triangle', vol: .08, when: .75 }); },
+  cuore: () => { [0, .5].forEach(w => { tone(90, { dur: .14, type: 'sine', vol: .45, when: w }); tone(80, { dur: .16, type: 'sine', vol: .4, when: w + .17 }); }); [1047, 1319, 1568].forEach((f, i) => tone(f, { dur: .4, type: 'sine', vol: .08, when: 1 + i * .08 })); },
+  razzo: () => { noise({ dur: 1.4, vol: .2, freq: 200, slide: 12, q: .7 }); tone(120, { dur: 1.4, type: 'sawtooth', vol: .06, slide: 8 }); tone(1568, { dur: .5, type: 'triangle', vol: .1, when: 1.3 }); },
+  disco: () => { [0, .25, .5, .75, 1, 1.25].forEach((w, i) => { tone([110, 110, 165, 147, 110, 196][i], { dur: .2, type: 'square', vol: .12, when: w }); noise({ dur: .05, vol: .08, when: w + .125, freq: 8000, type: 'highpass' }); }); [659, 784, 880].forEach((f, i) => tone(f, { dur: .25, type: 'triangle', vol: .08, when: .5 + i * .25 })); },
+  boom: () => { noise({ dur: 1.6, vol: .45, freq: 900, slide: .08, type: 'lowpass', q: .5 }); tone(70, { dur: 1.2, type: 'sine', vol: .4, slide: .4 }); },
+  fantasma: () => { vibrato(500, { dur: 1.1, slide: .6, vol: .14 }); vibrato(350, { dur: 1, slide: 1.6, vol: .12, when: 1 }); },
+  ninja: () => { noise({ dur: .18, vol: .25, freq: 3000, slide: .3, q: .8 }); noise({ dur: .18, vol: .25, when: .3, freq: 3000, slide: .3, q: .8 }); tone(196, { dur: 1.3, type: 'sine', vol: .2, when: .6 }); tone(294, { dur: 1.2, type: 'sine', vol: .08, when: .6 }); },
+  cassa: () => { noise({ dur: .12, vol: .15, freq: 2500 }); [2637, 3136].forEach((f, i) => tone(f, { dur: .5, type: 'sine', vol: .12, when: .12 + i * .09 })); for (let i = 0; i < 8; i++) tone(2000 + Math.random() * 2000, { dur: .08, type: 'triangle', vol: .05, when: .5 + i * .08 }); },
+  mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
+};
 export const sfx = {
+  speciale: nome => (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)(),
   emote: id => (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)(),
   click: () => tone(660, { dur: .06, type: 'triangle', vol: .12 }),
   pop: () => tone(520, { dur: .14, type: 'sine', slide: 2.2, vol: .2 }),
