@@ -162,3 +162,23 @@ input { font: inherit; }
 .cr-opt:active { transform: scale(.94); }
 .cr-opt.on { border-color: var(--lilla); background: #F6F0FF; color: var(--ink); }
 .cr-swatch { width: 46px; height: 46px; border-radius: 50%; display: block; box-shadow: inset 0 -5px 0 rgba(0,0,0,.12), inset 0 4px 0 rgba(255,255,255,.4); margin: 6px 0; }
+
+/* ---------- emote dei mostrini ---------- */
+.avatar.em-esulta .av-body   { animation: em-jump .6s cubic-bezier(.3,0,.4,1) infinite; }
+.avatar.em-balla .av-body    { animation: em-sway .45s ease-in-out infinite alternate; }
+.avatar.em-ride .av-body     { animation: em-laugh .22s ease-in-out infinite alternate; }
+.avatar.em-saluta .av-body   { animation: em-wave .35s ease-in-out infinite alternate; }
+.avatar.em-triste .av-body   { animation: em-sad 2.4s ease-in-out infinite; }
+.avatar.em-arrabbiato .av-body { animation: em-shake .1s linear infinite alternate; }
+.avatar.em-arrabbiato { filter: drop-shadow(0 0 10px rgba(255,80,80,.55)); }
+.avatar.em-sorpreso .av-body { animation: em-pop 1.4s ease-out infinite; }
+.avatar.em-corre .av-body    { animation: em-run .26s ease-in-out infinite alternate; }
+@keyframes em-jump { 0%,100% { transform: translateY(0) scale(1.08,.92); } 15% { transform: translateY(0) scale(.94,1.06); } 50% { transform: translateY(-16px) scale(1,1); } 85% { transform: translateY(0); } }
+@keyframes em-sway { from { transform: rotate(-10deg) translateX(-3px); } to { transform: rotate(10deg) translateX(3px); } }
+@keyframes em-laugh { from { transform: translateY(0) scale(1,1); } to { transform: translateY(-3px) scale(1.03,.97); } }
+@keyframes em-wave { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes em-sad { 0%,100% { transform: translateY(3px) scale(1.02,.93); } 50% { transform: translateY(5px) scale(1.03,.9); } }
+@keyframes em-shake { from { transform: translateX(-2.5px) rotate(-2deg); } to { transform: translateX(2.5px) rotate(2deg); } }
+@keyframes em-pop { 0% { transform: scale(1); } 10% { transform: translateY(-12px) scale(.92,1.12); } 25%,100% { transform: translateY(0) scale(1); } }
+@keyframes em-run { from { transform: translateY(0) rotate(6deg); } to { transform: translateY(-7px) rotate(10deg); } }
+.avatar.bust .av-body { transform-origin: 60px 70px; }

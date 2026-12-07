@@ -2,7 +2,7 @@
 //  gm.js — pannello del game master (iPad)
 // ============================================================
 import { joinRoom } from './net.js';
-import { renderAvatar } from './avatar.js';
+import { renderBust } from './avatar.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast } from './ui.js';
 
 const params = new URLSearchParams(location.search);
@@ -128,7 +128,7 @@ function drawPlayers() {
     <div class="plist">${list.length ? list.map((p, i) => `
       <div class="prow ${p.connected ? '' : 'off'}">
         <span class="pos">${i + 1}</span>
-        ${renderAvatar(p.avatar, { size: 52, animato: false })}
+        ${renderBust(p.avatar, { size: 52, animato: false })}
         <span class="nm">${esc(p.name)}${p.local ? ' 📺' : ''}${p.connected ? '' : ' <small>offline</small>'}</span>
         <button class="sc" data-set="${p.id}">${p.score}</button>
         <button class="pm minus" data-p="${p.id}" data-d="-1">−${step}</button>

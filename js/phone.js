@@ -2,7 +2,7 @@
 //  phone.js — il telefono del giocatore (controller)
 // ============================================================
 import { joinRoom, randomId, isLocal } from './net.js';
-import { renderAvatar } from './avatar.js';
+import { renderAvatar, renderBust } from './avatar.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast } from './ui.js';
 import { mountCreator } from './creator.js';
 
@@ -114,7 +114,7 @@ function onMessage(m) {
 
 function drawHeader() {
   if (!me) return;
-  $('#me-av').innerHTML = renderAvatar(me.avatar, { size: 44 });
+  $('#me-av').innerHTML = renderBust(me.avatar, { size: 44 });
   $('#me-name').textContent = me.name;
   const s = $('#me-score');
   if (s.textContent !== String(me.score)) { s.textContent = me.score; s.classList.remove('pop-in'); void s.offsetWidth; s.classList.add('pop-in'); }
@@ -125,7 +125,7 @@ async function render(m) {
   view.className = 'v-' + m.view;
   if (m.view === 'lobby') {
     view.innerHTML = `<div class="lobby-p">
-      <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210 })}</div>
+      <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
       <button class="btn panna" id="b-edit">✏️ Modifica mostrino</button>
@@ -135,7 +135,7 @@ async function render(m) {
     const d = m.data || {};
     view.innerHTML = `<div class="wait-p">
       ${d.emoji ? `<div class="emo">${d.emoji}</div>` : ''}
-      <div class="big-av">${renderAvatar(me?.avatar, { size: 170, umore: d.mood })}</div>
+      <div class="big-av">${renderAvatar(me?.avatar, { size: 170, emote: d.mood === 'felice' ? 'esulta' : d.mood === 'triste' ? 'triste' : undefined })}</div>
       ${d.title ? `<h1>${esc(d.title)}</h1>` : ''}
       ${d.text ? `<p>${esc(d.text)}</p>` : ''}
     </div>`;

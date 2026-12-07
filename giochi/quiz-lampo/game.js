@@ -99,10 +99,11 @@ export default {
         const ans = answers.get(p.id);
         if (ans && ans.a === q.corretta) {
           const pts = Math.round(1000 - 500 * Math.min(1, ans.t / (tempo * 1000)));
-          ctx.addPoints(p.id, pts); anyRight = true;
+          ctx.addPoints(p.id, pts); anyRight = true; ctx.emote(p.id, 'esulta');
           ctx.sendTo(p.id, 'result', { ok: true, pts, giusta: q.risposte[q.corretta] });
         } else {
           ctx.sendTo(p.id, 'result', { ok: false, giusta: q.risposte[q.corretta], nessuna: !ans });
+          ctx.emote(p.id, ans ? 'triste' : 'sorpreso');
         }
       }
       anyRight ? sfx.correct() : sfx.wrong();
@@ -113,18 +114,22 @@ export default {
     }
 
     async function run() {
+      await ctx.intermezzo('via');
       for (let i = 0; i < domande.length; i++) {
+        if (!ctx.alive) return;
+        if (i > 0) await ctx.intermezzo('round', i === domande.length - 1 ? { titolo: 'Ultima domanda!', durata: 2200 } : { titolo: `Domanda ${i + 1}`, durata: 1500 });
         if (!ctx.alive) return;
         await ask(i);
         if (!ctx.alive) return;
         if (!skipped) await ctx.waitNext();
         if (!ctx.alive) return;
         const last = i === domande.length - 1;
-        if (!last && (i + 1) % ogni === 0) { ctx.phoneWait(null, { title: 'Classifica!', text: 'Guarda la TV 🏆', emoji: '📊' }); await ctx.showScores({ title: 'Classifica' }); }
+        if (!last && (i + 1) % ogni === 0) { ctx.phoneWait(null, { title: 'Classifica!', text: 'Guarda la TV 🏆', emoji: '📊' }); await ctx.intermezzo('classifica'); await ctx.showScores({ title: 'Classifica' }); }
       }
       if (!ctx.alive) return;
       ctx.phoneWait(null, { title: 'Fine!', text: 'Ecco i risultati…', emoji: '🏁' });
       ctx.setControls([]); ctx.setQuestion(null);
+      await ctx.intermezzo('classifica', { titolo: 'E il vincitore è…' });
       await ctx.showScores({ title: 'Classifica finale' });
       ctx.end();
     }
@@ -173,7 +178,7 @@ export default {
     } else if (view === 'result') {
       api.vibrate(data.ok ? [30, 40, 30] : 200);
       root.innerHTML = `<div class="qp-msg ${data.ok ? 'ok' : 'ko'}">
-        <div class="qp-av">${api.renderAvatar(api.me.avatar, { size: 150, umore: data.ok ? 'felice' : 'triste' })}</div>
+        <div class="qp-av">${api.renderAvatar(api.me.avatar, { size: 150, emote: data.ok ? 'esulta' : 'triste' })}</div>
         <h2>${data.ok ? 'Giusto!' : data.nessuna ? 'Tempo scaduto!' : 'Sbagliato!'}</h2>
         ${data.ok ? `<div class="qp-pts">+${data.pts}</div>` : `<p>Era: <b>${api.esc(data.giusta)}</b></p>`}
       </div>`;

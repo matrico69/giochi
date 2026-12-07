@@ -83,8 +83,8 @@
 .pb-head .btn { font-size: 16px; padding: .5em 1em; margin-left: 6px; }
 .players-row { display: flex; gap: 10px; align-items: flex-start; padding-right: 250px; }
 .pl { width: 88px; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; cursor: pointer; }
-.pl .bub { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--pc, #ffffff22); box-shadow: inset 0 -6px 0 rgba(0,0,0,.12); }
-.pl .bub .avatar { width: 90px; height: 90px; margin-top: -8px; }
+.pl .bub { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+.pl .bub .avatar { width: 84px; height: 84px; }
 .pl .nm { font-size: 16px; max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl.new { animation: pop-in .6s cubic-bezier(.2,1.4,.4,1) both; }
 .pl.off { opacity: .4; filter: grayscale(.8); }
@@ -97,7 +97,8 @@
 #stage { position: absolute; inset: 0 0 130px 0; }
 #scorebar { position: absolute; left: 40px; right: 40px; bottom: 22px; height: 96px; display: flex; gap: 12px; justify-content: center; align-items: flex-end; }
 .sb { display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.1); position: relative; transition: transform .3s; }
-.sb .avatar { width: 66px; height: 66px; }
+.sb .av { display: block; width: 62px; height: 62px; }
+.sb .avatar { width: 62px; height: 62px; display: block; }
 .sb .n { font-size: 15px; opacity: .75; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb .s { font-family: var(--font-title); font-size: 24px; line-height: 1; }
 .sb .col { display: flex; flex-direction: column; }
@@ -173,3 +174,33 @@
 
 .popover { position: absolute; z-index: 60; padding: 10px; display: flex; gap: 8px; animation: pop-in .3s cubic-bezier(.2,1.4,.4,1) both; }
 .popover .btn { font-size: 15px; padding: .5em .9em; }
+
+/* ---------- intermezzi ---------- */
+.inter { position: absolute; inset: 0; z-index: 45; overflow: hidden; pointer-events: none; }
+.inter.out { opacity: 0; transition: opacity .35s; }
+/* 3-2-1 via */
+.inter-via { background: radial-gradient(circle at 50% 45%, rgba(40,20,90,.85), rgba(10,6,30,.96)); animation: fade-in .3s both; }
+.iv-num, .iv-go { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--font-title); font-weight: 700; opacity: 0; }
+.iv-num { font-size: 300px; line-height: 1; color: #fff; text-shadow: 0 10px 0 #5B1F45, 0 30px 60px rgba(0,0,0,.5); animation: iv-pop .75s cubic-bezier(.2,1.4,.4,1) both; }
+.iv-go { top: 270px; font-size: 220px; line-height: 1; background: linear-gradient(180deg,#FFE38A,#FFB347 55%,#FF7A6B); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 8px 0 #B8433F) drop-shadow(0 16px 0 #5B1F45); animation: iv-go .9s cubic-bezier(.2,1.4,.4,1) 2.25s both; }
+@keyframes iv-pop { 0% { opacity: 0; transform: scale(2.2); } 25% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: scale(.95); } 100% { opacity: 0; transform: scale(.6); } }
+@keyframes iv-go { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }
+.iv-crew { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; gap: 10px; }
+.iv-crew > div { animation: slide-up .5s cubic-bezier(.2,1,.3,1) both; }
+/* round: fascia che passa + mostrini che corrono */
+.inter-round { background: rgba(10,6,30,.55); animation: fade-in .25s both; }
+.ir-band { position: absolute; left: -10%; right: -10%; top: 300px; height: 220px; transform: skewY(-4deg);
+  background: linear-gradient(90deg, #FF7A6B, #FFB347 30%, #B98BFF 70%, #63B8FF); box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; animation: ir-band var(--dur) cubic-bezier(.7,0,.3,1) both; }
+.ir-title { font-family: var(--font-title); font-weight: 700; font-size: 110px; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.18); transform: skewY(4deg); white-space: nowrap; }
+.ir-sub { font-size: 30px; font-weight: 800; color: rgba(255,255,255,.9); transform: skewY(4deg); }
+@keyframes ir-band { 0% { transform: translateX(-110%) skewY(-4deg); } 22%, 78% { transform: translateX(0) skewY(-4deg); } 100% { transform: translateX(110%) skewY(-4deg); } }
+.ir-run { position: absolute; left: 0; right: 0; bottom: 120px; height: 160px; }
+.ir-run > div { position: absolute; left: -140px; animation: ir-run var(--dur) linear both; }
+@keyframes ir-run { from { transform: translateX(0); } to { transform: translateX(1900px); } }
+/* classifica: rullo di tamburi */
+.inter-cl { background: radial-gradient(circle at 50% 40%, rgba(60,30,120,.75), rgba(8,4,24,.92)); animation: fade-in .3s both; }
+.ic-title { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-family: var(--font-title); font-weight: 700; font-size: 96px; color: #FFE7C2; animation: shake .25s linear infinite; }
+.ic-crew { position: absolute; left: 0; right: 0; top: 460px; display: flex; justify-content: center; gap: 14px; }
+.ic-crew > div { animation: pop-in .5s cubic-bezier(.2,1.4,.4,1) both; }

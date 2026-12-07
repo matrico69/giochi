@@ -8,7 +8,7 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 - `play.html` + `js/phone.js`: controller telefono (tema chiaro panna). Identità in localStorage (`caciara-pid`, `caciara-profilo`), sessionStorage in modalità `?local=1`.
 - `gm.html` + `js/gm.js`: pannello iPad (punti, timer, comandi). Riceve `gm-state` dall'host, manda `{t:'gm', cmd}`.
 - `js/net.js`: PeerJS da CDN (id host = `caciara-v1-<CODICE>`), oppure BroadcastChannel con `?local=1`. Heartbeat ping/pong, riconnessione automatica.
-- `js/avatar.js`: mostriciattoli SVG originali `{specie, colore, occhi, bocca, accessorio}`; `renderAvatar(av, {size, animato, umore:'felice'|'triste'})`.
+- `js/avatar.js`: mostriciattoli SVG originali `{specie, colore, occhi, bocca, accessorio}`; `renderAvatar(av, {size, animato, umore, emote})` corpo intero, `renderBust(av, {size, emote})` mezzo busto nel cerchio. Emote: esulta, balla, ride, saluta, triste, arrabbiato, sorpreso, corre (CSS in theme.css). `js/umani.js` = bozza personaggi umani (scartata per ora, non usata).
 - `js/creator.js`: editor avatar. `js/ui.js`: toast, coriandoli, suoni sintetizzati (WebAudio), QR (qrcode-generator da CDN), wakeLock.
 - `css/theme.css`: variabili colore, font (Fredoka titoli, Nunito testo), `.btn` cicciotti, `.card`, animazioni.
 
@@ -18,7 +18,7 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 3. `game.js` esporta: `nome, icona, colore, descrizione, collegamento (bool: usa i telefoni), minGiocatori`,
    `async host(ctx)` → ritorna handler `{ onInput(player, data), onAction(id), onTimerEnd(), onPlayerJoin(p), onPause(bool), onKey(e), destroy() }`,
    `phone(view, data, api)` → disegna in `api.root`; `api.send(data)` manda input; `api.me`, `api.sfx`, `api.vibrate`, `api.renderAvatar`, `api.esc`.
-4. `ctx` (host): `stage, players({conTelefono}), player(id), addPoints(id,n), sendTo(id,view,data), sendAll(view,data,filter), phoneWait(id|null,{title,text,emoji,mood}), timer.start(sec,{onEnd}), waitNext(), setControls([{id,label,icon,style}]), setInfo(txt), setQuestion({numero,testo,risposte,corretta,nota,prossima}) (solo sull'iPad del GM), showScores({title}), markPlayers({id:bool}), loadJSON(file), end({podio}), alive, sfx, confetti, esc, renderAvatar`.
+4. `ctx` (host): `stage, players({conTelefono}), player(id), addPoints(id,n), sendTo(id,view,data), sendAll(view,data,filter), phoneWait(id|null,{title,text,emoji,mood}), timer.start(sec,{onEnd}), waitNext(), setControls([{id,label,icon,style}]), setInfo(txt), setQuestion({numero,testo,risposte,corretta,nota,prossima}) (solo sull'iPad del GM), showScores({title}), markPlayers({id:bool}), emote(id, emote, ms) (sulla barra punti), intermezzo('via'|'round'|'classifica', {titolo, sottotitolo, durata}) → Promise, loadJSON(file), end({podio}), alive, sfx, confetti, esc, renderAvatar`.
    - "Avanti" (spazio / iPad): risolve `waitNext()` se in attesa, altrimenti `onAction('next')`.
    - Il CSS del gioco va caricato dal gioco stesso (vedi `css()` in quiz-lampo).
    - Prefissi classi CSS per gioco (es. `.ql-` TV, `.qp-` telefono) per non pestare altri giochi.

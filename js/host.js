@@ -4,7 +4,7 @@
 //  e fa partire i giochi che stanno in /giochi
 // ============================================================
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
-import { renderAvatar, COLORI, lighter } from './avatar.js';
+import { renderAvatar, renderBust, COLORI, lighter } from './avatar.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
@@ -21,7 +21,7 @@ const S = {
   current: null,        // { meta, handlers, controls, info }
   paused: false,
   overlay: null,        // tipo di overlay aperto
-  nextWaiter: null,     // promessa in attesa di "avanti"
+  nextWaiters: [],      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
   gmPin: sessionStorage.getItem('caciara-pin') || String(1000 + Math.floor(Math.random() * 9000)),
 };
 sessionStorage.setItem('caciara-pin', S.gmPin);
@@ -133,8 +133,8 @@ function playerHello(peerId, msg) {
   else if (S.screen === 'game') sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: 'Si gioca!', text: 'Guarda la TV 📺', emoji: '👀' } });
   else sendScreen(p.id, { t: 'screen', view: 'lobby' });
 
-  if (isNew) { sfx.join(); toast(`${renderAvatar(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
-  else if (wasOff) toast(`${renderAvatar(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è tornato</span>`, 1800);
+  if (isNew) { sfx.join(); toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
+  else if (wasOff) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è tornato</span>`, 1800);
   renderPlayers(isNew ? p.id : null); renderScorebar(); save(); gmSync();
   if (S.current?.handlers?.onPlayerJoin) try { S.current.handlers.onPlayerJoin(p, isNew); } catch (e) { console.error(e); }
 }
@@ -238,7 +238,7 @@ function renderPlayers(newId) {
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const d = el(`<div class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderAvatar(p.avatar, { size: 96 })}</div>
+      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
       <div class="nm">${esc(p.name)}</div>
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
     </div>`);
@@ -396,7 +396,7 @@ function renderScorebar(marks = {}) {
   for (const p of list) {
     let e = existing.get(p.id);
     if (!e) {
-      e = el(`<div class="sb pop-in" data-id="${p.id}">${renderAvatar(p.avatar, { size: 58 })}<div class="col"><span class="n"></span><span class="s"></span></div></div>`);
+      e = el(`<div class="sb pop-in" data-id="${p.id}"><span class="av">${renderBust(p.avatar, { size: 62 })}</span><div class="col"><span class="n"></span><span class="s"></span></div></div>`);
       bar.appendChild(e);
     }
     e.querySelector('.n').textContent = p.name;
@@ -417,6 +417,55 @@ function countTo(node, target) {
   })(t0);
 }
 
+// ---------- emote sulla barra punti ----------
+const emoteTimers = new Map();
+function emote(pid, em, ms = 2600) {
+  const p = S.players.get(pid);
+  const box = $(`.sb[data-id="${pid}"] .av`);
+  if (!p || !box) return;
+  box.innerHTML = renderBust(p.avatar, { size: 62, emote: em });
+  clearTimeout(emoteTimers.get(pid));
+  emoteTimers.set(pid, setTimeout(() => { if (box.isConnected) box.innerHTML = renderBust(p.avatar, { size: 62 }); }, ms));
+}
+
+// ---------- intermezzi animati ----------
+function intermezzo(tipo = 'round', o = {}) {
+  const list = playersList().slice(0, 10);
+  const app = $('#app');
+  let html = '', dur = o.durata;
+  if (tipo === 'via') {
+    dur = dur || 3300;
+    html = `<div class="inter inter-via">
+      <div class="iv-num" style="animation-delay:0s">3</div><div class="iv-num" style="animation-delay:.75s">2</div><div class="iv-num" style="animation-delay:1.5s">1</div>
+      <div class="iv-go">${esc(o.titolo || 'VIA!')}</div>
+      <div class="iv-crew">${list.map((p, i) => `<div style="animation-delay:${i * .07}s">${renderAvatar(p.avatar, { size: 120, emote: 'esulta' })}</div>`).join('')}</div>
+    </div>`;
+    [0, 750, 1500].forEach(t => setTimeout(() => sfx.tock(), t));
+    setTimeout(() => sfx.fanfare(), 2250);
+  } else if (tipo === 'classifica') {
+    dur = dur || 2600;
+    html = `<div class="inter inter-cl">
+      <div class="ic-title">${esc(o.titolo || 'Rullo di tamburi…')}</div>
+      <div class="ic-crew">${list.map((p, i) => `<div style="animation-delay:${i * .05}s">${renderAvatar(p.avatar, { size: 110, emote: i % 2 ? 'sorpreso' : 'balla' })}</div>`).join('')}</div>
+    </div>`;
+    for (let t = 0; t < 1800; t += 90) setTimeout(() => sfx.tick(), t);
+  } else {
+    dur = dur || 1900;
+    html = `<div class="inter inter-round">
+      <div class="ir-band"><div class="ir-title">${esc(o.titolo || '')}</div>${o.sottotitolo ? `<div class="ir-sub">${esc(o.sottotitolo)}</div>` : ''}</div>
+      <div class="ir-run">${list.map((p, i) => `<div style="animation-delay:${i * .09}s;bottom:${(i % 3) * 22}px">${renderAvatar(p.avatar, { size: 92, emote: 'corre' })}</div>`).join('')}</div>
+    </div>`;
+    sfx.whoosh();
+  }
+  const node = el(html);
+  node.style.setProperty('--dur', dur + 'ms');
+  app.appendChild(node);
+  return new Promise(res => setTimeout(() => {
+    node.classList.add('out');
+    setTimeout(() => { node.remove(); res(); }, 350);
+  }, dur));
+}
+
 // ---------- classifica ----------
 function showScores({ title = 'Classifica', wait = true } = {}) {
   const list = playersList().sort((a, b) => b.score - a.score);
@@ -424,7 +473,7 @@ function showScores({ title = 'Classifica', wait = true } = {}) {
   const box = openOverlay('scores', `<div class="board card">
     <h2>🏆 ${esc(title)}</h2>
     <div class="rows">${list.map((p, i) => `<div class="brow" style="animation-delay:${i * .07}s;--pc:${COLORI[p.avatar?.colore] || '#B98BFF'}">
-      <div class="pos">${i + 1}</div>${renderAvatar(p.avatar, { size: 74 })}<div class="nm">${esc(p.name)}</div>
+      <div class="pos">${i + 1}</div>${renderBust(p.avatar, { size: 70 })}<div class="nm">${esc(p.name)}</div>
       <div class="bar"><i data-w="${(p.score / max) * 100}"></i></div><div class="pt">${p.score}</div></div>`).join('')}</div>
     <div class="press-next">Avanti: <b>SPAZIO</b> o dal game master</div>
   </div>`);
@@ -438,7 +487,7 @@ function showScores({ title = 'Classifica', wait = true } = {}) {
 async function podium() {
   const list = playersList().sort((a, b) => b.score - a.score);
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, umore: n === 1 ? 'felice' : undefined })}<div class="nm">${esc(p.name)}</div><div class="pt">${p.score} punti</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${p.score} punti</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   openOverlay('podium', `<div class="podium"><h1 class="logo">Vince ${esc(a?.name || '…')}!</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div></div>`);
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
   for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: p === a ? { title: 'HAI VINTO! 🏆', text: `${p.score} punti`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${p.score} punti`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
@@ -450,10 +499,10 @@ async function podium() {
 //  "Avanti": tastiera, click o game master
 // ------------------------------------------------------------
 function waitNext() {
-  return new Promise(res => { S.nextWaiter = res; gmSync(); });
+  return new Promise(res => { S.nextWaiters.push(res); gmSync(); });
 }
 function next() {
-  if (S.nextWaiter) { const r = S.nextWaiter; S.nextWaiter = null; sfx.click(); r(); gmSync(); return; }
+  if (S.nextWaiters.length) { const r = S.nextWaiters.pop(); sfx.click(); r(); gmSync(); return; }
   action('next');
 }
 function action(id) {
@@ -512,7 +561,7 @@ async function startGame(id) {
 function stopGame() {
   if (!S.current) return;
   try { S.current.handlers?.destroy?.(); } catch (e) { console.error(e); }
-  S.current = null; S.paused = false; S.nextWaiter = null;
+  S.current = null; S.paused = false; S.nextWaiters = [];
   timer.stop();
   $('#stage').innerHTML = '';
   closeOverlay();
@@ -545,7 +594,11 @@ function makeCtx(meta) {
     // domanda visibile solo al game master: { testo, risposte:[], corretta, numero, nota, prossima }
     setQuestion: q => { if (alive()) { S.current.question = q || null; gmSync(); } },
     // grafica
-    showScores, podium, confetti, sfx, renderAvatar, esc, el, toast,
+    showScores, podium, confetti, sfx, renderAvatar, renderBust, esc, el, toast,
+    // emote sull'avatar della barra punti: ctx.emote(id, 'esulta'|'triste'|'balla'|..., ms)
+    emote,
+    // intermezzo animato a tutto schermo: 'via' | 'round' | 'classifica'
+    intermezzo: (tipo, o) => alive() ? intermezzo(tipo, o) : Promise.resolve(),
     markPlayers: marks => renderScorebar(marks),
     // dati
     loadJSON: async file => (await fetch(new URL(file, meta.base), { cache: 'no-store' })).json(),
@@ -578,7 +631,7 @@ function handleGM(m) {
     case 'next': next(); break;
     case 'action': action(m.id); break;
     case 'scores':
-      if (S.overlay === 'scores') { if (S.nextWaiter) next(); else closeOverlay(); }
+      if (S.overlay === 'scores') next();
       else showScores({ wait: true });
       break;
     case 'pause': setPaused(!S.paused); break;
@@ -600,7 +653,7 @@ function gmSync(now) {
       screen: S.screen,
       paused: S.paused,
       overlay: S.overlay,
-      waitingNext: !!S.nextWaiter,
+      waitingNext: S.nextWaiters.length > 0,
       code,
       selected: S.selected,
       players: playersList().map(pub),

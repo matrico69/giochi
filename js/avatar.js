@@ -45,7 +45,11 @@ export const lighter = (h, t = .45) => mix(h, '#FFFFFF', t);
 
 let uid = 0;
 
-/** Restituisce una stringa SVG dell'avatar. opts: { size, animato, umore } */
+// emote -> espressione della faccia
+const EMOTE_UMORE = { esulta: 'felice', balla: 'felice', ride: 'felice', saluta: 'felice', triste: 'triste', arrabbiato: 'arrabbiato', sorpreso: 'sorpreso' };
+export const EMOTE = ['idle', 'esulta', 'balla', 'ride', 'saluta', 'triste', 'arrabbiato', 'sorpreso', 'corre'];
+
+/** Restituisce una stringa SVG dell'avatar. opts: { size, animato, umore, emote } */
 export function renderAvatar(av = {}, opts = {}) {
   const a = { specie: 'blob', colore: 'rosa', occhi: 'tondi', bocca: 'sorriso', accessorio: 'nessuno', ...av };
   const base = COLORI[a.colore] || a.colore || COLORI.rosa;
@@ -53,7 +57,7 @@ export function renderAvatar(av = {}, opts = {}) {
   const belly = lighter(base, .5);
   const id = 'av' + (++uid);
   const size = opts.size || 96;
-  const umore = opts.umore; // 'felice' | 'triste' | undefined
+  const umore = opts.umore || EMOTE_UMORE[opts.emote]; // 'felice' | 'triste' | 'arrabbiato' | 'sorpreso'
 
   const stroke = `stroke="${line}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
   const fill = `fill="url(#${id}g)"`;
@@ -99,7 +103,9 @@ export function renderAvatar(av = {}, opts = {}) {
   const E = '#2A1840';
   const roundEye = (x, r = 6.5) => `<ellipse cx="${x}" cy="63" rx="${r}" ry="${r + 1.5}" fill="${E}"/><circle cx="${x + 2.2}" cy="${60}" r="${r * .38}" fill="#fff"/>`;
   let eyes;
-  switch (umore === 'felice' ? 'felici' : umore === 'triste' ? 'tristi' : a.occhi) {
+  switch (umore === 'felice' ? 'felici' : umore === 'triste' ? 'tristi' : umore === 'arrabbiato' ? 'arrabbiati' : umore === 'sorpreso' ? 'tondi' : a.occhi) {
+    case 'arrabbiati':
+      eyes = roundEye(46, 6) + roundEye(74, 6) + `<path d="M36 52 L54 58 M84 52 L66 58" stroke="${E}" stroke-width="4.5" stroke-linecap="round"/>`; break;
     case 'grandi':
       eyes = [46, 74].map(x => `<ellipse cx="${x}" cy="63" rx="9" ry="10.5" fill="${E}"/><circle cx="${x + 3}" cy="59" r="3.8" fill="#fff"/><circle cx="${x - 3}" cy="67" r="1.8" fill="#fff"/>`).join(''); break;
     case 'felici':
@@ -119,7 +125,7 @@ export function renderAvatar(av = {}, opts = {}) {
 
   // ---- bocca ----
   let mouth;
-  const b = umore === 'felice' ? 'aperta' : umore === 'triste' ? 'triste' : a.bocca;
+  const b = umore === 'felice' ? 'aperta' : umore === 'triste' ? 'triste' : umore === 'sorpreso' ? 'o' : umore === 'arrabbiato' ? 'triste' : a.bocca;
   switch (b) {
     case 'aperta':
       mouth = `<path d="M51 75 Q60 74 69 75 Q68 88 60 88 Q52 88 51 75 Z" fill="${E}"/><path d="M54 84 Q60 79 66 84 Q63 88 60 88 Q57 88 54 84 Z" fill="#FF6F91"/>`; break;
@@ -168,10 +174,26 @@ export function renderAvatar(av = {}, opts = {}) {
       acc = `<ellipse cx="60" cy="13" rx="19" ry="5.5" fill="none" stroke="${gold}" stroke-width="5"/><ellipse cx="60" cy="13" rx="19" ry="5.5" fill="none" stroke="#FFF1B8" stroke-width="1.6"/>`; break;
   }
 
-  const cls = opts.animato === false ? '' : 'av-anim';
+  const cls = (opts.animato === false ? '' : 'av-anim') + (opts.emote && opts.emote !== 'idle' ? ' em-' + opts.emote : '');
   return `<svg class="avatar ${cls}" width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <defs><radialGradient id="${id}g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${lighter(base, .35)}"/><stop offset=".6" stop-color="${base}"/><stop offset="1" stop-color="${darker(base, .12)}"/></radialGradient></defs>
     <ellipse cx="60" cy="111" rx="30" ry="5" fill="#000" opacity=".15"/>
     <g class="av-body">${back}${feet}${body}${bellyEl}${shine}${cheeks}<g class="av-eyes">${eyes}</g>${mouth}${acc}</g>
+  </svg>`;
+}
+
+/** Mezzo busto nel cerchio (zoom sulla faccia). opts: { size, bg, emote, umore, animato } */
+export function renderBust(av = {}, opts = {}) {
+  const base = COLORI[av.colore] || av.colore || COLORI.rosa;
+  const id = 'bu' + (++uid);
+  const size = opts.size || 80;
+  const inner = renderAvatar(av, { ...opts, size: 120 }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const bg = opts.bg || lighter(base, .55);
+  return `<svg class="avatar bust ${opts.animato === false ? '' : 'av-anim'}${opts.emote && opts.emote !== 'idle' ? ' em-' + opts.emote : ''}" width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="${id}c"><circle cx="60" cy="60" r="57"/></clipPath>
+      <radialGradient id="${id}r" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="${bg}"/><stop offset="1" stop-color="${mix(bg, base, .5)}"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="57" fill="url(#${id}r)"/>
+    <g clip-path="url(#${id}c)"><g transform="translate(60 66) scale(1.5) translate(-60 -64)">${inner}</g></g>
+    <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-width="5"/>
   </svg>`;
 }
