@@ -236,6 +236,13 @@ function rigHTML(s) {
     <span class="rg-g rg-armR" style="${org('braccioDx')}">${img('braccioDx')}</span></span>`;
 }
 
+// clip animata per l'emote (se c'è): fermo = idle
+const CLIP_DI = em => (!em || em === 'idle') ? 'fermo' : em;
+function clipFor(s, em) {
+  if (!s.anim) return null;
+  return s.anim[CLIP_DI(em)] ? { src: s.anim[CLIP_DI(em)], propria: true } : s.anim.fermo ? { src: s.anim.fermo, propria: false } : null;
+}
+
 function renderPg(av, opts = {}) {
   const s = pgSkin(av);
   const size = opts.size || 96;
@@ -243,8 +250,9 @@ function renderPg(av, opts = {}) {
   const em = opts.emote || EMOTE_DA_UMORE[opts.umore] || '';
   const T = PG.tela || 1024;
   const [fx, fy] = s.faccia;
-  const inner = s.rig ? rigHTML(s) : `<img src="${pgUrl(s)}" alt="" draggable="false">`;
-  return `<span class="avatar pg ${s.rig ? 'rig' : ''} ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--fx:${(fx / T * 100).toFixed(1)}%;--fy:${(fy / T * 100).toFixed(1)}%"><span class="av-body">${inner}</span></span>`;
+  const c = opts.animato === false ? null : clipFor(s, em);
+  const inner = s.rig && !c ? rigHTML(s) : c ? `<img class="clip" src="${pgUrl({ img: c.src })}" alt="" draggable="false">` : `<img src="${pgUrl(s)}" alt="" draggable="false">`;
+  return `<span class="avatar pg ${s.rig && !c ? 'rig' : ''} ${c ? 'conclip' : ''} ${c?.propria ? 'clipemote' : ''} ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--fx:${(fx / T * 100).toFixed(1)}%;--fy:${(fy / T * 100).toFixed(1)}%"><span class="av-body">${inner}</span></span>`;
 }
 
 function renderPgBust(av, opts = {}) {
@@ -258,6 +266,10 @@ function renderPgBust(av, opts = {}) {
   const k = 100 / (2 * rr);                            // in % del cerchio
   const w = T * k, left = -(cx - rr) * k, top = -(ccy - rr) * k;
   const box = `width:${w.toFixed(2)}%;height:${w.toFixed(2)}%;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
+  const c = opts.animato === false ? null : clipFor(s, em);
+  // la clip è su una tela più grande (1.25x): il quadrato dell'immagine ferma sta in basso al centro
+  const clipBox = c ? `width:${(w * 1.25).toFixed(2)}%;left:${(left - w * .125).toFixed(2)}%;top:${(top - w * .25).toFixed(2)}%` : '';
+  if (c) return `<span class="avatar bust pg conclip ${c.propria ? 'clipemote' : ''} av-anim${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body"><img class="clip" src="${pgUrl({ img: c.src })}" alt="" draggable="false" style="${clipBox}"></span></span></span>`;
   const inner = s.rig ? `<span class="rg-box" style="${box}">${rigHTML(s)}</span>` : `<img src="${pgUrl(s)}" alt="" draggable="false" style="${box.replace(/height:[^;]*;/, '')}">`;
   return `<span class="avatar bust pg ${s.rig ? 'rig' : ''} ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body">${inner}</span></span></span>`;
 }

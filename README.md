@@ -73,12 +73,16 @@ Nomi carini e regolazioni (facoltativo) in [`personaggi/regolazioni.json`](perso
 ```
 Se il cerchio del mezzo busto non è centrato bene sulla faccia, aggiungi `"faccia": [x, y, raggio]` (pixel sulla tela 1024×1024).
 
-### Personaggi animati (a pezzi) 🧩
-Per farli muovere davvero (braccia, testa, occhi che sbattono, bocca), carica anche il **foglio dei pezzi** fatto con l'IA
-(testa, corpo senza braccia, 2 braccia, occhi chiusi, bocca aperta, bocca triste, tutti separati su sfondo bianco).
-Nome del file: **`personaggio__skin__pezzi.jpg`** (es. `giulia__base__pezzi.jpg`) nella stessa cartella `personaggi/originali`.
-Il robot riconosce i pezzi, li rimonta e il personaggio diventa animato in tutto il gioco (anche nel cerchio).
-Se qualcosa è un po' fuori posto (occhi o bocca), si corregge con un file `personaggio__skin__pezzi.json` (istruzioni in `tools/prepara_pupazzo.py`), oppure chiedi a Claude.
+### Personaggi animati: una clip per ogni emote 🎬
+Per ogni personaggio/skin carica una clip per emote nella stessa cartella `personaggi/originali`, chiamata
+**`personaggio__skin__emote.mp4`** (oppure `.png` animato/APNG, `.gif`, `.webp`), per esempio `marco__re__esulta.mp4`.
+
+Emote: `fermo` (quando non succede niente: respira, sbatte gli occhi), `esulta`, `saluta`, `ride`, `triste`, `arrabbiato`, `sorpreso`, `balla`, `corre`.
+Basta anche solo `fermo` + `esulta`: per le altre il gioco usa i movimenti automatici.
+
+Regole per le clip: **sfondo verde uniforme** (o trasparente, o bianco), **telecamera ferma**, personaggio intero e centrato,
+2–5 secondi, **inizio e fine nella stessa posa** (così va in loop). Il robot toglie lo sfondo, allinea il personaggio alla stessa
+grandezza delle altre immagini e crea un WebP animato leggero. Le clip valgono anche per il mezzo busto nel cerchio.
 
 Consigli: personaggio intero, in piedi, ben staccato dallo sfondo; tutte le immagini con lo stesso stile. Se hai già il PNG trasparente il risultato è perfetto.
 Le emote (esulta, triste, arrabbiato, sorpreso, balla…) animano l'immagine intera e aggiungono effetti (✨ 💧 💢 ❗ 🎵) senza toccare il disegno.

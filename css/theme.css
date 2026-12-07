@@ -314,3 +314,11 @@ input { font: inherit; }
 .avatar.pg.rig .rg img { filter: none !important; }
 .avatar.pg.rig.em-arrabbiato .av-body { filter: drop-shadow(0 0 calc(var(--s) * .05) rgba(255,60,60,.7)); }
 .avatar.pg.rig.em-triste .rg { filter: saturate(.75) brightness(.95); }
+
+/* ---------- personaggi con clip animate (WebP animati) ---------- */
+/* la clip è più grande del quadrato: 25% di spazio sopra e 12.5% ai lati, piedi allineati in basso */
+.avatar.pg.conclip:not(.bust) img.clip { position: absolute; width: 125%; height: 125%; left: -12.5%; top: -25%; object-fit: contain; }
+/* se l'emote ha la sua clip, niente movimenti finti né emoji: fa tutto la clip */
+.avatar.pg.clipemote .av-body { animation: none !important; }
+.avatar.pg.clipemote::after { content: none !important; }
+.avatar.pg.conclip.av-anim:not([class*=" em-"]) .av-body { animation: none; }
