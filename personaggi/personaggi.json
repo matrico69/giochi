@@ -11,16 +11,18 @@
       483,
       281,
       210
-     ]
+     ],
+     "speciale": "slay"
     },
     "bigbabol": {
-     "nome": "Bigbabol",
+     "nome": "Big Babol",
      "img": "personaggi/giulia/bigbabol.webp",
      "faccia": [
       492,
       261,
       211
-     ]
+     ],
+     "speciale": "bolla"
     }
    }
   },
@@ -34,16 +36,22 @@
       510,
       327,
       260
-     ]
+     ],
+     "speciale": "cowboy"
     },
     "ilre": {
-     "nome": "Ilre",
+     "nome": "Il Re",
      "img": "personaggi/marco/ilre.webp",
      "faccia": [
       492,
       349,
       251
-     ]
+     ],
+     "speciale": {
+      "base": "corona",
+      "nome": "Inchino reale",
+      "pioggia": "👑"
+     }
     }
    }
   }

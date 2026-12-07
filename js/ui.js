@@ -142,6 +142,8 @@ const SUONI_SPECIALI = {
   fantasma: () => { vibrato(500, { dur: 1.1, slide: .6, vol: .14 }); vibrato(350, { dur: 1, slide: 1.6, vol: .12, when: 1 }); },
   ninja: () => { noise({ dur: .18, vol: .25, freq: 3000, slide: .3, q: .8 }); noise({ dur: .18, vol: .25, when: .3, freq: 3000, slide: .3, q: .8 }); tone(196, { dur: 1.3, type: 'sine', vol: .2, when: .6 }); tone(294, { dur: 1.2, type: 'sine', vol: .08, when: .6 }); },
   cassa: () => { noise({ dur: .12, vol: .15, freq: 2500 }); [2637, 3136].forEach((f, i) => tone(f, { dur: .5, type: 'sine', vol: .12, when: .12 + i * .09 })); for (let i = 0; i < 8; i++) tone(2000 + Math.random() * 2000, { dur: .08, type: 'triangle', vol: .05, when: .5 + i * .08 }); },
+  bolla: () => { tone(180, { dur: 1.3, type: 'sine', vol: .22, slide: 3.2 }); tone(360, { dur: 1.3, type: 'triangle', vol: .05, slide: 3.2 }); noise({ dur: .25, vol: .5, when: 1.35, freq: 1800, q: .6 }); tone(900, { dur: .12, type: 'sine', vol: .2, when: 1.35, slide: .3 }); },
+  galoppo: () => { for (let i = 0; i < 8; i++) { const w = i * .19; noise({ dur: .05, vol: .3, when: w, freq: 900, q: 3 }); noise({ dur: .05, vol: .22, when: w + .08, freq: 650, q: 3 }); } tone(1400, { dur: .25, type: 'sine', vol: .14, when: 1.55, slide: 1.5 }); tone(2100, { dur: .35, type: 'sine', vol: .14, when: 1.8, slide: .6 }); },
   mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
 };
 export const sfx = {

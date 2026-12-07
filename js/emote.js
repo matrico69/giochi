@@ -29,8 +29,8 @@ export const trovaEmote = id => EMOTE.find(e => e.id === id);
 //  oppure tutta su misura:
 //    "marco__re": { "speciale": { "nome": "Inchino reale", "emoji": "👑",
 //                   "suono": "fanfara", "anim": "gloria", "pioggia": "✨" } }
-//  suoni: fanfara magia cuore razzo disco boom fantasma ninja cassa mandolino
-//  animazioni: gloria gira batti decolla disco esplodi svanisci ninja
+//  suoni: fanfara magia cuore razzo disco boom fantasma ninja cassa mandolino bolla galoppo
+//  animazioni: gloria gira batti decolla disco esplodi svanisci ninja gonfia galoppo
 // ============================================================
 export const SPECIALI = {
   corona:   { nome: 'Momento reale', emoji: '👑', suono: 'fanfara', anim: 'gloria', pioggia: '✨' },
@@ -43,9 +43,12 @@ export const SPECIALI = {
   ninja:    { nome: 'Mossa ninja', emoji: '🥷', suono: 'ninja', anim: 'ninja', pioggia: '💨' },
   soldi:    { nome: 'Pioggia di soldi', emoji: '💸', suono: 'cassa', anim: 'gloria', pioggia: '💸' },
   pizza:    { nome: 'Mamma mia!', emoji: '🤌', suono: 'mandolino', anim: 'batti', pioggia: '🍕' },
+  bolla:    { nome: 'Bolla gigante', emoji: '🫧', suono: 'bolla', anim: 'gonfia', pioggia: '🫧' },
+  cowboy:   { nome: 'Yeehaw!', emoji: '🤠', suono: 'galoppo', anim: 'galoppo', pioggia: '🐎' },
+  slay:     { nome: 'Slay', emoji: '💅', suono: 'disco', anim: 'disco', pioggia: '✨' },
 };
-export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino'];
-export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja'];
+export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo'];
+export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo'];
 
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 

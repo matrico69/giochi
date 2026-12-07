@@ -274,7 +274,7 @@
 @keyframes sp-trema { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
 @keyframes sp-decolla { 0% { transform: translateY(0); } 45% { transform: translateY(-1000px) scale(.7); } 55% { transform: translateY(-1000px) scale(.7); } 100% { transform: translateY(0) scale(1); } }
 .sp-disco .sp-pg   { animation: sp-entra .5s cubic-bezier(.2,1.5,.4,1) both, sp-disco .5s .5s ease-in-out infinite alternate; }
-@keyframes sp-disco { from { transform: rotate(-8deg) translateX(-30px); filter: hue-rotate(0deg) saturate(1.3); } to { transform: rotate(8deg) translateX(30px); filter: hue-rotate(160deg) saturate(1.3); } }
+@keyframes sp-disco { from { transform: rotate(-8deg) translateX(-30px); } to { transform: rotate(8deg) translateX(30px); } }
 .sp-disco .sp-raggi { background: repeating-conic-gradient(rgba(255,120,220,.5) 0 9deg, rgba(120,200,255,.5) 9deg 18deg, transparent 18deg 26deg); animation-duration: 3s; }
 .sp-esplodi .sp-pg { animation: sp-entra .5s cubic-bezier(.2,1.5,.4,1) both, sp-trema .06s .5s linear 14 alternate, sp-boom .7s 1.35s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes sp-boom { 0% { transform: scale(1); } 30% { transform: scale(1.35); filter: brightness(2.2); } 100% { transform: scale(1); filter: none; } }
@@ -291,3 +291,11 @@
 .board.torneo .tsub { margin: -6px 0 10px; color: var(--ink-soft); font-size: 18px; text-align: center; }
 .board .brow .gain { width: 56px; text-align: right; font-family: var(--font-title); font-size: 24px; color: #23946A; }
 .board .brow small { font-size: .7em; color: var(--ink-soft); }
+
+.sp-gonfia .sp-pg  { animation: sp-entra .5s cubic-bezier(.2,1.5,.4,1) both, sp-gonfia 1.4s .5s ease-in both; }
+@keyframes sp-gonfia { 0% { transform: scale(1); } 85% { transform: scale(1.12, 1.16); } 90% { transform: scale(.94, .9); } 100% { transform: scale(1); } }
+.sp-gonfia .sp-pg::after { content: ''; position: absolute; left: 50%; top: 22%; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 30%, #fff 0 8%, #FFB3D9 20%, #FF6FB5 75%); opacity: .92; animation: sp-bolla 1.4s .5s ease-in both; }
+@keyframes sp-bolla { 0% { transform: scale(.2); } 85% { transform: scale(4.2); opacity: .92; } 88% { transform: scale(4.6); opacity: 0; } 100% { transform: scale(4.6); opacity: 0; } }
+.sp-galoppo .sp-pg { animation: sp-entra .5s cubic-bezier(.2,1.5,.4,1) both, sp-galoppo .38s .5s ease-in-out infinite; }
+@keyframes sp-galoppo { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-34px) rotate(4deg); } }

@@ -1,1 +1,28 @@
-{}
+{
+ "marco": {
+  "nome": "Marco"
+ },
+ "giulia": {
+  "nome": "Giulia"
+ },
+ "marco__base": {
+  "skin": "Base",
+  "speciale": "cowboy"
+ },
+ "marco__ilre": {
+  "skin": "Il Re",
+  "speciale": {
+   "base": "corona",
+   "nome": "Inchino reale",
+   "pioggia": "👑"
+  }
+ },
+ "giulia__base": {
+  "skin": "Base",
+  "speciale": "slay"
+ },
+ "giulia__bigbabol": {
+  "skin": "Big Babol",
+  "speciale": "bolla"
+ }
+}
