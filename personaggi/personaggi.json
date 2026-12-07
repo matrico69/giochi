@@ -1,21 +1,24 @@
 {
  "tela": 1024,
  "personaggi": {
-  "amica": {
-   "nome": "Amica",
+  "giulia": {
+   "nome": "Giulia",
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/amica/base.webp",
+     "img": "personaggi/giulia/base.webp",
      "faccia": [
       482,
       280,
       209
-     ]
+     ],
+     "anim": {
+      "fermo": "personaggi/giulia/base/fermo.webp"
+     }
     },
     "gomma": {
      "nome": "Big bubble",
-     "img": "personaggi/amica/gomma.webp",
+     "img": "personaggi/giulia/gomma.webp",
      "faccia": [
       492,
       261,

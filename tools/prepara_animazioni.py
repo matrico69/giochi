@@ -23,9 +23,13 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'personaggi', 'originali')
 EMOTE = ['fermo', 'esulta', 'saluta', 'ride', 'triste', 'arrabbiato', 'sorpreso', 'balla', 'corre']
-FPS, MAX_SEC = 12, 5
-LATO = 512             # quadrato "come l'immagine ferma"
-TELA_CLIP = 640        # tela della clip: il quadrato sta in basso al centro, sopra e ai lati c'è spazio per salti e braccia
+# nomi alternativi (anche in inglese) -> nome dell'emote nel gioco
+ALIAS = {'idle': 'fermo', 'base': 'fermo', 'cheer': 'esulta', 'happy': 'esulta', 'felice': 'esulta', 'wave': 'saluta', 'ciao': 'saluta',
+         'laugh': 'ride', 'risata': 'ride', 'sad': 'triste', 'angry': 'arrabbiato', 'arrabbiata': 'arrabbiato', 'surprised': 'sorpreso',
+         'sorpresa': 'sorpreso', 'dance': 'balla', 'run': 'corre'}
+FPS, MAX_SEC = 10, 10
+LATO = 448             # quadrato "come l'immagine ferma"
+TELA_CLIP = 560        # tela della clip (1.25x): il quadrato sta in basso al centro, sopra e ai lati spazio per salti e braccia
 OFF_X, OFF_Y = (TELA_CLIP - LATO) // 2, TELA_CLIP - LATO
 ALT, MARG = 990 / 1024, 14 / 1024   # come prepara_personaggi.py
 VIDEO = ('.mp4', '.mov', '.webm', '.m4v', '.mkv')
@@ -60,18 +64,18 @@ def colore_sfondo(fr):
     return 'bianco'
 
 
-def togli_verde(fr):
+def togli_verde(fr, bg=None):
+    """chroma key: toglie il colore dello sfondo (preso dal bordo) in tutta l'immagine, anche tra i ricci"""
     a = np.asarray(fr).astype(np.float32)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    verde = g - np.maximum(r, b)                 # quanto è "verde schermo"
-    pieno = verde > 90
-    lab, _ = ndimage.label(pieno)
-    bordo = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])); bordo = bordo[bordo > 0]
-    sfondo = np.isin(lab, bordo)
-    al = np.clip(1 - (verde - 25) / (90 - 25), 0, 1)        # bordi morbidi
-    vicino = ndimage.binary_dilation(sfondo, iterations=3)
-    al = np.where(sfondo, 0, np.where(vicino, al, 1))       # il verde "dentro" il personaggio resta
-    g2 = np.where(vicino & (al < 1), np.minimum(g, np.maximum(r, b)), g)  # toglie l'alone verde
+    rgb = a[..., :3]
+    if bg is None:
+        bordo = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        bg = np.median(bordo, axis=0)
+    d = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
+    al = np.clip((d - 45) / (120 - 45), 0, 1)
+    al = ndimage.grey_erosion(al, size=(2, 2)) * .35 + al * .65      # bordo un filo più stretto
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    g2 = np.where(al < 1, np.minimum(g, np.maximum(r, b) + 8), g)    # toglie l'alone verde
     out = np.dstack([r, g2, b, al * 255]).clip(0, 255).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 
@@ -84,7 +88,10 @@ def togli_bianco(fr):
 def prepara_clip(path, out_path):
     frames = fotogrammi(path)
     tipo = colore_sfondo(frames[0])
-    if tipo == 'verde': frames = [togli_verde(f) for f in frames]
+    if tipo == 'verde':
+        a0 = np.asarray(frames[0]).astype(np.float32)[..., :3]
+        bg = np.median(np.concatenate([a0[0], a0[-1], a0[:, 0], a0[:, -1]]), axis=0)
+        frames = [togli_verde(f, bg) for f in frames]
     elif tipo == 'bianco': frames = [togli_bianco(f) for f in frames]
     # misura sul PRIMO fotogramma (posa neutra): così tutte le emote hanno il personaggio grande uguale
     bb0 = frames[0].getchannel('A').point(lambda v: 255 if v > 30 else 0).getbbox()
@@ -102,7 +109,7 @@ def prepara_clip(path, out_path):
         tela.alpha_composite(f2, (x, y)) if x >= 0 and y >= 0 else tela.paste(f2, (x, y), f2)
         out.append(tela)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    out[0].save(out_path, 'WEBP', save_all=True, append_images=out[1:], duration=round(1000 / FPS), loop=0, quality=72, method=4)
+    out[0].save(out_path, 'WEBP', save_all=True, append_images=out[1:], duration=round(1000 / FPS), loop=0, quality=70, method=5)
     return out[0], len(out)
 
 
@@ -113,9 +120,12 @@ def main(pers=None):
         return trovate, primi
     for f in sorted(os.listdir(SRC)):
         m = re.match(r'^([a-z0-9_-]+)__([a-z0-9_-]+)__([a-z]+)\.([a-z0-9]+)$', f, re.I)
-        if not m or m.group(3).lower() not in EMOTE:
+        if not m:
             continue
-        pg, skin, em = m.group(1).lower(), m.group(2).lower(), m.group(3).lower()
+        em = ALIAS.get(m.group(3).lower(), m.group(3).lower())
+        if em not in EMOTE:
+            continue
+        pg, skin = m.group(1).lower(), m.group(2).lower()
         dest = os.path.join(ROOT, 'personaggi', pg, skin, em + '.webp')
         src = os.path.join(SRC, f)
         if os.path.exists(dest) and os.path.getmtime(dest) > os.path.getmtime(src):

@@ -1,8 +1,20 @@
 {
- "marco": { "nome": "Marco" },
- "marco__re": { "skin": "Il Re" },
- "marco__casual": { "skin": "Casual" },
- "amica": { "nome": "Amica" },
- "amica__base": { "skin": "Base" },
- "amica__gomma": { "skin": "Big bubble" }
+ "marco": {
+  "nome": "Marco"
+ },
+ "marco__re": {
+  "skin": "Il Re"
+ },
+ "marco__casual": {
+  "skin": "Casual"
+ },
+ "giulia": {
+  "nome": "Giulia"
+ },
+ "giulia__base": {
+  "skin": "Base"
+ },
+ "giulia__gomma": {
+  "skin": "Big bubble"
+ }
 }

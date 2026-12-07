@@ -77,7 +77,7 @@ Se il cerchio del mezzo busto non è centrato bene sulla faccia, aggiungi `"facc
 Per ogni personaggio/skin carica una clip per emote nella stessa cartella `personaggi/originali`, chiamata
 **`personaggio__skin__emote.mp4`** (oppure `.png` animato/APNG, `.gif`, `.webp`), per esempio `marco__re__esulta.mp4`.
 
-Emote: `fermo` (quando non succede niente: respira, sbatte gli occhi), `esulta`, `saluta`, `ride`, `triste`, `arrabbiato`, `sorpreso`, `balla`, `corre`.
+Emote: `fermo` (o `idle`: quando non succede niente, respira e sbatte gli occhi), `esulta`, `saluta`, `ride`, `triste`, `arrabbiato`, `sorpreso`, `balla`, `corre`.
 Basta anche solo `fermo` + `esulta`: per le altre il gioco usa i movimenti automatici.
 
 Regole per le clip: **sfondo verde uniforme** (o trasparente, o bianco), **telecamera ferma**, personaggio intero e centrato,
