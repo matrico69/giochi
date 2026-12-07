@@ -74,7 +74,7 @@ function hello() {
 // ------------------------------------------------------------
 function editProfile(first) {
   screen('p-profile');
-  $('#prof-title').textContent = first ? 'Crea il tuo mostrino' : 'Modifica il tuo mostrino';
+  $('#prof-title').textContent = first ? 'Scegli chi sei' : 'Cambia personaggio';
   $('#b-join').textContent = first ? 'Entra! 🎉' : 'Salva ✓';
   creator = mountCreator($('#creator'), { avatar: profile?.avatar, name: profile?.name || '' });
   $('#b-join').onclick = () => {
@@ -128,7 +128,7 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <button class="btn panna" id="b-edit">✏️ Modifica mostrino</button>
+      <button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
   } else if (m.view === 'wait') {

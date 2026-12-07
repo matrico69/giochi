@@ -60,6 +60,22 @@ La ruota dell'alfabeto (21 lettere, 150 secondi). Si risponde **a voce**, il gam
 
 Aggiungi `?local=1` all'indirizzo: TV, telefoni e iPad si possono aprire come **schede dello stesso browser** (utile per provare da soli).
 
+## Aggiungere personaggi e skin 🧑‍🎨
+
+1. Prepara l'immagine del personaggio intero (PNG o JPG, anche con sfondo bianco).
+2. Dagli il nome **`personaggio__skin`** (due trattini bassi), per esempio `marco__re.png`, `marco__casual.png`, `giulia__base.png`.
+3. Su GitHub apri la cartella **`personaggi/originali`** → **Add file → Upload files** → trascina le immagini → **Commit changes**.
+4. Aspetta 1-2 minuti: un robot di GitHub (tab **Actions**) toglie lo sfondo, inquadra il personaggio e lo aggiunge al gioco. Ricarica il gioco e lo trovi nella scelta del personaggio sul telefono.
+
+Nomi carini e regolazioni (facoltativo) in [`personaggi/regolazioni.json`](personaggi/regolazioni.json):
+```json
+{ "marco": { "nome": "Marco" }, "marco__re": { "skin": "Il Re" } }
+```
+Se il cerchio del mezzo busto non è centrato bene sulla faccia, aggiungi `"faccia": [x, y, raggio]` (pixel sulla tela 1024×1024).
+
+Consigli: personaggio intero, in piedi, ben staccato dallo sfondo; tutte le immagini con lo stesso stile. Se hai già il PNG trasparente il risultato è perfetto.
+Le emote (esulta, triste, arrabbiato, sorpreso, balla…) animano l'immagine intera e aggiungono effetti (✨ 💧 💢 ❗ 🎵) senza toccare il disegno.
+
 ## Struttura
 
 ```
@@ -70,4 +86,6 @@ css/              stili (theme.css = colori e font di tutto)
 js/               il "nucleo": rete, avatar, punteggi, timer…
 giochi/elenco.js  elenco e ordine dei giochi nella lobby
 giochi/<nome>/    un gioco = game.js + style.css + i suoi dati
+personaggi/       personaggi disegnati (originali/ = le tue immagini; il resto lo genera il robot)
+tools/            script per preparare i personaggi
 ```

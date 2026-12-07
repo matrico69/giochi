@@ -51,6 +51,7 @@ export const EMOTE = ['idle', 'esulta', 'balla', 'ride', 'saluta', 'triste', 'ar
 
 /** Restituisce una stringa SVG dell'avatar. opts: { size, animato, umore, emote } */
 export function renderAvatar(av = {}, opts = {}) {
+  if (av && av.pg) return renderPg(av, opts);
   const a = { specie: 'blob', colore: 'rosa', occhi: 'tondi', bocca: 'sorriso', accessorio: 'nessuno', ...av };
   const base = COLORI[a.colore] || a.colore || COLORI.rosa;
   const line = darker(base, .55);
@@ -184,6 +185,7 @@ export function renderAvatar(av = {}, opts = {}) {
 
 /** Mezzo busto nel cerchio (zoom sulla faccia). opts: { size, bg, emote, umore, animato } */
 export function renderBust(av = {}, opts = {}) {
+  if (av && av.pg) return renderPgBust(av, opts);
   const base = COLORI[av.colore] || av.colore || COLORI.rosa;
   const id = 'bu' + (++uid);
   const size = opts.size || 80;
@@ -196,4 +198,50 @@ export function renderBust(av = {}, opts = {}) {
     <g clip-path="url(#${id}c)"><g transform="translate(60 66) scale(1.5) translate(-60 -64)">${inner}</g></g>
     <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-width="5"/>
   </svg>`;
+}
+
+// ============================================================
+//  PERSONAGGI DISEGNATI (PNG/WebP in /personaggi)
+//  Un avatar personaggio è { pg: 'marco', skin: 're' }.
+//  L'elenco lo crea tools/prepara_personaggi.py -> personaggi/personaggi.json
+// ============================================================
+export const PG = { tela: 1024, personaggi: {} };
+try {
+  const r = await fetch(new URL('../personaggi/personaggi.json', import.meta.url), { cache: 'no-cache' });
+  if (r.ok) Object.assign(PG, await r.json());
+} catch (e) { /* nessun personaggio: si usano solo i mostrini */ }
+
+export const haPersonaggi = () => Object.keys(PG.personaggi || {}).length > 0;
+export function pgSkin(av) {
+  const p = PG.personaggi?.[av.pg];
+  if (!p) return null;
+  return p.skin[av.skin] || Object.values(p.skin)[0];
+}
+const pgUrl = s => new URL('../' + s.img, import.meta.url).href;
+const EMOTE_DA_UMORE = { felice: 'esulta', triste: 'triste', arrabbiato: 'arrabbiato', sorpreso: 'sorpreso' };
+// colore di sfondo del cerchio, stabile per personaggio
+const PG_BG = ['#BFE3FF', '#FFD3E6', '#D8F5C8', '#FFE7B3', '#E3D6FF', '#C8F0EA'];
+const pgBg = name => PG_BG[[...String(name)].reduce((h, c) => h + c.charCodeAt(0), 0) % PG_BG.length];
+
+function renderPg(av, opts = {}) {
+  const s = pgSkin(av);
+  const size = opts.size || 96;
+  if (!s) return renderAvatar({ specie: 'blob' }, opts);
+  const em = opts.emote || EMOTE_DA_UMORE[opts.umore] || '';
+  const T = PG.tela || 1024;
+  const [fx, fy] = s.faccia;
+  return `<span class="avatar pg ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--fx:${(fx / T * 100).toFixed(1)}%;--fy:${(fy / T * 100).toFixed(1)}%"><span class="av-body"><img src="${pgUrl(s)}" alt="" draggable="false"></span></span>`;
+}
+
+function renderPgBust(av, opts = {}) {
+  const s = pgSkin(av);
+  const size = opts.size || 80;
+  if (!s) return renderBust({ specie: 'blob' }, opts);
+  const em = opts.emote || EMOTE_DA_UMORE[opts.umore] || '';
+  const T = PG.tela || 1024;
+  const [cx, cy, r] = s.faccia;
+  const rr = r * 1.12, ccy = cy + r * .14;            // un po' più giù: testa + spalle
+  const k = 100 / (2 * rr);                            // in % del cerchio
+  const w = T * k, left = -(cx - rr) * k, top = -(ccy - rr) * k;
+  return `<span class="avatar bust pg ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body"><img src="${pgUrl(s)}" alt="" draggable="false" style="width:${w.toFixed(2)}%;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%"></span></span></span>`;
 }

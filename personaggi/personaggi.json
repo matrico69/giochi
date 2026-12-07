@@ -1,0 +1,51 @@
+{
+ "tela": 1024,
+ "personaggi": {
+  "amica": {
+   "nome": "Amica",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/amica/base.webp",
+     "faccia": [
+      482,
+      280,
+      209
+     ]
+    },
+    "gomma": {
+     "nome": "Big bubble",
+     "img": "personaggi/amica/gomma.webp",
+     "faccia": [
+      492,
+      261,
+      211
+     ]
+    }
+   }
+  },
+  "marco": {
+   "nome": "Marco",
+   "skin": {
+    "casual": {
+     "nome": "Casual",
+     "img": "personaggi/marco/casual.webp",
+     "faccia": [
+      521,
+      339,
+      272
+     ]
+    },
+    "re": {
+     "nome": "Il Re",
+     "img": "personaggi/marco/re.webp",
+     "faccia": [
+      535,
+      377,
+      257
+     ]
+    }
+   }
+  }
+ }
+}

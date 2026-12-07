@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* ============================================================
    theme.css — stile comune: colori, font, bottoni, animazioni
    Cambia i colori qui sotto per cambiare il look di tutto.
@@ -212,3 +213,40 @@ input { font: inherit; }
   box-shadow: 0 4px 0 #E3D0B6, 0 10px 20px -8px rgba(0,0,0,.4); font-weight: 800; white-space: nowrap; }
 .medal .e { width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(160deg, #FFE38A, #FFB347); box-shadow: inset 0 -3px 0 rgba(0,0,0,.12), inset 0 2px 0 rgba(255,255,255,.6); }
 .medal small { display: block; font-size: .72em; color: var(--ink-soft); font-weight: 700; }
+
+/* ---------- personaggi disegnati (PNG) ---------- */
+.avatar.pg { position: relative; display: inline-block; width: var(--s); height: var(--s); flex: none; vertical-align: middle; }
+.avatar.pg .av-body { position: absolute; inset: 0; transform-origin: 50% 97%; }
+.avatar.pg:not(.bust) img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 calc(var(--s) * .03) calc(var(--s) * .03) rgba(0,0,0,.25)); -webkit-user-drag: none; }
+.avatar.pg.av-anim:not([class*=" em-"]) .av-body { animation: pg-breathe 3.2s ease-in-out infinite; }
+@keyframes pg-breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,.985); } }
+/* mezzo busto */
+.avatar.pg.bust .pgb { position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #fff 0%, var(--bg) 65%); box-shadow: inset 0 0 0 calc(var(--s) * .045) #fff; }
+.avatar.pg.bust .av-body { transform-origin: 50% 100%; }
+.avatar.pg.bust img { position: absolute; max-width: none; height: auto; -webkit-user-drag: none; }
+.avatar.pg.bust::before { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 calc(var(--s) * .045) #fff; pointer-events: none; z-index: 2; }
+/* effetti delle emote (emoji iOS vicino alla faccia) */
+.avatar.pg::after { position: absolute; z-index: 3; pointer-events: none; font-size: calc(var(--s) * .16); line-height: 1;
+  left: calc(var(--fx, 50%) + var(--s) * .14); top: calc(var(--fy, 30%) - var(--s) * .2); animation: pg-fx 1.2s ease-in-out infinite; }
+.avatar.pg.bust::after { left: 68%; top: 2%; font-size: calc(var(--s) * .3); }
+.avatar.pg.em-esulta::after { content: '✨'; }
+.avatar.pg.em-balla::after { content: '🎵'; }
+.avatar.pg.em-ride::after { content: '😆'; }
+.avatar.pg.em-saluta::after { content: '👋'; }
+.avatar.pg.em-triste::after { content: '💧'; left: calc(var(--fx, 50%) - var(--s) * .06); top: var(--fy, 30%); animation: pg-tear 1.4s ease-in infinite; }
+.avatar.pg.bust.em-triste::after { left: 58%; top: 40%; }
+.avatar.pg.em-arrabbiato::after { content: '💢'; }
+.avatar.pg.em-sorpreso::after { content: '❗'; }
+.avatar.pg.em-arrabbiato img { filter: drop-shadow(0 0 calc(var(--s) * .05) rgba(255,60,60,.7)); }
+.avatar.pg.em-triste img { filter: saturate(.75) brightness(.95); }
+@keyframes pg-fx { 0%,100% { transform: translateY(0) scale(1) rotate(-6deg); } 50% { transform: translateY(-12%) scale(1.15) rotate(6deg); } }
+@keyframes pg-tear { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(160%); opacity: 0; } }
+.cr-mode { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--card-2); width: 100%; max-width: 420px; }
+.cr-mode button { flex: 1; padding: .6em .8em; border-radius: 999px; font-weight: 900; color: var(--ink-soft); }
+.cr-mode button.on { background: #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(42,24,64,.12); }
+.cr-body { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cr-label { align-self: flex-start; font-size: .8em; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); margin: 4px 0 -2px 4px; }
+.cr-grid.pg, .cr-grid.skin { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.cr-grid.skin .cr-opt { padding-top: 4px; }
+.cr-preview .avatar.pg { margin-top: -6px; }

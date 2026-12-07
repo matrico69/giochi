@@ -1,0 +1,32 @@
+# Quando carichi immagini in personaggi/originali/, questo robot di GitHub
+# toglie lo sfondo, le inquadra e aggiorna l'elenco dei personaggi del gioco.
+name: Prepara personaggi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'personaggi/originali/**'
+      - 'personaggi/regolazioni.json'
+      - 'tools/prepara_personaggi.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy scipy
+      - run: python3 tools/prepara_personaggi.py
+      - name: Salva i personaggi pronti
+        run: |
+          git config user.name "robot-personaggi"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add personaggi
+          git diff --cached --quiet || (git commit -m "Personaggi aggiornati" && git push)
