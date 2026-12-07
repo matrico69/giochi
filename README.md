@@ -39,6 +39,14 @@ Ogni gioco ha la sua cartella in `giochi/`. Le domande del Quiz Lampo sono in
 
 Si può modificare direttamente da GitHub: apri il file → matita ✏️ → "Commit changes". Dopo ~1 minuto è online.
 
+## Passaparola 🎡
+
+La ruota dell'alfabeto: a turno ognuno ha la sua ruota (21 lettere) e 150 secondi. Si risponde **a voce**.
+- Dall'iPad: ✅ Giusta, ❌ Sbagliata, ⏭️ Passaparola (l'iPad mostra la risposta giusta). Dal Mac: `G` giusta, `X` sbagliata, `SPAZIO` passaparola.
+- Chi gioca può anche premere **Passaparola** sul proprio telefono.
+- Ogni risposta giusta vale 100 punti; ruota tutta giusta = +500 di bonus.
+- Domande in [`giochi/passaparola/domande.json`](giochi/passaparola/domande.json): 3 definizioni per lettera (`"tipo": "inizia"` oppure `"contiene"`). Il 1°, 2° e 3° giocatore ricevono definizioni diverse; aggiungine altre per più giocatori.
+
 ## Provare senza internet / con più schede
 
 Aggiungi `?local=1` all'indirizzo: TV, telefoni e iPad si possono aprire come **schede dello stesso browser** (utile per provare da soli).
