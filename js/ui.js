@@ -130,9 +130,43 @@ export async function keepAwake() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && wakeLock === null && window.__wantAwake) keepAwake(); });
 
+// ---------- schermo intero (Mac, iPad, Android; iPhone: "Aggiungi a Home") ----------
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+export const puoSchermoIntero = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+export const comeApp = () => !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
 export function toggleFullscreen() {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-  else document.exitFullscreen?.();
+  const d = document, r = d.documentElement;
+  try {
+    if (fsEl()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else { const x = (r.requestFullscreen || r.webkitRequestFullscreen)?.call(r); x?.catch?.(() => {}); }
+  } catch (e) {}
+}
+// collega un bottone: schermo intero dove si può, altrimenti spiega come fare su iPhone
+export function bottoneSchermoIntero(btn, { testo = '' } = {}) {
+  if (!btn) return;
+  if (comeApp()) { btn.remove(); return; }
+  const agg = () => { btn.innerHTML = (fsEl() ? '🗗' : '⛶') + (testo ? ` ${fsEl() ? 'Esci' : testo}` : ''); btn.title = fsEl() ? 'Esci da schermo intero' : 'Schermo intero'; };
+  agg();
+  document.addEventListener('fullscreenchange', agg);
+  document.addEventListener('webkitfullscreenchange', agg);
+  btn.onclick = () => (puoSchermoIntero() ? toggleFullscreen() : spiegaHome());
+}
+function spiegaHome() {
+  if (document.querySelector('.fs-sheet')) return;
+  const box = el(`<div class="fs-sheet"><div class="fs-card card">
+    <div class="fs-e">📲</div>
+    <h2>Schermo intero su iPhone</h2>
+    <p>Safari sull'iPhone non lo permette dal sito, ma c'è il trucco:</p>
+    <ol>
+      <li>Tocca <b>Condividi</b> <span class="fs-ic">⬆️</span> in basso</li>
+      <li>Scegli <b>Aggiungi alla schermata Home</b></li>
+      <li>Apri <b>Caciara</b> dall'icona: niente barre, tutto schermo 🎉</li>
+    </ol>
+    <p class="fs-n">La prima volta ti chiederà di nuovo il personaggio.</p>
+    <button class="btn lilla">Ok!</button>
+  </div></div>`);
+  box.onclick = e => { if (e.target === box || e.target.closest('button')) box.remove(); };
+  document.body.appendChild(box);
 }
 
 export function vibrate(p = 30) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }

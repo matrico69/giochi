@@ -31,6 +31,11 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 - `quiz-lampo`: quiz 4 risposte coi telefoni.
 - `passaparola`: ruota alfabeto, solo TV + GM. Modalità da solo / 1 contro 1 a turni (punteggio del primo in piccolo), categorie multi-selezione dal GM (domande.json → categorie → lettere), timer al centro della ruota che si ferma sull'errore, pubblico laterale con emote dal telefono.
 
+- `tabu`: Tabù a squadre (Rossi/Blu, nomi in parole.json). Fasi squadre → pronto → gioco → voto/esito → fineturno → fine. Chi descrive vede la carta sul telefono (Indovinata/Passo), i compagni "Indovina!", gli avversari la carta + tasto BIP. BIP ferma il tempo e fa votare tutti i telefoni (parità = niente penalità; il GM può decidere subito); la carta bippata si scarta sempre. TV: solo timer, punteggi squadre, parole indovinate. Punti in classifica: ±100 a ogni membro della squadra. GM vede la carta con `setQuestion({titolo, testo, vietate})`.
+
+## Schermo intero
+`bottoneSchermoIntero(btn)` in ui.js (telefono header, GM header): Fullscreen API (anche webkit per iPad); su iPhone, dove non esiste, spiega "Aggiungi alla schermata Home" (meta apple-mobile-web-app-capable, icona.png, manifest.webmanifest).
+
 ## Test
 `python3 -m http.server` nella root, poi `index.html?local=1`, `play.html?c=CODICE&local=1`, `gm.html?c=CODICE&pin=PIN&local=1` in schede dello stesso browser.
 

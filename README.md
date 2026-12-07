@@ -56,6 +56,18 @@ La ruota dell'alfabeto (21 lettere, 150 secondi). Si risponde **a voce**, il gam
 
 **Aggiungere una categoria**: in [`giochi/passaparola/domande.json`](giochi/passaparola/domande.json), dentro `"categorie"`, copia un blocco esistente e cambia nome, `emoji` e le definizioni. Per ogni lettera puoi mettere quante definizioni vuoi: `{ "tipo": "inizia", "definizione": "...", "risposta": "..." }` (oppure `"tipo": "contiene"` per lettere difficili come H, Q, Z). Le lettere mancanti vengono prese dalle altre categorie.
 
+## Tabù 🤐
+1. **Squadre**: si dividono da sole a caso. Si cambiano toccando i giocatori (TV o iPad), con "Cambia squadra" dal telefono o con 🔀 Mischia.
+2. **Turno**: chi descrive preme **Via!** sul telefono. Vede la carta con ✅ Indovinata e ⏭️ Passo (3 a turno). I compagni indovinano a voce; gli avversari vedono la stessa carta e un grosso tasto **🚨 BIP!**
+3. **BIP**: il tempo si ferma e tutti votano dal telefono se togliere il punto (in caso di parità il punto resta). La carta viene scartata, poi si riparte. Il game master può decidere senza aspettare i voti.
+4. **Sulla TV** ci sono solo il timer, il punteggio e le parole indovinate. Le squadre si alternano: 3 turni a testa da 60 secondi.
+
+Carte e regole stanno in `giochi/tabu/parole.json`: tempo, turni, passi, nomi delle squadre e tutte le carte (parola + 5 vietate).
+Tasti: `G` indovinata, `N` passo, `B` bip, `Y`/`X` per decidere il voto.
+
+## Schermo intero su telefono e iPad
+Usa il tasto ⛶ in alto. Su **iPhone** Safari non lo permette: il tasto spiega come aggiungere Caciara alla schermata Home, e da lì si apre senza barre.
+
 ## Provare senza internet / con più schede
 
 Aggiungi `?local=1` all'indirizzo: TV, telefoni e iPad si possono aprire come **schede dello stesso browser** (utile per provare da soli).

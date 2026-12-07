@@ -3,7 +3,7 @@
 // ============================================================
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust } from './avatar.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero } from './ui.js';
 import { mountCreator } from './creator.js';
 
 const params = new URLSearchParams(location.search);
@@ -157,6 +157,8 @@ async function render(m) {
     }
   }
 }
+
+bottoneSchermoIntero($('#b-fs'));
 
 // ------------------------------------------------------------
 if (code.length === 4) connect(); else askCode();

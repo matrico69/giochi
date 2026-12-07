@@ -1,0 +1,2771 @@
+{
+ "_istruzioni": "Ogni carta: la parola da far indovinare e le 5 vietate. Aggiungi, togli o cambia quello che vuoi. tempo = secondi a turno, turniPerSquadra = quante volte descrive ogni squadra, passiPerTurno = 0 per illimitati, tempoVoto = secondi per votare dopo un BIP.",
+ "tempo": 60,
+ "turniPerSquadra": 3,
+ "passiPerTurno": 3,
+ "puntiParola": 100,
+ "penalitaBip": 100,
+ "tempoVoto": 15,
+ "squadre": [
+  {
+   "nome": "Rossi",
+   "emoji": "🔴"
+  },
+  {
+   "nome": "Blu",
+   "emoji": "🔵"
+  }
+ ],
+ "carte": [
+  {
+   "parola": "Pizza",
+   "vietate": [
+    "forno",
+    "margherita",
+    "Napoli",
+    "mozzarella",
+    "pomodoro"
+   ]
+  },
+  {
+   "parola": "Spaghetti",
+   "vietate": [
+    "pasta",
+    "forchetta",
+    "lunghi",
+    "sugo",
+    "carbonara"
+   ]
+  },
+  {
+   "parola": "Caffè",
+   "vietate": [
+    "tazzina",
+    "bar",
+    "moka",
+    "espresso",
+    "mattina"
+   ]
+  },
+  {
+   "parola": "Gelato",
+   "vietate": [
+    "cono",
+    "coppetta",
+    "freddo",
+    "gusti",
+    "estate"
+   ]
+  },
+  {
+   "parola": "Mare",
+   "vietate": [
+    "spiaggia",
+    "acqua",
+    "onde",
+    "sale",
+    "costume"
+   ]
+  },
+  {
+   "parola": "Montagna",
+   "vietate": [
+    "neve",
+    "vetta",
+    "sci",
+    "alta",
+    "sentiero"
+   ]
+  },
+  {
+   "parola": "Scuola",
+   "vietate": [
+    "maestra",
+    "banco",
+    "lezione",
+    "studenti",
+    "compiti"
+   ]
+  },
+  {
+   "parola": "Ospedale",
+   "vietate": [
+    "medico",
+    "malato",
+    "infermiere",
+    "cura",
+    "ambulanza"
+   ]
+  },
+  {
+   "parola": "Calcio",
+   "vietate": [
+    "pallone",
+    "gol",
+    "squadra",
+    "stadio",
+    "porta"
+   ]
+  },
+  {
+   "parola": "Natale",
+   "vietate": [
+    "dicembre",
+    "regali",
+    "albero",
+    "Babbo",
+    "panettone"
+   ]
+  },
+  {
+   "parola": "Compleanno",
+   "vietate": [
+    "torta",
+    "candeline",
+    "auguri",
+    "festa",
+    "anni"
+   ]
+  },
+  {
+   "parola": "Matrimonio",
+   "vietate": [
+    "sposi",
+    "anello",
+    "chiesa",
+    "abito",
+    "nozze"
+   ]
+  },
+  {
+   "parola": "Cane",
+   "vietate": [
+    "abbaiare",
+    "cuccia",
+    "osso",
+    "guinzaglio",
+    "animale"
+   ]
+  },
+  {
+   "parola": "Gatto",
+   "vietate": [
+    "miagolare",
+    "baffi",
+    "felino",
+    "topo",
+    "fusa"
+   ]
+  },
+  {
+   "parola": "Telefono",
+   "vietate": [
+    "chiamare",
+    "cellulare",
+    "squillare",
+    "numero",
+    "smartphone"
+   ]
+  },
+  {
+   "parola": "Treno",
+   "vietate": [
+    "binario",
+    "stazione",
+    "vagone",
+    "biglietto",
+    "ritardo"
+   ]
+  },
+  {
+   "parola": "Aereo",
+   "vietate": [
+    "volare",
+    "pilota",
+    "aeroporto",
+    "ali",
+    "hostess"
+   ]
+  },
+  {
+   "parola": "Bicicletta",
+   "vietate": [
+    "pedali",
+    "ruote",
+    "sella",
+    "pedalare",
+    "catena"
+   ]
+  },
+  {
+   "parola": "Ombrello",
+   "vietate": [
+    "pioggia",
+    "aprire",
+    "bagnato",
+    "riparo",
+    "manico"
+   ]
+  },
+  {
+   "parola": "Specchio",
+   "vietate": [
+    "riflesso",
+    "immagine",
+    "vetro",
+    "guardarsi",
+    "bagno"
+   ]
+  },
+  {
+   "parola": "Frigorifero",
+   "vietate": [
+    "freddo",
+    "cucina",
+    "latte",
+    "conservare",
+    "congelatore"
+   ]
+  },
+  {
+   "parola": "Dentista",
+   "vietate": [
+    "denti",
+    "carie",
+    "trapano",
+    "bocca",
+    "sorriso"
+   ]
+  },
+  {
+   "parola": "Vampiro",
+   "vietate": [
+    "sangue",
+    "Dracula",
+    "aglio",
+    "morso",
+    "notte"
+   ]
+  },
+  {
+   "parola": "Fantasma",
+   "vietate": [
+    "lenzuolo",
+    "spirito",
+    "paura",
+    "casa",
+    "morto"
+   ]
+  },
+  {
+   "parola": "Sirena",
+   "vietate": [
+    "coda",
+    "pesce",
+    "mare",
+    "canto",
+    "Ariel"
+   ]
+  },
+  {
+   "parola": "Drago",
+   "vietate": [
+    "fuoco",
+    "ali",
+    "cavaliere",
+    "mostro",
+    "sputare"
+   ]
+  },
+  {
+   "parola": "Pirata",
+   "vietate": [
+    "nave",
+    "tesoro",
+    "benda",
+    "uncino",
+    "mare"
+   ]
+  },
+  {
+   "parola": "Astronauta",
+   "vietate": [
+    "spazio",
+    "luna",
+    "razzo",
+    "casco",
+    "NASA"
+   ]
+  },
+  {
+   "parola": "Pompiere",
+   "vietate": [
+    "incendio",
+    "fuoco",
+    "idrante",
+    "camion",
+    "scala"
+   ]
+  },
+  {
+   "parola": "Cuoco",
+   "vietate": [
+    "cucina",
+    "chef",
+    "ristorante",
+    "cappello",
+    "ricetta"
+   ]
+  },
+  {
+   "parola": "Sole",
+   "vietate": [
+    "caldo",
+    "giallo",
+    "luce",
+    "estate",
+    "stella"
+   ]
+  },
+  {
+   "parola": "Luna",
+   "vietate": [
+    "notte",
+    "piena",
+    "satellite",
+    "cielo",
+    "lupo"
+   ]
+  },
+  {
+   "parola": "Arcobaleno",
+   "vietate": [
+    "colori",
+    "pioggia",
+    "cielo",
+    "sette",
+    "arco"
+   ]
+  },
+  {
+   "parola": "Neve",
+   "vietate": [
+    "bianca",
+    "fiocchi",
+    "freddo",
+    "inverno",
+    "pupazzo"
+   ]
+  },
+  {
+   "parola": "Vulcano",
+   "vietate": [
+    "lava",
+    "eruzione",
+    "Etna",
+    "cratere",
+    "fuoco"
+   ]
+  },
+  {
+   "parola": "Deserto",
+   "vietate": [
+    "sabbia",
+    "caldo",
+    "cammello",
+    "Sahara",
+    "oasi"
+   ]
+  },
+  {
+   "parola": "Foresta",
+   "vietate": [
+    "alberi",
+    "bosco",
+    "verde",
+    "animali",
+    "legna"
+   ]
+  },
+  {
+   "parola": "Isola",
+   "vietate": [
+    "mare",
+    "acqua",
+    "circondata",
+    "spiaggia",
+    "deserta"
+   ]
+  },
+  {
+   "parola": "Chitarra",
+   "vietate": [
+    "corde",
+    "suonare",
+    "strumento",
+    "accordi",
+    "elettrica"
+   ]
+  },
+  {
+   "parola": "Pianoforte",
+   "vietate": [
+    "tasti",
+    "bianchi",
+    "neri",
+    "suonare",
+    "coda"
+   ]
+  },
+  {
+   "parola": "Batteria",
+   "vietate": [
+    "tamburi",
+    "bacchette",
+    "suonare",
+    "piatti",
+    "ritmo"
+   ]
+  },
+  {
+   "parola": "Karaoke",
+   "vietate": [
+    "cantare",
+    "microfono",
+    "canzone",
+    "testo",
+    "stonato"
+   ]
+  },
+  {
+   "parola": "Discoteca",
+   "vietate": [
+    "ballare",
+    "musica",
+    "DJ",
+    "notte",
+    "locale"
+   ]
+  },
+  {
+   "parola": "Cinema",
+   "vietate": [
+    "film",
+    "schermo",
+    "popcorn",
+    "sala",
+    "biglietto"
+   ]
+  },
+  {
+   "parola": "Teatro",
+   "vietate": [
+    "palco",
+    "attori",
+    "sipario",
+    "spettacolo",
+    "applausi"
+   ]
+  },
+  {
+   "parola": "Circo",
+   "vietate": [
+    "clown",
+    "tendone",
+    "acrobati",
+    "leoni",
+    "giocoliere"
+   ]
+  },
+  {
+   "parola": "Museo",
+   "vietate": [
+    "quadri",
+    "arte",
+    "visita",
+    "mostra",
+    "opere"
+   ]
+  },
+  {
+   "parola": "Biblioteca",
+   "vietate": [
+    "libri",
+    "prestito",
+    "silenzio",
+    "leggere",
+    "scaffali"
+   ]
+  },
+  {
+   "parola": "Supermercato",
+   "vietate": [
+    "spesa",
+    "carrello",
+    "cassa",
+    "prodotti",
+    "scaffali"
+   ]
+  },
+  {
+   "parola": "Farmacia",
+   "vietate": [
+    "medicine",
+    "ricetta",
+    "croce",
+    "farmacista",
+    "aspirina"
+   ]
+  },
+  {
+   "parola": "Banca",
+   "vietate": [
+    "soldi",
+    "conto",
+    "prestito",
+    "bancomat",
+    "sportello"
+   ]
+  },
+  {
+   "parola": "Poste",
+   "vietate": [
+    "lettera",
+    "pacco",
+    "francobollo",
+    "spedire",
+    "coda"
+   ]
+  },
+  {
+   "parola": "Palestra",
+   "vietate": [
+    "allenamento",
+    "pesi",
+    "muscoli",
+    "esercizi",
+    "tapis"
+   ]
+  },
+  {
+   "parola": "Piscina",
+   "vietate": [
+    "nuotare",
+    "acqua",
+    "cloro",
+    "vasca",
+    "cuffia"
+   ]
+  },
+  {
+   "parola": "Sauna",
+   "vietate": [
+    "caldo",
+    "sudare",
+    "vapore",
+    "legno",
+    "finlandese"
+   ]
+  },
+  {
+   "parola": "Vacanza",
+   "vietate": [
+    "viaggio",
+    "ferie",
+    "riposo",
+    "estate",
+    "valigia"
+   ]
+  },
+  {
+   "parola": "Valigia",
+   "vietate": [
+    "viaggio",
+    "vestiti",
+    "rotelle",
+    "bagaglio",
+    "aereo"
+   ]
+  },
+  {
+   "parola": "Passaporto",
+   "vietate": [
+    "documento",
+    "viaggio",
+    "foto",
+    "confine",
+    "estero"
+   ]
+  },
+  {
+   "parola": "Selfie",
+   "vietate": [
+    "foto",
+    "telefono",
+    "autoscatto",
+    "social",
+    "faccia"
+   ]
+  },
+  {
+   "parola": "Instagram",
+   "vietate": [
+    "foto",
+    "social",
+    "storie",
+    "follower",
+    "like"
+   ]
+  },
+  {
+   "parola": "YouTube",
+   "vietate": [
+    "video",
+    "canale",
+    "iscriviti",
+    "youtuber",
+    "guardare"
+   ]
+  },
+  {
+   "parola": "Netflix",
+   "vietate": [
+    "serie",
+    "film",
+    "abbonamento",
+    "guardare",
+    "streaming"
+   ]
+  },
+  {
+   "parola": "WhatsApp",
+   "vietate": [
+    "messaggi",
+    "chat",
+    "gruppo",
+    "spunte",
+    "verde"
+   ]
+  },
+  {
+   "parola": "Password",
+   "vietate": [
+    "segreta",
+    "accesso",
+    "parola",
+    "chiave",
+    "account"
+   ]
+  },
+  {
+   "parola": "Computer",
+   "vietate": [
+    "tastiera",
+    "mouse",
+    "schermo",
+    "internet",
+    "PC"
+   ]
+  },
+  {
+   "parola": "Robot",
+   "vietate": [
+    "macchina",
+    "automa",
+    "metallo",
+    "intelligenza",
+    "artificiale"
+   ]
+  },
+  {
+   "parola": "Videogioco",
+   "vietate": [
+    "giocare",
+    "console",
+    "PlayStation",
+    "joystick",
+    "livello"
+   ]
+  },
+  {
+   "parola": "Scacchi",
+   "vietate": [
+    "re",
+    "regina",
+    "scacchiera",
+    "pedone",
+    "matto"
+   ]
+  },
+  {
+   "parola": "Carte",
+   "vietate": [
+    "mazzo",
+    "briscola",
+    "scopa",
+    "giocare",
+    "poker"
+   ]
+  },
+  {
+   "parola": "Dado",
+   "vietate": [
+    "sei",
+    "facce",
+    "lanciare",
+    "numero",
+    "gioco"
+   ]
+  },
+  {
+   "parola": "Puzzle",
+   "vietate": [
+    "pezzi",
+    "incastrare",
+    "immagine",
+    "tessere",
+    "montare"
+   ]
+  },
+  {
+   "parola": "Lego",
+   "vietate": [
+    "mattoncini",
+    "costruire",
+    "plastica",
+    "colorati",
+    "gioco"
+   ]
+  },
+  {
+   "parola": "Bambola",
+   "vietate": [
+    "Barbie",
+    "giocattolo",
+    "bambina",
+    "capelli",
+    "vestiti"
+   ]
+  },
+  {
+   "parola": "Altalena",
+   "vietate": [
+    "parco",
+    "dondolare",
+    "bambini",
+    "spingere",
+    "giardino"
+   ]
+  },
+  {
+   "parola": "Scivolo",
+   "vietate": [
+    "parco",
+    "scendere",
+    "bambini",
+    "giochi",
+    "scala"
+   ]
+  },
+  {
+   "parola": "Palloncino",
+   "vietate": [
+    "aria",
+    "gonfiare",
+    "festa",
+    "scoppiare",
+    "elio"
+   ]
+  },
+  {
+   "parola": "Fuochi d'artificio",
+   "vietate": [
+    "Capodanno",
+    "botti",
+    "cielo",
+    "esplodere",
+    "colori"
+   ]
+  },
+  {
+   "parola": "Capodanno",
+   "vietate": [
+    "anno",
+    "mezzanotte",
+    "brindisi",
+    "countdown",
+    "festa"
+   ]
+  },
+  {
+   "parola": "Halloween",
+   "vietate": [
+    "zucca",
+    "dolcetto",
+    "scherzetto",
+    "mostri",
+    "ottobre"
+   ]
+  },
+  {
+   "parola": "Pasqua",
+   "vietate": [
+    "uova",
+    "colomba",
+    "cioccolato",
+    "coniglio",
+    "primavera"
+   ]
+  },
+  {
+   "parola": "Carnevale",
+   "vietate": [
+    "maschere",
+    "coriandoli",
+    "costume",
+    "chiacchiere",
+    "Venezia"
+   ]
+  },
+  {
+   "parola": "Befana",
+   "vietate": [
+    "scopa",
+    "calza",
+    "carbone",
+    "gennaio",
+    "vecchia"
+   ]
+  },
+  {
+   "parola": "Babbo Natale",
+   "vietate": [
+    "barba",
+    "renne",
+    "regali",
+    "rosso",
+    "slitta"
+   ]
+  },
+  {
+   "parola": "Torta",
+   "vietate": [
+    "dolce",
+    "compleanno",
+    "candeline",
+    "forno",
+    "fetta"
+   ]
+  },
+  {
+   "parola": "Lasagna",
+   "vietate": [
+    "pasta",
+    "forno",
+    "besciamella",
+    "ragù",
+    "strati"
+   ]
+  },
+  {
+   "parola": "Tiramisù",
+   "vietate": [
+    "mascarpone",
+    "savoiardi",
+    "caffè",
+    "dolce",
+    "cacao"
+   ]
+  },
+  {
+   "parola": "Panino",
+   "vietate": [
+    "pane",
+    "prosciutto",
+    "imbottito",
+    "mangiare",
+    "salumi"
+   ]
+  },
+  {
+   "parola": "Sushi",
+   "vietate": [
+    "pesce",
+    "riso",
+    "crudo",
+    "giapponese",
+    "bacchette"
+   ]
+  },
+  {
+   "parola": "Hamburger",
+   "vietate": [
+    "carne",
+    "panino",
+    "McDonald's",
+    "patatine",
+    "americano"
+   ]
+  },
+  {
+   "parola": "Nutella",
+   "vietate": [
+    "cioccolato",
+    "nocciole",
+    "spalmare",
+    "pane",
+    "barattolo"
+   ]
+  },
+  {
+   "parola": "Birra",
+   "vietate": [
+    "bere",
+    "schiuma",
+    "bionda",
+    "alcol",
+    "boccale"
+   ]
+  },
+  {
+   "parola": "Vino",
+   "vietate": [
+    "rosso",
+    "bianco",
+    "uva",
+    "bicchiere",
+    "cantina"
+   ]
+  },
+  {
+   "parola": "Spritz",
+   "vietate": [
+    "aperitivo",
+    "Aperol",
+    "arancione",
+    "bere",
+    "prosecco"
+   ]
+  },
+  {
+   "parola": "Uovo",
+   "vietate": [
+    "gallina",
+    "tuorlo",
+    "guscio",
+    "frittata",
+    "sodo"
+   ]
+  },
+  {
+   "parola": "Banana",
+   "vietate": [
+    "gialla",
+    "frutto",
+    "scimmia",
+    "sbucciare",
+    "buccia"
+   ]
+  },
+  {
+   "parola": "Mela",
+   "vietate": [
+    "frutto",
+    "rossa",
+    "Adamo",
+    "verde",
+    "torsolo"
+   ]
+  },
+  {
+   "parola": "Limone",
+   "vietate": [
+    "giallo",
+    "aspro",
+    "agrumi",
+    "succo",
+    "spremere"
+   ]
+  },
+  {
+   "parola": "Cipolla",
+   "vietate": [
+    "piangere",
+    "lacrime",
+    "tagliare",
+    "verdura",
+    "strati"
+   ]
+  },
+  {
+   "parola": "Pomodoro",
+   "vietate": [
+    "rosso",
+    "salsa",
+    "insalata",
+    "sugo",
+    "ortaggio"
+   ]
+  },
+  {
+   "parola": "Patata",
+   "vietate": [
+    "patatine",
+    "purè",
+    "fritte",
+    "tubero",
+    "buccia"
+   ]
+  },
+  {
+   "parola": "Cioccolato",
+   "vietate": [
+    "dolce",
+    "cacao",
+    "fondente",
+    "tavoletta",
+    "latte"
+   ]
+  },
+  {
+   "parola": "Popcorn",
+   "vietate": [
+    "mais",
+    "cinema",
+    "scoppiare",
+    "burro",
+    "sale"
+   ]
+  },
+  {
+   "parola": "Zanzara",
+   "vietate": [
+    "pungere",
+    "prurito",
+    "estate",
+    "ronzio",
+    "insetto"
+   ]
+  },
+  {
+   "parola": "Ape",
+   "vietate": [
+    "miele",
+    "pungere",
+    "alveare",
+    "insetto",
+    "fiori"
+   ]
+  },
+  {
+   "parola": "Ragno",
+   "vietate": [
+    "tela",
+    "zampe",
+    "otto",
+    "insetto",
+    "paura"
+   ]
+  },
+  {
+   "parola": "Serpente",
+   "vietate": [
+    "strisciare",
+    "veleno",
+    "sibilo",
+    "rettile",
+    "cobra"
+   ]
+  },
+  {
+   "parola": "Leone",
+   "vietate": [
+    "re",
+    "giungla",
+    "criniera",
+    "ruggire",
+    "felino"
+   ]
+  },
+  {
+   "parola": "Elefante",
+   "vietate": [
+    "proboscide",
+    "grande",
+    "zanne",
+    "orecchie",
+    "Africa"
+   ]
+  },
+  {
+   "parola": "Giraffa",
+   "vietate": [
+    "collo",
+    "lungo",
+    "macchie",
+    "alta",
+    "Africa"
+   ]
+  },
+  {
+   "parola": "Scimmia",
+   "vietate": [
+    "banana",
+    "albero",
+    "primate",
+    "saltare",
+    "gorilla"
+   ]
+  },
+  {
+   "parola": "Pinguino",
+   "vietate": [
+    "freddo",
+    "Antartide",
+    "bianco",
+    "nero",
+    "uccello"
+   ]
+  },
+  {
+   "parola": "Squalo",
+   "vietate": [
+    "pinna",
+    "denti",
+    "mare",
+    "pesce",
+    "morso"
+   ]
+  },
+  {
+   "parola": "Delfino",
+   "vietate": [
+    "mare",
+    "intelligente",
+    "salto",
+    "pinna",
+    "mammifero"
+   ]
+  },
+  {
+   "parola": "Mucca",
+   "vietate": [
+    "latte",
+    "muggire",
+    "fattoria",
+    "macchie",
+    "campo"
+   ]
+  },
+  {
+   "parola": "Gallina",
+   "vietate": [
+    "uova",
+    "pollaio",
+    "coccodè",
+    "pulcino",
+    "fattoria"
+   ]
+  },
+  {
+   "parola": "Cavallo",
+   "vietate": [
+    "galoppo",
+    "sella",
+    "criniera",
+    "nitrire",
+    "cavalcare"
+   ]
+  },
+  {
+   "parola": "Unicorno",
+   "vietate": [
+    "corno",
+    "magico",
+    "cavallo",
+    "arcobaleno",
+    "bianco"
+   ]
+  },
+  {
+   "parola": "Dinosauro",
+   "vietate": [
+    "estinto",
+    "preistoria",
+    "T-Rex",
+    "fossili",
+    "Jurassic"
+   ]
+  },
+  {
+   "parola": "Re",
+   "vietate": [
+    "corona",
+    "trono",
+    "regina",
+    "castello",
+    "regno"
+   ]
+  },
+  {
+   "parola": "Principessa",
+   "vietate": [
+    "castello",
+    "principe",
+    "corona",
+    "favola",
+    "Disney"
+   ]
+  },
+  {
+   "parola": "Strega",
+   "vietate": [
+    "scopa",
+    "magia",
+    "cappello",
+    "pozione",
+    "incantesimo"
+   ]
+  },
+  {
+   "parola": "Mago",
+   "vietate": [
+    "magia",
+    "bacchetta",
+    "trucco",
+    "cappello",
+    "coniglio"
+   ]
+  },
+  {
+   "parola": "Supereroe",
+   "vietate": [
+    "poteri",
+    "mantello",
+    "salvare",
+    "Superman",
+    "maschera"
+   ]
+  },
+  {
+   "parola": "Poliziotto",
+   "vietate": [
+    "arresto",
+    "legge",
+    "divisa",
+    "ladro",
+    "pattuglia"
+   ]
+  },
+  {
+   "parola": "Ladro",
+   "vietate": [
+    "rubare",
+    "furto",
+    "polizia",
+    "scappare",
+    "gioielli"
+   ]
+  },
+  {
+   "parola": "Giudice",
+   "vietate": [
+    "tribunale",
+    "sentenza",
+    "martello",
+    "processo",
+    "legge"
+   ]
+  },
+  {
+   "parola": "Avvocato",
+   "vietate": [
+    "tribunale",
+    "difesa",
+    "cliente",
+    "causa",
+    "legge"
+   ]
+  },
+  {
+   "parola": "Insegnante",
+   "vietate": [
+    "scuola",
+    "classe",
+    "alunni",
+    "lezione",
+    "voti"
+   ]
+  },
+  {
+   "parola": "Parrucchiere",
+   "vietate": [
+    "capelli",
+    "taglio",
+    "forbici",
+    "shampoo",
+    "phon"
+   ]
+  },
+  {
+   "parola": "Idraulico",
+   "vietate": [
+    "tubi",
+    "acqua",
+    "perdita",
+    "rubinetto",
+    "bagno"
+   ]
+  },
+  {
+   "parola": "Postino",
+   "vietate": [
+    "lettere",
+    "posta",
+    "consegna",
+    "cassetta",
+    "pacchi"
+   ]
+  },
+  {
+   "parola": "Influencer",
+   "vietate": [
+    "social",
+    "follower",
+    "Instagram",
+    "sponsor",
+    "video"
+   ]
+  },
+  {
+   "parola": "Sposa",
+   "vietate": [
+    "matrimonio",
+    "abito",
+    "bianco",
+    "velo",
+    "marito"
+   ]
+  },
+  {
+   "parola": "Nonna",
+   "vietate": [
+    "anziana",
+    "nipoti",
+    "cucina",
+    "nonno",
+    "vecchia"
+   ]
+  },
+  {
+   "parola": "Gemelli",
+   "vietate": [
+    "uguali",
+    "fratelli",
+    "due",
+    "identici",
+    "nati"
+   ]
+  },
+  {
+   "parola": "Fidanzato",
+   "vietate": [
+    "amore",
+    "coppia",
+    "ragazza",
+    "relazione",
+    "baci"
+   ]
+  },
+  {
+   "parola": "Bacio",
+   "vietate": [
+    "labbra",
+    "amore",
+    "baciare",
+    "guancia",
+    "schiocco"
+   ]
+  },
+  {
+   "parola": "Sbadiglio",
+   "vietate": [
+    "sonno",
+    "bocca",
+    "stanco",
+    "aprire",
+    "noia"
+   ]
+  },
+  {
+   "parola": "Starnuto",
+   "vietate": [
+    "naso",
+    "raffreddore",
+    "etciù",
+    "salute",
+    "allergia"
+   ]
+  },
+  {
+   "parola": "Solletico",
+   "vietate": [
+    "ridere",
+    "piedi",
+    "ascelle",
+    "dita",
+    "toccare"
+   ]
+  },
+  {
+   "parola": "Russare",
+   "vietate": [
+    "dormire",
+    "rumore",
+    "notte",
+    "naso",
+    "letto"
+   ]
+  },
+  {
+   "parola": "Sogno",
+   "vietate": [
+    "dormire",
+    "notte",
+    "incubo",
+    "letto",
+    "immaginare"
+   ]
+  },
+  {
+   "parola": "Sveglia",
+   "vietate": [
+    "mattina",
+    "suonare",
+    "orologio",
+    "alzarsi",
+    "dormire"
+   ]
+  },
+  {
+   "parola": "Letto",
+   "vietate": [
+    "dormire",
+    "cuscino",
+    "lenzuolo",
+    "materasso",
+    "camera"
+   ]
+  },
+  {
+   "parola": "Divano",
+   "vietate": [
+    "sedersi",
+    "salotto",
+    "cuscini",
+    "televisione",
+    "comodo"
+   ]
+  },
+  {
+   "parola": "Doccia",
+   "vietate": [
+    "lavarsi",
+    "acqua",
+    "bagno",
+    "sapone",
+    "shampoo"
+   ]
+  },
+  {
+   "parola": "Spazzolino",
+   "vietate": [
+    "denti",
+    "dentifricio",
+    "lavare",
+    "setole",
+    "bocca"
+   ]
+  },
+  {
+   "parola": "Lavatrice",
+   "vietate": [
+    "panni",
+    "lavare",
+    "bucato",
+    "centrifuga",
+    "detersivo"
+   ]
+  },
+  {
+   "parola": "Aspirapolvere",
+   "vietate": [
+    "polvere",
+    "pulire",
+    "pavimento",
+    "Folletto",
+    "aspirare"
+   ]
+  },
+  {
+   "parola": "Chiave",
+   "vietate": [
+    "porta",
+    "aprire",
+    "serratura",
+    "chiudere",
+    "mazzo"
+   ]
+  },
+  {
+   "parola": "Tatuaggio",
+   "vietate": [
+    "pelle",
+    "inchiostro",
+    "ago",
+    "disegno",
+    "tatuatore"
+   ]
+  },
+  {
+   "parola": "Occhiali",
+   "vietate": [
+    "vista",
+    "lenti",
+    "occhi",
+    "sole",
+    "montatura"
+   ]
+  },
+  {
+   "parola": "Cappello",
+   "vietate": [
+    "testa",
+    "berretto",
+    "indossare",
+    "sole",
+    "cappellino"
+   ]
+  },
+  {
+   "parola": "Scarpe",
+   "vietate": [
+    "piedi",
+    "lacci",
+    "tacco",
+    "paio",
+    "ginnastica"
+   ]
+  },
+  {
+   "parola": "Pigiama",
+   "vietate": [
+    "dormire",
+    "notte",
+    "vestito",
+    "letto",
+    "casa"
+   ]
+  },
+  {
+   "parola": "Costume",
+   "vietate": [
+    "mare",
+    "piscina",
+    "bikini",
+    "nuotare",
+    "slip"
+   ]
+  },
+  {
+   "parola": "Calzino",
+   "vietate": [
+    "piede",
+    "paio",
+    "scarpa",
+    "bucato",
+    "spaiato"
+   ]
+  },
+  {
+   "parola": "Ciabatte",
+   "vietate": [
+    "casa",
+    "piedi",
+    "infradito",
+    "comode",
+    "pantofole"
+   ]
+  },
+  {
+   "parola": "Trucco",
+   "vietate": [
+    "rossetto",
+    "mascara",
+    "viso",
+    "bellezza",
+    "ombretto"
+   ]
+  },
+  {
+   "parola": "Profumo",
+   "vietate": [
+    "odore",
+    "spruzzare",
+    "boccetta",
+    "fragranza",
+    "naso"
+   ]
+  },
+  {
+   "parola": "Barba",
+   "vietate": [
+    "peli",
+    "rasoio",
+    "uomo",
+    "faccia",
+    "baffi"
+   ]
+  },
+  {
+   "parola": "Parrucca",
+   "vietate": [
+    "capelli",
+    "finti",
+    "testa",
+    "calvo",
+    "travestimento"
+   ]
+  },
+  {
+   "parola": "Tennis",
+   "vietate": [
+    "racchetta",
+    "pallina",
+    "rete",
+    "campo",
+    "Sinner"
+   ]
+  },
+  {
+   "parola": "Basket",
+   "vietate": [
+    "canestro",
+    "pallone",
+    "NBA",
+    "palleggio",
+    "tiro"
+   ]
+  },
+  {
+   "parola": "Pallavolo",
+   "vietate": [
+    "rete",
+    "schiacciata",
+    "palla",
+    "battuta",
+    "squadra"
+   ]
+  },
+  {
+   "parola": "Olimpiadi",
+   "vietate": [
+    "medaglie",
+    "sport",
+    "oro",
+    "giochi",
+    "atleti"
+   ]
+  },
+  {
+   "parola": "Formula 1",
+   "vietate": [
+    "auto",
+    "corsa",
+    "Ferrari",
+    "pilota",
+    "gran premio"
+   ]
+  },
+  {
+   "parola": "Sci",
+   "vietate": [
+    "neve",
+    "montagna",
+    "bastoncini",
+    "pista",
+    "sciare"
+   ]
+  },
+  {
+   "parola": "Surf",
+   "vietate": [
+    "onde",
+    "tavola",
+    "mare",
+    "cavalcare",
+    "spiaggia"
+   ]
+  },
+  {
+   "parola": "Pesca",
+   "vietate": [
+    "pesce",
+    "canna",
+    "amo",
+    "lago",
+    "pescatore"
+   ]
+  },
+  {
+   "parola": "Yoga",
+   "vietate": [
+    "posizioni",
+    "meditazione",
+    "tappetino",
+    "respiro",
+    "rilassarsi"
+   ]
+  },
+  {
+   "parola": "Maratona",
+   "vietate": [
+    "correre",
+    "chilometri",
+    "corsa",
+    "traguardo",
+    "42"
+   ]
+  },
+  {
+   "parola": "Medaglia",
+   "vietate": [
+    "oro",
+    "argento",
+    "bronzo",
+    "vincere",
+    "collo"
+   ]
+  },
+  {
+   "parola": "Arbitro",
+   "vietate": [
+    "fischietto",
+    "partita",
+    "cartellino",
+    "regole",
+    "rigore"
+   ]
+  },
+  {
+   "parola": "Rigore",
+   "vietate": [
+    "calcio",
+    "porta",
+    "portiere",
+    "dischetto",
+    "tiro"
+   ]
+  },
+  {
+   "parola": "Tifoso",
+   "vietate": [
+    "squadra",
+    "stadio",
+    "sciarpa",
+    "curva",
+    "cori"
+   ]
+  },
+  {
+   "parola": "Coppa",
+   "vietate": [
+    "trofeo",
+    "vincere",
+    "campionato",
+    "alzare",
+    "premio"
+   ]
+  },
+  {
+   "parola": "Sanremo",
+   "vietate": [
+    "festival",
+    "canzoni",
+    "Ariston",
+    "cantanti",
+    "febbraio"
+   ]
+  },
+  {
+   "parola": "Oscar",
+   "vietate": [
+    "premio",
+    "cinema",
+    "statuetta",
+    "attore",
+    "Hollywood"
+   ]
+  },
+  {
+   "parola": "Harry Potter",
+   "vietate": [
+    "mago",
+    "Hogwarts",
+    "bacchetta",
+    "occhiali",
+    "Voldemort"
+   ]
+  },
+  {
+   "parola": "Titanic",
+   "vietate": [
+    "nave",
+    "iceberg",
+    "affondare",
+    "DiCaprio",
+    "film"
+   ]
+  },
+  {
+   "parola": "Frankenstein",
+   "vietate": [
+    "mostro",
+    "scienziato",
+    "cuciture",
+    "vita",
+    "creatura"
+   ]
+  },
+  {
+   "parola": "Pinocchio",
+   "vietate": [
+    "naso",
+    "bugie",
+    "burattino",
+    "Geppetto",
+    "legno"
+   ]
+  },
+  {
+   "parola": "Cenerentola",
+   "vietate": [
+    "scarpetta",
+    "principe",
+    "mezzanotte",
+    "matrigna",
+    "ballo"
+   ]
+  },
+  {
+   "parola": "Biancaneve",
+   "vietate": [
+    "nani",
+    "mela",
+    "strega",
+    "specchio",
+    "principessa"
+   ]
+  },
+  {
+   "parola": "Colosseo",
+   "vietate": [
+    "Roma",
+    "gladiatori",
+    "anfiteatro",
+    "antico",
+    "romani"
+   ]
+  },
+  {
+   "parola": "Torre Eiffel",
+   "vietate": [
+    "Parigi",
+    "Francia",
+    "ferro",
+    "alta",
+    "monumento"
+   ]
+  },
+  {
+   "parola": "Venezia",
+   "vietate": [
+    "gondola",
+    "canali",
+    "laguna",
+    "San Marco",
+    "acqua"
+   ]
+  },
+  {
+   "parola": "Milano",
+   "vietate": [
+    "Duomo",
+    "città",
+    "Lombardia",
+    "moda",
+    "Navigli"
+   ]
+  },
+  {
+   "parola": "Roma",
+   "vietate": [
+    "capitale",
+    "Colosseo",
+    "Papa",
+    "eterna",
+    "Italia"
+   ]
+  },
+  {
+   "parola": "Napoli",
+   "vietate": [
+    "pizza",
+    "Vesuvio",
+    "Maradona",
+    "città",
+    "Campania"
+   ]
+  },
+  {
+   "parola": "Sicilia",
+   "vietate": [
+    "isola",
+    "Palermo",
+    "arancini",
+    "Etna",
+    "mafia"
+   ]
+  },
+  {
+   "parola": "America",
+   "vietate": [
+    "Stati Uniti",
+    "New York",
+    "USA",
+    "continente",
+    "Colombo"
+   ]
+  },
+  {
+   "parola": "Giappone",
+   "vietate": [
+    "Tokyo",
+    "sushi",
+    "samurai",
+    "Asia",
+    "sol levante"
+   ]
+  },
+  {
+   "parola": "Inghilterra",
+   "vietate": [
+    "Londra",
+    "regina",
+    "tè",
+    "inglese",
+    "Regno Unito"
+   ]
+  },
+  {
+   "parola": "Piramide",
+   "vietate": [
+    "Egitto",
+    "faraone",
+    "triangolo",
+    "deserto",
+    "mummia"
+   ]
+  },
+  {
+   "parola": "Mummia",
+   "vietate": [
+    "Egitto",
+    "bende",
+    "faraone",
+    "sarcofago",
+    "piramide"
+   ]
+  },
+  {
+   "parola": "Muro",
+   "vietate": [
+    "mattoni",
+    "parete",
+    "casa",
+    "costruire",
+    "Berlino"
+   ]
+  },
+  {
+   "parola": "Ascensore",
+   "vietate": [
+    "salire",
+    "piani",
+    "pulsanti",
+    "scendere",
+    "scale"
+   ]
+  },
+  {
+   "parola": "Semaforo",
+   "vietate": [
+    "rosso",
+    "verde",
+    "giallo",
+    "strada",
+    "incrocio"
+   ]
+  },
+  {
+   "parola": "Autostrada",
+   "vietate": [
+    "casello",
+    "macchine",
+    "corsie",
+    "pedaggio",
+    "viaggio"
+   ]
+  },
+  {
+   "parola": "Benzina",
+   "vietate": [
+    "carburante",
+    "distributore",
+    "auto",
+    "pieno",
+    "diesel"
+   ]
+  },
+  {
+   "parola": "Taxi",
+   "vietate": [
+    "macchina",
+    "tassista",
+    "corsa",
+    "giallo",
+    "passaggio"
+   ]
+  },
+  {
+   "parola": "Patente",
+   "vietate": [
+    "guidare",
+    "esame",
+    "auto",
+    "documento",
+    "punti"
+   ]
+  },
+  {
+   "parola": "Multa",
+   "vietate": [
+    "vigile",
+    "pagare",
+    "sanzione",
+    "divieto",
+    "polizia"
+   ]
+  },
+  {
+   "parola": "Incidente",
+   "vietate": [
+    "scontro",
+    "auto",
+    "feriti",
+    "ambulanza",
+    "botto"
+   ]
+  },
+  {
+   "parola": "Ambulanza",
+   "vietate": [
+    "ospedale",
+    "sirena",
+    "emergenza",
+    "118",
+    "ferito"
+   ]
+  },
+  {
+   "parola": "Influenza",
+   "vietate": [
+    "febbre",
+    "malato",
+    "raffreddore",
+    "virus",
+    "inverno"
+   ]
+  },
+  {
+   "parola": "Febbre",
+   "vietate": [
+    "termometro",
+    "temperatura",
+    "malato",
+    "gradi",
+    "caldo"
+   ]
+  },
+  {
+   "parola": "Mal di testa",
+   "vietate": [
+    "dolore",
+    "aspirina",
+    "testa",
+    "emicrania",
+    "tachipirina"
+   ]
+  },
+  {
+   "parola": "Dieta",
+   "vietate": [
+    "dimagrire",
+    "peso",
+    "mangiare",
+    "chili",
+    "bilancia"
+   ]
+  },
+  {
+   "parola": "Bilancia",
+   "vietate": [
+    "peso",
+    "chili",
+    "pesare",
+    "dieta",
+    "salire"
+   ]
+  },
+  {
+   "parola": "Orologio",
+   "vietate": [
+    "ore",
+    "tempo",
+    "polso",
+    "lancette",
+    "minuti"
+   ]
+  },
+  {
+   "parola": "Calendario",
+   "vietate": [
+    "giorni",
+    "mesi",
+    "anno",
+    "date",
+    "settimane"
+   ]
+  },
+  {
+   "parola": "Lunedì",
+   "vietate": [
+    "settimana",
+    "giorno",
+    "primo",
+    "lavoro",
+    "domenica"
+   ]
+  },
+  {
+   "parola": "Weekend",
+   "vietate": [
+    "sabato",
+    "domenica",
+    "fine",
+    "settimana",
+    "riposo"
+   ]
+  },
+  {
+   "parola": "Sciopero",
+   "vietate": [
+    "lavoratori",
+    "protesta",
+    "sindacato",
+    "treni",
+    "lavoro"
+   ]
+  },
+  {
+   "parola": "Stipendio",
+   "vietate": [
+    "soldi",
+    "lavoro",
+    "mese",
+    "busta paga",
+    "guadagnare"
+   ]
+  },
+  {
+   "parola": "Capo",
+   "vietate": [
+    "lavoro",
+    "ufficio",
+    "comandare",
+    "dipendenti",
+    "boss"
+   ]
+  },
+  {
+   "parola": "Riunione",
+   "vietate": [
+    "ufficio",
+    "colleghi",
+    "incontro",
+    "lavoro",
+    "call"
+   ]
+  },
+  {
+   "parola": "Esame",
+   "vietate": [
+    "università",
+    "voto",
+    "studiare",
+    "professore",
+    "prova"
+   ]
+  },
+  {
+   "parola": "Laurea",
+   "vietate": [
+    "università",
+    "corona",
+    "alloro",
+    "tesi",
+    "dottore"
+   ]
+  },
+  {
+   "parola": "Compiti",
+   "vietate": [
+    "scuola",
+    "casa",
+    "esercizi",
+    "maestra",
+    "quaderno"
+   ]
+  },
+  {
+   "parola": "Gita",
+   "vietate": [
+    "scuola",
+    "pullman",
+    "viaggio",
+    "classe",
+    "visita"
+   ]
+  },
+  {
+   "parola": "Zaino",
+   "vietate": [
+    "spalle",
+    "scuola",
+    "borsa",
+    "libri",
+    "montagna"
+   ]
+  },
+  {
+   "parola": "Matita",
+   "vietate": [
+    "scrivere",
+    "gomma",
+    "disegnare",
+    "temperino",
+    "grafite"
+   ]
+  },
+  {
+   "parola": "Forbici",
+   "vietate": [
+    "tagliare",
+    "carta",
+    "lame",
+    "ritagliare",
+    "attrezzo"
+   ]
+  },
+  {
+   "parola": "Colla",
+   "vietate": [
+    "attaccare",
+    "stick",
+    "incollare",
+    "Vinavil",
+    "appiccicosa"
+   ]
+  },
+  {
+   "parola": "Dizionario",
+   "vietate": [
+    "parole",
+    "significato",
+    "libro",
+    "vocabolario",
+    "lingua"
+   ]
+  },
+  {
+   "parola": "Barzelletta",
+   "vietate": [
+    "ridere",
+    "battuta",
+    "raccontare",
+    "divertente",
+    "Totti"
+   ]
+  },
+  {
+   "parola": "Bugia",
+   "vietate": [
+    "mentire",
+    "vero",
+    "Pinocchio",
+    "naso",
+    "falso"
+   ]
+  },
+  {
+   "parola": "Segreto",
+   "vietate": [
+    "nascondere",
+    "dire",
+    "nessuno",
+    "confidare",
+    "svelare"
+   ]
+  },
+  {
+   "parola": "Fortuna",
+   "vietate": [
+    "sorte",
+    "quadrifoglio",
+    "caso",
+    "vincere",
+    "sfiga"
+   ]
+  },
+  {
+   "parola": "Lotteria",
+   "vietate": [
+    "biglietto",
+    "vincere",
+    "numeri",
+    "premio",
+    "gratta"
+   ]
+  },
+  {
+   "parola": "Casinò",
+   "vietate": [
+    "giocare",
+    "soldi",
+    "roulette",
+    "fiches",
+    "scommessa"
+   ]
+  },
+  {
+   "parola": "Tesoro",
+   "vietate": [
+    "oro",
+    "mappa",
+    "pirati",
+    "forziere",
+    "nascosto"
+   ]
+  },
+  {
+   "parola": "Mappa",
+   "vietate": [
+    "carta",
+    "strade",
+    "orientarsi",
+    "cartina",
+    "città"
+   ]
+  },
+  {
+   "parola": "Bussola",
+   "vietate": [
+    "nord",
+    "ago",
+    "orientarsi",
+    "direzione",
+    "sud"
+   ]
+  },
+  {
+   "parola": "Tenda",
+   "vietate": [
+    "campeggio",
+    "dormire",
+    "picchetti",
+    "montare",
+    "sacco a pelo"
+   ]
+  },
+  {
+   "parola": "Falò",
+   "vietate": [
+    "fuoco",
+    "legna",
+    "spiaggia",
+    "notte",
+    "chitarra"
+   ]
+  },
+  {
+   "parola": "Grigliata",
+   "vietate": [
+    "carne",
+    "brace",
+    "barbecue",
+    "salsicce",
+    "amici"
+   ]
+  },
+  {
+   "parola": "Pic-nic",
+   "vietate": [
+    "prato",
+    "cestino",
+    "coperta",
+    "mangiare",
+    "parco"
+   ]
+  },
+  {
+   "parola": "Gelosia",
+   "vietate": [
+    "geloso",
+    "fidanzato",
+    "invidia",
+    "tradimento",
+    "amore"
+   ]
+  },
+  {
+   "parola": "Fantacalcio",
+   "vietate": [
+    "asta",
+    "squadra",
+    "giocatori",
+    "voti",
+    "lega"
+   ]
+  },
+  {
+   "parola": "Monopoli",
+   "vietate": [
+    "gioco",
+    "soldi",
+    "case",
+    "alberghi",
+    "prigione"
+   ]
+  },
+  {
+   "parola": "Nascondino",
+   "vietate": [
+    "contare",
+    "cercare",
+    "nascondersi",
+    "tana",
+    "gioco"
+   ]
+  },
+  {
+   "parola": "Tombola",
+   "vietate": [
+    "numeri",
+    "cartella",
+    "Natale",
+    "cinquina",
+    "estrarre"
+   ]
+  },
+  {
+   "parola": "Ballo",
+   "vietate": [
+    "ballare",
+    "musica",
+    "danza",
+    "passi",
+    "coppia"
+   ]
+  },
+  {
+   "parola": "Tango",
+   "vietate": [
+    "ballo",
+    "Argentina",
+    "coppia",
+    "passione",
+    "danza"
+   ]
+  },
+  {
+   "parola": "Applauso",
+   "vietate": [
+    "mani",
+    "battere",
+    "bravo",
+    "pubblico",
+    "spettacolo"
+   ]
+  },
+  {
+   "parola": "Fischio",
+   "vietate": [
+    "fischiare",
+    "labbra",
+    "suono",
+    "arbitro",
+    "fischietto"
+   ]
+  },
+  {
+   "parola": "Eco",
+   "vietate": [
+    "ripetere",
+    "voce",
+    "montagna",
+    "suono",
+    "rimbombo"
+   ]
+  },
+  {
+   "parola": "Ombra",
+   "vietate": [
+    "sole",
+    "buio",
+    "scura",
+    "luce",
+    "sagoma"
+   ]
+  },
+  {
+   "parola": "Buio",
+   "vietate": [
+    "luce",
+    "notte",
+    "scuro",
+    "paura",
+    "nero"
+   ]
+  },
+  {
+   "parola": "Silenzio",
+   "vietate": [
+    "rumore",
+    "zitto",
+    "muto",
+    "parlare",
+    "quiete"
+   ]
+  },
+  {
+   "parola": "Paura",
+   "vietate": [
+    "spavento",
+    "horror",
+    "tremare",
+    "coraggio",
+    "fifa"
+   ]
+  },
+  {
+   "parola": "Noia",
+   "vietate": [
+    "annoiarsi",
+    "sbadiglio",
+    "niente",
+    "fare",
+    "palloso"
+   ]
+  },
+  {
+   "parola": "Fame",
+   "vietate": [
+    "mangiare",
+    "stomaco",
+    "cibo",
+    "appetito",
+    "pancia"
+   ]
+  },
+  {
+   "parola": "Sete",
+   "vietate": [
+    "bere",
+    "acqua",
+    "gola",
+    "secco",
+    "caldo"
+   ]
+  },
+  {
+   "parola": "Sonno",
+   "vietate": [
+    "dormire",
+    "stanco",
+    "sbadiglio",
+    "letto",
+    "occhi"
+   ]
+  },
+  {
+   "parola": "Fretta",
+   "vietate": [
+    "veloce",
+    "ritardo",
+    "tempo",
+    "correre",
+    "sbrigarsi"
+   ]
+  },
+  {
+   "parola": "Ritardo",
+   "vietate": [
+    "tardi",
+    "orario",
+    "aspettare",
+    "puntuale",
+    "treno"
+   ]
+  },
+  {
+   "parola": "Dormiglione",
+   "vietate": [
+    "dormire",
+    "sveglia",
+    "letto",
+    "pigro",
+    "mattina"
+   ]
+  },
+  {
+   "parola": "Pigro",
+   "vietate": [
+    "divano",
+    "lavorare",
+    "voglia",
+    "fannullone",
+    "lento"
+   ]
+  },
+  {
+   "parola": "Testardo",
+   "vietate": [
+    "cocciuto",
+    "idea",
+    "cambiare",
+    "mulo",
+    "ostinato"
+   ]
+  },
+  {
+   "parola": "Tirchio",
+   "vietate": [
+    "soldi",
+    "avaro",
+    "spendere",
+    "pagare",
+    "braccino"
+   ]
+  },
+  {
+   "parola": "Spoiler",
+   "vietate": [
+    "finale",
+    "film",
+    "serie",
+    "rovinare",
+    "svelare"
+   ]
+  },
+  {
+   "parola": "Meme",
+   "vietate": [
+    "internet",
+    "divertente",
+    "immagine",
+    "virale",
+    "social"
+   ]
+  },
+  {
+   "parola": "Emoji",
+   "vietate": [
+    "faccine",
+    "messaggio",
+    "smile",
+    "chat",
+    "telefono"
+   ]
+  },
+  {
+   "parola": "Wi-Fi",
+   "vietate": [
+    "internet",
+    "rete",
+    "password",
+    "connessione",
+    "segnale"
+   ]
+  },
+  {
+   "parola": "Batteria scarica",
+   "vietate": [
+    "telefono",
+    "carica",
+    "caricabatterie",
+    "percentuale",
+    "spento"
+   ]
+  },
+  {
+   "parola": "Ex",
+   "vietate": [
+    "fidanzato",
+    "lasciati",
+    "passato",
+    "relazione",
+    "ritorno"
+   ]
+  },
+  {
+   "parola": "Suocera",
+   "vietate": [
+    "marito",
+    "moglie",
+    "madre",
+    "mamma",
+    "parenti"
+   ]
+  },
+  {
+   "parola": "Vicino di casa",
+   "vietate": [
+    "casa",
+    "accanto",
+    "condominio",
+    "rumore",
+    "pianerottolo"
+   ]
+  },
+  {
+   "parola": "Influenza intestinale",
+   "vietate": [
+    "pancia",
+    "bagno",
+    "virus",
+    "stomaco",
+    "vomito"
+   ]
+  }
+ ]
+}

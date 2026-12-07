@@ -89,3 +89,7 @@ body.gm { overflow: auto; font-size: 16px; }
 .prow .minus { background: #FFB3A8; box-shadow: 0 4px 0 #C9665A; }
 .prow .plus { background: var(--menta); box-shadow: 0 4px 0 #2E9C74; }
 .prow .kick { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.08); opacity: .6; }
+
+/* parole vietate (Tabù) */
+.qviet { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.qviet span { padding: 7px 12px; border-radius: 999px; background: rgba(255,122,107,.16); border: 1.5px solid rgba(255,122,107,.45); font-weight: 800; font-size: 1.05em; }

@@ -3,7 +3,7 @@
 // ============================================================
 import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero } from './ui.js';
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
@@ -78,9 +78,10 @@ function drawScreen() {
   if (st.screen !== 'game' || !q) { c.classList.add('hidden'); return; }
   c.classList.remove('hidden');
   const L = ['A', 'B', 'C', 'D', 'E', 'F'];
-  c.innerHTML = `<div class="qhead"><h3>Domanda ${esc(q.numero || '')}</h3><span class="chip dark">solo tu vedi la risposta</span></div>
+  c.innerHTML = `<div class="qhead"><h3>${esc(q.titolo || 'Domanda ' + (q.numero || ''))}</h3><span class="chip dark">solo tu vedi la risposta</span></div>
     <p class="qtext">${esc(q.testo || '')}</p>
     ${q.risposte?.length ? `<div class="qans">${q.risposte.map((r, i) => `<div class="qa a${i} ${i === q.corretta ? 'ok' : ''}"><b>${L[i]}</b><span>${esc(r)}</span>${i === q.corretta ? '<i>✓</i>' : ''}</div>`).join('')}</div>` : ''}
+    ${q.vietate?.length ? `<div class="qviet">${q.vietate.map(v => `<span>⛔ ${esc(v)}</span>`).join('')}</div>` : ''}
     ${q.nota ? `<p class="qnote">💡 ${esc(q.nota)}</p>` : ''}
     ${q.prossima ? `<p class="qnext">Prossima: ${esc(q.prossima)}</p>` : ''}`;
 }
@@ -155,4 +156,5 @@ function drawPlayers() {
 
 // ------------------------------------------------------------
 $('#g-tema').onclick = () => cmd('tema');
+bottoneSchermoIntero($('#g-fs'), { testo: 'Schermo intero' });
 if (code.length === 4 && pin.length === 4) { login(); connect(); } else login();

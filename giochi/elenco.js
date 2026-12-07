@@ -7,6 +7,7 @@
 export default [
   'quiz-lampo',
   'passaparola',
+  'tabu',
   { nome: 'Chi l\'ha detto?', icona: '💬', colore: '#FF8FB8' },
   { nome: 'Buzz!', icona: '🔔', colore: '#63B8FF' },
   { nome: 'Disegna e indovina', icona: '🎨', colore: '#5ED6A8' },
