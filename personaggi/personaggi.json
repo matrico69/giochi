@@ -1,4 +1,51 @@
 {
  "tela": 1024,
- "personaggi": {}
+ "personaggi": {
+  "giulia": {
+   "nome": "Giulia",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/giulia/base.webp",
+     "faccia": [
+      483,
+      281,
+      210
+     ]
+    },
+    "bigbabol": {
+     "nome": "Bigbabol",
+     "img": "personaggi/giulia/bigbabol.webp",
+     "faccia": [
+      492,
+      261,
+      211
+     ]
+    }
+   }
+  },
+  "marco": {
+   "nome": "Marco",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/marco/base.webp",
+     "faccia": [
+      510,
+      327,
+      260
+     ]
+    },
+    "ilre": {
+     "nome": "Ilre",
+     "img": "personaggi/marco/ilre.webp",
+     "faccia": [
+      492,
+      349,
+      251
+     ]
+    }
+   }
+  }
+ }
 }
