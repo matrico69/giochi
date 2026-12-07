@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1736">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Caciara · game master</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/gm.css">
+</head>
+<body class="gm">
+  <section id="g-login" class="gscreen hidden">
+    <div class="login card">
+      <div class="big">🎛️</div>
+      <h1>Game master</h1>
+      <p>Codice stanza e PIN li trovi sulla TV<br>(bottone “Game master”)</p>
+      <input id="in-code" maxlength="4" placeholder="CODICE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <input id="in-pin" maxlength="4" placeholder="PIN" inputmode="numeric" autocomplete="off">
+      <button class="btn big lilla" id="b-login">Collegati</button>
+      <p class="err" id="err"></p>
+    </div>
+  </section>
+
+  <section id="g-panel" class="gscreen hidden">
+    <header class="ghead">
+      <div class="logo mini">CACIARA</div>
+      <span class="chip dark" id="g-room"></span>
+      <span class="chip dark" id="g-screen"></span>
+      <span class="cdot" id="g-dot"></span>
+    </header>
+    <div class="ggrid">
+      <div class="col">
+        <div class="gcard" id="c-cmd"></div>
+        <div class="gcard" id="c-game"></div>
+        <div class="gcard" id="c-timer"></div>
+      </div>
+      <div class="col">
+        <div class="gcard" id="c-players"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/gm.js"></script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+// ============================================================
+//  host.js — il "cervello" dello schermo principale
+//  Gestisce: stanza, giocatori, punteggi, timer, game master,
+//  e fa partire i giochi che stanno in /giochi
+// ============================================================
+import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
+import { renderAvatar, COLORI, lighter } from './avatar.js';
+import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen } from './ui.js';
+import { mountCreator } from './creator.js';
+import ELENCO from '../giochi/elenco.js';
+
+const MAX_GIOCATORI = 12;
+
+const S = {
+  screen: 'title',
+  players: new Map(),   // pid -> { id, name, avatar, score, local, connected, peer }
+  peers: new Map(),     // peerId -> { kind: 'player'|'gm', pid }
+  phoneScreens: new Map(), // pid -> ultimo messaggio "screen" (per chi si ricollega)
+  games: [],
+  selected: null,
+  current: null,        // { meta, handlers, controls, info }
+  paused: false,
+  overlay: null,        // tipo di overlay aperto
+  nextWaiter: null,     // promessa in attesa di "avanti"
+  gmPin: sessionStorage.getItem('caciara-pin') || String(1000 + Math.floor(Math.random() * 9000)),
+};
+sessionStorage.setItem('caciara-pin', S.gmPin);
+
+let net = null;
+const code = sessionStorage.getItem('caciara-code') || randomCode();
+sessionStorage.setItem('caciara-code', code);
+
+// ------------------------------------------------------------
+//  Adatta la tela 1600×900 allo schermo
+// ------------------------------------------------------------
+function fit() { document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1600, innerHeight / 900)); }
+addEventListener('resize', fit); fit();
+
+// ------------------------------------------------------------
+//  Salvataggio giocatori (se ricarichi la pagina non perdi i punti)
+// ------------------------------------------------------------
+function save() {
+  const arr = [...S.players.values()].map(({ id, name, avatar, score, local }) => ({ id, name, avatar, score, local }));
+  sessionStorage.setItem('caciara-players', JSON.stringify(arr));
+}
+function restore() {
+  try {
+    for (const p of JSON.parse(sessionStorage.getItem('caciara-players') || '[]'))
+      S.players.set(p.id, { ...p, connected: !!p.local, peer: null });
+  } catch (e) {}
+}
+
+// ------------------------------------------------------------
+//  Rete
+// ------------------------------------------------------------
+async function startNet() {
+  const netEl = $('#net');
+  try {
+    net = await createHost({
+      code,
+      onMessage,
+      onConnect: () => {},
+      onDisconnect,
+      onStatus: s => {
+        netEl.textContent = { online: '● Pronto a ricevere giocatori', reconnecting: '◌ Riconnessione…', 'waiting-id': '◌ Riapro la stanza…' }[s] || s;
+        netEl.style.color = s === 'online' ? '#23946A' : '#C8891C';
+      },
+    });
+    if (isLocal) netEl.textContent = '● Modalità prova (stesso browser)';
+  } catch (e) {
+    netEl.textContent = '✕ Collegamento non riuscito: ricarica la pagina';
+    netEl.style.color = '#C9405A';
+    console.error(e);
+  }
+}
+
+function onMessage(peerId, msg) {
+  if (!msg || !msg.t) return;
+  const who = S.peers.get(peerId);
+  switch (msg.t) {
+    case 'hello': return playerHello(peerId, msg);
+    case 'profile': {
+      const p = who && S.players.get(who.pid);
+      if (!p) return;
+      p.name = clean(msg.name) || p.name; p.avatar = msg.avatar || p.avatar;
+      renderPlayers(); renderScorebar(); save(); gmSync();
+      return;
+    }
+    case 'input': {
+      const p = who && S.players.get(who.pid);
+      if (!p || S.paused || !S.current?.handlers?.onInput) return;
+      try { S.current.handlers.onInput(p, msg.data); } catch (e) { console.error(e); }
+      return;
+    }
+    case 'gm-hello':
+      if (String(msg.pin) === S.gmPin) {
+        S.peers.set(peerId, { kind: 'gm' });
+        net.send(peerId, { t: 'gm-ok', code });
+        updateGmDot(); gmSync(true);
+        if (S.overlay === 'gm') closeOverlay();
+        toast('🎛️ Game master collegato');
+        sfx.join();
+      } else net.send(peerId, { t: 'gm-bad' });
+      return;
+    case 'gm':
+      if (who?.kind === 'gm') handleGM(msg);
+      return;
+  }
+}
+
+const clean = s => String(s || '').trim().slice(0, 12);
+
+function playerHello(peerId, msg) {
+  let p = S.players.get(msg.pid);
+  const isNew = !p;
+  if (isNew) {
+    if (S.players.size >= MAX_GIOCATORI) return net.send(peerId, { t: 'full' });
+    p = { id: msg.pid, name: clean(msg.name) || 'Giocatore', avatar: msg.avatar, score: 0, local: false };
+    S.players.set(p.id, p);
+  } else {
+    // stesso telefono che si ricollega: chiudi il vecchio collegamento
+    if (p.peer && p.peer !== peerId) S.peers.delete(p.peer);
+    p.name = clean(msg.name) || p.name; p.avatar = msg.avatar || p.avatar;
+  }
+  const wasOff = !p.connected;
+  p.peer = peerId; p.connected = true;
+  S.peers.set(peerId, { kind: 'player', pid: p.id });
+  net.send(peerId, { t: 'you', player: pub(p) });
+
+  // rimanda la schermata giusta
+  const last = S.phoneScreens.get(p.id);
+  if (S.screen === 'game' && last) net.send(peerId, last);
+  else if (S.screen === 'game') sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: 'Si gioca!', text: 'Guarda la TV 📺', emoji: '👀' } });
+  else sendScreen(p.id, { t: 'screen', view: 'lobby' });
+
+  if (isNew) { sfx.join(); toast(`${renderAvatar(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
+  else if (wasOff) toast(`${renderAvatar(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è tornato</span>`, 1800);
+  renderPlayers(isNew ? p.id : null); renderScorebar(); save(); gmSync();
+  if (S.current?.handlers?.onPlayerJoin) try { S.current.handlers.onPlayerJoin(p, isNew); } catch (e) { console.error(e); }
+}
+
+function onDisconnect(peerId) {
+  const who = S.peers.get(peerId);
+  S.peers.delete(peerId);
+  if (!who) return;
+  if (who.kind === 'gm') { updateGmDot(); toast('🎛️ Game master scollegato'); return; }
+  const p = S.players.get(who.pid);
+  if (p && p.peer === peerId) {
+    p.connected = false; p.peer = null;
+    renderPlayers(); renderScorebar(); gmSync();
+  }
+}
+
+const pub = p => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, local: !!p.local, connected: !!p.connected });
+
+function sendScreen(pid, msg) {
+  S.phoneScreens.set(pid, msg);
+  const p = S.players.get(pid);
+  if (p?.peer) net?.send(p.peer, msg);
+}
+function sendYou(p) { if (p.peer) net?.send(p.peer, { t: 'you', player: pub(p) }); }
+
+// ------------------------------------------------------------
+//  Schermate
+// ------------------------------------------------------------
+function show(screen) {
+  S.screen = screen;
+  $$('.screen').forEach(s => s.classList.add('hidden'));
+  $('#s-' + screen).classList.remove('hidden');
+  gmSync();
+}
+
+function titleScreen() {
+  const box = $('.floaters');
+  const spots = [[90, 90], [1350, 70], [180, 600], [1380, 560], [620, 720], [980, 740], [40, 350], [1480, 330]];
+  box.innerHTML = spots.map(([x, y], i) => {
+    const av = { specie: ['blob', 'gatto', 'orso', 'coniglio', 'mostro', 'alieno', 'fantasma', 'goccia'][i], colore: Object.keys(COLORI)[i], occhi: ['grandi', 'felici', 'tondi', 'stelline', 'occhiolino', 'tondi', 'felici', 'grandi'][i], bocca: ['aperta', 'gatto', 'sorriso', 'lingua', 'dentino', 'o', 'sorriso', 'aperta'][i], accessorio: ['festa', 'corona', 'fiocco', 'nessuno', 'occhiali', 'cuffie', 'aureola', 'fiore'][i] };
+    return `<div style="left:${x}px;top:${y}px;--d:${4 + (i % 3)}s;animation-delay:${-i * .7}s">${renderAvatar(av, { size: 120 + (i % 3) * 20 })}</div>`;
+  }).join('');
+  const go = () => { audio.unlock(); sfx.whoosh(); lobby(); };
+  $('#b-press').onclick = go;
+}
+
+async function lobby() {
+  stopGame();
+  show('lobby');
+  for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' });
+  renderPlayers();
+}
+
+// ------------------------------------------------------------
+//  Lobby: codice, QR, giochi, giocatori
+// ------------------------------------------------------------
+async function renderTicket() {
+  $('#code').innerHTML = [...code].map((c, i) => `<span style="animation-delay:${.15 + i * .08}s">${c}</span>`).join('');
+  const url = pageUrl('play.html', { c: code });
+  $('#qr').innerHTML = await qrSvg(url);
+  const short = new URL('play.html', location.href);
+  $('#url').textContent = short.host + short.pathname.replace(/\/play\.html$/, '/play');
+}
+
+async function loadGames() {
+  S.games = [];
+  for (const entry of ELENCO) {
+    if (typeof entry === 'string') {
+      try {
+        const mod = await import(`../giochi/${entry}/game.js`);
+        S.games.push({ ...mod.default, id: entry, base: new URL(`../giochi/${entry}/`, import.meta.url).href });
+      } catch (e) { console.error('Gioco non caricato:', entry, e); }
+    } else S.games.push({ ...entry, presto: true });
+  }
+  renderGames();
+}
+
+function renderGames() {
+  const box = $('#games');
+  box.innerHTML = '';
+  S.games.forEach((g, i) => {
+    const card = el(`<button class="game-card ${g.presto ? 'soon' : ''} ${S.selected === g.id ? 'sel' : ''}" style="--gc:${g.colore || '#B98BFF'};animation-delay:${.1 + i * .06}s">
+      <div class="art"><i>${g.icona || '🎲'}</i></div>
+      <div class="info"><h3>${esc(g.nome)}</h3>
+        <div class="chips">${g.presto ? '<span class="chip">🔒 Presto</span>' :
+          `<span class="chip">${g.collegamento ? '📱 Telefoni' : '📺 Solo TV'}</span><span class="chip">👥 ${g.minGiocatori || 1}+</span>`}</div></div>
+    </button>`);
+    if (!g.presto) card.onclick = () => { S.selected = g.id; sfx.pop(); renderGames(); updateStart(); gmSync(); };
+    box.appendChild(card);
+  });
+}
+
+function playersList() { return [...S.players.values()]; }
+
+function renderPlayers(newId) {
+  const box = $('#players');
+  if (!box) return;
+  const list = playersList();
+  $('#count').textContent = `${list.length}/${MAX_GIOCATORI}`;
+  box.innerHTML = '';
+  list.forEach(p => {
+    const col = COLORI[p.avatar?.colore] || '#B98BFF';
+    const d = el(`<div class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
+      <div class="bub">${renderAvatar(p.avatar, { size: 96 })}</div>
+      <div class="nm">${esc(p.name)}</div>
+      ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
+    </div>`);
+    d.onclick = e => playerMenu(p, d);
+    box.appendChild(d);
+  });
+  for (let i = list.length; i < MAX_GIOCATORI; i++) box.appendChild(el(`<div class="pl empty"><div class="bub">＋</div></div>`));
+  updateStart();
+}
+
+function playerMenu(p, anchor) {
+  $$('.popover').forEach(x => x.remove());
+  const r = anchor.getBoundingClientRect(), app = $('#app').getBoundingClientRect();
+  const sc = app.width / 1600;
+  const pop = el(`<div class="popover card"><button class="btn corallo">Rimuovi ${esc(p.name)}</button><button class="btn panna">Annulla</button></div>`);
+  pop.style.left = (r.left - app.left) / sc - 20 + 'px';
+  pop.style.top = (r.top - app.top) / sc - 70 + 'px';
+  pop.children[0].onclick = () => { removePlayer(p.id); pop.remove(); };
+  pop.children[1].onclick = () => pop.remove();
+  $('#app').appendChild(pop);
+}
+
+function removePlayer(pid) {
+  const p = S.players.get(pid);
+  if (!p) return;
+  if (p.peer) { net.send(p.peer, { t: 'kicked' }); S.peers.delete(p.peer); }
+  S.players.delete(pid); S.phoneScreens.delete(pid);
+  sfx.leave(); renderPlayers(); renderScorebar(); save(); gmSync();
+}
+
+function canStart() {
+  const g = S.games.find(x => x.id === S.selected);
+  if (!g) return false;
+  const n = playersList().filter(p => g.collegamento ? !p.local : true).length;
+  return n >= (g.minGiocatori || 1);
+}
+function updateStart() { const b = $('#b-start'); if (b) b.disabled = !canStart(); }
+
+// ---------- giocatori senza telefono ----------
+function addLocalPlayer() {
+  if (S.players.size >= MAX_GIOCATORI) return toast('Stanza piena!');
+  const box = openOverlay('add', `<div class="modal card">
+      <button class="x">✕</button>
+      <h2>Nuovo giocatore</h2><p class="sub">Per chi gioca senza telefono</p>
+      <div class="cr"></div>
+      <div class="row"><button class="btn big menta ok">Aggiungi</button></div>
+    </div>`);
+  const cr = mountCreator(box.querySelector('.cr'), {});
+  setTimeout(() => cr.focus(), 100);
+  box.querySelector('.x').onclick = closeOverlay;
+  box.querySelector('.ok').onclick = () => {
+    const name = cr.name || 'Ospite';
+    const p = { id: 'L' + randomId(), name: clean(name), avatar: cr.avatar, score: 0, local: true, connected: true, peer: null };
+    S.players.set(p.id, p);
+    closeOverlay(); sfx.join(); renderPlayers(p.id); renderScorebar(); save(); gmSync();
+  };
+}
+
+// ---------- pannello game master ----------
+async function gmPanel() {
+  const url = pageUrl('gm.html', { c: code, pin: S.gmPin });
+  const box = openOverlay('gm', `<div class="modal card" style="width:760px">
+      <button class="x">✕</button>
+      <h2>🎛️ Game master</h2>
+      <p class="sub">Inquadra il QR con l'iPad: da lì gestisci punti, timer e domande</p>
+      <div class="gm-box"><div class="qr">${await qrSvg(url)}</div>
+        <div><div class="label">PIN</div><div class="pin">${S.gmPin}</div><div class="label" style="margin-top:10px">Codice stanza: ${code}</div></div></div>
+    </div>`);
+  box.querySelector('.x').onclick = closeOverlay;
+}
+function updateGmDot() {
+  const on = [...S.peers.values()].some(x => x.kind === 'gm');
+  $('#gm-dot')?.classList.toggle('on', on);
+}
+
+// ------------------------------------------------------------
+//  Overlay generico
+// ------------------------------------------------------------
+function openOverlay(kind, html) {
+  const o = $('#overlay');
+  o.innerHTML = html; o.classList.remove('hidden');
+  S.overlay = kind;
+  return o;
+}
+function closeOverlay() {
+  const o = $('#overlay');
+  o.classList.add('hidden'); o.innerHTML = '';
+  S.overlay = null;
+}
+
+// ------------------------------------------------------------
+//  Timer
+// ------------------------------------------------------------
+const timer = {
+  total: 0, remaining: 0, running: false, _int: null, onEnd: null, onTick: null,
+  start(sec, { onEnd, onTick } = {}) {
+    this.stop();
+    this.total = this.remaining = sec; this.onEnd = onEnd || null; this.onTick = onTick || null;
+    this.running = true; this._loop(); this.draw(true); gmSync();
+  },
+  _loop() {
+    clearInterval(this._int);
+    this._int = setInterval(() => {
+      if (!this.running || S.paused) return;
+      this.remaining = Math.max(0, this.remaining - 1);
+      if (this.remaining <= 5 && this.remaining > 0) sfx.tick();
+      this.onTick && this.onTick(this.remaining);
+      this.draw(); gmSync();
+      if (this.remaining <= 0) {
+        this.running = false; clearInterval(this._int); sfx.timeUp();
+        const cb = this.onEnd; this.onEnd = null;
+        if (cb) cb(); else S.current?.handlers?.onTimerEnd?.();
+      }
+    }, 1000);
+  },
+  pause() { this.running = false; this.draw(); gmSync(); },
+  resume() { if (this.remaining > 0) { this.running = true; this._loop(); this.draw(); gmSync(); } },
+  add(s) { this.remaining = Math.max(0, this.remaining + s); this.total = Math.max(this.total, this.remaining); this.draw(); gmSync(); },
+  stop() { clearInterval(this._int); this.running = false; this.total = this.remaining = 0; this.onEnd = null; this.draw(); gmSync(); },
+  draw(reset) {
+    const t = $('#timer');
+    if (!this.total) { t.classList.add('hidden'); return; }
+    t.classList.remove('hidden');
+    const c = 2 * Math.PI * 52, fg = t.querySelector('.fg');
+    fg.style.strokeDasharray = c;
+    if (reset) { fg.style.transition = 'none'; fg.style.strokeDashoffset = 0; void fg.offsetWidth; fg.style.transition = ''; }
+    fg.style.strokeDashoffset = c * (1 - this.remaining / this.total);
+    t.querySelector('span').textContent = this.remaining;
+    t.classList.toggle('low', this.remaining <= 5);
+    t.classList.toggle('paused', !this.running || S.paused);
+  },
+};
+
+// ------------------------------------------------------------
+//  Punteggi
+// ------------------------------------------------------------
+function addPoints(pid, n, { silent } = {}) {
+  const p = S.players.get(pid);
+  if (!p || !n) return;
+  p.score = Math.max(0, p.score + n);
+  save(); sendYou(p); gmSync();
+  renderScorebar();
+  if (!silent) {
+    const sb = $(`.sb[data-id="${pid}"]`);
+    if (sb) { const f = el(`<div class="plus ${n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${n}</div>`); sb.appendChild(f); setTimeout(() => f.remove(), 1700); }
+  }
+}
+
+function renderScorebar(marks = {}) {
+  const bar = $('#scorebar');
+  if (!bar || S.screen !== 'game') return;
+  const list = playersList();
+  const existing = new Map($$('.sb', bar).map(e => [e.dataset.id, e]));
+  bar.querySelectorAll('.sb').forEach(e => { if (!S.players.has(e.dataset.id)) e.remove(); });
+  for (const p of list) {
+    let e = existing.get(p.id);
+    if (!e) {
+      e = el(`<div class="sb pop-in" data-id="${p.id}">${renderAvatar(p.avatar, { size: 58 })}<div class="col"><span class="n"></span><span class="s"></span></div></div>`);
+      bar.appendChild(e);
+    }
+    e.querySelector('.n').textContent = p.name;
+    countTo(e.querySelector('.s'), p.score);
+    e.classList.toggle('off', !p.connected);
+    if (marks[p.id] !== undefined) e.classList.toggle('done', !!marks[p.id]);
+  }
+}
+function countTo(node, target) {
+  const from = Number(node.dataset.v || 0);
+  node.dataset.v = target;
+  if (from === target) { node.textContent = target; return; }
+  const t0 = performance.now(), d = 700;
+  (function f(t) {
+    const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+    node.textContent = Math.round(from + (target - from) * e);
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+// ---------- classifica ----------
+function showScores({ title = 'Classifica', wait = true } = {}) {
+  const list = playersList().sort((a, b) => b.score - a.score);
+  const max = Math.max(1, ...list.map(p => p.score));
+  const box = openOverlay('scores', `<div class="board card">
+    <h2>🏆 ${esc(title)}</h2>
+    <div class="rows">${list.map((p, i) => `<div class="brow" style="animation-delay:${i * .07}s;--pc:${COLORI[p.avatar?.colore] || '#B98BFF'}">
+      <div class="pos">${i + 1}</div>${renderAvatar(p.avatar, { size: 74 })}<div class="nm">${esc(p.name)}</div>
+      <div class="bar"><i data-w="${(p.score / max) * 100}"></i></div><div class="pt">${p.score}</div></div>`).join('')}</div>
+    <div class="press-next">Avanti: <b>SPAZIO</b> o dal game master</div>
+  </div>`);
+  setTimeout(() => box.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%'), 300);
+  sfx.whoosh();
+  gmSync();
+  if (!wait) return Promise.resolve();
+  return waitNext().then(() => { if (S.overlay === 'scores') closeOverlay(); gmSync(); });
+}
+
+async function podium() {
+  const list = playersList().sort((a, b) => b.score - a.score);
+  const [a, b, c] = list;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, umore: n === 1 ? 'felice' : undefined })}<div class="nm">${esc(p.name)}</div><div class="pt">${p.score} punti</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  openOverlay('podium', `<div class="podium"><h1 class="logo">Vince ${esc(a?.name || '…')}!</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div></div>`);
+  setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
+  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: p === a ? { title: 'HAI VINTO! 🏆', text: `${p.score} punti`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${p.score} punti`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
+  await waitNext();
+  closeOverlay();
+}
+
+// ------------------------------------------------------------
+//  "Avanti": tastiera, click o game master
+// ------------------------------------------------------------
+function waitNext() {
+  return new Promise(res => { S.nextWaiter = res; gmSync(); });
+}
+function next() {
+  if (S.nextWaiter) { const r = S.nextWaiter; S.nextWaiter = null; sfx.click(); r(); gmSync(); return; }
+  action('next');
+}
+function action(id) {
+  const h = S.current?.handlers;
+  if (h?.onAction) try { h.onAction(id); } catch (e) { console.error(e); }
+}
+
+function setPaused(v) {
+  if (S.screen !== 'game') return;
+  S.paused = v;
+  if (v) {
+    openOverlay('pause', `<div class="pause-card card"><div class="ic">☕</div><h1>Pausa</h1><p>Si riprende tra poco…</p></div>`);
+    S.current?.handlers?.onPause?.(true);
+  } else {
+    if (S.overlay === 'pause') closeOverlay();
+    S.current?.handlers?.onPause?.(false);
+  }
+  timer.draw(); gmSync();
+}
+
+// ------------------------------------------------------------
+//  Avvio e fine di un gioco
+// ------------------------------------------------------------
+async function startGame(id) {
+  const meta = S.games.find(g => g.id === id && !g.presto);
+  if (!meta) return;
+  S.selected = id;
+  closeOverlay(); $$('.popover').forEach(x => x.remove());
+  show('game');
+  const stage = $('#stage');
+  stage.innerHTML = '';
+  $('#scorebar').innerHTML = '';
+  S.current = { meta, handlers: {}, controls: [], info: '' };
+  S.paused = false;
+  renderScorebar();
+
+  for (const p of playersList()) sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: meta.nome, text: 'Si parte! Guarda la TV 📺', emoji: meta.icona } });
+
+  // intro
+  stage.innerHTML = `<div class="intro"><div class="card"><div class="ic">${meta.icona}</div><h1>${esc(meta.nome)}</h1><p>${esc(meta.descrizione || '')}</p></div></div>`;
+  sfx.fanfare();
+  await sleep(2800);
+  if (S.current?.meta !== meta) return;
+  stage.innerHTML = '';
+
+  const ctx = makeCtx(meta);
+  try {
+    S.current.handlers = (await meta.host(ctx)) || {};
+  } catch (e) {
+    console.error(e);
+    toast('⚠️ Errore nel gioco: ' + esc(e.message));
+  }
+  gmSync();
+}
+
+function stopGame() {
+  if (!S.current) return;
+  try { S.current.handlers?.destroy?.(); } catch (e) { console.error(e); }
+  S.current = null; S.paused = false; S.nextWaiter = null;
+  timer.stop();
+  $('#stage').innerHTML = '';
+  closeOverlay();
+}
+
+function makeCtx(meta) {
+  const alive = () => S.current?.meta === meta;
+  return {
+    meta,
+    stage: $('#stage'),
+    base: meta.base,
+    // giocatori
+    players: (opts = {}) => playersList().filter(p => opts.conTelefono ? !p.local : true),
+    player: pid => S.players.get(pid),
+    addPoints,
+    // telefoni
+    sendTo: (pid, view, data) => alive() && sendScreen(pid, { t: 'screen', view: 'game', game: meta.id, sub: view, data }),
+    sendAll: (view, data, filter) => alive() && playersList().forEach(p => (!filter || filter(p)) && sendScreen(p.id, { t: 'screen', view: 'game', game: meta.id, sub: view, data })),
+    phoneWait: (pid, data) => {
+      const targets = pid ? [S.players.get(pid)].filter(Boolean) : playersList();
+      targets.forEach(p => sendScreen(p.id, { t: 'screen', view: 'wait', data }));
+    },
+    // tempo e ritmo
+    timer,
+    waitNext,
+    sleep,
+    // game master
+    setControls: controls => { if (alive()) { S.current.controls = controls || []; gmSync(); } },
+    setInfo: info => { if (alive()) { S.current.info = info || ''; gmSync(); } },
+    // grafica
+    showScores, podium, confetti, sfx, renderAvatar, esc, el, toast,
+    markPlayers: marks => renderScorebar(marks),
+    // dati
+    loadJSON: async file => (await fetch(new URL(file, meta.base), { cache: 'no-store' })).json(),
+    // fine
+    end: async ({ podio = true } = {}) => {
+      if (!alive()) return;
+      timer.stop();
+      if (podio) await podium();
+      lobby();
+    },
+    get alive() { return alive(); },
+    get paused() { return S.paused; },
+  };
+}
+
+// ------------------------------------------------------------
+//  Game master (iPad)
+// ------------------------------------------------------------
+function handleGM(m) {
+  switch (m.cmd) {
+    case 'points': addPoints(m.pid, Number(m.delta) || 0); break;
+    case 'setScore': { const p = S.players.get(m.pid); if (p) addPoints(p.id, (Number(m.value) || 0) - p.score, { silent: true }); break; }
+    case 'timer':
+      if (m.action === 'start') timer.start(Number(m.sec) || 30);
+      else if (m.action === 'pause') timer.pause();
+      else if (m.action === 'resume') timer.resume();
+      else if (m.action === 'add') timer.add(Number(m.sec) || 10);
+      else if (m.action === 'stop') timer.stop();
+      break;
+    case 'next': next(); break;
+    case 'action': action(m.id); break;
+    case 'scores':
+      if (S.overlay === 'scores') { if (S.nextWaiter) next(); else closeOverlay(); }
+      else showScores({ wait: true });
+      break;
+    case 'pause': setPaused(!S.paused); break;
+    case 'lobby': lobby(); break;
+    case 'select': S.selected = m.id; renderGames(); updateStart(); break;
+    case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
+    case 'kick': removePlayer(m.pid); break;
+    case 'title': if (S.screen === 'title') { audio.unlock(); lobby(); } break;
+  }
+  gmSync();
+}
+
+let gmTimer = null;
+function gmSync(now) {
+  if (!net) return;
+  const send = () => {
+    gmTimer = null;
+    const state = {
+      screen: S.screen,
+      paused: S.paused,
+      overlay: S.overlay,
+      waitingNext: !!S.nextWaiter,
+      code,
+      selected: S.selected,
+      players: playersList().map(pub),
+      games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
+      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info } : null,
+      timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
+    };
+    for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
+  };
+  if (now) { clearTimeout(gmTimer); send(); }
+  else if (!gmTimer) gmTimer = setTimeout(send, 80);
+}
+
+// ------------------------------------------------------------
+//  Tastiera
+// ------------------------------------------------------------
+addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  const k = e.key.toLowerCase();
+  if (S.screen === 'title' && (k === 'enter' || k === ' ')) { e.preventDefault(); audio.unlock(); sfx.whoosh(); lobby(); return; }
+  if (k === 'f') toggleFullscreen();
+  else if (k === 'm') { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; }
+  else if (S.screen === 'lobby' && k === 'enter' && !S.overlay && canStart()) startGame(S.selected);
+  else if (k === 'escape') {
+    if (S.overlay && S.overlay !== 'pause' && S.overlay !== 'scores' && S.overlay !== 'podium') closeOverlay();
+    else if (S.screen === 'game') { if (confirm('Tornare alla lobby? Il gioco in corso finisce.')) lobby(); }
+  }
+  else if (S.screen === 'game') {
+    if (k === ' ' || k === 'enter' || k === 'arrowright') { e.preventDefault(); next(); }
+    else if (k === 'p') setPaused(!S.paused);
+    else if (k === 's') handleGM({ cmd: 'scores' });
+    else S.current?.handlers?.onKey?.(e);
+  }
+});
+
+// ------------------------------------------------------------
+//  Avvio
+// ------------------------------------------------------------
+$('#b-gm').onclick = gmPanel;
+$('#b-add').onclick = addLocalPlayer;
+$('#b-start').onclick = () => canStart() && startGame(S.selected);
+$('#b-fs').onclick = toggleFullscreen;
+$('#b-mute').textContent = audio.muted ? '🔇' : '🔊';
+$('#b-mute').onclick = () => { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; };
+document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')) $$('.popover').forEach(x => x.remove()); });
+
+restore();
+titleScreen();
+renderTicket();
+renderPlayers();
+loadGames();
+startNet();
+
+// per i test dalla console
+window.caciara = { S, startGame, lobby, addPoints, timer };

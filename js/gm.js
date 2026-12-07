@@ -1,0 +1,138 @@
+// ============================================================
+//  gm.js — pannello del game master (iPad)
+// ============================================================
+import { joinRoom } from './net.js';
+import { renderAvatar } from './avatar.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast } from './ui.js';
+
+const params = new URLSearchParams(location.search);
+let code = (params.get('c') || '').toUpperCase();
+let pin = params.get('pin') || '';
+let room = null, st = null, step = Number(localStorage.getItem('caciara-gm-step') || 10), ok = false;
+
+const screen = id => $$('.gscreen').forEach(s => s.classList.toggle('hidden', s.id !== id));
+addEventListener('pointerdown', () => { audio.unlock(); window.__wantAwake = true; keepAwake(); }, { once: true });
+
+function login(msg) {
+  screen('g-login');
+  $('#in-code').value = code; $('#in-pin').value = pin;
+  $('#err').textContent = msg || '';
+  $('#b-login').onclick = () => {
+    code = $('#in-code').value.trim().toUpperCase(); pin = $('#in-pin').value.trim();
+    if (code.length !== 4 || pin.length !== 4) return ($('#err').textContent = 'Servono 4 lettere e 4 cifre');
+    history.replaceState(null, '', `?c=${code}&pin=${pin}${params.has('local') ? '&local=1' : ''}`);
+    connect();
+  };
+}
+
+function connect() {
+  $('#err').textContent = 'Mi collego…';
+  room?.close();
+  room = joinRoom(code, {
+    onOpen: () => room.send({ t: 'gm-hello', pin }),
+    onClose: () => $('#g-dot')?.classList.add('off'),
+    onMessage: m => {
+      if (m.t === 'gm-ok') { ok = true; screen('g-panel'); $('#g-dot').classList.remove('off'); sfx.join(); }
+      else if (m.t === 'gm-bad') { ok = false; room.close(); login('PIN sbagliato'); }
+      else if (m.t === 'gm-state') { st = m.state; draw(); }
+    },
+  });
+}
+
+const cmd = (c, extra = {}) => { vibrate(15); sfx.click(); room?.send({ t: 'gm', cmd: c, ...extra }); };
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+// ------------------------------------------------------------
+function draw() {
+  if (!st) return;
+  $('#g-room').textContent = 'Stanza ' + st.code;
+  $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
+  drawCmd(); drawGame(); drawTimer(); drawPlayers();
+}
+
+function drawCmd() {
+  const c = $('#c-cmd');
+  const inGame = st.screen === 'game';
+  c.innerHTML = `<h3>Comandi</h3>
+    <div class="cmd-grid">
+      <button class="btn big menta next ${st.waitingNext ? 'glow' : ''}" data-c="next" ${inGame ? '' : 'disabled'}>▶ Avanti</button>
+      <button class="btn cielo" data-c="scores">🏆 Classifica</button>
+      <button class="btn ${st.paused ? 'rosa' : 'panna'}" data-c="pause" ${inGame ? '' : 'disabled'}>${st.paused ? '▶ Riprendi' : '⏸ Pausa'}</button>
+      <button class="btn ghost" data-c="lobby" ${st.screen === 'lobby' ? 'disabled' : ''}>🏠 Lobby</button>
+    </div>`;
+  c.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    if (b.dataset.c === 'lobby' && st.screen === 'game' && !confirm('Tornare alla lobby? Il gioco finisce.')) return;
+    cmd(b.dataset.c);
+  });
+  if (st.screen === 'title') {
+    const b = el('<button class="btn big lilla" style="width:100%;margin-top:12px">✨ Apri la lobby sulla TV</button>');
+    b.onclick = () => cmd('title'); c.appendChild(b);
+  }
+}
+
+function drawGame() {
+  const c = $('#c-game');
+  if (st.screen === 'game' && st.game) {
+    const g = st.game;
+    c.innerHTML = `<h3>${g.icona} ${esc(g.nome)}</h3>
+      ${g.info ? `<p class="info">${esc(g.info)}</p>` : ''}
+      <div class="ctl-grid">${(g.controls || []).map(x => `<button class="btn ${x.style || 'panna'}" data-a="${esc(x.id)}">${x.icon || ''} ${esc(x.label)}</button>`).join('') || '<p class="muted">Nessun comando speciale</p>'}</div>`;
+    c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+      if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
+      b.dataset.a === 'next' ? cmd('next') : cmd('action', { id: b.dataset.a });
+    });
+  } else {
+    c.innerHTML = `<h3>Scegli il gioco</h3>
+      <div class="games">${st.games.map(g => `<button class="gbtn ${st.selected === g.id ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore}"><span>${g.icona}</span>${esc(g.nome)}</button>`).join('')}</div>
+      <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>`;
+    c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => cmd('select', { id: b.dataset.g }));
+    $('#b-gstart').onclick = () => cmd('start', { id: st.selected });
+  }
+}
+
+function drawTimer() {
+  const c = $('#c-timer');
+  const t = st.timer;
+  const pct = t.total ? (t.remaining / t.total) * 100 : 0;
+  c.innerHTML = `<h3>Cronometro</h3>
+    <div class="tbig ${t.remaining <= 5 && t.total ? 'low' : ''}">${t.total ? fmt(t.remaining) : '–:––'}</div>
+    <div class="tbar"><i style="width:${pct}%"></i></div>
+    <div class="trow">${[10, 20, 30, 60, 90].map(s => `<button class="btn panna sm" data-s="${s}">${s}s</button>`).join('')}</div>
+    <div class="trow">
+      ${t.total ? (t.running ? '<button class="btn rosa sm" data-t="pause">⏸ Ferma</button>' : '<button class="btn menta sm" data-t="resume">▶ Riprendi</button>') : ''}
+      ${t.total ? '<button class="btn cielo sm" data-t="add">+10s</button><button class="btn ghost sm" data-t="stop">✕ Azzera</button>' : '<span class="muted">Tocca un tempo per farlo partire</span>'}
+    </div>`;
+  c.querySelectorAll('[data-s]').forEach(b => b.onclick = () => cmd('timer', { action: 'start', sec: Number(b.dataset.s) }));
+  c.querySelectorAll('[data-t]').forEach(b => b.onclick = () => cmd('timer', { action: b.dataset.t, sec: 10 }));
+}
+
+function drawPlayers() {
+  const c = $('#c-players');
+  const list = [...st.players].sort((a, b) => b.score - a.score);
+  c.innerHTML = `<div class="ph"><h3>Giocatori <span class="muted">${list.length}</span></h3>
+      <div class="steps">${[1, 5, 10, 50, 100, 500].map(s => `<button class="${s === step ? 'on' : ''}" data-step="${s}">${s}</button>`).join('')}</div></div>
+    <div class="plist">${list.length ? list.map((p, i) => `
+      <div class="prow ${p.connected ? '' : 'off'}">
+        <span class="pos">${i + 1}</span>
+        ${renderAvatar(p.avatar, { size: 52, animato: false })}
+        <span class="nm">${esc(p.name)}${p.local ? ' 📺' : ''}${p.connected ? '' : ' <small>offline</small>'}</span>
+        <button class="sc" data-set="${p.id}">${p.score}</button>
+        <button class="pm minus" data-p="${p.id}" data-d="-1">−${step}</button>
+        <button class="pm plus" data-p="${p.id}" data-d="1">+${step}</button>
+        ${st.screen !== 'game' ? `<button class="kick" data-k="${p.id}" title="Rimuovi">✕</button>` : ''}
+      </div>`).join('') : '<p class="muted" style="text-align:center;padding:30px 0">Nessuno ancora… fate scansionare il QR sulla TV!</p>'}</div>`;
+  c.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { step = Number(b.dataset.step); localStorage.setItem('caciara-gm-step', step); sfx.click(); drawPlayers(); });
+  c.querySelectorAll('[data-p]').forEach(b => b.onclick = () => cmd('points', { pid: b.dataset.p, delta: step * Number(b.dataset.d) }));
+  c.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+    const p = st.players.find(x => x.id === b.dataset.set);
+    const v = prompt(`Punteggio di ${p.name}:`, p.score);
+    if (v !== null && !isNaN(Number(v))) cmd('setScore', { pid: p.id, value: Number(v) });
+  });
+  c.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const p = st.players.find(x => x.id === b.dataset.k);
+    if (confirm(`Rimuovere ${p.name}?`)) cmd('kick', { pid: p.id });
+  });
+}
+
+// ------------------------------------------------------------
+if (code.length === 4 && pin.length === 4) { login(); connect(); } else login();

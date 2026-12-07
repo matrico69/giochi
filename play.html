@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF7EC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Caciara · gioca</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/phone.css">
+</head>
+<body class="phone">
+  <!-- inserisci codice -->
+  <section id="p-code" class="pscreen hidden">
+    <div class="logo">CACIARA</div>
+    <p class="hint">Scrivi il codice che vedi sulla TV</p>
+    <input id="code-in" class="code-in" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+    <button class="btn big lilla" id="b-code">Entra</button>
+  </section>
+
+  <!-- collegamento -->
+  <section id="p-conn" class="pscreen hidden">
+    <div class="spinner"></div>
+    <p class="hint" id="conn-msg">Mi collego alla stanza…</p>
+  </section>
+
+  <!-- profilo -->
+  <section id="p-profile" class="pscreen hidden">
+    <h1 class="ptitle" id="prof-title">Crea il tuo mostrino</h1>
+    <div id="creator"></div>
+    <button class="btn big menta stick" id="b-join">Entra! 🎉</button>
+  </section>
+
+  <!-- gioco -->
+  <section id="p-main" class="pscreen hidden">
+    <header class="phead">
+      <div class="me"><span id="me-av"></span><span id="me-name"></span></div>
+      <div class="score" id="me-score">0</div>
+      <span class="cdot" id="cdot"></span>
+    </header>
+    <main id="view"></main>
+  </section>
+
+  <script type="module" src="js/phone.js"></script>
+</body>
+</html>

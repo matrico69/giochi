@@ -1,0 +1,138 @@
+// ============================================================
+//  ui.js — piccoli aiuti: elementi, toast, coriandoli, suoni, QR
+// ============================================================
+
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+export function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/** crea un elemento da una stringa HTML */
+export function el(html) {
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+
+export const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- toast ----------
+export function toast(html, ms = 2600) {
+  let box = $('.toasts');
+  if (!box) { box = el('<div class="toasts"></div>'); document.body.appendChild(box); }
+  const t = el(`<div class="toast">${html}</div>`);
+  box.appendChild(t);
+  setTimeout(() => { t.style.transition = 'opacity .3s, transform .3s'; t.style.opacity = 0; t.style.transform = 'translateY(-10px)'; }, ms);
+  setTimeout(() => t.remove(), ms + 400);
+}
+
+// ---------- coriandoli ----------
+export function confetti({ count = 160, duration = 3500 } = {}) {
+  const c = document.createElement('canvas');
+  c.className = 'confetti';
+  const dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+  const colors = ['#FF8FB8', '#FFD25C', '#5ED6A8', '#63B8FF', '#B98BFF', '#FF7A6B', '#FFF7EC'];
+  const ps = Array.from({ length: count }, () => ({
+    x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .4, y: innerHeight * .55,
+    vx: (Math.random() - .5) * 18, vy: -Math.random() * 22 - 8,
+    s: 6 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .3,
+    c: colors[Math.floor(Math.random() * colors.length)], shape: Math.random() < .5 ? 0 : 1,
+  }));
+  const t0 = performance.now();
+  (function frame(t) {
+    const k = (t - t0) / duration;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of ps) {
+      p.vy += .55; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - k * k);
+      ctx.fillStyle = p.c;
+      if (p.shape) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2, 0, 7); ctx.fill(); }
+      else { ctx.beginPath(); ctx.roundRect(-p.s / 2, -p.s / 4, p.s, p.s / 2, 2); ctx.fill(); }
+      ctx.restore();
+    }
+    if (k < 1) requestAnimationFrame(frame); else c.remove();
+  })(t0);
+}
+
+// ---------- suoni sintetizzati (niente file audio) ----------
+let actx = null;
+let muted = localStorage.getItem('caciara-muto') === '1';
+export const audio = {
+  get muted() { return muted; },
+  toggle() { muted = !muted; localStorage.setItem('caciara-muto', muted ? '1' : '0'); return muted; },
+  unlock() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); },
+};
+function tone(freq, { dur = .12, type = 'sine', vol = .18, when = 0, slide = 0 } = {}) {
+  if (muted) return;
+  audio.unlock();
+  const t = actx.currentTime + when;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .05);
+}
+export const sfx = {
+  click: () => tone(660, { dur: .06, type: 'triangle', vol: .12 }),
+  pop: () => tone(520, { dur: .14, type: 'sine', slide: 2.2, vol: .2 }),
+  join: () => { tone(523, { dur: .12, type: 'triangle' }); tone(784, { dur: .18, type: 'triangle', when: .09 }); },
+  leave: () => { tone(500, { dur: .15, type: 'triangle', slide: .6 }); },
+  tick: () => tone(1100, { dur: .04, type: 'square', vol: .05 }),
+  tock: () => tone(1500, { dur: .06, type: 'square', vol: .08 }),
+  whoosh: () => tone(200, { dur: .3, type: 'sawtooth', vol: .05, slide: 4 }),
+  correct: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, { dur: .16, type: 'triangle', when: i * .07 })); },
+  wrong: () => { tone(300, { dur: .25, type: 'sawtooth', vol: .1, slide: .7 }); tone(220, { dur: .35, type: 'sawtooth', vol: .1, when: .15, slide: .7 }); },
+  buzz: () => tone(180, { dur: .35, type: 'square', vol: .12 }),
+  fanfare: () => { [[523, 0], [659, .12], [784, .24], [1047, .36], [784, .52], [1047, .64]].forEach(([f, w]) => tone(f, { dur: .22, type: 'triangle', when: w, vol: .2 })); },
+  timeUp: () => { tone(880, { dur: .5, type: 'square', vol: .1 }); tone(660, { dur: .6, type: 'square', vol: .1, when: .25 }); },
+};
+
+// ---------- QR code ----------
+let qrLib = null;
+function loadQR() {
+  if (window.qrcode) return Promise.resolve();
+  if (!qrLib) qrLib = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+  return qrLib;
+}
+/** SVG del QR per un testo (con colori personalizzabili) */
+export async function qrSvg(text, { dark = '#2A1840', light = 'transparent' } = {}) {
+  try {
+    await loadQR();
+    const q = window.qrcode(0, 'M'); q.addData(text); q.make();
+    const n = q.getModuleCount();
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="${light}"/><path d="${d}" fill="${dark}"/></svg>`;
+  } catch (e) {
+    return `<div style="font-size:12px;padding:8px;color:${dark}">QR non disponibile</div>`;
+  }
+}
+
+// ---------- schermo sempre acceso (telefoni) ----------
+let wakeLock = null;
+export async function keepAwake() {
+  try {
+    if ('wakeLock' in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && wakeLock === null && window.__wantAwake) keepAwake(); });
+
+export function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+export function vibrate(p = 30) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }

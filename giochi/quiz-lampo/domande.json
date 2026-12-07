@@ -1,0 +1,17 @@
+{
+  "tempo": 20,
+  "mescola": true,
+  "classificaOgni": 5,
+  "domande": [
+    { "domanda": "Qual è il pianeta più grande del Sistema Solare?", "risposte": ["Saturno", "Giove", "Nettuno", "Terra"], "corretta": 1 },
+    { "domanda": "In che anno l'Italia ha vinto il suo ultimo Mondiale di calcio?", "risposte": ["1982", "2002", "2006", "2010"], "corretta": 2 },
+    { "domanda": "Quante zampe ha un ragno?", "risposte": ["6", "8", "10", "12"], "corretta": 1 },
+    { "domanda": "Chi ha dipinto la Gioconda?", "risposte": ["Michelangelo", "Raffaello", "Caravaggio", "Leonardo da Vinci"], "corretta": 3 },
+    { "domanda": "Qual è la capitale dell'Australia?", "risposte": ["Sydney", "Canberra", "Melbourne", "Perth"], "corretta": 1 },
+    { "domanda": "Qual è l'ingrediente principale del guacamole?", "risposte": ["Avocado", "Pomodoro", "Lime", "Peperoncino"], "corretta": 0 },
+    { "domanda": "Quante corde ha una chitarra classica?", "risposte": ["4", "5", "6", "7"], "corretta": 2 },
+    { "domanda": "Qual è l'osso più lungo del corpo umano?", "risposte": ["Tibia", "Omero", "Femore", "Perone"], "corretta": 2 },
+    { "domanda": "In quale città si trova la Torre di Pisa?", "risposte": ["Firenze", "Lucca", "Siena", "Pisa"], "corretta": 3 },
+    { "domanda": "Qual è il simbolo chimico dell'oro?", "risposte": ["Ag", "Au", "Or", "Go"], "corretta": 1 }
+  ]
+}

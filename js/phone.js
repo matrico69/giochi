@@ -1,0 +1,162 @@
+// ============================================================
+//  phone.js — il telefono del giocatore (controller)
+// ============================================================
+import { joinRoom, randomId, isLocal } from './net.js';
+import { renderAvatar } from './avatar.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast } from './ui.js';
+import { mountCreator } from './creator.js';
+
+const params = new URLSearchParams(location.search);
+let code = (params.get('c') || '').toUpperCase();
+// in modalità prova ogni scheda è un giocatore diverso
+const store = isLocal ? sessionStorage : localStorage;
+let pid = store.getItem('caciara-pid');
+if (!pid) { pid = 'P' + randomId(); store.setItem('caciara-pid', pid); }
+let profile = null;
+try { profile = JSON.parse(store.getItem('caciara-profilo')); } catch (e) {}
+
+let room = null, me = null, joined = false, creator = null, lastScreen = null;
+const gameModules = new Map();
+
+function screen(id) { $$('.pscreen').forEach(s => s.classList.toggle('hidden', s.id !== id)); }
+
+// sblocca audio e schermo sempre acceso al primo tocco
+addEventListener('pointerdown', () => { audio.unlock(); window.__wantAwake = true; keepAwake(); }, { once: true });
+
+// ------------------------------------------------------------
+//  1. codice stanza
+// ------------------------------------------------------------
+function askCode(msg) {
+  screen('p-code');
+  const inp = $('#code-in');
+  if (msg) $('#p-code .hint').textContent = msg;
+  inp.value = code || '';
+  inp.oninput = () => { inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g, ''); };
+  const go = () => {
+    if (inp.value.length !== 4) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
+    code = inp.value;
+    history.replaceState(null, '', `?c=${code}${params.has('local') ? '&local=1' : ''}`);
+    connect();
+  };
+  $('#b-code').onclick = go;
+  inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+// ------------------------------------------------------------
+//  2. collegamento
+// ------------------------------------------------------------
+function connect() {
+  screen('p-conn');
+  $('#conn-msg').textContent = 'Mi collego alla stanza ' + code + '…';
+  let firstTry = true;
+  const giveUp = setTimeout(() => { if (!room?.connected && firstTry) $('#conn-msg').innerHTML = `Non trovo la stanza <b>${esc(code)}</b>.<br>Controlla che la TV sia accesa.<br><br><button class="btn panna" id="b-recode">Cambia codice</button>`; const b = $('#b-recode'); if (b) b.onclick = () => { room?.close(); room = null; askCode(); }; }, 12000);
+  room = joinRoom(code, {
+    onOpen() {
+      firstTry = false; clearTimeout(giveUp);
+      $('#cdot').classList.remove('off');
+      if (profile) hello();
+      else editProfile(true);
+    },
+    onClose() {
+      $('#cdot').classList.add('off');
+      if (joined) toast('◌ Riconnessione…', 1500);
+    },
+    onMessage,
+  });
+}
+
+function hello() {
+  room.send({ t: 'hello', pid, name: profile.name, avatar: profile.avatar });
+}
+
+// ------------------------------------------------------------
+//  3. profilo / avatar
+// ------------------------------------------------------------
+function editProfile(first) {
+  screen('p-profile');
+  $('#prof-title').textContent = first ? 'Crea il tuo mostrino' : 'Modifica il tuo mostrino';
+  $('#b-join').textContent = first ? 'Entra! 🎉' : 'Salva ✓';
+  creator = mountCreator($('#creator'), { avatar: profile?.avatar, name: profile?.name || '' });
+  $('#b-join').onclick = () => {
+    const name = creator.name;
+    if (!name) { const i = $('.cr-name'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake'); i.focus(); vibrate(100); return; }
+    profile = { name, avatar: creator.avatar };
+    store.setItem('caciara-profilo', JSON.stringify(profile));
+    sfx.join(); vibrate(30);
+    if (first || !joined) hello();
+    else { room.send({ t: 'profile', name: profile.name, avatar: profile.avatar }); me = { ...me, ...profile }; drawHeader(); screen('p-main'); if (lastScreen) render(lastScreen); }
+  };
+}
+
+// ------------------------------------------------------------
+//  4. messaggi dalla TV
+// ------------------------------------------------------------
+function onMessage(m) {
+  switch (m.t) {
+    case 'you':
+      me = m.player; drawHeader();
+      if (!joined) { joined = true; screen('p-main'); }
+      break;
+    case 'screen':
+      lastScreen = m;
+      if (!$('#p-profile').classList.contains('hidden') && joined) return; // sta modificando l'avatar
+      screen('p-main');
+      render(m);
+      break;
+    case 'full':
+      screen('p-conn'); $('#conn-msg').textContent = 'La stanza è piena 😢'; break;
+    case 'kicked':
+      joined = false; room.close(); screen('p-conn');
+      $('#conn-msg').innerHTML = 'Sei stato tolto dalla partita.<br><br><button class="btn panna" onclick="location.reload()">Rientra</button>';
+      break;
+  }
+}
+
+function drawHeader() {
+  if (!me) return;
+  $('#me-av').innerHTML = renderAvatar(me.avatar, { size: 44 });
+  $('#me-name').textContent = me.name;
+  const s = $('#me-score');
+  if (s.textContent !== String(me.score)) { s.textContent = me.score; s.classList.remove('pop-in'); void s.offsetWidth; s.classList.add('pop-in'); }
+}
+
+async function render(m) {
+  const view = $('#view');
+  view.className = 'v-' + m.view;
+  if (m.view === 'lobby') {
+    view.innerHTML = `<div class="lobby-p">
+      <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210 })}</div>
+      <h1>Sei dentro!</h1>
+      <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
+      <button class="btn panna" id="b-edit">✏️ Modifica mostrino</button>
+    </div>`;
+    $('#b-edit').onclick = () => editProfile(false);
+  } else if (m.view === 'wait') {
+    const d = m.data || {};
+    view.innerHTML = `<div class="wait-p">
+      ${d.emoji ? `<div class="emo">${d.emoji}</div>` : ''}
+      <div class="big-av">${renderAvatar(me?.avatar, { size: 170, umore: d.mood })}</div>
+      ${d.title ? `<h1>${esc(d.title)}</h1>` : ''}
+      ${d.text ? `<p>${esc(d.text)}</p>` : ''}
+    </div>`;
+  } else if (m.view === 'game') {
+    try {
+      let mod = gameModules.get(m.game);
+      if (!mod) { mod = (await import(`../giochi/${m.game}/game.js`)).default; gameModules.set(m.game, mod); }
+      if (lastScreen !== m) return; // nel frattempo è arrivata un'altra schermata
+      view.innerHTML = '';
+      mod.phone(m.sub, m.data || {}, {
+        root: view,
+        me,
+        send: data => room.send({ t: 'input', data }),
+        esc, el, renderAvatar, sfx, vibrate,
+      });
+    } catch (e) {
+      console.error(e);
+      view.innerHTML = `<div class="wait-p"><h1>Ops!</h1><p>Errore nel gioco: ${esc(e.message)}</p></div>`;
+    }
+  }
+}
+
+// ------------------------------------------------------------
+if (code.length === 4) connect(); else askCode();

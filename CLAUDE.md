@@ -1,0 +1,30 @@
+# CACIARA — note per Claude
+
+Progetto di Marco: web app di party games per serate con amici. Lingua: **italiano** (UI, commenti, messaggi).
+Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, ES modules puri).
+
+## Architettura
+- `index.html` + `js/host.js`: schermo principale (Mac/TV). Tela fissa 1600×900 scalata (`--scale`). Contiene stato giocatori/punteggi, timer, classifica, podio, overlay, gestione game master.
+- `play.html` + `js/phone.js`: controller telefono (tema chiaro panna). Identità in localStorage (`caciara-pid`, `caciara-profilo`), sessionStorage in modalità `?local=1`.
+- `gm.html` + `js/gm.js`: pannello iPad (punti, timer, comandi). Riceve `gm-state` dall'host, manda `{t:'gm', cmd}`.
+- `js/net.js`: PeerJS da CDN (id host = `caciara-v1-<CODICE>`), oppure BroadcastChannel con `?local=1`. Heartbeat ping/pong, riconnessione automatica.
+- `js/avatar.js`: mostriciattoli SVG originali `{specie, colore, occhi, bocca, accessorio}`; `renderAvatar(av, {size, animato, umore:'felice'|'triste'})`.
+- `js/creator.js`: editor avatar. `js/ui.js`: toast, coriandoli, suoni sintetizzati (WebAudio), QR (qrcode-generator da CDN), wakeLock.
+- `css/theme.css`: variabili colore, font (Fredoka titoli, Nunito testo), `.btn` cicciotti, `.card`, animazioni.
+
+## Aggiungere un gioco
+1. Cartella `giochi/<id>/` con `game.js` (export default) + `style.css` + dati JSON.
+2. Aggiungi `'<id>'` in `giochi/elenco.js` (gli oggetti lì sono carte "Presto").
+3. `game.js` esporta: `nome, icona, colore, descrizione, collegamento (bool: usa i telefoni), minGiocatori`,
+   `async host(ctx)` → ritorna handler `{ onInput(player, data), onAction(id), onTimerEnd(), onPlayerJoin(p), onPause(bool), onKey(e), destroy() }`,
+   `phone(view, data, api)` → disegna in `api.root`; `api.send(data)` manda input; `api.me`, `api.sfx`, `api.vibrate`, `api.renderAvatar`, `api.esc`.
+4. `ctx` (host): `stage, players({conTelefono}), player(id), addPoints(id,n), sendTo(id,view,data), sendAll(view,data,filter), phoneWait(id|null,{title,text,emoji,mood}), timer.start(sec,{onEnd}), waitNext(), setControls([{id,label,icon,style}]), setInfo(txt), showScores({title}), markPlayers({id:bool}), loadJSON(file), end({podio}), alive, sfx, confetti, esc, renderAvatar`.
+   - "Avanti" (spazio / iPad): risolve `waitNext()` se in attesa, altrimenti `onAction('next')`.
+   - Il CSS del gioco va caricato dal gioco stesso (vedi `css()` in quiz-lampo).
+   - Prefissi classi CSS per gioco (es. `.ql-` TV, `.qp-` telefono) per non pestare altri giochi.
+
+## Test
+`python3 -m http.server` nella root, poi `index.html?local=1`, `play.html?c=CODICE&local=1`, `gm.html?c=CODICE&pin=PIN&local=1` in schede dello stesso browser.
+
+## Workflow concordato
+Prima il nucleo, poi un gioco alla volta. Una chat nuova per ogni gioco: leggere questo file invece di rileggere tutto il codice.

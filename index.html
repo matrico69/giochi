@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caciara · schermo principale</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- SCHERMATA TITOLO -->
+    <section id="s-title" class="screen">
+      <div class="floaters"></div>
+      <div class="logo">CACIARA</div>
+      <div class="sub">party games sul grande schermo</div>
+      <button class="btn big start" id="b-press">Premi start</button>
+      <div class="hint">o premi INVIO</div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="s-lobby" class="screen hidden">
+      <header class="topbar">
+        <div class="logo mini">CACIARA</div>
+        <div class="tools">
+          <button class="btn ghost" id="b-gm">🎛️ Game master <span class="dot" id="gm-dot"></span></button>
+          <button class="btn ghost round" id="b-mute" title="Audio (M)">🔊</button>
+          <button class="btn ghost round" id="b-fs" title="Schermo intero (F)">⛶</button>
+        </div>
+      </header>
+
+      <div class="lobby-main">
+        <aside class="ticket card">
+          <div class="label">Codice stanza</div>
+          <div class="code" id="code"></div>
+          <div class="cut"></div>
+          <div class="qr" id="qr"></div>
+          <p>Inquadra il QR col telefono<br>oppure apri <b id="url"></b></p>
+          <div class="net-status chip" id="net">Collegamento…</div>
+        </aside>
+
+        <div class="games-panel">
+          <div class="panel-head"><h2>Scegli un gioco</h2><span>tocca una carta</span></div>
+          <div class="games-grid" id="games"></div>
+        </div>
+      </div>
+
+      <footer class="players-bar glass">
+        <div class="pb-head">
+          <h3>Giocatori</h3><span class="count" id="count">0</span>
+          <button class="btn panna" id="b-add">＋ Senza telefono</button>
+        </div>
+        <div class="players-row" id="players"></div>
+        <button class="btn big menta" id="b-start" disabled>▶ Inizia</button>
+      </footer>
+    </section>
+
+    <!-- GIOCO -->
+    <section id="s-game" class="screen hidden">
+      <div id="stage"></div>
+      <div id="timer" class="timer hidden">
+        <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg>
+        <span></span>
+      </div>
+      <div id="scorebar"></div>
+    </section>
+
+    <div id="overlay" class="overlay hidden"></div>
+  </div>
+
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>
