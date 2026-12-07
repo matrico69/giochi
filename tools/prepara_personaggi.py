@@ -29,6 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'personaggi', 'originali')
 OUT = os.path.join(ROOT, 'personaggi')
 TELA, ALTEZZA, MARGINE = 1024, 990, 14
+# cerchio del mezzo busto per tutti: centro (x, y) e raggio, in pixel sulla tela 1024
+BUSTO = {'x': 512, 'y': 365, 'r': 265}
 
 
 def togli_sfondo(im):
@@ -55,10 +57,15 @@ def togli_sfondo(im):
     return Image.fromarray(out, 'RGBA')
 
 
-def inquadra(im):
+def inquadra(im, lato_originale):
+    """Stessa scala per tutti: la tela originale (lato più lungo) diventa 1024.
+    Così personaggi disegnati grandi uguali restano grandi uguali (una corona
+    non rimpicciolisce il personaggio). Piedi in basso, centrato in orizzontale."""
     bbox = im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()
     im = im.crop(bbox)
-    s = min(ALTEZZA / im.height, (TELA - 2 * MARGINE) / im.width)
+    s = TELA / lato_originale
+    # se non ci sta (immagine ritagliata stretta), rimpicciolisce quanto basta
+    s = min(s, ALTEZZA / im.height, (TELA - 2 * MARGINE) / im.width)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     tela = Image.new('RGBA', (TELA, TELA), (0, 0, 0, 0))
     tela.alpha_composite(im, ((TELA - im.width) // 2, TELA - MARGINE - im.height))
@@ -105,18 +112,22 @@ def main():
         pg, _, skin = base.partition('__')
         skin = skin or 'base'
         pg = re.sub(r'[^a-z0-9_-]', '', pg); skin = re.sub(r'[^a-z0-9_-]', '', skin)
-        im = inquadra(togli_sfondo(Image.open(os.path.join(SRC, f))))
+        orig = Image.open(os.path.join(SRC, f))
+        im = inquadra(togli_sfondo(orig), max(orig.size))
         os.makedirs(os.path.join(OUT, pg), exist_ok=True)
         dest = os.path.join(OUT, pg, skin + '.webp')
         im.save(dest, 'WEBP', quality=92, method=6)
         r = regol.get(f'{pg}__{skin}', {})
-        faccia = r.get('faccia') or trova_faccia(im)
         p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
-        p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'faccia': faccia}
+        p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp'}
+        if r.get('faccia'):
+            p['skin'][skin]['faccia'] = r['faccia']   # cerchio su misura solo se lo chiedi
         if r.get('speciale'):
             p['skin'][skin]['speciale'] = r['speciale']   # emote speciale (vedi js/emote.js)
-        print(f'✓ {pg} / {skin}  faccia={faccia}')
-    json.dump({'tela': TELA, 'personaggi': pers}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'✓ {pg} / {skin}  rilevata faccia={trova_faccia(im)}')
+    # cerchio del mezzo busto, UGUALE PER TUTTI: si sceglie con busto.html
+    busto = regol.get('_busto', BUSTO)
+    json.dump({'tela': TELA, 'busto': busto, 'personaggi': pers}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(files)} immagini, {len(pers)} personaggi')
 
 

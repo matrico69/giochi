@@ -223,13 +223,20 @@ const EMOTE_DA_UMORE = { felice: 'esulta', triste: 'triste', arrabbiato: 'arrabb
 const PG_BG = ['#BFE3FF', '#FFD3E6', '#D8F5C8', '#FFE7B3', '#E3D6FF', '#C8F0EA'];
 const pgBg = name => PG_BG[[...String(name)].reduce((h, c) => h + c.charCodeAt(0), 0) % PG_BG.length];
 
+// cerchio del mezzo busto: uguale per tutti (scelto con busto.html), salvo "faccia" su misura per una skin
+export const BUSTO_BASE = { x: 512, y: 365, r: 265 };
+export function bustoDi(s) {
+  if (Array.isArray(s?.faccia)) return { x: s.faccia[0], y: s.faccia[1], r: s.faccia[2] };
+  return { ...BUSTO_BASE, ...(window.__bustoProva || PG.busto || {}) };
+}
+
 function renderPg(av, opts = {}) {
   const s = pgSkin(av);
   const size = opts.size || 96;
   if (!s) return renderAvatar({ specie: 'blob' }, opts);
   const em = opts.emote || EMOTE_DA_UMORE[opts.umore] || '';
   const T = PG.tela || 1024;
-  const [fx, fy] = s.faccia;
+  const b = bustoDi(s), fx = b.x, fy = b.y - b.r * .15;
   const inner = `<img src="${pgUrl(s)}" alt="" draggable="false">`;
   return `<span class="avatar pg ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--fx:${(fx / T * 100).toFixed(1)}%;--fy:${(fy / T * 100).toFixed(1)}%"><span class="av-body">${inner}</span></span>`;
 }
@@ -240,10 +247,9 @@ function renderPgBust(av, opts = {}) {
   if (!s) return renderBust({ specie: 'blob' }, opts);
   const em = opts.emote || EMOTE_DA_UMORE[opts.umore] || '';
   const T = PG.tela || 1024;
-  const [cx, cy, r] = s.faccia;
-  const rr = r * 1.12, ccy = cy + r * .14;            // un po' più giù: testa + spalle
-  const k = 100 / (2 * rr);                            // in % del cerchio
-  const w = T * k, left = -(cx - rr) * k, top = -(ccy - rr) * k;
+  const b = bustoDi(s);                                // cerchio uguale per tutti (personaggi.json → busto)
+  const k = 100 / (2 * b.r);                           // in % del cerchio
+  const w = T * k, left = -(b.x - b.r) * k, top = -(b.y - b.r) * k;
   const box = `width:${w.toFixed(2)}%;height:${w.toFixed(2)}%;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
   const inner = `<img src="${pgUrl(s)}" alt="" draggable="false" style="${box.replace(/height:[^;]*;/, '')}">`;
   return `<span class="avatar bust pg ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body">${inner}</span></span></span>`;

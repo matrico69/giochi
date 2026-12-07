@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caciara · cerchio del mezzo busto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭕</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    body { overflow: auto; padding: 24px; }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+    h1 { font-size: 34px; margin: 0; }
+    .sub { opacity: .75; margin: -8px 0 0; }
+    .panel { background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.12); border-radius: 26px; padding: 18px 22px; }
+    .ctl { display: grid; grid-template-columns: 170px 1fr 64px; gap: 10px 16px; align-items: center; font-size: 18px; }
+    .ctl input[type=range] { width: 100%; accent-color: var(--giallo); height: 28px; }
+    .ctl output { font-family: var(--font-title); font-size: 22px; text-align: right; }
+    .preset { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .preset .btn { font-size: 16px; padding: .55em 1em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .pg { background: rgba(255,255,255,.06); border-radius: 24px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pg h3 { margin: 0; font-size: 20px; }
+    .full { position: relative; width: 220px; height: 220px; background: repeating-conic-gradient(#ffffff10 0 25%, transparent 0 50%) 0 0 / 20px 20px; border-radius: 16px; }
+    .full img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .full i { position: absolute; border: 3px dashed var(--giallo); border-radius: 50%; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
+    .full { overflow: hidden; }
+    .sizes { display: flex; align-items: flex-end; gap: 6px; }
+    .sizes small { display: block; text-align: center; opacity: .55; font-size: 12px; margin-top: 4px; }
+    .phone { display: flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); border-radius: 999px; padding: 4px 16px 4px 4px; font-family: var(--font-title); }
+    .out { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .out code { background: rgba(0,0,0,.3); padding: 10px 14px; border-radius: 14px; font-size: 17px; }
+  </style>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1>⭕ Cerchio del mezzo busto</h1>
+    <p class="sub">Muovi i cursori e guarda tutti i personaggi insieme. Il cerchio vale <b>uguale per tutti</b>. Quando ti piace, premi “Copia” e mandami il testo.</p>
+
+    <div class="panel">
+      <div class="ctl">
+        <label for="r">🔍 Zoom</label><input id="r" type="range" min="140" max="460" step="5"><output id="ro"></output>
+        <label for="y">↕️ Altezza</label><input id="y" type="range" min="150" max="700" step="5"><output id="yo"></output>
+        <label for="x">↔️ Destra/sinistra</label><input id="x" type="range" min="412" max="612" step="2"><output id="xo"></output>
+      </div>
+      <div class="preset">
+        <button class="btn panna" data-p="230,315,512">🙂 Solo faccia</button>
+        <button class="btn panna" data-p="265,365,512">🧑 Testa e spalle (attuale)</button>
+        <button class="btn panna" data-p="330,420,512">👕 Mezzo busto</button>
+        <button class="btn panna" data-p="400,500,512">🧍 Più largo</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="panel out">
+      <code id="val"></code>
+      <button class="btn menta" id="copia">📋 Copia</button>
+      <span id="ok" style="opacity:.7"></span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PG, renderBust, BUSTO_BASE } from './js/avatar.js';
+    const $ = s => document.querySelector(s);
+    const start = { ...BUSTO_BASE, ...(PG.busto || {}) };
+    const v = { r: start.r, y: start.y, x: start.x };
+    for (const k of ['r', 'y', 'x']) { $('#' + k).value = v[k]; $('#' + k).oninput = e => { v[k] = Number(e.target.value); draw(); }; }
+    document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const [r, y, x] = b.dataset.p.split(',').map(Number); Object.assign(v, { r, y, x }); for (const k of ['r', 'y', 'x']) $('#' + k).value = v[k]; draw(); });
+
+    const skins = Object.entries(PG.personaggi).flatMap(([pg, p]) => Object.entries(p.skin).map(([sk, s]) => ({ pg, sk, nome: `${p.nome} · ${s.nome}`, img: s.img })));
+    if (!skins.length) $('#grid').innerHTML = '<p>Nessun personaggio caricato.</p>';
+
+    function draw() {
+      window.__bustoProva = { ...v };
+      $('#ro').textContent = v.r; $('#yo').textContent = v.y; $('#xo').textContent = v.x;
+      const T = PG.tela || 1024, k = 220 / T;
+      $('#grid').innerHTML = skins.map(s => {
+        const av = { pg: s.pg, skin: s.sk };
+        return `<div class="pg"><h3>${s.nome}</h3>
+          <div class="full"><img src="${s.img}" alt=""><i style="left:${(v.x - v.r) * k}px;top:${(v.y - v.r) * k}px;width:${2 * v.r * k}px;height:${2 * v.r * k}px"></i></div>
+          <div class="sizes">
+            <div>${renderBust(av, { size: 104, animato: false })}<small>grande</small></div>
+            <div>${renderBust(av, { size: 84, animato: false })}<small>lobby</small></div>
+            <div>${renderBust(av, { size: 62, animato: false })}<small>punteggi</small></div>
+          </div>
+          <div class="phone">${renderBust(av, { size: 44, animato: false })}<span>${s.nome.split(' · ')[0]}</span></div>
+        </div>`;
+      }).join('');
+      $('#val').textContent = `busto: zoom ${v.r} · altezza ${v.y} · lato ${v.x}`;
+    }
+    $('#copia').onclick = async () => {
+      const t = $('#val').textContent;
+      try { await navigator.clipboard.writeText(t); $('#ok').textContent = 'Copiato! Incollalo nella chat ✓'; }
+      catch (e) { $('#ok').textContent = 'Seleziona il testo e copialo a mano'; }
+    };
+    draw();
+  </script>
+</body>
+</html>

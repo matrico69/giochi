@@ -1,5 +1,10 @@
 {
  "tela": 1024,
+ "busto": {
+  "x": 512,
+  "y": 365,
+  "r": 265
+ },
  "personaggi": {
   "giulia": {
    "nome": "Giulia",
@@ -7,21 +12,11 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/giulia/base.webp",
-     "faccia": [
-      483,
-      281,
-      210
-     ],
      "speciale": "slay"
     },
     "bigbabol": {
      "nome": "Big Babol",
      "img": "personaggi/giulia/bigbabol.webp",
-     "faccia": [
-      492,
-      261,
-      211
-     ],
      "speciale": "bolla"
     }
    }
@@ -32,21 +27,11 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/marco/base.webp",
-     "faccia": [
-      510,
-      327,
-      260
-     ],
      "speciale": "cowboy"
     },
     "ilre": {
      "nome": "Il Re",
      "img": "personaggi/marco/ilre.webp",
-     "faccia": [
-      492,
-      349,
-      251
-     ],
      "speciale": {
       "base": "corona",
       "nome": "Inchino reale",

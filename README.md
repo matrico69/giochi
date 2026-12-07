@@ -83,7 +83,9 @@ Nomi carini e regolazioni (facoltativo) in [`personaggi/regolazioni.json`](perso
 ```json
 { "marco": { "nome": "Marco" }, "marco__re": { "skin": "Il Re" } }
 ```
-Se il cerchio del mezzo busto non è centrato bene sulla faccia, aggiungi `"faccia": [x, y, raggio]` (pixel sulla tela 1024×1024).
+Il cerchio del mezzo busto è **uguale per tutti**: si sceglie con la pagina [`busto.html`](https://matrico69.github.io/giochi/busto.html) (zoom, altezza) e si salva in `regolazioni.json` come `"_busto": {"x": 512, "y": 365, "r": 265}`. Solo se una skin proprio non torna, `"faccia": [x, y, raggio]` le dà un cerchio suo.
+
+**Importante:** disegna/esporta tutti i personaggi **sulla stessa tela e alla stessa scala** (es. 1024×1024, piedi in basso): il robot non li ingrandisce più uno per uno, così restano grandi uguali.
 
 Consigli: personaggio intero, in piedi, ben staccato dallo sfondo; tutte le immagini con lo stesso stile. Se hai già il PNG trasparente il risultato è perfetto.
 Il personaggio respira e ondeggia appena. Le emote (esulta, triste, arrabbiato, sorpreso, balla, scorreggia…) muovono un po' l'immagine e aggiungono un effetto (✨ 💧 💢 ❗ 🎵 💨) senza toccare il disegno.
