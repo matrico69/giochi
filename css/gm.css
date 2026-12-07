@@ -93,3 +93,5 @@ body.gm { overflow: auto; font-size: 16px; }
 /* parole vietate (Tabù) */
 .qviet { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .qviet span { padding: 7px 12px; border-radius: 999px; background: rgba(255,122,107,.16); border: 1.5px solid rgba(255,122,107,.45); font-weight: 800; font-size: 1.05em; }
+
+#g-emote.muto { background: rgba(255,122,107,.3); }

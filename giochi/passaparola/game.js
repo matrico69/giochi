@@ -19,18 +19,8 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const etichetta = q => (q.tipo === 'contiene' ? 'Contiene la' : 'Inizia con');
 const ALFABETO = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'Z'];
 
-// emote del pubblico (telefono -> TV)
-const EMOTE = [
-  { id: 'ride', emoji: '😂', label: 'Ahah' },
-  { id: 'esulta', emoji: '🎉', label: 'Evvai' },
-  { id: 'applausi', emoji: '👏', label: 'Bravo', av: 'esulta' },
-  { id: 'sorpreso', emoji: '😮', label: 'Wow' },
-  { id: 'balla', emoji: '💃', label: 'Balla' },
-  { id: 'triste', emoji: '😢', label: 'Nooo' },
-  { id: 'arrabbiato', emoji: '😡', label: 'Grrr' },
-  { id: 'fuoco', emoji: '🔥', label: 'Fuoco', av: 'esulta' },
-];
-const EMOTE_TEL = EMOTE.map(({ id, emoji, label }) => ({ id, emoji, label }));
+// emote del pubblico: sono quelle generali (js/emote.js); la TV le mostra anche nella colonna "Pubblico"
+
 
 export default {
   nome: 'Passaparola',
@@ -65,7 +55,6 @@ export default {
     let categorie = [NOMI_CAT[0]];
     let mostraDef = cfg.mostraDefinizione !== false;
     let match = null;                  // { g: [entry], a, stato: run|stop|tra|fine, avviso }
-    const ultimaEmote = new Map();
 
     const inPartita = pid => !!match && match.stato !== 'fine' && match.g.some(e => e.p.id === pid);
     const pubblico = () => ctx.players().filter(p => !inPartita(p.id));
@@ -93,13 +82,12 @@ export default {
       clearTimeout(av._t); av._t = setTimeout(() => { if (av.isConnected) av.innerHTML = renderBust(p.avatar, { size: 64 }); }, 2400);
       const f = ctx.el(`<span class="pp-float" style="--x:${Math.round(Math.random() * 40 - 20)}px">${em.emoji}</span>`);
       row.appendChild(f); setTimeout(() => f.remove(), 1800);
-      sfx.pop();
     }
     function aggiornaTelefoni(escludi = []) {
       const chi = match && match.stato !== 'fine' ? match.g.map(e => e.p.name).join(' vs ') : '';
       for (const p of ctx.players()) {
         if (p.local || escludi.includes(p.id)) continue;
-        ctx.sendTo(p.id, 'pubblico', { gioca: !!match && match.stato !== 'fine' && match.g[match.a]?.p.id === p.id, emote: EMOTE_TEL, chi });
+        ctx.sendTo(p.id, 'pubblico', { gioca: !!match && match.stato !== 'fine' && match.g[match.a]?.p.id === p.id, chi });
       }
     }
 
@@ -477,14 +465,8 @@ export default {
         else if (k === 'r') riprendi();
         else if (k === 'd') azione('def');
       },
-      onInput(p, d) {
-        if (!d?.emote) return;
-        const em = EMOTE.find(x => x.id === d.emote);
-        const now = Date.now();
-        if (!em || now - (ultimaEmote.get(p.id) || 0) < 700) return;
-        ultimaEmote.set(p.id, now);
-        if (!inPartita(p.id)) mostraEmote(p, em);
-      },
+      // emote già filtrate dalla TV (1 ogni 2 s, mute del game master): qui solo la colonna
+      onEmote(p, em) { if (!inPartita(p.id)) mostraEmote(p, em); },
       onPlayerJoin() {
         if (fase === 'fine') return;
         drawPubblico(); aggiornaTelefoni(match?.stato === 'fine' ? match.g.map(e => e.p.id) : []);
@@ -507,13 +489,12 @@ export default {
     api.root.innerHTML = `<div class="ppp">
       <p class="ppp-tag">${data.chi ? `In gioco: ${api.esc(data.chi)}` : 'Passaparola'}</p>
       <h2>Fai il tifo! 📣</h2>
-      <div class="ppp-grid">${data.emote.map(e => `<button class="ppp-em" data-id="${e.id}"><span>${e.emoji}</span><small>${api.esc(e.label)}</small></button>`).join('')}</div>
+      <div class="ppp-grid ${api.emoteOn ? '' : 'off'}">${api.EMOTE.map(e => `<button class="ppp-em" data-id="${e.id}"><span>${e.emoji}</span><small>${api.esc(e.label)}</small></button>`).join('')}</div>
       <p class="ppp-hint">Le tue reazioni compaiono sulla TV</p>
     </div>`;
     api.root.querySelectorAll('.ppp-em').forEach(b => b.onclick = () => {
-      api.vibrate(20); api.sfx.pop();
       b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-      api.send({ emote: b.dataset.id });
+      api.emote(b.dataset.id);
     });
   },
 };

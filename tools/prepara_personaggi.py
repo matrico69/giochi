@@ -18,8 +18,7 @@ Regolazioni a mano (facoltative) in  personaggi/regolazioni.json , per esempio:
 
 Uso:  python3 tools/prepara_personaggi.py
 """
-import json, os, re, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, os, re
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -91,7 +90,14 @@ def main():
     if os.path.exists(rp):
         regol = json.load(open(rp, encoding='utf-8'))
     pers = {}
+    os.makedirs(SRC, exist_ok=True)
     files = sorted(f for f in os.listdir(SRC) if re.search(r'\.(png|jpe?g|webp)$', f, re.I) and os.path.splitext(f)[0].count('__') <= 1)
+    # via le cartelle dei personaggi che non hanno più l'originale
+    import shutil
+    tenere = {re.sub(r'[^a-z0-9_-]', '', os.path.splitext(f)[0].lower().partition('__')[0]) for f in files}
+    for d in os.listdir(OUT):
+        if os.path.isdir(os.path.join(OUT, d)) and d != 'originali' and d not in tenere:
+            shutil.rmtree(os.path.join(OUT, d))
     for f in files:
         base = os.path.splitext(f)[0].lower()
         pg, _, skin = base.partition('__')
@@ -106,39 +112,6 @@ def main():
         p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
         p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'faccia': faccia}
         print(f'✓ {pg} / {skin}  faccia={faccia}')
-    # animazioni (una clip per emote): vedi tools/prepara_animazioni.py
-    import prepara_animazioni as PA
-    clip, primi = PA.main()
-    for (pg, skin), anim in clip.items():
-        r = regol.get(f'{pg}__{skin}', {})
-        p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
-        entry = p['skin'].get(skin)
-        if not entry:
-            # nessuna immagine ferma: la ricavo dal primo fotogramma della clip
-            q = primi[(pg, skin)].crop((PA.OFF_X, PA.OFF_Y, PA.OFF_X + PA.LATO, PA.OFF_Y + PA.LATO)).resize((TELA, TELA), Image.LANCZOS)
-            os.makedirs(os.path.join(OUT, pg), exist_ok=True)
-            q.save(os.path.join(OUT, pg, skin + '.webp'), 'WEBP', quality=92, method=6)
-            entry = p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'faccia': r.get('faccia') or trova_faccia(q)}
-        entry['anim'] = anim
-        print(f'✓ {pg} / {skin}  animazioni: {", ".join(anim)}')
-
-    # pupazzi animabili (fogli dei pezzi): vedi tools/prepara_pupazzo.py
-    import prepara_pupazzo
-    prepara_pupazzo.main()
-    for pg in sorted(os.listdir(OUT)):
-        d = os.path.join(OUT, pg)
-        if not os.path.isdir(d) or pg == 'originali':
-            continue
-        for f in sorted(os.listdir(d)):
-            if not f.endswith('.rig.json'):
-                continue
-            skin = f[:-len('.rig.json')]
-            r = regol.get(f'{pg}__{skin}', {})
-            p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
-            entry = p['skin'].setdefault(skin, {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp'})
-            entry['faccia'] = r.get('faccia') or trova_faccia(Image.open(os.path.join(d, skin + '.webp')))
-            entry['rig'] = json.load(open(os.path.join(d, f)))
-            print(f'✓ {pg} / {skin}  animato')
     json.dump({'tela': TELA, 'personaggi': pers}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(files)} immagini, {len(pers)} personaggi')
 

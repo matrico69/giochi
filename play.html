@@ -42,11 +42,20 @@
     <header class="phead">
       <div class="me"><span id="me-av"></span><span id="me-name"></span></div>
       <div class="score" id="me-score">0</div>
+      <button class="fsbtn embtn" id="b-em" aria-label="Emote">😀</button>
       <button class="fsbtn" id="b-fs" aria-label="Schermo intero">⛶</button>
       <span class="cdot" id="cdot"></span>
     </header>
     <main id="view"></main>
   </section>
+
+  <!-- emote: vassoio che sale dal basso -->
+  <div class="em-tray hidden" id="em-tray">
+    <div class="em-sheet">
+      <div class="em-h"><b>Manda un'emote</b><span id="em-off" class="hidden">🔇 Silenziate dal game master</span></div>
+      <div class="em-grid" id="em-grid"></div>
+    </div>
+  </div>
 
   <script type="module" src="js/phone.js"></script>
 </body>

@@ -181,6 +181,10 @@ input { font: inherit; }
 .avatar.em-arrabbiato { filter: drop-shadow(0 0 10px rgba(255,80,80,.55)); }
 .avatar.em-sorpreso .av-body { animation: em-pop 1.4s ease-out infinite; }
 .avatar.em-corre .av-body    { animation: em-run .26s ease-in-out infinite alternate; }
+.avatar.em-scorreggia .av-body { animation: em-prr .16s ease-in-out infinite alternate; }
+.avatar.pg.em-scorreggia .av-body { animation: pg-prr .16s ease-in-out infinite alternate; }
+@keyframes em-prr { from { transform: translateY(1px) scale(1.04,.95) rotate(-2deg); } to { transform: translateY(-1px) scale(.98,1.03) rotate(2deg); } }
+@keyframes pg-prr { from { transform: scale(1.02,.97) rotate(-1.5deg); } to { transform: scale(.99,1.02) rotate(1.5deg); } }
 @keyframes em-jump { 0%,100% { transform: translateY(0) scale(1.08,.92); } 15% { transform: translateY(0) scale(.94,1.06); } 50% { transform: translateY(-16px) scale(1,1); } 85% { transform: translateY(0); } }
 @keyframes em-sway { from { transform: rotate(-10deg) translateX(-3px); } to { transform: rotate(10deg) translateX(3px); } }
 @keyframes em-laugh { from { transform: translateY(0) scale(1,1); } to { transform: translateY(-3px) scale(1.03,.97); } }
@@ -222,8 +226,23 @@ input { font: inherit; }
 .avatar.pg { position: relative; display: inline-block; width: var(--s); height: var(--s); flex: none; vertical-align: middle; }
 .avatar.pg .av-body { position: absolute; inset: 0; transform-origin: 50% 97%; }
 .avatar.pg:not(.bust) img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 calc(var(--s) * .03) calc(var(--s) * .03) rgba(0,0,0,.25)); -webkit-user-drag: none; }
-.avatar.pg.av-anim:not([class*=" em-"]) .av-body { animation: pg-breathe 3.2s ease-in-out infinite; }
-@keyframes pg-breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,.985); } }
+.avatar.pg.av-anim:not([class*=" em-"]) .av-body { animation: pg-breathe 3.6s ease-in-out infinite; }
+@keyframes pg-breathe { 0%,100% { transform: scale(1,1) rotate(0); } 30% { transform: scale(1.012,.988) rotate(-.6deg); } 70% { transform: scale(1.006,.994) rotate(.6deg); } }
+/* emote dei personaggi PNG: movimenti piccoli, in proporzione alla grandezza */
+.avatar.pg.em-esulta .av-body    { animation: pg-jump .7s cubic-bezier(.3,0,.4,1) infinite; }
+.avatar.pg.em-balla .av-body     { animation: pg-sway .5s ease-in-out infinite alternate; }
+.avatar.pg.em-ride .av-body      { animation: pg-laugh .2s ease-in-out infinite alternate; }
+.avatar.pg.em-saluta .av-body    { animation: pg-sway .6s ease-in-out infinite alternate; }
+.avatar.pg.em-triste .av-body    { animation: pg-sad 2.4s ease-in-out infinite; }
+.avatar.pg.em-arrabbiato .av-body { animation: pg-shake .09s linear infinite alternate; }
+.avatar.pg.em-sorpreso .av-body  { animation: pg-pop 1.4s ease-out infinite; }
+.avatar.pg.em-corre .av-body     { animation: pg-laugh .25s ease-in-out infinite alternate; }
+@keyframes pg-jump { 0%,100% { transform: translateY(0) scale(1.03,.97); } 50% { transform: translateY(-6%) scale(1,1); } }
+@keyframes pg-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes pg-laugh { from { transform: translateY(0) scale(1,1); } to { transform: translateY(-1.5%) scale(1.01,.99); } }
+@keyframes pg-sad { 0%,100% { transform: translateY(1%) scale(1.01,.97); } 50% { transform: translateY(2%) scale(1.015,.96); } }
+@keyframes pg-shake { from { transform: translateX(-1%) rotate(-1deg); } to { transform: translateX(1%) rotate(1deg); } }
+@keyframes pg-pop { 0% { transform: scale(1); } 10% { transform: translateY(-4%) scale(.97,1.04); } 25%,100% { transform: translateY(0) scale(1); } }
 /* mezzo busto */
 .avatar.pg.bust .pgb { position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
   background: radial-gradient(circle at 50% 30%, #fff 0%, var(--bg) 65%); box-shadow: inset 0 0 0 calc(var(--s) * .045) #fff; }
@@ -242,6 +261,9 @@ input { font: inherit; }
 .avatar.pg.bust.em-triste::after { left: 58%; top: 40%; }
 .avatar.pg.em-arrabbiato::after { content: '💢'; }
 .avatar.pg.em-sorpreso::after { content: '❗'; }
+.avatar.pg.em-scorreggia::after { content: '💨'; left: auto; right: 4%; top: auto; bottom: 6%; font-size: calc(var(--s) * .22); animation: pg-puff .8s ease-out infinite; }
+.avatar.pg.bust.em-scorreggia::after { right: -4%; bottom: 0; left: auto; top: auto; font-size: calc(var(--s) * .34); }
+@keyframes pg-puff { 0% { transform: translateX(-20%) scale(.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(40%) scale(1.2); opacity: 0; } }
 .avatar.pg.em-arrabbiato img { filter: drop-shadow(0 0 calc(var(--s) * .05) rgba(255,60,60,.7)); }
 .avatar.pg.em-triste img { filter: saturate(.75) brightness(.95); }
 @keyframes pg-fx { 0%,100% { transform: translateY(0) scale(1) rotate(-6deg); } 50% { transform: translateY(-12%) scale(1.15) rotate(6deg); } }
@@ -254,78 +276,6 @@ input { font: inherit; }
 .cr-grid.pg, .cr-grid.skin { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .cr-grid.skin .cr-opt { padding-top: 4px; }
 .cr-preview .avatar.pg { margin-top: -6px; }
-
-/* ---------- pupazzi a pezzi (personaggi animati) ---------- */
-.avatar.pg.rig .rg, .avatar.pg.rig .rg-g { position: absolute; inset: 0; display: block; }
-.avatar.pg.rig .rg-box { position: absolute; display: block; }
-.avatar.pg.rig .rg img { position: absolute; height: auto; max-width: none; -webkit-user-drag: none; }
-.avatar.pg.rig:not(.bust) .av-body { filter: drop-shadow(0 calc(var(--s) * .03) calc(var(--s) * .03) rgba(0,0,0,.25)); }
-.avatar.pg.rig .blink, .avatar.pg.rig .mo, .avatar.pg.rig .ms { opacity: 0; }
-.avatar.pg.rig .rg-blinker { position: absolute; inset: 0; opacity: 0; }
-.avatar.pg.rig.av-anim .rg-blinker { animation: rg-blink 4.6s infinite; }
-@keyframes rg-blink { 0%, 90%, 95.5%, 100% { opacity: 0; } 91.5%, 94% { opacity: 1; } }
-/* fermo: respira, testa e braccia ondeggiano appena */
-.avatar.pg.rig.av-anim .rg-head { animation: rg-head 5s ease-in-out infinite; }
-.avatar.pg.rig.av-anim .rg-armL { animation: rg-armL 4s ease-in-out infinite; }
-.avatar.pg.rig.av-anim .rg-armR { animation: rg-armR 4s ease-in-out infinite; }
-@keyframes rg-head { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg) translateY(.5%); } }
-@keyframes rg-armL { 0%,100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
-@keyframes rg-armR { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
-/* faccine per le emote */
-.avatar.pg.rig:is(.em-esulta, .em-ride) .blink { opacity: 1; }
-.avatar.pg.rig:is(.em-esulta, .em-ride, .em-saluta, .em-sorpreso, .em-balla, .em-corre) .mo { opacity: 1; }
-.avatar.pg.rig:is(.em-triste, .em-arrabbiato) .ms { opacity: 1; }
-.avatar.pg.rig:is(.em-esulta, .em-ride) .rg-blinker { display: none; }
-/* esulta: salta con le braccia al cielo */
-.avatar.pg.rig.em-esulta .av-body { animation: em-jump .7s cubic-bezier(.3,0,.4,1) infinite; }
-.avatar.pg.rig.em-esulta .rg-armL { animation: rg-upL .35s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-esulta .rg-armR { animation: rg-upR .35s ease-in-out infinite alternate; }
-@keyframes rg-upL { from { transform: rotate(140deg); } to { transform: rotate(160deg); } }
-@keyframes rg-upR { from { transform: rotate(-140deg); } to { transform: rotate(-160deg); } }
-/* saluta */
-.avatar.pg.rig.em-saluta .rg-armR { animation: rg-wave .4s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-saluta .rg-head { animation: none; transform: rotate(-5deg); }
-@keyframes rg-wave { from { transform: rotate(-125deg); } to { transform: rotate(-160deg); } }
-/* ride */
-.avatar.pg.rig.em-ride .av-body { animation: em-laugh .22s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-ride .rg-head { animation: rg-laugh .22s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-ride .rg-armR { animation: none; transform: rotate(-35deg); }
-@keyframes rg-laugh { from { transform: rotate(-4deg); } to { transform: rotate(-1deg) translateY(-1%); } }
-/* balla */
-.avatar.pg.rig.em-balla .av-body { animation: em-sway .45s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-balla .rg-armL { animation: rg-danceL .45s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-balla .rg-armR { animation: rg-danceR .45s ease-in-out infinite alternate-reverse; }
-@keyframes rg-danceL { from { transform: rotate(20deg); } to { transform: rotate(120deg); } }
-@keyframes rg-danceR { from { transform: rotate(-20deg); } to { transform: rotate(-120deg); } }
-/* triste */
-.avatar.pg.rig.em-triste .av-body { animation: em-sad 2.4s ease-in-out infinite; }
-.avatar.pg.rig.em-triste .rg-head { animation: none; transform: rotate(-6deg) translateY(1.5%); }
-.avatar.pg.rig.em-triste .rg-armL { animation: none; transform: rotate(-6deg); }
-.avatar.pg.rig.em-triste .rg-armR { animation: none; transform: rotate(6deg); }
-/* arrabbiato */
-.avatar.pg.rig.em-arrabbiato .rg-armL { animation: none; transform: rotate(28deg); }
-.avatar.pg.rig.em-arrabbiato .rg-armR { animation: none; transform: rotate(-28deg); }
-/* sorpreso */
-.avatar.pg.rig.em-sorpreso .rg-armL { animation: none; transform: rotate(70deg); }
-.avatar.pg.rig.em-sorpreso .rg-armR { animation: none; transform: rotate(-70deg); }
-.avatar.pg.rig.em-sorpreso .rg-head { animation: none; transform: translateY(-1.5%); }
-/* corre */
-.avatar.pg.rig.em-corre .rg-armL { animation: rg-danceL .26s ease-in-out infinite alternate; }
-.avatar.pg.rig.em-corre .rg-armR { animation: rg-danceR .26s ease-in-out infinite alternate-reverse; }
-/* nel cerchio contano testa e faccia: niente salto del corpo intero */
-.avatar.pg.rig.bust .av-body { animation: none !important; }
-.avatar.pg.rig.bust.em-esulta .rg-head, .avatar.pg.rig.bust.em-ride .rg-head { animation: rg-laugh .25s ease-in-out infinite alternate; }
-.avatar.pg.rig .rg img { filter: none !important; }
-.avatar.pg.rig.em-arrabbiato .av-body { filter: drop-shadow(0 0 calc(var(--s) * .05) rgba(255,60,60,.7)); }
-.avatar.pg.rig.em-triste .rg { filter: saturate(.75) brightness(.95); }
-
-/* ---------- personaggi con clip animate (WebP animati) ---------- */
-/* la clip è più grande del quadrato: 25% di spazio sopra e 12.5% ai lati, piedi allineati in basso */
-.avatar.pg.conclip:not(.bust) img.clip { position: absolute; width: 125%; height: 125%; left: -12.5%; top: -25%; object-fit: contain; }
-/* se l'emote ha la sua clip, niente movimenti finti né emoji: fa tutto la clip */
-.avatar.pg.clipemote .av-body { animation: none !important; }
-.avatar.pg.clipemote::after { content: none !important; }
-.avatar.pg.conclip.av-anim:not([class*=" em-"]) .av-body { animation: none; }
 
 /* ---------- schermo intero: bottone e spiegazione iPhone ---------- */
 .fs-sheet { position: fixed; inset: 0; z-index: 2000; background: rgba(28,23,54,.55); display: flex; align-items: flex-end; justify-content: center; padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 16px); animation: fade-in .25s both; }

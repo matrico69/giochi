@@ -8,6 +8,7 @@ import { renderAvatar, renderBust, COLORI, lighter } from './avatar.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
+import { ATTESA_EMOTE, trovaEmote } from './emote.js';
 
 const MAX_GIOCATORI = 12;
 
@@ -22,6 +23,7 @@ const S = {
   paused: false,
   overlay: null,        // tipo di overlay aperto
   nextWaiters: [],      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
+  emoteMute: false,     // il game master ha silenziato le emote
   gmPin: sessionStorage.getItem('caciara-pin') || String(1000 + Math.floor(Math.random() * 9000)),
 };
 sessionStorage.setItem('caciara-pin', S.gmPin);
@@ -92,6 +94,11 @@ function onMessage(peerId, msg) {
       try { S.current.handlers.onInput(p, msg.data); } catch (e) { console.error(e); }
       return;
     }
+    case 'emote': {
+      const p = who && S.players.get(who.pid);
+      if (p) riceviEmote(p, msg.id);
+      return;
+    }
     case 'gm-hello':
       if (String(msg.pin) === S.gmPin) {
         S.peers.set(peerId, { kind: 'gm' });
@@ -126,6 +133,7 @@ function playerHello(peerId, msg) {
   p.peer = peerId; p.connected = true;
   S.peers.set(peerId, { kind: 'player', pid: p.id });
   net.send(peerId, { t: 'you', player: pub(p) });
+  net.send(peerId, { t: 'emote-stato', on: !S.emoteMute });
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
@@ -213,9 +221,40 @@ async function loadGames() {
   renderGames();
 }
 
+// fino a 8 giochi: 4 per riga; fino a 12: 6 per riga (carte più piccole);
+// oltre: 2 righe da 6 che scorrono di lato (frecce ‹ › o tasti freccia)
+function layoutGiochi() {
+  const n = S.games.length, box = $('#games');
+  const cols = n <= 8 ? 4 : 6;
+  box.style.setProperty('--cols', cols);
+  box.classList.toggle('compact', n > 8);
+  box.classList.toggle('scroll', n > 12);
+  $('#gnav').classList.toggle('hidden', n <= 12);
+  $('#games-hint').classList.toggle('hidden', n > 12);
+  return cols;
+}
+function pagGiochi() {
+  const box = $('#games');
+  if (!box.classList.contains('scroll')) return;
+  const pag = Math.ceil(S.games.length / 12);
+  $('#g-pag').textContent = `${paginaGiochi() + 1} / ${pag}`;
+}
+// pagina = gruppo di 12 carte (6 colonne x 2 righe)
+const inizioPagina = p => { const c = $('#games').children[p * 12]; return c ? c.offsetLeft - 14 : 0; };
+function paginaGiochi() {
+  const box = $('#games'), pag = Math.ceil(S.games.length / 12);
+  let best = 0;
+  for (let p = 0; p < pag; p++) if (Math.abs(inizioPagina(p) - box.scrollLeft) < Math.abs(inizioPagina(best) - box.scrollLeft)) best = p;
+  return best;
+}
+function vaiPagina(d) {
+  const pag = Math.ceil(S.games.length / 12), p = (paginaGiochi() + d + pag) % pag;
+  $('#games').scrollTo({ left: inizioPagina(p), behavior: 'smooth' }); sfx.click();
+}
 function renderGames() {
   const box = $('#games');
   box.innerHTML = '';
+  layoutGiochi();
   S.games.forEach((g, i) => {
     const card = el(`<button class="game-card ${g.presto ? 'soon' : ''} ${S.selected === g.id ? 'sel' : ''}" style="--gc:${g.colore || '#B98BFF'};animation-delay:${.1 + i * .06}s">
       <div class="art"><i>${g.icona || '🎲'}</i></div>
@@ -230,7 +269,14 @@ function renderGames() {
     }
     box.appendChild(card);
   });
-  box.querySelector('.sel')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // ultima pagina riempita con caselle vuote, così si scorre fino in fondo
+  if (box.classList.contains('scroll')) for (let i = S.games.length; i % 12; i++) box.appendChild(el('<div class="gc-vuoto"></div>'));
+  box.onscroll = pagGiochi; pagGiochi();
+  $('#g-prev').onclick = () => vaiPagina(-1);
+  $('#g-next').onclick = () => vaiPagina(1);
+  // la carta selezionata sempre nella pagina visibile
+  const i = S.games.findIndex(g => g.id === S.selected);
+  if (box.classList.contains('scroll') && i >= 0) box.scrollTo({ left: inizioPagina(Math.floor(i / 12)) });
 }
 
 function playersList() { return [...S.players.values()]; }
@@ -243,7 +289,7 @@ function renderPlayers(newId) {
   box.innerHTML = '';
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
-    const d = el(`<div class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
+    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
       <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
       <div class="nm">${esc(p.name)}</div>
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
@@ -290,10 +336,12 @@ function selectGame(id) {
 function moveSelection(dx, dy) {
   const ok = S.games.filter(g => !g.presto);
   if (!ok.length) return;
-  const all = S.games, cols = 4;
+  const all = S.games, scroll = all.length > 12, cols = layoutGiochi();
   let i = Math.max(0, all.findIndex(g => g.id === S.selected));
+  // in modalità a scorrimento l'ordine è per colonne (2 righe)
+  const passo = scroll ? (dx ? dx * 2 : dy) : dx + dy * cols;
   for (let tries = 0; tries < all.length; tries++) {
-    i = (i + dx + dy * cols + all.length) % all.length;
+    i = (i + passo + all.length) % all.length;
     if (!all[i].presto) return selectGame(all[i].id);
   }
 }
@@ -458,6 +506,49 @@ function emote(pid, em, ms = 2600) {
   box.innerHTML = renderBust(p.avatar, { size: 62, emote: em });
   clearTimeout(emoteTimers.get(pid));
   emoteTimers.set(pid, setTimeout(() => { if (box.isConnected) box.innerHTML = renderBust(p.avatar, { size: 62 }); }, ms));
+}
+
+// ---------- emote mandate dai telefoni ----------
+// una ogni ATTESA_EMOTE ms per giocatore: se arriva prima, parte appena scade (tiene solo l'ultima)
+const emoteUltima = new Map(), emoteCoda = new Map();
+function riceviEmote(p, id) {
+  const em = trovaEmote(id);
+  if (!em || S.emoteMute) return;
+  const now = Date.now(), wait = (emoteUltima.get(p.id) || 0) + ATTESA_EMOTE - now;
+  if (wait <= 0 && !emoteCoda.has(p.id)) return mostraEmote(p, em);
+  const giaInCoda = emoteCoda.has(p.id);
+  emoteCoda.set(p.id, em);
+  if (!giaInCoda) setTimeout(() => {
+    const e = emoteCoda.get(p.id); emoteCoda.delete(p.id);
+    if (e && !S.emoteMute && S.players.has(p.id)) mostraEmote(p, e);
+  }, Math.max(0, wait));
+}
+function mostraEmote(p, em) {
+  emoteUltima.set(p.id, Date.now());
+  sfx.emote(em.id);
+  const anim = em.av || em.id;
+  if (S.screen === 'game') {
+    emote(p.id, anim, 2200);
+    emojiVolante($(`.sb[data-id="${p.id}"]`), em.emoji);
+    try { S.current?.handlers?.onEmote?.(p, em); } catch (e) { console.error(e); }
+  } else {
+    const pl = $(`.pl[data-id="${p.id}"]`), bub = pl?.querySelector('.bub');
+    if (!bub) return;
+    bub.innerHTML = renderBust(p.avatar, { size: 84, emote: anim });
+    clearTimeout(bub._t); bub._t = setTimeout(() => { if (bub.isConnected) bub.innerHTML = renderBust(p.avatar, { size: 84 }); }, 2200);
+    emojiVolante(pl, em.emoji);
+  }
+}
+function emojiVolante(box, emoji) {
+  if (!box) return;
+  const f = el(`<span class="em-vola" style="--x:${Math.round(Math.random() * 40 - 20)}px">${emoji}</span>`);
+  box.appendChild(f); setTimeout(() => f.remove(), 1900);
+}
+function setEmoteMute(v) {
+  S.emoteMute = v;
+  if (v) emoteCoda.clear();
+  for (const [peerId, w] of S.peers) if (w.kind === 'player') net.send(peerId, { t: 'emote-stato', on: !v });
+  toast(v ? '🔇 Emote silenziate' : '🔊 Emote attive');
 }
 
 // ---------- intermezzi animati ----------
@@ -676,6 +767,7 @@ function handleGM(m) {
     case 'pause': setPaused(!S.paused); break;
     case 'lobby': lobby(); break;
     case 'select': selectGame(m.id); break;
+    case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
@@ -701,6 +793,7 @@ function gmSync(now) {
       game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
+      emoteMute: S.emoteMute,
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
   };

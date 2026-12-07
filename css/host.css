@@ -56,9 +56,22 @@
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 14px; }
 .panel-head h2 { font-size: 36px; }
 .panel-head span { opacity: .6; font-size: 18px; }
-.games-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 196px); grid-auto-columns: calc((100% - 60px) / 4); gap: 20px;
-  overflow-x: auto; overflow-y: hidden; padding: 14px 14px 22px; margin: -14px -14px -22px; scroll-behavior: smooth; scrollbar-width: none; }
-.games-grid::-webkit-scrollbar { display: none; }
+.games-grid { --cols: 4; position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(2, 196px); gap: 20px;
+  padding: 14px 14px 22px; margin: -14px -14px -22px; overflow: hidden; }
+/* più di 8 giochi: 6 per riga, carte più compatte */
+.games-grid.compact { gap: 14px; }
+.games-grid.compact .game-card .art { height: 104px; }
+.games-grid.compact .game-card .art i { width: 72px; height: 72px; font-size: 44px; border-radius: 22px; }
+.games-grid.compact .game-card .info { padding: 9px 12px 10px; }
+.games-grid.compact .game-card h3 { font-size: 18px; }
+.games-grid.compact .game-card .chip { font-size: 11.5px; padding: .25em .5em; }
+/* più di 12: scorrono di lato a pagine da 12 */
+.games-grid.scroll { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6);
+  overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+.games-grid.scroll::-webkit-scrollbar { display: none; }
+.gnav { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.gnav .btn.round { width: 44px; height: 44px; font-size: 26px; line-height: 1; }
+.gnav span { min-width: 54px; text-align: center; opacity: .75; }
 .game-card {
   height: 196px; border-radius: 26px; background: var(--card); color: var(--ink); text-align: left;
   display: flex; flex-direction: column; overflow: hidden; position: relative;
@@ -225,3 +238,8 @@
 .medals .medal .avatar { width: 36px; height: 36px; }
 .podium.has-medals { padding-bottom: 120px; }
 .theme-toast b { text-transform: capitalize; }
+
+/* emote dai telefoni: emoji che vola su dall'avatar */
+.em-vola { position: absolute; left: 50%; top: -8px; z-index: 5; font-size: 46px; line-height: 1; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35));
+  animation: em-vola 1.9s ease-out both; }
+@keyframes em-vola { 0% { transform: translate(-50%, 20px) scale(.3); opacity: 0; } 15% { transform: translate(calc(-50% + var(--x) * .3), -14px) scale(1.3); opacity: 1; } 100% { transform: translate(calc(-50% + var(--x)), -110px) scale(1); opacity: 0; } }

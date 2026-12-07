@@ -223,26 +223,6 @@ const EMOTE_DA_UMORE = { felice: 'esulta', triste: 'triste', arrabbiato: 'arrabb
 const PG_BG = ['#BFE3FF', '#FFD3E6', '#D8F5C8', '#FFE7B3', '#E3D6FF', '#C8F0EA'];
 const pgBg = name => PG_BG[[...String(name)].reduce((h, c) => h + c.charCodeAt(0), 0) % PG_BG.length];
 
-// pupazzo a pezzi: corpo, testa (con occhi chiusi e bocche), braccia
-function rigHTML(s) {
-  const T = PG.tela || 1024, r = s.rig, P = r.parti;
-  const pct = v => (v / T * 100).toFixed(3) + '%';
-  const img = (k, cls = '') => P[k] ? `<img class="rg-${k} ${cls}" src="${pgUrl(P[k])}" alt="" draggable="false" style="left:${pct(P[k].x)};top:${pct(P[k].y)};width:${pct(P[k].w)}">` : '';
-  const org = k => r.perni[k] ? `transform-origin:${pct(r.perni[k][0])} ${pct(r.perni[k][1])}` : '';
-  const delay = `animation-delay:${(-Math.random() * 4).toFixed(2)}s`;
-  return `<span class="rg">${img('corpo')}
-    <span class="rg-g rg-head" style="${org('testa')}">${img('testa')}${img('occhiChiusi', 'blink')}<span class="rg-blinker" style="${delay}">${img('occhiChiusi')}</span>${img('boccaAperta', 'mo')}${img('boccaTriste', 'ms')}</span>
-    <span class="rg-g rg-armL" style="${org('braccioSx')}">${img('braccioSx')}</span>
-    <span class="rg-g rg-armR" style="${org('braccioDx')}">${img('braccioDx')}</span></span>`;
-}
-
-// clip animata per l'emote (se c'è): fermo = idle
-const CLIP_DI = em => (!em || em === 'idle') ? 'fermo' : em;
-function clipFor(s, em) {
-  if (!s.anim) return null;
-  return s.anim[CLIP_DI(em)] ? { src: s.anim[CLIP_DI(em)], propria: true } : s.anim.fermo ? { src: s.anim.fermo, propria: false } : null;
-}
-
 function renderPg(av, opts = {}) {
   const s = pgSkin(av);
   const size = opts.size || 96;
@@ -250,9 +230,8 @@ function renderPg(av, opts = {}) {
   const em = opts.emote || EMOTE_DA_UMORE[opts.umore] || '';
   const T = PG.tela || 1024;
   const [fx, fy] = s.faccia;
-  const c = opts.animato === false ? null : clipFor(s, em);
-  const inner = s.rig && !c ? rigHTML(s) : c ? `<img class="clip" src="${pgUrl({ img: c.src })}" alt="" draggable="false">` : `<img src="${pgUrl(s)}" alt="" draggable="false">`;
-  return `<span class="avatar pg ${s.rig && !c ? 'rig' : ''} ${c ? 'conclip' : ''} ${c?.propria ? 'clipemote' : ''} ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--fx:${(fx / T * 100).toFixed(1)}%;--fy:${(fy / T * 100).toFixed(1)}%"><span class="av-body">${inner}</span></span>`;
+  const inner = `<img src="${pgUrl(s)}" alt="" draggable="false">`;
+  return `<span class="avatar pg ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--fx:${(fx / T * 100).toFixed(1)}%;--fy:${(fy / T * 100).toFixed(1)}%"><span class="av-body">${inner}</span></span>`;
 }
 
 function renderPgBust(av, opts = {}) {
@@ -266,10 +245,6 @@ function renderPgBust(av, opts = {}) {
   const k = 100 / (2 * rr);                            // in % del cerchio
   const w = T * k, left = -(cx - rr) * k, top = -(ccy - rr) * k;
   const box = `width:${w.toFixed(2)}%;height:${w.toFixed(2)}%;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
-  const c = opts.animato === false ? null : clipFor(s, em);
-  // la clip è su una tela più grande (1.25x): il quadrato dell'immagine ferma sta in basso al centro
-  const clipBox = c ? `width:${(w * 1.25).toFixed(2)}%;left:${(left - w * .125).toFixed(2)}%;top:${(top - w * .25).toFixed(2)}%` : '';
-  if (c) return `<span class="avatar bust pg conclip ${c.propria ? 'clipemote' : ''} av-anim${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body"><img class="clip" src="${pgUrl({ img: c.src })}" alt="" draggable="false" style="${clipBox}"></span></span></span>`;
-  const inner = s.rig ? `<span class="rg-box" style="${box}">${rigHTML(s)}</span>` : `<img src="${pgUrl(s)}" alt="" draggable="false" style="${box.replace(/height:[^;]*;/, '')}">`;
-  return `<span class="avatar bust pg ${s.rig ? 'rig' : ''} ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body">${inner}</span></span></span>`;
+  const inner = `<img src="${pgUrl(s)}" alt="" draggable="false" style="${box.replace(/height:[^;]*;/, '')}">`;
+  return `<span class="avatar bust pg ${opts.animato === false ? '' : 'av-anim'}${em && em !== 'idle' ? ' em-' + em : ''}" style="--s:${size}px;--bg:${opts.bg || pgBg(av.pg)}"><span class="pgb"><span class="av-body">${inner}</span></span></span>`;
 }

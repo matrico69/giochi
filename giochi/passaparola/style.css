@@ -98,7 +98,8 @@ kbd { font-family: var(--font); font-weight: 900; background: rgba(255,255,255,.
   background: radial-gradient(circle at 35% 30%, #FFF2B0, #FFBE2E 65%); box-shadow: 0 0 0 5px #fff, 0 10px 30px rgba(255,190,46,.5); animation: pop-in .4s cubic-bezier(.2,1.4,.4,1) both; }
 .ppp-tag { font-weight: 900; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); font-size: .8em; margin: 0; }
 .ppp-hint { color: var(--ink-soft); margin: 4px 0 0; }
-.ppp-grid { width: 100%; max-width: 420px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.ppp-grid.off { opacity: .4; }
+.ppp-grid { width: 100%; max-width: 420px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
 .ppp-em { aspect-ratio: 1; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #EADBC6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .1s; }
 .ppp-em span { font-size: 36px; line-height: 1; }
 .ppp-em small { font-size: .72em; color: var(--ink-soft); font-weight: 800; }

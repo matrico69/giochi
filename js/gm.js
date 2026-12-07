@@ -48,6 +48,8 @@ function draw() {
   $('#g-room').textContent = 'Stanza ' + st.code;
   if (st.tema) document.documentElement.dataset.tema = st.tema;
   $('#g-tema').textContent = '🎨 ' + (st.tema || 'notte');
+  $('#g-emote').textContent = st.emoteMute ? '🔇 Emote spente' : '🔊 Emote';
+  $('#g-emote').classList.toggle('muto', !!st.emoteMute);
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
   drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
 }
@@ -156,5 +158,6 @@ function drawPlayers() {
 
 // ------------------------------------------------------------
 $('#g-tema').onclick = () => cmd('tema');
+$('#g-emote').onclick = () => cmd('emote-mute');
 bottoneSchermoIntero($('#g-fs'), { testo: 'Schermo intero' });
 if (code.length === 4 && pin.length === 4) { login(); connect(); } else login();

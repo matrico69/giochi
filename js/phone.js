@@ -2,9 +2,10 @@
 //  phone.js — il telefono del giocatore (controller)
 // ============================================================
 import { joinRoom, randomId, isLocal } from './net.js';
-import { renderAvatar, renderBust } from './avatar.js';
+import { renderAvatar, renderBust, PG, randomAvatar } from './avatar.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero } from './ui.js';
 import { mountCreator } from './creator.js';
+import { EMOTE } from './emote.js';
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
@@ -14,6 +15,8 @@ let pid = store.getItem('caciara-pid');
 if (!pid) { pid = 'P' + randomId(); store.setItem('caciara-pid', pid); }
 let profile = null;
 try { profile = JSON.parse(store.getItem('caciara-profilo')); } catch (e) {}
+// personaggio che non esiste più (rimosso): si passa a un mostrino a caso
+if (profile?.avatar?.pg && !PG.personaggi?.[profile.avatar.pg]) { profile.avatar = randomAvatar(); store.setItem('caciara-profilo', JSON.stringify(profile)); }
 
 let room = null, me = null, joined = false, creator = null, lastScreen = null;
 const gameModules = new Map();
@@ -93,6 +96,12 @@ function editProfile(first) {
 // ------------------------------------------------------------
 function onMessage(m) {
   switch (m.t) {
+    case 'emote-stato':
+      emoteOn = !!m.on;
+      $('#em-off').classList.toggle('hidden', emoteOn);
+      $('#b-em').classList.toggle('muto', !emoteOn);
+      $('#em-grid').classList.toggle('off', !emoteOn);
+      break;
     case 'you':
       me = m.player; drawHeader();
       if (!joined) { joined = true; screen('p-main'); }
@@ -149,6 +158,7 @@ async function render(m) {
         root: view,
         me,
         send: data => room.send({ t: 'input', data }),
+        emote: mandaEmote, EMOTE, get emoteOn() { return emoteOn; },
         esc, el, renderAvatar, sfx, vibrate,
       });
     } catch (e) {
@@ -159,6 +169,26 @@ async function render(m) {
 }
 
 bottoneSchermoIntero($('#b-fs'));
+
+// ------------------------------------------------------------
+//  emote: il tasto 😀 in alto apre il vassoio. Il limite di 1 ogni 2 s
+//  lo gestisce la TV (quelle troppo veloci partono appena si può).
+// ------------------------------------------------------------
+let emoteOn = true;
+function mandaEmote(id) {
+  if (!room || !joined) return;
+  if (!emoteOn) { toast('🔇 Emote silenziate dal game master', 1600); return; }
+  vibrate(20);
+  room.send({ t: 'emote', id });
+}
+$('#em-grid').innerHTML = EMOTE.map(e => `<button class="em-b" data-id="${e.id}"><span>${e.emoji}</span><small>${esc(e.label)}</small></button>`).join('');
+$$('#em-grid .em-b').forEach(b => b.onclick = () => {
+  b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+  mandaEmote(b.dataset.id);
+  setTimeout(() => $('#em-tray').classList.add('hidden'), 250);
+});
+$('#b-em').onclick = () => { sfx.pop(); $('#em-tray').classList.toggle('hidden'); };
+$('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').classList.add('hidden'); };
 
 // ------------------------------------------------------------
 if (code.length === 4) connect(); else askCode();

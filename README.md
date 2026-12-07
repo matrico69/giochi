@@ -85,19 +85,13 @@ Nomi carini e regolazioni (facoltativo) in [`personaggi/regolazioni.json`](perso
 ```
 Se il cerchio del mezzo busto non è centrato bene sulla faccia, aggiungi `"faccia": [x, y, raggio]` (pixel sulla tela 1024×1024).
 
-### Personaggi animati: una clip per ogni emote 🎬
-Per ogni personaggio/skin carica una clip per emote nella stessa cartella `personaggi/originali`, chiamata
-**`personaggio__skin__emote.mp4`** (oppure `.png` animato/APNG, `.gif`, `.webp`), per esempio `marco__re__esulta.mp4`.
-
-Emote: `fermo` (o `idle`: quando non succede niente, respira e sbatte gli occhi), `esulta`, `saluta`, `ride`, `triste`, `arrabbiato`, `sorpreso`, `balla`, `corre`.
-Basta anche solo `fermo` + `esulta`: per le altre il gioco usa i movimenti automatici.
-
-Regole per le clip: **sfondo verde uniforme** (o trasparente, o bianco), **telecamera ferma**, personaggio intero e centrato,
-2–5 secondi, **inizio e fine nella stessa posa** (così va in loop). Il robot toglie lo sfondo, allinea il personaggio alla stessa
-grandezza delle altre immagini e crea un WebP animato leggero. Le clip valgono anche per il mezzo busto nel cerchio.
-
 Consigli: personaggio intero, in piedi, ben staccato dallo sfondo; tutte le immagini con lo stesso stile. Se hai già il PNG trasparente il risultato è perfetto.
-Le emote (esulta, triste, arrabbiato, sorpreso, balla…) animano l'immagine intera e aggiungono effetti (✨ 💧 💢 ❗ 🎵) senza toccare il disegno.
+Il personaggio respira e ondeggia appena. Le emote (esulta, triste, arrabbiato, sorpreso, balla, scorreggia…) muovono un po' l'immagine e aggiungono un effetto (✨ 💧 💢 ❗ 🎵 💨) senza toccare il disegno.
+Per togliere un personaggio basta cancellare la sua immagine da `personaggi/originali`: il robot lo toglie dal gioco.
+
+## Emote dai telefoni 😀
+Ogni telefono ha il tasto **😀** in alto: apre le emote (😂 🎉 👏 😮 💃 😢 😡 🔥 💨). Sulla TV l'avatar fa l'emote, vola l'emoji e parte un suono.
+Massimo **una ogni 2 secondi** a testa: se ne mandi un'altra prima, parte appena scadono i 2 secondi. Il game master può silenziarle tutte col tasto **🔊 Emote** in alto.
 
 ## Struttura
 

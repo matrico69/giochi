@@ -78,7 +78,50 @@ function tone(freq, { dur = .12, type = 'sine', vol = .18, when = 0, slide = 0 }
   g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .05);
 }
+// rumore filtrato (applausi, fuoco, scorreggia…)
+function noise({ dur = .3, vol = .2, when = 0, freq = 1000, q = 1, type = 'bandpass', slide = 0 } = {}) {
+  if (muted) return;
+  audio.unlock();
+  const t = actx.currentTime + when, n = Math.ceil(actx.sampleRate * dur);
+  const buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = actx.createBufferSource(); src.buffer = buf;
+  const f = actx.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(freq, t);
+  if (slide) f.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
+  const g = actx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f).connect(g).connect(actx.destination); src.start(t); src.stop(t + dur + .05);
+}
+// pernacchia: oscillatore basso con vibrato irregolare + soffio
+function prrr(when = 0) {
+  if (muted) return;
+  audio.unlock();
+  const t = actx.currentTime + when, dur = .55 + Math.random() * .35;
+  const o = actx.createOscillator(), lfo = actx.createOscillator(), lg = actx.createGain(), f = actx.createBiquadFilter(), g = actx.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(95 + Math.random() * 30, t); o.frequency.exponentialRampToValueAtTime(55, t + dur);
+  lfo.type = 'square'; lfo.frequency.setValueAtTime(22 + Math.random() * 10, t); lg.gain.value = 35;
+  lfo.connect(lg).connect(o.frequency);
+  f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 4;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .03); g.gain.setValueAtTime(.3, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(f).connect(g).connect(actx.destination);
+  o.start(t); lfo.start(t); o.stop(t + dur + .05); lfo.stop(t + dur + .05);
+  noise({ dur: dur * .8, vol: .05, when, freq: 300, type: 'lowpass' });
+}
+// un suono per ogni emote (partono insieme all'emote sulla TV)
+const SUONI_EMOTE = {
+  ride: () => [0, .13, .26, .39].forEach((w, i) => tone(620 - i * 40, { dur: .1, type: 'triangle', vol: .16, when: w, slide: .8 })),
+  esulta: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, { dur: .14, type: 'triangle', when: i * .06, vol: .15 })); noise({ dur: .4, vol: .04, when: .2, freq: 6000, type: 'highpass' }); },
+  applausi: () => { for (let i = 0; i < 14; i++) noise({ dur: .05, vol: .22, when: i * .07 + Math.random() * .03, freq: 1800 + Math.random() * 900, q: .8 }); },
+  sorpreso: () => tone(380, { dur: .55, type: 'sine', vol: .2, slide: 2.6 }),
+  balla: () => [[392, 0], [523, .15], [440, .3], [587, .45]].forEach(([f, w]) => { tone(f, { dur: .12, type: 'square', vol: .06, when: w }); tone(f / 2, { dur: .1, type: 'triangle', vol: .12, when: w }); }),
+  triste: () => [0, .32, .64].forEach((w, i) => tone(330 - i * 30, { dur: .32, type: 'sawtooth', vol: .07, when: w, slide: .88 })),
+  arrabbiato: () => { tone(110, { dur: .5, type: 'sawtooth', vol: .14, slide: .7 }); tone(116, { dur: .5, type: 'square', vol: .06 }); },
+  fuoco: () => { noise({ dur: .7, vol: .16, freq: 400, slide: 6, q: .6 }); tone(200, { dur: .5, type: 'sawtooth', vol: .04, slide: 3 }); },
+  scorreggia: () => prrr(),
+  saluta: () => { tone(880, { dur: .12, type: 'sine', vol: .14 }); tone(1175, { dur: .2, type: 'sine', vol: .14, when: .1 }); },
+};
 export const sfx = {
+  emote: id => (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)(),
   click: () => tone(660, { dur: .06, type: 'triangle', vol: .12 }),
   pop: () => tone(520, { dur: .14, type: 'sine', slide: 2.2, vol: .2 }),
   join: () => { tone(523, { dur: .12, type: 'triangle' }); tone(784, { dur: .18, type: 'triangle', when: .09 }); },
