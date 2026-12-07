@@ -108,6 +108,9 @@ function drawGame() {
 
 function drawTimer() {
   const c = $('#c-timer');
+  // i giochi con cronometri propri (es. Passaparola) li gestiscono dai loro comandi
+  c.classList.toggle('hidden', !!(st.screen === 'game' && st.game?.timerProprio));
+  if (st.screen === 'game' && st.game?.timerProprio) return;
   const t = st.timer;
   const pct = t.total ? (t.remaining / t.total) * 100 : 0;
   c.innerHTML = `<h3>Cronometro</h3>

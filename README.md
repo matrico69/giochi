@@ -41,11 +41,15 @@ Si può modificare direttamente da GitHub: apri il file → matita ✏️ → "C
 
 ## Passaparola 🎡
 
-La ruota dell'alfabeto: a turno ognuno ha la sua ruota (21 lettere) e 150 secondi. Si risponde **a voce**.
-- Dall'iPad: ✅ Giusta, ❌ Sbagliata, ⏭️ Passaparola (l'iPad mostra la risposta giusta). Dal Mac: `G` giusta, `X` sbagliata, `SPAZIO` passaparola.
-- Chi gioca può anche premere **Passaparola** sul proprio telefono.
-- Ogni risposta giusta vale 100 punti; ruota tutta giusta = +500 di bonus.
-- Domande in [`giochi/passaparola/domande.json`](giochi/passaparola/domande.json): 3 definizioni per lettera (`"tipo": "inizia"` oppure `"contiene"`). Il 1°, 2° e 3° giocatore ricevono definizioni diverse; aggiungine altre per più giocatori.
+La ruota dell'alfabeto (21 lettere, 150 secondi a testa). Si risponde **a voce**, il game master giudica.
+- **Modalità** (si scelgono dall'iPad, cliccando sulla TV o con i tasti `1` / `2`): **Da solo** oppure **1 contro 1**. Poi si scelgono i giocatori.
+- **Errore**: il tempo si ferma e sulla TV compare la risposta giusta. Si riparte con **▶ Riprendi** (nell'1 contro 1 tocca all'altro).
+- **Passaparola**: la lettera torna al giro dopo; nell'1 contro 1 passa la mano all'avversario (il suo tempo parte subito).
+- **Definizione sulla TV**: sì/no dall'iPad (tasto `D`). Con "no" la legge il game master.
+- Tasti sul Mac: `G` giusta, `X` sbagliata, `SPAZIO` passaparola / riprendi, `R` riprendi.
+- **Pubblico**: chi non gioca compare in una colonna a lato e dal telefono manda emote (😂 🎉 👏 😮 💃 😢 😡 🔥) che si vedono sulla TV.
+- Punti: 100 per risposta giusta, +500 ruota perfetta, +300 a chi vince l'1 contro 1. Dopo ogni partita: 🔁 Nuova partita o 🏁 Fine gioco (podio con medaglie).
+- Domande in [`giochi/passaparola/domande.json`](giochi/passaparola/domande.json): 3 definizioni per lettera (`"tipo": "inizia"` oppure `"contiene"`), usate a rotazione. Aggiungine altre per avere meno ripetizioni.
 
 ## Provare senza internet / con più schede
 

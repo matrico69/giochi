@@ -15,7 +15,7 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 ## Aggiungere un gioco
 1. Cartella `giochi/<id>/` con `game.js` (export default) + `style.css` + dati JSON.
 2. Aggiungi `'<id>'` in `giochi/elenco.js` (gli oggetti lì sono carte "Presto").
-3. `game.js` esporta: `nome, icona, colore, descrizione, collegamento (bool: usa i telefoni), minGiocatori`,
+3. `game.js` esporta: `nome, icona, colore, descrizione, collegamento (bool: usa i telefoni), minGiocatori, timerProprio (bool: nasconde il cronometro generico sull'iPad)`,
    `async host(ctx)` → ritorna handler `{ onInput(player, data), onAction(id), onTimerEnd(), onPlayerJoin(p), onPause(bool), onKey(e), destroy() }`,
    `phone(view, data, api)` → disegna in `api.root`; `api.send(data)` manda input; `api.me`, `api.sfx`, `api.vibrate`, `api.renderAvatar`, `api.esc`.
 4. `ctx` (host): `stage, players({conTelefono}), player(id), addPoints(id,n), sendTo(id,view,data), sendAll(view,data,filter), phoneWait(id|null,{title,text,emoji,mood}), timer.start(sec,{onEnd}), waitNext(), setControls([{id,label,icon,style}]), setInfo(txt), setQuestion({numero,testo,risposte,corretta,nota,prossima}) (solo sull'iPad del GM), showScores({title}), markPlayers({id:bool}), emote(id, emote, ms) (sulla barra punti), medaglia(id, {emoji, nome, desc}) (mostrate sul podio), intermezzo('via'|'round'|'classifica', {titolo, sottotitolo, durata}) → Promise, loadJSON(file), end({podio}), alive, sfx, confetti, esc, renderAvatar`.
