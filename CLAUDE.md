@@ -26,6 +26,10 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 ## Rifiniture
 - Temi colore (`data-tema` su html: notte, tramonto, oceano, bosco, caramella): tasto T o 🎨 dal GM. Sfondo con `.blobs`. Frecce in lobby per scegliere il gioco. Stile: carte color panna, colori caramella, emoji iOS (a Marco piacciono: NON sostituirle con icone).
 
+## Giochi
+- `quiz-lampo`: quiz 4 risposte coi telefoni.
+- `passaparola`: ruota alfabeto, solo TV + GM. Modalità da solo / 1 contro 1 a turni (punteggio del primo in piccolo), categorie multi-selezione dal GM (domande.json → categorie → lettere), timer al centro della ruota che si ferma sull'errore, pubblico laterale con emote dal telefono.
+
 ## Test
 `python3 -m http.server` nella root, poi `index.html?local=1`, `play.html?c=CODICE&local=1`, `gm.html?c=CODICE&pin=PIN&local=1` in schede dello stesso browser.
 

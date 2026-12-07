@@ -1,11 +1,13 @@
 // ============================================================
 //  PASSAPAROLA 🎡 — la ruota dell'alfabeto
-//  Modalità: "Da solo" (un giocatore alla volta) o "1 contro 1".
+//  Modalità: "Da solo" oppure "1 contro 1" (a turni: prima uno, poi l'altro,
+//  con il punteggio del primo in sovraimpressione).
+//  Il game master sceglie modalità, giocatori e categorie delle domande.
 //  Si risponde a voce; il game master giudica dall'iPad (o dalla tastiera).
-//  - Errore: il tempo si ferma, sulla TV compare la risposta; "Riprendi" fa
-//    ripartire (nell'1 contro 1 tocca all'altro).
-//  - Passaparola: la lettera torna al giro dopo (nell'1 contro 1 passa la mano).
+//  - Errore: il tempo si ferma e la TV mostra la risposta; "Riprendi" riparte.
+//  - Passaparola: la lettera torna al giro dopo.
 //  Chi guarda manda emote dal telefono: compaiono nella colonna "Pubblico".
+//  Domande in domande.json, divise per categoria.
 // ============================================================
 
 function css() {
@@ -13,7 +15,9 @@ function css() {
   if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
 const etichetta = q => (q.tipo === 'contiene' ? 'Contiene la' : 'Inizia con');
+const ALFABETO = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'Z'];
 
 // emote del pubblico (telefono -> TV)
 const EMOTE = [
@@ -35,36 +39,42 @@ export default {
   descrizione: 'La ruota dell\'alfabeto: da soli o uno contro uno, contro il tempo.',
   collegamento: false,
   minGiocatori: 1,
-  timerProprio: true, // cronometri per giocatore: l'iPad nasconde il cronometro generico
+  timerProprio: true, // cronometro per giocatore: l'iPad nasconde il cronometro generico
 
   // ----------------------------------------------------------
   //  TV
   // ----------------------------------------------------------
   async host(ctx) {
     css();
-    document.body.classList.add('pp-on'); // nasconde il timer generico: qui ci sono i cronometri dei giocatori
+    document.body.classList.add('pp-on');
     const cfg = await ctx.loadJSON('domande.json');
-    const LETTERE = Object.keys(cfg.lettere);
     const TEMPO = cfg.tempo || 150, PUNTI = cfg.puntiGiusta || 100, BONUS = cfg.bonusPerfetto || 500, VITTORIA = cfg.bonusVittoria || 300;
+    const CAT = cfg.categorie || { Generale: { emoji: '🎲', lettere: cfg.lettere } };
+    const NOMI_CAT = Object.keys(CAT);
+    const LETTERE = ALFABETO.filter(l => NOMI_CAT.some(c => CAT[c].lettere[l]?.length));
     const { esc, sfx, renderBust } = ctx;
 
-    const varianti = Object.fromEntries(LETTERE.map(l => [l, shuffle(cfg.lettere[l])]));
-    const usate = Object.fromEntries(LETTERE.map(l => [l, 0])); // varianti già usate per lettera
-    const storico = []; // risultati delle partite, per le medaglie
+    // varianti mescolate per categoria e lettera, usate a rotazione
+    const varianti = {}, usate = {};
+    for (const c of NOMI_CAT) for (const l of LETTERE) { varianti[c + l] = shuffle(CAT[c].lettere[l] || []); usate[c + l] = 0; }
+    const storico = [];
 
-    let fase = 'modo';            // modo | giocatori | gioco | fine
-    let modo = null;              // solo | sfida
-    let scelti = [];              // pid selezionati
+    let fase = 'modo';                 // modo | giocatori | categorie | gioco | fine
+    let modo = null;                   // solo | sfida
+    let scelti = [];
+    let categorie = [NOMI_CAT[0]];
     let mostraDef = cfg.mostraDefinizione !== false;
-    let match = null;             // { g: [entry], a, stato: 'run'|'stop'|'fine', avviso, cambio }
+    let match = null;                  // { g: [entry], a, stato: run|stop|tra|fine, avviso }
     const ultimaEmote = new Map();
 
     const inPartita = pid => !!match && match.stato !== 'fine' && match.g.some(e => e.p.id === pid);
     const pubblico = () => ctx.players().filter(p => !inPartita(p.id));
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const defBtn = () => ({ id: 'def', label: `Definizione sulla TV: ${mostraDef ? 'sì' : 'no'}`, icon: '👁️', style: 'panna' });
 
-    // ---------- schermata base con colonna pubblico ----------
+    // ---------- base: area di gioco + colonna pubblico ----------
     function shell(inner) {
-      ctx.stage.innerHTML = `<div class="pp ${fase === 'gioco' ? 'pp-' + modo : ''}"><div class="pp-main">${inner}</div>
+      ctx.stage.innerHTML = `<div class="pp"><div class="pp-main">${inner}</div>
         <aside class="pp-pub"><div class="pp-pub-h">Pubblico</div><div class="pp-pub-list"></div></aside></div>`;
       drawPubblico();
     }
@@ -85,17 +95,15 @@ export default {
       row.appendChild(f); setTimeout(() => f.remove(), 1800);
       sfx.pop();
     }
-
-    // ---------- telefoni ----------
     function aggiornaTelefoni(escludi = []) {
       const chi = match && match.stato !== 'fine' ? match.g.map(e => e.p.name).join(' vs ') : '';
       for (const p of ctx.players()) {
         if (p.local || escludi.includes(p.id)) continue;
-        ctx.sendTo(p.id, 'pubblico', { gioca: inPartita(p.id), emote: EMOTE_TEL, chi });
+        ctx.sendTo(p.id, 'pubblico', { gioca: !!match && match.stato !== 'fine' && match.g[match.a]?.p.id === p.id, emote: EMOTE_TEL, chi });
       }
     }
 
-    // ---------- SETUP: modalità ----------
+    // ---------- SETUP 1: modalità ----------
     function schermataModo() {
       fase = 'modo'; modo = null; scelti = []; match = null;
       ctx.setQuestion(null); ctx.markPlayers({});
@@ -104,23 +112,23 @@ export default {
         <p class="pp-sub">Come si gioca questa volta?</p>
         <div class="pp-modes">
           <button class="pp-mode" data-m="solo"><span class="e">🧍</span><b>Da solo</b><small>Un giocatore, una ruota, ${TEMPO} secondi</small></button>
-          <button class="pp-mode" data-m="sfida"><span class="e">⚔️</span><b>1 contro 1</b><small>Due ruote: sbagli o passi, tocca all'altro</small></button>
+          <button class="pp-mode" data-m="sfida"><span class="e">⚔️</span><b>1 contro 1</b><small>Prima uno, poi l'altro: vince chi fa più lettere</small></button>
         </div>
         <p class="pp-hint">Scegli dall'iPad, cliccando, o con i tasti <kbd>1</kbd> <kbd>2</kbd></p>
       </div>`);
       ctx.stage.querySelectorAll('.pp-mode').forEach(b => b.onclick = () => scegliModo(b.dataset.m));
-      ctx.setInfo('Scegli la modalità');
+      ctx.setInfo('Passo 1 di 3 · scegli la modalità');
       ctx.setControls([
         { id: 'modo-solo', label: 'Da solo', icon: '🧍', style: 'cielo' },
         { id: 'modo-sfida', label: '1 contro 1', icon: '⚔️', style: 'rosa' },
-        { id: 'def', label: `Definizione sulla TV: ${mostraDef ? 'sì' : 'no'}`, icon: '👁️', style: 'panna' },
+        defBtn(),
         { id: 'end', label: 'Fine gioco', icon: '🏁', style: 'corallo' },
       ]);
       aggiornaTelefoni();
     }
     function scegliModo(m) { modo = m; sfx.pop(); schermataGiocatori(); }
 
-    // ---------- SETUP: giocatori ----------
+    // ---------- SETUP 2: giocatori ----------
     function schermataGiocatori() {
       fase = 'giocatori';
       const serve = modo === 'sfida' ? 2 : 1;
@@ -128,50 +136,98 @@ export default {
       const list = ctx.players();
       shell(`<div class="pp-setup">
         <h1 class="pp-title">${modo === 'sfida' ? '⚔️ Chi si sfida?' : '🧍 Chi gioca?'}</h1>
-        <p class="pp-sub">Scegli ${serve === 2 ? '2 giocatori' : '1 giocatore'}</p>
+        <p class="pp-sub">${serve === 2 ? 'Scegli 2 giocatori: il n° 1 gioca per primo' : 'Scegli 1 giocatore'}</p>
         <div class="pp-pick">${list.map(p => `<button class="pp-pl ${scelti.includes(p.id) ? 'on' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: 96, emote: scelti.includes(p.id) ? 'saluta' : 'idle' })}<span>${esc(p.name)}</span>${scelti.includes(p.id) ? `<i>${scelti.indexOf(p.id) + 1}</i>` : ''}</button>`).join('')}</div>
         <div class="pp-row">
           <button class="btn panna" data-a="indietro">↩ Modalità</button>
-          <button class="btn ${mostraDef ? 'menta' : 'panna'}" data-a="def">👁️ Definizione sulla TV: ${mostraDef ? 'sì' : 'no'}</button>
-          <button class="btn big menta" data-a="via" ${scelti.length === serve ? '' : 'disabled'}>▶ Inizia</button>
+          <button class="btn big menta" data-a="avanti-cat" ${scelti.length === serve ? '' : 'disabled'}>Categorie ▶</button>
         </div>
       </div>`);
-      ctx.stage.querySelectorAll('.pp-pl').forEach(b => b.onclick = () => toggle(b.dataset.id));
+      ctx.stage.querySelectorAll('.pp-pl').forEach(b => b.onclick = () => toggleGiocatore(b.dataset.id));
       ctx.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => azione(b.dataset.a));
-      ctx.setInfo(`${modo === 'sfida' ? '1 contro 1' : 'Da solo'}: scegli ${serve} ${serve === 2 ? 'giocatori' : 'giocatore'}`);
+      ctx.setInfo(`Passo 2 di 3 · ${modo === 'sfida' ? '1 contro 1: scegli 2 giocatori' : 'Da solo: scegli il giocatore'}`);
       ctx.setControls([
-        ...list.map(p => ({ id: 'p:' + p.id, label: p.name, icon: scelti.includes(p.id) ? '🟢' : '⚪', style: scelti.includes(p.id) ? 'menta' : 'panna' })),
-        { id: 'via', label: 'Inizia', icon: '▶️', style: scelti.length === serve ? 'lilla' : 'panna' },
+        ...list.map(p => ({ id: 'p:' + p.id, label: p.name + (scelti.includes(p.id) && serve === 2 ? ` (${scelti.indexOf(p.id) + 1}°)` : ''), icon: scelti.includes(p.id) ? '🟢' : '⚪', style: scelti.includes(p.id) ? 'menta' : 'panna' })),
+        { id: 'avanti-cat', label: 'Avanti: categorie', icon: '▶️', style: scelti.length === serve ? 'lilla' : 'panna' },
         { id: 'indietro', label: 'Cambia modalità', icon: '↩️', style: 'panna' },
-        { id: 'def', label: `Definizione sulla TV: ${mostraDef ? 'sì' : 'no'}`, icon: '👁️', style: 'panna' },
       ]);
     }
-    function toggle(pid) {
+    function toggleGiocatore(pid) {
       const serve = modo === 'sfida' ? 2 : 1;
       if (scelti.includes(pid)) scelti = scelti.filter(x => x !== pid);
       else { scelti.push(pid); if (scelti.length > serve) scelti.shift(); }
       sfx.click(); schermataGiocatori();
     }
 
+    // ---------- SETUP 3: categorie ----------
+    function schermataCategorie() {
+      if (scelti.length !== (modo === 'sfida' ? 2 : 1)) return;
+      fase = 'categorie';
+      categorie = categorie.filter(c => CAT[c]);
+      if (!categorie.length) categorie = [NOMI_CAT[0]];
+      const nomi = scelti.map(id => ctx.player(id)?.name).join(' vs ');
+      shell(`<div class="pp-setup">
+        <h1 class="pp-title">🗂️ Categorie</h1>
+        <p class="pp-sub">${esc(nomi)} · puoi sceglierne anche più di una</p>
+        <div class="pp-cats">${NOMI_CAT.map(c => `<button class="pp-cat ${categorie.includes(c) ? 'on' : ''}" data-c="${esc(c)}"><span class="e">${CAT[c].emoji || '🎲'}</span><b>${esc(c)}</b></button>`).join('')}</div>
+        <div class="pp-row">
+          <button class="btn panna" data-a="indietro-gioc">↩ Giocatori</button>
+          <button class="btn ${mostraDef ? 'menta' : 'panna'}" data-a="def">👁️ Definizione sulla TV: ${mostraDef ? 'sì' : 'no'}</button>
+          <button class="btn big menta" data-a="via">▶ Inizia</button>
+        </div>
+      </div>`);
+      ctx.stage.querySelectorAll('.pp-cat').forEach(b => b.onclick = () => toggleCategoria(b.dataset.c));
+      ctx.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => azione(b.dataset.a));
+      ctx.setInfo(`Passo 3 di 3 · categorie: ${categorie.join(', ')}`);
+      ctx.setControls([
+        ...NOMI_CAT.map(c => ({ id: 'c:' + c, label: c, icon: categorie.includes(c) ? '✅' : (CAT[c].emoji || '🎲'), style: categorie.includes(c) ? 'menta' : 'panna' })),
+        { id: 'c:*', label: categorie.length === NOMI_CAT.length ? 'Solo la prima' : 'Tutte mischiate', icon: '🔀', style: 'cielo' },
+        { id: 'via', label: 'Inizia la partita', icon: '▶️', style: 'lilla' },
+        { id: 'indietro-gioc', label: 'Cambia giocatori', icon: '↩️', style: 'panna' },
+        defBtn(),
+      ]);
+    }
+    function toggleCategoria(c) {
+      if (c === '*') categorie = categorie.length === NOMI_CAT.length ? [NOMI_CAT[0]] : [...NOMI_CAT];
+      else if (categorie.includes(c)) { if (categorie.length > 1) categorie = categorie.filter(x => x !== c); }
+      else categorie.push(c);
+      sfx.click(); schermataCategorie();
+    }
+
     // ---------- PARTITA ----------
     function nuovaRuota() {
-      return LETTERE.map(l => ({ l, q: varianti[l][(usate[l]++) % varianti[l].length], stato: 'attesa' }));
+      return LETTERE.map(l => {
+        let cats = categorie.filter(c => varianti[c + l]?.length);
+        if (!cats.length) cats = NOMI_CAT.filter(c => varianti[c + l]?.length);
+        const c = pick(cats);
+        const v = varianti[c + l];
+        return { l, q: { ...v[(usate[c + l]++) % v.length], cat: c }, stato: 'attesa' };
+      });
     }
     async function iniziaPartita() {
-      const serve = modo === 'sfida' ? 2 : 1;
       const gioc = scelti.map(id => ctx.player(id)).filter(Boolean);
-      if (gioc.length !== serve) return;
-      match = { g: gioc.map(p => ({ p, ruota: nuovaRuota(), i: 0, giuste: 0, sbagliate: 0, rem: TEMPO, done: false })), a: 0, stato: 'stop', avviso: null, cambio: false };
+      if (gioc.length !== (modo === 'sfida' ? 2 : 1)) return;
+      match = { g: gioc.map(p => ({ p, ruota: nuovaRuota(), i: 0, giuste: 0, sbagliate: 0, rem: TEMPO, done: false })), a: 0, stato: 'tra', avviso: null };
       fase = 'gioco';
-      ctx.markPlayers(Object.fromEntries(ctx.players().map(p => [p.id, inPartita(p.id)])));
+      drawPubblico(); aggiornaTelefoni();
+      if (modo === 'sfida') {
+        ctx.setControls([]);
+        await ctx.intermezzo('round', { titolo: `${gioc[0].name} vs ${gioc[1].name}`, sottotitolo: categorie.map(c => (CAT[c].emoji || '') + ' ' + c).join(' · '), durata: 2400 });
+      }
+      if (ctx.alive && match) iniziaTurno(0);
+    }
+
+    async function iniziaTurno(a) {
+      match.a = a; match.stato = 'tra'; match.avviso = null;
+      const e = match.g[a];
+      ctx.markPlayers(Object.fromEntries(ctx.players().map(p => [p.id, p.id === e.p.id])));
       aggiornaTelefoni();
-      ctx.setControls([]);
-      await ctx.intermezzo('round', modo === 'sfida'
-        ? { titolo: `${gioc[0].name} vs ${gioc[1].name}`, sottotitolo: `${LETTERE.length} lettere a testa · ${TEMPO} secondi`, durata: 2400 }
-        : { titolo: `Tocca a ${gioc[0].name}!`, sottotitolo: `${LETTERE.length} lettere · ${TEMPO} secondi`, durata: 2200 });
+      ctx.setControls([]); ctx.setQuestion(null);
+      const prima = a > 0 ? match.g[0] : null;
+      await ctx.intermezzo('round', { titolo: `Tocca a ${e.p.name}!`, sottotitolo: prima ? `Da battere: ${prima.giuste} lettere di ${prima.p.name}` : `${LETTERE.length} lettere · ${TEMPO} secondi`, durata: 2200 });
       if (!ctx.alive || !match) return;
-      drawPartita();
-      attiva(0);
+      drawTurno();
+      attiva();
     }
 
     function prossimo(e, k) {
@@ -180,91 +236,90 @@ export default {
       return -1;
     }
     const cur = () => match.g[match.a];
-    const altro = () => (modo === 'sfida' ? match.g[1 - match.a] : null);
 
-    // fa partire il cronometro del giocatore a
-    function attiva(a) {
-      match.a = a; match.stato = 'run'; match.avviso = null; match.cambio = false;
+    function attiva() {
       const e = cur();
-      ctx.timer.start(e.rem, { onEnd: tempoScaduto, onTick: r => { e.rem = r; aggiornaOrologi(); } });
+      match.stato = 'run'; match.avviso = null;
+      ctx.timer.start(e.rem, { onEnd: () => { e.rem = 0; fineTurno('tempo'); }, onTick: r => { e.rem = r; aggiornaOrologio(); } });
       sfx.whoosh();
       update(); syncGM();
     }
-    function ferma(avviso, cambio) {
+    function ferma(avviso) {
       const e = cur();
-      if (!e.done) e.rem = ctx.timer.remaining;
+      e.rem = ctx.timer.remaining;
       ctx.timer.pause();
-      match.stato = 'stop'; match.avviso = avviso; match.cambio = cambio;
+      match.stato = 'stop'; match.avviso = avviso;
       update(); syncGM();
     }
     function riprendi() {
       if (!match || match.stato !== 'stop') return;
-      const o = altro();
-      if (match.cambio && o && !o.done) return attiva(match.g.indexOf(o));
-      if (!cur().done) return attiva(match.a);
-      if (o && !o.done) return attiva(match.g.indexOf(o));
-      fineSfida();
-    }
-    function tempoScaduto() {
-      const e = cur();
-      e.rem = 0; e.done = true;
-      const o = altro();
-      if (o && !o.done) ferma({ tipo: 'tempo', testo: `Tempo finito per ${e.p.name}` }, true);
-      else fineSfida();
+      if (cur().done) return fineTurno('completo');
+      attiva();
     }
 
     function giudica(esito) {
       if (!match || match.stato !== 'run') return;
       const e = cur(), x = e.ruota[e.i];
-      if (esito === 'giusta') {
-        x.stato = 'giusta'; e.giuste++; ctx.addPoints(e.p.id, PUNTI); ctx.emote(e.p.id, 'esulta', 1200); sfx.correct();
-        const n = prossimo(e, e.i);
-        if (n < 0) {
-          e.done = true; e.rem = ctx.timer.remaining;
-          const o = altro();
-          return o && !o.done ? ferma({ tipo: 'ok', testo: `${e.p.name} ha finito la ruota! 🎉` }, true) : fineSfida();
-        }
-        e.i = n; update(); syncGM();
-      } else if (esito === 'sbagliata') {
-        x.stato = 'sbagliata'; e.sbagliate++; ctx.emote(e.p.id, 'triste', 2000); sfx.wrong();
-        const n = prossimo(e, e.i);
-        if (n < 0) e.done = true; else e.i = n;
-        // il tempo si ferma: si riparte quando il game master preme "Riprendi"
-        ferma({ tipo: 'errore', testo: `Era: ${x.q.risposta}` }, modo === 'sfida');
-      } else { // passaparola
-        x.stato = 'passata'; sfx.whoosh();
-        const n = prossimo(e, e.i);
-        if (n >= 0) e.i = n;
-        const o = altro();
-        if (o && !o.done) { e.rem = ctx.timer.remaining; ctx.timer.pause(); attiva(match.g.indexOf(o)); }
-        else { update(); syncGM(); }
-      }
+      if (esito === 'giusta') { x.stato = 'giusta'; e.giuste++; ctx.addPoints(e.p.id, PUNTI); ctx.emote(e.p.id, 'esulta', 1200); sfx.correct(); }
+      else if (esito === 'sbagliata') { x.stato = 'sbagliata'; e.sbagliate++; ctx.emote(e.p.id, 'triste', 2000); sfx.wrong(); }
+      else { x.stato = 'passata'; sfx.whoosh(); }
+      const n = prossimo(e, e.i);
+      if (n < 0) e.done = true; else e.i = n;
+      // errore: il tempo si ferma, si riparte dal game master
+      if (esito === 'sbagliata') return ferma({ tipo: 'errore', testo: `Era: ${x.q.risposta}` });
+      if (e.done) return fineTurno('completo');
+      update(); syncGM();
     }
 
-    function fineSfida() {
+    function fineTurno(motivo) {
+      if (!match || match.stato === 'tra' || match.stato === 'fine') return;
+      const e = cur();
+      if (motivo !== 'tempo') e.rem = ctx.timer.remaining;
+      ctx.timer.stop();
+      e.done = true;
+      if (e.giuste === LETTERE.length) { ctx.addPoints(e.p.id, BONUS); ctx.medaglia(e.p.id, { emoji: '⭐', nome: 'Ruota perfetta' }); ctx.confetti(); }
+      const altri = match.g.slice(match.a + 1);
+      if (!altri.length) return fineSfida(motivo);
+      // tra un turno e l'altro (1 contro 1)
+      match.stato = 'tra';
+      sfx.fanfare();
+      update();
+      const o = altri[0];
+      ctx.stage.querySelector('.pp-main').insertAdjacentHTML('beforeend', `<div class="pp-final card">
+        <div class="pp-tag">${motivo === 'tempo' ? '⏰ Tempo finito' : '🏁 Turno finito'}</div>
+        <div class="pp-win">${renderBust(e.p.avatar, { size: 90, emote: 'saluta' })}<b>${esc(e.p.name)}</b></div>
+        <div class="pp-res"><div><b>${e.giuste}</b><span>giuste</span></div><div><b>${e.sbagliate}</b><span>errori</span></div><div><b>${fmt(e.rem)}</b><span>avanzati</span></div></div>
+        <p class="pp-wait">Ora tocca a <b>${esc(o.p.name)}</b> · ▶ dal game master</p>
+      </div>`);
+      ctx.setQuestion(null);
+      ctx.setInfo(`${e.p.name}: ${e.giuste} giuste, ${e.sbagliate} errori`);
+      ctx.setControls([{ id: 'prossimo', label: `Tocca a ${o.p.name}`, icon: '▶️', style: 'menta' }, { id: 'chiudi', label: 'Chiudi partita', icon: '🏁', style: 'panna' }]);
+      if (!e.p.local) ctx.phoneWait(e.p.id, { title: `${e.giuste} giuste!`, text: `Ora tocca a ${o.p.name}`, emoji: '🎡', mood: 'felice' });
+    }
+
+    function fineSfida(motivo) {
       if (!match || match.stato === 'fine') return;
       ctx.timer.stop();
       match.stato = 'fine';
       const g = match.g;
-      for (const e of g) if (e.giuste === LETTERE.length) { ctx.addPoints(e.p.id, BONUS); ctx.medaglia(e.p.id, { emoji: '⭐', nome: 'Ruota perfetta' }); }
       let vince = null;
       if (g.length === 2) {
         const [a, b] = g;
-        vince = a.giuste !== b.giuste ? (a.giuste > b.giuste ? a : b) : a.sbagliate !== b.sbagliate ? (a.sbagliate < b.sbagliate ? a : b) : null;
+        vince = a.giuste !== b.giuste ? (a.giuste > b.giuste ? a : b) : a.sbagliate !== b.sbagliate ? (a.sbagliate < b.sbagliate ? a : b) : a.rem !== b.rem ? (a.rem > b.rem ? a : b) : null;
         if (vince) { ctx.addPoints(vince.p.id, VITTORIA); ctx.emote(vince.p.id, 'esulta', 4000); }
       }
-      storico.push({ modo, g: g.map(e => ({ pid: e.p.id, giuste: e.giuste, sbagliate: e.sbagliate })), vince: vince?.p.id });
+      storico.push({ g: g.map(e => ({ pid: e.p.id, giuste: e.giuste, sbagliate: e.sbagliate })), vince: vince?.p.id });
       sfx.fanfare(); ctx.confetti({ count: 120 });
-      update();
-      drawPubblico();
+      update(); drawPubblico();
+      ctx.stage.querySelector('.pp-final')?.remove();
       ctx.stage.querySelector('.pp-main').insertAdjacentHTML('beforeend', `<div class="pp-final card">
-        <div class="pp-tag">${g.length === 2 ? (vince ? '🏆 Vince la sfida' : '🤝 Pareggio!') : '🏁 Ruota finita'}</div>
-        ${vince ? `<div class="pp-win">${renderBust(vince.p.avatar, { size: 90, emote: 'esulta' })}<b>${esc(vince.p.name)}</b><span>+${VITTORIA} bonus</span></div>` : ''}
+        <div class="pp-tag">${g.length === 2 ? (vince ? '🏆 Vince la sfida' : '🤝 Pareggio perfetto!') : motivo === 'tempo' ? '⏰ Tempo finito' : '🏁 Ruota finita'}</div>
+        ${vince ? `<div class="pp-win">${renderBust(vince.p.avatar, { size: 90, emote: 'esulta' })}<b>${esc(vince.p.name)}</b><span>+${VITTORIA} bonus</span></div>`
+          : g.length === 1 ? `<div class="pp-win">${renderBust(g[0].p.avatar, { size: 90, emote: 'esulta' })}<b>${esc(g[0].p.name)}</b></div>` : ''}
         <div class="pp-res">${g.map(e => `<div><span class="n">${esc(e.p.name)}</span><b>${e.giuste}</b><span>giuste · ${e.sbagliate} errori</span></div>`).join('')}</div>
         <p class="pp-wait">Dal game master: 🔁 Nuova partita oppure 🏁 Fine gioco</p>
       </div>`);
-      ctx.setQuestion(null);
-      ctx.setInfo('Partita finita');
+      ctx.setQuestion(null); ctx.setInfo('Partita finita');
       ctx.setControls([
         { id: 'nuova', label: 'Nuova partita', icon: '🔁', style: 'menta' },
         { id: 'end', label: 'Fine gioco e podio', icon: '🏁', style: 'corallo' },
@@ -273,128 +328,114 @@ export default {
       aggiornaTelefoni(g.map(e => e.p.id));
     }
 
-    // ---------- disegno partita ----------
-    function ruotaHTML(e, k, R, CX, CY, B) {
-      return `<div class="pp-wheel" data-w="${k}">
-        ${e.ruota.map((x, j) => {
-          const a = (j / e.ruota.length) * Math.PI * 2 - Math.PI / 2;
-          return `<div class="pp-l" data-j="${j}" style="left:${CX + R * Math.cos(a) - B / 2}px;top:${CY + R * Math.sin(a) - B / 2}px;width:${B}px;height:${B}px;font-size:${B * .5}px;animation-delay:${j * .025}s">${x.l}</div>`;
-        }).join('')}
-        <div class="pp-center" style="left:${CX - R + B * .9}px;top:${CY - R + B * .9}px;width:${2 * R - B * 1.8}px;height:${2 * R - B * 1.8}px"></div>
-      </div>`;
-    }
-    function drawPartita() {
-      if (modo === 'sfida') {
-        shell(`${ruotaHTML(match.g[0], 0, 205, 255, 250, 56)}${ruotaHTML(match.g[1], 1, 205, 1065, 250, 56)}
-          <div class="pp-vs">VS</div>
-          <div class="pp-clue card"></div>`);
-      } else {
-        shell(`${ruotaHTML(match.g[0], 0, 300, 360, 385, 72)}
-          <div class="pp-side"><div class="pp-clock"></div><div class="pp-clue card"></div></div>`);
-      }
+    // ---------- disegno del turno: ruota al centro, timer dentro ----------
+    const CX = 695, CY = 380, R = 305, B = 72;
+    function drawTurno() {
+      const e = cur();
+      shell(`<div class="pp-wheel">
+          ${e.ruota.map((x, j) => {
+            const a = (j / e.ruota.length) * Math.PI * 2 - Math.PI / 2;
+            return `<div class="pp-l" data-j="${j}" style="left:${CX + R * Math.cos(a) - B / 2}px;top:${CY + R * Math.sin(a) - B / 2}px;width:${B}px;height:${B}px;font-size:${B * .5}px;animation-delay:${j * .025}s">${x.l}</div>`;
+          }).join('')}
+          <div class="pp-center" style="left:${CX - 225}px;top:${CY - 225}px;width:450px;height:450px"></div>
+        </div>
+        <div class="pp-left"></div>
+        <div class="pp-right"><div class="pp-clue card"></div></div>`);
       update();
     }
-    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    function aggiornaOrologi() {
-      match.g.forEach((e, k) => {
-        const el = modo === 'sfida' ? ctx.stage.querySelector(`[data-w="${k}"] .pp-time`) : ctx.stage.querySelector('.pp-side .pp-time');
-        if (!el) return;
-        el.textContent = fmt(e.rem);
-        el.classList.toggle('low', e.rem <= 10 && match.a === k && match.stato === 'run');
-        const bar = el.parentElement.querySelector('.pp-bar i');
-        if (bar) bar.style.width = (e.rem / TEMPO) * 100 + '%';
-      });
+    function aggiornaOrologio() {
+      const e = cur();
+      const t = ctx.stage.querySelector('.pp-center .pp-time');
+      if (!t) return;
+      t.textContent = fmt(e.rem);
+      t.classList.toggle('low', e.rem <= 10 && match.stato === 'run');
+      const bar = ctx.stage.querySelector('.pp-center .pp-bar i');
+      if (bar) bar.style.width = (e.rem / TEMPO) * 100 + '%';
+      const left = ctx.stage.querySelector('.pp-left .rest');
+      if (left) left.textContent = `${e.ruota.filter(x => x.stato === 'attesa' || x.stato === 'passata').length} da fare`;
     }
     function update() {
-      if (!match) return;
-      match.g.forEach((e, k) => {
-        const w = ctx.stage.querySelector(`[data-w="${k}"]`);
-        if (!w) return;
-        const attiva = match.a === k && match.stato !== 'fine';
-        w.classList.toggle('attiva', attiva && modo === 'sfida');
-        w.classList.toggle('spenta', modo === 'sfida' && !attiva && match.stato !== 'fine');
-        w.querySelectorAll('.pp-l').forEach(el => {
-          const x = e.ruota[el.dataset.j];
-          el.className = `pp-l st-${x.stato} ${Number(el.dataset.j) === e.i && !e.done && attiva ? 'cur' : ''}`;
-        });
-        const counts = `<div class="pp-count"><span class="ok">✓ ${e.giuste}</span><span class="ko">✗ ${e.sbagliate}</span></div>`;
-        const center = w.querySelector('.pp-center');
-        if (modo === 'sfida') {
-          center.innerHTML = `${renderBust(e.p.avatar, { size: 100 })}<div class="pp-name">${esc(e.p.name)}</div>
-            <div class="pp-timebox ${attiva && match.stato === 'run' ? '' : 'paused'}"><div class="pp-time">${fmt(e.rem)}</div><div class="pp-bar"><i style="width:${(e.rem / TEMPO) * 100}%"></i></div></div>${counts}`;
-        } else {
-          center.innerHTML = e.done || match.stato === 'fine' ? `<div class="pp-big small">${e.giuste}/${e.ruota.length}</div>` : `<div class="pp-big">${e.ruota[e.i].l}</div>`;
-        }
+      if (!match || !ctx.stage.querySelector('.pp-wheel')) return;
+      const e = cur(), x = e.ruota[e.i];
+      const live = match.stato === 'run' || match.stato === 'stop';
+      ctx.stage.querySelectorAll('.pp-l').forEach(el => {
+        const y = e.ruota[el.dataset.j];
+        el.className = `pp-l st-${y.stato} ${Number(el.dataset.j) === e.i && !e.done && live ? 'cur' : ''}`;
       });
-      if (modo !== 'sfida') {
-        const e = match.g[0];
-        ctx.stage.querySelector('.pp-clock').innerHTML = `<div class="pp-who">${renderBust(e.p.avatar, { size: 84 })}<div><div class="pp-name">${esc(e.p.name)}</div><div class="pp-count"><span class="ok">✓ ${e.giuste}</span><span class="ko">✗ ${e.sbagliate}</span><span class="rest">${e.ruota.filter(x => x.stato === 'attesa' || x.stato === 'passata').length} da fare</span></div></div></div>
-          <div class="pp-timebox ${match.stato === 'run' ? '' : 'paused'}"><div class="pp-time">${fmt(e.rem)}</div><div class="pp-bar"><i style="width:${(e.rem / TEMPO) * 100}%"></i></div></div>`;
-      }
-      // indizio
+      const da = e.ruota.filter(y => y.stato === 'attesa' || y.stato === 'passata').length;
+      // centro: categoria, lettera, cronometro
+      ctx.stage.querySelector('.pp-center').innerHTML = live && !e.done
+        ? `<div class="pp-cc">${CAT[x.q.cat]?.emoji || ''} ${esc(x.q.cat)}</div><div class="pp-big">${x.l}</div>
+           <div class="pp-timebox ${match.stato === 'run' ? '' : 'paused'}"><div class="pp-time">${fmt(e.rem)}</div><div class="pp-bar"><i style="width:${(e.rem / TEMPO) * 100}%"></i></div></div>`
+        : `<div class="pp-big small">${e.giuste}/${e.ruota.length}</div><div class="pp-cc">lettere giuste</div>`;
+      // sinistra: chi gioca (+ chi ha giocato prima, in piccolo)
+      const prima = match.a > 0 ? match.g[0] : null;
+      ctx.stage.querySelector('.pp-left').innerHTML = `
+        <div class="pp-who">${renderBust(e.p.avatar, { size: 120 })}<div class="pp-name">${esc(e.p.name)}</div>
+          <div class="pp-count"><span class="ok">✓ ${e.giuste}</span><span class="ko">✗ ${e.sbagliate}</span></div><div class="rest">${da} da fare</div></div>
+        ${prima ? `<div class="pp-beat"><span class="t">🎯 Da battere</span>${renderBust(prima.p.avatar, { size: 40, animato: false })}<b>${esc(prima.p.name)}</b><span class="s">✓ ${prima.giuste} · ✗ ${prima.sbagliate}</span></div>` : ''}`;
+      // destra: definizione
       const clue = ctx.stage.querySelector('.pp-clue');
-      if (!clue) return;
-      if (match.stato === 'fine') { clue.remove(); return; }
-      const e = cur(), x = e.ruota[e.i], av = match.avviso, o = altro();
-      clue.className = `pp-clue card ${av?.tipo === 'errore' ? 'err' : ''} ${av ? 'stop' : ''}`;
+      if (!live || e.done) { clue.classList.add('hidden'); return; }
+      const av = match.avviso;
+      clue.className = `pp-clue card ${av?.tipo === 'errore' ? 'err' : ''}`;
       clue.innerHTML = av
-        ? `<div class="pp-tag">${av.tipo === 'errore' ? '❌ Sbagliato!' : av.tipo === 'tempo' ? '⏰ Tempo!' : '⏸️ Stop'}</div>
-           <div class="pp-def">${esc(av.testo)}</div>
-           <div class="pp-wait">⏸️ Tempo fermo · si riparte dal game master${match.cambio && o && !o.done ? ` · <b>poi tocca a ${esc(o.p.name)}</b>` : ''}</div>`
-        : `<div class="pp-tag">${modo === 'sfida' ? esc(e.p.name) + ' · ' : ''}${etichetta(x.q)} <b>${x.l}</b></div>
+        ? `<div class="pp-tag">❌ Sbagliato!</div><div class="pp-def">${esc(av.testo)}</div><div class="pp-wait">⏸️ Tempo fermo · si riparte dal game master</div>`
+        : `<div class="pp-tag">${etichetta(x.q)} <b>${x.l}</b></div>
            ${mostraDef ? `<div class="pp-def">${esc(x.q.definizione)}</div>` : '<div class="pp-def muted">Ascolta il game master… 🎙️</div>'}`;
     }
 
     // ---------- iPad ----------
     function syncGM() {
-      if (!match || match.stato === 'fine') return;
-      const o = altro();
-      // da fermo, se poi tocca all'altro, all'iPad mostro già la sua prossima lettera
-      const e = match.stato === 'stop' && match.cambio && o && !o.done ? o : cur();
-      const x = e.ruota[e.i], n = prossimo(e, e.i);
+      if (!match || (match.stato !== 'run' && match.stato !== 'stop')) return;
+      const e = cur(), x = e.ruota[e.i], n = prossimo(e, e.i);
       ctx.setQuestion(e.done ? null : {
-        numero: `${x.l} · ${e.p.name}`,
+        numero: `${x.l} · ${e.p.name} · ${x.q.cat}`,
         testo: `${etichetta(x.q)} ${x.l}: ${x.q.definizione}`,
         risposte: [x.q.risposta], corretta: 0,
         nota: x.stato === 'passata' ? 'Lettera già passata una volta' : '',
         prossima: n >= 0 && n !== e.i ? `${e.ruota[n].l} — ${e.ruota[n].q.definizione}` : '',
       });
-      ctx.setInfo(match.g.map(g => `${g.p.name} ✓${g.giuste} ✗${g.sbagliate} · ${fmt(g.rem)}`).join('   |   '));
-      const defBtn = { id: 'def', label: `Definizione sulla TV: ${mostraDef ? 'sì' : 'no'}`, icon: '👁️', style: 'panna' };
-      const fine = { id: 'chiudi', label: 'Chiudi partita', icon: '🏁', style: 'panna' };
+      const prima = match.a > 0 ? match.g[0] : null;
+      ctx.setInfo(`${e.p.name}: ✓${e.giuste} ✗${e.sbagliate} · ${fmt(e.rem)}${prima ? `   |   da battere: ${prima.p.name} ✓${prima.giuste}` : ''}`);
+      const fine = { id: 'chiudi-turno', label: 'Chiudi turno', icon: '🏁', style: 'panna' };
       if (match.stato === 'run') ctx.setControls([
         { id: 'giusta', label: 'Giusta', icon: '✅', style: 'menta' },
         { id: 'sbagliata', label: 'Sbagliata', icon: '❌', style: 'corallo' },
         { id: 'passo', label: 'Passaparola', icon: '⏭️', style: 'cielo' },
-        defBtn, fine,
+        defBtn(), fine,
       ]);
-      else ctx.setControls([
-        { id: 'riprendi', label: match.cambio && o && !o.done ? `Riprendi: tocca a ${o.p.name}` : 'Riprendi il tempo', icon: '▶️', style: 'menta' },
-        defBtn, fine,
-      ]);
+      else ctx.setControls([{ id: 'riprendi', label: 'Riprendi il tempo', icon: '▶️', style: 'menta' }, defBtn(), fine]);
     }
 
     // ---------- azioni (iPad, tastiera, click) ----------
     function azione(id) {
-      if (id.startsWith('p:')) return fase === 'giocatori' && toggle(id.slice(2));
+      if (id.startsWith('p:')) return fase === 'giocatori' && toggleGiocatore(id.slice(2));
+      if (id.startsWith('c:')) return fase === 'categorie' && toggleCategoria(id.slice(2));
       switch (id) {
         case 'modo-solo': return fase === 'modo' && scegliModo('solo');
         case 'modo-sfida': return fase === 'modo' && scegliModo('sfida');
         case 'indietro': return schermataModo();
-        case 'via': return fase === 'giocatori' && iniziaPartita();
+        case 'indietro-gioc': return schermataGiocatori();
+        case 'avanti-cat': return fase === 'giocatori' && schermataCategorie();
+        case 'via': return fase === 'categorie' && iniziaPartita();
         case 'def':
           mostraDef = !mostraDef; sfx.click();
-          if (fase === 'gioco') { update(); syncGM(); } else if (fase === 'giocatori') schermataGiocatori(); else if (fase === 'modo') schermataModo();
+          if (fase === 'gioco') { update(); syncGM(); } else if (fase === 'categorie') schermataCategorie(); else if (fase === 'modo') schermataModo();
           return;
         case 'giusta': case 'sbagliata': return giudica(id);
         case 'passo': return giudica('passo');
         case 'riprendi': return riprendi();
-        case 'chiudi': return fase === 'gioco' && match && match.stato !== 'fine' && fineSfida();
+        case 'prossimo': return match?.stato === 'tra' && match.a + 1 < match.g.length && iniziaTurno(match.a + 1);
+        case 'chiudi-turno': return match && (match.stato === 'run' || match.stato === 'stop') && fineTurno('stop');
+        case 'chiudi': return match && match.stato === 'tra' && fineSfida('stop');
         case 'nuova': if (match?.stato === 'fine') { scelti = match.g.map(e => e.p.id); schermataGiocatori(); } return;
         case 'next':
-          if (fase === 'giocatori') return iniziaPartita();
+          if (fase === 'giocatori') return schermataCategorie();
+          if (fase === 'categorie') return iniziaPartita();
           if (match?.stato === 'run') return giudica('passo');
           if (match?.stato === 'stop') return riprendi();
+          if (match?.stato === 'tra' && match.a + 1 < match.g.length && ctx.stage.querySelector('.pp-final')) return iniziaTurno(match.a + 1);
           if (match?.stato === 'fine') { scelti = match.g.map(e => e.p.id); schermataGiocatori(); }
           return;
         case 'end': return finisci();
@@ -429,7 +470,8 @@ export default {
       onKey(e) {
         const k = e.key.toLowerCase();
         if (fase === 'modo' && (k === '1' || k === '2')) return scegliModo(k === '1' ? 'solo' : 'sfida');
-        if (fase === 'giocatori' && /^[1-9]$/.test(k)) { const p = ctx.players()[Number(k) - 1]; if (p) toggle(p.id); return; }
+        if (fase === 'giocatori' && /^[1-9]$/.test(k)) { const p = ctx.players()[Number(k) - 1]; if (p) toggleGiocatore(p.id); return; }
+        if (fase === 'categorie' && /^[1-9]$/.test(k)) { const c = NOMI_CAT[Number(k) - 1]; if (c) toggleCategoria(c); return; }
         if (k === 'g' || k === 'arrowup') giudica('giusta');
         else if (k === 'x' || k === 'arrowdown') giudica('sbagliata');
         else if (k === 'r') riprendi();
@@ -453,7 +495,7 @@ export default {
   },
 
   // ----------------------------------------------------------
-  //  TELEFONO: chi gioca risponde a voce; il pubblico manda emote
+  //  TELEFONO: chi gioca risponde a voce; gli altri mandano emote
   // ----------------------------------------------------------
   phone(view, data, api) {
     css();

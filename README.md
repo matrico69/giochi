@@ -41,15 +41,20 @@ Si può modificare direttamente da GitHub: apri il file → matita ✏️ → "C
 
 ## Passaparola 🎡
 
-La ruota dell'alfabeto (21 lettere, 150 secondi a testa). Si risponde **a voce**, il game master giudica.
-- **Modalità** (si scelgono dall'iPad, cliccando sulla TV o con i tasti `1` / `2`): **Da solo** oppure **1 contro 1**. Poi si scelgono i giocatori.
-- **Errore**: il tempo si ferma e sulla TV compare la risposta giusta. Si riparte con **▶ Riprendi** (nell'1 contro 1 tocca all'altro).
-- **Passaparola**: la lettera torna al giro dopo; nell'1 contro 1 passa la mano all'avversario (il suo tempo parte subito).
-- **Definizione sulla TV**: sì/no dall'iPad (tasto `D`). Con "no" la legge il game master.
-- Tasti sul Mac: `G` giusta, `X` sbagliata, `SPAZIO` passaparola / riprendi, `R` riprendi.
-- **Pubblico**: chi non gioca compare in una colonna a lato e dal telefono manda emote (😂 🎉 👏 😮 💃 😢 😡 🔥) che si vedono sulla TV.
-- Punti: 100 per risposta giusta, +500 ruota perfetta, +300 a chi vince l'1 contro 1. Dopo ogni partita: 🔁 Nuova partita o 🏁 Fine gioco (podio con medaglie).
-- Domande in [`giochi/passaparola/domande.json`](giochi/passaparola/domande.json): 3 definizioni per lettera (`"tipo": "inizia"` oppure `"contiene"`), usate a rotazione. Aggiungine altre per avere meno ripetizioni.
+La ruota dell'alfabeto (21 lettere, 150 secondi). Si risponde **a voce**, il game master giudica.
+1. **Modalità** (iPad, click sulla TV o tasti `1`/`2`): **Da solo** oppure **1 contro 1**.
+2. **Giocatori**: uno, oppure due (il n° 1 gioca per primo).
+3. **Categorie**: Generale, Cibo, Geografia, Sport, Animali, Cinema e TV — anche più di una insieme (le lettere vengono pescate a caso tra quelle scelte).
+
+- Nell'**1 contro 1** si gioca a turni: prima la ruota del primo, poi quella del secondo, con in piccolo il punteggio da battere. Vince chi fa più lettere (a parità: meno errori, poi più tempo avanzato).
+- **Errore**: il tempo si ferma e la TV mostra la risposta giusta; si riparte con **▶ Riprendi**.
+- **Passaparola**: la lettera torna al giro dopo.
+- **Definizione sulla TV** sì/no dall'iPad (tasto `D`): con "no" la legge il game master.
+- Tasti sul Mac: `G` giusta, `X` sbagliata, `SPAZIO` passaparola / riprendi / avanti.
+- **Pubblico**: chi guarda compare a lato e dal telefono manda emote che si vedono sulla TV.
+- Punti: 100 per lettera, +500 ruota perfetta, +300 a chi vince l'1 contro 1.
+
+**Aggiungere una categoria**: in [`giochi/passaparola/domande.json`](giochi/passaparola/domande.json), dentro `"categorie"`, copia un blocco esistente e cambia nome, `emoji` e le definizioni. Per ogni lettera puoi mettere quante definizioni vuoi: `{ "tipo": "inizia", "definizione": "...", "risposta": "..." }` (oppure `"tipo": "contiene"` per lettere difficili come H, Q, Z). Le lettere mancanti vengono prese dalle altre categorie.
 
 ## Provare senza internet / con più schede
 

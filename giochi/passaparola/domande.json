@@ -2,363 +2,1130 @@
  "tempo": 150,
  "puntiGiusta": 100,
  "bonusPerfetto": 500,
- "lettere": {
-  "A": [
-   {
-    "tipo": "inizia",
-    "definizione": "Mezzo di trasporto con le ali",
-    "risposta": "Aereo"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Capitale della Grecia",
-    "risposta": "Atene"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Frutto verde e cremoso con cui si fa il guacamole",
-    "risposta": "Avocado"
+ "bonusVittoria": 300,
+ "mostraDefinizione": true,
+ "categorie": {
+  "Generale": {
+   "emoji": "🎲",
+   "lettere": {
+    "A": [
+     {
+      "tipo": "inizia",
+      "definizione": "Mezzo di trasporto con le ali",
+      "risposta": "Aereo"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Capitale della Grecia",
+      "risposta": "Atene"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Frutto verde e cremoso con cui si fa il guacamole",
+      "risposta": "Avocado"
+     }
+    ],
+    "B": [
+     {
+      "tipo": "inizia",
+      "definizione": "Gioco di carte in cui un seme comanda sugli altri",
+      "risposta": "Briscola"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Capitale della Germania",
+      "risposta": "Berlino"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Frutto giallo e ricurvo amato dalle scimmie",
+      "risposta": "Banana"
+     }
+    ],
+    "C": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il migliore amico dell'uomo",
+      "risposta": "Cane"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Capitale della Danimarca",
+      "risposta": "Copenaghen"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Si mangia al bar con il cappuccino",
+      "risposta": "Cornetto"
+     }
+    ],
+    "D": [
+     {
+      "tipo": "inizia",
+      "definizione": "Rettile preistorico estinto, come il T-Rex",
+      "risposta": "Dinosauro"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Si lancia per muovere le pedine a Monopoli",
+      "risposta": "Dado"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il medico dei denti",
+      "risposta": "Dentista"
+     }
+    ],
+    "E": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il più grande mammifero terrestre, con la proboscide",
+      "risposta": "Elefante"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il vulcano attivo della Sicilia",
+      "risposta": "Etna"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Chi monta impianti e cavi della luce",
+      "risposta": "Elettricista"
+     }
+    ],
+    "F": [
+     {
+      "tipo": "inizia",
+      "definizione": "Capoluogo della Toscana",
+      "risposta": "Firenze"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Si accende nel camino",
+      "risposta": "Fuoco"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Uccello rosa che riposa su una zampa sola",
+      "risposta": "Fenicottero"
+     }
+    ],
+    "G": [
+     {
+      "tipo": "inizia",
+      "definizione": "Animale africano dal collo lunghissimo",
+      "risposta": "Giraffa"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Dolce freddo servito in cono o coppetta",
+      "risposta": "Gelato"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il pianeta più grande del sistema solare",
+      "risposta": "Giove"
+     }
+    ],
+    "H": [
+     {
+      "tipo": "contiene",
+      "definizione": "Strumento a sei corde",
+      "risposta": "Chitarra"
+     },
+     {
+      "tipo": "contiene",
+      "definizione": "Serve per aprire una porta",
+      "risposta": "Chiave"
+     },
+     {
+      "tipo": "contiene",
+      "definizione": "Posata con i rebbi per mangiare la pasta",
+      "risposta": "Forchetta"
+     }
+    ],
+    "I": [
+     {
+      "tipo": "inizia",
+      "definizione": "La stagione più fredda dell'anno",
+      "risposta": "Inverno"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "La penisola a forma di stivale",
+      "risposta": "Italia"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Montagna di ghiaccio che galleggia nel mare",
+      "risposta": "Iceberg"
+     }
+    ],
+    "L": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il satellite naturale della Terra",
+      "risposta": "Luna"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Lo chiamano il re della foresta",
+      "risposta": "Leone"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Agrume giallo e aspro",
+      "risposta": "Limone"
+     }
+    ],
+    "M": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il formaggio della pizza margherita",
+      "risposta": "Mozzarella"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Capoluogo della Lombardia",
+      "risposta": "Milano"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il pianeta rosso",
+      "risposta": "Marte"
+     }
+    ],
+    "N": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il colore del carbone",
+      "risposta": "Nero"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "La città ai piedi del Vesuvio",
+      "risposta": "Napoli"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Si festeggia il 25 dicembre",
+      "risposta": "Natale"
+     }
+    ],
+    "O": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si apre quando piove",
+      "risposta": "Ombrello"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "L'organo con cui vediamo",
+      "risposta": "Occhio"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il frutto da cui si ricava l'olio",
+      "risposta": "Oliva"
+     }
+    ],
+    "P": [
+     {
+      "tipo": "inizia",
+      "definizione": "Piatto napoletano cotto nel forno a legna",
+      "risposta": "Pizza"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Capitale della Francia",
+      "risposta": "Parigi"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Uccello del Polo Sud che non vola",
+      "risposta": "Pinguino"
+     }
+    ],
+    "Q": [
+     {
+      "tipo": "inizia",
+      "definizione": "Figura con quattro lati uguali e quattro angoli retti",
+      "risposta": "Quadrato"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Ci si scrive sopra a scuola",
+      "risposta": "Quaderno"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il numero che viene dopo il quattordici",
+      "risposta": "Quindici"
+     }
+    ],
+    "R": [
+     {
+      "tipo": "inizia",
+      "definizione": "Fiore profumato con le spine",
+      "risposta": "Rosa"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "La capitale d'Italia",
+      "risposta": "Roma"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Animale verde che fa cra cra",
+      "risposta": "Rana"
+     }
+    ],
+    "S": [
+     {
+      "tipo": "inizia",
+      "definizione": "La stella attorno a cui gira la Terra",
+      "risposta": "Sole"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "L'isola più grande d'Italia",
+      "risposta": "Sicilia"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Si mette ai piedi per camminare",
+      "risposta": "Scarpa"
+     }
+    ],
+    "T": [
+     {
+      "tipo": "inizia",
+      "definizione": "Dolce con savoiardi, caffè e mascarpone",
+      "risposta": "Tiramisù"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Felino a strisce arancioni e nere",
+      "risposta": "Tigre"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Capoluogo del Piemonte",
+      "risposta": "Torino"
+     }
+    ],
+    "U": [
+     {
+      "tipo": "inizia",
+      "definizione": "Lo depone la gallina",
+      "risposta": "Uovo"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Cresce a grappoli e ci si fa il vino",
+      "risposta": "Uva"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Il settimo pianeta del sistema solare",
+      "risposta": "Urano"
+     }
+    ],
+    "V": [
+     {
+      "tipo": "inizia",
+      "definizione": "La città dei canali e delle gondole",
+      "risposta": "Venezia"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Montagna che può eruttare lava",
+      "risposta": "Vulcano"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Strumento ad arco che si appoggia sotto il mento",
+      "risposta": "Violino"
+     }
+    ],
+    "Z": [
+     {
+      "tipo": "inizia",
+      "definizione": "Animale a strisce bianche e nere",
+      "risposta": "Zebra"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Ortaggio verde e lungo, parente del cetriolo",
+      "risposta": "Zucchina"
+     },
+     {
+      "tipo": "inizia",
+      "definizione": "Si mette nel caffè per addolcirlo",
+      "risposta": "Zucchero"
+     }
+    ]
    }
-  ],
-  "B": [
-   {
-    "tipo": "inizia",
-    "definizione": "Gioco di carte in cui un seme comanda sugli altri",
-    "risposta": "Briscola"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Capitale della Germania",
-    "risposta": "Berlino"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Frutto giallo e ricurvo amato dalle scimmie",
-    "risposta": "Banana"
+  },
+  "Cibo": {
+   "emoji": "🍕",
+   "lettere": {
+    "A": [
+     {
+      "tipo": "inizia",
+      "definizione": "Palla di riso fritta tipica siciliana",
+      "risposta": "Arancino"
+     }
+    ],
+    "B": [
+     {
+      "tipo": "inizia",
+      "definizione": "Fetta di pane abbrustolito con pomodoro e basilico",
+      "risposta": "Bruschetta"
+     }
+    ],
+    "C": [
+     {
+      "tipo": "inizia",
+      "definizione": "Pasta romana con guanciale, uovo e pecorino",
+      "risposta": "Carbonara"
+     }
+    ],
+    "D": [
+     {
+      "tipo": "inizia",
+      "definizione": "Frutto dolce della palma, si mangia secco",
+      "risposta": "Dattero"
+     }
+    ],
+    "E": [
+     {
+      "tipo": "inizia",
+      "definizione": "Caffè corto e concentrato preso al bancone del bar",
+      "risposta": "Espresso"
+     }
+    ],
+    "F": [
+     {
+      "tipo": "inizia",
+      "definizione": "Pane basso e unto tipico di Genova",
+      "risposta": "Focaccia"
+     }
+    ],
+    "G": [
+     {
+      "tipo": "inizia",
+      "definizione": "Formaggio erborinato lombardo, dolce o piccante",
+      "risposta": "Gorgonzola"
+     }
+    ],
+    "H": [
+     {
+      "tipo": "contiene",
+      "definizione": "Pasta fatta con patate e farina",
+      "risposta": "Gnocchi"
+     }
+    ],
+    "I": [
+     {
+      "tipo": "inizia",
+      "definizione": "Piatto di foglie verdi condito con olio e aceto",
+      "risposta": "Insalata"
+     }
+    ],
+    "L": [
+     {
+      "tipo": "inizia",
+      "definizione": "Strati di pasta, ragù e besciamella al forno",
+      "risposta": "Lasagna"
+     }
+    ],
+    "M": [
+     {
+      "tipo": "inizia",
+      "definizione": "Salume rosa di Bologna con i pezzetti di grasso",
+      "risposta": "Mortadella"
+     }
+    ],
+    "N": [
+     {
+      "tipo": "inizia",
+      "definizione": "Crema spalmabile alle nocciole nata in Piemonte",
+      "risposta": "Nutella"
+     }
+    ],
+    "O": [
+     {
+      "tipo": "inizia",
+      "definizione": "Stinco di vitello alla milanese, servito col risotto",
+      "risposta": "Ossobuco"
+     }
+    ],
+    "P": [
+     {
+      "tipo": "inizia",
+      "definizione": "Formaggio stagionato da grattugiare sulla pasta",
+      "risposta": "Parmigiano"
+     }
+    ],
+    "Q": [
+     {
+      "tipo": "inizia",
+      "definizione": "Piccolo uccello selvatico dalle uova minuscole",
+      "risposta": "Quaglia"
+     }
+    ],
+    "R": [
+     {
+      "tipo": "inizia",
+      "definizione": "Riso cotto aggiungendo brodo poco alla volta",
+      "risposta": "Risotto"
+     }
+    ],
+    "S": [
+     {
+      "tipo": "inizia",
+      "definizione": "Crocchetta romana di riso con la mozzarella filante",
+      "risposta": "Supplì"
+     }
+    ],
+    "T": [
+     {
+      "tipo": "inizia",
+      "definizione": "Pasta ripiena bolognese servita in brodo",
+      "risposta": "Tortellini"
+     }
+    ],
+    "U": [
+     {
+      "tipo": "inizia",
+      "definizione": "Acini d'uva secchi che si trovano nel panettone",
+      "risposta": "Uvetta"
+     }
+    ],
+    "V": [
+     {
+      "tipo": "inizia",
+      "definizione": "Molluschi degli spaghetti allo scoglio",
+      "risposta": "Vongole"
+     }
+    ],
+    "Z": [
+     {
+      "tipo": "inizia",
+      "definizione": "Crema dolce di tuorli, zucchero e marsala",
+      "risposta": "Zabaione"
+     }
+    ]
    }
-  ],
-  "C": [
-   {
-    "tipo": "inizia",
-    "definizione": "Il migliore amico dell'uomo",
-    "risposta": "Cane"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Capitale della Danimarca",
-    "risposta": "Copenaghen"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Si mangia al bar con il cappuccino",
-    "risposta": "Cornetto"
+  },
+  "Geografia": {
+   "emoji": "🌍",
+   "lettere": {
+    "A": [
+     {
+      "tipo": "inizia",
+      "definizione": "La più grande foresta pluviale del mondo",
+      "risposta": "Amazzonia"
+     }
+    ],
+    "B": [
+     {
+      "tipo": "inizia",
+      "definizione": "Capoluogo dell'Emilia-Romagna, detta \"la dotta\"",
+      "risposta": "Bologna"
+     }
+    ],
+    "C": [
+     {
+      "tipo": "inizia",
+      "definizione": "Capoluogo della Sardegna",
+      "risposta": "Cagliari"
+     }
+    ],
+    "D": [
+     {
+      "tipo": "inizia",
+      "definizione": "Fiume europeo che passa per Vienna e Budapest",
+      "risposta": "Danubio"
+     }
+    ],
+    "E": [
+     {
+      "tipo": "inizia",
+      "definizione": "La montagna più alta del mondo",
+      "risposta": "Everest"
+     }
+    ],
+    "F": [
+     {
+      "tipo": "inizia",
+      "definizione": "Paese nordico dove Babbo Natale vive a Rovaniemi",
+      "risposta": "Finlandia"
+     }
+    ],
+    "G": [
+     {
+      "tipo": "inizia",
+      "definizione": "Capoluogo della Liguria, con la Lanterna",
+      "risposta": "Genova"
+     }
+    ],
+    "H": [
+     {
+      "tipo": "contiene",
+      "definizione": "Stato africano con capitale Accra",
+      "risposta": "Ghana"
+     }
+    ],
+    "I": [
+     {
+      "tipo": "inizia",
+      "definizione": "Isola di ghiacci e vulcani con capitale Reykjavík",
+      "risposta": "Islanda"
+     }
+    ],
+    "L": [
+     {
+      "tipo": "inizia",
+      "definizione": "Capitale del Regno Unito",
+      "risposta": "Londra"
+     }
+    ],
+    "M": [
+     {
+      "tipo": "inizia",
+      "definizione": "Stato dove si trovano le piramidi Maya di Chichén Itzá",
+      "risposta": "Messico"
+     }
+    ],
+    "N": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il fiume più lungo d'Africa",
+      "risposta": "Nilo"
+     }
+    ],
+    "O": [
+     {
+      "tipo": "inizia",
+      "definizione": "Paese dei mulini a vento e dei tulipani",
+      "risposta": "Olanda"
+     }
+    ],
+    "P": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il fiume più lungo d'Italia",
+      "risposta": "Po"
+     }
+    ],
+    "Q": [
+     {
+      "tipo": "inizia",
+      "definizione": "Provincia del Canada dove si parla francese",
+      "risposta": "Quebec"
+     }
+    ],
+    "R": [
+     {
+      "tipo": "inizia",
+      "definizione": "Lo Stato più grande del mondo",
+      "risposta": "Russia"
+     }
+    ],
+    "S": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il deserto caldo più grande del mondo",
+      "risposta": "Sahara"
+     }
+    ],
+    "T": [
+     {
+      "tipo": "inizia",
+      "definizione": "Capitale del Giappone",
+      "risposta": "Tokyo"
+     }
+    ],
+    "U": [
+     {
+      "tipo": "inizia",
+      "definizione": "Regione detta il cuore verde d'Italia",
+      "risposta": "Umbria"
+     }
+    ],
+    "V": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il vulcano che distrusse Pompei",
+      "risposta": "Vesuvio"
+     }
+    ],
+    "Z": [
+     {
+      "tipo": "inizia",
+      "definizione": "La città più popolosa della Svizzera",
+      "risposta": "Zurigo"
+     }
+    ]
    }
-  ],
-  "D": [
-   {
-    "tipo": "inizia",
-    "definizione": "Rettile preistorico estinto, come il T-Rex",
-    "risposta": "Dinosauro"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Si lancia per muovere le pedine a Monopoli",
-    "risposta": "Dado"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il medico dei denti",
-    "risposta": "Dentista"
+  },
+  "Sport": {
+   "emoji": "⚽",
+   "lettere": {
+    "A": [
+     {
+      "tipo": "inizia",
+      "definizione": "Fischia i falli durante la partita",
+      "risposta": "Arbitro"
+     }
+    ],
+    "B": [
+     {
+      "tipo": "inizia",
+      "definizione": "Sport in cui si tira la palla in un canestro",
+      "risposta": "Basket"
+     }
+    ],
+    "C": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si gioca in undici contro undici con un pallone",
+      "risposta": "Calcio"
+     }
+    ],
+    "D": [
+     {
+      "tipo": "inizia",
+      "definizione": "Saltare l'avversario con la palla al piede",
+      "risposta": "Dribbling"
+     }
+    ],
+    "E": [
+     {
+      "tipo": "inizia",
+      "definizione": "Sport che si pratica a cavallo",
+      "risposta": "Equitazione"
+     }
+    ],
+    "F": [
+     {
+      "tipo": "inizia",
+      "definizione": "Campionato di auto da corsa in cui corre la Ferrari",
+      "risposta": "Formula Uno"
+     }
+    ],
+    "G": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si gioca con le mazze mandando una pallina in buca",
+      "risposta": "Golf"
+     }
+    ],
+    "H": [
+     {
+      "tipo": "inizia",
+      "definizione": "Sport sul ghiaccio con bastone e disco",
+      "risposta": "Hockey"
+     }
+    ],
+    "I": [
+     {
+      "tipo": "inizia",
+      "definizione": "La nazionale che vinse l'Europeo del 2021",
+      "risposta": "Italia"
+     }
+    ],
+    "L": [
+     {
+      "tipo": "inizia",
+      "definizione": "Squadra di calcio romana con l'aquila nello stemma",
+      "risposta": "Lazio"
+     }
+    ],
+    "M": [
+     {
+      "tipo": "inizia",
+      "definizione": "Gara di corsa di circa 42 chilometri",
+      "risposta": "Maratona"
+     }
+    ],
+    "N": [
+     {
+      "tipo": "inizia",
+      "definizione": "Sport in piscina, a stile libero o a rana",
+      "risposta": "Nuoto"
+     }
+    ],
+    "O": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si tengono ogni quattro anni, il simbolo sono cinque cerchi",
+      "risposta": "Olimpiadi"
+     }
+    ],
+    "P": [
+     {
+      "tipo": "inizia",
+      "definizione": "Sport con la rete alta in cui si schiaccia la palla",
+      "risposta": "Pallavolo"
+     }
+    ],
+    "Q": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il turno a eliminazione che viene prima delle semifinali",
+      "risposta": "Quarti di finale"
+     }
+    ],
+    "R": [
+     {
+      "tipo": "inizia",
+      "definizione": "Sport con la palla ovale e la mischia",
+      "risposta": "Rugby"
+     }
+    ],
+    "S": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si pratica sulla neve con due assi ai piedi",
+      "risposta": "Sci"
+     }
+    ],
+    "T": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si gioca con racchetta e pallina, anche a Wimbledon",
+      "risposta": "Tennis"
+     }
+    ],
+    "U": [
+     {
+      "tipo": "inizia",
+      "definizione": "Nel pugilato, il pugno tirato dal basso verso l'alto",
+      "risposta": "Uppercut"
+     }
+    ],
+    "V": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il video che aiuta l'arbitro di calcio",
+      "risposta": "VAR"
+     }
+    ],
+    "Z": [
+     {
+      "tipo": "inizia",
+      "definizione": "Si dice di un gol segnato all'ultimo secondo: in zona…",
+      "risposta": "Zona Cesarini"
+     }
+    ]
    }
-  ],
-  "E": [
-   {
-    "tipo": "inizia",
-    "definizione": "Il più grande mammifero terrestre, con la proboscide",
-    "risposta": "Elefante"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il vulcano attivo della Sicilia",
-    "risposta": "Etna"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Chi monta impianti e cavi della luce",
-    "risposta": "Elettricista"
+  },
+  "Animali": {
+   "emoji": "🐾",
+   "lettere": {
+    "A": [
+     {
+      "tipo": "inizia",
+      "definizione": "Rapace che compare in tanti stemmi",
+      "risposta": "Aquila"
+     }
+    ],
+    "B": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il mammifero più grande del mare",
+      "risposta": "Balena"
+     }
+    ],
+    "C": [
+     {
+      "tipo": "inizia",
+      "definizione": "Rettile dei fiumi con una bocca piena di denti",
+      "risposta": "Coccodrillo"
+     }
+    ],
+    "D": [
+     {
+      "tipo": "inizia",
+      "definizione": "Mammifero marino intelligente che fa i salti fuori dall'acqua",
+      "risposta": "Delfino"
+     }
+    ],
+    "E": [
+     {
+      "tipo": "inizia",
+      "definizione": "Piccolo mammifero che d'inverno diventa bianco",
+      "risposta": "Ermellino"
+     }
+    ],
+    "F": [
+     {
+      "tipo": "inizia",
+      "definizione": "Insetto piccolissimo che vive in colonie",
+      "risposta": "Formica"
+     }
+    ],
+    "G": [
+     {
+      "tipo": "inizia",
+      "definizione": "La scimmia più grande del mondo",
+      "risposta": "Gorilla"
+     }
+    ],
+    "H": [
+     {
+      "tipo": "contiene",
+      "definizione": "Si porta la casa sulle spalle e lascia la bava",
+      "risposta": "Chiocciola"
+     }
+    ],
+    "I": [
+     {
+      "tipo": "inizia",
+      "definizione": "Grosso animale africano che passa la giornata nei fiumi",
+      "risposta": "Ippopotamo"
+     }
+    ],
+    "L": [
+     {
+      "tipo": "inizia",
+      "definizione": "Ulula alla luna",
+      "risposta": "Lupo"
+     }
+    ],
+    "M": [
+     {
+      "tipo": "inizia",
+      "definizione": "Animale marino trasparente che punge",
+      "risposta": "Medusa"
+     }
+    ],
+    "N": [
+     {
+      "tipo": "inizia",
+      "definizione": "Cetaceo con un lungo dente a spirale: l'unicorno del mare",
+      "risposta": "Narvalo"
+     }
+    ],
+    "O": [
+     {
+      "tipo": "inizia",
+      "definizione": "Va in letargo e ama il miele",
+      "risposta": "Orso"
+     }
+    ],
+    "P": [
+     {
+      "tipo": "inizia",
+      "definizione": "Uccello colorato che ripete le parole",
+      "risposta": "Pappagallo"
+     }
+    ],
+    "Q": [
+     {
+      "tipo": "contiene",
+      "definizione": "Grande pesce predatore con la pinna sul dorso",
+      "risposta": "Squalo"
+     }
+    ],
+    "R": [
+     {
+      "tipo": "inizia",
+      "definizione": "Piccolo mammifero coperto di aculei",
+      "risposta": "Riccio"
+     }
+    ],
+    "S": [
+     {
+      "tipo": "inizia",
+      "definizione": "Rettile senza zampe che striscia",
+      "risposta": "Serpente"
+     }
+    ],
+    "T": [
+     {
+      "tipo": "inizia",
+      "definizione": "Rettile lento con il guscio",
+      "risposta": "Tartaruga"
+     }
+    ],
+    "U": [
+     {
+      "tipo": "inizia",
+      "definizione": "Uccellino famoso per il suo canto notturno",
+      "risposta": "Usignolo"
+     }
+    ],
+    "V": [
+     {
+      "tipo": "inizia",
+      "definizione": "Animale rossiccio che nelle favole è furbo",
+      "risposta": "Volpe"
+     }
+    ],
+    "Z": [
+     {
+      "tipo": "inizia",
+      "definizione": "Insetto che di notte ronza e punge",
+      "risposta": "Zanzara"
+     }
+    ]
    }
-  ],
-  "F": [
-   {
-    "tipo": "inizia",
-    "definizione": "Capoluogo della Toscana",
-    "risposta": "Firenze"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Si accende nel camino",
-    "risposta": "Fuoco"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Uccello rosa che riposa su una zampa sola",
-    "risposta": "Fenicottero"
+  },
+  "Cinema e TV": {
+   "emoji": "🎬",
+   "lettere": {
+    "A": [
+     {
+      "tipo": "inizia",
+      "definizione": "Film di James Cameron con gli alieni blu di Pandora",
+      "risposta": "Avatar"
+     }
+    ],
+    "B": [
+     {
+      "tipo": "inizia",
+      "definizione": "Supereroe di Gotham City vestito da pipistrello",
+      "risposta": "Batman"
+     }
+    ],
+    "C": [
+     {
+      "tipo": "inizia",
+      "definizione": "Principessa Disney che perde la scarpetta a mezzanotte",
+      "risposta": "Cenerentola"
+     }
+    ],
+    "D": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il vampiro più famoso, conte della Transilvania",
+      "risposta": "Dracula"
+     }
+    ],
+    "E": [
+     {
+      "tipo": "inizia",
+      "definizione": "L'extraterrestre di Spielberg che vuole telefonare a casa",
+      "risposta": "E.T."
+     }
+    ],
+    "F": [
+     {
+      "tipo": "inizia",
+      "definizione": "Film Disney con Elsa, Anna e il pupazzo Olaf",
+      "risposta": "Frozen"
+     }
+    ],
+    "G": [
+     {
+      "tipo": "inizia",
+      "definizione": "Gigantesco mostro giapponese che esce dal mare",
+      "risposta": "Godzilla"
+     }
+    ],
+    "H": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il maghetto con la cicatrice a forma di saetta",
+      "risposta": "Harry Potter"
+     }
+    ],
+    "I": [
+     {
+      "tipo": "inizia",
+      "definizione": "Archeologo con frusta e cappello interpretato da Harrison Ford",
+      "risposta": "Indiana Jones"
+     }
+    ],
+    "L": [
+     {
+      "tipo": "inizia",
+      "definizione": "Film di Benigni premiato con l'Oscar nel 1999",
+      "risposta": "La vita è bella"
+     }
+    ],
+    "M": [
+     {
+      "tipo": "inizia",
+      "definizione": "Film con Neo, la pillola rossa e la pillola blu",
+      "risposta": "Matrix"
+     }
+    ],
+    "N": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il pesce pagliaccio che suo padre Marlin cerca nell'oceano",
+      "risposta": "Nemo"
+     }
+    ],
+    "O": [
+     {
+      "tipo": "inizia",
+      "definizione": "Il premio più importante del cinema, una statuetta d'oro",
+      "risposta": "Oscar"
+     }
+    ],
+    "P": [
+     {
+      "tipo": "inizia",
+      "definizione": "Burattino a cui cresce il naso quando dice le bugie",
+      "risposta": "Pinocchio"
+     }
+    ],
+    "Q": [
+     {
+      "tipo": "contiene",
+      "definizione": "Serie coreana con giochi mortali e tute verdi",
+      "risposta": "Squid Game"
+     }
+    ],
+    "R": [
+     {
+      "tipo": "inizia",
+      "definizione": "Pugile di Philadelphia interpretato da Sylvester Stallone",
+      "risposta": "Rocky"
+     }
+    ],
+    "S": [
+     {
+      "tipo": "inizia",
+      "definizione": "Orco verde che vive in una palude con Ciuchino",
+      "risposta": "Shrek"
+     }
+    ],
+    "T": [
+     {
+      "tipo": "inizia",
+      "definizione": "Film del 1997 con Jack, Rose e un transatlantico",
+      "risposta": "Titanic"
+     }
+    ],
+    "U": [
+     {
+      "tipo": "inizia",
+      "definizione": "Film Pixar con una casa che vola grazie ai palloncini",
+      "risposta": "Up"
+     }
+    ],
+    "V": [
+     {
+      "tipo": "inizia",
+      "definizione": "Città della Mostra del Cinema con il Leone d'oro",
+      "risposta": "Venezia"
+     }
+    ],
+    "Z": [
+     {
+      "tipo": "inizia",
+      "definizione": "Cavaliere mascherato che firma con una Z",
+      "risposta": "Zorro"
+     }
+    ]
    }
-  ],
-  "G": [
-   {
-    "tipo": "inizia",
-    "definizione": "Animale africano dal collo lunghissimo",
-    "risposta": "Giraffa"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Dolce freddo servito in cono o coppetta",
-    "risposta": "Gelato"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il pianeta più grande del sistema solare",
-    "risposta": "Giove"
-   }
-  ],
-  "H": [
-   {
-    "tipo": "contiene",
-    "definizione": "Strumento a sei corde",
-    "risposta": "Chitarra"
-   },
-   {
-    "tipo": "contiene",
-    "definizione": "Serve per aprire una porta",
-    "risposta": "Chiave"
-   },
-   {
-    "tipo": "contiene",
-    "definizione": "Posata con i rebbi per mangiare la pasta",
-    "risposta": "Forchetta"
-   }
-  ],
-  "I": [
-   {
-    "tipo": "inizia",
-    "definizione": "La stagione più fredda dell'anno",
-    "risposta": "Inverno"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "La penisola a forma di stivale",
-    "risposta": "Italia"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Montagna di ghiaccio che galleggia nel mare",
-    "risposta": "Iceberg"
-   }
-  ],
-  "L": [
-   {
-    "tipo": "inizia",
-    "definizione": "Il satellite naturale della Terra",
-    "risposta": "Luna"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Lo chiamano il re della foresta",
-    "risposta": "Leone"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Agrume giallo e aspro",
-    "risposta": "Limone"
-   }
-  ],
-  "M": [
-   {
-    "tipo": "inizia",
-    "definizione": "Il formaggio della pizza margherita",
-    "risposta": "Mozzarella"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Capoluogo della Lombardia",
-    "risposta": "Milano"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il pianeta rosso",
-    "risposta": "Marte"
-   }
-  ],
-  "N": [
-   {
-    "tipo": "inizia",
-    "definizione": "Il colore del carbone",
-    "risposta": "Nero"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "La città ai piedi del Vesuvio",
-    "risposta": "Napoli"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Si festeggia il 25 dicembre",
-    "risposta": "Natale"
-   }
-  ],
-  "O": [
-   {
-    "tipo": "inizia",
-    "definizione": "Si apre quando piove",
-    "risposta": "Ombrello"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "L'organo con cui vediamo",
-    "risposta": "Occhio"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il frutto da cui si ricava l'olio",
-    "risposta": "Oliva"
-   }
-  ],
-  "P": [
-   {
-    "tipo": "inizia",
-    "definizione": "Piatto napoletano cotto nel forno a legna",
-    "risposta": "Pizza"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Capitale della Francia",
-    "risposta": "Parigi"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Uccello del Polo Sud che non vola",
-    "risposta": "Pinguino"
-   }
-  ],
-  "Q": [
-   {
-    "tipo": "inizia",
-    "definizione": "Figura con quattro lati uguali e quattro angoli retti",
-    "risposta": "Quadrato"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Ci si scrive sopra a scuola",
-    "risposta": "Quaderno"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il numero che viene dopo il quattordici",
-    "risposta": "Quindici"
-   }
-  ],
-  "R": [
-   {
-    "tipo": "inizia",
-    "definizione": "Fiore profumato con le spine",
-    "risposta": "Rosa"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "La capitale d'Italia",
-    "risposta": "Roma"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Animale verde che fa cra cra",
-    "risposta": "Rana"
-   }
-  ],
-  "S": [
-   {
-    "tipo": "inizia",
-    "definizione": "La stella attorno a cui gira la Terra",
-    "risposta": "Sole"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "L'isola più grande d'Italia",
-    "risposta": "Sicilia"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Si mette ai piedi per camminare",
-    "risposta": "Scarpa"
-   }
-  ],
-  "T": [
-   {
-    "tipo": "inizia",
-    "definizione": "Dolce con savoiardi, caffè e mascarpone",
-    "risposta": "Tiramisù"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Felino a strisce arancioni e nere",
-    "risposta": "Tigre"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Capoluogo del Piemonte",
-    "risposta": "Torino"
-   }
-  ],
-  "U": [
-   {
-    "tipo": "inizia",
-    "definizione": "Lo depone la gallina",
-    "risposta": "Uovo"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Cresce a grappoli e ci si fa il vino",
-    "risposta": "Uva"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Il settimo pianeta del sistema solare",
-    "risposta": "Urano"
-   }
-  ],
-  "V": [
-   {
-    "tipo": "inizia",
-    "definizione": "La città dei canali e delle gondole",
-    "risposta": "Venezia"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Montagna che può eruttare lava",
-    "risposta": "Vulcano"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Strumento ad arco che si appoggia sotto il mento",
-    "risposta": "Violino"
-   }
-  ],
-  "Z": [
-   {
-    "tipo": "inizia",
-    "definizione": "Animale a strisce bianche e nere",
-    "risposta": "Zebra"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Ortaggio verde e lungo, parente del cetriolo",
-    "risposta": "Zucchina"
-   },
-   {
-    "tipo": "inizia",
-    "definizione": "Si mette nel caffè per addolcirlo",
-    "risposta": "Zucchero"
-   }
-  ]
+  }
  }
 }
