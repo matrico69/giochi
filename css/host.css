@@ -275,3 +275,6 @@
 .cv.vince::before { content: '👑'; position: absolute; top: -46px; font-size: 52px; animation: pop-in .5s cubic-bezier(.2,1.6,.4,1) both; }
 .cv.perde { opacity: .45; transform: scale(.92); }
 .cv-info { font-size: 22px; font-weight: 800; color: var(--ink-soft); margin-bottom: 12px; }
+.fus-lato { display: flex; align-items: center; gap: 8px; }
+.fus-banner.gruppo .fus-t { min-width: 220px; }
+.fus-banner.gruppo .fus-t b { font-size: 30px; }

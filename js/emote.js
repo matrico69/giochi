@@ -103,22 +103,31 @@ export function specialeDi(av = {}) {
 }
 
 // ------------------------------------------------------------
-//  Emote fusione: due skin precise in stanza insieme →
-//  uno propone, l'altro conferma, parte l'emote in coppia.
+//  Emote fusione: due o più skin precise in stanza insieme →
+//  uno propone, gli altri confermano (tutti!), parte l'emote di gruppo.
 //  Elenco in personaggi.json → fusioni (da regolazioni.json → _fusioni).
 //  { id, skin: ['marco__pilota', 'giulia__norrisfan'], nome, emoji, suono, anim }
 // ------------------------------------------------------------
 export const chiaveSkin = av => av?.pg ? `${av.pg}__${av.skin}` : null;
-export const FUSIONI = () => Object.values(PG.fusioni || {}).filter(f => f?.id && Array.isArray(f.skin) && f.skin.length === 2);
+export const FUSIONI = () => Object.values(PG.fusioni || {}).filter(f => f?.id && Array.isArray(f.skin) && f.skin.length >= 2 && f.skin.length <= 6);
 export const trovaFusione = id => FUSIONI().find(f => f.id === id);
 // le fusioni che il giocatore p può fare adesso con gli altri
+// (anche a 3 o più: servono in stanza tutte le skin della fusione, ognuna su un giocatore diverso)
 export function fusioniPer(p, tutti) {
   const mia = chiaveSkin(p.avatar); if (!mia) return [];
   const out = [];
-  for (const f of FUSIONI()) for (const lato of [0, 1]) {
-    if (f.skin[lato] !== mia) continue;
-    for (const q of tutti) if (q.id !== p.id && chiaveSkin(q.avatar) === f.skin[1 - lato] && !out.some(x => x.id === f.id && x.con === q.id))
-      out.push({ id: f.id, nome: f.nome, emoji: f.emoji || '🤝', con: q.id, conNome: q.name });
+  for (const f of FUSIONI()) {
+    const io = f.skin.indexOf(mia); if (io < 0) continue;
+    const presi = [p.id], con = [];
+    for (const [i, k] of f.skin.entries()) {
+      if (i === io) continue;
+      const q = tutti.find(x => !presi.includes(x.id) && chiaveSkin(x.avatar) === k);
+      if (!q) { con.length = 0; break; }
+      presi.push(q.id); con.push(q);
+    }
+    if (con.length !== f.skin.length - 1) continue;
+    const nomi = con.map(q => q.name);
+    out.push({ id: f.id, nome: f.nome, emoji: f.emoji || '🤝', con: con.map(q => q.id), conNome: nomi.length > 1 ? nomi.slice(0, -1).join(', ') + ' e ' + nomi.at(-1) : nomi[0] });
   }
   return out;
 }

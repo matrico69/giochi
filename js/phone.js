@@ -224,12 +224,12 @@ function disegnaFusioni() {
     const f = fusioni[Number(b.dataset.i)]; if (!f || !emoteOn) return;
     room?.send({ t: 'fusione', id: f.id, con: f.con });
     sfx.pop(); vibrate(30);
-    toast(`${f.emoji} Aspetto che ${esc(f.conNome)} accetti…`, 2500);
+    toast(`${f.emoji} Aspetto che ${esc(f.conNome)} ${f.con.length > 1 ? 'accettino' : 'accetti'}…`, 2500);
   });
 }
 function chiestaFusione(m) {
   $('#fus-e').textContent = m.emoji; $('#fus-tit').textContent = m.nome;
-  $('#fus-txt').textContent = `${m.daNome} vuole fare l'emote fusione con te!`;
+  $('#fus-txt').textContent = m.altri?.length ? `${m.daNome} vuole fare l'emote fusione con te e ${m.altri.join(', ')}! Parte quando accettate tutti.` : `${m.daNome} vuole fare l'emote fusione con te!`;
   $('#fus-chiede').classList.remove('hidden');
   vibrate([100, 50, 100]); sfx.pop();
   const rispondi = si => { $('#fus-chiede').classList.add('hidden'); room?.send({ t: 'fusione-ok', id: m.id, da: m.da, si }); };

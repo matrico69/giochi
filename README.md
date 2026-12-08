@@ -8,6 +8,9 @@ Niente app da installare, niente account: si entra scansionando un QR.
 - 🎯 **Sistema i busti dei personaggi**: https://matrico69.github.io/giochi/busto.html
 - 🎛️ **Studio suoni, emote speciali e fusioni**: https://matrico69.github.io/giochi/studio.html
 
+## 🤝 Emote fusione
+Quando in stanza ci sono certe skin insieme (2, 3… fino a 6 personaggi), sul telefono, nel vassoio 😀, compare la loro **emote fusione**: uno la propone, gli altri ricevono la richiesta e parte sulla TV quando **accettano tutti**. Se anche uno solo dice no, salta. Le fusioni si creano e modificano nello **Studio** (tab 🤝 Fusioni, ➕ Aggiungi skin per farle a più di due).
+
 ## Come si gioca
 
 1. Sul Mac apri il sito (es. `https://matrico69.github.io/giochi/`) e premi **F** per lo schermo intero.

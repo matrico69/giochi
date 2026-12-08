@@ -39,6 +39,8 @@
     .fus { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px; border-radius: 22px; background: rgba(255,255,255,.06); }
     .fus .coppia { display: flex; align-items: center; gap: 6px; font-size: 26px; }
     .fus .campi { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .fus .sk-x { margin-left: 4px; padding: 0 6px; border-radius: 8px; background: rgba(255,120,120,.25); color: #fff; font-size: 11px; }
+    .fus .sk-piu { padding: 8px 10px; border-radius: 12px; background: rgba(94,214,168,.25); color: #fff; font-weight: 900; }
     .fus label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 900; opacity: .85; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .row a.btn { text-decoration: none; }
@@ -53,7 +55,7 @@
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <h1>🎛️ Studio CACIARA</h1>
-    <p class="sub">Suoni personalizzati per emote, skin, fusioni e giochi · emote speciale di ogni skin · emote fusione tra due skin.</p>
+    <p class="sub">Suoni personalizzati per emote, skin, fusioni e giochi · emote speciale di ogni skin · emote fusione tra due o più skin.</p>
     <div class="tabs"><button data-t="suoni" class="on">🔊 Suoni</button><button data-t="speciali">⭐ Nomi delle emote</button><button data-t="fusioni">🤝 Fusioni</button></div>
 
     <!-- ============ SUONI ============ -->
@@ -76,7 +78,7 @@
 
     <!-- ============ FUSIONI ============ -->
     <section id="t-fusioni" class="hidden">
-      <div class="panel info">Un'<b>emote fusione</b> compare sul telefono quando in stanza ci sono <b>tutte e due le skin</b>: uno la propone, l'altro conferma, e parte insieme sulla TV.
+      <div class="panel info">Un'<b>emote fusione</b> compare sul telefono quando in stanza ci sono <b>tutte le sue skin</b> (2, 3… fino a 6, ognuna su un telefono diverso): uno la propone, gli altri confermano (tutti!), e parte insieme sulla TV.
         Puoi crearne quante vuoi. Il suono di ognuna si può anche sostituire con un file nella scheda 🔊 Suoni.</div>
       <div id="fusioni" class="lista"></div>
       <div class="row" style="margin-top:10px"><button class="btn menta" id="b-nuova">➕ Nuova fusione</button></div>
@@ -292,14 +294,15 @@ const opzSkin = sel => skins.map(s => `<option value="${s.k}" ${s.k === sel ? 's
 const opz = (l, sel) => l.map(x => `<option ${x === sel ? 'selected' : ''}>${x}</option>`).join('');
 function disegnaFusioni() {
   $('#fusioni').innerHTML = fusioni.map((f, i) => {
-    const a = skinDa(f.skin[0]), b = skinDa(f.skin[1]);
+    const busto = k => { const x = skinDa(k); return x ? renderBust(x.av, { size: f.skin.length > 3 ? 48 : 64 }) : '❔'; };
+    const meta = Math.ceil(f.skin.length / 2);
     return `<div class="fus" data-i="${i}">
-      <div class="coppia">${a ? renderBust(a.av, { size: 64 }) : '❔'}<span class="e">${esc(f.emoji || '🤝')}</span>${b ? renderBust(b.av, { size: 64 }) : '❔'}</div>
+      <div class="coppia">${f.skin.slice(0, meta).map(busto).join('')}<span class="e">${esc(f.emoji || '🤝')}</span>${f.skin.slice(meta).map(busto).join('')}</div>
       <div class="campi">
         <label>Nome<input type="text" data-c="nome" value="${esc(f.nome || '')}" maxlength="30"></label>
         <label>Emoji<input type="text" data-c="emoji" value="${esc(f.emoji || '')}" maxlength="8"></label>
-        <label>Skin 1<select data-c="s0">${opzSkin(f.skin[0])}</select></label>
-        <label>Skin 2<select data-c="s1">${opzSkin(f.skin[1])}</select></label>
+        ${f.skin.map((k, j) => `<label>Skin ${j + 1}${f.skin.length > 2 ? ` <button class="sk-x" data-x="${j}" title="Togli questa skin">✕</button>` : ''}<select data-c="s${j}">${opzSkin(k)}</select></label>`).join('')}
+        ${f.skin.length < 6 ? '<label>&nbsp;<button class="sk-piu" data-a="piu">➕ Aggiungi skin</button></label>' : ''}
         <label>Suono<select data-c="suono">${opz(SUONI_SPECIALI, f.suono)}</select></label>
         <label>Movimento<select data-c="anim">${opz(ANIM_SPECIALI, f.anim)}</select></label>
       </div>
@@ -309,7 +312,7 @@ function disegnaFusioni() {
     const i = Number(r.dataset.i), f = fusioni[i];
     r.querySelectorAll('[data-c]').forEach(inp => inp.onchange = () => {
       const c = inp.dataset.c, v = inp.value.trim();
-      if (c === 's0') f.skin[0] = v; else if (c === 's1') f.skin[1] = v; else f[c] = v;
+      if (/^s\d$/.test(c)) f.skin[Number(c.slice(1))] = v; else f[c] = v;
       aggiornaJSON(); disegnaFusioni();
     });
     r.querySelector('[data-a="prova"]').onclick = () => {
@@ -317,6 +320,9 @@ function disegnaFusioni() {
       suoniCustom.get('fusione:' + f.id) ? suonaChiaveOFabbrica('fusione:' + f.id) : sfx.fusione(f.id, f.suono);
       r.querySelectorAll('.coppia .avatar').forEach(el => { el.classList.add('em-sp-' + f.anim); setTimeout(() => el.classList.remove('em-sp-' + f.anim), 2200); });
     };
+    r.querySelectorAll('[data-x]').forEach(b => b.onclick = e => { e.preventDefault(); f.skin.splice(Number(b.dataset.x), 1); aggiornaJSON(); disegnaFusioni(); });
+    const piu = r.querySelector('[data-a="piu"]');
+    if (piu) piu.onclick = () => { f.skin.push((skins.find(s => !f.skin.includes(s.k)) || skins[0])?.k); aggiornaJSON(); disegnaFusioni(); };
     r.querySelector('[data-a="del"]').onclick = () => { if (confirm(`Eliminare la fusione "${f.nome}"?`)) { fusioni.splice(i, 1); aggiornaJSON(); disegnaFusioni(); } };
   });
 }

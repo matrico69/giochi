@@ -771,7 +771,7 @@ function mostraEmote(p, em, muto = false) {
     emojiVolante(pl, em.emoji);
   }
 }
-// ---------- emote fusione (due skin in coppia) ----------
+// ---------- emote fusione (due o più skin insieme) ----------
 const fusUltime = new Map(), fusAttesa = new Map(), fusRecenti = new Map();
 const giocatoriCollegati = () => [...S.players.values()].filter(p => p.peer && p.connected !== false);
 function inviaFusioni() {
@@ -782,34 +782,65 @@ function inviaFusioni() {
   }
 }
 function esitoFusione(p, ok, testo) { if (p?.peer) net.send(p.peer, { t: 'fusione-esito', ok, testo }); }
-function chiediFusione(p, id, conId) {
-  const f = trovaFusione(id), q = S.players.get(conId);
-  if (!f || !q?.peer || !fusioniPer(p, giocatoriCollegati()).some(x => x.id === id && x.con === conId)) return esitoFusione(p, false, 'Fusione non disponibile');
+const nomiE = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l.at(-1) : (l[0] || '');
+const fusGruppi = new Map();   // chiave gruppo → { id, da, altri:[pid], si:Set, timer }
+function chiediFusione(p, id, con) {
+  const f = trovaFusione(id);
+  const ids = (Array.isArray(con) ? con : [con]).map(String);
+  const disp = fusioniPer(p, giocatoriCollegati()).find(x => x.id === id && x.con.length === ids.length && x.con.every(c => ids.includes(c)));
+  if (!f || !disp) return esitoFusione(p, false, 'Fusione non disponibile');
   if (S.emoteMute) return esitoFusione(p, false, 'Le emote sono silenziate');
-  const coppia = [p.id, q.id].sort().join('|');
-  if (Date.now() - (fusRecenti.get(coppia) || 0) < 8000) return esitoFusione(p, false, 'Aspettate un attimo prima di rifarla');
-  const prima = fusAttesa.get(q.id); if (prima) clearTimeout(prima.timer);
-  const timer = setTimeout(() => { if (fusAttesa.get(q.id)?.timer === timer) { fusAttesa.delete(q.id); esitoFusione(p, false, `${q.name} non ha risposto`); net.send(q.peer, { t: 'fusione-scaduta' }); } }, 15000);
-  fusAttesa.set(q.id, { da: p.id, id, timer });
-  net.send(q.peer, { t: 'fusione-chiede', id, da: p.id, daNome: p.name, nome: f.nome, emoji: f.emoji || '🤝' });
+  const altri = disp.con.map(c => S.players.get(c)).filter(q => q?.peer);
+  if (altri.length !== disp.con.length) return esitoFusione(p, false, 'Fusione non disponibile');
+  const chiave = [p.id, ...disp.con].sort().join('|');
+  if (Date.now() - (fusRecenti.get(chiave) || 0) < 8000) return esitoFusione(p, false, 'Aspettate un attimo prima di rifarla');
+  const vecchio = fusGruppi.get(chiave); if (vecchio) clearTimeout(vecchio.timer);
+  const g = { id, da: p.id, altri: disp.con, si: new Set() };
+  g.timer = setTimeout(() => {
+    if (fusGruppi.get(chiave) !== g) return;
+    fusGruppi.delete(chiave);
+    const mancano = g.altri.filter(c => !g.si.has(c)).map(c => S.players.get(c)).filter(Boolean);
+    const testo = `${nomiE(mancano.map(q => q.name))} non ${mancano.length > 1 ? 'hanno' : 'ha'} risposto`;
+    esitoFusione(p, false, testo);
+    for (const c of g.altri) { const q = S.players.get(c); if (!q?.peer) continue; if (g.si.has(c)) esitoFusione(q, false, testo); else net.send(q.peer, { t: 'fusione-scaduta' }); }
+  }, 15000);
+  fusGruppi.set(chiave, g);
+  for (const q of altri) net.send(q.peer, { t: 'fusione-chiede', id, da: p.id, daNome: p.name, nome: f.nome, emoji: f.emoji || '🤝', altri: altri.filter(x => x.id !== q.id).map(x => x.name) });
 }
 function rispostaFusione(q, id, daId, si) {
-  const att = fusAttesa.get(q.id);
-  if (!att || att.da !== daId || att.id !== id) return;
-  clearTimeout(att.timer); fusAttesa.delete(q.id);
+  const voce = [...fusGruppi].find(([, g]) => g.id === id && g.da === daId && g.altri.includes(q.id));
+  if (!voce) return;
+  const [chiave, g] = voce;
   const p = S.players.get(daId), f = trovaFusione(id);
-  if (!p || !f) return;
-  if (!si) return esitoFusione(p, false, `${q.name} ha detto di no 😅`);
+  if (!p || !f) { clearTimeout(g.timer); fusGruppi.delete(chiave); return; }
+  if (!si) {
+    clearTimeout(g.timer); fusGruppi.delete(chiave);
+    const testo = `${q.name} ha detto di no 😅`;
+    esitoFusione(p, false, testo);
+    for (const c of g.altri) { if (c === q.id) continue; const x = S.players.get(c); if (!x?.peer) continue; if (g.si.has(c)) esitoFusione(x, false, testo); else net.send(x.peer, { t: 'fusione-scaduta' }); }
+    return;
+  }
+  g.si.add(q.id);
+  if (g.si.size < g.altri.length) {
+    const mancano = g.altri.filter(c => !g.si.has(c)).map(c => S.players.get(c)?.name).filter(Boolean);
+    esitoFusione(q, true, `Aspetto ${nomiE(mancano)}…`);
+    return;
+  }
+  clearTimeout(g.timer); fusGruppi.delete(chiave);
   if (S.emoteMute) return esitoFusione(p, false, 'Le emote sono silenziate');
-  fusRecenti.set([p.id, q.id].sort().join('|'), Date.now());
-  mostraFusione(f, p, q);
-  esitoFusione(p, true, `${f.emoji || '🤝'} ${f.nome}!`); esitoFusione(q, true, `${f.emoji || '🤝'} ${f.nome}!`);
+  const lista = [p, ...g.altri.map(c => S.players.get(c)).filter(Boolean)];
+  fusRecenti.set(chiave, Date.now());
+  mostraFusione(f, lista);
+  for (const x of lista) esitoFusione(x, true, `${f.emoji || '🤝'} ${f.nome}!`);
 }
-function mostraFusione(f, p, q) {
+function mostraFusione(f, lista) {
   sfx.fusione(f.id, f.suono);
   const em = { id: 'fusione', emoji: f.emoji || '🤝', av: 'sp-' + (f.anim || 'gloria') };
-  mostraEmote(p, em, true); mostraEmote(q, em, true);
-  const b = el(`<div class="fus-banner">${renderBust(p.avatar, { size: 96, emote: em.av })}<div class="fus-t"><span>${em.emoji}</span><b>${esc(f.nome)}</b><small>${esc(p.name)} + ${esc(q.name)}</small></div>${renderBust(q.avatar, { size: 96, emote: em.av })}</div>`);
+  for (const x of lista) mostraEmote(x, em, true);
+  const size = lista.length <= 2 ? 96 : lista.length === 3 ? 84 : lista.length === 4 ? 72 : 60;
+  const meta = Math.ceil(lista.length / 2);
+  const busti = l => l.map(x => renderBust(x.avatar, { size, emote: em.av })).join('');
+  const b = el(`<div class="fus-banner ${lista.length > 2 ? 'gruppo' : ''}"><div class="fus-lato">${busti(lista.slice(0, meta))}</div><div class="fus-t"><span>${em.emoji}</span><b>${esc(f.nome)}</b><small>${esc(lista.map(x => x.name).join(' + '))}</small></div><div class="fus-lato">${busti(lista.slice(meta))}</div></div>`);
   $('#app').appendChild(b);
   setTimeout(() => b.classList.add('via'), 2800); setTimeout(() => b.remove(), 3300);
 }
