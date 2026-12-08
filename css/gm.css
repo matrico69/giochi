@@ -57,6 +57,8 @@ body.gm { overflow: auto; font-size: 16px; }
 
 .ctl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ctl-grid .btn { font-size: 1.05em; padding: .85em .6em; }
+.ctl-grid .btn.con-img { display: flex; align-items: center; gap: 10px; text-align: left; padding: .45em .7em; }
+.ctl-img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: #fff; }
 .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .gbtn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.08); font-weight: 800; text-align: left; border: 2.5px solid transparent; }
 .gbtn small { display: block; opacity: .6; font-size: .8em; }

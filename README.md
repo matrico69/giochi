@@ -132,11 +132,11 @@ Un pulsantone su ogni telefono per i giochi che vi inventate (domande a voce, in
 - **📋 In ordine**: tutti possono premere, la TV mette in fila chi ha premuto con il distacco dal primo (+0,19 s…). "Sbagliato" passa la parola al prossimo.
 Dall'iPad: Giusto (+1, o 2/3/5/10 punti), Sbagliato, Riapri, Apri/Chiudi i buzzer, cambia modalità. Sul Mac: spazio riapri · G giusto · X sbagliato · C chiudi/apri · M modalità.
 
-## Indovina Chi 🔍
-Sul telefono un tabellone di 24 mostriciattoli. A turno fai **una domanda sì/no** scelta dalla lista (specie, colore, occhi, bocca, accessori): risponde il gioco da solo e la risposta esce in grande sulla TV. Tocchi le facce per abbatterle, oppure premi 🪄 per abbattere in automatico quelle che non c'entrano con la tua ultima risposta. Quando sei sicuro: **🎯 Indovino!** e tocchi la faccia.
-- **⚔️ Sfida 1 contro 1**: ognuno ha il suo segreto (lo vede in alto sul telefono). Chi indovina vince +1; se sbagli, perdi il round.
-- **👥 Tutti contro il mistero**: un solo segreto per tutti (lo vede solo il GM). Chi indovina per primo +1; chi sbaglia è fuori dal round.
-Il tabellone cambia ogni round.
+## Indovina Chi 🤔
+Come "Chi sono?": ognuno riceve un'immagine sul telefono e se lo mette sulla **fronte**, con lo schermo verso gli altri. Gli altri la vedono, tu no: fai domande sì/no e scopri chi (o cosa) sei.
+- Il telefono mostra prima "🙈 Non guardare!": lo metti sulla fronte, tocchi, e dopo 3 secondi compare l'immagine. Toccando di nuovo si copre.
+- **Immagini**: animali, cibo, oggetti e personaggi in emoji (con il nome scritto sotto), mostriciattoli a caso, i vostri personaggi di CACIARA, e le **vostre foto** (dal Mac, dall'iPad o dai telefoni; restano salvate sul Mac). Alle foto puoi dare un nome dall'iPad.
+- **Il game master** dall'iPad vede tutto: distribuisce a caso o sceglie per ogni giocatore l'immagine (con le miniature), poi "Via!". Quando qualcuno indovina, lo segna: +1. "Prossimo turno" sposta chi fa la domanda, "Svela tutti" chiude il round.
 
 ## Punteggi e modalità torneo 🏆
 Ogni partita ha la sua classifica: si parte da 0 e il podio finale è solo di quella partita.

@@ -1,0 +1,418 @@
+{
+ "Animali": [
+  {
+   "e": "🦒",
+   "nome": "Giraffa"
+  },
+  {
+   "e": "🐘",
+   "nome": "Elefante"
+  },
+  {
+   "e": "🐧",
+   "nome": "Pinguino"
+  },
+  {
+   "e": "🦁",
+   "nome": "Leone"
+  },
+  {
+   "e": "🐒",
+   "nome": "Scimmia"
+  },
+  {
+   "e": "🐊",
+   "nome": "Coccodrillo"
+  },
+  {
+   "e": "🦈",
+   "nome": "Squalo"
+  },
+  {
+   "e": "🐬",
+   "nome": "Delfino"
+  },
+  {
+   "e": "🐙",
+   "nome": "Polpo"
+  },
+  {
+   "e": "🦉",
+   "nome": "Gufo"
+  },
+  {
+   "e": "🦜",
+   "nome": "Pappagallo"
+  },
+  {
+   "e": "🐍",
+   "nome": "Serpente"
+  },
+  {
+   "e": "🐢",
+   "nome": "Tartaruga"
+  },
+  {
+   "e": "🦓",
+   "nome": "Zebra"
+  },
+  {
+   "e": "🐼",
+   "nome": "Panda"
+  },
+  {
+   "e": "🐨",
+   "nome": "Koala"
+  },
+  {
+   "e": "🦘",
+   "nome": "Canguro"
+  },
+  {
+   "e": "🦔",
+   "nome": "Riccio"
+  },
+  {
+   "e": "🦩",
+   "nome": "Fenicottero"
+  },
+  {
+   "e": "🐄",
+   "nome": "Mucca"
+  },
+  {
+   "e": "🐷",
+   "nome": "Maiale"
+  },
+  {
+   "e": "🐴",
+   "nome": "Cavallo"
+  },
+  {
+   "e": "🐝",
+   "nome": "Ape"
+  },
+  {
+   "e": "🦟",
+   "nome": "Zanzara"
+  },
+  {
+   "e": "🐌",
+   "nome": "Lumaca"
+  },
+  {
+   "e": "🦀",
+   "nome": "Granchio"
+  },
+  {
+   "e": "🦇",
+   "nome": "Pipistrello"
+  },
+  {
+   "e": "🐸",
+   "nome": "Rana"
+  },
+  {
+   "e": "🦊",
+   "nome": "Volpe"
+  },
+  {
+   "e": "🐻",
+   "nome": "Orso"
+  }
+ ],
+ "Cibo": [
+  {
+   "e": "🍕",
+   "nome": "Pizza"
+  },
+  {
+   "e": "🍝",
+   "nome": "Spaghetti"
+  },
+  {
+   "e": "🍔",
+   "nome": "Hamburger"
+  },
+  {
+   "e": "🍟",
+   "nome": "Patatine"
+  },
+  {
+   "e": "🍣",
+   "nome": "Sushi"
+  },
+  {
+   "e": "🍦",
+   "nome": "Gelato"
+  },
+  {
+   "e": "🥐",
+   "nome": "Cornetto"
+  },
+  {
+   "e": "🧀",
+   "nome": "Formaggio"
+  },
+  {
+   "e": "🍫",
+   "nome": "Cioccolato"
+  },
+  {
+   "e": "🍿",
+   "nome": "Popcorn"
+  },
+  {
+   "e": "🌶️",
+   "nome": "Peperoncino"
+  },
+  {
+   "e": "🥑",
+   "nome": "Avocado"
+  },
+  {
+   "e": "🍌",
+   "nome": "Banana"
+  },
+  {
+   "e": "🍍",
+   "nome": "Ananas"
+  },
+  {
+   "e": "🍉",
+   "nome": "Anguria"
+  },
+  {
+   "e": "🥕",
+   "nome": "Carota"
+  },
+  {
+   "e": "🥦",
+   "nome": "Broccolo"
+  },
+  {
+   "e": "🍩",
+   "nome": "Ciambella"
+  },
+  {
+   "e": "🥚",
+   "nome": "Uovo"
+  },
+  {
+   "e": "🌭",
+   "nome": "Hot dog"
+  },
+  {
+   "e": "🍋",
+   "nome": "Limone"
+  },
+  {
+   "e": "🧄",
+   "nome": "Aglio"
+  },
+  {
+   "e": "🥥",
+   "nome": "Cocco"
+  },
+  {
+   "e": "🍄",
+   "nome": "Fungo"
+  }
+ ],
+ "Oggetti": [
+  {
+   "e": "☂️",
+   "nome": "Ombrello"
+  },
+  {
+   "e": "⏰",
+   "nome": "Sveglia"
+  },
+  {
+   "e": "📱",
+   "nome": "Telefono"
+  },
+  {
+   "e": "💡",
+   "nome": "Lampadina"
+  },
+  {
+   "e": "🔑",
+   "nome": "Chiave"
+  },
+  {
+   "e": "✂️",
+   "nome": "Forbici"
+  },
+  {
+   "e": "🎸",
+   "nome": "Chitarra"
+  },
+  {
+   "e": "🎻",
+   "nome": "Violino"
+  },
+  {
+   "e": "⚽",
+   "nome": "Pallone"
+  },
+  {
+   "e": "🚲",
+   "nome": "Bicicletta"
+  },
+  {
+   "e": "🚀",
+   "nome": "Razzo"
+  },
+  {
+   "e": "🚁",
+   "nome": "Elicottero"
+  },
+  {
+   "e": "🛁",
+   "nome": "Vasca da bagno"
+  },
+  {
+   "e": "🧻",
+   "nome": "Carta igienica"
+  },
+  {
+   "e": "🪥",
+   "nome": "Spazzolino"
+  },
+  {
+   "e": "🕶️",
+   "nome": "Occhiali da sole"
+  },
+  {
+   "e": "👑",
+   "nome": "Corona"
+  },
+  {
+   "e": "💍",
+   "nome": "Anello"
+  },
+  {
+   "e": "🎈",
+   "nome": "Palloncino"
+  },
+  {
+   "e": "🧲",
+   "nome": "Calamita"
+  },
+  {
+   "e": "🔦",
+   "nome": "Torcia"
+  },
+  {
+   "e": "🪑",
+   "nome": "Sedia"
+  },
+  {
+   "e": "🛒",
+   "nome": "Carrello"
+  },
+  {
+   "e": "📺",
+   "nome": "Televisore"
+  }
+ ],
+ "Personaggi": [
+  {
+   "e": "🧛",
+   "nome": "Vampiro"
+  },
+  {
+   "e": "🧜",
+   "nome": "Sirena"
+  },
+  {
+   "e": "🦸",
+   "nome": "Supereroe"
+  },
+  {
+   "e": "🧙",
+   "nome": "Mago"
+  },
+  {
+   "e": "👻",
+   "nome": "Fantasma"
+  },
+  {
+   "e": "🤖",
+   "nome": "Robot"
+  },
+  {
+   "e": "👽",
+   "nome": "Alieno"
+  },
+  {
+   "e": "🎅",
+   "nome": "Babbo Natale"
+  },
+  {
+   "e": "🧚",
+   "nome": "Fata"
+  },
+  {
+   "e": "🧞",
+   "nome": "Genio della lampada"
+  },
+  {
+   "e": "🦄",
+   "nome": "Unicorno"
+  },
+  {
+   "e": "🐉",
+   "nome": "Drago"
+  },
+  {
+   "e": "🧟",
+   "nome": "Zombie"
+  },
+  {
+   "e": "🤡",
+   "nome": "Pagliaccio"
+  },
+  {
+   "e": "🥷",
+   "nome": "Ninja"
+  },
+  {
+   "e": "🏴‍☠️",
+   "nome": "Pirata"
+  },
+  {
+   "e": "👸",
+   "nome": "Principessa"
+  },
+  {
+   "e": "🤴",
+   "nome": "Principe"
+  },
+  {
+   "e": "🧑‍🚀",
+   "nome": "Astronauta"
+  },
+  {
+   "e": "🧑‍🍳",
+   "nome": "Cuoco"
+  },
+  {
+   "e": "👮",
+   "nome": "Poliziotto"
+  },
+  {
+   "e": "🧑‍🚒",
+   "nome": "Pompiere"
+  },
+  {
+   "e": "🧑‍⚕️",
+   "nome": "Dottore"
+  },
+  {
+   "e": "🤠",
+   "nome": "Cowboy"
+  }
+ ]
+}

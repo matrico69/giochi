@@ -102,7 +102,7 @@ function drawGame() {
     const ctl = (g.controls || []).filter(x => x.id !== 'next');
     c.innerHTML = `<h3>${g.icona} ${esc(g.nome)}</h3>
       ${g.info ? `<p class="info">${esc(g.info)}</p>` : ''}
-      <div class="ctl-grid">${ctl.map(x => `<button class="btn ${x.style || 'panna'}" data-a="${esc(x.id)}">${x.icon || ''} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
+      <div class="ctl-grid">${ctl.map(x => `<button class="btn ${x.style || 'panna'} ${x.img ? 'con-img' : ''}" data-a="${esc(x.id)}">${x.img ? `<img class="ctl-img" src="${esc(x.img)}" alt="">` : (x.icon || '')} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
     c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
       const x = ctl.find(k => k.id === b.dataset.a);

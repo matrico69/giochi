@@ -1,102 +1,75 @@
 // ============================================================
-//  INDOVINA CHI 🔍
-//  Sul telefono compare un tabellone di 24 mostriciattoli.
-//  A turno si fa UNA domanda (sì/no) scelta dalla lista: la
-//  risposta la dà il gioco, in automatico, ed esce sulla TV.
-//  Si abbattono le facce col dito (o con la bacchetta 🪄).
-//  Quando sei sicuro: "Indovino!" e tocchi la faccia.
-//  Modalità:
-//   - Sfida 1 contro 1: ognuno ha il suo personaggio segreto,
-//     indovina per primo quello dell'altro. Se sbagli, perdi.
-//   - Tutti contro il mistero: un solo personaggio segreto per
-//     tutti; chi indovina per primo vince, chi sbaglia è fuori.
+//  INDOVINA CHI 🤔  (stile "Chi sono?")
+//  Ognuno riceve un'immagine sul telefono e se lo mette sulla
+//  fronte: gli altri la vedono, lui no. Facendo domande sì/no
+//  deve capire chi (o cosa) è. Quando ci arriva, il game master
+//  segna "indovinato" e prende +1.
+//  Immagini:
+//   - emoji con nome (immagini.json: animali, cibo, oggetti, personaggi)
+//   - mostriciattoli generati a caso
+//   - i personaggi di CACIARA (tutte le skin)
+//   - foto caricate da Mac, iPad o telefoni (salvate sul Mac,
+//     IndexedDB "caciara-chisono")
+//  Il game master sceglie dall'iPad chi riceve cosa, o a caso.
 // ============================================================
-import { renderBust, renderAvatar, COLORI } from '../../js/avatar.js';
+import { preparaFoto } from '../../js/ui.js';
+import { renderAvatar, randomAvatar, PG } from '../../js/avatar.js';
 
 function css() {
   const href = new URL('style.css', import.meta.url).href;
   if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const N = 24;
+const caso = a => a[Math.floor(Math.random() * a.length)];
+const tempo = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
-// ---------- caratteristiche e domande ----------
-const TRATTI = {
-  specie: {
-    nome: 'Chi è', e: '🐾', v: {
-      blob: 'È una Polpetta?', gatto: 'È un Micio?', orso: 'È un Orsetto?', coniglio: 'È un Coniglio?',
-      mostro: 'È un Mostrino?', alieno: 'È un Alieno?', fantasma: 'È un Fantasmino?', goccia: 'È una Goccia?',
-    },
+// ---------- archivio foto sul Mac ----------
+const DB = {
+  apri() {
+    return this._db ||= new Promise((ok, ko) => {
+      const r = indexedDB.open('caciara-chisono', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('foto', { keyPath: 'id' });
+      r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+    });
   },
-  colore: {
-    nome: 'Colore', e: '🎨', v: {
-      rosa: 'È rosa?', corallo: 'È rosso?', pesca: 'È arancione?', giallo: 'È giallo?',
-      prato: 'È verde?', cielo: 'È azzurro?', lilla: 'È viola?', nuvola: 'È bianco?',
-    },
-  },
-  occhi: {
-    nome: 'Occhi', e: '👀', v: {
-      tondi: 'Ha gli occhi tondi?', grandi: 'Ha gli occhioni luccicanti?', felici: 'Ha gli occhi felici ad arco?',
-      stelline: 'Ha gli occhi a stella?', assonnati: 'Ha gli occhi assonnati?', occhiolino: "Fa l'occhiolino?",
-    },
-  },
-  bocca: {
-    nome: 'Bocca', e: '👄', v: {
-      sorriso: 'Fa un sorriso?', aperta: 'Ha la bocca spalancata?', gatto: 'Ha la bocca da gattino?',
-      dentino: 'Ha un dentino fuori?', o: 'Ha la bocca a O?', lingua: 'Fa la linguaccia?',
-    },
-  },
-  accessorio: {
-    nome: 'Accessori', e: '🎩', v: {
-      corona: 'Ha la corona?', fiocco: 'Ha un fiocco?', festa: 'Ha il cappellino da festa?', occhiali: 'Ha gli occhiali?',
-      cuffie: 'Ha le cuffie?', fiore: 'Ha un fiore?', berretto: 'Ha un berretto?', aureola: "Ha l'aureola?",
-    },
-  },
+  async tutte() { const db = await this.apri(); return new Promise(ok => { const r = db.transaction('foto').objectStore('foto').getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); }); },
+  async metti(x) { const db = await this.apri(); return new Promise(ok => { const t = db.transaction('foto', 'readwrite'); t.objectStore('foto').put(x); t.oncomplete = ok; t.onerror = ok; }); },
+  async togli(id) { const db = await this.apri(); return new Promise(ok => { const t = db.transaction('foto', 'readwrite'); t.objectStore('foto').delete(id); t.oncomplete = ok; t.onerror = ok; }); },
+  async svuota() { const db = await this.apri(); return new Promise(ok => { const t = db.transaction('foto', 'readwrite'); t.objectStore('foto').clear(); t.oncomplete = ok; t.onerror = ok; }); },
 };
-const EXTRA = { 'acc:si': 'Ha qualche accessorio?' };
-const NOMI = ['Gigi', 'Pino', 'Tina', 'Ugo', 'Lalla', 'Bubu', 'Zeno', 'Nina', 'Otto', 'Mimì', 'Pepe', 'Rita', 'Tato', 'Lulù', 'Dodo', 'Fufi', 'Gegè', 'Bice',
-  'Ciro', 'Elsa', 'Furio', 'Gaia', 'Ivo', 'Kiki', 'Lino', 'Mina', 'Nico', 'Olga', 'Rocco', 'Sisi', 'Teo', 'Vale', 'Wanda', 'Zoe', 'Brio', 'Cocò', 'Tobia', 'Pia', 'Ernesto', 'Fiamma'];
 
-// vero se il mostrino av risponde "sì" alla domanda q
-export function risponde(av, q) {
-  if (q === 'acc:si') return av.accessorio !== 'nessuno';
-  const [k, v] = q.split(':');
-  return av[k] === v;
-}
-export const testoDomanda = q => EXTRA[q] || TRATTI[q.split(':')[0]]?.v[q.split(':')[1]] || q;
+// ---------- nomi dei mostriciattoli ----------
+const SPECIE = { blob: 'Polpetta', gatto: 'Micio', orso: 'Orsetto', coniglio: 'Coniglietto', mostro: 'Mostrino', alieno: 'Alieno', fantasma: 'Fantasmino', goccia: 'Goccia' };
+const COLORE = { rosa: 'rosa', corallo: 'rosso', pesca: 'arancione', giallo: 'giallo', menta: 'menta', prato: 'verde', cielo: 'azzurro', mirtillo: 'blu', lilla: 'viola', nuvola: 'bianco' };
+const ACC = { corona: 'con la corona', fiocco: 'col fiocco', festa: 'col cappellino da festa', occhiali: 'con gli occhiali', cuffie: 'con le cuffie', fiore: 'col fiore', berretto: 'col berretto', aureola: "con l'aureola" };
+const nomeMostro = av => [SPECIE[av.specie] || 'Mostrino', COLORE[av.colore] || '', ACC[av.accessorio] || ''].filter(Boolean).join(' ');
 
-function creaTabellone() {
-  const scegli = (obj, n) => shuffle(Object.keys(obj)).slice(0, n);
-  const specie = scegli(TRATTI.specie.v, 5), colori = scegli(TRATTI.colore.v, 6);
-  const occhi = scegli(TRATTI.occhi.v, 4), bocca = scegli(TRATTI.bocca.v, 4), acc = scegli(TRATTI.accessorio.v, 5);
-  const visti = new Set(), board = [];
-  const r = a => a[Math.floor(Math.random() * a.length)];
-  for (let tent = 0; board.length < N && tent < 5000; tent++) {
-    const av = { specie: r(specie), colore: r(colori), occhi: r(occhi), bocca: r(bocca), accessorio: Math.random() < .3 ? 'nessuno' : r(acc) };
-    const k = Object.values(av).join('|');
-    if (visti.has(k)) continue;
-    visti.add(k); board.push(av);
-  }
-  const nomi = shuffle(NOMI);
-  return board.map((av, i) => ({ av, nome: nomi[i] }));
+// disegno di un'immagine (TV e telefono)
+function immagine(img, esc, mini = false) {
+  if (!img) return '';
+  if (img.tipo === 'emoji') return `<div class="ich-emoji"><span>${img.e}</span></div>`;
+  if (img.tipo === 'mostro') return `<div class="ich-mostro">${renderAvatar(img.av, { size: mini ? 140 : 320, animato: false })}</div>`;
+  return `<img class="ich-img ${img.tipo === 'pg' ? 'pg' : ''}" src="${esc(mini ? (img.mini || img.src) : img.src)}" alt="">`;
 }
-// domande utili per questo tabellone (escluse quelle che dicono sempre sì o sempre no)
-function domandeDi(board) {
-  const out = [];
-  for (const [k, t] of Object.entries(TRATTI)) for (const v of Object.keys(t.v)) {
-    const q = `${k}:${v}`, n = board.filter(b => risponde(b.av, q)).length;
-    if (n > 0 && n < board.length) out.push({ q, g: k });
+// miniatura per i bottoni dell'iPad (url o svg)
+function miniatura(img) {
+  if (!img) return null;
+  if (img.tipo === 'url' || img.tipo === 'pg') return img.mini || img.src;
+  if (img.tipo === 'mostro') {
+    const m = renderAvatar(img.av, { size: 120, animato: false }).match(/<svg[\s\S]*<\/svg>/);
+    if (!m) return null;
+    let svg = m[0];
+    if (!/xmlns=/.test(svg)) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
-  const n = board.filter(b => risponde(b.av, 'acc:si')).length;
-  if (n > 0 && n < board.length) out.push({ q: 'acc:si', g: 'accessorio' });
-  return out;
+  return null;
 }
 
 export default {
   nome: 'Indovina Chi',
-  icona: '🔍',
+  icona: '🤔',
   colore: '#63B8FF',
-  descrizione: 'Domande sì/no per scoprire il mostriciattolo segreto. 1 contro 1 o tutti insieme',
+  descrizione: "Un'immagine sul telefono in fronte: gli altri la vedono, tu no. Chi sei?",
   collegamento: true,
   minGiocatori: 2,
   timerProprio: true,
@@ -107,235 +80,246 @@ export default {
   async host(ctx) {
     css();
     document.body.classList.add('ich-on');
-    const { esc, sfx } = ctx;
-    const PUNTI = 1;
+    const { esc, sfx, renderBust } = ctx;
+    const EMO = await ctx.loadJSON('immagini.json');
+    let FOTO = (await DB.tutte().catch(() => [])).map(x => ({ k: x.id, tipo: 'url', src: x.dati, mini: x.mini, nome: x.nome && x.nome !== 'Foto' ? x.nome : '', da: x.da }));
+    const etichetta = x => x?.nome || (x?.tipo === 'url' ? 'una foto' : '—');
 
-    let modo = 'sfida';               // sfida | tutti
-    let sfidanti = [];                // id dei due in sfida
-    let fase = 'impostazioni';        // impostazioni | gioco | fine-round
-    let round = 0, board = [], domande = [];
-    let gioc = [];                    // [{ id, target, mio, piedi, fuori }]
-    let turno = 0, storia = [], mistero = null;
-    let tOut = null;
-    const vinte = new Map();
-
+    const fonti = { ...Object.fromEntries(Object.keys(EMO).map(c => [c, true])), mostrini: true, personaggi: true, foto: true };
     const conTel = p => p && !p.local && p.connected !== false;
-    const G = id => gioc.find(g => g.id === id);
     const P = id => ctx.player(id);
-    const attivi = () => gioc.filter(g => !g.fuori);
-    const chiTurno = () => gioc[turno];
-    const nomeDi = i => board[i]?.nome || '?';
+
+    let fase = 'impostazioni';
+    let giocanti = [];
+    const ass = new Map();            // pid -> immagine
+    const fatto = new Map();          // pid -> ms impiegati (indovinato)
+    let scelto = null, opzioni = [];  // GM: scelta per un giocatore
+    let t0 = 0, turno = 0, tInt = null, round = 0;
+    const vinte = new Map(), veloce = new Map();
+
+    // ---------- immagini disponibili ----------
+    function personaggi() {
+      const out = [];
+      for (const [id, p] of Object.entries(PG.personaggi || {})) for (const [sk, s] of Object.entries(p.skin || {}))
+        out.push({ k: `pg:${id}:${sk}`, tipo: 'pg', src: new URL('../../' + s.img, import.meta.url).href, nome: sk === 'base' ? p.nome : `${p.nome} ${s.nome}` });
+      return out;
+    }
+    const nuovoMostro = () => { const av = randomAvatar(); return { k: 'm:' + Math.random().toString(36).slice(2, 8), tipo: 'mostro', av, nome: nomeMostro(av) }; };
+    function pool() {
+      const out = [];
+      for (const [c, l] of Object.entries(EMO)) if (fonti[c]) out.push(...l.map((x, i) => ({ k: `e:${c}:${i}`, tipo: 'emoji', e: x.e, nome: x.nome })));
+      if (fonti.personaggi) out.push(...personaggi());
+      if (fonti.foto) out.push(...FOTO);
+      if (fonti.mostrini) for (let i = 0; i < 12; i++) out.push(nuovoMostro());
+      return out;
+    }
+    const occupate = () => new Set([...ass.values()].map(x => x.k));
+    function aCaso(escludi = occupate()) {
+      const l = pool().filter(x => !escludi.has(x.k));
+      return l.length ? caso(l) : nuovoMostro();
+    }
+
+    // ---------- foto ----------
+    async function aggiungiFoto(ft, chi) {
+      const x = { id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dati: ft.dati, mini: ft.mini, nome: '', da: chi?.name || 'game master', t: Date.now() };
+      await DB.metti(x).catch(() => {});
+      FOTO.push({ k: x.id, tipo: 'url', src: x.dati, mini: x.mini, nome: '', da: x.da });
+      sfx.pop(); ctx.toast?.(`📷 Foto aggiunta${chi ? ' da ' + chi.name : ''}`);
+      if (fase === 'impostazioni') schermataImpostazioni(); else if (fase === 'assegna') aggiornaGM();
+    }
+    async function daFile(files) { for (const f of [...files].slice(0, 30)) if (f.type.startsWith('image/')) try { await aggiungiFoto(await preparaFoto(f), null); } catch (e) {} }
+    function scegliFile() { const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true }); inp.onchange = () => daFile(inp.files); inp.click(); }
+    const onDrop = e => { e.preventDefault(); if (e.dataTransfer?.files?.length) daFile(e.dataTransfer.files); };
+    const onDrag = e => e.preventDefault();
+    addEventListener('dragover', onDrag); addEventListener('drop', onDrop);
 
     // ======================================================
     //  IMPOSTAZIONI
     // ======================================================
     function schermataImpostazioni() {
-      clearTimeout(tOut); fase = 'impostazioni';
+      clearInterval(tInt); fase = 'impostazioni';
       ctx.setQuestion(null); ctx.markPlayers({});
-      const list = ctx.players().filter(conTel);
-      sfidanti = sfidanti.filter(id => list.some(p => p.id === id));
+      const n = ctx.players().filter(conTel).length;
+      const nPg = personaggi().length;
+      const chip = (k, label) => `<button class="${fonti[k] ? 'on' : ''}" data-f="${esc(k)}">${label}</button>`;
       ctx.stage.innerHTML = `<div class="ich"><div class="ich-setup">
-        <h1 class="ich-title">🔍 Indovina Chi</h1>
-        <p class="ich-sub">Domande sì/no per scoprire il mostriciattolo segreto</p>
-        <div class="ich-modi">
-          <button class="ich-modo ${modo === 'sfida' ? 'on' : ''}" data-m="sfida"><span>⚔️</span><b>Sfida 1 contro 1</b><small>Ognuno ha il suo segreto: indovina quello dell'altro</small></button>
-          <button class="ich-modo ${modo === 'tutti' ? 'on' : ''}" data-m="tutti"><span>👥</span><b>Tutti contro il mistero</b><small>Un solo segreto per tutti: chi indovina per primo vince</small></button>
+        <h1 class="ich-title">🤔 Indovina Chi</h1>
+        <p class="ich-sub">Metti il telefono sulla fronte: gli altri vedono chi sei, tu no.<br>Fai domande sì/no e scoprilo!</p>
+        <div class="ich-box"><h3>Immagini da usare</h3><div class="ich-seg">
+          ${Object.entries(EMO).map(([c, l]) => chip(c, `${l[0].e} ${c} (${l.length})`)).join('')}
+          ${chip('mostrini', '👾 Mostriciattoli')}
+          ${nPg ? chip('personaggi', `🧑‍🤝‍🧑 I nostri personaggi (${nPg})`) : ''}
+          ${chip('foto', `📷 Foto caricate (${FOTO.length})`)}
         </div>
-        ${modo === 'sfida' ? `<p class="ich-hint">Scegli i due sfidanti (${sfidanti.length}/2)</p>
-          <div class="ich-pick">${list.map(p => `<button class="ich-pl ${sfidanti.includes(p.id) ? 'on' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: 84 })}<span>${esc(p.name)}</span></button>`).join('') || '<p class="ich-hint">Nessun telefono collegato</p>'}</div>`
-          : `<p class="ich-hint">Giocano tutti i ${list.length} telefoni collegati</p>`}
-        <button class="btn big menta" data-a="via">▶ Si gioca</button>
+        <div class="ich-galleria">${FOTO.slice(-12).reverse().map(x => `<div class="ich-th"><img src="${esc(x.mini || x.src)}" alt=""><button data-x="${x.k}" title="Togli">✕</button></div>`).join('')}
+          <button class="ich-add" data-a="foto">＋<small>Aggiungi foto</small></button></div>
+        <p class="ich-hint">Trascina le foto qui, oppure caricale dall'iPad o dai telefoni</p></div>
+        <p class="ich-hint">Dall'iPad sceglierai chi riceve cosa (o a caso)</p>
+        ${n < 2 ? `<p class="ich-warn">Servono almeno 2 giocatori col telefono (ora ${n})</p>` : ''}
+        <button class="btn big menta" data-a="via">▶ Distribuisci le immagini</button>
       </div></div>`;
       const S = ctx.stage;
-      S.querySelectorAll('[data-m]').forEach(b => b.onclick = () => azione('m:' + b.dataset.m));
-      S.querySelectorAll('.ich-pl').forEach(b => b.onclick = () => azione('p:' + b.dataset.id));
+      S.querySelectorAll('[data-f]').forEach(b => b.onclick = () => azione('f:' + b.dataset.f));
+      S.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { await DB.togli(b.dataset.x); FOTO = FOTO.filter(x => x.k !== b.dataset.x); schermataImpostazioni(); });
+      S.querySelector('[data-a="foto"]').onclick = scegliFile;
       S.querySelector('[data-a="via"]').onclick = () => azione('via');
-      ctx.setInfo(modo === 'sfida' ? `Sfida 1 contro 1 · scelti ${sfidanti.length}/2` : 'Tutti contro il mistero');
+      ctx.setInfo('Impostazioni');
       ctx.setControls([
-        { id: 'via', label: 'Si gioca!', icon: '▶️', style: 'lilla' },
-        { id: 'm:sfida', label: 'Sfida 1 contro 1', icon: modo === 'sfida' ? '✅' : '⚔️', style: modo === 'sfida' ? 'menta' : 'panna' },
-        { id: 'm:tutti', label: 'Tutti contro il mistero', icon: modo === 'tutti' ? '✅' : '👥', style: modo === 'tutti' ? 'menta' : 'panna' },
-        ...(modo === 'sfida' ? [
-          ...list.map(p => ({ id: 'p:' + p.id, label: p.name, icon: sfidanti.includes(p.id) ? '✅' : '⚔️', style: sfidanti.includes(p.id) ? 'menta' : 'panna' })),
-          { id: 'caso', label: 'Due a caso', icon: '🎲', style: 'cielo' },
-        ] : []),
+        { id: 'via', label: 'Distribuisci le immagini', icon: '▶️', style: 'lilla' },
+        { id: 'foto', label: 'Aggiungi foto', icon: '📷', style: 'cielo', foto: true },
+        ...Object.keys(EMO).map(c => ({ id: 'f:' + c, label: c, icon: fonti[c] ? '✅' : '⬜', style: 'panna' })),
+        { id: 'f:mostrini', label: 'Mostriciattoli', icon: fonti.mostrini ? '✅' : '⬜', style: 'panna' },
+        ...(nPg ? [{ id: 'f:personaggi', label: 'I nostri personaggi', icon: fonti.personaggi ? '✅' : '⬜', style: 'panna' }] : []),
+        { id: 'f:foto', label: `Foto caricate (${FOTO.length})`, icon: fonti.foto ? '✅' : '⬜', style: 'panna' },
+        ...(FOTO.length ? [{ id: 'svuota', label: 'Cancella le foto caricate', icon: '🗑️', style: 'corallo' }] : []),
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
       ]);
-      ctx.phoneWait(null, { title: 'Indovina Chi', text: 'Il game master sta preparando… 🔍', emoji: '🔍' });
+      for (const p of ctx.players().filter(conTel)) ctx.sendTo(p.id, 'foto', { n: FOTO.filter(x => x.da === p.name).length });
     }
 
     // ======================================================
-    //  NUOVO ROUND
+    //  ASSEGNAZIONE (dall'iPad)
     // ======================================================
-    function nuovoRound() {
-      clearTimeout(tOut);
-      const list = ctx.players().filter(conTel);
-      let ids;
-      if (modo === 'sfida') {
-        ids = sfidanti.filter(id => list.some(p => p.id === id));
-        if (ids.length !== 2) { sfx.wrong(); ctx.setInfo('Scegli due sfidanti col telefono'); return schermataImpostazioni(); }
-      } else {
-        ids = list.map(p => p.id);
-        if (ids.length < 1) { sfx.wrong(); return schermataImpostazioni(); }
-      }
-      round++; board = creaTabellone(); domande = domandeDi(board); storia = [];
-      const segreti = shuffle([...board.keys()]);
-      if (modo === 'sfida') {
-        const [a, b] = ids;
-        gioc = [{ id: a, mio: segreti[0], target: segreti[1] }, { id: b, mio: segreti[1], target: segreti[0] }];
-        mistero = null;
-      } else {
-        mistero = segreti[0];
-        gioc = shuffle(ids).map(id => ({ id, mio: null, target: mistero }));
-      }
-      gioc.forEach(g => { g.piedi = N; g.fuori = false; });
-      turno = Math.floor(Math.random() * gioc.length);
-      fase = 'gioco';
-      sfx.whoosh();
-      disegna();
-      inviaTutti();
-      for (const p of ctx.players()) if (!G(p.id) && !p.local) ctx.phoneWait(p.id, { title: 'Guardi la sfida 🍿', text: 'Segui le domande sulla TV', emoji: '🔍' });
-      aggiornaGM();
-    }
-
-    function datiTel(g, extra = {}) {
-      const c = chiTurno();
-      return {
-        round, modo, board, domande, mio: g.mio, fuori: g.fuori,
-        turno: fase === 'gioco' && c?.id === g.id, chiTurno: P(c?.id)?.name || '',
-        avversario: modo === 'sfida' ? P(gioc.find(x => x.id !== g.id)?.id)?.name : null,
-        ultima: storia[0] || null, ...extra,
-      };
-    }
-    function inviaTutti(extra) { for (const g of gioc) if (conTel(P(g.id))) ctx.sendTo(g.id, 'board', datiTel(g, extra)); }
-
-    // ======================================================
-    //  TV
-    // ======================================================
-    function disegna() {
-      const c = chiTurno();
-      const latoHTML = (g, i) => {
-        const p = P(g.id); if (!p) return '';
-        return `<div class="ich-lato l${i} ${c?.id === g.id && fase === 'gioco' ? 'on' : ''}" data-id="${g.id}">
-          <div class="ich-fig">${renderAvatar(p.avatar, { size: 230, animato: true })}</div>
-          <b>${esc(p.name)}</b><span class="ich-piedi"><i>${g.piedi}</i> in piedi</span>
-          ${c?.id === g.id && fase === 'gioco' ? '<span class="ich-tocca">TOCCA A TE</span>' : ''}</div>`;
-      };
-      const tab = `<div class="ich-tab">${board.map((b, i) => `<div class="ich-m" data-i="${i}">${renderBust(b.av, { size: 70, animato: false })}<span>${esc(b.nome)}</span></div>`).join('')}</div>`;
-      const q = `<div class="ich-q"></div><div class="ich-storia"></div>`;
-      if (modo === 'sfida') {
-        ctx.stage.innerHTML = `<div class="ich ich-gioco sfida">${latoHTML(gioc[0], 0)}<div class="ich-centro">${tab}${q}</div>${latoHTML(gioc[1], 1)}</div>`;
-      } else {
-        ctx.stage.innerHTML = `<div class="ich ich-gioco tutti">
-          <div class="ich-fila">${gioc.map(g => { const p = P(g.id); return p ? `<div class="ich-chip ${c?.id === g.id ? 'on' : ''} ${g.fuori ? 'fuori' : ''}" data-id="${g.id}">${renderBust(p.avatar, { size: 56 })}<div><b>${esc(p.name)}</b><small>${g.fuori ? '❌ fuori' : `<i>${g.piedi}</i> in piedi`}</small></div></div>` : ''; }).join('')}</div>
-          <div class="ich-centro">${tab}${q}</div></div>`;
-      }
-      disegnaDomanda();
-      ctx.markPlayers(Object.fromEntries(gioc.map(g => [g.id, c?.id === g.id])));
-    }
-    function disegnaDomanda(nuova) {
-      const box = ctx.stage.querySelector('.ich-q'); if (!box) return;
-      const u = storia[0], c = chiTurno();
-      box.className = 'ich-q' + (u ? (u.r ? ' si' : ' no') : '') + (nuova ? ' nuova' : '');
-      box.innerHTML = u
-        ? `<small>${esc(u.chi)} chiede</small><h2>${esc(u.t)}</h2><div class="ich-r">${u.r ? 'SÌ ✅' : 'NO ❌'}</div>`
-        : `<small>Si comincia!</small><h2>${esc(P(c?.id)?.name || '')} fa la prima domanda</h2>`;
-      const s = ctx.stage.querySelector('.ich-storia');
-      if (s) s.innerHTML = storia.slice(1, 6).map(x => `<span class="${x.r ? 'si' : 'no'}">${esc(x.chi)}: ${esc(x.t)} <b>${x.r ? 'Sì' : 'No'}</b></span>`).join('');
-    }
-    function aggiornaPiedi(g) {
-      const el = ctx.stage.querySelector(`[data-id="${g.id}"] i`);
-      if (el) { el.textContent = g.piedi; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
-      aggiornaGM();
-    }
-
-    // ======================================================
-    //  MOSSE
-    // ======================================================
-    function chiedi(p, q) {
-      const g = G(p.id);
-      if (fase !== 'gioco' || chiTurno()?.id !== p.id || !domande.some(d => d.q === q)) return;
-      const r = risponde(board[g.target].av, q);
-      storia.unshift({ chi: p.name, id: p.id, q, t: testoDomanda(q), r });
-      r ? sfx.correct() : sfx.wrong();
-      ctx.emote(p.id, r ? 'esulta' : 'sorpreso', 1500);
-      prossimo(true);
-    }
-    function prossimo(nuova) {
-      const n = gioc.length;
-      for (let k = 1; k <= n; k++) { const i = (turno + k) % n; if (!gioc[i].fuori) { turno = i; break; } }
-      disegna(); disegnaDomanda(nuova);
-      inviaTutti();
-      aggiornaGM();
-    }
-    function indovina(p, i) {
-      const g = G(p.id);
-      if (fase !== 'gioco' || chiTurno()?.id !== p.id || !(i >= 0 && i < board.length)) return;
-      const giusto = i === g.target;
-      storia.unshift({ chi: p.name, id: p.id, q: 'indovina', t: `È ${nomeDi(i)}?`, r: giusto });
-      if (giusto) return fineRound(g, i);
-      sfx.buzzer(); ctx.emote(p.id, 'triste', 2500);
-      if (modo === 'sfida') return fineRound(gioc.find(x => x.id !== g.id), i, g);
-      g.fuori = true;
-      ctx.sendTo(p.id, 'board', datiTel(g));
-      if (!attivi().length) return fineRound(null, i, g);
-      prossimo(true);
-    }
-
-    function fineRound(vincitore, provato, sbagliato) {
-      fase = 'fine-round'; clearTimeout(tOut);
-      if (vincitore) { ctx.addPoints(vincitore.id, PUNTI); vinte.set(vincitore.id, (vinte.get(vincitore.id) || 0) + 1); ctx.emote(vincitore.id, 'esulta', 3500); }
-      if (vincitore) { sfx.fanfare(); ctx.confetti({ count: 90 }); }
-      const vp = vincitore && P(vincitore.id), sp = sbagliato && P(sbagliato.id);
-      const rivela = modo === 'sfida' ? gioc.map(g => ({ p: P(g.id), i: g.mio })) : [{ p: null, i: mistero }];
-      ctx.stage.innerHTML = `<div class="ich"><div class="ich-fine">
-        ${sp ? `<p class="ich-sbagli">❌ ${esc(sp.name)} ha detto ${esc(nomeDi(provato))}… sbagliato!</p>` : ''}
-        <h1 class="ich-title small">${vp ? `🏆 Vince ${esc(vp.name)}!` : '😶 Nessuno ci è arrivato'}</h1>
-        <div class="ich-segreti">${rivela.map(x => `<div class="ich-seg">
-          ${x.p ? `<small>il segreto di ${esc(x.p.name)}</small>` : '<small>il mistero era</small>'}
-          <div class="ich-segfig">${renderAvatar(board[x.i].av, { size: 220, emote: 'saluta' })}</div>
-          <b>${esc(nomeDi(x.i))}</b></div>`).join('')}</div>
-        ${vp ? `<p class="ich-sub">+${PUNTI} punto a ${esc(vp.name)}</p>` : ''}
+    function assegna(tutteACaso = true) {
+      clearInterval(tInt);
+      giocanti = ctx.players().filter(conTel);
+      if (giocanti.length < 2) { sfx.wrong(); ctx.setInfo('Servono almeno 2 telefoni'); return schermataImpostazioni(); }
+      if (!pool().length) { sfx.wrong(); ctx.toast?.('Scegli almeno un tipo di immagini'); return schermataImpostazioni(); }
+      fase = 'assegna'; scelto = null; fatto.clear();
+      if (tutteACaso) { ass.clear(); for (const p of giocanti) ass.set(p.id, aCaso()); }
+      else for (const p of giocanti) if (!ass.has(p.id)) ass.set(p.id, aCaso());
+      ctx.stage.innerHTML = `<div class="ich"><div class="ich-setup">
+        <div class="ich-big">🤫</div>
+        <h1 class="ich-title small">Il game master distribuisce le immagini…</h1>
+        <p class="ich-sub">Non sbirciate! Quando arriva, mettete il telefono sulla fronte</p>
+        <div class="ich-fila">${giocanti.map(p => `<div class="ich-p">${renderBust(p.avatar, { size: 80 })}<span>${esc(p.name)}</span></div>`).join('')}</div>
       </div></div>`;
-      for (const g of gioc) {
-        const vinto = vincitore?.id === g.id;
-        ctx.phoneWait(g.id, { title: vinto ? 'Hai vinto! 🏆' : vp ? `Vince ${vp.name}` : 'Nessuno ci è arrivato', text: modo === 'sfida' ? `Il segreto dell'avversario era ${nomeDi(g.target)}` : `Il mistero era ${nomeDi(mistero)}`, emoji: vinto ? '🏆' : '🔍', mood: vinto ? 'felice' : 'triste' });
-      }
+      for (const p of giocanti) ctx.phoneWait(p.id, { title: 'Aspetta… 🤫', text: 'Il game master sta scegliendo la tua immagine', emoji: '🤔' });
+      aggiornaGM();
+    }
+    function opzioniPer(pid) {
+      const occ = occupate(); occ.delete(ass.get(pid)?.k);
+      const foto = FOTO.filter(x => !occ.has(x.k)).slice(-12).reverse();
+      const resto = shuffle(pool().filter(x => x.tipo !== 'url' && !occ.has(x.k))).slice(0, 24 - foto.length);
+      return [...foto, ...resto];
+    }
+
+    // ======================================================
+    //  GIOCO
+    // ======================================================
+    function via() {
+      fase = 'gioco'; round++; t0 = performance.now(); turno = 0; fatto.clear();
+      giocanti = giocanti.filter(p => P(p.id));
+      for (const p of giocanti) inviaFronte(p);
+      sfx.whoosh();
+      disegnaGioco();
+      clearInterval(tInt);
+      tInt = setInterval(() => { const el = ctx.stage.querySelector('.ich-tempo'); if (el && !ctx.paused) el.textContent = '⏱️ ' + tempo(performance.now() - t0); }, 500);
+      aggiornaGM();
+    }
+    function inviaFronte(p) {
+      const img = ass.get(p.id); if (!img) return;
+      if (fatto.has(p.id)) return ctx.sendTo(p.id, 'scoperto', { img, nome: img.nome, tempo: tempo(fatto.get(p.id)) });
+      ctx.sendTo(p.id, 'fronte', { img, nome: img.nome, round });
+    }
+    function disegnaGioco() {
+      const attivo = giocanti.filter(p => !fatto.has(p.id));
+      const chi = attivo.length ? attivo[turno % attivo.length] : null;
+      ctx.stage.innerHTML = `<div class="ich ich-gioco">
+        <div class="ich-testa"><h2>📱 Telefono sulla fronte! Fate domande sì/no</h2><span class="ich-tempo">⏱️ 0:00</span></div>
+        ${chi ? `<div class="ich-turno">${renderBust(chi.avatar, { size: 70, emote: 'saluta' })}<div><small>fa una domanda</small><b>${esc(chi.name)}</b></div></div>` : ''}
+        <div class="ich-carte">${giocanti.map(p => {
+          const ok = fatto.has(p.id), img = ass.get(p.id);
+          return `<div class="ich-c ${ok ? 'ok' : ''} ${chi?.id === p.id ? 'ora' : ''}">
+            <div class="ich-cimg">${ok ? immagine(img, esc, true) : '<span class="q">?</span>'}</div>
+            <div class="ich-cn">${renderBust(p.avatar, { size: 46 })}<div><b>${esc(p.name)}</b><small>${ok ? `✅ ${esc(img.nome || 'indovinato')} · ${tempo(fatto.get(p.id))}` : '🤔 sta indovinando…'}</small></div></div></div>`;
+        }).join('')}</div>
+      </div>`;
+      ctx.markPlayers(chi ? { [chi.id]: true } : {});
+      const el = ctx.stage.querySelector('.ich-tempo'); if (el) el.textContent = '⏱️ ' + tempo(performance.now() - t0);
+    }
+    function indovinato(pid) {
+      if (fase !== 'gioco' || fatto.has(pid) || !ass.has(pid)) return;
+      const ms = performance.now() - t0;
+      fatto.set(pid, ms);
+      ctx.addPoints(pid, 1);
+      vinte.set(pid, (vinte.get(pid) || 0) + 1);
+      if (!veloce.has(pid) || ms < veloce.get(pid)) veloce.set(pid, ms);
+      sfx.correct(); ctx.confetti({ count: 60 }); ctx.emote(pid, 'esulta', 2500);
+      const p = P(pid); if (p) inviaFronte(p);
+      if (giocanti.every(x => fatto.has(x.id))) return fineRound();
+      disegnaGioco();
+      aggiornaGM();
+    }
+    function fineRound() {
+      fase = 'fine-round'; clearInterval(tInt);
+      sfx.fanfare();
+      ctx.stage.innerHTML = `<div class="ich"><div class="ich-setup">
+        <h1 class="ich-title small">🎉 Ecco chi eravate!</h1>
+        <div class="ich-carte fine">${giocanti.map(p => { const img = ass.get(p.id); return `<div class="ich-c ok"><div class="ich-cimg">${immagine(img, esc, true)}</div>
+          <div class="ich-cn">${renderBust(p.avatar, { size: 46 })}<div><b>${esc(p.name)}</b><small>${esc(img.nome || 'foto')}${fatto.has(p.id) ? ` · ✅ ${tempo(fatto.get(p.id))}` : ' · ❌'}</small></div></div></div>`; }).join('')}</div>
+      </div></div>`;
+      for (const p of giocanti) { const img = ass.get(p.id); ctx.sendTo(p.id, 'scoperto', { img, nome: img.nome, tempo: fatto.has(p.id) ? tempo(fatto.get(p.id)) : null }); }
       ctx.markPlayers({});
-      ctx.setQuestion(null);
-      ctx.setInfo(vp ? `Vince ${vp.name}` : 'Round finito');
-      ctx.setControls([
-        { id: 'nuovo', label: 'Un altro round', icon: '🔄', style: 'lilla' },
-        ...(modo === 'sfida' ? [{ id: 'scambia', label: 'Nuovi sfidanti', icon: '⚔️', style: 'panna' }] : []),
-        { id: 'impostazioni', label: 'Impostazioni', icon: '⚙️', style: 'panna' },
-        { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
-      ]);
+      aggiornaGM();
     }
 
     // ======================================================
     //  iPad
     // ======================================================
     function aggiornaGM() {
-      if (fase !== 'gioco') return;
-      const c = chiTurno();
-      ctx.setInfo(`🔍 Tocca a ${P(c?.id)?.name || '?'} · ${gioc.map(g => `${P(g.id)?.name}: ${g.fuori ? 'fuori' : g.piedi}`).join(' · ')}`);
-      ctx.setQuestion({
-        titolo: modo === 'sfida' ? '🤫 I segreti' : `🤫 Il mistero: ${nomeDi(mistero)}`,
-        testo: modo === 'sfida' ? gioc.map(g => `${P(g.id)?.name}: ${nomeDi(g.mio)}`).join(' · ') : nomeDi(mistero),
-        elenco: storia.slice(0, 8).map(s => ({ t: `${s.chi}: ${s.t} → ${s.r ? 'Sì' : 'No'}`, ok: s.r })),
-        nota: 'Le risposte le dà il gioco da solo. Puoi saltare il turno se qualcuno si blocca.',
-      });
-      ctx.setControls([
-        { id: 'salta', label: `Salta il turno di ${P(c?.id)?.name || '?'}`, icon: '⏭️', style: 'panna' },
-        { id: 'nuovo', label: 'Ricomincia il round', icon: '🔄', style: 'panna' },
-        { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
-      ]);
+      if (fase === 'assegna' && scelto) {
+        const p = P(scelto), att = ass.get(scelto);
+        ctx.setInfo(`Scegli l'immagine per ${p?.name}`);
+        ctx.setQuestion({ titolo: `🖼️ Per ${p?.name}`, testo: `Ora: ${etichetta(att)}`, nota: "Tocca un'immagine per dargliela. In alto le vostre foto." });
+        ctx.setControls([
+          { id: 'indietro', label: 'Indietro', icon: '↩️', style: 'panna' },
+          { id: 'caso1', label: 'A caso', icon: '🎲', style: 'cielo' },
+          ...opzioni.map((x, i) => ({ id: 'img:' + i, label: x.nome || `Foto${x.da ? ' di ' + x.da : ''}`, icon: x.e || '🖼️', img: miniatura(x), style: att?.k === x.k ? 'menta' : 'panna' })),
+        ]);
+        return;
+      }
+      if (fase === 'assegna') {
+        ctx.setInfo('Distribuisci le immagini');
+        ctx.setQuestion({ titolo: '🤫 Chi riceve cosa', elenco: giocanti.map(p => ({ t: `${p.name}: ${etichetta(ass.get(p.id))}`, ok: true })), nota: 'Tocca un giocatore per cambiargli immagine. Poi "Via!".' });
+        ctx.setControls([
+          { id: 'via-gioco', label: 'Via! Manda le immagini', icon: '▶️', style: 'lilla' },
+          { id: 'rimescola', label: 'Tutte a caso', icon: '🎲', style: 'cielo' },
+          ...giocanti.map(p => { const x = ass.get(p.id); return { id: 'sel:' + p.id, label: `${p.name}: ${etichetta(x)}`, icon: x?.e || '🖼️', img: miniatura(x), style: 'panna' }; }),
+          ...giocanti.filter(p => ass.get(p.id)?.tipo === 'url').map(p => ({ id: 'nome:' + p.id, label: `Nome della foto di ${p.name}`, icon: '✏️', style: 'panna', chiedi: `Chi o cosa c'è nella foto di ${p.name}? (lo vedranno gli altri, si può lasciare vuoto)`, valore: ass.get(p.id)?.nome || '' })),
+          { id: 'foto', label: 'Aggiungi foto', icon: '📷', style: 'cielo', foto: true },
+          { id: 'impostazioni', label: 'Impostazioni', icon: '⚙️', style: 'panna' },
+        ]);
+        return;
+      }
+      if (fase === 'gioco') {
+        const attivi = giocanti.filter(p => !fatto.has(p.id));
+        ctx.setInfo(`Indovinati ${fatto.size}/${giocanti.length}`);
+        ctx.setQuestion({ titolo: '🤔 Chi è chi', elenco: giocanti.map(p => ({ t: `${p.name}: ${etichetta(ass.get(p.id))}${fatto.has(p.id) ? ` ✅ ${tempo(fatto.get(p.id))}` : ''}`, ok: fatto.has(p.id) })), nota: 'Quando qualcuno dice la risposta giusta, segnalo qui.' });
+        ctx.setControls([
+          ...attivi.map(p => ({ id: 'ok:' + p.id, label: `${p.name} ha indovinato (${etichetta(ass.get(p.id))})`, icon: ass.get(p.id)?.e || '✅', img: miniatura(ass.get(p.id)), style: 'menta' })),
+          { id: 'turno', label: 'Prossimo turno', icon: '⏭️', style: 'lilla' },
+          { id: 'finisci', label: 'Svela tutti', icon: '👀', style: 'panna' },
+          { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
+        ]);
+        return;
+      }
+      if (fase === 'fine-round') {
+        ctx.setInfo('Round finito');
+        ctx.setQuestion(null);
+        ctx.setControls([
+          { id: 'nuovo', label: 'Nuovo round', icon: '🔄', style: 'lilla' },
+          { id: 'impostazioni', label: 'Impostazioni', icon: '⚙️', style: 'panna' },
+          { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
+        ]);
+      }
     }
 
     function fine() {
-      clearTimeout(tOut); fase = 'fine';
+      clearInterval(tInt); fase = 'fine';
       const best = Math.max(0, ...vinte.values());
-      if (best > 0) for (const [id, n] of vinte) if (n === best) ctx.medaglia(id, { emoji: '🔍', nome: 'Detective', desc: `${n} ${n === 1 ? 'round vinto' : 'round vinti'}` });
+      if (best > 0) for (const [id, n] of vinte) if (n === best) ctx.medaglia(id, { emoji: '🧠', nome: 'Sherlock', desc: `${n} ${n === 1 ? 'indovinato' : 'indovinati'}` });
+      if (veloce.size) { const [id, ms] = [...veloce].sort((a, b) => a[1] - b[1])[0]; ctx.medaglia(id, { emoji: '⚡', nome: 'Il più rapido', desc: tempo(ms) }); }
       ctx.setControls([]); ctx.setQuestion(null); ctx.markPlayers({});
       ctx.end();
     }
@@ -343,25 +327,40 @@ export default {
     // ======================================================
     //  AZIONI
     // ======================================================
-    function azione(id) {
+    function azione(id, valore) {
+      if (id.startsWith('nome:') && typeof valore === 'string') {
+        const x = ass.get(id.slice(5));
+        if (x?.tipo === 'url') { x.nome = valore.trim().slice(0, 40); DB.tutte().then(l => { const r = l.find(f => f.id === x.k); if (r) DB.metti({ ...r, nome: x.nome }); }); sfx.pop(); aggiornaGM(); }
+        return;
+      }
       if (fase === 'impostazioni') {
-        if (id.startsWith('m:')) { modo = id.slice(2); sfx.click(); return schermataImpostazioni(); }
-        if (id.startsWith('p:')) {
-          const pid = id.slice(2);
-          sfidanti = sfidanti.includes(pid) ? sfidanti.filter(x => x !== pid) : [...sfidanti, pid].slice(-2);
-          sfx.click(); return schermataImpostazioni();
-        }
-        if (id === 'caso') { sfidanti = shuffle(ctx.players().filter(conTel)).slice(0, 2).map(p => p.id); sfx.click(); return schermataImpostazioni(); }
+        if (id.startsWith('f:')) { const f = id.slice(2); fonti[f] = !fonti[f]; sfx.click(); return schermataImpostazioni(); }
+        if (id === 'svuota') { if (confirm('Cancellare tutte le foto caricate su questo Mac?')) DB.svuota().then(() => { FOTO = []; schermataImpostazioni(); }); return; }
+        if (id === 'foto') return scegliFile();
+      }
+      if (fase === 'assegna') {
+        if (id.startsWith('sel:')) { scelto = id.slice(4); opzioni = opzioniPer(scelto); sfx.click(); return aggiornaGM(); }
+        if (id.startsWith('img:')) { const x = opzioni[Number(id.slice(4))]; if (x && scelto) { ass.set(scelto, x); sfx.pop(); } scelto = null; return aggiornaGM(); }
+        if (id === 'caso1') { if (scelto) { ass.set(scelto, aCaso(occupate())); sfx.pop(); } scelto = null; return aggiornaGM(); }
+        if (id === 'indietro') { scelto = null; return aggiornaGM(); }
+        if (id === 'rimescola') { ass.clear(); for (const p of giocanti) ass.set(p.id, aCaso()); sfx.whoosh(); return aggiornaGM(); }
+        if (id === 'via-gioco') return via();
+      }
+      if (fase === 'gioco') {
+        if (id.startsWith('ok:')) return indovinato(id.slice(3));
+        if (id === 'turno') { turno++; sfx.pop(); disegnaGioco(); return; }
+        if (id === 'finisci') return fineRound();
       }
       switch (id) {
-        case 'via': if (fase === 'impostazioni') nuovoRound(); break;
-        case 'nuovo': if (fase === 'gioco' || fase === 'fine-round') nuovoRound(); break;
-        case 'scambia': case 'impostazioni': if (fase === 'fine-round') { if (id === 'scambia') sfidanti = []; schermataImpostazioni(); } break;
-        case 'salta': if (fase === 'gioco') { sfx.whoosh(); prossimo(false); } break;
+        case 'via': if (fase === 'impostazioni') assegna(true); break;
+        case 'nuovo': assegna(true); break;
+        case 'impostazioni': schermataImpostazioni(); break;
         case 'end': if (fase === 'impostazioni') ctx.end({ podio: false }); else fine(); break;
         case 'next':
-          if (fase === 'impostazioni') nuovoRound();
-          else if (fase === 'fine-round') nuovoRound();
+          if (fase === 'impostazioni') assegna(true);
+          else if (fase === 'assegna') { if (scelto) { scelto = null; aggiornaGM(); } else via(); }
+          else if (fase === 'gioco') { turno++; sfx.pop(); disegnaGioco(); }
+          else if (fase === 'fine-round') assegna(true);
           break;
       }
     }
@@ -370,94 +369,76 @@ export default {
 
     return {
       onAction: azione,
+      onFoto(ft) { aggiungiFoto(ft, null); },
       onInput(p, d) {
-        if (!d) return;
-        if (d.a === 'chiedi') chiedi(p, d.q);
-        else if (d.a === 'indovina') indovina(p, Number(d.i));
-        else if (d.a === 'piedi' && fase === 'gioco' && d.round === round) { const g = G(p.id); if (g) { g.piedi = Math.max(0, Math.min(N, Number(d.n) || 0)); aggiornaPiedi(g); } }
+        if (d?.a === 'foto' && typeof d.dati === 'string' && d.dati.startsWith('data:image/') && d.dati.length < 1500000)
+          aggiungiFoto({ dati: d.dati, mini: typeof d.mini === 'string' && d.mini.startsWith('data:image/') ? d.mini : d.dati }, p)
+            .then(() => ctx.sendTo(p.id, 'foto', { n: FOTO.filter(x => x.da === p.name).length }));
       },
       onPlayerJoin(p) {
-        if (fase === 'impostazioni') schermataImpostazioni();
-        else if (fase === 'gioco' && G(p.id)) ctx.sendTo(p.id, 'board', datiTel(G(p.id)));
+        if (fase === 'impostazioni') return schermataImpostazioni();
+        if (!conTel(p)) return;
+        if (!giocanti.some(x => x.id === p.id)) { giocanti.push(p); if (!ass.has(p.id)) ass.set(p.id, aCaso()); }
+        if (fase === 'gioco') { inviaFronte(p); disegnaGioco(); }
+        else if (fase === 'assegna') ctx.phoneWait(p.id, { title: 'Aspetta… 🤫', text: 'Il game master sta scegliendo la tua immagine', emoji: '🤔' });
+        aggiornaGM();
       },
-      destroy() { clearTimeout(tOut); document.body.classList.remove('ich-on'); },
+      destroy() { clearInterval(tInt); removeEventListener('dragover', onDrag); removeEventListener('drop', onDrop); document.body.classList.remove('ich-on'); },
     };
   },
 
   // ----------------------------------------------------------
   //  TELEFONO
   // ----------------------------------------------------------
-  phone(view, data, api) { telefono(view, data, api); },
-};
-
-// ----------------------------------------------------------
-//  TELEFONO
-// ----------------------------------------------------------
-function telefono(view, data, api) {
-  css();
-  const root = api.root, esc = api.esc;
-  if (view !== 'board') return;
-  const S = (window.__icTel ||= { round: null, giu: new Set(), sheet: false, prova: false });
-  if (S.round !== data.round) { S.round = data.round; S.giu = new Set(); S.prova = false; S.sheet = false; }
-  if (!data.turno) { S.prova = false; S.sheet = false; }
-  const d = data, B = d.board;
-  const manda = () => api.send({ a: 'piedi', n: B.length - S.giu.size, round: d.round });
-  const mia = d.ultima && d.ultima.q !== 'indovina' && (d.modo === 'tutti' || d.ultima.id === api.me?.id) && d.ultima;
-  if (d.turno && !S._avvisato) { api.vibrate([120, 60, 120]); }
-  S._avvisato = d.turno;
-
-  const gruppi = {};
-  for (const x of d.domande) (gruppi[x.g] ||= []).push(x.q);
-
-  root.innerHTML = `<div class="icp ${d.turno ? 'turno' : ''} ${d.fuori ? 'fuori' : ''} ${S.prova ? 'prova' : ''}">
-    <div class="icp-top">
-      ${d.mio != null ? `<div class="icp-mio">${renderBust(B[d.mio].av, { size: 46, animato: false })}<div><small>il tuo segreto</small><b>${esc(B[d.mio].nome)}</b></div></div>` : ''}
-      <div class="icp-st">${d.fuori ? '❌ Sei fuori da questo round' : d.turno ? (S.prova ? '🎯 Tocca chi pensi che sia' : '👉 <b>Tocca a te!</b>') : `⏳ Tocca a <b>${esc(d.chiTurno)}</b>`}</div>
-    </div>
-    ${d.ultima ? `<div class="icp-ult ${d.ultima.r ? 'si' : 'no'}"><span>${esc(d.ultima.chi)}: ${esc(d.ultima.t)}</span><b>${d.ultima.r ? 'SÌ' : 'NO'}</b>${mia ? '<button class="icp-magia" title="Abbatti chi non c\'entra">🪄</button>' : ''}</div>` : ''}
-    <div class="icp-tab">${B.map((b, i) => `<button class="icp-m ${S.giu.has(i) ? 'giu' : ''}" data-i="${i}">${renderBust(b.av, { size: 58, animato: false })}<span>${esc(b.nome)}</span></button>`).join('')}</div>
-    ${d.turno && !d.fuori ? (S.prova
-      ? '<div class="icp-bar"><button class="btn panna" data-b="annulla">↩️ Annulla</button></div>'
-      : '<div class="icp-bar"><button class="btn lilla" data-b="domanda">❓ Fai una domanda</button><button class="btn corallo" data-b="indovino">🎯 Indovino!</button></div>') : '<p class="icp-nota">Tocca le facce per abbatterle</p>'}
-    ${S.sheet ? `<div class="icp-sheet"><div class="icp-sh">
-      <div class="icp-shh"><b>Che domanda fai?</b><button data-b="chiudi">✕</button></div>
-      ${Object.entries(gruppi).map(([g, qs]) => `<h4>${TRATTI[g].e} ${TRATTI[g].nome}</h4><div class="icp-qs">${qs.map(q => {
-        const [k, v] = q.split(':');
-        const ico = k === 'colore' ? `<i class="sw" style="background:${COLORI[v]}"></i>` : '';
-        return `<button class="icp-qb" data-q="${q}">${ico}${esc(testoDomanda(q))}</button>`;
-      }).join('')}</div>`).join('')}
-    </div></div>` : ''}
-    <div class="icp-conf" hidden></div>
-  </div>`;
-
-  const ridisegna = () => telefono(view, data, api);
-  root.querySelectorAll('.icp-m').forEach(b => b.onclick = () => {
-    const i = Number(b.dataset.i);
-    if (S.prova) {
-      const c = root.querySelector('.icp-conf');
-      c.hidden = false;
-      c.innerHTML = `<div class="icp-cbox">${renderAvatar(B[i].av, { size: 150, emote: 'sorpreso' })}<h3>È ${esc(B[i].nome)}?</h3>
-        <p>${d.modo === 'sfida' ? 'Se sbagli, perdi il round!' : 'Se sbagli, sei fuori dal round!'}</p>
-        <div class="icp-cb"><button class="btn panna" data-c="no">No, aspetta</button><button class="btn menta" data-c="si">Sì, è lui!</button></div></div>`;
-      c.querySelector('[data-c="no"]').onclick = () => { c.hidden = true; };
-      c.querySelector('[data-c="si"]').onclick = () => { api.vibrate(40); api.send({ a: 'indovina', i }); S.prova = false; c.innerHTML = '<div class="icp-cbox"><h3>🥁 Vediamo…</h3></div>'; };
-      return;
+  phone(view, d, api) {
+    css();
+    const root = api.root, esc = api.esc;
+    if (view === 'foto') {
+      root.innerHTML = `<div class="icp icp-msg">
+        <div class="icp-big">🤔</div><h1>Indovina Chi</h1>
+        <p>Mentre il game master prepara, puoi aggiungere foto da indovinare (amici, vip, oggetti…)</p>
+        <button class="btn big cielo icp-foto">📷 Aggiungi foto</button>
+        <p class="icp-n">${d.n ? `Hai aggiunto ${d.n} foto ✅` : 'Dalla galleria o scattane una'}</p>
+      </div>`;
+      root.querySelector('.icp-foto').onclick = () => {
+        const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true });
+        inp.onchange = async () => {
+          const files = [...inp.files].slice(0, 10);
+          for (const [i, f] of files.entries()) {
+            root.querySelector('.icp-n').textContent = `Invio ${i + 1}/${files.length}…`;
+            try { const ft = await preparaFoto(f); api.send({ a: 'foto', ...ft }); } catch (e) {}
+          }
+        };
+        inp.click();
+      };
+    } else if (view === 'fronte') {
+      // prima un velo: si gira solo quando il telefono è già sulla fronte
+      root.innerHTML = `<div class="icp icp-fronte coperto">
+        <div class="icp-velo"><div class="icp-big">🙈</div><h1>Non guardare!</h1>
+          <p>Metti il telefono sulla <b>fronte</b>, con lo schermo verso gli altri, poi <b>tocca</b>: dopo 3 secondi compare la tua immagine.</p>
+          <p class="icp-pic">Toccando di nuovo si copre.</p></div>
+        <div class="icp-quadro">${immagine(d.img, esc)}${d.nome ? `<div class="icp-nome">${esc(d.nome)}</div>` : ''}</div>
+        <div class="icp-conta"></div>
+      </div>`;
+      const box = root.querySelector('.icp-fronte'), conta = root.querySelector('.icp-conta');
+      let t = null;
+      box.onclick = () => {
+        if (!box.classList.contains('coperto')) { box.classList.add('coperto'); return; }
+        if (t) return;
+        let n = 3; conta.textContent = n; box.classList.add('conto'); api.vibrate(40);
+        t = setInterval(() => {
+          n--; api.vibrate(30);
+          if (n > 0) conta.textContent = n;
+          else { clearInterval(t); t = null; box.classList.remove('coperto', 'conto'); api.vibrate([60, 40, 60]); }
+        }, 800);
+      };
+    } else if (view === 'scoperto') {
+      api.vibrate([80, 40, 80, 40, 200]);
+      root.innerHTML = `<div class="icp icp-msg">
+        <p class="icp-ero">${d.tempo ? `✅ Indovinato in ${esc(d.tempo)}!` : 'Ecco chi eri:'}</p>
+        <div class="icp-quadro piccolo">${immagine(d.img, esc)}</div>
+        ${d.nome ? `<h1>${esc(d.nome)}</h1>` : ''}
+      </div>`;
     }
-    if (d.fuori) return;
-    S.giu.has(i) ? S.giu.delete(i) : S.giu.add(i);
-    b.classList.toggle('giu', S.giu.has(i));
-    api.vibrate(12); manda();
-  });
-  const btn = (k, f) => { const b = root.querySelector(`[data-b="${k}"]`); if (b) b.onclick = f; };
-  btn('domanda', () => { S.sheet = true; api.sfx.pop(); ridisegna(); });
-  btn('chiudi', () => { S.sheet = false; ridisegna(); });
-  btn('indovino', () => { S.prova = true; api.sfx.pop(); ridisegna(); });
-  btn('annulla', () => { S.prova = false; ridisegna(); });
-  root.querySelectorAll('.icp-qb').forEach(b => b.onclick = () => { S.sheet = false; api.vibrate(30); api.send({ a: 'chiedi', q: b.dataset.q }); root.querySelector('.icp-sheet')?.remove(); });
-  const mg = root.querySelector('.icp-magia');
-  if (mg) mg.onclick = () => {
-    // abbatte chi non è compatibile con la risposta (e con tutte le mie risposte prima)
-    B.forEach((b, i) => { if (risponde(b.av, mia.q) !== mia.r) S.giu.add(i); });
-    api.vibrate([20, 30, 20]); api.sfx.pop(); manda(); ridisegna();
-  };
-}
+  },
+};
