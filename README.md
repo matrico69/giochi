@@ -119,6 +119,14 @@ A turno ognuno dice **una parola** legata alla parola segreta (spazio o "Avanti"
 - Beccano l'impostore → ultima chance: se indovina la parola a voce **+1** a lui (decide il GM), altrimenti **+1** a tutti gli altri.
 Impostazioni: categorie, 1 o 2 impostori, giri di parole, categoria visibile o no all'impostore. Parole in `giochi/impostore/parole.json` (12 categorie, 360 parole).
 
+## Caciara Party 🎲
+Tabellone stile Wii Party: le pedine sono i vostri personaggi. Ogni giro:
+1. **un minigioco** tutti insieme coi telefoni: 🥇 +3, 🥈 +2, 🥉 +1 passi bonus;
+2. **tutti tirano il dado** scuotendo il telefono (o toccando il dado);
+3. le pedine avanzano; caselle speciali: 🚀 +3, 🐌 −3, 🎲 tira ancora, 🌀 scambio di posto con qualcuno.
+Vince chi arriva per primo al 🏆. Percorso corto (30), medio (40) o lungo (55).
+**Minigiochi**: 🎈 Gonfia il palloncino (tocca a raffica), ⚡ Riflessi (tocca al verde), 🏃 Corsa scatenata (scuoti il telefono), ⏱️ Ferma a 7 secondi, 💣 Patata bollente. Su iPhone, la prima volta, il telefono chiede il permesso per il movimento.
+
 ## Che Meme? 🖼️
 Sulla TV esce un'immagine, sul telefono hai 7 didascalie: manda quella che ci sta meglio.
 - **👨‍⚖️ Un giudice a turno** sceglie la migliore dal suo telefono, oppure **🗳️ votano tutti** (non la propria). La didascalia vincente dà +1. Si vince a 3, 5, 7 punti o senza fine.

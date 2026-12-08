@@ -14,4 +14,5 @@ export default [
   'indovina-chi',
   'buzzer',
   'meme',
+  'party',
 ];
