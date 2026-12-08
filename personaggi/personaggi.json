@@ -458,8 +458,8 @@
    }
   }
  },
- "fusioni": {
-  "0": {
+ "fusioni": [
+  {
    "id": "duello",
    "skin": [
     "marco__pilota",
@@ -470,7 +470,7 @@
    "suono": "motore",
    "anim": "sfreccia"
   },
-  "1": {
+  {
    "id": "papaya",
    "skin": [
     "giulia__norrisfan",
@@ -481,7 +481,7 @@
    "suono": "trombetta",
    "anim": "tifo"
   },
-  "2": {
+  {
    "id": "reali",
    "skin": [
     "marco__ilre",
@@ -492,7 +492,7 @@
    "suono": "fanfara",
    "anim": "regale"
   },
-  "3": {
+  {
    "id": "avengers",
    "skin": [
     "marco__tonystark",
@@ -503,7 +503,7 @@
    "suono": "reattore",
    "anim": "illusione"
   },
-  "4": {
+  {
    "id": "derby",
    "skin": [
     "fabio__banditomillanista",
@@ -514,7 +514,7 @@
    "suono": "stadio",
    "anim": "gol"
   },
-  "5": {
+  {
    "id": "tifo",
    "skin": [
     "gaia__cheerleader",
@@ -525,7 +525,7 @@
    "suono": "pompon",
    "anim": "gol"
   },
-  "6": {
+  {
    "id": "vampiro",
    "skin": [
     "luca__vampirobollito",
@@ -536,7 +536,7 @@
    "suono": "mistero",
    "anim": "indaga"
   },
-  "7": {
+  {
    "id": "grigliata",
    "skin": [
     "marco__cuoco",
@@ -547,7 +547,7 @@
    "suono": "sfrigola",
    "anim": "sciolto"
   },
-  "8": {
+  {
    "id": "mister-bomber",
    "skin": [
     "antoniomispiego__manduriacalcio",
@@ -558,7 +558,7 @@
    "suono": "fischio",
    "anim": "gol"
   },
-  "9": {
+  {
    "id": "attacco",
    "skin": [
     "marco__manduriacalcio",
@@ -569,7 +569,7 @@
    "suono": "stadio",
    "anim": "gol"
   },
-  "10": {
+  {
    "id": "spogliatoio",
    "skin": [
     "antoniomispiego__manduriacalcio",
@@ -580,7 +580,7 @@
    "suono": "curva",
    "anim": "tifo"
   },
-  "11": {
+  {
    "id": "tuono-ferro",
    "skin": [
     "luca__thor",
@@ -591,7 +591,7 @@
    "suono": "tuono",
    "anim": "esplodi"
   },
-  "12": {
+  {
    "id": "civil-war",
    "skin": [
     "chiara__bucky",
@@ -602,7 +602,7 @@
    "suono": "metallo",
    "anim": "ninja"
   },
-  "13": {
+  {
    "id": "fratelli",
    "skin": [
     "luca__thor",
@@ -613,6 +613,6 @@
    "suono": "tuono",
    "anim": "illusione"
   }
- },
+ ],
  "emote": {}
 }

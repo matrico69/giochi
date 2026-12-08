@@ -109,7 +109,7 @@ addEventListener('pointerdown', () => audio.unlock(), { once: true });
 
 let regol = {};
 try { regol = await (await fetch('personaggi/regolazioni.json', { cache: 'no-store' })).json(); } catch (e) {}
-let fusioni = (regol._fusioni || PG.fusioni || []).map(f => ({ ...f, skin: [...f.skin] }));
+let fusioni = Object.values(regol._fusioni || PG.fusioni || {}).map(f => ({ ...f, skin: [...f.skin] }));
 await caricaSuoniCustom();
 
 const skins = [];

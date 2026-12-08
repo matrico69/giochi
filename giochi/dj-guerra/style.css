@@ -1,0 +1,88 @@
+/* ============ DJ GUERRA 🎧 — TV (.dj-) ============ */
+.dj { position: absolute; inset: 0 0 110px; display: flex; align-items: center; justify-content: center; color: #fff; }
+.dj > div { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; animation: fade-in .3s both; }
+.dj-title { font-size: 96px; margin: 0; }
+.dj-sub { font-size: 26px; opacity: .85; margin: 0; max-width: 1150px; line-height: 1.35; }
+.dj-row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.dj-box { background: rgba(255,255,255,.08); border-radius: 26px; padding: 14px 20px; }
+.dj-box h3 { margin: 0 0 10px; font-size: 22px; opacity: .8; }
+.dj-seg { display: flex; gap: 8px; }
+.dj-seg button { padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font: 800 22px var(--font-body); }
+.dj-seg button.on { background: var(--giallo); color: var(--ink); box-shadow: 0 4px 0 #C8891C; }
+.dj-warn { color: #FFB3BC; font-size: 22px; font-weight: 800; margin: 0; }
+.dj-giro { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.dj-cat { display: flex; align-items: center; gap: 28px; max-width: 1350px; padding: 26px 44px; border-radius: 40px; background: var(--card); color: var(--ink); box-shadow: 0 10px 0 rgba(0,0,0,.18); animation: pop-in .5s cubic-bezier(.2,1.5,.4,1) both; }
+.dj-cat span { font-size: 110px; line-height: 1; }
+.dj-cat h1 { margin: 0; font-size: 58px; line-height: 1.1; text-align: left; }
+.dj-catmini { padding: 8px 22px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 24px; font-weight: 800; max-width: 1300px; }
+.dj-tempo { width: 900px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+.dj-tempo i { display: block; height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #7FD3E8, #B98BFF); transition: width .25s linear; }
+.dj-hint { margin: 0; font-size: 24px; opacity: .85; }
+.dj-hint b { font-family: var(--font-title); font-size: 1.2em; }
+.dj-chi { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.dj-p { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 14px; border-radius: 24px; background: rgba(255,255,255,.07); min-width: 120px; transition: background .3s, transform .3s; }
+.dj-p b { font-size: 20px; }
+.dj-p span { font-size: 17px; opacity: .75; font-weight: 700; }
+.dj-p.ok { background: rgba(94,214,168,.28); transform: translateY(-4px); }
+.dj-p.ok span { opacity: 1; }
+.dj-chi.piccolo .dj-p { min-width: 0; padding: 6px 8px; }
+/* disco */
+.dj-disco { width: 300px; height: 300px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: radial-gradient(circle, #222 0 9%, transparent 9.5%), var(--img, none) center/cover, repeating-radial-gradient(circle, #1b1b22 0 3px, #2a2a33 3px 5px);
+  box-shadow: 0 0 0 14px #111, 0 18px 40px rgba(0,0,0,.5); }
+.dj-disco span { font-size: 90px; }
+.dj-disco.grande { width: 190px; height: 190px; box-shadow: 0 0 0 10px #111, 0 12px 30px rgba(0,0,0,.4); animation: dj-gira 6s linear infinite; }
+.dj-disco.grande span { font-size: 80px; }
+.dj-disco.gira { animation: dj-gira 4s linear infinite; }
+@keyframes dj-gira { to { transform: rotate(360deg); } }
+.dj-piatto { position: relative; display: flex; align-items: center; gap: 40px; }
+.dj-eq { display: flex; align-items: flex-end; gap: 6px; height: 160px; }
+.dj-eq i { width: 14px; border-radius: 7px; background: linear-gradient(#FF8FB8, #7FD3E8); animation: dj-eq .9s ease-in-out infinite alternate; }
+.dj-eq i:nth-child(odd) { animation-duration: .7s; } .dj-eq i:nth-child(3n) { animation-duration: 1.1s; } .dj-eq i:nth-child(4n) { animation-delay: -.4s; }
+@keyframes dj-eq { from { height: 15%; } to { height: 100%; } }
+.dj-titolo { margin: 6px 0 0; font-size: 54px; max-width: 1300px; line-height: 1.1; }
+.dj-artista { margin: 0; font-size: 30px; opacity: .8; }
+.dj-play-blocco { padding: 10px 22px; border-radius: 999px; background: var(--corallo); font-weight: 900; font-size: 22px; }
+/* voto e risultati */
+.dj-vota h1, .dj-rivela h1 { margin: 0; font-size: 52px; }
+.dj-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; width: 1400px; }
+.dj-br { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 22px; background: rgba(255,255,255,.1); text-align: left; }
+.dj-br b { display: block; font-size: 24px; } .dj-br span { font-size: 19px; opacity: .75; }
+.dj-cover { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 14px; background: #2a2a33 center/cover; display: grid; place-items: center; font-size: 36px; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.dj-classifica { display: flex; flex-direction: column; gap: 10px; width: 1300px; }
+.dj-rr { display: flex; align-items: center; gap: 18px; padding: 10px 22px 10px 12px; border-radius: 28px; background: rgba(255,255,255,.08); animation: slide-up .45s both; }
+.dj-rr.top { background: rgba(255,210,92,.25); box-shadow: 0 0 0 3px var(--giallo) inset; }
+.dj-info { flex: 1; text-align: left; } .dj-info b { display: block; font-size: 26px; } .dj-info span { font-size: 19px; opacity: .75; }
+.dj-chi-e { display: flex; flex-direction: column; align-items: center; } .dj-chi-e small { font-weight: 900; font-size: 16px; }
+.dj-votanti { display: flex; gap: 2px; min-width: 120px; flex-wrap: wrap; }
+.dj-pt { min-width: 70px; font: 700 40px var(--font-title); text-align: right; }
+.dj-vuoto span { font-size: 120px; }
+
+/* ============ telefono (.djp-) ============ */
+.djp { height: 100%; display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; animation: fade-in .25s both; }
+.djp-cat { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #EADBC6; color: var(--ink); }
+.djp-cat span { font-size: 34px; } .djp-cat b { flex: 1; font-size: .98em; line-height: 1.2; }
+.djp-tm { font-style: normal; font: 700 1.3em var(--font-title); color: var(--lilla, #9B6BFF); }
+.djp-form { display: flex; gap: 8px; }
+.djp-form input { flex: 1; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 3px solid #EADBC6; font: 700 1em var(--font-body); background: #fff; color: var(--ink); }
+.djp-form .btn { padding: 0 18px; }
+.djp-mia { padding: 8px 14px; border-radius: 16px; background: #DDF7EA; color: #1F7A52; font-weight: 700; }
+.djp-mia small { display: block; font-weight: 600; opacity: .8; }
+.djp-lista { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; }
+.djp-vuoto { text-align: center; color: var(--ink-soft); margin-top: 20px; }
+.djp-r { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 #EADBC6; }
+.djp-r.mia { background: #DDF7EA; }
+.djp-play { flex: 0 0 56px; height: 56px; border-radius: 12px; background: #333 center/cover; display: grid; place-items: center; }
+.djp-play span { width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; display: grid; place-items: center; }
+.djp-r.suona .djp-play span { background: var(--corallo); }
+.djp-r.suona .djp-play span::before { content: '❚❚'; } .djp-r.suona .djp-play span { font-size: 0; } .djp-r.suona .djp-play span::before { font-size: 11px; }
+.djp-ti { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; color: var(--ink); }
+.djp-ti b, .djp-ti small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.djp-ti small { color: var(--ink-soft); }
+.djp-manda { flex: 0 0 auto; }
+.djp-h { margin: 6px 0; text-align: center; font-size: 1.6em; }
+.djp-v { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 #EADBC6; border: 3px solid transparent; }
+.djp-v.sel { border-color: var(--menta, #5ED6A8); background: #DDF7EA; }
+.djp-v.mia { opacity: .55; }
+.djp-cov { flex: 0 0 58px; height: 58px; border-radius: 12px; background: #333 center/cover; }
+.djp-nota { text-align: center; color: var(--ink-soft); min-height: 1.4em; margin: 0; }

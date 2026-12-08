@@ -15,4 +15,5 @@ export default [
   'buzzer',
   'meme',
   'party',
+  'dj-guerra',
 ];

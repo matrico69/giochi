@@ -134,6 +134,7 @@ def main():
     busto = regol.get('_busto', BUSTO)
     # emote fusione tra due skin (si scelgono con studio.html)
     fusioni = regol.get('_fusioni', [])
+    if isinstance(fusioni, dict): fusioni = list(fusioni.values())   # (busto.html vecchio la scriveva come oggetto)
     emote = regol.get('_emote', {})   # nomi/emoji delle emote di tutti (studio.html)
     json.dump({'tela': TELA, 'busto': busto, 'personaggi': pers, 'fusioni': fusioni, 'emote': emote}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(files)} immagini, {len(pers)} personaggi')

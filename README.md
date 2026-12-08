@@ -141,6 +141,12 @@ Vince chi arriva per primo al 🏆. Percorso corto (30), medio (40) o lungo (55)
 
 Su iPhone, la prima volta, il telefono chiede il permesso per il movimento.
 
+## DJ Guerra 🎧
+La TV lancia una categoria strana ("la canzone perfetta per entrare al rallentatore in una stanza", "una canzone che ti vergogni di sapere a memoria"…).
+- Ognuno **cerca una canzone sul telefono** (ricerca iTunes/Deezer, con 30 secondi di anteprima, senza account) e la manda di nascosto.
+- La TV fa sentire tutte le anteprime **senza dire di chi sono**, poi si vota dal telefono (non la propria): **ogni voto = 1 punto** a chi l'ha scelta.
+- Impostazioni: 3/5/8 round, 60/90/120 s per cercare, 15/20/30 s di ascolto per brano. Le categorie sono in `giochi/dj-guerra/categorie.json`: aggiungine quante vuoi.
+
 ## Che Meme? 🖼️
 Sulla TV esce un'immagine, sul telefono hai 7 didascalie: manda quella che ci sta meglio.
 - **👨‍⚖️ Un giudice a turno** sceglie la migliore dal suo telefono, oppure **🗳️ votano tutti** (non la propria). La didascalia vincente dà +1. Si vince a 3, 5, 7 punti o senza fine.

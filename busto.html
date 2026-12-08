@@ -159,7 +159,7 @@
 
     function scrivi() {
       const r = { _busto: { x: base.x, y: base.y, r: base.r } };
-      for (const [k, v] of Object.entries(regol)) if (k !== '_busto') r[k] = { ...v };
+      for (const [k, v] of Object.entries(regol)) if (k !== '_busto') r[k] = Array.isArray(v) ? v.map(x => ({ ...x })) : (v && typeof v === 'object' ? { ...v } : v);
       for (const s of skins) {
         const cur = { ...(r[s.key] || {}) };
         if (s.suo) cur.faccia = [s.suo.x, s.suo.y, s.suo.r]; else delete cur.faccia;

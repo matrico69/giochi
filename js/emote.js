@@ -109,7 +109,7 @@ export function specialeDi(av = {}) {
 //  { id, skin: ['marco__pilota', 'giulia__norrisfan'], nome, emoji, suono, anim }
 // ------------------------------------------------------------
 export const chiaveSkin = av => av?.pg ? `${av.pg}__${av.skin}` : null;
-export const FUSIONI = () => (PG.fusioni || []).filter(f => f?.id && Array.isArray(f.skin) && f.skin.length === 2);
+export const FUSIONI = () => Object.values(PG.fusioni || {}).filter(f => f?.id && Array.isArray(f.skin) && f.skin.length === 2);
 export const trovaFusione = id => FUSIONI().find(f => f.id === id);
 // le fusioni che il giocatore p può fare adesso con gli altri
 export function fusioniPer(p, tutti) {
