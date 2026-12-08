@@ -148,5 +148,87 @@
    290,
    245
   ]
+ },
+ "antoniomispiego__absolutemispiego": {
+  "skin": "Absolute Mi Spiego",
+  "speciale": "absolute"
+ },
+ "chiara__piastrifan": {
+  "skin": "Piastri Fan",
+  "speciale": "piastri"
+ },
+ "fabio": {
+  "nome": "Fabio"
+ },
+ "fabio__base": {
+  "skin": "Base",
+  "speciale": "pollice"
+ },
+ "fabio__banditomillanista": {
+  "skin": "Bandito Milanista",
+  "speciale": "curva"
+ },
+ "gaia": {
+  "nome": "Gaia"
+ },
+ "gaia__base": {
+  "skin": "Base",
+  "speciale": "selfie"
+ },
+ "gaia__cheerleader": {
+  "skin": "Cheerleader",
+  "speciale": "pompon"
+ },
+ "gaia__prom": {
+  "skin": "Prom",
+  "speciale": "ballo"
+ },
+ "gaia__sherlock": {
+  "skin": "Sherlock",
+  "speciale": "elementare"
+ },
+ "luca": {
+  "nome": "Luca"
+ },
+ "luca__base": {
+  "skin": "Base",
+  "speciale": {
+   "base": "bro",
+   "nome": "Ci sta",
+   "emoji": "🤙",
+   "anim": "gesto"
+  }
+ },
+ "luca__bollito": {
+  "skin": "Bollito",
+  "speciale": "bollito"
+ },
+ "luca__bordello": {
+  "skin": "Bordello",
+  "speciale": "bordello"
+ },
+ "luca__bossetti": {
+  "skin": "Bossetti",
+  "speciale": "coccole"
+ },
+ "luca__performativo": {
+  "skin": "Performativo",
+  "speciale": "matcha"
+ },
+ "luca__vampirobollito": {
+  "skin": "Vampiro Bollito",
+  "speciale": "morso"
+ },
+ "marco__cuoco": {
+  "skin": "Cuoco",
+  "speciale": "grigliata"
+ },
+ "marco__maranza": {
+  "skin": "Maranza",
+  "speciale": "bro"
+ },
+ "marco__peperoncino": {
+  "skin": "Peperoncino",
+  "speciale": "piccante"
  }
 }

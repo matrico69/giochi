@@ -58,9 +58,25 @@ export const SPECIALI = {
   ace:      { nome: 'Ace!', emoji: '🎾', suono: 'pallina', anim: 'servizio' },
   reggae:   { nome: 'Good vibes', emoji: '🎸', suono: 'reggae', anim: 'reggae' },
   gol:      { nome: 'Gol!', emoji: '⚽', suono: 'stadio', anim: 'gol' },
+  absolute: { nome: 'Abbronzatura', emoji: '😎', suono: 'estate', anim: 'gloria' },
+  piastri:  { nome: 'Forza Oscar!', emoji: '🦘', suono: 'trombetta', anim: 'tifo' },
+  pollice:  { nome: 'Tutto a posto', emoji: '👍', suono: 'pollice', anim: 'gesto' },
+  curva:    { nome: 'Forza Milan!', emoji: '🔴', suono: 'curva', anim: 'tifo' },
+  selfie:   { nome: 'Selfie', emoji: '🤳', suono: 'selfie', anim: 'scatto' },
+  pompon:   { nome: 'Go team!', emoji: '📣', suono: 'pompon', anim: 'gol' },
+  ballo:    { nome: 'Reginetta del ballo', emoji: '💃', suono: 'valzer', anim: 'regale' },
+  elementare:{ nome: 'Elementare!', emoji: '🔍', suono: 'mistero', anim: 'indaga' },
+  bollito:  { nome: 'Bollito', emoji: '🥵', suono: 'vapore', anim: 'sciolto' },
+  bordello: { nome: 'Che bordello!', emoji: '🤪', suono: 'pazzo', anim: 'matto' },
+  coccole:  { nome: 'Coccole', emoji: '🐾', suono: 'miao', anim: 'bacio' },
+  matcha:   { nome: 'Matcha latte', emoji: '🍵', suono: 'lofi', anim: 'reggae' },
+  morso:    { nome: 'Morso', emoji: '🧛', suono: 'morso', anim: 'pipistrello' },
+  grigliata:{ nome: 'Grigliata', emoji: '🔥', suono: 'sfrigola', anim: 'gesto' },
+  bro:      { nome: 'Bro', emoji: '🕶️', suono: 'bassi', anim: 'molleggio' },
+  piccante: { nome: 'Piccante!', emoji: '🌶️', suono: 'fuoco', anim: 'piccante' },
 };
-export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore', 'spiego', 'megafono', 'bacio', 'pallina', 'reggae', 'stadio'];
-export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo', 'illusione', 'tifo', 'regale', 'sfreccia', 'reattore', 'gesto', 'urlo', 'bacio', 'servizio', 'reggae', 'gol'];
+export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore', 'spiego', 'megafono', 'bacio', 'pallina', 'reggae', 'stadio', 'estate', 'pollice', 'curva', 'selfie', 'pompon', 'valzer', 'mistero', 'vapore', 'pazzo', 'miao', 'lofi', 'morso', 'sfrigola', 'bassi', 'fuoco'];
+export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo', 'illusione', 'tifo', 'regale', 'sfreccia', 'reattore', 'gesto', 'urlo', 'bacio', 'servizio', 'reggae', 'gol', 'scatto', 'indaga', 'sciolto', 'matto', 'pipistrello', 'molleggio', 'piccante'];
 
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 

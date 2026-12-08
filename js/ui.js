@@ -166,6 +166,36 @@ const SUONI_SPECIALI = {
   reggae: () => { [0, .4, .8, 1.2].forEach((w, i) => { tone(82, { dur: .3, type: 'sine', vol: .25, when: w }); [392, 494, 587].forEach(f => tone(f * (i % 2 ? 1.122 : 1), { dur: .08, type: 'square', vol: .03, when: w + .2 })); }); },
   // fischio dell'arbitro + boato dello stadio
   stadio: () => { [0, .18].forEach(w => vibrato(2800, { dur: .14, vol: .07, when: w })); noise({ dur: 1.6, vol: .22, when: .35, freq: 800, q: .4 }); noise({ dur: 1.4, vol: .08, when: .45, freq: 2500, q: .6 }); },
+  // steel drum estivo
+  estate: () => { [784, 988, 1175, 988, 1319].forEach((f, i) => { tone(f, { dur: .25, type: 'sine', vol: .12, when: i * .13 }); tone(f * 2.01, { dur: .15, type: 'sine', vol: .04, when: i * .13 }); }); },
+  // ding positivo
+  pollice: () => { tone(988, { dur: .4, type: 'sine', vol: .16 }); tone(1319, { dur: .6, type: 'sine', vol: .14, when: .12 }); },
+  // curva: tamburi + coro "oh oh"
+  curva: () => { [0, .3, .45, .75, .9].forEach(w => noise({ dur: .08, vol: .3, when: w, freq: 150, q: .8 })); [0, .45, .9].forEach(w => { tone(220, { dur: .3, type: 'sawtooth', vol: .05, when: w + .05 }); tone(277, { dur: .3, type: 'sawtooth', vol: .04, when: w + .05 }); }); noise({ dur: 1.3, vol: .08, when: .1, freq: 900, q: .4 }); },
+  // scatto fotografico
+  selfie: () => { noise({ dur: .04, vol: .35, freq: 3000, q: 1 }); noise({ dur: .05, vol: .25, when: .09, freq: 2000, q: 1 }); tone(1760, { dur: .1, type: 'sine', vol: .05, when: .2 }); },
+  // battiti di mani a ritmo + "hey"
+  pompon: () => { [0, .15, .3, .6, .75, .9].forEach(w => noise({ dur: .05, vol: .3, when: w, freq: 2500, q: 1.2 })); vibrato(523, { dur: .3, vol: .1, when: 1.1, slide: 1.3 }); },
+  // valzer di campanelli (3/4)
+  valzer: () => { [[523, 0], [659, .25], [784, .5], [587, .8], [698, 1.05], [880, 1.3]].forEach(([f, w], i) => tone(f, { dur: .35, type: 'sine', vol: i % 3 ? .07 : .13, when: w })); },
+  // tema da detective che scende
+  mistero: () => { [440, 415, 392, 370].forEach((f, i) => tone(f, { dur: .3, type: 'triangle', vol: .12, when: i * .22 })); tone(587, { dur: .6, type: 'sine', vol: .08, when: .95 }); },
+  // vapore che esce + sospiro
+  vapore: () => { noise({ dur: 1, vol: .16, freq: 5000, q: .5 }); vibrato(300, { dur: .7, slide: .5, vol: .1, when: .4 }); },
+  // fischietto pazzo su e giù
+  pazzo: () => { tone(400, { dur: .25, type: 'sine', vol: .13, slide: 3 }); tone(1200, { dur: .25, type: 'sine', vol: .13, when: .25, slide: .33 }); tone(400, { dur: .3, type: 'sine', vol: .13, when: .5, slide: 2.5 }); noise({ dur: .08, vol: .2, when: .85, freq: 800, q: 2 }); },
+  // miao + bau
+  miao: () => { vibrato(700, { dur: .5, slide: .7, vol: .12 }); tone(260, { dur: .1, type: 'square', vol: .1, when: .7 }); tone(240, { dur: .12, type: 'square', vol: .1, when: .85 }); },
+  // accordo lo-fi morbido
+  lofi: () => { [[262, 330, 392, 494], [220, 277, 330, 415]].forEach((ch, j) => ch.forEach(f => tone(f, { dur: .7, type: 'triangle', vol: .05, when: j * .6 }))); noise({ dur: 1.2, vol: .03, freq: 4000, q: .3 }); },
+  // organo da vampiro, minore
+  morso: () => { [[220, 262, 330], [208, 247, 311]].forEach((ch, j) => ch.forEach(f => { tone(f, { dur: .6, type: 'sawtooth', vol: .04, when: j * .55 }); tone(f / 2, { dur: .6, type: 'sine', vol: .06, when: j * .55 }); })); },
+  // carne che sfrigola
+  sfrigola: () => { for (let i = 0; i < 8; i++) noise({ dur: .12, vol: .1 + Math.random() * .08, when: i * .12 + Math.random() * .05, freq: 6000, q: .7 }); },
+  // bass drop
+  bassi: () => { tone(110, { dur: .7, type: 'sine', vol: .3, slide: .4 }); tone(55, { dur: .5, type: 'sine', vol: .3, when: .5 }); noise({ dur: .05, vol: .25, when: .5, freq: 100, q: 1 }); },
+  // fiammata
+  fuoco: () => { noise({ dur: .9, vol: .2, freq: 400, q: .5, slide: 4 }); tone(150, { dur: .5, type: 'sawtooth', vol: .06, slide: 2 }); for (let i = 0; i < 5; i++) noise({ dur: .03, vol: .15, when: .3 + i * .12, freq: 3000, q: 2 }); },
   mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
 };
 export const sfx = {

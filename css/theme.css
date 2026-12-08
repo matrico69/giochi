@@ -310,6 +310,20 @@ input { font: inherit; }
 .avatar.em-sp-servizio .av-body { animation: sp-a-servizio 1.1s cubic-bezier(.5,0,.3,1) infinite; transform-origin: 50% 100%; }
 .avatar.em-sp-reggae .av-body   { animation: sp-a-reggae .8s ease-in-out infinite; transform-origin: 50% 100%; }
 .avatar.em-sp-gol .av-body      { animation: sp-a-gol 1.1s cubic-bezier(.4,0,.3,1) infinite; }
+.avatar.em-sp-scatto .av-body      { animation: sp-a-scatto 1s ease-out infinite; }
+.avatar.em-sp-indaga .av-body      { animation: sp-a-indaga 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.avatar.em-sp-sciolto .av-body     { animation: sp-a-sciolto 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.avatar.em-sp-matto .av-body       { animation: sp-a-matto .7s ease-in-out infinite; transform-origin: 50% 90%; }
+.avatar.em-sp-pipistrello .av-body { animation: sp-a-pipistrello 1.4s ease-in-out infinite; }
+.avatar.em-sp-molleggio .av-body   { animation: sp-a-molleggio .55s ease-in-out infinite; transform-origin: 50% 100%; }
+.avatar.em-sp-piccante .av-body    { animation: sp-a-piccante .9s ease-in-out infinite; }
+@keyframes sp-a-scatto { 0%,100% { filter: brightness(1); } 8% { filter: brightness(2.2) saturate(.4); } 25% { filter: brightness(1); transform: rotate(-3deg); } 60% { transform: rotate(2deg); } }
+@keyframes sp-a-indaga { 0%,100% { transform: rotate(0) translateX(0); } 30% { transform: rotate(-6deg) translateX(-4%); } 70% { transform: rotate(6deg) translateX(4%); } }
+@keyframes sp-a-sciolto { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.08,.86); filter: saturate(1.3) hue-rotate(-8deg); } }
+@keyframes sp-a-matto { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-9deg) scale(1.03); } 75% { transform: rotate(9deg) scale(.98); } }
+@keyframes sp-a-pipistrello { 0%,100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(140,0,40,0)); } 50% { transform: translateY(-10%); filter: drop-shadow(0 0 12px rgba(160,20,60,.8)); } }
+@keyframes sp-a-molleggio { 0%,100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(2%) scale(1.03,.96); } }
+@keyframes sp-a-piccante { 0%,100% { transform: none; filter: none; } 20%,40%,60% { transform: translateX(-2%) rotate(-2deg); } 30%,50% { transform: translateX(2%) rotate(2deg); } 45% { filter: drop-shadow(0 0 16px rgba(255,60,20,.9)) saturate(1.4); } }
 @keyframes sp-a-gesto { 0%,100% { transform: rotate(0) scale(1); } 30% { transform: rotate(-3deg) scale(1.02); } 60% { transform: rotate(2deg) scale(.99); } }
 @keyframes sp-a-urlo { 0% { transform: scale(1); } 10%,30%,50% { transform: scale(1.08) translateX(-2%); } 20%,40%,60% { transform: scale(1.1) translateX(2%); } 80%,100% { transform: scale(1); } }
 @keyframes sp-a-bacio { 0%,100% { transform: rotate(0); } 35% { transform: rotate(-6deg) translateY(-2%); } 55% { transform: rotate(-6deg) translateY(-2%) scale(1.03); filter: drop-shadow(0 0 8px rgba(255,120,170,.8)); } }
