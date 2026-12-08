@@ -122,9 +122,9 @@
   "skin": "Base",
   "speciale": "bacio",
   "faccia": [
-   502,
-   295,
-   245
+   506,
+   340,
+   235
   ]
  },
  "chiara__tennis": {
@@ -620,7 +620,12 @@
    "base": "cuori",
    "nome": "Ciao bella!",
    "emoji": "👋"
-  }
+  },
+  "faccia": [
+   496,
+   320,
+   230
+  ]
  },
  "anna__dramione": {
   "skin": "Dramione",
@@ -628,7 +633,12 @@
    "base": "magia",
    "nome": "Expelliarmus!",
    "emoji": "🪄"
-  }
+  },
+  "faccia": [
+   496,
+   320,
+   230
+  ]
  },
  "anna__hihihihihi": {
   "skin": "Hihihihihi",
@@ -636,7 +646,12 @@
    "base": "cowboy",
    "nome": "Hihihihihi!",
    "emoji": "🏇"
-  }
+  },
+  "faccia": [
+   496,
+   320,
+   230
+  ]
  },
  "anna__shalom": {
   "skin": "Shalom",
@@ -644,7 +659,12 @@
    "base": "regina",
    "nome": "Shalom!",
    "emoji": "🕊️"
-  }
+  },
+  "faccia": [
+   496,
+   320,
+   230
+  ]
  },
  "anna__tennents": {
   "skin": "Tennent's",
@@ -652,7 +672,12 @@
    "base": "pollice",
    "nome": "Cin cin!",
    "emoji": "🍺"
-  }
+  },
+  "faccia": [
+   496,
+   320,
+   230
+  ]
  },
  "chiara__alternative": {
   "skin": "Alternative",
@@ -660,7 +685,12 @@
    "base": "slay",
    "nome": "Alternative",
    "emoji": "🖤"
-  }
+  },
+  "faccia": [
+   506,
+   295,
+   245
+  ]
  },
  "chiara__spidey": {
   "skin": "Spidey",
@@ -668,7 +698,12 @@
    "base": "selfie",
    "nome": "I survived NYC",
    "emoji": "🗽"
-  }
+  },
+  "faccia": [
+   506,
+   340,
+   245
+  ]
  },
  "fabio__forzaasa": {
   "skin": "Forza ASA",
@@ -676,14 +711,24 @@
    "base": "gol",
    "nome": "Tripla!",
    "emoji": "🏀"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "franci__base": {
   "speciale": {
    "base": "piccante",
    "nome": "Leopardata",
    "emoji": "🐆"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "franci__ginnasta": {
   "skin": "Ginnasta",
@@ -691,7 +736,12 @@
    "base": "ballo",
    "nome": "Salto mortale",
    "emoji": "🤸"
-  }
+  },
+  "faccia": [
+   460,
+   255,
+   245
+  ]
  },
  "franci__sainzfan": {
   "skin": "Sainz Fan",
@@ -699,7 +749,12 @@
    "base": "vroom",
    "nome": "Smooth operator",
    "emoji": "🏎️"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "franci__spidey": {
   "skin": "Spidey",
@@ -707,7 +762,12 @@
    "base": "selfie",
    "nome": "I survived NYC",
    "emoji": "🗽"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "fuma__base": {
   "speciale": {
@@ -730,7 +790,12 @@
    "base": "magia",
    "nome": "Magia del caos",
    "emoji": "🔮"
-  }
+  },
+  "faccia": [
+   502,
+   285,
+   245
+  ]
  },
  "ottini__base": {
   "speciale": {
@@ -741,7 +806,12 @@
  },
  "ottini__batman": {
   "skin": "Batman",
-  "speciale": "batman"
+  "speciale": "batman",
+  "faccia": [
+   492,
+   275,
+   245
+  ]
  },
  "ottini__bdsm": {
   "speciale": {
@@ -756,7 +826,12 @@
    "base": "spiego",
    "nome": "Giacca e cravatta",
    "emoji": "👔"
-  }
+  },
+  "faccia": [
+   524,
+   275,
+   245
+  ]
  },
  "ottini__vannacci": {
   "skin": "Vannacci",
