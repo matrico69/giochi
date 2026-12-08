@@ -12,6 +12,11 @@
     "absolutemispiego": {
      "nome": "Absolute Mi Spiego",
      "img": "personaggi/antoniomispiego/absolutemispiego.webp",
+     "faccia": [
+      504,
+      295,
+      240
+     ],
      "speciale": "absolute"
     },
     "base": {
@@ -52,6 +57,11 @@
     "piastrifan": {
      "nome": "Piastri Fan",
      "img": "personaggi/chiara/piastrifan.webp",
+     "faccia": [
+      506,
+      285,
+      245
+     ],
      "speciale": "piastri"
     },
     "tennis": {
@@ -72,11 +82,21 @@
     "banditomillanista": {
      "nome": "Bandito Milanista",
      "img": "personaggi/fabio/banditomillanista.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": "curva"
     },
     "base": {
      "nome": "Base",
      "img": "personaggi/fabio/base.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": "pollice"
     }
    }
@@ -87,21 +107,41 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/gaia/base.webp",
+     "faccia": [
+      502,
+      280,
+      245
+     ],
      "speciale": "selfie"
     },
     "cheerleader": {
      "nome": "Cheerleader",
      "img": "personaggi/gaia/cheerleader.webp",
+     "faccia": [
+      502,
+      280,
+      245
+     ],
      "speciale": "pompon"
     },
     "prom": {
      "nome": "Prom",
      "img": "personaggi/gaia/prom.webp",
+     "faccia": [
+      502,
+      285,
+      245
+     ],
      "speciale": "ballo"
     },
     "sherlock": {
      "nome": "Sherlock",
      "img": "personaggi/gaia/sherlock.webp",
+     "faccia": [
+      560,
+      270,
+      245
+     ],
      "speciale": "elementare"
     }
    }
@@ -187,6 +227,11 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/luca/base.webp",
+     "faccia": [
+      506,
+      275,
+      240
+     ],
      "speciale": {
       "base": "bro",
       "nome": "Ci sta",
@@ -197,26 +242,51 @@
     "bollito": {
      "nome": "Bollito",
      "img": "personaggi/luca/bollito.webp",
+     "faccia": [
+      506,
+      275,
+      240
+     ],
      "speciale": "bollito"
     },
     "bordello": {
      "nome": "Bordello",
      "img": "personaggi/luca/bordello.webp",
+     "faccia": [
+      506,
+      275,
+      240
+     ],
      "speciale": "bordello"
     },
     "bossetti": {
      "nome": "Bossetti",
      "img": "personaggi/luca/bossetti.webp",
+     "faccia": [
+      506,
+      275,
+      240
+     ],
      "speciale": "coccole"
     },
     "performativo": {
      "nome": "Performativo",
      "img": "personaggi/luca/performativo.webp",
+     "faccia": [
+      532,
+      275,
+      240
+     ],
      "speciale": "matcha"
     },
     "vampirobollito": {
      "nome": "Vampiro Bollito",
      "img": "personaggi/luca/vampirobollito.webp",
+     "faccia": [
+      508,
+      280,
+      240
+     ],
      "speciale": "morso"
     }
    }
@@ -237,6 +307,11 @@
     "cuoco": {
      "nome": "Cuoco",
      "img": "personaggi/marco/cuoco.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": "grigliata"
     },
     "ilre": {
@@ -255,11 +330,21 @@
     "maranza": {
      "nome": "Maranza",
      "img": "personaggi/marco/maranza.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": "bro"
     },
     "peperoncino": {
      "nome": "Peperoncino",
      "img": "personaggi/marco/peperoncino.webp",
+     "faccia": [
+      512,
+      275,
+      245
+     ],
      "speciale": "piccante"
     },
     "pilota": {
