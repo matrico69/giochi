@@ -185,7 +185,6 @@ $('#em-grid').innerHTML = EMOTE.map(e => `<button class="em-b" data-id="${e.id}"
 $$('#em-grid .em-b').forEach(b => b.onclick = () => {
   b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
   mandaEmote(b.dataset.id);
-  setTimeout(() => $('#em-tray').classList.add('hidden'), 250);
 });
 // la speciale dipende dalla skin che hai scelto
 function disegnaSpeciale() {
@@ -195,9 +194,9 @@ function disegnaSpeciale() {
 $('#em-sp').onclick = () => {
   const b = $('#em-sp'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
   mandaEmote('speciale');
-  setTimeout(() => $('#em-tray').classList.add('hidden'), 300);
 };
 $('#b-em').onclick = () => { sfx.pop(); disegnaSpeciale(); $('#em-tray').classList.toggle('hidden'); };
+$('#em-x').onclick = () => $('#em-tray').classList.add('hidden');
 $('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').classList.add('hidden'); };
 
 // ------------------------------------------------------------
