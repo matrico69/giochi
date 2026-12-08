@@ -1,0 +1,68 @@
+/* ============ Buzzer: TV ============ */
+.bz { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 18px 40px 10px; gap: 10px; }
+.bz-top { display: flex; gap: 10px; }
+.bz-chip { padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 20px; font-weight: 800; }
+.bz-chip.on { background: color-mix(in srgb, var(--menta) 35%, transparent); }
+.bz-chip.off { background: color-mix(in srgb, var(--corallo) 35%, transparent); }
+.bz-centro { position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.bz-tasti { margin: 0; font-size: 15px; opacity: .45; }
+
+.bz-attesa { text-align: center; animation: pop-in .4s cubic-bezier(.2,1.4,.4,1) both; }
+.bz-attesa h1 { font-size: 90px; margin: 0; }
+.bz-attesa p { font-size: 28px; opacity: .75; margin: 6px 0 0; }
+.bz-campana { font-size: 150px; line-height: 1; display: inline-block; }
+.bz-attesa.aperto .bz-campana { animation: bz-suona 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+.bz-attesa.aperto h1 { color: var(--menta); }
+.bz-attesa.chiuso { opacity: .75; }
+@keyframes bz-suona { 0%,60%,100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-12deg); } 30% { transform: rotate(8deg); } 40% { transform: rotate(-5deg); } }
+
+.bz-primo { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bz-primo h1 { font-size: 110px; margin: 6px 0 0; color: #fff; text-shadow: 0 6px 0 color-mix(in srgb, var(--c) 70%, #000); position: relative; }
+.bz-primo p { font-size: 32px; margin: 0; opacity: .85; position: relative; }
+.bz-primo .bust, .bz-primo > svg, .bz-primo > div:not(.bz-raggi) { position: relative; }
+.bz-raggi { position: absolute; left: 50%; top: 150px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--c) 45%, transparent) 0 10deg, transparent 10deg 20deg);
+  mask: radial-gradient(circle, #000 20%, transparent 65%); -webkit-mask: radial-gradient(circle, #000 20%, transparent 65%); animation: bz-gira 12s linear infinite; }
+@keyframes bz-gira { to { transform: rotate(360deg); } }
+.bz-primo.nuovo > :not(.bz-raggi) { animation: pop-in .5s cubic-bezier(.2,1.7,.4,1) both; }
+.bz-primo.nuovo .bz-raggi { animation: bz-gira 12s linear infinite, fade-in .4s both; }
+
+.bz-ordine { width: 1000px; display: flex; flex-direction: column; align-items: center; gap: 8px; max-height: 100%; }
+.bz-ordine h2 { font-size: 36px; margin: 0; opacity: .85; }
+.bz-lista { width: 100%; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.bz-riga { display: flex; align-items: center; gap: 16px; padding: 6px 22px 6px 12px; border-radius: 26px; background: rgba(255,255,255,.08); border-left: 10px solid var(--c); font-size: 28px; animation: slide-up .35s both; }
+.bz-riga .pos { font-family: var(--font-title); font-size: 38px; width: 64px; text-align: center; }
+.bz-riga b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bz-riga .t { font-size: 22px; opacity: .75; font-weight: 800; }
+.bz-riga .x { font-size: 30px; }
+.bz-riga:first-child { font-size: 36px; background: color-mix(in srgb, var(--c) 25%, transparent); }
+.bz-riga.ora { box-shadow: 0 0 0 4px var(--giallo); }
+.bz-riga.no { opacity: .35; filter: grayscale(.8); }
+.bz-riga.nuovo { animation: pop-in .4s cubic-bezier(.2,1.6,.4,1) both; }
+
+.bz-giocatori { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.bz-pl { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 15px; font-weight: 800; padding: 6px 8px 4px; border-radius: 18px; opacity: .55; transition: all .25s; }
+.bz-pl.premuto { opacity: 1; background: color-mix(in srgb, var(--c) 35%, transparent); transform: translateY(-4px); }
+.bz-pl.fuori { opacity: .25; filter: grayscale(1); }
+.bz-pl i { position: absolute; top: -6px; right: -4px; font-style: normal; background: var(--giallo); color: #5A3A00; border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: 15px; font-weight: 900; }
+.bz-vuoto { font-size: 22px; opacity: .6; }
+.bz-esito { position: relative; margin-top: 6px; padding: 10px 34px; border-radius: 999px; font-family: var(--font-title); font-size: 46px; animation: pop-in .4s cubic-bezier(.2,1.6,.4,1) both; }
+.bz-esito.fisso { position: absolute; bottom: 6px; }
+.bz-esito.ok { background: var(--menta); color: #0F4A35; }
+
+/* ============ Buzzer: telefono ============ */
+.bzp { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; user-select: none; -webkit-user-select: none; }
+.bzp h1 { font-size: 2.4em; margin: 14px 0 0; }
+.bzp p { margin: 0; color: var(--ink-soft); font-size: 1.15em; }
+.bzp-btn { width: min(78vw, 340px); aspect-ratio: 1; border-radius: 50%; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 75%, #000));
+  box-shadow: 0 18px 0 color-mix(in srgb, var(--c) 60%, #2A1840), 0 26px 40px rgba(42,24,64,.3), inset 0 -8px 20px rgba(0,0,0,.15);
+  display: grid; place-items: center; transition: transform .06s, box-shadow .06s, filter .3s; }
+.bzp-btn span { font-size: 110px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.bzp.aperto .bzp-btn { animation: bz-pulsa 1.2s ease-in-out infinite; }
+.bzp-btn.giu, .bzp-btn:active:not(:disabled) { transform: translateY(14px); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, #2A1840), 0 8px 14px rgba(42,24,64,.3); animation: none; }
+.bzp-btn:disabled { filter: saturate(.25) brightness(1.05); transform: translateY(14px); box-shadow: 0 4px 0 #CDBFAE; }
+.bzp.premuto .bzp-btn:disabled, .bzp.giusto .bzp-btn:disabled { filter: none; }
+.bzp.premuto.primo h1, .bzp.giusto h1 { color: #1F9E6A; animation: pop-in .4s cubic-bezier(.2,1.6,.4,1) both; }
+.bzp.preso h1, .bzp.fuori h1 { color: #C9405A; }
+@keyframes bz-pulsa { 0%,100% { scale: 1; } 50% { scale: 1.03; } }

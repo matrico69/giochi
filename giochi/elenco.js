@@ -12,4 +12,5 @@ export default [
   'family-feud',
   'impostore',
   'indovina-chi',
+  'buzzer',
 ];

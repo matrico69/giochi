@@ -118,6 +118,12 @@ A turno ognuno dice **una parola** legata alla parola segreta (spazio o "Avanti"
 - Beccano l'impostore → ultima chance: se indovina la parola a voce **+1** a lui (decide il GM), altrimenti **+1** a tutti gli altri.
 Impostazioni: categorie, 1 o 2 impostori, giri di parole, categoria visibile o no all'impostore. Parole in `giochi/impostore/parole.json` (12 categorie, 360 parole).
 
+## Buzzer 🔔
+Un pulsantone su ogni telefono per i giochi che vi inventate (domande a voce, indovinelli, quiz fatti da voi…).
+- **🥇 Solo il primo**: sulla TV compare in grande chi ha premuto per primo, gli altri telefoni si bloccano. "Sbagliato" lo esclude e riapre i buzzer agli altri.
+- **📋 In ordine**: tutti possono premere, la TV mette in fila chi ha premuto con il distacco dal primo (+0,19 s…). "Sbagliato" passa la parola al prossimo.
+Dall'iPad: Giusto (+1, o 2/3/5/10 punti), Sbagliato, Riapri, Apri/Chiudi i buzzer, cambia modalità. Sul Mac: spazio riapri · G giusto · X sbagliato · C chiudi/apri · M modalità.
+
 ## Indovina Chi 🔍
 Sul telefono un tabellone di 24 mostriciattoli. A turno fai **una domanda sì/no** scelta dalla lista (specie, colore, occhi, bocca, accessori): risponde il gioco da solo e la risposta esce in grande sulla TV. Tocchi le facce per abbatterle, oppure premi 🪄 per abbattere in automatico quelle che non c'entrano con la tua ultima risposta. Quando sei sicuro: **🎯 Indovino!** e tocchi la faccia.
 - **⚔️ Sfida 1 contro 1**: ognuno ha il suo segreto (lo vede in alto sul telefono). Chi indovina vince +1; se sbagli, perdi il round.
