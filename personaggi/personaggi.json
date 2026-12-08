@@ -28,6 +28,18 @@
       245
      ],
      "speciale": "bolla"
+    },
+    "loki": {
+     "nome": "Loki",
+     "img": "personaggi/giulia/loki.webp"
+    },
+    "norrisfan": {
+     "nome": "Norrisfan",
+     "img": "personaggi/giulia/norrisfan.webp"
+    },
+    "regina": {
+     "nome": "Regina",
+     "img": "personaggi/giulia/regina.webp"
     }
    }
   },
@@ -56,6 +68,14 @@
       "base": "corona",
       "nome": "Inchino reale"
      }
+    },
+    "pilota": {
+     "nome": "Pilota",
+     "img": "personaggi/marco/pilota.webp"
+    },
+    "tonystark": {
+     "nome": "Tonystark",
+     "img": "personaggi/marco/tonystark.webp"
     }
    }
   }
