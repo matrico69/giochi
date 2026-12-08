@@ -111,6 +111,13 @@ export default {
       return [];
     }
 
+    // il browser a volte vuole un tocco vero sul Mac per far suonare: qualsiasi tocco o tasto va bene
+    const sblocca = () => {
+      if (fase === 'ascolto' && player?.getPlayerState?.() !== 1) { try { player.playVideo(); } catch (e) {} ctx.stage.querySelector('.sb-sblocca')?.remove(); }
+    };
+    addEventListener('pointerdown', sblocca, true);
+    addEventListener('keydown', sblocca, true);
+
     function pulisci() { clearInterval(tInt); clearTimeout(tOut); clearTimeout(avvio); }
 
     // ======================================================
@@ -226,7 +233,7 @@ export default {
         if (fase === 'ascolto' && player.getPlayerState() !== YT.PlayerState.PLAYING) {
           const g = ctx.stage.querySelector('.sb-gioco');
           if (g && !g.querySelector('.sb-sblocca')) {
-            g.insertAdjacentHTML('beforeend', '<button class="sb-sblocca">🔊 Tocca qui per far partire la musica</button>');
+            g.insertAdjacentHTML('beforeend', '<button class="sb-sblocca">🔊 Tocca lo schermo (o premi spazio) per far partire la musica</button>');
             g.querySelector('.sb-sblocca').onclick = e => { e.currentTarget.remove(); player.playVideo(); };
             ctx.setInfo('⚠️ Il Mac ha bloccato l\'audio: tocca lo schermo del Mac una volta');
           }
@@ -419,6 +426,8 @@ export default {
         try { player.destroy(); } catch (e) {}
         box.remove();
         delete window.__sarabanda;
+        removeEventListener('pointerdown', sblocca, true);
+        removeEventListener('keydown', sblocca, true);
         document.body.classList.remove('sb-on');
       },
     };

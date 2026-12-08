@@ -38,6 +38,8 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 
 - `cinque-secondi`: 5 Secondi. Impostazioni (versione normale/senzaCensure/mista; giudizio "tribunale" = voto telefoni o "game master" = decide il GM) → scelta bersaglio (GM `p:<id>`, `caso`, `cambia` domanda vista in anteprima sull'iPad) → 5 s con ticchettio crescente (`sfx.tickSu`) e `sfx.buzzer` → giudizio (voto 10 s, maggioranza = +1, parità = bocciata; GM può sempre forzare valida/bocciata/rifai) → esito → scelta. Domande in domande.json (`normale`, `senzaCensure`), testo che segue "Dimmi 3…".
 
+- `sarabanda`: basi karaoke da playlist YouTube (categorie.json, 19 categorie dai canali "Karaoke Italiano", Sing King, Disney di Carlo Corvino). Player YouTube IFrame nascosto (`#sb-yt-box`, opacity 0) creato fuori dalla tela; `leggiPlaylist` = cuePlaylist + getPlaylist (max 200 id). Titolo da `getVideoData().title` → `pulisciTitolo()` → iPad (setQuestion). Fasi impostazioni → carico → pronto → ascolto (30 s di musica) → prenotato (telefono "PRENOTA", primo che arriva) → giusta (+1, rivela) / sbagliata (bloccato, riparte) → rivela. Autoplay: se il browser blocca, bottone/qualsiasi tocco o tasto sul Mac sblocca. Nel browser integrato di Claude le canzoni dopo la prima non partivano da sole (policy autoplay): da verificare su Chrome/Safari di Marco. Debug: `window.__sarabanda`.
+
 ## iPad: layout
 Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometro (spostato lì su richiesta).
 
