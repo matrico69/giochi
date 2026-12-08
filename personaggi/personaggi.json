@@ -31,15 +31,33 @@
     },
     "loki": {
      "nome": "Loki",
-     "img": "personaggi/giulia/loki.webp"
+     "img": "personaggi/giulia/loki.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "inganno"
     },
     "norrisfan": {
-     "nome": "Norrisfan",
-     "img": "personaggi/giulia/norrisfan.webp"
+     "nome": "Norris Fan",
+     "img": "personaggi/giulia/norrisfan.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "papaya"
     },
     "regina": {
      "nome": "Regina",
-     "img": "personaggi/giulia/regina.webp"
+     "img": "personaggi/giulia/regina.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "regina"
     }
    }
   },
@@ -71,11 +89,13 @@
     },
     "pilota": {
      "nome": "Pilota",
-     "img": "personaggi/marco/pilota.webp"
+     "img": "personaggi/marco/pilota.webp",
+     "speciale": "vroom"
     },
     "tonystark": {
-     "nome": "Tonystark",
-     "img": "personaggi/marco/tonystark.webp"
+     "nome": "Tony Stark",
+     "img": "personaggi/marco/tonystark.webp",
+     "speciale": "reattore"
     }
    }
   }

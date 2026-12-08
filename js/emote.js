@@ -47,9 +47,14 @@ export const SPECIALI = {
   bolla:    { nome: 'Bolla gigante', emoji: '🫧', suono: 'bolla', anim: 'gonfia' },
   cowboy:   { nome: 'Yeehaw!', emoji: '🤠', suono: 'galoppo', anim: 'galoppo' },
   slay:     { nome: 'Slay', emoji: '💅', suono: 'disco', anim: 'disco' },
+  inganno:  { nome: 'Dio dell\'inganno', emoji: '🐍', suono: 'inganno', anim: 'illusione' },
+  papaya:   { nome: 'Forza Lando!', emoji: '🧡', suono: 'trombetta', anim: 'tifo' },
+  regina:   { nome: 'Saluto della regina', emoji: '👸', suono: 'arpa', anim: 'regale' },
+  vroom:    { nome: 'Vroom!', emoji: '🏎️', suono: 'motore', anim: 'sfreccia' },
+  reattore: { nome: 'Reattore al massimo', emoji: '⚡', suono: 'reattore', anim: 'reattore' },
 };
-export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo'];
-export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo'];
+export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore'];
+export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo', 'illusione', 'tifo', 'regale', 'sfreccia', 'reattore'];
 
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 

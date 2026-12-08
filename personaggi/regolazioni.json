@@ -48,5 +48,40 @@
    290,
    245
   ]
+ },
+ "giulia__loki": {
+  "skin": "Loki",
+  "speciale": "inganno",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
+ },
+ "giulia__norrisfan": {
+  "skin": "Norris Fan",
+  "speciale": "papaya",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
+ },
+ "giulia__regina": {
+  "skin": "Regina",
+  "speciale": "regina",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
+ },
+ "marco__pilota": {
+  "skin": "Pilota",
+  "speciale": "vroom"
+ },
+ "marco__tonystark": {
+  "skin": "Tony Stark",
+  "speciale": "reattore"
  }
 }

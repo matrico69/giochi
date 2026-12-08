@@ -144,6 +144,16 @@ const SUONI_SPECIALI = {
   cassa: () => { noise({ dur: .12, vol: .15, freq: 2500 }); [2637, 3136].forEach((f, i) => tone(f, { dur: .5, type: 'sine', vol: .12, when: .12 + i * .09 })); for (let i = 0; i < 8; i++) tone(2000 + Math.random() * 2000, { dur: .08, type: 'triangle', vol: .05, when: .5 + i * .08 }); },
   bolla: () => { tone(180, { dur: 1.3, type: 'sine', vol: .22, slide: 3.2 }); tone(360, { dur: 1.3, type: 'triangle', vol: .05, slide: 3.2 }); noise({ dur: .25, vol: .5, when: 1.35, freq: 1800, q: .6 }); tone(900, { dur: .12, type: 'sine', vol: .2, when: 1.35, slide: .3 }); },
   galoppo: () => { for (let i = 0; i < 8; i++) { const w = i * .19; noise({ dur: .05, vol: .3, when: w, freq: 900, q: 3 }); noise({ dur: .05, vol: .22, when: w + .08, freq: 650, q: 3 }); } tone(1400, { dur: .25, type: 'sine', vol: .14, when: 1.55, slide: 1.5 }); tone(2100, { dur: .35, type: 'sine', vol: .14, when: 1.8, slide: .6 }); },
+  // risata furba che scende + sibilo di serpente
+  inganno: () => { [784, 740, 659, 622, 523].forEach((f, i) => tone(f, { dur: .16, type: 'triangle', vol: .12, when: i * .13 })); vibrato(330, { dur: .6, slide: .7, vol: .08, when: .7 }); noise({ dur: .7, vol: .12, when: 1.1, freq: 6000, type: 'highpass' }); },
+  // trombetta da stadio: tre colpi e uno lungo
+  trombetta: () => { [[0, .14], [.2, .14], [.4, .14], [.62, .7]].forEach(([w, d]) => { tone(466, { dur: d, type: 'sawtooth', vol: .1, when: w }); tone(698, { dur: d, type: 'sawtooth', vol: .06, when: w }); }); noise({ dur: 1.2, vol: .05, when: .2, freq: 1200, q: .5 }); },
+  // arpa elegante che sale
+  arpa: () => { [523, 659, 784, 988, 1175, 1319, 1568].forEach((f, i) => tone(f, { dur: .9, type: 'sine', vol: .1, when: i * .07 })); tone(2093, { dur: 1, type: 'triangle', vol: .05, when: .55 }); },
+  // motore F1: sgasata che sale, cambio marcia, sale ancora
+  motore: () => { tone(110, { dur: .6, type: 'sawtooth', vol: .1, slide: 3.2 }); tone(220, { dur: .6, type: 'square', vol: .04, slide: 3.2 }); tone(180, { dur: .7, type: 'sawtooth', vol: .1, when: .62, slide: 3.4 }); tone(360, { dur: .7, type: 'square', vol: .04, when: .62, slide: 3.4 }); noise({ dur: 1.3, vol: .06, freq: 500, q: .6 }); },
+  // ronzio che si carica + zap
+  reattore: () => { tone(220, { dur: 1, type: 'sine', vol: .14, slide: 5 }); tone(440, { dur: 1, type: 'triangle', vol: .05, slide: 5 }); noise({ dur: .35, vol: .22, when: 1, freq: 4000, q: .8 }); tone(1760, { dur: .4, type: 'square', vol: .06, when: 1, slide: .4 }); },
   mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
 };
 export const sfx = {
