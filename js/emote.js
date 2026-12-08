@@ -81,6 +81,7 @@ export const SPECIALI = {
   soldato:  { nome: "Soldato d'inverno", emoji: '🦾', suono: 'metallo', anim: 'ninja' },
   demoni:   { nome: 'Demon hunter', emoji: '🎤', suono: 'disco', anim: 'disco' },
   scempio:  { nome: 'Che scempio!', emoji: '😰', suono: 'trombone', anim: 'sciolto' },
+  batman: { nome: 'Sono Batman', emoji: '🦇', suono: 'mistero', anim: 'pipistrello' },
   martello: { nome: 'Martello di Thor', emoji: '🔨', suono: 'tuono', anim: 'esplodi' },
   manduria: { nome: 'Forza Manduria!', emoji: '🏟️', suono: 'curva', anim: 'gol' },
 };

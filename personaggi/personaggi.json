@@ -11,23 +11,48 @@
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/anna/base.webp"
+     "img": "personaggi/anna/base.webp",
+     "speciale": {
+      "base": "cuori",
+      "nome": "Ciao bella!",
+      "emoji": "👋"
+     }
     },
     "dramione": {
      "nome": "Dramione",
-     "img": "personaggi/anna/dramione.webp"
+     "img": "personaggi/anna/dramione.webp",
+     "speciale": {
+      "base": "magia",
+      "nome": "Expelliarmus!",
+      "emoji": "🪄"
+     }
     },
     "hihihihihi": {
      "nome": "Hihihihihi",
-     "img": "personaggi/anna/hihihihihi.webp"
+     "img": "personaggi/anna/hihihihihi.webp",
+     "speciale": {
+      "base": "cowboy",
+      "nome": "Hihihihihi!",
+      "emoji": "🏇"
+     }
     },
     "shalom": {
      "nome": "Shalom",
-     "img": "personaggi/anna/shalom.webp"
+     "img": "personaggi/anna/shalom.webp",
+     "speciale": {
+      "base": "regina",
+      "nome": "Shalom!",
+      "emoji": "🕊️"
+     }
     },
     "tennents": {
-     "nome": "Tennents",
-     "img": "personaggi/anna/tennents.webp"
+     "nome": "Tennent's",
+     "img": "personaggi/anna/tennents.webp",
+     "speciale": {
+      "base": "pollice",
+      "nome": "Cin cin!",
+      "emoji": "🍺"
+     }
     }
    }
   },
@@ -91,7 +116,12 @@
     },
     "alternative": {
      "nome": "Alternative",
-     "img": "personaggi/chiara/alternative.webp"
+     "img": "personaggi/chiara/alternative.webp",
+     "speciale": {
+      "base": "slay",
+      "nome": "Alternative",
+      "emoji": "🖤"
+     }
     },
     "bucky": {
      "nome": "Bucky",
@@ -125,7 +155,12 @@
     },
     "spidey": {
      "nome": "Spidey",
-     "img": "personaggi/chiara/spidey.webp"
+     "img": "personaggi/chiara/spidey.webp",
+     "speciale": {
+      "base": "selfie",
+      "nome": "I survived NYC",
+      "emoji": "🗽"
+     }
     },
     "tennis": {
      "nome": "Tennis",
@@ -163,8 +198,13 @@
      "speciale": "curva"
     },
     "forzaasa": {
-     "nome": "Forzaasa",
-     "img": "personaggi/fabio/forzaasa.webp"
+     "nome": "Forza ASA",
+     "img": "personaggi/fabio/forzaasa.webp",
+     "speciale": {
+      "base": "gol",
+      "nome": "Tripla!",
+      "emoji": "🏀"
+     }
     },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
@@ -187,19 +227,39 @@
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/franci/base.webp"
+     "img": "personaggi/franci/base.webp",
+     "speciale": {
+      "base": "piccante",
+      "nome": "Leopardata",
+      "emoji": "🐆"
+     }
     },
     "ginnasta": {
      "nome": "Ginnasta",
-     "img": "personaggi/franci/ginnasta.webp"
+     "img": "personaggi/franci/ginnasta.webp",
+     "speciale": {
+      "base": "ballo",
+      "nome": "Salto mortale",
+      "emoji": "🤸"
+     }
     },
     "sainzfan": {
-     "nome": "Sainzfan",
-     "img": "personaggi/franci/sainzfan.webp"
+     "nome": "Sainz Fan",
+     "img": "personaggi/franci/sainzfan.webp",
+     "speciale": {
+      "base": "vroom",
+      "nome": "Smooth operator",
+      "emoji": "🏎️"
+     }
     },
     "spidey": {
      "nome": "Spidey",
-     "img": "personaggi/franci/spidey.webp"
+     "img": "personaggi/franci/spidey.webp",
+     "speciale": {
+      "base": "selfie",
+      "nome": "I survived NYC",
+      "emoji": "🗽"
+     }
     }
    }
   },
@@ -208,11 +268,21 @@
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/fuma/base.webp"
+     "img": "personaggi/fuma/base.webp",
+     "speciale": {
+      "base": "bro",
+      "nome": "Bella fra",
+      "emoji": "😎"
+     }
     },
     "djdiglielo": {
-     "nome": "Djdiglielo",
-     "img": "personaggi/fuma/djdiglielo.webp"
+     "nome": "DJ Diglielo",
+     "img": "personaggi/fuma/djdiglielo.webp",
+     "speciale": {
+      "base": "disco",
+      "nome": "Diglielo, DJ!",
+      "emoji": "🎧"
+     }
     }
    }
   },
@@ -271,7 +341,12 @@
     },
     "wanda": {
      "nome": "Wanda",
-     "img": "personaggi/gaia/wanda.webp"
+     "img": "personaggi/gaia/wanda.webp",
+     "speciale": {
+      "base": "magia",
+      "nome": "Magia del caos",
+      "emoji": "🔮"
+     }
     }
    }
   },
@@ -537,23 +612,44 @@
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/ottini/base.webp"
+     "img": "personaggi/ottini/base.webp",
+     "speciale": {
+      "base": "pollice",
+      "nome": "Tranqui",
+      "emoji": "🙌"
+     }
     },
     "batman": {
      "nome": "Batman",
-     "img": "personaggi/ottini/batman.webp"
+     "img": "personaggi/ottini/batman.webp",
+     "speciale": "batman"
     },
     "bdsm": {
      "nome": "Bdsm",
-     "img": "personaggi/ottini/bdsm.webp"
+     "img": "personaggi/ottini/bdsm.webp",
+     "speciale": {
+      "base": "cowboy",
+      "nome": "Lazo!",
+      "emoji": "🪢"
+     }
     },
     "marioroggiero": {
-     "nome": "Marioroggiero",
-     "img": "personaggi/ottini/marioroggiero.webp"
+     "nome": "Mario Roggiero",
+     "img": "personaggi/ottini/marioroggiero.webp",
+     "speciale": {
+      "base": "spiego",
+      "nome": "Giacca e cravatta",
+      "emoji": "👔"
+     }
     },
     "vannacci": {
      "nome": "Vannacci",
-     "img": "personaggi/ottini/vannacci.webp"
+     "img": "personaggi/ottini/vannacci.webp",
+     "speciale": {
+      "base": "mister",
+      "nome": "Attenti!",
+      "emoji": "🫡"
+     }
     }
    }
   }
@@ -712,6 +808,64 @@
    "emoji": "🔨",
    "suono": "tuono",
    "anim": "illusione"
+  },
+  {
+   "id": "nyc",
+   "skin": [
+    "chiara__spidey",
+    "franci__spidey"
+   ],
+   "nome": "Sopravvissute a NYC",
+   "emoji": "🗽",
+   "suono": "selfie",
+   "anim": "scatto"
+  },
+  {
+   "id": "rossa",
+   "skin": [
+    "marco__pilota",
+    "franci__sainzfan"
+   ],
+   "nome": "Forza Ferrari!",
+   "emoji": "❤️",
+   "suono": "motore",
+   "anim": "tifo"
+  },
+  {
+   "id": "paddock",
+   "skin": [
+    "giulia__norrisfan",
+    "chiara__piastrifan",
+    "franci__sainzfan"
+   ],
+   "nome": "Paddock club",
+   "emoji": "🏁",
+   "suono": "motore",
+   "anim": "sfreccia"
+  },
+  {
+   "id": "duello-magia",
+   "skin": [
+    "anna__dramione",
+    "gaia__wanda"
+   ],
+   "nome": "Duello di magia",
+   "emoji": "✨",
+   "suono": "magia",
+   "anim": "illusione"
+  },
+  {
+   "id": "assemble",
+   "skin": [
+    "marco__tonystark",
+    "luca__thor",
+    "gaia__wanda",
+    "chiara__bucky"
+   ],
+   "nome": "Avengers, uniti!",
+   "emoji": "🛡️",
+   "suono": "fanfara",
+   "anim": "gloria"
   }
  ],
  "emote": {}

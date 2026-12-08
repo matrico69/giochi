@@ -475,6 +475,64 @@
    "emoji": "🔨",
    "suono": "tuono",
    "anim": "illusione"
+  },
+  {
+   "id": "nyc",
+   "skin": [
+    "chiara__spidey",
+    "franci__spidey"
+   ],
+   "nome": "Sopravvissute a NYC",
+   "emoji": "🗽",
+   "suono": "selfie",
+   "anim": "scatto"
+  },
+  {
+   "id": "rossa",
+   "skin": [
+    "marco__pilota",
+    "franci__sainzfan"
+   ],
+   "nome": "Forza Ferrari!",
+   "emoji": "❤️",
+   "suono": "motore",
+   "anim": "tifo"
+  },
+  {
+   "id": "paddock",
+   "skin": [
+    "giulia__norrisfan",
+    "chiara__piastrifan",
+    "franci__sainzfan"
+   ],
+   "nome": "Paddock club",
+   "emoji": "🏁",
+   "suono": "motore",
+   "anim": "sfreccia"
+  },
+  {
+   "id": "duello-magia",
+   "skin": [
+    "anna__dramione",
+    "gaia__wanda"
+   ],
+   "nome": "Duello di magia",
+   "emoji": "✨",
+   "suono": "magia",
+   "anim": "illusione"
+  },
+  {
+   "id": "assemble",
+   "skin": [
+    "marco__tonystark",
+    "luca__thor",
+    "gaia__wanda",
+    "chiara__bucky"
+   ],
+   "nome": "Avengers, uniti!",
+   "emoji": "🛡️",
+   "suono": "fanfara",
+   "anim": "gloria"
   }
  ],
  "antoniomispiego__manduriacalcio": {
@@ -556,5 +614,168 @@
    275,
    245
   ]
+ },
+ "anna__base": {
+  "speciale": {
+   "base": "cuori",
+   "nome": "Ciao bella!",
+   "emoji": "👋"
+  }
+ },
+ "anna__dramione": {
+  "skin": "Dramione",
+  "speciale": {
+   "base": "magia",
+   "nome": "Expelliarmus!",
+   "emoji": "🪄"
+  }
+ },
+ "anna__hihihihihi": {
+  "skin": "Hihihihihi",
+  "speciale": {
+   "base": "cowboy",
+   "nome": "Hihihihihi!",
+   "emoji": "🏇"
+  }
+ },
+ "anna__shalom": {
+  "skin": "Shalom",
+  "speciale": {
+   "base": "regina",
+   "nome": "Shalom!",
+   "emoji": "🕊️"
+  }
+ },
+ "anna__tennents": {
+  "skin": "Tennent's",
+  "speciale": {
+   "base": "pollice",
+   "nome": "Cin cin!",
+   "emoji": "🍺"
+  }
+ },
+ "chiara__alternative": {
+  "skin": "Alternative",
+  "speciale": {
+   "base": "slay",
+   "nome": "Alternative",
+   "emoji": "🖤"
+  }
+ },
+ "chiara__spidey": {
+  "skin": "Spidey",
+  "speciale": {
+   "base": "selfie",
+   "nome": "I survived NYC",
+   "emoji": "🗽"
+  }
+ },
+ "fabio__forzaasa": {
+  "skin": "Forza ASA",
+  "speciale": {
+   "base": "gol",
+   "nome": "Tripla!",
+   "emoji": "🏀"
+  }
+ },
+ "franci__base": {
+  "speciale": {
+   "base": "piccante",
+   "nome": "Leopardata",
+   "emoji": "🐆"
+  }
+ },
+ "franci__ginnasta": {
+  "skin": "Ginnasta",
+  "speciale": {
+   "base": "ballo",
+   "nome": "Salto mortale",
+   "emoji": "🤸"
+  }
+ },
+ "franci__sainzfan": {
+  "skin": "Sainz Fan",
+  "speciale": {
+   "base": "vroom",
+   "nome": "Smooth operator",
+   "emoji": "🏎️"
+  }
+ },
+ "franci__spidey": {
+  "skin": "Spidey",
+  "speciale": {
+   "base": "selfie",
+   "nome": "I survived NYC",
+   "emoji": "🗽"
+  }
+ },
+ "fuma__base": {
+  "speciale": {
+   "base": "bro",
+   "nome": "Bella fra",
+   "emoji": "😎"
+  }
+ },
+ "fuma__djdiglielo": {
+  "skin": "DJ Diglielo",
+  "speciale": {
+   "base": "disco",
+   "nome": "Diglielo, DJ!",
+   "emoji": "🎧"
+  }
+ },
+ "gaia__wanda": {
+  "skin": "Wanda",
+  "speciale": {
+   "base": "magia",
+   "nome": "Magia del caos",
+   "emoji": "🔮"
+  }
+ },
+ "ottini__base": {
+  "speciale": {
+   "base": "pollice",
+   "nome": "Tranqui",
+   "emoji": "🙌"
+  }
+ },
+ "ottini__batman": {
+  "skin": "Batman",
+  "speciale": "batman"
+ },
+ "ottini__bdsm": {
+  "speciale": {
+   "base": "cowboy",
+   "nome": "Lazo!",
+   "emoji": "🪢"
+  }
+ },
+ "ottini__marioroggiero": {
+  "skin": "Mario Roggiero",
+  "speciale": {
+   "base": "spiego",
+   "nome": "Giacca e cravatta",
+   "emoji": "👔"
+  }
+ },
+ "ottini__vannacci": {
+  "skin": "Vannacci",
+  "speciale": {
+   "base": "mister",
+   "nome": "Attenti!",
+   "emoji": "🫡"
+  }
+ },
+ "anna": {
+  "nome": "Anna"
+ },
+ "franci": {
+  "nome": "Franci"
+ },
+ "fuma": {
+  "nome": "Fuma"
+ },
+ "ottini": {
+  "nome": "Ottini"
  }
 }
