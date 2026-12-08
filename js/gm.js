@@ -3,7 +3,7 @@
 // ============================================================
 import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
@@ -35,6 +35,12 @@ function connect() {
       if (m.t === 'gm-ok') { ok = true; screen('g-panel'); $('#g-dot').classList.remove('off'); sfx.join(); }
       else if (m.t === 'gm-bad') { ok = false; room.close(); login('PIN sbagliato'); }
       else if (m.t === 'gm-state') { st = m.state; draw(); }
+      else if (m.t === 'aggiorna') ricaricaTutto();
+      else if (m.t === 'trasloco') {
+        const u = new URL(location.href); u.searchParams.set('c', m.code); if (pin) u.searchParams.set('pin', pin);
+        toast(`🔑 Nuovo codice stanza: ${m.code}`, 2000);
+        setTimeout(() => location.replace(u.href), 600);
+      }
     },
   });
 }
@@ -176,5 +182,7 @@ function drawPlayers() {
 // ------------------------------------------------------------
 $('#g-tema').onclick = () => cmd('tema');
 $('#g-emote').onclick = () => cmd('emote-mute');
+$('#g-agg').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi, giochi, grafica) su TV, telefoni e iPad?')) cmd('aggiorna'); };
+$('#g-cod').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad passano da soli al nuovo codice.')) cmd('nuovo-codice'); };
 bottoneSchermoIntero($('#g-fs'), { testo: 'Schermo intero' });
 if (code.length === 4 && pin.length === 4) { login(); connect(); } else login();

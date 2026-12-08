@@ -277,3 +277,26 @@ function spiegaHome() {
 }
 
 export function vibrate(p = 30) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+// ------------------------------------------------------------
+//  Aggiorna davvero tutto: riscarica dal server ogni file già usato
+//  dalla pagina (js, css, immagini, json dei giochi) + i personaggi,
+//  scavalcando la cache del browser, poi ricarica la pagina.
+// ------------------------------------------------------------
+export async function aggiornaRisorse() {
+  const mio = u => { try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; } };
+  const urls = new Set(performance.getEntriesByType('resource').map(e => e.name).filter(mio));
+  urls.add(location.href.split('#')[0]);
+  try {
+    const pj = new URL('personaggi/personaggi.json', location.href).href;
+    const r = await fetch(pj, { cache: 'reload' });
+    const d = await r.json();
+    for (const pg of Object.values(d.personaggi || {})) for (const sk of Object.values(pg.skin || {})) if (sk.img) urls.add(new URL(sk.img, location.href).href);
+  } catch (e) {}
+  await Promise.allSettled([...urls].map(u => fetch(u, { cache: 'reload' })));
+}
+export async function ricaricaTutto(verso) {
+  try { toast('🔄 Aggiorno…', 3000); } catch (e) {}
+  await aggiornaRisorse();
+  if (verso) location.replace(verso); else location.reload();
+}

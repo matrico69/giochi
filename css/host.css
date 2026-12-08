@@ -105,6 +105,8 @@
 .lobby-main { z-index: 1; }
 .players-bar { position: absolute; left: 48px; right: 48px; bottom: 30px; height: 238px; padding: 22px 30px; display: flex; flex-direction: column; gap: 14px; }
 .pb-head { display: flex; align-items: center; gap: 16px; }
+.pb-head .pb-sp { flex: 1; }
+.pb-head .btn.sm { font-size: 16px; padding: 8px 14px; }
 .pb-head h3 { font-size: 30px; }
 .pb-head .count { background: rgba(255,255,255,.12); padding: .2em .7em; border-radius: 999px; font-size: 18px; }
 .pb-head .btn { font-size: 16px; padding: .5em 1em; margin-left: 6px; }

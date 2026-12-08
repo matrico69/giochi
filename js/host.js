@@ -5,7 +5,7 @@
 // ============================================================
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter } from './avatar.js';
-import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen } from './ui.js';
+import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi } from './emote.js';
@@ -850,6 +850,8 @@ function handleGM(m) {
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
     case 'title': if (S.screen === 'title') { audio.unlock(); lobby(); } break;
+    case 'aggiorna': aggiornaTutti(); return;
+    case 'nuovo-codice': nuovoCodice(); return;
   }
   gmSync();
 }
@@ -914,6 +916,31 @@ addEventListener('keydown', e => {
 // ------------------------------------------------------------
 $('#b-gm').onclick = gmPanel;
 $('#b-add').onclick = addLocalPlayer;
+// ------------------------------------------------------------
+//  Manutenzione: aggiorna i file su tutti gli schermi / cambia codice stanza
+// ------------------------------------------------------------
+let manutenzione = false;
+function aggiornaTutti() {
+  if (manutenzione) return; manutenzione = true;
+  save();
+  net?.broadcast({ t: 'aggiorna' });
+  sessionStorage.setItem('caciara-dritto', '1');
+  toast('🔄 Aggiorno tutti gli schermi…', 3000);
+  setTimeout(() => ricaricaTutto(), 600);
+}
+function nuovoCodice() {
+  if (manutenzione) return; manutenzione = true;
+  let nuovo = randomCode();
+  while (nuovo === code) nuovo = randomCode();
+  save();
+  sessionStorage.setItem('caciara-code', nuovo);
+  sessionStorage.setItem('caciara-dritto', '1');
+  net?.broadcast({ t: 'trasloco', code: nuovo });
+  toast(`🔑 Nuovo codice: ${nuovo}`, 3000);
+  setTimeout(() => location.reload(), 800);
+}
+$('#b-aggiorna').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi, giochi, grafica) su TV, telefoni e iPad?')) aggiornaTutti(); };
+$('#b-codice').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad collegati passano da soli al nuovo codice.')) nuovoCodice(); };
 $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;
@@ -923,7 +950,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')
 
 setTema(localStorage.getItem('caciara-tema') || 'notte');
 restore();
-titleScreen();
+if (sessionStorage.getItem('caciara-dritto')) { sessionStorage.removeItem('caciara-dritto'); lobby(); } else titleScreen();
 renderTicket();
 renderPlayers();
 loadGames();

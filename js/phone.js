@@ -3,7 +3,7 @@
 // ============================================================
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar } from './avatar.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
 
@@ -112,6 +112,13 @@ function onMessage(m) {
       screen('p-main');
       render(m);
       break;
+    case 'aggiorna': ricaricaTutto(); break;
+    case 'trasloco': {
+      const u = new URL(location.href); u.searchParams.set('c', m.code);
+      toast(`🔑 Nuovo codice stanza: ${m.code}`, 2000);
+      setTimeout(() => location.replace(u.href), 600);
+      break;
+    }
     case 'full':
       screen('p-conn'); $('#conn-msg').textContent = 'La stanza è piena 😢'; break;
     case 'kicked':

@@ -12,11 +12,21 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/antoniomispiego/base.webp",
+     "faccia": [
+      504,
+      295,
+      240
+     ],
      "speciale": "spiego"
     },
     "villaecartone": {
      "nome": "Villa e Cartone",
      "img": "personaggi/antoniomispiego/villaecartone.webp",
+     "faccia": [
+      504,
+      295,
+      240
+     ],
      "speciale": "urlo"
     }
    }
@@ -27,11 +37,21 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/chiara/base.webp",
+     "faccia": [
+      502,
+      295,
+      245
+     ],
      "speciale": "bacio"
     },
     "tennis": {
      "nome": "Tennis",
      "img": "personaggi/chiara/tennis.webp",
+     "faccia": [
+      562,
+      295,
+      245
+     ],
      "speciale": "ace"
     }
    }
@@ -103,9 +123,9 @@
      "nome": "Regina",
      "img": "personaggi/giulia/regina.webp",
      "faccia": [
-      506,
+      482,
       290,
-      245
+      250
      ],
      "speciale": "regina"
     }
@@ -129,7 +149,7 @@
      "img": "personaggi/marco/ilre.webp",
      "faccia": [
       490,
-      280,
+      255,
       245
      ],
      "speciale": {
