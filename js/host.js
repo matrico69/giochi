@@ -5,10 +5,10 @@
 // ============================================================
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter, PG } from './avatar.js';
-import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto } from './ui.js';
+import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
-import { ATTESA_EMOTE, trovaEmote, specialeDi } from './emote.js';
+import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
 
 const MAX_GIOCATORI = 12;
 
@@ -102,6 +102,16 @@ function onMessage(peerId, msg) {
       if (p) riceviEmote(p, msg.id);
       return;
     }
+    case 'fusione': {
+      const p = who && S.players.get(who.pid);
+      if (p) chiediFusione(p, msg.id, msg.con);
+      return;
+    }
+    case 'fusione-ok': {
+      const q = who && S.players.get(who.pid);
+      if (q) rispostaFusione(q, msg.id, msg.da, !!msg.si);
+      return;
+    }
     case 'gm-hello':
       if (String(msg.pin) === S.gmPin) {
         S.peers.set(peerId, { kind: 'gm' });
@@ -136,6 +146,7 @@ function playerHello(peerId, msg) {
   p.peer = peerId; p.connected = true;
   S.peers.set(peerId, { kind: 'player', pid: p.id });
   net.send(peerId, { t: 'you', player: pub(p), sp: spDi(p) });
+  fusUltime.delete(p.id);
   net.send(peerId, { t: 'emote-stato', on: !S.emoteMute });
 
   // rimanda la schermata giusta
@@ -310,6 +321,7 @@ function renderGames() {
 function playersList() { return [...S.players.values()]; }
 
 function renderPlayers(newId) {
+  setTimeout(inviaFusioni, 0);
   const box = $('#players');
   if (!box) return;
   const list = playersList();
@@ -614,9 +626,10 @@ function riceviEmote(p, id) {
     if (e && !S.emoteMute && S.players.has(p.id)) mostraEmote(p, e);
   }, Math.max(0, wait));
 }
-function mostraEmote(p, em) {
+function mostraEmote(p, em, muto = false) {
   emoteUltima.set(p.id, Date.now());
-  if (em.id === 'speciale') sfx.speciale(em.suono);   // suono della skin
+  if (muto) {}
+  else if (em.id === 'speciale') sfx.speciale(em.suono, chiaveSkin(p.avatar));   // suono della skin
   else sfx.emote(em.id);
   const anim = em.av || em.id;
   if (S.screen === 'game') {
@@ -631,6 +644,49 @@ function mostraEmote(p, em) {
     emojiVolante(pl, em.emoji);
   }
 }
+// ---------- emote fusione (due skin in coppia) ----------
+const fusUltime = new Map(), fusAttesa = new Map(), fusRecenti = new Map();
+const giocatoriCollegati = () => [...S.players.values()].filter(p => p.peer && p.connected !== false);
+function inviaFusioni() {
+  const tutti = giocatoriCollegati();
+  for (const p of tutti) {
+    const lista = fusioniPer(p, tutti), j = JSON.stringify(lista);
+    if (fusUltime.get(p.id) !== j) { fusUltime.set(p.id, j); net?.send(p.peer, { t: 'fusioni', lista }); }
+  }
+}
+function esitoFusione(p, ok, testo) { if (p?.peer) net.send(p.peer, { t: 'fusione-esito', ok, testo }); }
+function chiediFusione(p, id, conId) {
+  const f = trovaFusione(id), q = S.players.get(conId);
+  if (!f || !q?.peer || !fusioniPer(p, giocatoriCollegati()).some(x => x.id === id && x.con === conId)) return esitoFusione(p, false, 'Fusione non disponibile');
+  if (S.emoteMute) return esitoFusione(p, false, 'Le emote sono silenziate');
+  const coppia = [p.id, q.id].sort().join('|');
+  if (Date.now() - (fusRecenti.get(coppia) || 0) < 8000) return esitoFusione(p, false, 'Aspettate un attimo prima di rifarla');
+  const prima = fusAttesa.get(q.id); if (prima) clearTimeout(prima.timer);
+  const timer = setTimeout(() => { if (fusAttesa.get(q.id)?.timer === timer) { fusAttesa.delete(q.id); esitoFusione(p, false, `${q.name} non ha risposto`); net.send(q.peer, { t: 'fusione-scaduta' }); } }, 15000);
+  fusAttesa.set(q.id, { da: p.id, id, timer });
+  net.send(q.peer, { t: 'fusione-chiede', id, da: p.id, daNome: p.name, nome: f.nome, emoji: f.emoji || '🤝' });
+}
+function rispostaFusione(q, id, daId, si) {
+  const att = fusAttesa.get(q.id);
+  if (!att || att.da !== daId || att.id !== id) return;
+  clearTimeout(att.timer); fusAttesa.delete(q.id);
+  const p = S.players.get(daId), f = trovaFusione(id);
+  if (!p || !f) return;
+  if (!si) return esitoFusione(p, false, `${q.name} ha detto di no 😅`);
+  if (S.emoteMute) return esitoFusione(p, false, 'Le emote sono silenziate');
+  fusRecenti.set([p.id, q.id].sort().join('|'), Date.now());
+  mostraFusione(f, p, q);
+  esitoFusione(p, true, `${f.emoji || '🤝'} ${f.nome}!`); esitoFusione(q, true, `${f.emoji || '🤝'} ${f.nome}!`);
+}
+function mostraFusione(f, p, q) {
+  sfx.fusione(f.id, f.suono);
+  const em = { id: 'fusione', emoji: f.emoji || '🤝', av: 'sp-' + (f.anim || 'gloria') };
+  mostraEmote(p, em, true); mostraEmote(q, em, true);
+  const b = el(`<div class="fus-banner">${renderBust(p.avatar, { size: 96, emote: em.av })}<div class="fus-t"><span>${em.emoji}</span><b>${esc(f.nome)}</b><small>${esc(p.name)} + ${esc(q.name)}</small></div>${renderBust(q.avatar, { size: 96, emote: em.av })}</div>`);
+  $('#app').appendChild(b);
+  setTimeout(() => b.classList.add('via'), 2800); setTimeout(() => b.remove(), 3300);
+}
+
 function emojiVolante(box, emoji) {
   if (!box) return;
   const f = el(`<span class="em-vola" style="--x:${Math.round(Math.random() * 40 - 20)}px">${emoji}</span>`);
@@ -979,6 +1035,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')
 
 setTema(localStorage.getItem('caciara-tema') || 'notte');
 restore();
+caricaSuoniCustom().catch(() => {});
 if (sessionStorage.getItem('caciara-dritto')) { sessionStorage.removeItem('caciara-dritto'); lobby(); } else titleScreen();
 renderTicket();
 renderPlayers();

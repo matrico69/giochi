@@ -52,6 +52,11 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 
 - Nomi squadre: `js/squadre.js` (`nomiSquadre`, `salvaNomeSquadra`, `controlliNomi`), salvati in localStorage del Mac (`caciara-squadre`), valgono per tutti i giochi a squadre (Tabù, Family Feud); di base 🔴 Rossi / 🔵 Blu. Frasi neutre ("Tocca a X", "Vince X"). iPad: un controllo con `foto: true` apre la scelta immagini e manda `{cmd:'foto', dati, mini}` → `handlers.onFoto`. Un controllo con `chiedi` apre un prompt e manda `{cmd:'action', id, valore}` → `onAction(id, valore)`. Anche clic sul nome squadra sulla TV.
 
+## Studio, suoni custom e fusioni
+- `studio.html` (link nel README): tab 🔊 Suoni (per ogni chiave: ▶️, 🎹 originale, 📁 file, 🎙️ registra 5 s, volume, ⬇️ scarica col nome per GitHub, ✕), ⭐ Emote speciali (select preset per skin + prova), 🤝 Fusioni (editor); speciali+fusioni → regolazioni.json completo da incollare su GitHub (come busto.html).
+- Suoni custom (ui.js): chiavi `emote:<id>`, `speciale:<pg>__<skin>`, `fusione:<id>`, `gioco:<nome sfx>` (ETICHETTE_GIOCO). `caricaSuoniCustom()` (host all'avvio): cartella `suoni/` su GitHub via API contents (file `emote--ride.mp3`, `--` = `:`) + IndexedDB `caciara-suoni` del browser (vince). Ogni `sfx.x()` prova prima il custom (max 6 s), poi il sintetizzato. `sfx.speciale(nome, chiaveSkin)`, `sfx.fusione(id, nome)`.
+- Fusioni: `_fusioni` in regolazioni.json → `fusioni` in personaggi.json (`{id, skin:[a,b], nome, emoji, suono, anim}`). emote.js `fusioniPer(p, tutti)`. Host `inviaFusioni()` (da renderPlayers) manda `{t:'fusioni', lista}`; telefono: sezione `#em-fus` nel vassoio → `{t:'fusione', id, con}` → host chiede all'altro `{t:'fusione-chiede'}` (modale `#fus-chiede`, 15 s) → `{t:'fusione-ok', si}` → `mostraFusione` (suono, anim su entrambi, banner `.fus-banner`), esiti `{t:'fusione-esito'}`. Pausa 8 s per coppia; rispetta mute emote.
+
 ## Schermata iniziale
 - `titleScreen()` in host.js: personaggi disegnati interi (`.floaters`), ognuno una volta sola con skin a caso, al massimo 8, posti in base al numero; senza personaggi torna ai mostrini.
 

@@ -81,3 +81,21 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .em-sp:active { transform: translateY(4px); box-shadow: 0 1px 0 #C8557F; }
 .em-sp.hit .e { animation: pop-in .4s cubic-bezier(.2,1.6,.4,1); }
 .em-grid.off ~ *, .em-sheet:has(.em-grid.off) .em-sp { opacity: .4; }
+
+/* ---------- emote fusione ---------- */
+.em-fus { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.em-fus-t { margin: 0; font-size: .85em; font-weight: 900; color: var(--ink-soft); }
+.em-fb { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; border-radius: 18px; text-align: left;
+  background: linear-gradient(135deg, #FFE1F0, #E5DBFF); box-shadow: 0 4px 0 #D6C3F2; font-family: var(--font); color: var(--ink); }
+.em-fb:active { transform: translateY(3px); box-shadow: 0 1px 0 #D6C3F2; }
+.em-fb .e { font-size: 34px; }
+.em-fb b { display: block; font-size: 1.05em; }
+.em-fb small { color: var(--ink-soft); font-weight: 700; }
+.fus-chiede { position: fixed; inset: 0; z-index: 60; background: rgba(42,24,64,.55); display: grid; place-items: center; padding: 20px; animation: fade-in .2s both; }
+.fus-box { width: 100%; max-width: 380px; background: #FFF8EE; border-radius: 30px; padding: 22px 18px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.3); animation: pop-in .4s cubic-bezier(.2,1.5,.4,1) both; }
+.fus-e { font-size: 80px; line-height: 1.1; animation: wiggle 1.2s ease-in-out infinite; }
+.fus-box h2 { margin: 6px 0 4px; font-size: 1.7em; }
+.fus-box p { margin: 0 0 16px; color: var(--ink-soft); font-size: 1.1em; }
+.fus-bt { display: flex; gap: 10px; }
+.fus-bt .btn:first-child { flex: 0 0 auto; }
+.fus-bt .btn:last-child { flex: 1; }

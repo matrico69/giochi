@@ -252,3 +252,13 @@
 .board.torneo .tsub { margin: -6px 0 10px; color: var(--ink-soft); font-size: 18px; text-align: center; }
 .board .brow .gain { width: 56px; text-align: right; font-family: var(--font-title); font-size: 24px; color: #23946A; }
 .board .brow small { font-size: .7em; color: var(--ink-soft); }
+
+/* ---------- emote fusione (banner in coppia) ---------- */
+.fus-banner { position: absolute; left: 50%; bottom: 290px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 18px;
+  padding: 10px 14px; border-radius: 80px; background: linear-gradient(135deg, #FFE1F0, #E5DBFF); color: #2A1840; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  animation: pop-in .5s cubic-bezier(.2,1.5,.4,1) both; transition: opacity .4s, transform .4s; }
+.fus-banner.via { opacity: 0; transform: translateX(-50%) translateY(20px); }
+.fus-t { display: flex; flex-direction: column; align-items: center; min-width: 260px; text-align: center; }
+.fus-t span { font-size: 50px; line-height: 1; }
+.fus-t b { font-family: var(--font-title); font-size: 36px; line-height: 1.1; }
+.fus-t small { font-size: 18px; font-weight: 800; opacity: .7; }

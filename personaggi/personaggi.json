@@ -364,5 +364,95 @@
     }
    }
   }
- }
+ },
+ "fusioni": [
+  {
+   "id": "duello",
+   "skin": [
+    "marco__pilota",
+    "giulia__norrisfan"
+   ],
+   "nome": "Duello in pista",
+   "emoji": "🏁",
+   "suono": "motore",
+   "anim": "sfreccia"
+  },
+  {
+   "id": "papaya",
+   "skin": [
+    "giulia__norrisfan",
+    "chiara__piastrifan"
+   ],
+   "nome": "Papaya power",
+   "emoji": "🧡",
+   "suono": "trombetta",
+   "anim": "tifo"
+  },
+  {
+   "id": "reali",
+   "skin": [
+    "marco__ilre",
+    "giulia__regina"
+   ],
+   "nome": "Coppia reale",
+   "emoji": "👑",
+   "suono": "fanfara",
+   "anim": "regale"
+  },
+  {
+   "id": "avengers",
+   "skin": [
+    "marco__tonystark",
+    "giulia__loki"
+   ],
+   "nome": "Avengers contro Loki",
+   "emoji": "⚡",
+   "suono": "reattore",
+   "anim": "illusione"
+  },
+  {
+   "id": "derby",
+   "skin": [
+    "fabio__banditomillanista",
+    "giulia__bobbymalen"
+   ],
+   "nome": "Derby!",
+   "emoji": "⚽",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "tifo",
+   "skin": [
+    "gaia__cheerleader",
+    "giulia__bobbymalen"
+   ],
+   "nome": "Gol e tifo",
+   "emoji": "📣",
+   "suono": "pompon",
+   "anim": "gol"
+  },
+  {
+   "id": "vampiro",
+   "skin": [
+    "luca__vampirobollito",
+    "gaia__sherlock"
+   ],
+   "nome": "Il caso del vampiro",
+   "emoji": "🔍",
+   "suono": "mistero",
+   "anim": "indaga"
+  },
+  {
+   "id": "grigliata",
+   "skin": [
+    "marco__cuoco",
+    "luca__bollito"
+   ],
+   "nome": "Grigliata bollente",
+   "emoji": "🔥",
+   "suono": "sfrigola",
+   "anim": "sciolto"
+  }
+ ]
 }

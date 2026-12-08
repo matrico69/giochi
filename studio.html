@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caciara · studio suoni ed emote</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    body { overflow: auto; padding: 24px; }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+    h1 { font-size: 34px; margin: 0; }
+    h2 { font-size: 22px; margin: 0 0 10px; }
+    .sub { opacity: .78; margin: -6px 0 0; line-height: 1.5; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tabs button { border: 0; padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font: 800 18px var(--font); cursor: pointer; opacity: .6; }
+    .tabs button.on { opacity: 1; background: var(--lilla); box-shadow: 0 5px 0 #7A52C7; }
+    .panel { background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.12); border-radius: 26px; padding: 18px 22px; }
+    .info { background: rgba(255,210,92,.12); border-color: rgba(255,210,92,.35); line-height: 1.5; }
+    .info code { background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 6px; }
+    .lista { display: flex; flex-direction: column; gap: 8px; }
+    .riga { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.06); }
+    .riga .nome { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; min-width: 0; }
+    .riga .nome .e { font-size: 28px; width: 36px; text-align: center; flex-shrink: 0; }
+    .riga .nome .av { flex-shrink: 0; }
+    .riga .nome small { display: block; font-weight: 700; opacity: .6; font-size: 13px; }
+    .chip { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 900; white-space: nowrap; background: rgba(255,255,255,.14); color: #fff; }
+    .chip.mac { background: var(--menta); color: #0F4A35; }
+    .chip.github { background: #63B8FF; color: #0D3557; }
+    .azioni { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+    .azioni button, .azioni a { border: 0; border-radius: 12px; padding: 8px 12px; font: 800 15px var(--font); cursor: pointer; background: #FFF6E8; color: var(--ink); text-decoration: none; }
+    .azioni button.rec { background: #FF8F9B; }
+    .azioni button.rec.on { background: #D8394A; color: #fff; animation: pulse .8s infinite; }
+    .azioni input[type=range] { width: 90px; accent-color: var(--giallo); }
+    select, input[type=text] { border: 0; border-radius: 12px; padding: 9px 10px; font: 700 15px var(--font); background: #FFF6E8; color: var(--ink); max-width: 100%; }
+    .fus { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px; border-radius: 22px; background: rgba(255,255,255,.06); }
+    .fus .coppia { display: flex; align-items: center; gap: 6px; font-size: 26px; }
+    .fus .campi { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .fus label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 900; opacity: .85; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row a.btn { text-decoration: none; }
+    textarea { width: 100%; height: 140px; border-radius: 14px; border: 0; padding: 12px; font: 13px/1.4 ui-monospace, Menlo, monospace; background: rgba(0,0,0,.35); color: #fff; resize: vertical; }
+    .steps { margin: 0; padding-left: 1.3em; line-height: 1.8; }
+    .gruppo h2 { margin-top: 6px; }
+    .hidden { display: none !important; }
+    .vuoto { opacity: .6; }
+  </style>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1>🎛️ Studio CACIARA</h1>
+    <p class="sub">Suoni personalizzati per emote, skin, fusioni e giochi · emote speciale di ogni skin · emote fusione tra due skin.</p>
+    <div class="tabs"><button data-t="suoni" class="on">🔊 Suoni</button><button data-t="speciali">⭐ Emote speciali</button><button data-t="fusioni">🤝 Fusioni</button></div>
+
+    <!-- ============ SUONI ============ -->
+    <section id="t-suoni">
+      <div class="panel info">
+        <b>Come funziona:</b> per ogni suono puoi <b>📁 caricare un file</b> (mp3, m4a, wav…) o <b>🎙️ registrarlo</b> col microfono (max 5 s).
+        Il suono si salva <b>in questo browser</b>: apri questa pagina <b>sul Mac della TV</b>, con lo stesso browser, e premi poi 🔄 Aggiorna in lobby.<br>
+        Per averlo su <b>qualsiasi computer</b>: premi <b>⬇️</b> (scarica il file col nome giusto) e caricalo su GitHub nella cartella
+        <a class="btn" style="padding:2px 10px;font-size:14px" target="_blank" rel="noopener" href="https://github.com/matrico69/giochi/upload/main/suoni">📁 suoni/</a> (Commit changes). Si suona per massimo 6 secondi.
+      </div>
+      <div id="suoni" class="lista"></div>
+    </section>
+
+    <!-- ============ SPECIALI ============ -->
+    <section id="t-speciali" class="hidden">
+      <div class="panel info">Scegli l'emote speciale di ogni skin e prova come suona e si muove. Poi in fondo: <b>📋 Copia</b> → <b>✏️ Apri il file su GitHub</b> → incolla e salva.</div>
+      <div id="speciali" class="lista"></div>
+    </section>
+
+    <!-- ============ FUSIONI ============ -->
+    <section id="t-fusioni" class="hidden">
+      <div class="panel info">Un'<b>emote fusione</b> compare sul telefono quando in stanza ci sono <b>tutte e due le skin</b>: uno la propone, l'altro conferma, e parte insieme sulla TV.
+        Puoi crearne quante vuoi. Il suono di ognuna si può anche sostituire con un file nella scheda 🔊 Suoni.</div>
+      <div id="fusioni" class="lista"></div>
+      <div class="row" style="margin-top:10px"><button class="btn menta" id="b-nuova">➕ Nuova fusione</button></div>
+    </section>
+
+    <!-- ============ SALVA (speciali + fusioni) ============ -->
+    <div class="panel hidden" id="salva">
+      <h2>💾 Salva emote speciali e fusioni</h2>
+      <ol class="steps">
+        <li>Premi <b>📋 Copia</b>.</li>
+        <li>Premi <b>✏️ Apri il file su GitHub</b>: si apre <code>regolazioni.json</code> in modifica.</li>
+        <li>Seleziona tutto, incolla, poi <b>Commit changes</b>. Dopo 1-2 minuti è nel gioco (🔄 Aggiorna in lobby).</li>
+      </ol>
+      <div class="row" style="margin:10px 0">
+        <button class="btn giallo" id="b-copia">📋 Copia</button>
+        <a class="btn cielo" target="_blank" rel="noopener" href="https://github.com/matrico69/giochi/edit/main/personaggi/regolazioni.json">✏️ Apri il file su GitHub</a>
+        <span id="copiato"></span>
+      </div>
+      <textarea id="json" readonly></textarea>
+    </div>
+  </div>
+
+<script type="module">
+import { sfx, audio, esc, toast, ETICHETTE_GIOCO, suoniCustom, caricaSuoniCustom, SuoniDB, suonaOriginale, fileDaChiave, decodifica } from './js/ui.js';
+import { EMOTE, SPECIALI, SUONI_SPECIALI, ANIM_SPECIALI, specialeDi } from './js/emote.js';
+import { PG, renderBust } from './js/avatar.js';
+
+const $ = s => document.querySelector(s);
+addEventListener('pointerdown', () => audio.unlock(), { once: true });
+
+let regol = {};
+try { regol = await (await fetch('personaggi/regolazioni.json', { cache: 'no-store' })).json(); } catch (e) {}
+let fusioni = (regol._fusioni || PG.fusioni || []).map(f => ({ ...f, skin: [...f.skin] }));
+await caricaSuoniCustom();
+
+const skins = [];
+for (const [pg, p] of Object.entries(PG.personaggi || {})) for (const [sk, s] of Object.entries(p.skin || {})) skins.push({ k: `${pg}__${sk}`, pg, sk, nome: `${p.nome} · ${s.nome}`, av: { pg, skin: sk } });
+const skinDa = k => skins.find(s => s.k === k);
+
+// ---------- tab ----------
+let tab = 'suoni';
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  tab = b.dataset.t;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  for (const t of ['suoni', 'speciali', 'fusioni']) $('#t-' + t).classList.toggle('hidden', t !== tab);
+  $('#salva').classList.toggle('hidden', tab === 'suoni');
+  disegna();
+});
+
+// ======================================================
+//  SUONI
+// ======================================================
+function righeSuoni() {
+  const g = [];
+  g.push({ titolo: '😀 Emote', righe: EMOTE.map(e => ({ k: 'emote:' + e.id, e: e.emoji, nome: e.label, sub: e.id })) });
+  g.push({ titolo: '⭐ Emote speciali delle skin', righe: skins.map(s => { const sp = specialeDi(s.av); return { k: 'speciale:' + s.k, av: s.av, nome: s.nome, sub: `${sp.emoji} ${sp.nome}`, extra: sp.suono }; }) });
+  g.push({ titolo: '🤝 Fusioni', righe: fusioni.map(f => ({ k: 'fusione:' + f.id, e: f.emoji, nome: f.nome, sub: f.skin.map(k => skinDa(k)?.nome || k).join(' + '), extra: f.suono })) });
+  g.push({ titolo: '🎮 Suoni dei giochi', righe: Object.entries(ETICHETTE_GIOCO).map(([k, l]) => ({ k: 'gioco:' + k, e: l.split(' ')[0], nome: l.split(' ').slice(1).join(' '), sub: k })) });
+  return g;
+}
+function disegnaSuoni() {
+  $('#suoni').innerHTML = righeSuoni().map(g => `<div class="gruppo"><h2>${g.titolo}</h2><div class="lista">${g.righe.map(r => {
+    const c = suoniCustom.get(r.k);
+    const chip = c ? (c.fonte === 'mac' ? '<span class="chip mac">🎵 tuo · su questo browser</span>' : '<span class="chip github">☁️ da GitHub</span>') : '<span class="chip">🎹 di fabbrica</span>';
+    return `<div class="riga" data-k="${esc(r.k)}" data-x="${esc(r.extra || '')}">
+      <div class="nome">${r.av ? `<span class="av">${renderBust(r.av, { size: 40 })}</span>` : `<span class="e">${r.e}</span>`}<div>${esc(r.nome)}<small>${esc(r.sub || '')}</small></div></div>
+      ${chip}
+      <div class="azioni">
+        <button data-a="play" title="Ascolta">▶️</button>
+        ${c ? '<button data-a="orig" title="Il suono di fabbrica">🎹</button>' : ''}
+        <button data-a="file" title="Carica un file audio">📁</button>
+        <button data-a="rec" class="rec" title="Registra col microfono">🎙️</button>
+        ${c?.fonte === 'mac' ? `<input type="range" min="0.1" max="2" step="0.05" value="${c.vol ?? 1}" data-a="vol" title="Volume">
+          <button data-a="giu" title="Scarica il file per GitHub">⬇️</button>
+          <button data-a="via" title="Togli e torna al suono di fabbrica">✕</button>` : ''}
+      </div></div>`;
+  }).join('')}</div></div>`).join('');
+  $('#suoni').querySelectorAll('.riga').forEach(r => {
+    const k = r.dataset.k, x = r.dataset.x;
+    const btn = a => r.querySelector(`[data-a="${a}"]`);
+    btn('play').onclick = () => { audio.unlock(); suonaChiaveOFabbrica(k, x); };
+    if (btn('orig')) btn('orig').onclick = () => { audio.unlock(); suonaOriginale(k, x); };
+    btn('file').onclick = () => {
+      const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.aac,.webm' });
+      inp.onchange = () => inp.files[0] && salva(k, inp.files[0], inp.files[0].name);
+      inp.click();
+    };
+    btn('rec').onclick = () => registra(k, btn('rec'));
+    if (btn('vol')) btn('vol').oninput = e => { const c = suoniCustom.get(k); if (c) { c.vol = Number(e.target.value); clearTimeout(c._t); c._t = setTimeout(async () => { const l = await SuoniDB.tutti(); const d = l.find(z => z.chiave === k); if (d) SuoniDB.metti({ ...d, vol: c.vol }); }, 300); } };
+    if (btn('vol')) btn('vol').onchange = () => suonaChiaveOFabbrica(k, x);
+    if (btn('via')) btn('via').onclick = async () => { await SuoniDB.togli(k); await caricaSuoniCustom(); disegna(); toast('Tornato al suono di fabbrica'); };
+    if (btn('giu')) btn('giu').onclick = async () => {
+      const l = await SuoniDB.tutti(); const d = l.find(z => z.chiave === k); if (!d) return;
+      const est = (d.nome?.match(/\.[a-z0-9]+$/i)?.[0] || (d.blob.type.includes('mp4') ? '.m4a' : d.blob.type.includes('webm') ? '.webm' : d.blob.type.includes('mpeg') ? '.mp3' : d.blob.type.includes('wav') ? '.wav' : '.m4a')).toLowerCase();
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(d.blob), download: fileDaChiave(k) + est });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast(`Scaricato <b>${esc(fileDaChiave(k) + est)}</b>: caricalo in suoni/ su GitHub`, 4000);
+    };
+  });
+}
+function suonaChiaveOFabbrica(k, extra) {
+  const c = suoniCustom.get(k);
+  if (c?.buf) {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = c.buf; g.gain.value = c.vol ?? 1; src.connect(g).connect(ctx.destination); src.start(); src.stop(ctx.currentTime + 6);
+  } else suonaOriginale(k, extra);
+}
+async function salva(k, blob, nome) {
+  if (blob.size > 3 * 1024 * 1024) return toast('File troppo grande (max 3 MB): taglialo prima');
+  try { await decodifica(await blob.arrayBuffer()); } catch (e) { return toast('Questo file audio non si riesce a leggere 😕'); }
+  await SuoniDB.metti({ chiave: k, blob, vol: 1, nome });
+  await caricaSuoniCustom(); disegna();
+  suonaChiaveOFabbrica(k);
+  toast('🎵 Suono salvato');
+}
+let registrando = null;
+async function registra(k, b) {
+  if (registrando) { registrando.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast('Serve il permesso per il microfono'); }
+  const rec = new MediaRecorder(stream), pezzi = [];
+  registrando = rec; b.classList.add('on'); b.textContent = '⏹️';
+  rec.ondataavailable = e => e.data.size && pezzi.push(e.data);
+  rec.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop()); registrando = null;
+    const blob = new Blob(pezzi, { type: rec.mimeType || 'audio/webm' });
+    await salva(k, blob, 'registrato' + (blob.type.includes('mp4') ? '.m4a' : '.webm'));
+  };
+  rec.start();
+  setTimeout(() => rec.state === 'recording' && rec.stop(), 5000);
+}
+
+// ======================================================
+//  SPECIALI
+// ======================================================
+const opzSpeciali = sel => Object.entries(SPECIALI).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.emoji} ${esc(v.nome)}</option>`).join('');
+function disegnaSpeciali() {
+  $('#speciali').innerHTML = skins.map(s => {
+    const r = regol[s.k]?.speciale; const base = typeof r === 'object' ? r?.base : r;
+    const pers = typeof r === 'object' && r ? `<small>personalizzata: ${esc(r.emoji || '')} ${esc(r.nome || '')}</small>` : '';
+    return `<div class="riga" data-k="${s.k}">
+      <div class="nome"><span class="av">${renderBust(s.av, { size: 54 })}</span><div>${esc(s.nome)}${pers}</div></div>
+      <select>${base ? '' : '<option value="">— a caso —</option>'}${opzSpeciali(base)}</select>
+      <div class="azioni"><button data-a="prova">▶️ Prova</button></div></div>`;
+  }).join('');
+  $('#speciali').querySelectorAll('.riga').forEach(r => {
+    const k = r.dataset.k, s = skinDa(k);
+    r.querySelector('select').onchange = e => {
+      const v = e.target.value, prima = regol[k]?.speciale;
+      regol[k] = { ...(regol[k] || {}) };
+      if (!v) delete regol[k].speciale;
+      else regol[k].speciale = typeof prima === 'object' && prima ? { ...prima, base: v, nome: SPECIALI[v].nome, emoji: SPECIALI[v].emoji, anim: undefined } : v;
+      if (typeof regol[k].speciale === 'object') for (const z of Object.keys(regol[k].speciale)) if (regol[k].speciale[z] === undefined) delete regol[k].speciale[z];
+      aggiornaJSON(); prova(r, k);
+    };
+    r.querySelector('[data-a="prova"]').onclick = () => prova(r, k);
+  });
+}
+function spAttuale(k) {
+  const r = regol[k]?.speciale;
+  if (typeof r === 'string') return SPECIALI[r];
+  if (r && typeof r === 'object') return { ...(SPECIALI[r.base] || {}), ...r };
+  return specialeDi(skinDa(k).av);
+}
+function prova(r, k) {
+  audio.unlock();
+  const sp = spAttuale(k); if (!sp) return;
+  const c = suoniCustom.get('speciale:' + k);
+  c ? suonaChiaveOFabbrica('speciale:' + k) : sfx.speciale(sp.suono);
+  const box = r.querySelector('.av'), s = skinDa(k);
+  box.innerHTML = renderBust(s.av, { size: 54, emote: 'sp-' + sp.anim });
+  clearTimeout(box._t); box._t = setTimeout(() => { box.innerHTML = renderBust(s.av, { size: 54 }); }, 2200);
+}
+
+// ======================================================
+//  FUSIONI
+// ======================================================
+const opzSkin = sel => skins.map(s => `<option value="${s.k}" ${s.k === sel ? 'selected' : ''}>${esc(s.nome)}</option>`).join('');
+const opz = (l, sel) => l.map(x => `<option ${x === sel ? 'selected' : ''}>${x}</option>`).join('');
+function disegnaFusioni() {
+  $('#fusioni').innerHTML = fusioni.map((f, i) => {
+    const a = skinDa(f.skin[0]), b = skinDa(f.skin[1]);
+    return `<div class="fus" data-i="${i}">
+      <div class="coppia">${a ? renderBust(a.av, { size: 64 }) : '❔'}<span class="e">${esc(f.emoji || '🤝')}</span>${b ? renderBust(b.av, { size: 64 }) : '❔'}</div>
+      <div class="campi">
+        <label>Nome<input type="text" data-c="nome" value="${esc(f.nome || '')}" maxlength="30"></label>
+        <label>Emoji<input type="text" data-c="emoji" value="${esc(f.emoji || '')}" maxlength="8"></label>
+        <label>Skin 1<select data-c="s0">${opzSkin(f.skin[0])}</select></label>
+        <label>Skin 2<select data-c="s1">${opzSkin(f.skin[1])}</select></label>
+        <label>Suono<select data-c="suono">${opz(SUONI_SPECIALI, f.suono)}</select></label>
+        <label>Movimento<select data-c="anim">${opz(ANIM_SPECIALI, f.anim)}</select></label>
+      </div>
+      <div class="azioni"><button data-a="prova">▶️ Prova</button><button data-a="del" title="Elimina">🗑️</button></div></div>`;
+  }).join('') || '<p class="vuoto">Nessuna fusione: creane una!</p>';
+  $('#fusioni').querySelectorAll('.fus').forEach(r => {
+    const i = Number(r.dataset.i), f = fusioni[i];
+    r.querySelectorAll('[data-c]').forEach(inp => inp.onchange = () => {
+      const c = inp.dataset.c, v = inp.value.trim();
+      if (c === 's0') f.skin[0] = v; else if (c === 's1') f.skin[1] = v; else f[c] = v;
+      aggiornaJSON(); disegnaFusioni();
+    });
+    r.querySelector('[data-a="prova"]').onclick = () => {
+      audio.unlock();
+      suoniCustom.get('fusione:' + f.id) ? suonaChiaveOFabbrica('fusione:' + f.id) : sfx.fusione(f.id, f.suono);
+      r.querySelectorAll('.coppia .avatar').forEach(el => { el.classList.add('em-sp-' + f.anim); setTimeout(() => el.classList.remove('em-sp-' + f.anim), 2200); });
+    };
+    r.querySelector('[data-a="del"]').onclick = () => { if (confirm(`Eliminare la fusione "${f.nome}"?`)) { fusioni.splice(i, 1); aggiornaJSON(); disegnaFusioni(); } };
+  });
+}
+$('#b-nuova').onclick = () => {
+  let id = 'fusione' + (fusioni.length + 1); while (fusioni.some(f => f.id === id)) id += 'x';
+  fusioni.push({ id, skin: [skins[0]?.k, skins[1]?.k], nome: 'Nuova fusione', emoji: '🤝', suono: 'fanfara', anim: 'gloria' });
+  aggiornaJSON(); disegnaFusioni();
+};
+
+// ======================================================
+//  SALVA
+// ======================================================
+function aggiornaJSON() {
+  const r = {};
+  for (const [k, v] of Object.entries(regol)) if (k !== '_fusioni') r[k] = v;
+  r._fusioni = fusioni;
+  $('#json').value = JSON.stringify(r, null, 1);
+}
+$('#b-copia').onclick = async () => {
+  aggiornaJSON();
+  try { await navigator.clipboard.writeText($('#json').value); } catch (e) { $('#json').select(); document.execCommand('copy'); }
+  $('#copiato').textContent = '✅ Copiato!'; setTimeout(() => $('#copiato').textContent = '', 2500);
+};
+
+function disegna() { if (tab === 'suoni') disegnaSuoni(); else if (tab === 'speciali') disegnaSpeciali(); else disegnaFusioni(); }
+aggiornaJSON();
+disegna();
+</script>
+</body>
+</html>

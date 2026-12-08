@@ -5,7 +5,7 @@
 //  partono appena scadono i 2 secondi (tiene solo l'ultima).
 //  Il game master può silenziarle tutte (🔇 Emote).
 // ============================================================
-import { pgSkin } from './avatar.js';
+import { pgSkin, PG } from './avatar.js';
 
 export const EMOTE = [
   { id: 'ride', emoji: '😂', label: 'Ahah' },
@@ -91,4 +91,25 @@ export function specialeDi(av = {}) {
   if (!SUONI_SPECIALI.includes(sp.suono)) sp = { ...sp, suono: 'fanfara' };
   if (!ANIM_SPECIALI.includes(sp.anim)) sp = { ...sp, anim: 'gloria' };
   return { id: 'speciale', label: 'Speciale', ...sp, av: 'sp-' + sp.anim };
+}
+
+// ------------------------------------------------------------
+//  Emote fusione: due skin precise in stanza insieme →
+//  uno propone, l'altro conferma, parte l'emote in coppia.
+//  Elenco in personaggi.json → fusioni (da regolazioni.json → _fusioni).
+//  { id, skin: ['marco__pilota', 'giulia__norrisfan'], nome, emoji, suono, anim }
+// ------------------------------------------------------------
+export const chiaveSkin = av => av?.pg ? `${av.pg}__${av.skin}` : null;
+export const FUSIONI = () => (PG.fusioni || []).filter(f => f?.id && Array.isArray(f.skin) && f.skin.length === 2);
+export const trovaFusione = id => FUSIONI().find(f => f.id === id);
+// le fusioni che il giocatore p può fare adesso con gli altri
+export function fusioniPer(p, tutti) {
+  const mia = chiaveSkin(p.avatar); if (!mia) return [];
+  const out = [];
+  for (const f of FUSIONI()) for (const lato of [0, 1]) {
+    if (f.skin[lato] !== mia) continue;
+    for (const q of tutti) if (q.id !== p.id && chiaveSkin(q.avatar) === f.skin[1 - lato] && !out.some(x => x.id === f.id && x.con === q.id))
+      out.push({ id: f.id, nome: f.nome, emoji: f.emoji || '🤝', con: q.id, conNome: q.name });
+  }
+  return out;
 }

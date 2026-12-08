@@ -127,7 +127,9 @@ def main():
         print(f'✓ {pg} / {skin}  rilevata faccia={trova_faccia(im)}')
     # cerchio del mezzo busto, UGUALE PER TUTTI: si sceglie con busto.html
     busto = regol.get('_busto', BUSTO)
-    json.dump({'tela': TELA, 'busto': busto, 'personaggi': pers}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # emote fusione tra due skin (si scelgono con studio.html)
+    fusioni = regol.get('_fusioni', [])
+    json.dump({'tela': TELA, 'busto': busto, 'personaggi': pers, 'fusioni': fusioni}, open(os.path.join(OUT, 'personaggi.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'{len(files)} immagini, {len(pers)} personaggi')
 
 

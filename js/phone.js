@@ -122,6 +122,10 @@ function onMessage(m) {
       render(m);
       break;
     case 'aggiorna': ricaricaTutto(); break;
+    case 'fusioni': fusioni = m.lista || []; disegnaFusioni(); break;
+    case 'fusione-chiede': chiestaFusione(m); break;
+    case 'fusione-scaduta': $('#fus-chiede').classList.add('hidden'); break;
+    case 'fusione-esito': toast(m.testo || (m.ok ? 'Fusione!' : 'Niente fusione'), 2200); if (m.ok) vibrate([60, 40, 120]); break;
     case 'trasloco': {
       const u = new URL(location.href); u.searchParams.set('c', m.code);
       toast(`🔑 Nuovo codice stanza: ${m.code}`, 2000);
@@ -204,6 +208,29 @@ $$('#em-grid .em-b').forEach(b => b.onclick = () => {
 });
 // la speciale dipende dalla skin che hai scelto
 let spTv = null;   // emote speciale come la vede la TV
+// ---------- emote fusione ----------
+let fusioni = [];
+function disegnaFusioni() {
+  const box = $('#em-fus');
+  box.classList.toggle('hidden', !fusioni.length);
+  box.innerHTML = fusioni.length ? `<p class="em-fus-t">🤝 Fusioni con chi è in stanza</p>` + fusioni.map((f, i) =>
+    `<button class="em-fb" data-i="${i}"><span class="e">${f.emoji}</span><span class="t"><b>${esc(f.nome)}</b><small>con ${esc(f.conNome)}</small></span></button>`).join('') : '';
+  box.querySelectorAll('.em-fb').forEach(b => b.onclick = () => {
+    const f = fusioni[Number(b.dataset.i)]; if (!f || !emoteOn) return;
+    room?.send({ t: 'fusione', id: f.id, con: f.con });
+    sfx.pop(); vibrate(30);
+    toast(`${f.emoji} Aspetto che ${esc(f.conNome)} accetti…`, 2500);
+  });
+}
+function chiestaFusione(m) {
+  $('#fus-e').textContent = m.emoji; $('#fus-tit').textContent = m.nome;
+  $('#fus-txt').textContent = `${m.daNome} vuole fare l'emote fusione con te!`;
+  $('#fus-chiede').classList.remove('hidden');
+  vibrate([100, 50, 100]); sfx.pop();
+  const rispondi = si => { $('#fus-chiede').classList.add('hidden'); room?.send({ t: 'fusione-ok', id: m.id, da: m.da, si }); };
+  $('#fus-si').onclick = () => rispondi(true);
+  $('#fus-no').onclick = () => rispondi(false);
+}
 function disegnaSpeciale() {
   const sp = spTv || specialeDi(me?.avatar || profile?.avatar);
   $('#em-sp').innerHTML = `<span class="e">${sp.emoji}</span><span class="t"><small>⭐ La tua speciale</small><b>${esc(sp.nome)}</b></span>`;

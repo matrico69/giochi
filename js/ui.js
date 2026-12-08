@@ -199,8 +199,6 @@ const SUONI_SPECIALI = {
   mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
 };
 export const sfx = {
-  speciale: nome => (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)(),
-  emote: id => (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)(),
   click: () => tone(660, { dur: .06, type: 'triangle', vol: .12 }),
   pop: () => tone(520, { dur: .14, type: 'sine', slide: 2.2, vol: .2 }),
   join: () => { tone(523, { dur: .12, type: 'triangle' }); tone(784, { dur: .18, type: 'triangle', when: .09 }); },
@@ -219,6 +217,99 @@ export const sfx = {
   fanfare: () => { [[523, 0], [659, .12], [784, .24], [1047, .36], [784, .52], [1047, .64]].forEach(([f, w]) => tone(f, { dur: .22, type: 'triangle', when: w, vol: .2 })); },
   timeUp: () => { tone(880, { dur: .5, type: 'square', vol: .1 }); tone(660, { dur: .6, type: 'square', vol: .1, when: .25 }); },
 };
+
+// ------------------------------------------------------------
+//  Suoni personalizzati (studio.html): file audio al posto dei
+//  suoni sintetizzati. Chiavi:
+//   emote:<id> · speciale:<pg>__<skin> · fusione:<id> · gioco:<nome>
+//  Fonti: cartella suoni/ su GitHub (file "emote--ride.mp3" ecc.)
+//  e quelli salvati su questo browser (IndexedDB "caciara-suoni"),
+//  che vincono sugli altri.
+// ------------------------------------------------------------
+export const ETICHETTE_GIOCO = {
+  correct: '✅ Risposta giusta', wrong: '❌ Risposta sbagliata', buzzer: '🚨 Buzzer (tempo finito, 5 secondi)', bip: '📢 BIP (Tabù)',
+  fanfare: '🎺 Fanfara / vittoria', timeUp: '⏰ Tempo scaduto', join: '👋 Entra un giocatore', leave: '🚪 Esce un giocatore',
+  whoosh: '💨 Cambio schermata', pop: '🫧 Pop', click: '🖱️ Click', tick: '⏱️ Tic', tock: '⏱️ Toc', buzz: '🔔 Buzz',
+};
+const ORIGINALI = { ...sfx };
+const CUSTOM = new Map();                 // chiave -> { buf, vol, fonte, url? }
+export const suoniCustom = CUSTOM;
+const DURATA_MAX = 6;
+const nuovoCtx = () => (actx ||= new (window.AudioContext || window.webkitAudioContext)());
+function suonaCustom(chiave) {
+  const c = CUSTOM.get(chiave);
+  if (!c?.buf || muted) return false;
+  audio.unlock();
+  const src = actx.createBufferSource(), g = actx.createGain();
+  src.buffer = c.buf; g.gain.value = c.vol ?? 1;
+  src.connect(g).connect(actx.destination); src.start(); src.stop(actx.currentTime + DURATA_MAX);
+  return true;
+}
+for (const k of Object.keys(ORIGINALI)) if (k !== 'tickSu') sfx[k] = (...a) => suonaCustom('gioco:' + k) || ORIGINALI[k](...a);
+sfx.emote = id => suonaCustom('emote:' + id) || (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)();
+sfx.speciale = (nome, skin) => (skin && suonaCustom('speciale:' + skin)) || (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)();
+sfx.fusione = (id, nome) => suonaCustom('fusione:' + id) || (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)();
+// il suono "di fabbrica", anche se ce n'è uno personalizzato
+export function suonaOriginale(chiave, extra) {
+  const [tipo, nome] = [chiave.slice(0, chiave.indexOf(':')), chiave.slice(chiave.indexOf(':') + 1)];
+  if (tipo === 'emote') return (SUONI_EMOTE[nome] || SUONI_EMOTE.saluta)();
+  if (tipo === 'speciale' || tipo === 'fusione') return (SUONI_SPECIALI[extra] || SUONI_SPECIALI.fanfara)();
+  if (tipo === 'gioco') return ORIGINALI[nome]?.();
+}
+export const suonaChiave = chiave => suonaCustom(chiave);
+
+export const fileDaChiave = k => k.replace(/:/g, '--');
+export const chiaveDaFile = f => f.replace(/\.[a-z0-9]+$/i, '').replace(/--/g, ':');
+export async function decodifica(arrayBuffer) {
+  const c = nuovoCtx();
+  return await new Promise((ok, ko) => { const r = c.decodeAudioData(arrayBuffer.slice(0), ok, ko); if (r?.then) r.then(ok, ko); });
+}
+export const SuoniDB = {
+  apri() {
+    return this._db ||= new Promise((ok, ko) => {
+      const r = indexedDB.open('caciara-suoni', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('suoni', { keyPath: 'chiave' });
+      r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+    });
+  },
+  async tutti() { const db = await this.apri(); return new Promise(ok => { const r = db.transaction('suoni').objectStore('suoni').getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => ok([]); }); },
+  async metti(x) { const db = await this.apri(); return new Promise(ok => { const t = db.transaction('suoni', 'readwrite'); t.objectStore('suoni').put(x); t.oncomplete = ok; t.onerror = ok; }); },
+  async togli(k) { const db = await this.apri(); return new Promise(ok => { const t = db.transaction('suoni', 'readwrite'); t.objectStore('suoni').delete(k); t.oncomplete = ok; t.onerror = ok; }); },
+};
+// dove sta il sito su GitHub (utente.github.io/repo) → elenco dei file in suoni/
+export function repoGitHub() {
+  const h = location.hostname;
+  if (!h.endsWith('.github.io')) return null;
+  return { owner: h.split('.')[0], repo: location.pathname.split('/').filter(Boolean)[0] || '' };
+}
+export async function caricaSuoniCustom() {
+  CUSTOM.clear();
+  const base = new URL('../', import.meta.url);
+  const gh = repoGitHub();
+  if (gh?.repo) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/suoni`, { cache: 'no-cache' });
+      if (r.ok) {
+        const files = (await r.json()).filter(f => f.type === 'file' && /\.(mp3|m4a|aac|wav|ogg|oga|webm|mp4)$/i.test(f.name));
+        await Promise.all(files.map(async f => {
+          try {
+            const url = new URL('suoni/' + f.name, base).href;
+            const buf = await decodifica(await (await fetch(url)).arrayBuffer());
+            CUSTOM.set(chiaveDaFile(f.name), { buf, vol: 1, fonte: 'github', url, file: f.name });
+          } catch (e) {}
+        }));
+      }
+    } catch (e) {}
+  }
+  for (const x of await SuoniDB.tutti().catch(() => [])) {
+    try {
+      const buf = await decodifica(await x.blob.arrayBuffer());
+      const prima = CUSTOM.get(x.chiave);
+      CUSTOM.set(x.chiave, { buf, vol: x.vol ?? 1, fonte: 'mac', nome: x.nome, blob: x.blob, github: prima?.fonte === 'github' });
+    } catch (e) {}
+  }
+  return CUSTOM;
+}
 
 // ---------- QR code ----------
 let qrLib = null;
