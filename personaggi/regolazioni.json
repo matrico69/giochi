@@ -27,7 +27,7 @@
   },
   "faccia": [
    490,
-   280,
+   255,
    245
   ]
  },
@@ -71,9 +71,9 @@
   "skin": "Regina",
   "speciale": "regina",
   "faccia": [
-   506,
+   482,
    290,
-   245
+   250
   ]
  },
  "marco__pilota": {
@@ -94,22 +94,42 @@
  },
  "antoniomispiego__base": {
   "skin": "Base",
-  "speciale": "spiego"
+  "speciale": "spiego",
+  "faccia": [
+   504,
+   295,
+   240
+  ]
  },
  "antoniomispiego__villaecartone": {
   "skin": "Villa e Cartone",
-  "speciale": "urlo"
+  "speciale": "urlo",
+  "faccia": [
+   504,
+   295,
+   240
+  ]
  },
  "chiara": {
   "nome": "Chiara"
  },
  "chiara__base": {
   "skin": "Base",
-  "speciale": "bacio"
+  "speciale": "bacio",
+  "faccia": [
+   502,
+   295,
+   245
+  ]
  },
  "chiara__tennis": {
   "skin": "Tennis",
-  "speciale": "ace"
+  "speciale": "ace",
+  "faccia": [
+   562,
+   295,
+   245
+  ]
  },
  "giulia__bobbemalle": {
   "skin": "Bobbe Malle",
