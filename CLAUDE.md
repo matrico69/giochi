@@ -62,6 +62,9 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 ## iPad: layout
 Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometro (spostato lì su richiesta).
 
+## Lettore QR
+`js/scanner.js`: `scansionaQR()` apre la fotocamera a schermo intero (overlay `.qr-scan`, CSS in theme.css), usa `BarcodeDetector` se c'è, altrimenti jsQR da jsdelivr; `leggiCodice(testo)` → `{code, pin}`. Telefono: `#b-scan` nella schermata del codice; iPad: `#b-scan` nel login (col QR del game master entra da solo). Serve HTTPS (GitHub Pages ok).
+
 ## Schermo intero
 `bottoneSchermoIntero(btn)` in ui.js (telefono header, GM header): Fullscreen API (anche webkit per iPad); su iPhone, dove non esiste, spiega "Aggiungi alla schermata Home" (meta apple-mobile-web-app-capable, icona.png, manifest.webmanifest).
 

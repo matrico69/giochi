@@ -3,6 +3,7 @@
 // ============================================================
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar } from './avatar.js';
+import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
@@ -43,6 +44,14 @@ function askCode(msg) {
   };
   $('#b-code').onclick = go;
   inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  $('#b-scan').hidden = !puoScansionare();
+  $('#b-scan').onclick = async () => {
+    const t = await scansionaQR({ titolo: 'Inquadra il QR sulla TV' });
+    if (t === null) return;
+    const { code: c } = leggiCodice(t);
+    if (!c) { $('#p-code .hint').textContent = 'Quel QR non è di CACIARA: riprova o scrivi il codice'; return; }
+    inp.value = c; go();
+  };
 }
 
 // ------------------------------------------------------------

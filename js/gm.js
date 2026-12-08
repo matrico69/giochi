@@ -3,6 +3,7 @@
 // ============================================================
 import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
+import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto, preparaFoto } from './ui.js';
 
 const params = new URLSearchParams(location.search);
@@ -22,6 +23,16 @@ function login(msg) {
     if (code.length !== 4 || pin.length !== 4) return ($('#err').textContent = 'Servono 4 lettere e 4 cifre');
     history.replaceState(null, '', `?c=${code}&pin=${pin}${params.has('local') ? '&local=1' : ''}`);
     connect();
+  };
+  $('#b-scan').hidden = !puoScansionare();
+  $('#b-scan').onclick = async () => {
+    const t = await scansionaQR({ titolo: 'Inquadra il QR del game master sulla TV' });
+    if (t === null) return;
+    const l = leggiCodice(t);
+    if (!l.code) return ($('#err').textContent = 'Quel QR non è di CACIARA');
+    $('#in-code').value = l.code;
+    if (l.pin) { $('#in-pin').value = l.pin; $('#b-login').click(); }
+    else $('#err').textContent = 'Codice letto: ora scrivi il PIN (o inquadra il QR del game master)';
   };
 }
 
