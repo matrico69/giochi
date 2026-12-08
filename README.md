@@ -97,6 +97,12 @@ Per togliere un personaggio basta cancellare la sua immagine da `personaggi/orig
 3. Il giocatore urla **3 risposte**. Poi: **VALIDA 👍 / BOCCIATA 👎** dai telefoni degli altri (maggioranza = +1, parità = bocciata), oppure decidi tu. Puoi sempre forzare il risultato o **🔁 Rifai** la stessa domanda.
 Domande in `giochi/cinque-secondi/domande.json` (una per riga, seguono "Dimmi 3…"). Tasti: `1-9` giocatore, `V` valida, `B` bocciata, `C` cambia domanda.
 
+## Sarabanda 🎵
+Basi karaoke (senza voce) da playlist YouTube, suonate dal Mac; titolo e cantante arrivano da soli sull'iPad. Categorie in `giochi/sarabanda/categorie.json`.
+- **🔔 Tutti contro tutti**: chi preme per primo PRENOTA sul telefono, risponde a voce; ✅ +1, ❌ resta bloccato per quella canzone.
+- **⚔️ 1 contro 1**: 8 caselle e 90 secondi a testa (il tempo scorre solo mentre suona la tua canzone). Ordine: G1 caselle 1-4, G2 1-4, G1 5-8, G2 5-8, poi le caselle passate (gialle) una a testa. Dall'iPad: ✅ Giusto, ❌ Sbagliato, ⏭️ Passo. Vince chi ha più verdi; a parità chi ha più tempo. Sulla TV i due personaggi interi ai lati.
+Tasti: `G` giusto, `X` sbagliato, `N` passo, `R` rivela.
+
 ## Punteggi e modalità torneo 🏆
 Ogni partita ha la sua classifica: si parte da 0 e il podio finale è solo di quella partita.
 Quiz Lampo dà punti in base alla velocità, Passaparola 1 punto per lettera, Tabù 1 punto a parola a tutta la squadra (−1 se il BIP vale).

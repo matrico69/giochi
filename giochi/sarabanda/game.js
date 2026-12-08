@@ -62,10 +62,12 @@ export default {
     const CAT = cfg.categorie;
     const DURATA = cfg.durata || 30;
     const PUNTI = cfg.punti ?? 1;
-    const { esc, sfx, renderBust } = ctx;
+    const { esc, sfx, renderBust, renderAvatar } = ctx;
 
     let scelte = new Set(CAT.slice(0, 1).map(c => c.id));
     let modo = 'inizio';                 // inizio | caso
+    let gioco = 'tutti';                 // tutti (prenota dal telefono) | sfida (1 contro 1)
+    let sfidanti = [];
     let fase = 'impostazioni';           // impostazioni | carico | pronto | ascolto | prenotato | rivela
     let player = null, ytPlayer = null;
     const ids = new Map();               // categoria -> [videoId]
@@ -96,7 +98,7 @@ export default {
     });
     player = ytPlayer;
     // per controlli e prove dalla console
-    window.__sarabanda = { player, ids, get canzone() { return canzone; }, get fase() { return fase; } };
+    window.__sarabanda = { player, ids, get canzone() { return canzone; }, get fase() { return fase; }, get sf() { return sf; } };
 
     // id dei video di una playlist: la "metto in coda" e aspetto che l'elenco cambi
     async function leggiPlaylist(list) {
@@ -127,9 +129,13 @@ export default {
       pulisci(); fase = 'impostazioni';
       try { player.stopVideo(); } catch (e) {}
       ctx.setQuestion(null); ctx.markPlayers({});
-      ctx.stage.innerHTML = `<div class="sb"><div class="sb-setup">
+      ctx.stage.innerHTML = `<div class="sbg"><div class="sb-setup">
         <h1 class="sb-title">🎵 Sarabanda</h1>
-        <p class="sb-sub">Scegli le categorie (anche più di una) e come parte la canzone</p>
+        <div class="sb-row">
+          <button class="sb-modo big ${gioco === 'tutti' ? 'on' : ''}" data-g="tutti">🔔 Tutti contro tutti <small>chi prenota per primo dal telefono</small></button>
+          <button class="sb-modo big ${gioco === 'sfida' ? 'on' : ''}" data-g="sfida">⚔️ 1 contro 1 <small>8 canzoni a testa, 90 secondi</small></button>
+        </div>
+        <p class="sb-sub">Categorie (anche più di una) e come parte la canzone</p>
         <div class="sb-cats">${CAT.map(c => `<button class="sb-cat ${scelte.has(c.id) ? 'on' : ''}" data-c="${c.id}"><span class="e">${c.emoji}</span><b>${esc(c.nome)}</b></button>`).join('')}</div>
         <div class="sb-row">
           <button class="sb-modo ${modo === 'inizio' ? 'on' : ''}" data-m="inizio">⏮️ Dall'inizio</button>
@@ -139,14 +145,17 @@ export default {
       </div></div>`;
       ctx.stage.querySelectorAll('[data-c]').forEach(b => b.onclick = () => azione('c:' + b.dataset.c));
       ctx.stage.querySelectorAll('[data-m]').forEach(b => b.onclick = () => azione('m:' + b.dataset.m));
+      ctx.stage.querySelectorAll('[data-g]').forEach(b => b.onclick = () => azione('g:' + b.dataset.g));
       ctx.stage.querySelector('[data-a="via"]').onclick = () => azione('via');
       ctx.setInfo(`Categorie: ${[...scelte].map(id => catDi(id)?.nome).join(', ')} · ${modo === 'inizio' ? 'dall\'inizio' : 'punto a caso'}`);
       ctx.setControls([
+        { id: 'g:tutti', label: 'Tutti contro tutti', icon: gioco === 'tutti' ? '✅' : '🔔', style: gioco === 'tutti' ? 'lilla' : 'panna' },
+        { id: 'g:sfida', label: '1 contro 1', icon: gioco === 'sfida' ? '✅' : '⚔️', style: gioco === 'sfida' ? 'lilla' : 'panna' },
         ...CAT.map(c => ({ id: 'c:' + c.id, label: c.nome, icon: scelte.has(c.id) ? '✅' : c.emoji, style: scelte.has(c.id) ? 'menta' : 'panna' })),
         { id: 'c:*', label: scelte.size === CAT.length ? 'Solo la prima' : 'Tutte mischiate', icon: '🔀', style: 'cielo' },
         { id: 'm:inizio', label: 'Dall\'inizio', icon: modo === 'inizio' ? '✅' : '⏮️', style: modo === 'inizio' ? 'menta' : 'panna' },
         { id: 'm:caso', label: 'Da un punto a caso', icon: modo === 'caso' ? '✅' : '🎲', style: modo === 'caso' ? 'menta' : 'panna' },
-        { id: 'via', label: 'Si gioca!', icon: '▶️', style: 'lilla' },
+        { id: 'via', label: gioco === 'sfida' ? 'Avanti: chi si sfida?' : 'Si gioca!', icon: '▶️', style: 'menta' },
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
       ]);
       ctx.phoneWait(null, { title: 'Sarabanda', text: 'Il game master sceglie le categorie… 🎶', emoji: '🎵' });
@@ -155,7 +164,7 @@ export default {
     async function preparaCanzoni() {
       fase = 'carico';
       ctx.setControls([]);
-      ctx.stage.innerHTML = `<div class="sb"><div class="sb-carico"><div class="sb-disco small"></div><h2>Preparo le canzoni…</h2><p></p></div></div>`;
+      ctx.stage.innerHTML = `<div class="sbg"><div class="sb-carico"><div class="sb-disco small"></div><h2>Preparo le canzoni…</h2><p></p></div></div>`;
       const p = ctx.stage.querySelector('.sb-carico p');
       for (const id of scelte) {
         if (ids.has(id) && ids.get(id).length) continue;
@@ -165,7 +174,7 @@ export default {
       }
       const tot = [...scelte].reduce((s, id) => s + (ids.get(id)?.length || 0), 0);
       if (!tot) { ctx.toast('⚠️ Non riesco a caricare le playlist: controlla internet'); return schermataImpostazioni(); }
-      prossima();
+      if (gioco === 'sfida') iniziaSfida(); else prossima();
     }
 
     // ======================================================
@@ -185,7 +194,7 @@ export default {
       fase = 'pronto'; n++; prenota = null; bloccati = new Set(); ascoltati = 0;
       canzone = pesca();
       const c = catDi(canzone.cat);
-      ctx.stage.innerHTML = `<div class="sb sb-gioco">
+      ctx.stage.innerHTML = `<div class="sbg sb-gioco">
         <div class="sb-top"><span class="sb-pill">Canzone ${n}</span><span class="sb-pill cat">${c.emoji} ${esc(c.nome)}</span></div>
         <div class="sb-centro">
           <div class="sb-disco"><i></i></div>
@@ -205,6 +214,33 @@ export default {
         { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
       ]);
       for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, { title: `Canzone ${n}`, text: `${c.emoji} ${c.nome} · tieniti pronto a prenotare!`, emoji: '🎧' });
+    }
+
+    // fa partire la canzone attuale (comune alle due modalità)
+    function avviaVideo() {
+      player.loadVideoById({ videoId: canzone.id, startSeconds: 0 });
+      try { player.unMute(); player.setVolume(100); } catch (e) {}
+      let primo = true;
+      const cb = s => {
+        if (s !== YT.PlayerState.PLAYING || !primo) return;
+        primo = false; statoCb.delete(cb);
+        const d = player.getVideoData?.() || {};
+        canzone.info = { ...pulisciTitolo(d.title || ''), raw: d.title || '' };
+        if (modo === 'caso') { const dur = player.getDuration() || 180; player.seekTo(Math.round(dur * (.2 + Math.random() * .4)), true); }
+        infoGM();
+      };
+      statoCb.add(cb);
+      clearTimeout(avvio);
+      avvio = setTimeout(() => {
+        if (fase === 'ascolto' && player.getPlayerState() !== YT.PlayerState.PLAYING) {
+          const g = ctx.stage.querySelector('.sb-gioco, .sbs');
+          if (g && !g.querySelector('.sb-sblocca')) {
+            g.insertAdjacentHTML('beforeend', '<button class="sb-sblocca">🔊 Tocca lo schermo (o premi spazio) per far partire la musica</button>');
+            g.querySelector('.sb-sblocca').onclick = e => { e.currentTarget.remove(); player.playVideo(); };
+            ctx.setInfo('⚠️ Il Mac ha bloccato l\'audio: tocca lo schermo del Mac una volta');
+          }
+        }
+      }, 3000);
     }
 
     function parti() {
@@ -252,7 +288,7 @@ export default {
     function infoGM() {
       const c = catDi(canzone.cat), i = canzone.info || {};
       ctx.setQuestion({
-        titolo: `🎵 Canzone ${n} · ${c.emoji} ${c.nome}`,
+        titolo: gioco === 'sfida' && sf?.att ? `⚔️ ${sf.g[sf.att.g].p.name} · casella ${sf.att.s + 1} · ${c.emoji} ${c.nome}` : `🎵 Canzone ${n} · ${c.emoji} ${c.nome}`,
         testo: i.titolo ? `${i.titolo}${i.artista ? ' — ' + i.artista : ''}` : '…',
         nota: i.raw ? `Su YouTube: ${i.raw}` : '',
       });
@@ -350,6 +386,7 @@ export default {
       const t = setInterval(() => { v -= 10; try { player.setVolume(Math.max(0, v)); } catch (e) {} if (v <= 0) { clearInterval(t); try { player.pauseVideo(); player.setVolume(100); } catch (e) {} } }, 120);
     }
     function saltaCanzone(errore) {
+      if (gioco === 'sfida') return cambiaCanzoneSfida(errore);
       pulisci();
       try { player.stopVideo(); } catch (e) {}
       if (errore) ctx.toast('⏭️ Questa canzone non si può riprodurre: passo alla prossima');
@@ -372,6 +409,209 @@ export default {
     }
 
     // ======================================================
+    //  1 CONTRO 1 — 8 caselle a testa, 90 secondi a testa
+    //  Ordine: G1 caselle 1-4, G2 1-4, G1 5-8, G2 5-8; poi le caselle
+    //  PASSATE si rigiocano una a testa. Il tempo scorre solo mentre
+    //  suona la canzone del giocatore di turno.
+    //  Vince chi ha più verdi; a parità chi ha più tempo rimasto.
+    // ======================================================
+    const CASELLE = 8, TEMPO_SFIDA = cfg.tempoSfida || 90;
+    let sf = null;   // { g: [{ p, cas: [null|'giusta'|'sbagliata'|'passo'], tempo }], coda: [{g,s}], att: {g,s} }
+    const fmtT = t => String(Math.max(0, Math.ceil(t)));
+
+    function schermataSfidanti() {
+      pulisci(); fase = 'sfidanti';
+      sfidanti = sfidanti.filter(id => ctx.player(id)).slice(0, 2);
+      const list = ctx.players();
+      ctx.stage.innerHTML = `<div class="sbg"><div class="sb-setup">
+        <h1 class="sb-title small">⚔️ Chi si sfida?</h1>
+        <p class="sb-sub">Scegli 2 giocatori: il n° 1 parte per primo</p>
+        <div class="sbs-pick">${list.map(p => `<button class="sbs-pl ${sfidanti.includes(p.id) ? 'on' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: 100, emote: sfidanti.includes(p.id) ? 'saluta' : undefined })}<span>${esc(p.name)}</span>${sfidanti.includes(p.id) ? `<i>${sfidanti.indexOf(p.id) + 1}</i>` : ''}</button>`).join('')}</div>
+        <div class="sb-row"><button class="btn panna" data-a="impostazioni">↩ Impostazioni</button><button class="btn big menta" data-a="via-sfida" ${sfidanti.length === 2 ? '' : 'disabled'}>▶ Via alla sfida</button></div>
+      </div></div>`;
+      ctx.stage.querySelectorAll('.sbs-pl').forEach(b => b.onclick = () => azione('p:' + b.dataset.id));
+      ctx.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => azione(b.dataset.a));
+      ctx.setInfo('1 contro 1: scegli 2 giocatori');
+      ctx.setControls([
+        ...list.map(p => ({ id: 'p:' + p.id, label: p.name + (sfidanti.includes(p.id) ? ` (${sfidanti.indexOf(p.id) + 1}°)` : ''), icon: sfidanti.includes(p.id) ? '🟢' : '⚪', style: sfidanti.includes(p.id) ? 'menta' : 'panna' })),
+        { id: 'via-sfida', label: 'Via alla sfida', icon: '▶️', style: sfidanti.length === 2 ? 'lilla' : 'panna' },
+        { id: 'impostazioni', label: 'Impostazioni', icon: '↩️', style: 'panna' },
+      ]);
+    }
+
+    function iniziaSfida() {
+      sf = { g: sfidanti.map(id => ({ p: ctx.player(id), cas: Array(CASELLE).fill(null), tempo: TEMPO_SFIDA })), coda: [], att: null };
+      for (const [g, da] of [[0, 0], [1, 0], [0, 4], [1, 4]]) for (let s = da; s < da + 4; s++) sf.coda.push({ g, s });
+      n = 0;
+      disegnaSfida();
+      prossimoTurno();
+    }
+
+    function disegnaSfida() {
+      ctx.stage.innerHTML = `<div class="sbg sbs">
+        ${sf.g.map((x, g) => `
+          <div class="sbs-lato g${g}"><div class="sbs-pg">${renderAvatar(x.p.avatar, { size: 290 })}</div><div class="sbs-nome">${esc(x.p.name)}</div><div class="sbs-tempo">${fmtT(x.tempo)}</div></div>
+          <div class="sbs-cas g${g}">${x.cas.map((c, s) => `<i data-s="${s}"><b>${s + 1}</b></i>`).join('')}</div>`).join('')}
+        <div class="sbs-centro">
+          <div class="sb-top"><span class="sb-pill sbs-n">Canzone</span><span class="sb-pill cat sbs-cat"></span></div>
+          <div class="sb-disco"><i></i></div>
+          <div class="sb-eq">${Array.from({ length: 12 }, (_, i) => `<i style="animation-delay:${(-i * .13).toFixed(2)}s"></i>`).join('')}</div>
+          <div class="sb-stato"></div>
+          <div class="sbs-riv"></div>
+        </div>
+      </div>`;
+      aggiornaSfida();
+    }
+    function aggiornaSfida() {
+      const root = ctx.stage.querySelector('.sbs'); if (!root || !sf) return;
+      sf.g.forEach((x, g) => {
+        const lato = root.querySelector(`.sbs-lato.g${g}`);
+        lato.classList.toggle('on', sf.att?.g === g && fase !== 'fine-sfida');
+        lato.classList.toggle('fuori', x.tempo <= 0);
+        const t = lato.querySelector('.sbs-tempo'); t.textContent = fmtT(x.tempo); t.classList.toggle('low', x.tempo <= 10 && x.tempo > 0);
+        root.querySelectorAll(`.sbs-cas.g${g} i`).forEach((el, s) => {
+          el.className = (x.cas[s] || '') + (sf.att?.g === g && sf.att?.s === s && ['ascolto', 'cambio', 'giudicata'].includes(fase) ? ' cur' : '');
+        });
+      });
+      const c = canzone && catDi(canzone.cat);
+      const nn = root.querySelector('.sbs-n'); if (nn) nn.textContent = sf.att ? `${sf.g[sf.att.g].p.name} · casella ${sf.att.s + 1}` : 'Sfida';
+      const cc = root.querySelector('.sbs-cat'); if (cc) cc.textContent = c ? `${c.emoji} ${c.nome}` : '';
+    }
+    function setAvatarSfida(g, emote, ms = 2200) {
+      const el = ctx.stage.querySelector(`.sbs-lato.g${g} .sbs-pg`); if (!el) return;
+      el.innerHTML = renderAvatar(sf.g[g].p.avatar, { size: 290, emote });
+      clearTimeout(el._t); el._t = setTimeout(() => { if (el.isConnected) el.innerHTML = renderAvatar(sf.g[g].p.avatar, { size: 290 }); }, ms);
+    }
+
+    function prossimoTurno() {
+      pulisci();
+      let t = null;
+      while (sf.coda.length) { const x = sf.coda.shift(); if (sf.g[x.g].tempo > 0 && sf.g[x.g].cas[x.s] === null) { t = x; break; } }
+      if (!t) {
+        // recupero: le caselle passate, una a testa (si alterna)
+        const ordine = sf.att ? [1 - sf.att.g, sf.att.g] : [0, 1];
+        for (const g of ordine) { const s = sf.g[g].tempo > 0 ? sf.g[g].cas.findIndex(c => c === 'passo') : -1; if (s >= 0) { t = { g, s }; break; } }
+      }
+      if (!t) return fineSfida();
+      const cambio = !sf.att || sf.att.g !== t.g;
+      sf.att = t;
+      canzone = pesca(); n++;
+      ctx.stage.querySelector('.sbs-riv').innerHTML = '';
+      const x = sf.g[t.g];
+      for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, p.id === x.p.id
+        ? { title: 'Tocca a te!', text: 'Ascolta e dì il titolo a voce 🎤', emoji: '🎵' }
+        : { title: `${sf.g[0].p.name} vs ${sf.g[1].p.name}`, text: `Tocca a ${x.p.name}`, emoji: '⚔️' });
+      if (cambio) {
+        fase = 'cambio';
+        aggiornaSfida();
+        ctx.stage.querySelector('.sb-stato').innerHTML = `Tocca a <b>${esc(x.p.name)}</b>! <small>${fmtT(x.tempo)} secondi</small>`;
+        ctx.stage.querySelector('.sbs')?.classList.remove('suona');
+        setAvatarSfida(t.g, 'saluta', 3000);
+        sfx.whoosh();
+        ctx.setInfo(`⚔️ Tocca a ${x.p.name} · premi Via`);
+        ctx.setQuestion({ titolo: `⚔️ Tocca a ${x.p.name} (${fmtT(x.tempo)} s)`, testo: 'Premi “Via” quando è pronto', nota: '' });
+        ctx.setControls([
+          { id: 'via-turno', label: `Via! (${x.p.name})`, icon: '▶️', style: 'menta' },
+          { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
+        ]);
+      } else partiSfida();
+    }
+
+    function partiSfida() {
+      fase = 'ascolto';
+      aggiornaSfida();
+      const x = sf.g[sf.att.g];
+      ctx.stage.querySelector('.sbs')?.classList.add('suona');
+      ctx.stage.querySelector('.sb-stato').textContent = `${x.p.name}, che canzone è? 🎤`;
+      ctx.stage.querySelector('.sbs-riv').innerHTML = '';
+      avviaVideo();
+      infoGM();
+      controlliSfida();
+      clearInterval(tInt);
+      tInt = setInterval(() => {
+        if (!ctx.alive) return pulisci();
+        if (fase !== 'ascolto' || ctx.paused || player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+        x.tempo = Math.max(0, x.tempo - .1);
+        const el = ctx.stage.querySelector(`.sbs-lato.g${sf.att.g} .sbs-tempo`);
+        if (el) { el.textContent = fmtT(x.tempo); el.classList.toggle('low', x.tempo <= 10); }
+        if (x.tempo <= 10 && Math.abs(x.tempo % 1) < .05 && x.tempo > 0) sfx.tick();
+        if (x.tempo <= 0) tempoFinito();
+      }, 100);
+    }
+    function controlliSfida() {
+      const x = sf.g[sf.att.g];
+      ctx.setInfo(`⚔️ ${x.p.name} · casella ${sf.att.s + 1} · ⏱ ${fmtT(x.tempo)} s`);
+      ctx.setControls([
+        { id: 'giusta', label: 'Giusto', icon: '✅', style: 'menta' },
+        { id: 'sbagliata', label: 'Sbagliato', icon: '❌', style: 'corallo' },
+        { id: 'passo', label: 'Passo', icon: '⏭️', style: 'giallo' },
+        { id: 'pausa', label: 'Ferma / riprendi (ferma anche il tempo)', icon: '⏯️', style: 'cielo' },
+        { id: 'avanti10', label: '+10 secondi nel brano', icon: '⏩', style: 'panna' },
+        { id: 'salta', label: 'Cambia canzone (non conta)', icon: '🔄', style: 'panna' },
+        { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
+      ]);
+    }
+    function giudicaSfida(esito) {
+      if (fase !== 'ascolto' || !sf?.att) return;
+      pulisci();
+      const { g, s } = sf.att, x = sf.g[g];
+      x.cas[s] = esito;
+      fase = 'giudicata';
+      try { player.pauseVideo(); } catch (e) {}
+      ctx.stage.querySelector('.sbs')?.classList.remove('suona');
+      if (esito === 'giusta') { ctx.addPoints(x.p.id, PUNTI); st(x.p.id).giuste++; sfx.correct(); setAvatarSfida(g, 'esulta'); }
+      else if (esito === 'sbagliata') { st(x.p.id).sbagliate++; sfx.wrong(); setAvatarSfida(g, 'triste'); }
+      else { sfx.whoosh(); }
+      aggiornaSfida();
+      const i = canzone.info || {};
+      ctx.stage.querySelector('.sb-stato').textContent = esito === 'giusta' ? '✅ Giusto!' : esito === 'sbagliata' ? '❌ Sbagliato!' : '⏭️ Passo';
+      ctx.stage.querySelector('.sbs-riv').innerHTML = i.titolo ? `<div class="card"><b>${esc(i.titolo)}</b>${i.artista ? `<span>${esc(i.artista)}</span>` : ''}</div>` : '';
+      ctx.setControls([]);
+      tOut = setTimeout(() => { if (ctx.alive && fase === 'giudicata') prossimoTurno(); }, 1800);
+    }
+    function tempoFinito() {
+      pulisci();
+      const { g } = sf.att, x = sf.g[g];
+      fase = 'giudicata';
+      try { player.pauseVideo(); } catch (e) {}
+      sfx.timeUp(); setAvatarSfida(g, 'triste', 3000);
+      ctx.stage.querySelector('.sbs')?.classList.remove('suona');
+      ctx.stage.querySelector('.sb-stato').textContent = `⏰ Tempo finito per ${x.p.name}!`;
+      aggiornaSfida();
+      ctx.setControls([]);
+      tOut = setTimeout(() => { if (ctx.alive && fase === 'giudicata') prossimoTurno(); }, 2500);
+    }
+    function cambiaCanzoneSfida(errore) {
+      if (!['ascolto', 'cambio'].includes(fase)) return;
+      if (errore) ctx.toast('⏭️ Questa canzone non si può riprodurre: ne metto un\'altra');
+      canzone = pesca();
+      if (fase === 'ascolto') { try { player.stopVideo(); } catch (e) {} avviaVideo(); infoGM(); }
+      aggiornaSfida();
+    }
+    function fineSfida() {
+      pulisci(); fase = 'fine-sfida';
+      try { player.stopVideo(); } catch (e) {}
+      const v = sf.g.map(x => x.cas.filter(c => c === 'giusta').length);
+      const w = v[0] !== v[1] ? (v[0] > v[1] ? 0 : 1) : sf.g[0].tempo !== sf.g[1].tempo ? (sf.g[0].tempo > sf.g[1].tempo ? 0 : 1) : -1;
+      aggiornaSfida();
+      sf.g.forEach((x, g) => setAvatarSfida(g, w < 0 || w === g ? 'esulta' : 'triste', 600000));
+      const root = ctx.stage.querySelector('.sbs');
+      root.classList.remove('suona');
+      if (w >= 0) root.querySelector(`.sbs-lato.g${w}`).classList.add('vince');
+      root.querySelector('.sb-stato').innerHTML = w < 0 ? '🤝 Pareggio perfetto!' : `🏆 Vince <b>${esc(sf.g[w].p.name)}</b>!`;
+      root.querySelector('.sbs-riv').innerHTML = `<div class="card fin"><b>${v[0]} – ${v[1]}</b><span>${v[0] === v[1] && w >= 0 ? 'Pari di verdi: vince chi ha più tempo' : 'canzoni indovinate'}</span></div>`;
+      if (w >= 0) { sfx.fanfare(); ctx.confetti(); ctx.medaglia(sf.g[w].p.id, { emoji: '⚔️', nome: 'Re della Sarabanda', desc: `${v[w]} su ${CASELLE}` }); }
+      for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, w < 0 ? { title: 'Pareggio!', emoji: '🤝' } : p.id === sf.g[w].p.id ? { title: 'Hai vinto la sfida!', emoji: '🏆', mood: 'felice' } : { title: `Vince ${sf.g[w].p.name}`, text: `${v[0]} – ${v[1]}`, emoji: '⚔️' });
+      ctx.setInfo(w < 0 ? `Pareggio ${v[0]} – ${v[1]}` : `Vince ${sf.g[w].p.name} · ${v[0]} – ${v[1]}`);
+      ctx.setQuestion(null);
+      ctx.setControls([
+        { id: 'nuova-sfida', label: 'Nuova sfida', icon: '⚔️', style: 'menta' },
+        { id: 'impostazioni', label: 'Impostazioni', icon: '⚙️', style: 'panna' },
+        { id: 'end', label: 'Fine partita (podio)', icon: '🏁', style: 'corallo' },
+      ]);
+    }
+
+    // ======================================================
     //  AZIONI
     // ======================================================
     function azione(id) {
@@ -383,24 +623,37 @@ export default {
         sfx.click(); return schermataImpostazioni();
       }
       if (id.startsWith('m:') && fase === 'impostazioni') { modo = id.slice(2); sfx.click(); return schermataImpostazioni(); }
+      if (id.startsWith('g:') && fase === 'impostazioni') { gioco = id.slice(2); sfx.click(); return schermataImpostazioni(); }
+      if (id.startsWith('p:') && fase === 'sfidanti') {
+        const pid = id.slice(2);
+        if (sfidanti.includes(pid)) sfidanti = sfidanti.filter(x => x !== pid); else { sfidanti.push(pid); if (sfidanti.length > 2) sfidanti.shift(); }
+        sfx.click(); return schermataSfidanti();
+      }
+      if (gioco === 'sfida' && ['giusta', 'sbagliata', 'passo'].includes(id)) return giudicaSfida(id);
       switch (id) {
-        case 'via': if (fase === 'impostazioni') preparaCanzoni(); break;
+        case 'via': if (fase === 'impostazioni') { if (gioco === 'sfida') schermataSfidanti(); else preparaCanzoni(); } break;
+        case 'via-sfida': if (fase === 'sfidanti' && sfidanti.length === 2) preparaCanzoni(); break;
+        case 'via-turno': if (fase === 'cambio') partiSfida(); break;
+        case 'nuova-sfida': if (fase === 'fine-sfida') schermataSfidanti(); break;
         case 'via-canzone': parti(); break;
         case 'prossima': if (fase === 'rivela') prossima(); break;
-        case 'salta': if (['pronto', 'ascolto'].includes(fase)) saltaCanzone(false); break;
+        case 'salta': if (['pronto', 'ascolto', 'cambio'].includes(fase)) saltaCanzone(false); break;
         case 'pausa':
-          if (fase === 'ascolto') { const s = player.getPlayerState(); if (s === YT.PlayerState.PLAYING) player.pauseVideo(); else player.playVideo(); setTimeout(controlliAscolto, 300); }
+          if (fase === 'ascolto') { const s = player.getPlayerState(); if (s === YT.PlayerState.PLAYING) player.pauseVideo(); else player.playVideo(); if (gioco !== 'sfida') setTimeout(controlliAscolto, 300); }
           break;
         case 'avanti10': if (fase === 'ascolto') player.seekTo((player.getCurrentTime() || 0) + 10, true); break;
         case 'rivela': rivela(null); break;
         case 'giusta': giudica(true); break;
         case 'sbagliata': giudica(false); break;
-        case 'impostazioni': if (['pronto', 'rivela'].includes(fase)) schermataImpostazioni(); break;
+        case 'impostazioni': if (['pronto', 'rivela', 'sfidanti', 'fine-sfida'].includes(fase)) schermataImpostazioni(); break;
         case 'end': if (fase === 'impostazioni') ctx.end({ podio: false }); else fine(); break;
         case 'next':
           if (fase === 'impostazioni') azione('via');
           else if (fase === 'pronto') parti();
           else if (fase === 'rivela') prossima();
+          else if (fase === 'sfidanti') azione('via-sfida');
+          else if (fase === 'cambio') partiSfida();
+          else if (fase === 'fine-sfida') fine();
           break;
       }
     }
@@ -414,13 +667,14 @@ export default {
         const k = e.key.toLowerCase();
         if (k === 'g') azione('giusta');
         else if (k === 'x') azione('sbagliata');
+        else if (k === 'n' && gioco === 'sfida') azione('passo');
         else if (k === 'r') azione('rivela');
       },
       onPause(v) {
         if (fase !== 'ascolto') return;
         try { v ? player.pauseVideo() : player.playVideo(); } catch (e) {}
       },
-      onPlayerJoin(p) { if (fase === 'ascolto' && conTel(p)) { ctx.sendTo(p.id, 'prenota', { n, bloccato: bloccati.has(p.id) }); disegnaGiu(); } },
+      onPlayerJoin(p) { if (fase === 'ascolto' && gioco === 'tutti' && conTel(p)) { ctx.sendTo(p.id, 'prenota', { n, bloccato: bloccati.has(p.id) }); disegnaGiu(); } },
       destroy() {
         pulisci();
         try { player.destroy(); } catch (e) {}

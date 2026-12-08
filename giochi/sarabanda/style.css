@@ -2,7 +2,7 @@
 body.sb-on #timer { display: none !important; }
 /* player YouTube: suona ma non si vede (niente testi karaoke a schermo) */
 #sb-yt-box { position: fixed; left: 0; top: 0; width: 320px; height: 180px; opacity: 0; pointer-events: none; z-index: 0; }
-.sb { position: absolute; inset: 0; }
+.sbg { position: absolute; inset: 0; }
 
 /* impostazioni */
 .sb-setup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
@@ -86,3 +86,55 @@ body.sb-on #timer { display: none !important; }
 .sbp-msg .big { font-size: 90px; line-height: 1; animation: pop-in .4s cubic-bezier(.2,1.5,.4,1) both; }
 .sbp-msg h1 { font-size: 2.3em; }
 .sbp-msg p { color: var(--ink-soft); margin: 0; font-size: 1.15em; line-height: 1.45; }
+
+/* ============ Sarabanda 1 contro 1 ============ */
+.sb-modo.big { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 28px; border-radius: 26px; font-size: 24px; font-family: var(--font-title); }
+.sb-modo.big small { font-family: var(--font); font-size: 15px; font-weight: 700; opacity: .75; }
+.sb-title.small { font-size: 60px; }
+.sbs-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1200px; }
+.sbs-pl { position: relative; width: 140px; padding: 12px 6px 10px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: rgba(255,255,255,.07); border: 3px solid rgba(255,255,255,.1); font-size: 18px; transition: transform .2s; }
+.sbs-pl:hover { transform: translateY(-4px); }
+.sbs-pl.on { background: rgba(185,139,255,.22); border-color: var(--lilla); transform: translateY(-6px); }
+.sbs-pl i { position: absolute; top: -10px; right: -8px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--font-title); background: var(--giallo); color: var(--ink); box-shadow: 0 3px 0 #C8891C; }
+
+/* i due sfidanti in piedi ai lati, come in TV */
+.sbs-lato { position: absolute; top: 40px; bottom: 10px; width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; transition: opacity .3s, filter .3s; opacity: .55; filter: saturate(.7); }
+.sbs-lato.g0 { left: 14px; } .sbs-lato.g1 { right: 14px; }
+.sbs-lato.on, .sbs-lato.vince { opacity: 1; filter: none; }
+.sbs-lato.fuori { opacity: .35; filter: grayscale(.8); }
+.sbs-pg { position: relative; width: 290px; height: 290px; }
+.sbs-pg .avatar { width: 290px; height: 290px; filter: drop-shadow(0 16px 22px rgba(0,0,0,.45)); }
+.sbs-lato.on .sbs-pg::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: -6px; height: 34px; border-radius: 50%; background: radial-gradient(rgba(255,210,92,.75), transparent 70%); filter: blur(4px); }
+.sbs-lato.vince .sbs-pg::before { content: ''; position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(rgba(255,210,92,.5), transparent 65%); }
+.sbs-nome { font-family: var(--font-title); font-size: 34px; }
+.sbs-tempo { min-width: 150px; padding: 4px 20px; border-radius: 22px; text-align: center; font-family: var(--font-title); font-weight: 700; font-size: 64px; line-height: 1.1; font-variant-numeric: tabular-nums;
+  background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.12); }
+.sbs-lato.on .sbs-tempo { border-color: var(--giallo); background: rgba(255,210,92,.14); }
+.sbs-tempo.low { color: #FF9A8E; border-color: #FF7A6B; animation: pulse .5s ease-in-out infinite; }
+
+/* le 8 caselle */
+.sbs-cas { position: absolute; top: 60px; width: 150px; display: flex; flex-direction: column; gap: 10px; }
+.sbs-cas.g0 { left: 330px; } .sbs-cas.g1 { right: 330px; }
+.sbs-cas i { position: relative; height: 62px; border-radius: 999px; font-style: normal; background: rgba(0,0,0,.25); border: 2.5px solid rgba(255,255,255,.12); transition: background .25s, transform .25s, box-shadow .25s; }
+.sbs-cas i b { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: .45; }
+.sbs-cas i.giusta { background: linear-gradient(#3FE08F, #19B866); border-color: transparent; box-shadow: 0 4px 0 #0E7A43; }
+.sbs-cas i.sbagliata { background: linear-gradient(#FF7068, #E5484D); border-color: transparent; box-shadow: 0 4px 0 #9E2A38; }
+.sbs-cas i.passo { background: linear-gradient(#FFD75E, #E5B12E); border-color: transparent; box-shadow: 0 4px 0 #A57A14; }
+.sbs-cas i.giusta b, .sbs-cas i.sbagliata b, .sbs-cas i.passo b { opacity: .7; color: rgba(0,0,0,.6); }
+.sbs-cas i.cur { transform: scale(1.08); border-color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 0 24px rgba(255,210,92,.6); }
+.sbs-cas i.giusta, .sbs-cas i.sbagliata, .sbs-cas i.passo { animation: pop-in .35s cubic-bezier(.2,1.6,.4,1); }
+
+/* centro */
+.sbs-centro { position: absolute; left: 500px; right: 500px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.sbs-centro .sb-top { position: static; flex-wrap: wrap; }
+.sbs-centro .sb-pill { font-size: 18px; }
+.sbs-centro .sb-disco { width: 300px; height: 300px; }
+.sbs.suona .sb-disco { animation: sb-spin 1.8s linear infinite; }
+.sbs.suona .sb-eq i { opacity: 1; animation: sb-eq .9s ease-in-out infinite; }
+.sbs-centro .sb-stato { font-size: 36px; text-align: center; line-height: 1.2; min-height: 44px; }
+.sbs-centro .sb-stato small { display: block; font-family: var(--font); font-size: 20px; opacity: .7; }
+.sbs-riv { min-height: 90px; }
+.sbs-riv .card { padding: 12px 26px; color: var(--ink); text-align: center; display: flex; flex-direction: column; animation: pop-in .4s cubic-bezier(.2,1.5,.4,1) both; }
+.sbs-riv .card b { font-family: var(--font-title); font-size: 32px; line-height: 1.1; }
+.sbs-riv .card span { font-size: 20px; color: var(--ink-soft); }
+.sbs-riv .card.fin b { font-size: 64px; }
