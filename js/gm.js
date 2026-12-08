@@ -99,6 +99,12 @@ function drawGame() {
       <div class="ctl-grid">${ctl.map(x => `<button class="btn ${x.style || 'panna'}" data-a="${esc(x.id)}">${x.icon || ''} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
     c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
+      const x = ctl.find(k => k.id === b.dataset.a);
+      if (x?.chiedi) {                       // il gioco chiede un testo (es. nome squadra)
+        const v = prompt(x.chiedi, x.valore || '');
+        if (v === null) return;
+        return cmd('action', { id: x.id, valore: v });
+      }
       cmd('action', { id: b.dataset.a });
     });
   } else {

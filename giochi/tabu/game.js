@@ -16,10 +16,7 @@ function css() {
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-const SQUADRE_BASE = [
-  { nome: 'Rossi', emoji: '🔴' },
-  { nome: 'Blu', emoji: '🔵' },
-];
+import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '../../js/squadre.js';
 
 export default {
   nome: 'Tabù',
@@ -43,7 +40,7 @@ export default {
     const PUNTI = cfg.puntiParola ?? 1;             // punti a ogni membro della squadra per ogni parola
     const PEN = cfg.penalitaBip ?? 1;
     const TEMPO_VOTO = cfg.tempoVoto || 15;
-    const SQ = SQUADRE_BASE.map((s, i) => ({ ...s, ...(cfg.squadre?.[i] || {}) }));
+    const SQ = nomiSquadre(cfg.squadre);   // 🔴/🔵 con i nomi scelti dal GM (o Rossi/Blu)
     const { esc, sfx, renderBust } = ctx;
 
     // tutte le parole in MAIUSCOLO
@@ -102,10 +99,12 @@ export default {
         </div>
       </div></div>`;
       ctx.stage.querySelectorAll('.tb-pl').forEach(b => b.onclick = () => cambia(b.dataset.id));
+      ctx.stage.querySelectorAll('.tb-team h2').forEach((h, i) => { h.title = 'Clicca per cambiare nome'; h.style.cursor = 'pointer'; h.onclick = () => { const v = prompt(`Nome della squadra ${SQ[i].emoji} (vuoto = nome base)`, SQ[i].nome); if (v !== null) rinomina(i, v); }; });
       ctx.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => azione(b.dataset.a));
       ctx.setInfo(`Squadre: ${SQ[0].nome} ${membri(0).length} · ${SQ[1].nome} ${membri(1).length}`);
       ctx.setControls([
         ...ctx.players().map(p => { const s = squadra.get(p.id); return { id: 'p:' + p.id, label: `${p.name} → ${SQ[1 - s].nome}`, icon: SQ[s].emoji, style: s ? 'cielo' : 'rosa' }; }),
+        ...controlliNomi(SQ),
         { id: 'mischia', label: 'Mischia squadre', icon: '🔀', style: 'panna' },
         { id: 'inizia', label: riprendi ? 'Riprendi la partita' : 'Inizia la partita', icon: '▶️', style: ok ? 'menta' : 'panna' },
         riprendi ? { id: 'end', label: 'Termina partita', icon: '🏁', style: 'corallo' } : { id: 'end', label: 'Esci dal gioco', icon: '🚪', style: 'corallo' },
@@ -134,8 +133,8 @@ export default {
       fase = 'pronto'; indovinate = []; passi = 0; carta = null;
       tmr.tot = tmr.rest = TEMPO; tmr.run = false;
       ctx.setControls([]); ctx.setQuestion(null);
-      ctx.phoneWait(null, { title: `Tocca ai ${SQ[attiva].nome}!`, text: 'Guarda la TV 📺', emoji: SQ[attiva].emoji });
-      await ctx.intermezzo('round', { titolo: `Tocca ai ${SQ[attiva].nome}!`, sottotitolo: `Descrive ${desc.name}`, durata: 2000 });
+      ctx.phoneWait(null, { title: `Tocca a ${SQ[attiva].nome}!`, text: 'Guarda la TV 📺', emoji: SQ[attiva].emoji });
+      await ctx.intermezzo('round', { titolo: `Tocca a ${SQ[attiva].nome}!`, sottotitolo: `Descrive ${desc.name}`, durata: 2000 });
       if (!ctx.alive || fase !== 'pronto') return;
       disegnaGioco();
       for (const p of ctx.players()) if (!p.local) inviaVista(p);
@@ -253,7 +252,7 @@ export default {
       if (box) {
         box.classList.add('fatto', pen ? 'pen' : 'salvo');
         box.querySelector('.tb-esito').innerHTML = pen
-          ? `<b>−1</b> ai ${esc(SQ[attiva].nome)}`
+          ? `<b>−1</b> a ${esc(SQ[attiva].nome)}`
           : forza === false ? 'Non vale: si continua! 😇' : si === no && voti.size ? 'Parità: niente penalità 😇' : 'Niente penalità 😇';
       }
       ctx.phoneWait(null, { title: pen ? 'Punto tolto!' : 'Niente penalità', text: 'Si riparte…', emoji: pen ? '🚨' : '😇', mood: pen ? 'triste' : 'felice' });
@@ -292,7 +291,7 @@ export default {
       ctx.setQuestion(null);
       ctx.setInfo(`Fine turno ${turniFatti}/${turniTot} · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`);
       ctx.setControls([
-        { id: 'prossimo', label: ultimo ? 'Risultati finali' : `Tocca ai ${SQ[1 - attiva].nome}`, icon: ultimo ? '🏆' : '▶️', style: 'menta' },
+        { id: 'prossimo', label: ultimo ? 'Risultati finali' : `Tocca a ${SQ[1 - attiva].nome}`, icon: ultimo ? '🏆' : '▶️', style: 'menta' },
         ...(ultimo ? [{ id: 'altro-giro', label: 'Ancora un giro a testa', icon: '🔁', style: 'cielo' }] : []),
         { id: 'squadre', label: 'Modifica squadre', icon: '👥', style: 'panna' },
         { id: 'end', label: 'Termina partita', icon: '🏁', style: 'corallo' },
@@ -323,7 +322,7 @@ export default {
       await ctx.intermezzo('classifica', { titolo: 'E vincono…' });
       if (!ctx.alive) return;
       ctx.stage.innerHTML = `<div class="tb"><div class="tb-final">
-        <h1 class="tb-title">${v < 0 ? '🤝 Pareggio!' : `${SQ[v].emoji} Vincono i ${esc(SQ[v].nome)}!`}</h1>
+        <h1 class="tb-title">${v < 0 ? '🤝 Pareggio!' : `${SQ[v].emoji} Vince ${esc(SQ[v].nome)}!`}</h1>
         <div class="tb-fscore"><span class="c0">${punti[0]}</span><i>–</i><span class="c1">${punti[1]}</span></div>
         <div class="tb-teams">${[0, 1].map(s => `
           <div class="tb-team t${s} ${v === s ? 'win' : v >= 0 ? 'lose' : ''}">
@@ -447,7 +446,7 @@ export default {
         if (p.id === desc.id) return ctx.sendTo(p.id, 'pronto', { tempo: TEMPO, passi: PASSI });
         return ctx.phoneWait(p.id, ruolo(p) === 'compagno'
           ? { title: `Descrive ${desc.name}`, text: 'Tocca alla tua squadra: preparati a indovinare!', emoji: '👂' }
-          : { title: `Tocca ai ${SQ[attiva].nome}`, text: 'Tu controlli le parole vietate: tieniti pronto a bippare!', emoji: '🕵️' });
+          : { title: `Tocca a ${SQ[attiva].nome}`, text: 'Tu controlli le parole vietate: tieniti pronto a bippare!', emoji: '🕵️' });
       }
       if (fase === 'gioco' && carta) {
         const r = ruolo(p);
@@ -464,7 +463,14 @@ export default {
     // ======================================================
     //  AZIONI
     // ======================================================
-    function azione(id) {
+    function rinomina(i, v) {
+      if (v === null) salvaNomeSquadra(i, ''); else salvaNomeSquadra(i, v);
+      Object.assign(SQ[i], nomiSquadre(cfg.squadre)[i]);
+      sfx.pop(); schermataSquadre();
+    }
+    function azione(id, valore) {
+      if (id.startsWith('nome:') && fase === 'squadre') return rinomina(+id.slice(5), valore ?? '');
+      if (id === 'nomi-base' && fase === 'squadre') { nomiBaseSquadre(); [0, 1].forEach(i => Object.assign(SQ[i], nomiSquadre(cfg.squadre)[i])); sfx.pop(); return schermataSquadre(); }
       if (id.startsWith('p:')) return fase === 'squadre' && cambia(id.slice(2));
       switch (id) {
         case 'mischia': if (fase === 'squadre') { mischia(); sfx.whoosh(); schermataSquadre(); } break;
@@ -515,7 +521,7 @@ export default {
         if (d.a === 'bip' && fase === 'gioco' && d.n === nCarta && ruolo(p) === 'avversario') return bip(p.id);
         if (d.a === 'voto') return vota(p, d.v);
       },
-      onAction(id) { azione(id); },
+      onAction(id, valore) { azione(id, valore); },
       onKey(e) {
         const k = e.key.toLowerCase();
         if (k === 'g') giusta();
@@ -548,7 +554,7 @@ export default {
     if (view === 'squadra') {
       root.innerHTML = `<div class="tp tp-msg sq${data.sq}">
         <div class="tp-big">${data.emoji || '❔'}</div>
-        <h1>Sei nei ${esc(data.nome || '…')}</h1>
+        <h1>Sei in ${esc(data.nome || '…')}</h1>
         <p>${data.compagni?.length ? 'Con ' + data.compagni.map(esc).join(', ') : 'Per ora sei da solo 😅'}</p>
         <button class="btn panna" id="tp-c">🔁 Cambia squadra</button>
       </div>`;

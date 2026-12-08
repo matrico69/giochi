@@ -9,6 +9,8 @@
 //  Domande in domande.json (punti: 10 alla 1ª, 9 alla 2ª… o punti propri).
 // ============================================================
 
+import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '../../js/squadre.js';
+
 function css() {
   const href = new URL('style.css', import.meta.url).href;
   if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
@@ -28,7 +30,7 @@ export default {
     css();
     const cfg = await ctx.loadJSON('domande.json');
     const ROUND = cfg.round || 5, MAXERR = cfg.errori || 3;
-    const SQ = [{ nome: 'Rossi', emoji: '🔴' }, { nome: 'Blu', emoji: '🔵' }].map((s, i) => ({ ...s, ...(cfg.squadre?.[i] || {}) }));
+    const SQ = nomiSquadre(cfg.squadre);   // 🔴/🔵 con i nomi scelti dal GM (o Rossi/Blu)
     const { esc, sfx, renderBust, renderAvatar } = ctx;
 
     const squadra = new Map();
@@ -61,10 +63,12 @@ export default {
         <div class="ff-row"><button class="btn panna" data-a="mischia">🔀 Mischia</button><button class="btn big menta" data-a="inizia" ${ok ? '' : 'disabled'}>▶ Inizia</button></div>
       </div></div>`;
       ctx.stage.querySelectorAll('.ff-pl').forEach(b => b.onclick = () => azione('p:' + b.dataset.id));
+      ctx.stage.querySelectorAll('.ff-team h2').forEach((h, i) => { h.title = 'Clicca per cambiare nome'; h.style.cursor = 'pointer'; h.onclick = () => { const v = prompt(`Nome della squadra ${SQ[i].emoji} (vuoto = nome base)`, SQ[i].nome); if (v !== null) rinomina(i, v); }; });
       ctx.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => azione(b.dataset.a));
       ctx.setInfo(`Squadre · ${SQ[0].nome} ${membri(0).length} · ${SQ[1].nome} ${membri(1).length}`);
       ctx.setControls([
         ...ctx.players().map(p => { const s = squadra.get(p.id); return { id: 'p:' + p.id, label: `${p.name} → ${SQ[1 - s].nome}`, icon: SQ[s].emoji, style: s ? 'cielo' : 'rosa' }; }),
+        ...controlliNomi(SQ),
         { id: 'mischia', label: 'Mischia squadre', icon: '🔀', style: 'panna' },
         { id: 'inizia', label: 'Inizia', icon: '▶️', style: ok ? 'menta' : 'panna' },
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
@@ -106,7 +110,7 @@ export default {
 
     function infoGM(extra) {
       ctx.setQuestion({
-        titolo: `Round ${r}/${ROUND} · ${fase === 'steal' ? `🦹 STEAL dei ${SQ[1 - attiva].nome}` : `tocca ai ${SQ[attiva].nome}`} · errori ${errori}/${MAXERR}`,
+        titolo: `Round ${r}/${ROUND} · ${fase === 'steal' ? `🦹 STEAL di ${SQ[1 - attiva].nome}` : `tocca a ${SQ[attiva].nome}`} · errori ${errori}/${MAXERR}`,
         testo: q.domanda,
         elenco: q.risposte.map((t, i) => ({ t: `${t} · ${ptsDi(q, i)}`, ok: rivelate.has(i) })),
         nota: extra || `In palio: ${piatto} · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`,
@@ -126,8 +130,8 @@ export default {
       ctx.setInfo(`Round ${r}: chi gioca?`);
       infoGM('Scegli quale squadra gioca questo round');
       ctx.setControls([
-        { id: 'gioca:0', label: `Giocano i ${SQ[0].nome}`, icon: SQ[0].emoji, style: attiva === 0 ? 'menta' : 'panna' },
-        { id: 'gioca:1', label: `Giocano i ${SQ[1].nome}`, icon: SQ[1].emoji, style: attiva === 1 ? 'menta' : 'panna' },
+        { id: 'gioca:0', label: `Gioca ${SQ[0].nome}`, icon: SQ[0].emoji, style: attiva === 0 ? 'menta' : 'panna' },
+        { id: 'gioca:1', label: `Gioca ${SQ[1].nome}`, icon: SQ[1].emoji, style: attiva === 1 ? 'menta' : 'panna' },
         { id: 'cambia', label: 'Cambia domanda', icon: '🔄', style: 'panna' },
         { id: 'cat', label: `Categoria sulla TV: ${mostraCat ? 'sì' : 'no'}`, icon: '👁️', style: 'panna' },
         { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
@@ -151,7 +155,7 @@ export default {
       controlliGioco();
       for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, squadra.get(p.id) === s
         ? { title: 'Tocca a voi!', text: 'Dite le risposte più popolari 🗣️', emoji: SQ[s].emoji }
-        : { title: `Giocano i ${SQ[s].nome}`, text: `Se sbagliano ${MAXERR} volte potete rubare! 🦹`, emoji: '👀' });
+        : { title: `Gioca ${SQ[s].nome}`, text: `Se sbagliano ${MAXERR} volte potete rubare! 🦹`, emoji: '👀' });
     }
     function controlliGioco() {
       ctx.setInfo(`Round ${r} · ${SQ[attiva].nome} · errori ${errori}/${MAXERR} · in palio ${piatto}`);
@@ -176,7 +180,7 @@ export default {
       } else if (fase === 'steal') {
         rivelate.add(i); piatto += ptsDi(q, i);
         sfx.correct(); flip(i); aggiorna();
-        chiudi(1 - attiva, `🦹 Rubato! I ${esc(SQ[1 - attiva].nome)} si prendono tutto`);
+        chiudi(1 - attiva, `🦹 Rubato! ${esc(SQ[1 - attiva].nome)} si prende tutto`);
       } else if (fase === 'esito') {
         // a round finito: scopri le altre (in grigio, niente punti)
         rivelate.add(i); flip(i, true);
@@ -198,7 +202,7 @@ export default {
         } else controlliGioco();
       } else if (fase === 'steal') {
         stealErr = true; bigX(1); aggiorna();
-        tOut = setTimeout(() => chiudi(attiva, `Steal fallito! I ${esc(SQ[attiva].nome)} si tengono il piatto`), 1400);
+        tOut = setTimeout(() => chiudi(attiva, `Steal fallito! ${esc(SQ[attiva].nome)} si tiene il piatto`), 1400);
         ctx.setControls([]);
       }
     }
@@ -213,9 +217,9 @@ export default {
       if (fase !== 'gioco') return;
       fase = 'steal'; aggiorna();
       const s = 1 - attiva;
-      banner(`🦹 STEAL!`, `I ${esc(SQ[s].nome)} possono rubare <b>${piatto}</b> punti con una sola risposta`, 'steal');
+      banner(`🦹 STEAL!`, `${esc(SQ[s].nome)} può rubare <b>${piatto}</b> punti con una sola risposta`, 'steal');
       sfx.bip ? sfx.bip() : sfx.whoosh();
-      ctx.setInfo(`🦹 STEAL dei ${SQ[s].nome}: una sola risposta`);
+      ctx.setInfo(`🦹 STEAL di ${SQ[s].nome}: una sola risposta`);
       infoGM(`Una sola risposta: se è sul tabellone toccala (rubano ${piatto}+), altrimenti “Steal fallito”`);
       ctx.setControls([
         ...bottoniRisposte(),
@@ -231,10 +235,10 @@ export default {
       punti[s] += piatto;
       membri(s).forEach(p => { if (piatto) ctx.addPoints(p.id, piatto, { silent: true }); ctx.emote(p.id, 'esulta', 3000); });
       aggiorna();
-      banner(testo, `+${piatto} ai ${esc(SQ[s].nome)}`, s ? 'b' : 'a');
+      banner(testo, `+${piatto} a ${esc(SQ[s].nome)}`, s ? 'b' : 'a');
       if (piatto) { sfx.fanfare(); ctx.confetti({ count: 90 }); }
       const ultimo = r >= ROUND;
-      ctx.setInfo(`Round ${r} ai ${SQ[s].nome} (+${piatto}) · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`);
+      ctx.setInfo(`Round ${r} a ${SQ[s].nome} (+${piatto}) · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`);
       infoGM('Puoi scoprire le risposte rimaste (in grigio, senza punti)');
       ctx.setControls([
         { id: 'prossimo', label: ultimo ? 'Risultato finale' : 'Prossimo round', icon: ultimo ? '🏆' : '▶️', style: 'menta' },
@@ -243,7 +247,7 @@ export default {
         ...(ultimo ? [{ id: 'altro', label: 'Ancora un round', icon: '➕', style: 'panna' }] : []),
         { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
       ]);
-      for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, squadra.get(p.id) === s ? { title: `+${piatto} punti!`, emoji: '🎉', mood: 'felice' } : { title: `Round ai ${SQ[s].nome}`, text: `+${piatto}`, emoji: '😤', mood: 'triste' });
+      for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, squadra.get(p.id) === s ? { title: `+${piatto} punti!`, emoji: '🎉', mood: 'felice' } : { title: `Round a ${SQ[s].nome}`, text: `+${piatto}`, emoji: '😤', mood: 'triste' });
     }
 
     // ======================================================
@@ -260,19 +264,26 @@ export default {
       await ctx.intermezzo('classifica', { titolo: 'E la famiglia vincente è…' });
       if (!ctx.alive) return;
       ctx.stage.innerHTML = `<div class="ff"><div class="ff-setup">
-        <h1 class="ff-title">${v < 0 ? '🤝 Pareggio!' : `${SQ[v].emoji} Vincono i ${esc(SQ[v].nome)}!`}</h1>
+        <h1 class="ff-title">${v < 0 ? '🤝 Pareggio!' : `${SQ[v].emoji} Vince ${esc(SQ[v].nome)}!`}</h1>
         <div class="ff-fscore"><span class="c0">${punti[0]}</span><i>–</i><span class="c1">${punti[1]}</span></div>
         <div class="ff-teams">${[0, 1].map(s => `<div class="ff-team t${s} ${v === s ? 'win' : v >= 0 ? 'lose' : ''}"><h2>${SQ[s].emoji} ${esc(SQ[s].nome)}</h2>
           <div class="ff-mem">${membri(s).map(p => `<div class="ff-pl">${renderAvatar(p.avatar, { size: 110, emote: v === s || v < 0 ? 'balla' : 'triste' })}<span>${esc(p.name)}</span></div>`).join('')}</div></div>`).join('<div class="ff-vs">VS</div>')}</div>
       </div></div>`;
       sfx.fanfare(); ctx.confetti();
-      ctx.setInfo(v < 0 ? 'Pareggio' : `Vincono i ${SQ[v].nome} · ${punti[0]} – ${punti[1]}`);
+      ctx.setInfo(v < 0 ? 'Pareggio' : `Vince ${SQ[v].nome} · ${punti[0]} – ${punti[1]}`);
     }
 
     // ======================================================
     //  AZIONI
     // ======================================================
-    function azione(id) {
+    function rinomina(i, v) {
+      salvaNomeSquadra(i, v || '');
+      Object.assign(SQ[i], nomiSquadre(cfg.squadre)[i]);
+      sfx.pop(); schermataSquadre();
+    }
+    function azione(id, valore) {
+      if (id.startsWith('nome:') && fase === 'squadre') return rinomina(+id.slice(5), valore ?? '');
+      if (id === 'nomi-base' && fase === 'squadre') { nomiBaseSquadre(); [0, 1].forEach(i => Object.assign(SQ[i], nomiSquadre(cfg.squadre)[i])); sfx.pop(); return schermataSquadre(); }
       if (id.startsWith('p:') && fase === 'squadre') { const pid = id.slice(2); if (squadra.has(pid)) { squadra.set(pid, 1 - squadra.get(pid)); sfx.click(); schermataSquadre(); } return; }
       if (id.startsWith('gioca:')) return gioca(+id.slice(6));
       if (id.startsWith('r:')) return scopri(+id.slice(2));
@@ -301,7 +312,7 @@ export default {
     schermataSquadre();
 
     return {
-      onAction: azione,
+      onAction: (id, valore) => azione(id, valore),
       onInput(p, d) { if (d?.a === 'cambia' && fase === 'squadre') azione('p:' + p.id); },
       onKey(e) {
         const k = e.key.toLowerCase();
@@ -317,7 +328,7 @@ export default {
     css();
     if (view !== 'squadra') return;
     api.root.innerHTML = `<div class="ffp sq${data.sq}">
-      <div class="big">${data.emoji}</div><h1>Sei nei ${api.esc(data.nome)}</h1>
+      <div class="big">${data.emoji}</div><h1>Sei in ${api.esc(data.nome)}</h1>
       <p>${data.compagni?.length ? 'Con ' + data.compagni.map(api.esc).join(', ') : 'Per ora sei da solo 😅'}</p>
       <button class="btn panna" id="ffp-c">🔁 Cambia squadra</button></div>`;
     api.root.querySelector('#ffp-c').onclick = () => { api.vibrate(30); api.send({ a: 'cambia' }); };

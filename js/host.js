@@ -701,9 +701,9 @@ function next() {
   if (S.nextWaiters.length) { const r = S.nextWaiters.pop(); sfx.click(); r(); gmSync(); return; }
   action('next');
 }
-function action(id) {
+function action(id, valore) {
   const h = S.current?.handlers;
-  if (h?.onAction) try { h.onAction(id); } catch (e) { console.error(e); }
+  if (h?.onAction) try { h.onAction(id, valore); } catch (e) { console.error(e); }
 }
 
 function setPaused(v) {
@@ -832,7 +832,7 @@ function handleGM(m) {
       else if (m.action === 'stop') timer.stop();
       break;
     case 'next': next(); break;
-    case 'action': action(m.id); break;
+    case 'action': action(m.id, typeof m.valore === 'string' ? m.valore.slice(0, 40) : undefined); break;
     case 'scores':
       if (S.overlay === 'scores') next();
       else showScores({ wait: true });

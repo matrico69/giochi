@@ -42,6 +42,8 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 
 - `family-feud`: Family Feud a squadre (Rossi/Blu come Tabù). Tabellone 2×5 con carte che si girano; punti per posizione 10…1 (o `punti` propri) in domande.json (45 round). Round: intro (categoria nascosta o no, `cat`) → GM sceglie chi gioca (`gioca:0/1`, alterna di default) → GM scopre risposte `r:<i>` (piatto) o `errore` (X giganti); a `errori` (3) → STEAL: una risposta dell'altra squadra (scopri = rubano il piatto, errore = piatto alla squadra di turno); tabellone completo = piatto a chi gioca. Esito: scopri le rimaste in grigio. Punti: piatto a ogni membro. GM vede le risposte con `setQuestion({elenco:[{t,ok}]})` (nuovo in gm.js). Messaggi grandi → dopo 2,2 s `mini` in alto.
 
+- Nomi squadre: `js/squadre.js` (`nomiSquadre`, `salvaNomeSquadra`, `controlliNomi`), salvati in localStorage del Mac (`caciara-squadre`), valgono per tutti i giochi a squadre (Tabù, Family Feud); di base 🔴 Rossi / 🔵 Blu. Frasi neutre ("Tocca a X", "Vince X"). iPad: un controllo con `chiedi` apre un prompt e manda `{cmd:'action', id, valore}` → `onAction(id, valore)`. Anche clic sul nome squadra sulla TV.
+
 ## iPad: layout
 Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometro (spostato lì su richiesta).
 
