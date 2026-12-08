@@ -9,6 +9,10 @@
   "antoniomispiego": {
    "nome": "Antonio Mi Spiego",
    "skin": {
+    "absolutemispiego": {
+     "nome": "Absolutemispiego",
+     "img": "personaggi/antoniomispiego/absolutemispiego.webp"
+    },
     "base": {
      "nome": "Base",
      "img": "personaggi/antoniomispiego/base.webp",
@@ -44,6 +48,10 @@
      ],
      "speciale": "bacio"
     },
+    "piastrifan": {
+     "nome": "Piastrifan",
+     "img": "personaggi/chiara/piastrifan.webp"
+    },
     "tennis": {
      "nome": "Tennis",
      "img": "personaggi/chiara/tennis.webp",
@@ -53,6 +61,40 @@
       245
      ],
      "speciale": "ace"
+    }
+   }
+  },
+  "fabio": {
+   "nome": "Fabio",
+   "skin": {
+    "banditomillanista": {
+     "nome": "Banditomillanista",
+     "img": "personaggi/fabio/banditomillanista.webp"
+    },
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/fabio/base.webp"
+    }
+   }
+  },
+  "gaia": {
+   "nome": "Gaia",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/gaia/base.webp"
+    },
+    "cheerleader": {
+     "nome": "Cheerleader",
+     "img": "personaggi/gaia/cheerleader.webp"
+    },
+    "prom": {
+     "nome": "Prom",
+     "img": "personaggi/gaia/prom.webp"
+    },
+    "sherlock": {
+     "nome": "Sherlock",
+     "img": "personaggi/gaia/sherlock.webp"
     }
    }
   },
@@ -131,6 +173,35 @@
     }
    }
   },
+  "luca": {
+   "nome": "Luca",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/luca/base.webp"
+    },
+    "bollito": {
+     "nome": "Bollito",
+     "img": "personaggi/luca/bollito.webp"
+    },
+    "bordello": {
+     "nome": "Bordello",
+     "img": "personaggi/luca/bordello.webp"
+    },
+    "bossetti": {
+     "nome": "Bossetti",
+     "img": "personaggi/luca/bossetti.webp"
+    },
+    "performativo": {
+     "nome": "Performativo",
+     "img": "personaggi/luca/performativo.webp"
+    },
+    "vampirobollito": {
+     "nome": "Vampirobollito",
+     "img": "personaggi/luca/vampirobollito.webp"
+    }
+   }
+  },
   "marco": {
    "nome": "Marco",
    "skin": {
@@ -144,6 +215,10 @@
      ],
      "speciale": "cowboy"
     },
+    "cuoco": {
+     "nome": "Cuoco",
+     "img": "personaggi/marco/cuoco.webp"
+    },
     "ilre": {
      "nome": "Il Re",
      "img": "personaggi/marco/ilre.webp",
@@ -156,6 +231,14 @@
       "base": "corona",
       "nome": "Inchino reale"
      }
+    },
+    "maranza": {
+     "nome": "Maranza",
+     "img": "personaggi/marco/maranza.webp"
+    },
+    "peperoncino": {
+     "nome": "Peperoncino",
+     "img": "personaggi/marco/peperoncino.webp"
     },
     "pilota": {
      "nome": "Pilota",
