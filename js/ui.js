@@ -159,6 +159,10 @@ export const sfx = {
   correct: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, { dur: .16, type: 'triangle', when: i * .07 })); },
   wrong: () => { tone(300, { dur: .25, type: 'sawtooth', vol: .1, slide: .7 }); tone(220, { dur: .35, type: 'sawtooth', vol: .1, when: .15, slide: .7 }); },
   buzz: () => tone(180, { dur: .35, type: 'square', vol: .12 }),
+  // buzzer da quiz show: basso, ruvido, lungo
+  buzzer: () => { tone(140, { dur: .9, type: 'sawtooth', vol: .22 }); tone(147, { dur: .9, type: 'square', vol: .12 }); noise({ dur: .9, vol: .06, freq: 400, type: 'lowpass' }); },
+  // ticchettio che sale: i = 0..1 quanto manca alla fine
+  tickSu: i => tone(900 + i * 900, { dur: .05, type: 'square', vol: .06 + i * .08 }),
   bip: () => { [0, .18, .36].forEach(w => { tone(1250, { dur: .14, type: 'square', vol: .16, when: w }); tone(940, { dur: .14, type: 'sawtooth', vol: .08, when: w }); }); tone(320, { dur: .5, type: 'sawtooth', vol: .1, when: .55, slide: .55 }); },
   fanfare: () => { [[523, 0], [659, .12], [784, .24], [1047, .36], [784, .52], [1047, .64]].forEach(([f, w]) => tone(f, { dur: .22, type: 'triangle', when: w, vol: .2 })); },
   timeUp: () => { tone(880, { dur: .5, type: 'square', vol: .1 }); tone(660, { dur: .6, type: 'square', vol: .1, when: .25 }); },

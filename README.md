@@ -91,6 +91,12 @@ Consigli: personaggio intero, in piedi, ben staccato dallo sfondo; tutte le imma
 Il personaggio respira e ondeggia appena. Le emote (esulta, triste, arrabbiato, sorpreso, balla, scorreggia…) muovono un po' l'immagine e aggiungono un effetto (✨ 💧 💢 ❗ 🎵 💨) senza toccare il disegno.
 Per togliere un personaggio basta cancellare la sua immagine da `personaggi/originali`: il robot lo toglie dal gioco.
 
+## 5 Secondi ⏱️
+1. Dall'iPad scegli **versione** (😇 normale, 😈 senza censure, 🎲 mista) e **chi decide** (⚖️ il tribunale: votano gli altri dal telefono · 🎛️ il game master: dai tu il punto).
+2. **Chi tocca?** Tocca un giocatore (TV o iPad, o 🎲 a caso): parte subito la domanda con 5 secondi, ticchettio sempre più veloce e buzzer. Sull'iPad vedi in anteprima la prossima domanda e puoi cambiarla prima di partire.
+3. Il giocatore urla **3 risposte**. Poi: **VALIDA 👍 / BOCCIATA 👎** dai telefoni degli altri (maggioranza = +1, parità = bocciata), oppure decidi tu. Puoi sempre forzare il risultato o **🔁 Rifai** la stessa domanda.
+Domande in `giochi/cinque-secondi/domande.json` (una per riga, seguono "Dimmi 3…"). Tasti: `1-9` giocatore, `V` valida, `B` bocciata, `C` cambia domanda.
+
 ## Punteggi e modalità torneo 🏆
 Ogni partita ha la sua classifica: si parte da 0 e il podio finale è solo di quella partita.
 Quiz Lampo dà punti in base alla velocità, Passaparola 1 punto per lettera, Tabù 1 punto a parola a tutta la squadra (−1 se il BIP vale).

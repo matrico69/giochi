@@ -679,7 +679,7 @@ async function podium({ righe = null, titolo = null, unita = 'punti' } = {}) {
   const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${unita}</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';

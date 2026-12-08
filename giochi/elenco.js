@@ -7,4 +7,5 @@ export default [
   'quiz-lampo',
   'passaparola',
   'tabu',
+  'cinque-secondi',
 ];
