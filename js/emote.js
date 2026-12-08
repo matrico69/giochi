@@ -61,7 +61,7 @@ export const SPECIALI = {
   absolute: { nome: 'Abbronzatura', emoji: '😎', suono: 'estate', anim: 'gloria' },
   piastri:  { nome: 'Forza Oscar!', emoji: '🦘', suono: 'trombetta', anim: 'tifo' },
   pollice:  { nome: 'Tutto a posto', emoji: '👍', suono: 'pollice', anim: 'gesto' },
-  curva:    { nome: 'Forza Milan!', emoji: '🔴', suono: 'curva', anim: 'tifo' },
+  curva:    { nome: 'Forza Milan!', emoji: '😈', suono: 'curva', anim: 'tifo' },
   selfie:   { nome: 'Selfie', emoji: '🤳', suono: 'selfie', anim: 'scatto' },
   pompon:   { nome: 'Go team!', emoji: '📣', suono: 'pompon', anim: 'gol' },
   ballo:    { nome: 'Reginetta del ballo', emoji: '💃', suono: 'valzer', anim: 'regale' },

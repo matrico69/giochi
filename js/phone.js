@@ -103,7 +103,7 @@ function onMessage(m) {
       $('#em-grid').classList.toggle('off', !emoteOn);
       break;
     case 'you':
-      me = m.player; drawHeader();
+      me = m.player; if (m.sp) spTv = m.sp; drawHeader(); disegnaSpeciale();
       if (!joined) { joined = true; screen('p-main'); }
       break;
     case 'screen':
@@ -194,8 +194,9 @@ $$('#em-grid .em-b').forEach(b => b.onclick = () => {
   mandaEmote(b.dataset.id);
 });
 // la speciale dipende dalla skin che hai scelto
+let spTv = null;   // emote speciale come la vede la TV
 function disegnaSpeciale() {
-  const sp = specialeDi(me?.avatar || profile?.avatar);
+  const sp = spTv || specialeDi(me?.avatar || profile?.avatar);
   $('#em-sp').innerHTML = `<span class="e">${sp.emoji}</span><span class="t"><small>⭐ La tua speciale</small><b>${esc(sp.nome)}</b></span>`;
 }
 $('#em-sp').onclick = () => {

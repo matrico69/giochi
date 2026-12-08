@@ -88,7 +88,7 @@ function onMessage(peerId, msg) {
       const p = who && S.players.get(who.pid);
       if (!p) return;
       p.name = clean(msg.name) || p.name; p.avatar = msg.avatar || p.avatar;
-      renderPlayers(); renderScorebar(); save(); gmSync();
+      renderPlayers(); renderScorebar(); save(); gmSync(); sendYou(p);
       return;
     }
     case 'input': {
@@ -135,7 +135,7 @@ function playerHello(peerId, msg) {
   const wasOff = !p.connected;
   p.peer = peerId; p.connected = true;
   S.peers.set(peerId, { kind: 'player', pid: p.id });
-  net.send(peerId, { t: 'you', player: pub(p) });
+  net.send(peerId, { t: 'you', player: pub(p), sp: spDi(p) });
   net.send(peerId, { t: 'emote-stato', on: !S.emoteMute });
 
   // rimanda la schermata giusta
@@ -169,7 +169,9 @@ function sendScreen(pid, msg) {
   const p = S.players.get(pid);
   if (p?.peer) net?.send(p.peer, msg);
 }
-function sendYou(p) { if (p.peer) net?.send(p.peer, { t: 'you', player: pub(p) }); }
+function sendYou(p) { if (p.peer) net?.send(p.peer, { t: 'you', player: pub(p), sp: spDi(p) }); }
+// l'emote speciale la decide la TV (così il telefono mostra sempre quella giusta, anche con file vecchi in cache)
+function spDi(p) { const sp = specialeDi(p.avatar); return { emoji: sp.emoji, nome: sp.nome }; }
 
 // ------------------------------------------------------------
 //  Schermate
@@ -190,15 +192,16 @@ function titleScreen() {
     const mescola = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const scelti = mescola(pers).slice(0, 8);
     // posti lungo i bordi, distribuiti in base a quanti sono
+    // niente personaggi sotto il pulsante: chi sta al centro va sopra la scritta
     const POSTI = {
-      1: [[90, 360]], 2: [[90, 330], [1310, 330]], 3: [[90, 300], [1310, 300], [700, 600]],
-      4: [[70, 70], [1330, 60], [110, 520], [1300, 500]],
-      5: [[70, 70], [1330, 60], [110, 520], [1300, 500], [690, 610]],
-      6: [[60, 60], [1340, 50], [80, 520], [1320, 500], [420, 600], [960, 610]],
-      7: [[40, 50], [1360, 40], [60, 520], [1340, 500], [380, 610], [700, 640], [1020, 610]],
-      8: [[30, 40], [1370, 30], [40, 520], [1360, 500], [330, 600], [600, 650], [880, 650], [1140, 600]],
+      1: [[700, 0]], 2: [[230, 300], [1170, 300]], 3: [[700, 0], [230, 330], [1170, 330]],
+      4: [[230, 40], [1170, 40], [80, 500], [1320, 500]],
+      5: [[700, 0], [230, 40], [1170, 40], [80, 500], [1320, 500]],
+      6: [[230, 30], [1170, 30], [60, 480], [1340, 480], [340, 620], [1060, 620]],
+      7: [[700, 0], [240, 30], [1160, 30], [50, 480], [1350, 480], [340, 620], [1060, 620]],
+      8: [[480, 0], [920, 0], [140, 140], [1260, 140], [40, 520], [1360, 520], [340, 640], [1060, 640]],
     }[scelti.length];
-    const alto = scelti.length <= 4 ? 300 : scelti.length <= 6 ? 260 : 230;
+    const alto = scelti.length <= 4 ? 280 : scelti.length <= 6 ? 250 : 220;
     box.innerHTML = scelti.map(([id, p], i) => {
       const sk = Object.keys(p.skin);
       const [x, y] = POSTI[i];
