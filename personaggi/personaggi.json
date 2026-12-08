@@ -29,6 +29,10 @@
      ],
      "speciale": "absolute"
     },
+    "manduriacalcio": {
+     "nome": "Manduriacalcio",
+     "img": "personaggi/antoniomispiego/manduriacalcio.webp"
+    },
     "villaecartone": {
      "nome": "Villa e Cartone",
      "img": "personaggi/antoniomispiego/villaecartone.webp",
@@ -53,6 +57,14 @@
       245
      ],
      "speciale": "bacio"
+    },
+    "bucky": {
+     "nome": "Bucky",
+     "img": "personaggi/chiara/bucky.webp"
+    },
+    "demoni": {
+     "nome": "Demoni",
+     "img": "personaggi/chiara/demoni.webp"
     },
     "piastrifan": {
      "nome": "Piastri Fan",
@@ -98,6 +110,10 @@
       245
      ],
      "speciale": "curva"
+    },
+    "manduriacalcio": {
+     "nome": "Manduriacalcio",
+     "img": "personaggi/fabio/manduriacalcio.webp"
     }
    }
   },
@@ -113,6 +129,10 @@
       245
      ],
      "speciale": "selfie"
+    },
+    "chescempio": {
+     "nome": "Chescempio",
+     "img": "personaggi/gaia/chescempio.webp"
     },
     "cheerleader": {
      "nome": "Cheerleader",
@@ -279,6 +299,10 @@
      ],
      "speciale": "matcha"
     },
+    "thor": {
+     "nome": "Thor",
+     "img": "personaggi/luca/thor.webp"
+    },
     "vampirobollito": {
      "nome": "Vampiro Bollito",
      "img": "personaggi/luca/vampirobollito.webp",
@@ -288,6 +312,10 @@
       240
      ],
      "speciale": "morso"
+    },
+    "visinobianco": {
+     "nome": "Visinobianco",
+     "img": "personaggi/luca/visinobianco.webp"
     }
    }
   },
@@ -326,6 +354,10 @@
       "base": "corona",
       "nome": "Inchino reale"
      }
+    },
+    "manduriacalcio": {
+     "nome": "Manduriacalcio",
+     "img": "personaggi/marco/manduriacalcio.webp"
     },
     "maranza": {
      "nome": "Maranza",
