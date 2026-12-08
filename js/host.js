@@ -4,7 +4,7 @@
 //  e fa partire i giochi che stanno in /giochi
 // ============================================================
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
-import { renderAvatar, renderBust, COLORI, lighter } from './avatar.js';
+import { renderAvatar, renderBust, COLORI, lighter, PG } from './avatar.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
@@ -184,11 +184,33 @@ function show(screen) {
 
 function titleScreen() {
   const box = $('.floaters');
-  const spots = [[90, 90], [1350, 70], [180, 600], [1380, 560], [620, 720], [980, 740], [40, 350], [1480, 330]];
-  box.innerHTML = spots.map(([x, y], i) => {
-    const av = { specie: ['blob', 'gatto', 'orso', 'coniglio', 'mostro', 'alieno', 'fantasma', 'goccia'][i], colore: Object.keys(COLORI)[i], occhi: ['grandi', 'felici', 'tondi', 'stelline', 'occhiolino', 'tondi', 'felici', 'grandi'][i], bocca: ['aperta', 'gatto', 'sorriso', 'lingua', 'dentino', 'o', 'sorriso', 'aperta'][i], accessorio: ['festa', 'corona', 'fiocco', 'nessuno', 'occhiali', 'cuffie', 'aureola', 'fiore'][i] };
-    return `<div style="left:${x}px;top:${y}px;--d:${4 + (i % 3)}s;animation-delay:${-i * .7}s">${renderAvatar(av, { size: 120 + (i % 3) * 20 })}</div>`;
-  }).join('');
+  // personaggi disegnati interi: ognuno una volta sola, con una skin a caso
+  const pers = Object.entries(PG?.personaggi || {}).filter(([, p]) => Object.keys(p.skin || {}).length);
+  if (pers.length) {
+    const mescola = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const scelti = mescola(pers).slice(0, 8);
+    // posti lungo i bordi, distribuiti in base a quanti sono
+    const POSTI = {
+      1: [[90, 360]], 2: [[90, 330], [1310, 330]], 3: [[90, 300], [1310, 300], [700, 600]],
+      4: [[70, 70], [1330, 60], [110, 520], [1300, 500]],
+      5: [[70, 70], [1330, 60], [110, 520], [1300, 500], [690, 610]],
+      6: [[60, 60], [1340, 50], [80, 520], [1320, 500], [420, 600], [960, 610]],
+      7: [[40, 50], [1360, 40], [60, 520], [1340, 500], [380, 610], [700, 640], [1020, 610]],
+      8: [[30, 40], [1370, 30], [40, 520], [1360, 500], [330, 600], [600, 650], [880, 650], [1140, 600]],
+    }[scelti.length];
+    const alto = scelti.length <= 4 ? 300 : scelti.length <= 6 ? 260 : 230;
+    box.innerHTML = scelti.map(([id, p], i) => {
+      const sk = Object.keys(p.skin);
+      const [x, y] = POSTI[i];
+      return `<div class="fl-pg" style="left:${x}px;top:${y}px;--d:${4 + (i % 3)}s;animation-delay:${-i * .7}s">${renderAvatar({ pg: id, skin: sk[Math.floor(Math.random() * sk.length)] }, { size: alto })}</div>`;
+    }).join('');
+  } else {
+    const spots = [[90, 90], [1350, 70], [180, 600], [1380, 560], [620, 720], [980, 740], [40, 350], [1480, 330]];
+    box.innerHTML = spots.map(([x, y], i) => {
+      const av = { specie: ['blob', 'gatto', 'orso', 'coniglio', 'mostro', 'alieno', 'fantasma', 'goccia'][i], colore: Object.keys(COLORI)[i], occhi: ['grandi', 'felici', 'tondi', 'stelline', 'occhiolino', 'tondi', 'felici', 'grandi'][i], bocca: ['aperta', 'gatto', 'sorriso', 'lingua', 'dentino', 'o', 'sorriso', 'aperta'][i], accessorio: ['festa', 'corona', 'fiocco', 'nessuno', 'occhiali', 'cuffie', 'aureola', 'fiore'][i] };
+      return `<div style="left:${x}px;top:${y}px;--d:${4 + (i % 3)}s;animation-delay:${-i * .7}s">${renderAvatar(av, { size: 120 + (i % 3) * 20 })}</div>`;
+    }).join('');
+  }
   const go = () => { audio.unlock(); sfx.whoosh(); lobby(); };
   $('#b-press').onclick = go;
 }

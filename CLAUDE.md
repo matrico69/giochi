@@ -52,6 +52,9 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 
 - Nomi squadre: `js/squadre.js` (`nomiSquadre`, `salvaNomeSquadra`, `controlliNomi`), salvati in localStorage del Mac (`caciara-squadre`), valgono per tutti i giochi a squadre (Tabù, Family Feud); di base 🔴 Rossi / 🔵 Blu. Frasi neutre ("Tocca a X", "Vince X"). iPad: un controllo con `foto: true` apre la scelta immagini e manda `{cmd:'foto', dati, mini}` → `handlers.onFoto`. Un controllo con `chiedi` apre un prompt e manda `{cmd:'action', id, valore}` → `onAction(id, valore)`. Anche clic sul nome squadra sulla TV.
 
+## Schermata iniziale
+- `titleScreen()` in host.js: personaggi disegnati interi (`.floaters`), ognuno una volta sola con skin a caso, al massimo 8, posti in base al numero; senza personaggi torna ai mostrini.
+
 ## Manutenzione
 - Lobby TV (`#b-aggiorna`, `#b-codice`) e iPad (`#g-agg`, `#g-cod`) → cmd `aggiorna` / `nuovo-codice`. `aggiorna`: host manda `{t:'aggiorna'}` a tutti, ognuno chiama `ricaricaTutto()` (ui.js: riscarica con `cache:'reload'` ogni risorsa in `performance` + personaggi.json e le sue webp, poi reload). `nuovo-codice`: host manda `{t:'trasloco', code}`, telefoni/iPad cambiano `?c=` e ricaricano. Dopo questi riavvii la TV va dritta in lobby (`caciara-dritto` in sessionStorage); giocatori e punti restano (sessionStorage).
 - Robot personaggi: `concurrency` + push con riprova (prima falliva se nello stesso momento si pubblicava altro → busti non aggiornati).
