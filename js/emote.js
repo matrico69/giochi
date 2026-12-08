@@ -52,9 +52,15 @@ export const SPECIALI = {
   regina:   { nome: 'Saluto della regina', emoji: '👸', suono: 'arpa', anim: 'regale' },
   vroom:    { nome: 'Vroom!', emoji: '🏎️', suono: 'motore', anim: 'sfreccia' },
   reattore: { nome: 'Reattore al massimo', emoji: '⚡', suono: 'reattore', anim: 'reattore' },
+  spiego:   { nome: 'Mi spiego?', emoji: '🤌', suono: 'spiego', anim: 'gesto' },
+  urlo:     { nome: 'Urlo', emoji: '📢', suono: 'megafono', anim: 'urlo' },
+  bacio:    { nome: 'Bacio volante', emoji: '💋', suono: 'bacio', anim: 'bacio' },
+  ace:      { nome: 'Ace!', emoji: '🎾', suono: 'pallina', anim: 'servizio' },
+  reggae:   { nome: 'Good vibes', emoji: '🎸', suono: 'reggae', anim: 'reggae' },
+  gol:      { nome: 'Gol!', emoji: '⚽', suono: 'stadio', anim: 'gol' },
 };
-export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore'];
-export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo', 'illusione', 'tifo', 'regale', 'sfreccia', 'reattore'];
+export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore', 'spiego', 'megafono', 'bacio', 'pallina', 'reggae', 'stadio'];
+export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo', 'illusione', 'tifo', 'regale', 'sfreccia', 'reattore', 'gesto', 'urlo', 'bacio', 'servizio', 'reggae', 'gol'];
 
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 

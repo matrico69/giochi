@@ -154,6 +154,18 @@ const SUONI_SPECIALI = {
   motore: () => { tone(110, { dur: .6, type: 'sawtooth', vol: .1, slide: 3.2 }); tone(220, { dur: .6, type: 'square', vol: .04, slide: 3.2 }); tone(180, { dur: .7, type: 'sawtooth', vol: .1, when: .62, slide: 3.4 }); tone(360, { dur: .7, type: 'square', vol: .04, when: .62, slide: 3.4 }); noise({ dur: 1.3, vol: .06, freq: 500, q: .6 }); },
   // ronzio che si carica + zap
   reattore: () => { tone(220, { dur: 1, type: 'sine', vol: .14, slide: 5 }); tone(440, { dur: 1, type: 'triangle', vol: .05, slide: 5 }); noise({ dur: .35, vol: .22, when: 1, freq: 4000, q: .8 }); tone(1760, { dur: .4, type: 'square', vol: .06, when: 1, slide: .4 }); },
+  // "eh?" che sale, due volte
+  spiego: () => { vibrato(260, { dur: .35, slide: 1.5, vol: .14 }); vibrato(280, { dur: .5, slide: 1.8, vol: .14, when: .5 }); tone(660, { dur: .15, type: 'triangle', vol: .08, when: 1.05 }); },
+  // urlo nel megafono: ruvido e gracchiante
+  megafono: () => { tone(330, { dur: 1, type: 'sawtooth', vol: .14, slide: .8 }); tone(347, { dur: 1, type: 'square', vol: .07, slide: .8 }); noise({ dur: 1, vol: .12, freq: 1500, q: 1.5 }); },
+  // schiocco del bacio + tintinnio
+  bacio: () => { noise({ dur: .06, vol: .35, freq: 2200, q: 2 }); tone(700, { dur: .12, type: 'sine', vol: .2, slide: 1.8 }); [1319, 1568, 2093].forEach((f, i) => tone(f, { dur: .35, type: 'sine', vol: .07, when: .25 + i * .08 })); },
+  // pallina da tennis: pock, fruscio, pock
+  pallina: () => { tone(420, { dur: .05, type: 'triangle', vol: .3 }); noise({ dur: .05, vol: .2, freq: 1800, q: 2 }); noise({ dur: .4, vol: .06, when: .08, freq: 3000, slide: .5 }); tone(380, { dur: .05, type: 'triangle', vol: .25, when: .55 }); noise({ dur: .05, vol: .16, when: .55, freq: 1600, q: 2 }); },
+  // accordi in levare, alla reggae
+  reggae: () => { [0, .4, .8, 1.2].forEach((w, i) => { tone(82, { dur: .3, type: 'sine', vol: .25, when: w }); [392, 494, 587].forEach(f => tone(f * (i % 2 ? 1.122 : 1), { dur: .08, type: 'square', vol: .03, when: w + .2 })); }); },
+  // fischio dell'arbitro + boato dello stadio
+  stadio: () => { [0, .18].forEach(w => vibrato(2800, { dur: .14, vol: .07, when: w })); noise({ dur: 1.6, vol: .22, when: .35, freq: 800, q: .4 }); noise({ dur: 1.4, vol: .08, when: .45, freq: 2500, q: .6 }); },
   mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
 };
 export const sfx = {

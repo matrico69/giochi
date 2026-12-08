@@ -7,15 +7,17 @@
  },
  "personaggi": {
   "antoniomispiego": {
-   "nome": "Antoniomispiego",
+   "nome": "Antonio Mi Spiego",
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/antoniomispiego/base.webp"
+     "img": "personaggi/antoniomispiego/base.webp",
+     "speciale": "spiego"
     },
     "villaecartone": {
-     "nome": "Villaecartone",
-     "img": "personaggi/antoniomispiego/villaecartone.webp"
+     "nome": "Villa e Cartone",
+     "img": "personaggi/antoniomispiego/villaecartone.webp",
+     "speciale": "urlo"
     }
    }
   },
@@ -24,11 +26,13 @@
    "skin": {
     "base": {
      "nome": "Base",
-     "img": "personaggi/chiara/base.webp"
+     "img": "personaggi/chiara/base.webp",
+     "speciale": "bacio"
     },
     "tennis": {
      "nome": "Tennis",
-     "img": "personaggi/chiara/tennis.webp"
+     "img": "personaggi/chiara/tennis.webp",
+     "speciale": "ace"
     }
    }
   },
@@ -56,12 +60,24 @@
      "speciale": "bolla"
     },
     "bobbemalle": {
-     "nome": "Bobbemalle",
-     "img": "personaggi/giulia/bobbemalle.webp"
+     "nome": "Bobbe Malle",
+     "img": "personaggi/giulia/bobbemalle.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "reggae"
     },
     "bobbymalen": {
-     "nome": "Bobbymalen",
-     "img": "personaggi/giulia/bobbymalen.webp"
+     "nome": "Bobby Malen",
+     "img": "personaggi/giulia/bobbymalen.webp",
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "gol"
     },
     "loki": {
      "nome": "Loki",

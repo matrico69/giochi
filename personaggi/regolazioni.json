@@ -88,5 +88,45 @@
  "marco__tonystark": {
   "skin": "Tony Stark",
   "speciale": "reattore"
+ },
+ "antoniomispiego": {
+  "nome": "Antonio Mi Spiego"
+ },
+ "antoniomispiego__base": {
+  "skin": "Base",
+  "speciale": "spiego"
+ },
+ "antoniomispiego__villaecartone": {
+  "skin": "Villa e Cartone",
+  "speciale": "urlo"
+ },
+ "chiara": {
+  "nome": "Chiara"
+ },
+ "chiara__base": {
+  "skin": "Base",
+  "speciale": "bacio"
+ },
+ "chiara__tennis": {
+  "skin": "Tennis",
+  "speciale": "ace"
+ },
+ "giulia__bobbemalle": {
+  "skin": "Bobbe Malle",
+  "speciale": "reggae",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
+ },
+ "giulia__bobbymalen": {
+  "skin": "Bobby Malen",
+  "speciale": "gol",
+  "faccia": [
+   506,
+   290,
+   245
+  ]
  }
 }
