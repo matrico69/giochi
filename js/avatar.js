@@ -209,6 +209,8 @@ export const PG = { tela: 1024, personaggi: {} };
 try {
   const r = await fetch(new URL('../personaggi/personaggi.json', import.meta.url), { cache: 'no-cache' });
   if (r.ok) Object.assign(PG, await r.json());
+  // la skin "base" sempre per prima (scelta avatar, skin di partenza…)
+  for (const p of Object.values(PG.personaggi || {})) if (p.skin?.base) p.skin = { base: p.skin.base, ...p.skin };
 } catch (e) { /* nessun personaggio: si usano solo i mostrini */ }
 
 export const haPersonaggi = () => Object.keys(PG.personaggi || {}).length > 0;

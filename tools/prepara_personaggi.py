@@ -100,7 +100,12 @@ def main():
         regol = json.load(open(rp, encoding='utf-8'))
     pers = {}
     os.makedirs(SRC, exist_ok=True)
-    files = sorted(f for f in os.listdir(SRC) if re.search(r'\.(png|jpe?g|webp)$', f, re.I) and os.path.splitext(f)[0].count('__') <= 1)
+    files = [f for f in os.listdir(SRC) if re.search(r'\.(png|jpe?g|webp)$', f, re.I) and os.path.splitext(f)[0].count('__') <= 1]
+    # per ogni personaggio la skin "base" per prima, poi le altre in ordine alfabetico
+    def ordine(f):
+        pg, _, sk = os.path.splitext(f)[0].lower().partition('__')
+        return (pg, sk.strip() not in ('', 'base'), sk)
+    files.sort(key=ordine)
     # via le cartelle dei personaggi che non hanno più l'originale
     import shutil
     tenere = {re.sub(r'[^a-z0-9_-]', '', os.path.splitext(f)[0].lower().partition('__')[0]) for f in files}

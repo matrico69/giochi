@@ -9,16 +9,6 @@
   "antoniomispiego": {
    "nome": "Antonio Mi Spiego",
    "skin": {
-    "absolutemispiego": {
-     "nome": "Absolute Mi Spiego",
-     "img": "personaggi/antoniomispiego/absolutemispiego.webp",
-     "faccia": [
-      504,
-      295,
-      240
-     ],
-     "speciale": "absolute"
-    },
     "base": {
      "nome": "Base",
      "img": "personaggi/antoniomispiego/base.webp",
@@ -28,6 +18,16 @@
       240
      ],
      "speciale": "spiego"
+    },
+    "absolutemispiego": {
+     "nome": "Absolute Mi Spiego",
+     "img": "personaggi/antoniomispiego/absolutemispiego.webp",
+     "faccia": [
+      504,
+      295,
+      240
+     ],
+     "speciale": "absolute"
     },
     "villaecartone": {
      "nome": "Villa e Cartone",
@@ -79,16 +79,6 @@
   "fabio": {
    "nome": "Fabio",
    "skin": {
-    "banditomillanista": {
-     "nome": "Bandito Milanista",
-     "img": "personaggi/fabio/banditomillanista.webp",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "curva"
-    },
     "base": {
      "nome": "Base",
      "img": "personaggi/fabio/base.webp",
@@ -98,6 +88,16 @@
       245
      ],
      "speciale": "pollice"
+    },
+    "banditomillanista": {
+     "nome": "Bandito Milanista",
+     "img": "personaggi/fabio/banditomillanista.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "curva"
     }
    }
   },
