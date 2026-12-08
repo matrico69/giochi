@@ -151,41 +151,81 @@
  },
  "antoniomispiego__absolutemispiego": {
   "skin": "Absolute Mi Spiego",
-  "speciale": "absolute"
+  "speciale": "absolute",
+  "faccia": [
+   504,
+   295,
+   240
+  ]
  },
  "chiara__piastrifan": {
   "skin": "Piastri Fan",
-  "speciale": "piastri"
+  "speciale": "piastri",
+  "faccia": [
+   506,
+   285,
+   245
+  ]
  },
  "fabio": {
   "nome": "Fabio"
  },
  "fabio__base": {
   "skin": "Base",
-  "speciale": "pollice"
+  "speciale": "pollice",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "fabio__banditomillanista": {
   "skin": "Bandito Milanista",
-  "speciale": "curva"
+  "speciale": "curva",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "gaia": {
   "nome": "Gaia"
  },
  "gaia__base": {
   "skin": "Base",
-  "speciale": "selfie"
+  "speciale": "selfie",
+  "faccia": [
+   502,
+   280,
+   245
+  ]
  },
  "gaia__cheerleader": {
   "skin": "Cheerleader",
-  "speciale": "pompon"
+  "speciale": "pompon",
+  "faccia": [
+   502,
+   280,
+   245
+  ]
  },
  "gaia__prom": {
   "skin": "Prom",
-  "speciale": "ballo"
+  "speciale": "ballo",
+  "faccia": [
+   502,
+   285,
+   245
+  ]
  },
  "gaia__sherlock": {
   "skin": "Sherlock",
-  "speciale": "elementare"
+  "speciale": "elementare",
+  "faccia": [
+   560,
+   270,
+   245
+  ]
  },
  "luca": {
   "nome": "Luca"
@@ -197,38 +237,83 @@
    "nome": "Ci sta",
    "emoji": "🤙",
    "anim": "gesto"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   240
+  ]
  },
  "luca__bollito": {
   "skin": "Bollito",
-  "speciale": "bollito"
+  "speciale": "bollito",
+  "faccia": [
+   506,
+   275,
+   240
+  ]
  },
  "luca__bordello": {
   "skin": "Bordello",
-  "speciale": "bordello"
+  "speciale": "bordello",
+  "faccia": [
+   506,
+   275,
+   240
+  ]
  },
  "luca__bossetti": {
   "skin": "Bossetti",
-  "speciale": "coccole"
+  "speciale": "coccole",
+  "faccia": [
+   506,
+   275,
+   240
+  ]
  },
  "luca__performativo": {
   "skin": "Performativo",
-  "speciale": "matcha"
+  "speciale": "matcha",
+  "faccia": [
+   532,
+   275,
+   240
+  ]
  },
  "luca__vampirobollito": {
   "skin": "Vampiro Bollito",
-  "speciale": "morso"
+  "speciale": "morso",
+  "faccia": [
+   508,
+   280,
+   240
+  ]
  },
  "marco__cuoco": {
   "skin": "Cuoco",
-  "speciale": "grigliata"
+  "speciale": "grigliata",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "marco__maranza": {
   "skin": "Maranza",
-  "speciale": "bro"
+  "speciale": "bro",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "marco__peperoncino": {
   "skin": "Peperoncino",
-  "speciale": "piccante"
+  "speciale": "piccante",
+  "faccia": [
+   512,
+   275,
+   245
+  ]
  }
 }
