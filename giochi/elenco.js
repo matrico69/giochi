@@ -10,4 +10,6 @@ export default [
   'cinque-secondi',
   'sarabanda',
   'family-feud',
+  'impostore',
+  'indovina-chi',
 ];

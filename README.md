@@ -107,6 +107,19 @@ Tasti: `G` giusto, `X` sbagliato, `N` passo, `R` rivela.
 Due squadre e un tabellone da 10 risposte (la più popolare vale 10, l'ultima 1). Dall'iPad scegli chi gioca il round (alterna da solo), poi tocchi le risposte giuste per girarle (i punti vanno "in palio") o ❌ Errore. Al 3° errore: **STEAL**, l'altra squadra ha una sola risposta per rubare tutto. A fine round puoi scoprire le risposte rimaste (in grigio). La categoria può essere nascosta o mostrata sulla TV. Tasti: `1-9`, `0` (=10) scopre, `X` errore.
 Round in `giochi/family-feud/domande.json` (45 pronti).
 
+## L'Impostore 🕵️
+Tutti vedono sul telefono la stessa parola segreta (tieni premuto sulla carta per guardarla di nascosto)… tranne l'impostore, che vede solo "SEI L'IMPOSTORE" (e, se vuoi, la categoria).
+A turno ognuno dice **una parola** legata alla parola segreta (spazio o "Avanti" per passare al prossimo, o il tasto "Ho detto la mia" sul telefono), poi discussione a tempo e voto segreto dal telefono.
+- Accusano un innocente o finisce in parità → l'impostore vince **+2**.
+- Beccano l'impostore → ultima chance: se indovina la parola a voce **+1** a lui (decide il GM), altrimenti **+1** a tutti gli altri.
+Impostazioni: categorie, 1 o 2 impostori, giri di parole, categoria visibile o no all'impostore. Parole in `giochi/impostore/parole.json` (12 categorie, 360 parole).
+
+## Indovina Chi 🔍
+Sul telefono un tabellone di 24 mostriciattoli. A turno fai **una domanda sì/no** scelta dalla lista (specie, colore, occhi, bocca, accessori): risponde il gioco da solo e la risposta esce in grande sulla TV. Tocchi le facce per abbatterle, oppure premi 🪄 per abbattere in automatico quelle che non c'entrano con la tua ultima risposta. Quando sei sicuro: **🎯 Indovino!** e tocchi la faccia.
+- **⚔️ Sfida 1 contro 1**: ognuno ha il suo segreto (lo vede in alto sul telefono). Chi indovina vince +1; se sbagli, perdi il round.
+- **👥 Tutti contro il mistero**: un solo segreto per tutti (lo vede solo il GM). Chi indovina per primo +1; chi sbaglia è fuori dal round.
+Il tabellone cambia ogni round.
+
 ## Punteggi e modalità torneo 🏆
 Ogni partita ha la sua classifica: si parte da 0 e il podio finale è solo di quella partita.
 Quiz Lampo dà punti in base alla velocità, Passaparola 1 punto per lettera, Tabù 1 punto a parola a tutta la squadra (−1 se il BIP vale).
