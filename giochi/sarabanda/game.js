@@ -98,16 +98,17 @@ export default {
     // per controlli e prove dalla console
     window.__sarabanda = { player, ids, get canzone() { return canzone; }, get fase() { return fase; } };
 
-    // id dei video di una playlist: la "metto in coda" e chiedo l'elenco
-    function leggiPlaylist(list) {
-      return new Promise(res => {
-        let fatto = false;
-        const fine = v => { if (fatto) return; fatto = true; statoCb.delete(cb); res(v); };
-        const cb = s => { if (s === YT.PlayerState.CUED || s === 5) setTimeout(() => fine(player.getPlaylist() || []), 300); };
-        statoCb.add(cb);
-        player.cuePlaylist({ listType: 'playlist', list, index: 0 });
-        setTimeout(() => fine(player.getPlaylist() || []), 8000);
-      });
+    // id dei video di una playlist: la "metto in coda" e aspetto che l'elenco cambi
+    async function leggiPlaylist(list) {
+      const prima = JSON.stringify(player.getPlaylist() || []);
+      player.cuePlaylist({ listType: 'playlist', list, index: 0 });
+      const t0 = Date.now();
+      while (Date.now() - t0 < 9000) {
+        await new Promise(r => setTimeout(r, 250));
+        const ora = player.getPlaylist() || [];
+        if (ora.length && JSON.stringify(ora) !== prima) return ora;
+      }
+      return [];
     }
 
     function pulisci() { clearInterval(tInt); clearTimeout(tOut); clearTimeout(avvio); }
