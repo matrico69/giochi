@@ -77,8 +77,14 @@ export const SPECIALI = {
   grigliata:{ nome: 'Grigliata', emoji: '🔥', suono: 'sfrigola', anim: 'gesto' },
   bro:      { nome: 'Bro', emoji: '🕶️', suono: 'bassi', anim: 'molleggio' },
   piccante: { nome: 'Piccante!', emoji: '🌶️', suono: 'fuoco', anim: 'piccante' },
+  mister:   { nome: 'Mister!', emoji: '📋', suono: 'fischio', anim: 'gesto' },
+  soldato:  { nome: "Soldato d'inverno", emoji: '🦾', suono: 'metallo', anim: 'ninja' },
+  demoni:   { nome: 'Demon hunter', emoji: '🎤', suono: 'disco', anim: 'disco' },
+  scempio:  { nome: 'Che scempio!', emoji: '😰', suono: 'trombone', anim: 'sciolto' },
+  martello: { nome: 'Martello di Thor', emoji: '🔨', suono: 'tuono', anim: 'esplodi' },
+  manduria: { nome: 'Forza Manduria!', emoji: '🏟️', suono: 'curva', anim: 'gol' },
 };
-export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore', 'spiego', 'megafono', 'bacio', 'pallina', 'reggae', 'stadio', 'estate', 'pollice', 'curva', 'selfie', 'pompon', 'valzer', 'mistero', 'vapore', 'pazzo', 'miao', 'lofi', 'morso', 'sfrigola', 'bassi', 'fuoco'];
+export const SUONI_SPECIALI = ['fanfara', 'magia', 'cuore', 'razzo', 'disco', 'boom', 'fantasma', 'ninja', 'cassa', 'mandolino', 'bolla', 'galoppo', 'inganno', 'trombetta', 'arpa', 'motore', 'reattore', 'spiego', 'megafono', 'bacio', 'pallina', 'reggae', 'stadio', 'estate', 'pollice', 'curva', 'selfie', 'pompon', 'valzer', 'mistero', 'vapore', 'pazzo', 'miao', 'lofi', 'morso', 'sfrigola', 'bassi', 'fuoco', 'fischio', 'metallo', 'trombone', 'tuono'];
 export const ANIM_SPECIALI = ['gloria', 'gira', 'batti', 'decolla', 'disco', 'esplodi', 'svanisci', 'ninja', 'gonfia', 'galoppo', 'illusione', 'tifo', 'regale', 'sfreccia', 'reattore', 'gesto', 'urlo', 'bacio', 'servizio', 'reggae', 'gol', 'scatto', 'indaga', 'sciolto', 'matto', 'pipistrello', 'molleggio', 'piccante'];
 
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);

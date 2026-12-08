@@ -404,6 +404,112 @@
    "emoji": "🔥",
    "suono": "sfrigola",
    "anim": "sciolto"
+  },
+  {
+   "id": "mister-bomber",
+   "skin": [
+    "antoniomispiego__manduriacalcio",
+    "fabio__manduriacalcio"
+   ],
+   "nome": "Mister e bomber",
+   "emoji": "📋",
+   "suono": "fischio",
+   "anim": "gol"
+  },
+  {
+   "id": "attacco",
+   "skin": [
+    "marco__manduriacalcio",
+    "fabio__manduriacalcio"
+   ],
+   "nome": "Coppia d'attacco",
+   "emoji": "⚽",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "spogliatoio",
+   "skin": [
+    "antoniomispiego__manduriacalcio",
+    "marco__manduriacalcio"
+   ],
+   "nome": "Discorso negli spogliatoi",
+   "emoji": "🏟️",
+   "suono": "curva",
+   "anim": "tifo"
+  },
+  {
+   "id": "tuono-ferro",
+   "skin": [
+    "luca__thor",
+    "marco__tonystark"
+   ],
+   "nome": "Tuono e ferro",
+   "emoji": "⚡",
+   "suono": "tuono",
+   "anim": "esplodi"
+  },
+  {
+   "id": "civil-war",
+   "skin": [
+    "chiara__bucky",
+    "marco__tonystark"
+   ],
+   "nome": "Civil War",
+   "emoji": "🛡️",
+   "suono": "metallo",
+   "anim": "ninja"
+  },
+  {
+   "id": "fratelli",
+   "skin": [
+    "luca__thor",
+    "giulia__loki"
+   ],
+   "nome": "Fratelli di Asgard",
+   "emoji": "🔨",
+   "suono": "tuono",
+   "anim": "illusione"
   }
- ]
+ ],
+ "antoniomispiego__manduriacalcio": {
+  "skin": "Manduria Calcio",
+  "speciale": "mister"
+ },
+ "chiara__bucky": {
+  "skin": "Bucky",
+  "speciale": "soldato"
+ },
+ "chiara__demoni": {
+  "skin": "Demoni",
+  "speciale": "demoni"
+ },
+ "fabio__manduriacalcio": {
+  "skin": "Manduria Calcio",
+  "speciale": {
+   "base": "gol",
+   "nome": "Gol del Manduria",
+   "emoji": "⚽"
+  }
+ },
+ "gaia__chescempio": {
+  "skin": "Che Scempio",
+  "speciale": "scempio"
+ },
+ "luca__thor": {
+  "skin": "Thor",
+  "speciale": "martello"
+ },
+ "luca__visinobianco": {
+  "skin": "Visino Bianco",
+  "speciale": {
+   "base": "bro",
+   "nome": "Tutto in nero",
+   "emoji": "🖤"
+  }
+ },
+ "marco__manduriacalcio": {
+  "skin": "Manduria Calcio",
+  "speciale": "manduria"
+ }
 }

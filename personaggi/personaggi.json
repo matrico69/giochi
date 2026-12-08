@@ -30,8 +30,9 @@
      "speciale": "absolute"
     },
     "manduriacalcio": {
-     "nome": "Manduriacalcio",
-     "img": "personaggi/antoniomispiego/manduriacalcio.webp"
+     "nome": "Manduria Calcio",
+     "img": "personaggi/antoniomispiego/manduriacalcio.webp",
+     "speciale": "mister"
     },
     "villaecartone": {
      "nome": "Villa e Cartone",
@@ -60,11 +61,13 @@
     },
     "bucky": {
      "nome": "Bucky",
-     "img": "personaggi/chiara/bucky.webp"
+     "img": "personaggi/chiara/bucky.webp",
+     "speciale": "soldato"
     },
     "demoni": {
      "nome": "Demoni",
-     "img": "personaggi/chiara/demoni.webp"
+     "img": "personaggi/chiara/demoni.webp",
+     "speciale": "demoni"
     },
     "piastrifan": {
      "nome": "Piastri Fan",
@@ -112,8 +115,13 @@
      "speciale": "curva"
     },
     "manduriacalcio": {
-     "nome": "Manduriacalcio",
-     "img": "personaggi/fabio/manduriacalcio.webp"
+     "nome": "Manduria Calcio",
+     "img": "personaggi/fabio/manduriacalcio.webp",
+     "speciale": {
+      "base": "gol",
+      "nome": "Gol del Manduria",
+      "emoji": "⚽"
+     }
     }
    }
   },
@@ -131,8 +139,9 @@
      "speciale": "selfie"
     },
     "chescempio": {
-     "nome": "Chescempio",
-     "img": "personaggi/gaia/chescempio.webp"
+     "nome": "Che Scempio",
+     "img": "personaggi/gaia/chescempio.webp",
+     "speciale": "scempio"
     },
     "cheerleader": {
      "nome": "Cheerleader",
@@ -301,7 +310,8 @@
     },
     "thor": {
      "nome": "Thor",
-     "img": "personaggi/luca/thor.webp"
+     "img": "personaggi/luca/thor.webp",
+     "speciale": "martello"
     },
     "vampirobollito": {
      "nome": "Vampiro Bollito",
@@ -314,8 +324,13 @@
      "speciale": "morso"
     },
     "visinobianco": {
-     "nome": "Visinobianco",
-     "img": "personaggi/luca/visinobianco.webp"
+     "nome": "Visino Bianco",
+     "img": "personaggi/luca/visinobianco.webp",
+     "speciale": {
+      "base": "bro",
+      "nome": "Tutto in nero",
+      "emoji": "🖤"
+     }
     }
    }
   },
@@ -356,8 +371,9 @@
      }
     },
     "manduriacalcio": {
-     "nome": "Manduriacalcio",
-     "img": "personaggi/marco/manduriacalcio.webp"
+     "nome": "Manduria Calcio",
+     "img": "personaggi/marco/manduriacalcio.webp",
+     "speciale": "manduria"
     },
     "maranza": {
      "nome": "Maranza",
@@ -485,6 +501,72 @@
    "emoji": "🔥",
    "suono": "sfrigola",
    "anim": "sciolto"
+  },
+  {
+   "id": "mister-bomber",
+   "skin": [
+    "antoniomispiego__manduriacalcio",
+    "fabio__manduriacalcio"
+   ],
+   "nome": "Mister e bomber",
+   "emoji": "📋",
+   "suono": "fischio",
+   "anim": "gol"
+  },
+  {
+   "id": "attacco",
+   "skin": [
+    "marco__manduriacalcio",
+    "fabio__manduriacalcio"
+   ],
+   "nome": "Coppia d'attacco",
+   "emoji": "⚽",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "spogliatoio",
+   "skin": [
+    "antoniomispiego__manduriacalcio",
+    "marco__manduriacalcio"
+   ],
+   "nome": "Discorso negli spogliatoi",
+   "emoji": "🏟️",
+   "suono": "curva",
+   "anim": "tifo"
+  },
+  {
+   "id": "tuono-ferro",
+   "skin": [
+    "luca__thor",
+    "marco__tonystark"
+   ],
+   "nome": "Tuono e ferro",
+   "emoji": "⚡",
+   "suono": "tuono",
+   "anim": "esplodi"
+  },
+  {
+   "id": "civil-war",
+   "skin": [
+    "chiara__bucky",
+    "marco__tonystark"
+   ],
+   "nome": "Civil War",
+   "emoji": "🛡️",
+   "suono": "metallo",
+   "anim": "ninja"
+  },
+  {
+   "id": "fratelli",
+   "skin": [
+    "luca__thor",
+    "giulia__loki"
+   ],
+   "nome": "Fratelli di Asgard",
+   "emoji": "🔨",
+   "suono": "tuono",
+   "anim": "illusione"
   }
  ],
  "emote": {}

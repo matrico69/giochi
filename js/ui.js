@@ -196,6 +196,14 @@ const SUONI_SPECIALI = {
   bassi: () => { tone(110, { dur: .7, type: 'sine', vol: .3, slide: .4 }); tone(55, { dur: .5, type: 'sine', vol: .3, when: .5 }); noise({ dur: .05, vol: .25, when: .5, freq: 100, q: 1 }); },
   // fiammata
   fuoco: () => { noise({ dur: .9, vol: .2, freq: 400, q: .5, slide: 4 }); tone(150, { dur: .5, type: 'sawtooth', vol: .06, slide: 2 }); for (let i = 0; i < 5; i++) noise({ dur: .03, vol: .15, when: .3 + i * .12, freq: 3000, q: 2 }); },
+  // fischietto dell'allenatore: due fischi corti e uno lungo
+  fischio: () => { [[0, .12], [.18, .12], [.4, .5]].forEach(([w, d]) => vibrato(2600, { dur: d, vol: .08, when: w })); },
+  // braccio di metallo: clang + ronzio meccanico
+  metallo: () => { [0, .25].forEach(w => { tone(880, { dur: .35, type: 'square', vol: .06, when: w, slide: .7 }); tone(1320, { dur: .25, type: 'triangle', vol: .08, when: w }); noise({ dur: .08, vol: .25, when: w, freq: 3500, q: 3 }); }); tone(120, { dur: .5, type: 'sawtooth', vol: .06, when: .5, slide: 1.6 }); },
+  // trombone triste: wah wah wah waaah
+  trombone: () => { [[392, 0, .35], [370, .4, .35], [349, .8, .35], [330, 1.2, .9]].forEach(([f, w, d]) => { tone(f, { dur: d, type: 'sawtooth', vol: .08, when: w, slide: .97 }); tone(f / 2, { dur: d, type: 'triangle', vol: .08, when: w }); }); },
+  // tuono: crack + rimbombo lungo
+  tuono: () => { noise({ dur: .15, vol: .4, freq: 2500, q: .7 }); noise({ dur: 1.6, vol: .3, when: .08, freq: 120, type: 'lowpass', q: .5 }); tone(55, { dur: 1.4, type: 'sine', vol: .25, when: .1, slide: .7 }); },
   mandolino: () => { [[659, 0], [587, .3], [523, .6], [587, .9], [659, 1.2]].forEach(([f, w]) => { for (let k = 0; k < 5; k++) tone(f, { dur: .05, type: 'triangle', vol: .13, when: w + k * .055 }); }); },
 };
 export const sfx = {
