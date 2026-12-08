@@ -12,6 +12,11 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/anna/base.webp",
+     "faccia": [
+      496,
+      320,
+      230
+     ],
      "speciale": {
       "base": "cuori",
       "nome": "Ciao bella!",
@@ -21,6 +26,11 @@
     "dramione": {
      "nome": "Dramione",
      "img": "personaggi/anna/dramione.webp",
+     "faccia": [
+      496,
+      320,
+      230
+     ],
      "speciale": {
       "base": "magia",
       "nome": "Expelliarmus!",
@@ -30,6 +40,11 @@
     "hihihihihi": {
      "nome": "Hihihihihi",
      "img": "personaggi/anna/hihihihihi.webp",
+     "faccia": [
+      496,
+      320,
+      230
+     ],
      "speciale": {
       "base": "cowboy",
       "nome": "Hihihihihi!",
@@ -39,6 +54,11 @@
     "shalom": {
      "nome": "Shalom",
      "img": "personaggi/anna/shalom.webp",
+     "faccia": [
+      496,
+      320,
+      230
+     ],
      "speciale": {
       "base": "regina",
       "nome": "Shalom!",
@@ -48,6 +68,11 @@
     "tennents": {
      "nome": "Tennent's",
      "img": "personaggi/anna/tennents.webp",
+     "faccia": [
+      496,
+      320,
+      230
+     ],
      "speciale": {
       "base": "pollice",
       "nome": "Cin cin!",
@@ -108,15 +133,20 @@
      "nome": "Base",
      "img": "personaggi/chiara/base.webp",
      "faccia": [
-      502,
-      295,
-      245
+      506,
+      340,
+      235
      ],
      "speciale": "bacio"
     },
     "alternative": {
      "nome": "Alternative",
      "img": "personaggi/chiara/alternative.webp",
+     "faccia": [
+      506,
+      295,
+      245
+     ],
      "speciale": {
       "base": "slay",
       "nome": "Alternative",
@@ -156,6 +186,11 @@
     "spidey": {
      "nome": "Spidey",
      "img": "personaggi/chiara/spidey.webp",
+     "faccia": [
+      506,
+      340,
+      245
+     ],
      "speciale": {
       "base": "selfie",
       "nome": "I survived NYC",
@@ -200,6 +235,11 @@
     "forzaasa": {
      "nome": "Forza ASA",
      "img": "personaggi/fabio/forzaasa.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": {
       "base": "gol",
       "nome": "Tripla!",
@@ -228,6 +268,11 @@
     "base": {
      "nome": "Base",
      "img": "personaggi/franci/base.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": {
       "base": "piccante",
       "nome": "Leopardata",
@@ -237,6 +282,11 @@
     "ginnasta": {
      "nome": "Ginnasta",
      "img": "personaggi/franci/ginnasta.webp",
+     "faccia": [
+      460,
+      255,
+      245
+     ],
      "speciale": {
       "base": "ballo",
       "nome": "Salto mortale",
@@ -246,6 +296,11 @@
     "sainzfan": {
      "nome": "Sainz Fan",
      "img": "personaggi/franci/sainzfan.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": {
       "base": "vroom",
       "nome": "Smooth operator",
@@ -255,6 +310,11 @@
     "spidey": {
      "nome": "Spidey",
      "img": "personaggi/franci/spidey.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": {
       "base": "selfie",
       "nome": "I survived NYC",
@@ -342,6 +402,11 @@
     "wanda": {
      "nome": "Wanda",
      "img": "personaggi/gaia/wanda.webp",
+     "faccia": [
+      502,
+      285,
+      245
+     ],
      "speciale": {
       "base": "magia",
       "nome": "Magia del caos",
@@ -622,6 +687,11 @@
     "batman": {
      "nome": "Batman",
      "img": "personaggi/ottini/batman.webp",
+     "faccia": [
+      492,
+      275,
+      245
+     ],
      "speciale": "batman"
     },
     "bdsm": {
@@ -636,6 +706,11 @@
     "marioroggiero": {
      "nome": "Mario Roggiero",
      "img": "personaggi/ottini/marioroggiero.webp",
+     "faccia": [
+      524,
+      275,
+      245
+     ],
      "speciale": {
       "base": "spiego",
       "nome": "Giacca e cravatta",
