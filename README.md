@@ -131,10 +131,13 @@ Tabellone stile Wii Party: le pedine sono i vostri personaggi. Ogni giro:
 2. **tutti tirano il dado** scuotendo il telefono (o toccando il dado);
 3. le pedine avanzano; caselle speciali: 🚀 +3, 🐌 −3, 🎲 tira ancora, 🌀 scambio di posto con qualcuno.
 Vince chi arriva per primo al 🏆. Percorso corto (30), medio (40) o lungo (55).
-**Minigiochi** (15, scegli dall'iPad quali usare):
+
+**🎮 Solo minigiochi**: nelle impostazioni scegli "Solo minigiochi" per giocare senza tabellone: 5, 8, 12 minigiochi o senza fine, 🥇 +3, 🥈 +2, 🥉 +1 punti in classifica e podio finale.
+**Minigiochi** (16, scegli dall'iPad quali usare):
 - 🎈 Gonfia il palloncino (tocca a raffica), ⚡ Riflessi (tocca al verde), 🏃 Corsa scatenata (scuoti il telefono), ⏱️ Ferma a 7 secondi, 💣 Patata bollente;
 - 🎯 Pallina in buca (inclina il telefono o trascina), 🍳 Gira la frittata (tocca quando l'ago è nel verde), 🎣 Pesca (tira appena abbocca), 🧘 Shhh… immobili (tieni premuto senza muoverti);
 - 🔢 Conta veloce (quanti 🍕 sulla TV?), 🎨 Tocca il COLORE non la parola, 🚪 Le tre porte (dietro una c'è il 🐊), 🎰 Numero unico più alto, 🪢 Tiro alla fune (a squadre), 🧠 Rifai la sequenza.
+- 🏇 Corsa delle scommesse: sulla TV corrono lumache, vecchiette col deambulatore, tartarughe… Prima puntate i vostri 10 🪙 su chi vince, poi dal telefono sabotate con i gettoni rimasti: 🚀 boost al vostro corridore (2 🪙) o 🍌 buccia di banana a chi è primo (3 🪙). Chi vince paga ×3: vince chi finisce con più gettoni.
 
 Su iPhone, la prima volta, il telefono chiede il permesso per il movimento.
 
