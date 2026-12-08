@@ -277,3 +277,8 @@ body.pt-on #timer { display: none !important; }
 .ptp-sb.buccia { background: linear-gradient(160deg, #FFD25C, #F5A800); box-shadow: 0 6px 0 #C8891C; color: #5A3A00; }
 .ptp-sb:disabled { filter: grayscale(.8); opacity: .5; }
 .ptp-sb.hit { animation: pt-hit .2s ease-out; }
+
+/* permesso movimento (iPhone) e niente menu della pressione lunga */
+.ptp, .ptp * { -webkit-touch-callout: none; }
+.ptp-perm { flex: 0 0 auto; margin-top: 4px; font-size: 1em; padding: 12px 18px; }
+.ptp-tap .ptp-perm { width: 100%; }

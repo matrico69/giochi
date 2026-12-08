@@ -473,10 +473,14 @@ export default {
           await attendi(100);
         }
         for (const p of giocanti) { const ms = risposte.get(p.id); const d = mgDati.get(p.id); d.tot += ms == null ? 1000 : Math.min(1000, ms); d.giri.push(ms); }
-        for (const [id, ms] of risposte) { const b = ctx.stage.querySelector(`.pt-p[data-id="${id}"] b`); if (b) b.textContent = ms == null ? '❌ presto!' : `${ms} ms`; }
+        for (const p of giocanti) { const b = ctx.stage.querySelector(`.pt-p[data-id="${p.id}"] b`); if (!b) continue; const ms = risposte.get(p.id); b.textContent = !risposte.has(p.id) ? '😴' : ms == null ? '❌ presto!' : `${ms} ms`; }
         await attendi(1500);
       }
-      return [...mgDati].filter(([k]) => k !== 'risposte').sort((a, b) => a[1].tot - b[1].tot).map(([id, d]) => ({ id, v: d.tot, testo: `${Math.round(d.tot / 3)} ms di media` }));
+      return [...mgDati].filter(([k]) => k !== 'risposte').sort((a, b) => a[1].tot - b[1].tot).map(([id, d]) => {
+        const buoni = d.giri.filter(x => typeof x === 'number');
+        const testo = buoni.length ? `${Math.round(d.tot / 3)} ms di media` : d.giri.every(x => x === undefined) ? 'non ha toccato 😴' : 'sempre troppo presto';
+        return { id, v: d.tot, testo, zero: !buoni.length };
+      });
     }
     // ---------- ⏱️ ferma a 7 secondi ----------
     async function mgCrono() {
@@ -920,28 +924,67 @@ export default {
     const pulizia = [];
     T.stop = () => pulizia.forEach(f => f());
 
-    // --- sensore di movimento (iPhone vuole il permesso con un tocco) ---
-    const chiediMovimento = async () => {
-      if (T.movOk !== undefined) return T.movOk;
-      try {
-        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-          T.movOk = (await DeviceMotionEvent.requestPermission()) === 'granted';
-          try { if (typeof DeviceOrientationEvent?.requestPermission === 'function') await DeviceOrientationEvent.requestPermission(); } catch (e) {}
-        } else T.movOk = typeof DeviceMotionEvent !== 'undefined';
-      } catch (e) { T.movOk = false; }
-      return T.movOk;
+    // --- sensori di movimento ---
+    // iPhone: il permesso si può chiedere SOLO dentro un tocco (click/pointerup), mai al caricamento
+    // della vista, altrimenti iOS dice di no. Se dice di no si può riprovare con un altro tocco.
+    // Android: nessun permesso, i sensori vanno subito.
+    const serveConsenso = typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function';
+    if (T.movOk === undefined && !serveConsenso) T.movOk = typeof DeviceMotionEvent !== 'undefined';
+    const chiediMovimento = () => {          // da chiamare dentro un tocco, senza await prima
+      if (T.movOk) return Promise.resolve(true);
+      if (!serveConsenso) return Promise.resolve(false);
+      let pm, po;
+      try { pm = DeviceMotionEvent.requestPermission(); } catch (e) { return Promise.resolve(false); }
+      try { po = typeof DeviceOrientationEvent?.requestPermission === 'function' ? DeviceOrientationEvent.requestPermission() : null; } catch (e) { po = null; }
+      return Promise.all([pm, (po || Promise.resolve('granted')).catch(() => 'denied')])
+        .then(([m]) => { T.movOk = m === 'granted'; T.aggiornaPerm?.(); return T.movOk; })
+        .catch(() => false);
     };
-    const ascoltaScosse = (cb, soglia = 16) => {
+    // se arrivano dati veri dal sensore, il permesso c'è (Android, o iPhone già autorizzato)
+    if (!T.sensoreVivo) {
+      T.sensoreVivo = true;
+      addEventListener('devicemotion', e => { if (!T.movOk && (e.acceleration?.x != null || e.accelerationIncludingGravity?.x != null)) { T.movOk = true; T.aggiornaPerm?.(); } });
+    }
+    // prova silenziosa una volta: su Android/Chrome (che ha la stessa funzione) il permesso arriva
+    // subito senza tocco; su iPhone viene rifiutata e basta (si richiede poi dentro un tocco)
+    if (serveConsenso && !T.movOk && !T.sondato) {
+      T.sondato = true;
+      try { DeviceMotionEvent.requestPermission().then(r => { if (r === 'granted') { T.movOk = true; T.aggiornaPerm?.(); } }).catch(() => {}); } catch (e) {}
+    }
+    // al primo tocco su un telefono iPhone, chiedi il permesso (una volta sola: poi c'è il tasto)
+    if (serveConsenso && !T.autoReg) {
+      T.autoReg = true;
+      const auto = () => { if (T.movOk || T.autoChiesto) return; T.autoChiesto = true; chiediMovimento(); };
+      document.addEventListener('pointerup', auto, { capture: true, once: true });
+    }
+    // tasto "Attiva lo scuotimento" (solo su iPhone finché il permesso non c'è)
+    const tastoMovimento = box => {
+      if (!serveConsenso || T.movOk || !box) return;
+      const b = document.createElement('button');
+      b.className = 'btn cielo ptp-perm'; b.textContent = '📱 Attiva lo scuotimento';
+      b.onclick = () => { b.textContent = '…'; chiediMovimento().then(ok => { if (ok) b.remove(); else { b.textContent = '🚫 Permesso negato: usa i tocchi'; b.disabled = true; } }); };
+      box.appendChild(b);
+      T.aggiornaPerm = () => { if (T.movOk) b.remove(); };
+    };
+    // forza della scossa in m/s² (senza la gravità). Le scosse arrivano sempre, se il permesso
+    // viene dato dopo partono da sole.
+    const ascoltaScosse = (cb, soglia = 5, pausa = 110) => {
       let ultimo = 0;
       const f = e => {
-        const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
-        const m = Math.sqrt((a.x || 0) ** 2 + (a.y || 0) ** 2 + (a.z || 0) ** 2);
-        const forza = Math.abs(m - 9.8);
-        if (forza > soglia - 9.8 && Date.now() - ultimo > 90) { ultimo = Date.now(); cb(forza); }
+        let forza;
+        const l = e.acceleration;
+        if (l && l.x != null) forza = Math.hypot(l.x || 0, l.y || 0, l.z || 0);
+        else {
+          const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+          forza = Math.abs(Math.hypot(a.x || 0, a.y || 0, a.z || 0) - 9.81);
+        }
+        const ora = performance.now();
+        if (forza > soglia && ora - ultimo > pausa) { ultimo = ora; cb(forza); }
       };
       addEventListener('devicemotion', f);
       pulizia.push(() => removeEventListener('devicemotion', f));
     };
+    pulizia.push(() => { T.aggiornaPerm = null; });
 
     if (view === 'dado') {
       root.innerHTML = `<div class="ptp ptp-dado"><p class="ptp-t">🎲 Tocca a te!</p>
@@ -950,15 +993,15 @@ export default {
       api.vibrate([80, 40, 80]);
       let fatto = false;
       const tira = () => { if (fatto) return; fatto = true; api.vibrate(60); api.sfx.pop(); root.querySelector('.ptp-dadone').classList.add('gira'); api.send({ a: 'tira' }); };
-      root.querySelector('.ptp-dadone').onclick = async () => { await chiediMovimento(); tira(); };
-      chiediMovimento().then(ok => ok && T.movOk && ascoltaScosse(() => tira(), 20));
+      root.querySelector('.ptp-dadone').onclick = () => { chiediMovimento(); tira(); };
+      ascoltaScosse(() => tira(), 9);
+      tastoMovimento(root.querySelector('.ptp-dado'));
     } else if (view === 'tirato') {
       root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-num">${d.v}</div><h1>Hai fatto ${d.v}!</h1>${d.bonus ? `<p>+${d.bonus} bonus = <b>${d.v + d.bonus}</b> passi</p>` : ''}<p>Guarda la tua pedina sulla TV 📺</p></div>`;
     } else if (view === 'mg-intro') {
       root.innerHTML = `<div class="ptp ptp-msg"><p class="ptp-t">Minigioco!</p><div class="ptp-big">${d.e}</div><h1>${esc(d.nome)}</h1><p>${esc(d.regole)}</p>
-        ${MOVIMENTO.includes(d.k) ? '<button class="btn big cielo ptp-perm">📱 Attiva il movimento</button>' : ''}<p class="ptp-pronti">Preparati…</p></div>`;
-      const b = root.querySelector('.ptp-perm');
-      if (b) { if (T.movOk) b.remove(); else b.onclick = async () => { const ok = await chiediMovimento(); b.textContent = ok ? '✅ Movimento attivo' : '👆 Userai i tocchi'; b.disabled = true; }; }
+        <p class="ptp-pronti">Preparati…</p></div>`;
+      if (MOVIMENTO.includes(d.k)) tastoMovimento(root.querySelector('.ptp-msg'));
     } else if (view === 'mg-tap') {
       let n = 0, ultimo = -1;
       root.innerHTML = `<div class="ptp ptp-tap"><button class="ptp-pad"><span>${d.e}</span><b>${d.testo}</b><i>0</i></button></div>`;
@@ -972,8 +1015,8 @@ export default {
       const pad = root.querySelector('.ptp-pad');
       const spinta = v => { acc += v; pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); };
       pad.addEventListener('pointerdown', e => { e.preventDefault(); spinta(0.9); api.vibrate(6); });
-      if (T.movOk === undefined && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') T.movOk = true;
-      if (T.movOk) ascoltaScosse(f => spinta(Math.min(4, f / 6)), 14);
+      ascoltaScosse(f => { spinta(Math.min(1.8, f / 8)); api.vibrate(5); }, 4);
+      tastoMovimento(root.querySelector('.ptp-tap'));
       const t = setInterval(() => { if (acc > 0) { api.send({ a: 'scuoti', v: acc }); acc = 0; } }, 200);
       pulizia.push(() => clearInterval(t));
     } else if (view === 'mg-riflessi') {
@@ -1023,6 +1066,7 @@ export default {
       nuovaBuca();
       const ori = e => { if (e.gamma == null) return; gx = Math.max(-1, Math.min(1, e.gamma / 35)); gy = Math.max(-1, Math.min(1, (e.beta - 20) / 35)); };
       addEventListener('deviceorientation', ori); pulizia.push(() => removeEventListener('deviceorientation', ori));
+      tastoMovimento(root.querySelector('.ptp-buca'));
       const pos = e => { const r = ar.getBoundingClientRect(); dito = [e.clientX - r.left, e.clientY - r.top]; };
       ar.addEventListener('pointerdown', e => { e.preventDefault(); pos(e); try { ar.setPointerCapture(e.pointerId); } catch (x) {} });
       ar.addEventListener('pointermove', e => { if (dito) pos(e); });
@@ -1084,7 +1128,7 @@ export default {
         else if (stato === 'abbocca') { stato = 'preso'; const r = Math.round(performance.now() - tAbb); pesci++; ms += r; acq.className = 'ptp-acqua preso'; avv.textContent = `🐟 ${r} ms`; root.querySelector('.np').textContent = pesci; api.vibrate([40, 30, 40]); lancio++; api.send({ a: 'pesca', pesci, ms }); t(prossimo, 1300); }
       };
       root.querySelector('.ptp-tira').addEventListener('pointerdown', e => { e.preventDefault(); tira(); });
-      if (T.movOk) ascoltaScosse(() => tira(), 20);
+      ascoltaScosse(() => tira(), 10, 400);
       prossimo();
     } else if (view === 'mg-fermo') {
       // 🧘 dito giù e niente movimento
@@ -1093,6 +1137,7 @@ export default {
       let premuto = false, iniziato = 0, tremo = 0, prima = null, fine = false;
       const mot = e => { const a = e.accelerationIncludingGravity; if (!a || !premuto) return; if (prima) tremo += (Math.abs(a.x - prima.x) + Math.abs(a.y - prima.y) + Math.abs(a.z - prima.z)) * .6; prima = { x: a.x, y: a.y, z: a.z }; };
       addEventListener('devicemotion', mot); pulizia.push(() => removeEventListener('devicemotion', mot));
+      tastoMovimento(root.querySelector('.ptp-fermo'));
       zen.addEventListener('pointerdown', e => { e.preventDefault(); if (fine) return; premuto = true; if (!iniziato) iniziato = performance.now(); zen.classList.add('giu'); });
       const su = () => { if (premuto && !fine) { tremo += 25; api.vibrate(80); es.textContent = '😬 Hai alzato il dito! +25'; } premuto = false; zen.classList.remove('giu'); };
       zen.addEventListener('pointerup', su); zen.addEventListener('pointerleave', su); zen.addEventListener('pointercancel', su);
