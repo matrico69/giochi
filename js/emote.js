@@ -18,6 +18,9 @@ export const EMOTE = [
   { id: 'fuoco', emoji: '🔥', label: 'Fuoco', av: 'esulta' },
   { id: 'scorreggia', emoji: '💨', label: 'Prrr' },
 ];
+export const EMOTE_BASE = EMOTE.map(e => ({ ...e }));   // valori di fabbrica
+// nomi ed emoji delle emote cambiati da studio.html (regolazioni.json → _emote → personaggi.json → emote)
+for (const e of EMOTE) { const o = PG.emote?.[e.id]; if (o) { if (o.label) e.label = o.label; if (o.emoji) e.emoji = o.emoji; } }
 export const ATTESA_EMOTE = 2000;
 export const trovaEmote = id => EMOTE.find(e => e.id === id);
 

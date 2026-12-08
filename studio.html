@@ -19,6 +19,9 @@
     .info { background: rgba(255,210,92,.12); border-color: rgba(255,210,92,.35); line-height: 1.5; }
     .info code { background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 6px; }
     .lista { display: flex; flex-direction: column; gap: 8px; }
+    .riga.sp { grid-template-columns: minmax(200px, 1fr) auto auto auto auto; }
+    .riga.en { grid-template-columns: 70px 1fr auto; }
+    input.emo { width: 64px; text-align: center; font-size: 22px; padding: 4px; }
     .riga { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.06); }
     .riga .nome { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; min-width: 0; }
     .riga .nome .e { font-size: 28px; width: 36px; text-align: center; flex-shrink: 0; }
@@ -51,7 +54,7 @@
   <div class="wrap">
     <h1>🎛️ Studio CACIARA</h1>
     <p class="sub">Suoni personalizzati per emote, skin, fusioni e giochi · emote speciale di ogni skin · emote fusione tra due skin.</p>
-    <div class="tabs"><button data-t="suoni" class="on">🔊 Suoni</button><button data-t="speciali">⭐ Emote speciali</button><button data-t="fusioni">🤝 Fusioni</button></div>
+    <div class="tabs"><button data-t="suoni" class="on">🔊 Suoni</button><button data-t="speciali">⭐ Nomi delle emote</button><button data-t="fusioni">🤝 Fusioni</button></div>
 
     <!-- ============ SUONI ============ -->
     <section id="t-suoni">
@@ -66,8 +69,9 @@
 
     <!-- ============ SPECIALI ============ -->
     <section id="t-speciali" class="hidden">
-      <div class="panel info">Scegli l'emote speciale di ogni skin e prova come suona e si muove. Poi in fondo: <b>📋 Copia</b> → <b>✏️ Apri il file su GitHub</b> → incolla e salva.</div>
-      <div id="speciali" class="lista"></div>
+      <div class="panel info">Cambia <b>nome ed emoji</b> delle emote di tutti, e scegli l'<b>emote speciale</b> di ogni skin (anche con un nome e un'emoji tutti suoi). Prova come suona e si muove. Poi in fondo: <b>📋 Copia</b> → <b>✏️ Apri il file su GitHub</b> → incolla e salva.</div>
+      <div class="gruppo"><h2>😀 Emote di tutti</h2><div id="emote-nomi" class="lista"></div></div>
+      <div class="gruppo"><h2>⭐ Emote speciale di ogni skin</h2><div id="speciali" class="lista"></div></div>
     </section>
 
     <!-- ============ FUSIONI ============ -->
@@ -97,7 +101,7 @@
 
 <script type="module">
 import { sfx, audio, esc, toast, ETICHETTE_GIOCO, suoniCustom, caricaSuoniCustom, SuoniDB, suonaOriginale, fileDaChiave, decodifica } from './js/ui.js';
-import { EMOTE, SPECIALI, SUONI_SPECIALI, ANIM_SPECIALI, specialeDi } from './js/emote.js';
+import { EMOTE, EMOTE_BASE, SPECIALI, SUONI_SPECIALI, ANIM_SPECIALI, specialeDi } from './js/emote.js';
 import { PG, renderBust } from './js/avatar.js';
 
 const $ = s => document.querySelector(s);
@@ -210,25 +214,58 @@ async function registra(k, b) {
 //  SPECIALI
 // ======================================================
 const opzSpeciali = sel => Object.entries(SPECIALI).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.emoji} ${esc(v.nome)}</option>`).join('');
+function disegnaEmoteNomi() {
+  regol._emote ||= {};
+  $('#emote-nomi').innerHTML = EMOTE_BASE.map(base => {
+    const o = regol._emote[base.id] || {};
+    return `<div class="riga en" data-id="${base.id}">
+      <input class="emo" type="text" data-c="emoji" value="${esc(o.emoji || base.emoji)}" maxlength="8">
+      <input type="text" data-c="label" value="${esc(o.label || base.label)}" maxlength="16" placeholder="${esc(base.label)}">
+      <div class="azioni"><button data-a="prova">▶️</button><button data-a="reset" title="Torna come prima">↩️</button></div></div>`;
+  }).join('');
+  $('#emote-nomi').querySelectorAll('.riga').forEach(r => {
+    const id = r.dataset.id, base = EMOTE_BASE.find(e => e.id === id);
+    r.querySelectorAll('[data-c]').forEach(inp => inp.onchange = () => {
+      const o = { ...(regol._emote[id] || {}) }, v = inp.value.trim();
+      if (!v || v === base[inp.dataset.c]) delete o[inp.dataset.c]; else o[inp.dataset.c] = v;
+      if (Object.keys(o).length) regol._emote[id] = o; else delete regol._emote[id];
+      aggiornaJSON();
+    });
+    r.querySelector('[data-a="prova"]').onclick = () => { audio.unlock(); sfx.emote(id); };
+    r.querySelector('[data-a="reset"]').onclick = () => { delete regol._emote[id]; aggiornaJSON(); disegnaEmoteNomi(); };
+  });
+}
 function disegnaSpeciali() {
+  disegnaEmoteNomi();
   $('#speciali').innerHTML = skins.map(s => {
     const r = regol[s.k]?.speciale; const base = typeof r === 'object' ? r?.base : r;
-    const pers = typeof r === 'object' && r ? `<small>personalizzata: ${esc(r.emoji || '')} ${esc(r.nome || '')}</small>` : '';
-    return `<div class="riga" data-k="${s.k}">
-      <div class="nome"><span class="av">${renderBust(s.av, { size: 54 })}</span><div>${esc(s.nome)}${pers}</div></div>
+    const sp = spAttuale(s.k) || {};
+    return `<div class="riga sp" data-k="${s.k}">
+      <div class="nome"><span class="av">${renderBust(s.av, { size: 54 })}</span><div>${esc(s.nome)}</div></div>
       <select>${base ? '' : '<option value="">— a caso —</option>'}${opzSpeciali(base)}</select>
+      <input class="emo" type="text" data-c="emoji" value="${esc(sp.emoji || '')}" maxlength="8" title="Emoji">
+      <input type="text" data-c="nome" value="${esc(sp.nome || '')}" maxlength="24" title="Nome dell'emote">
       <div class="azioni"><button data-a="prova">▶️ Prova</button></div></div>`;
   }).join('');
   $('#speciali').querySelectorAll('.riga').forEach(r => {
-    const k = r.dataset.k, s = skinDa(k);
-    r.querySelector('select').onchange = e => {
-      const v = e.target.value, prima = regol[k]?.speciale;
+    const k = r.dataset.k;
+    // salva come stringa (preset puro) o come oggetto { base, nome, emoji } se personalizzato
+    const salvaSp = () => {
+      const v = r.querySelector('select').value, nome = r.querySelector('[data-c="nome"]').value.trim(), emoji = r.querySelector('[data-c="emoji"]').value.trim();
       regol[k] = { ...(regol[k] || {}) };
-      if (!v) delete regol[k].speciale;
-      else regol[k].speciale = typeof prima === 'object' && prima ? { ...prima, base: v, nome: SPECIALI[v].nome, emoji: SPECIALI[v].emoji, anim: undefined } : v;
-      if (typeof regol[k].speciale === 'object') for (const z of Object.keys(regol[k].speciale)) if (regol[k].speciale[z] === undefined) delete regol[k].speciale[z];
-      aggiornaJSON(); prova(r, k);
+      if (!v) { delete regol[k].speciale; aggiornaJSON(); return; }
+      const p = SPECIALI[v], o = { base: v };
+      if (nome && nome !== p.nome) o.nome = nome;
+      if (emoji && emoji !== p.emoji) o.emoji = emoji;
+      regol[k].speciale = Object.keys(o).length > 1 ? o : v;
+      aggiornaJSON();
     };
+    r.querySelector('select').onchange = () => {
+      const p = SPECIALI[r.querySelector('select').value];
+      if (p) { r.querySelector('[data-c="nome"]').value = p.nome; r.querySelector('[data-c="emoji"]').value = p.emoji; }
+      salvaSp(); prova(r, k);
+    };
+    r.querySelectorAll('[data-c]').forEach(inp => inp.onchange = salvaSp);
     r.querySelector('[data-a="prova"]').onclick = () => prova(r, k);
   });
 }
