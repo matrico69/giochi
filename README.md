@@ -3,6 +3,10 @@
 Una "mega app" di minigiochi: il **Mac/TV** è lo schermo principale, i **telefoni** sono i controller, l'**iPad** fa da game master.
 Niente app da installare, niente account: si entra scansionando un QR.
 
+**🔗 Link utili**
+- 🎮 **Gioca**: https://matrico69.github.io/giochi/
+- 🎯 **Sistema i busti dei personaggi**: https://matrico69.github.io/giochi/busto.html
+
 ## Come si gioca
 
 1. Sul Mac apri il sito (es. `https://matrico69.github.io/giochi/`) e premi **F** per lo schermo intero.
