@@ -43,6 +43,7 @@
     <header class="phead">
       <div class="me"><span id="me-av"></span><span id="me-name"></span></div>
       <div class="score" id="me-score">0</div>
+      <button class="fsbtn capobtn hidden" id="b-capo" aria-label="Comandi del capo lobby">👑</button>
       <button class="fsbtn embtn" id="b-em" aria-label="Emote">😀</button>
       <button class="fsbtn" id="b-fs" aria-label="Schermo intero">⛶</button>
       <span class="cdot" id="cdot"></span>
@@ -59,6 +60,21 @@
       <div class="em-grid" id="em-grid"></div>
     </div>
   </div>
+
+  <!-- capo lobby: comandi -->
+  <div class="em-tray hidden" id="capo-tray">
+    <div class="em-sheet capo-sheet">
+      <div class="em-h"><button class="em-x" id="capo-x" aria-label="Chiudi">✕</button><b>👑 Comandi del capo</b><span class="capo-sub">Niente risposte qui: comandi e basta</span></div>
+      <div id="capo-box"></div>
+    </div>
+  </div>
+
+  <!-- capo lobby: votazione -->
+  <div class="fus-chiede hidden" id="capo-voto"><div class="fus-box cvp">
+    <div class="fus-e">👑</div>
+    <h2>Chi è il capo lobby?</h2><p id="cvp-t">Tocca chi vuoi votare</p>
+    <div class="cvp-grid" id="cvp-grid"></div>
+  </div></div>
 
   <!-- richiesta di emote fusione -->
   <div class="fus-chiede hidden" id="fus-chiede"><div class="fus-box">

@@ -262,3 +262,16 @@
 .fus-t span { font-size: 50px; line-height: 1; }
 .fus-t b { font-family: var(--font-title); font-size: 36px; line-height: 1.1; }
 .fus-t small { font-size: 18px; font-weight: 800; opacity: .7; }
+
+/* ---------- capo lobby ---------- */
+.pl .corona { position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 30px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); animation: pop-in .4s cubic-bezier(.2,1.6,.4,1) both; pointer-events: none; }
+#b-capo.spento { opacity: .55; }
+.capo-voto { width: 1100px; text-align: center; }
+.cv-righe { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 22px 0 14px; }
+.cv { position: relative; width: 150px; padding: 14px 8px 12px; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 #EADBC6; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .3s, opacity .3s; }
+.cv b { font-family: var(--font-title); font-size: 22px; color: var(--ink); }
+.cv .n { position: absolute; top: -12px; right: -10px; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 23px; background: var(--giallo, #FFC83D); color: var(--ink); font: 700 26px var(--font-title); display: grid; place-items: center; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+.cv.vince { transform: scale(1.15); box-shadow: 0 0 0 6px #FFC83D, 0 10px 0 #EADBC6; }
+.cv.vince::before { content: '👑'; position: absolute; top: -46px; font-size: 52px; animation: pop-in .5s cubic-bezier(.2,1.6,.4,1) both; }
+.cv.perde { opacity: .45; transform: scale(.92); }
+.cv-info { font-size: 22px; font-weight: 800; color: var(--ink-soft); margin-bottom: 12px; }

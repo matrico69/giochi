@@ -30,6 +30,12 @@ Niente app da installare, niente account: si entra scansionando un QR.
 - **Cronometro**: tocca un tempo per farlo partire; puoi fermarlo, aggiungere 10s, azzerarlo.
 - **Comandi del gioco**: mostra risposta, salta domanda, ecc.
 
+## 👑 Capo lobby (giocare senza game master)
+Se nessuno vuole fare il game master, o volete giocare tutti: in lobby premete **"👑 Votate il capo lobby"** su un telefono (o **👑 Vota il capo** sulla TV). Tutti votano dal telefono; in caso di pareggio decide la sorte.
+- Il capo ha il tasto **👑** in alto sul telefono: sceglie il gioco, lo fa partire, manda **Avanti**, mette in pausa, mostra la classifica, attiva il torneo e usa i comandi del gioco che **non svelano niente**. Non vede mai risposte, domande o immagini segrete, quindi gioca come tutti.
+- Se si collega l'iPad del game master, comanda lui e il capo si mette in pausa; quando l'iPad si scollega il capo torna attivo.
+- Family Feud è l'unico gioco che serve davvero al game master (deve vedere le risposte per scoprirle).
+
 ## Modificare le domande
 
 Ogni gioco ha la sua cartella in `giochi/`. Le domande del Quiz Lampo sono in

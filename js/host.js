@@ -25,6 +25,8 @@ const S = {
   nextWaiters: [],      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
   emoteMute: false,
   torneo: null,         // modalità torneo: { totali: {pid: punti}, partite: [{ nome, icona, punti: {pid: n}, vince }] }     // il game master ha silenziato le emote
+  capo: sessionStorage.getItem('caciara-capo') || null,   // capo lobby (votato dai telefoni) quando non c'è il game master
+  votoCapo: null,
   gmPin: sessionStorage.getItem('caciara-pin') || String(1000 + Math.floor(Math.random() * 9000)),
 };
 sessionStorage.setItem('caciara-pin', S.gmPin);
@@ -112,6 +114,9 @@ function onMessage(peerId, msg) {
       if (q) rispostaFusione(q, msg.id, msg.da, !!msg.si);
       return;
     }
+    case 'capo-avvia': if (who?.pid) avviaVotoCapo(); return;
+    case 'capo-vota': if (who?.pid) votaCapo(who.pid, msg.id); return;
+    case 'capo-cmd': if (who?.pid) comandoCapo(who.pid, msg); return;
     case 'gm-hello':
       if (String(msg.pin) === S.gmPin) {
         S.peers.set(peerId, { kind: 'gm' });
@@ -334,6 +339,7 @@ function renderPlayers(newId) {
       <div class="nm">${esc(p.name)}</div>
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
+      ${p.id === S.capo ? '<div class="corona" title="capo lobby">👑</div>' : ''}
     </div>`);
     d.onclick = e => playerMenu(p, d);
     box.appendChild(d);
@@ -359,6 +365,7 @@ function removePlayer(pid) {
   if (!p) return;
   if (p.peer) { net.send(p.peer, { t: 'kicked' }); S.peers.delete(p.peer); }
   S.players.delete(pid); S.phoneScreens.delete(pid);
+  if (S.capo === pid) setCapo(null);
   sfx.leave(); renderPlayers(); renderScorebar(); save(); gmSync();
 }
 
@@ -369,6 +376,7 @@ function canStart() {
   return n >= (g.minGiocatori || 1);
 }
 function updateStart() {
+  bottoneCapo();
   const b = $('#b-start'); if (b) b.disabled = !canStart();
   const t = $('#b-torneo');
   if (t) { t.textContent = S.torneo ? `🏆 Torneo · ${S.torneo.partite.length} ${S.torneo.partite.length === 1 ? 'partita' : 'partite'}` : '🏆 Torneo: no'; t.classList.toggle('giallo', !!S.torneo); t.classList.toggle('panna', !S.torneo); }
@@ -495,6 +503,125 @@ async function gmPanel() {
 function updateGmDot() {
   const on = [...S.peers.values()].some(x => x.kind === 'gm');
   $('#gm-dot')?.classList.toggle('on', on);
+  capoSync();
+}
+
+// ------------------------------------------------------------
+//  CAPO LOBBY: senza game master, i telefoni votano un capo che
+//  comanda dal suo telefono (Avanti, pausa, scelta del gioco e i
+//  comandi del gioco che NON svelano niente: niente risposte,
+//  niente domande, niente immagini segrete).
+// ------------------------------------------------------------
+const gmCollegato = () => [...S.peers.values()].some(x => x.kind === 'gm');
+const conTelefono = () => playersList().filter(p => !p.local && p.connected && p.peer);
+function setCapo(pid) {
+  S.capo = pid;
+  if (pid) sessionStorage.setItem('caciara-capo', pid); else sessionStorage.removeItem('caciara-capo');
+  renderPlayers(); capoSync(true);
+}
+// comandi del gioco che il capo NON può vedere: svelano risposte o scelte segrete
+function controlliCapo() {
+  return (S.current?.controls || []).filter(c => c && c.id !== 'next' && !c.segreto && !c.img && !c.foto && !c.chiedi && !/^(r|img|nome|sel):/.test(c.id))
+    .map(({ id, label, icon, style }) => ({ id, label, icon, style }));
+}
+let capoTimer = null;
+function capoSync(now) {
+  if (!net) return;
+  const send = () => {
+    capoTimer = null;
+    const attivo = !gmCollegato();
+    const capo = S.players.get(S.capo);
+    const base = { t: 'capo', id: S.capo, nome: capo?.name || null, attivo, voto: !!S.votoCapo };
+    for (const p of S.players.values()) if (p.peer && p.id !== S.capo) net.send(p.peer, base);
+    if (!capo?.peer) return;
+    const g = S.current;
+    const stato = attivo ? {
+      screen: S.screen, paused: S.paused, overlay: S.overlay, waitingNext: S.nextWaiters.length > 0,
+      selected: S.selected, puoIniziare: canStart(),
+      games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore })),
+      game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
+      torneo: S.torneo ? S.torneo.partite.length : null,
+    } : null;
+    net.send(capo.peer, { ...base, stato });
+  };
+  if (now) { clearTimeout(capoTimer); send(); }
+  else if (!capoTimer) capoTimer = setTimeout(send, 90);
+}
+function comandoCapo(pid, m) {
+  if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
+  const ok = {
+    next: 1, pause: 1, scores: 1, torneo: 1,
+    lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
+    action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
+  };
+  if (!ok[m.cmd]) return;
+  if (m.cmd === 'torneo' && !['inizia', 'classifica', 'chiudi'].includes(m.azione)) return;
+  handleGM({ cmd: m.cmd, id: m.id, azione: m.azione });
+  capoSync();
+}
+
+// ---------- votazione ----------
+function avviaVotoCapo() {
+  if (S.votoCapo || S.screen !== 'lobby' || S.overlay || gmCollegato()) return;
+  const cand = conTelefono();
+  if (!cand.length) return;
+  if (cand.length === 1) { setCapo(cand[0].id); toast(`👑 <b>${esc(cand[0].name)}</b> è il capo lobby`); sfx.fanfare(); return; }
+  const SEC = 25;
+  S.votoCapo = { voti: new Map(), cand: cand.map(p => p.id), fine: Date.now() + SEC * 1000 };
+  openOverlay('capo', `<div class="modal card capo-voto">
+      <h2>👑 Chi è il capo lobby?</h2>
+      <p class="sub">Votate dal telefono: il capo manda avanti i giochi senza vedere le risposte</p>
+      <div class="cv-righe">${cand.map(p => `<div class="cv" data-id="${p.id}">${renderBust(p.avatar, { size: 96 })}<b>${esc(p.name)}</b><span class="n">0</span></div>`).join('')}</div>
+      <div class="cv-info"><span class="cv-fatti">0/${cand.length} hanno votato</span> · <span class="cv-t">${SEC}</span> s</div>
+      <button class="btn panna sm cv-x">Annulla</button>
+    </div>`);
+  $('#overlay .cv-x').onclick = () => chiudiVotoCapo(true);
+  sfx.whoosh();
+  const lista = cand.map(p => ({ id: p.id, name: p.name, avatar: p.avatar }));
+  for (const p of cand) net.send(p.peer, { t: 'capo-voto', candidati: lista, sec: SEC });
+  S.votoCapo.int = setInterval(() => {
+    const r = Math.ceil((S.votoCapo.fine - Date.now()) / 1000);
+    const t = $('#overlay .cv-t'); if (t) t.textContent = Math.max(0, r);
+    if (r <= 0) chiudiVotoCapo();
+  }, 250);
+  capoSync(true);
+}
+function votaCapo(da, id) {
+  const v = S.votoCapo;
+  if (!v || !v.cand.includes(da) || !v.cand.includes(id)) return;
+  v.voti.set(da, id); sfx.pop();
+  const conta = {}; for (const x of v.voti.values()) conta[x] = (conta[x] || 0) + 1;
+  $$('#overlay .cv').forEach(e => { const n = conta[e.dataset.id] || 0; const s = e.querySelector('.n'); if (s.textContent !== String(n)) { s.textContent = n; s.classList.remove('pop-in'); void s.offsetWidth; s.classList.add('pop-in'); } });
+  const f = $('#overlay .cv-fatti'); if (f) f.textContent = `${v.voti.size}/${v.cand.length} hanno votato`;
+  if (v.voti.size >= v.cand.length) setTimeout(() => chiudiVotoCapo(), 700);
+}
+async function chiudiVotoCapo(annulla) {
+  const v = S.votoCapo; if (!v) return;
+  clearInterval(v.int); S.votoCapo = null;
+  for (const id of v.cand) { const p = S.players.get(id); if (p?.peer) net.send(p.peer, { t: 'capo-voto-fine' }); }
+  if (annulla) { closeOverlay(); capoSync(true); return; }
+  const conta = {}; for (const x of v.voti.values()) conta[x] = (conta[x] || 0) + 1;
+  const max = Math.max(0, ...Object.values(conta));
+  const pari = max ? v.cand.filter(id => conta[id] === max) : v.cand.filter(id => S.players.has(id));
+  const vince = pari[Math.floor(Math.random() * pari.length)];
+  const p = S.players.get(vince);
+  if (!p) { closeOverlay(); capoSync(true); return; }
+  $$('#overlay .cv').forEach(e => e.classList.toggle(e.dataset.id === vince ? 'vince' : 'perde', true));
+  $('#overlay h2').textContent = `👑 ${p.name} è il capo lobby!`;
+  $('#overlay .cv-info').textContent = pari.length > 1 ? `Pareggio: deciso a sorte 🎲` : max ? `${max} ${max === 1 ? 'voto' : 'voti'}` : 'Nessun voto: deciso a sorte 🎲';
+  $('#overlay .cv-x')?.remove();
+  sfx.fanfare(); confetti();
+  setCapo(vince);
+  await new Promise(r => setTimeout(r, 2600));
+  if (S.overlay === 'capo') closeOverlay();
+}
+function bottoneCapo() {
+  const b = $('#b-capo'); if (!b) return;
+  const p = S.players.get(S.capo);
+  b.textContent = p ? `👑 Capo: ${p.name}` : '👑 Vota il capo';
+  b.classList.toggle('giallo', !!p); b.classList.toggle('panna', !p);
+  b.title = gmCollegato() ? 'C\'è il game master: il capo lobby è in pausa' : 'Nuova votazione per il capo lobby';
+  b.classList.toggle('spento', gmCollegato());
 }
 
 // ------------------------------------------------------------
@@ -962,6 +1089,7 @@ function gmSync(now) {
       torneo: S.torneo ? { partite: S.torneo.partite.map(g => g.icona + ' ' + g.nome), classifica: classificaTorneo().map(r => ({ id: r.p.id, name: r.p.name, punti: r.punti })) } : null,
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
+    capoSync();
   };
   if (now) { clearTimeout(gmTimer); send(); }
   else if (!gmTimer) gmTimer = setTimeout(send, 80);
@@ -985,7 +1113,7 @@ addEventListener('keydown', e => {
   else if (S.screen === 'lobby' && S.nextWaiters.length && (k === ' ' || k === 'enter')) { e.preventDefault(); next(); }
   else if (S.screen === 'lobby' && k === 'enter' && !S.overlay && canStart()) startGame(S.selected);
   else if (k === 'escape') {
-    if (S.overlay && S.overlay !== 'pause' && S.overlay !== 'scores' && S.overlay !== 'podium') closeOverlay();
+    if (S.overlay && S.overlay !== 'pause' && S.overlay !== 'scores' && S.overlay !== 'podium') { if (S.overlay === 'capo') chiudiVotoCapo(true); else closeOverlay(); }
     else if (S.screen === 'game') { if (confirm('Tornare alla lobby? Il gioco in corso finisce.')) lobby(); }
   }
   else if (S.screen === 'game') {
@@ -1026,6 +1154,7 @@ function nuovoCodice() {
 }
 $('#b-aggiorna').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi, giochi, grafica) su TV, telefoni e iPad?')) aggiornaTutti(); };
 $('#b-codice').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad collegati passano da soli al nuovo codice.')) nuovoCodice(); };
+$('#b-capo').onclick = () => { if (gmCollegato()) return toast('🎛️ C\'è il game master: il capo lobby serve solo senza'); if (!conTelefono().length) return toast('Serve almeno un giocatore col telefono'); avviaVotoCapo(); };
 $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;

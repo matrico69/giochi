@@ -121,6 +121,9 @@ function onMessage(m) {
       screen('p-main');
       render(m);
       break;
+    case 'capo': capo = m; disegnaCapo(); break;
+    case 'capo-voto': votoCapo(m); break;
+    case 'capo-voto-fine': $('#capo-voto').classList.add('hidden'); break;
     case 'aggiorna': ricaricaTutto(); break;
     case 'fusioni': fusioni = m.lista || []; disegnaFusioni(); break;
     case 'fusione-chiede': chiestaFusione(m); break;
@@ -158,8 +161,10 @@ async function render(m) {
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
       <button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>
+      <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
+    disegnaCapo();
   } else if (m.view === 'wait') {
     const d = m.data || {};
     view.innerHTML = `<div class="wait-p">
@@ -242,6 +247,70 @@ $('#em-sp').onclick = () => {
 $('#b-em').onclick = () => { sfx.pop(); disegnaSpeciale(); $('#em-tray').classList.toggle('hidden'); };
 $('#em-x').onclick = () => $('#em-tray').classList.add('hidden');
 $('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').classList.add('hidden'); };
+
+// ------------------------------------------------------------
+//  👑 capo lobby: votato dai telefoni quando non c'è il game master.
+//  Dal tasto 👑 in alto manda avanti i giochi (la TV non gli manda
+//  mai risposte, domande o immagini segrete).
+// ------------------------------------------------------------
+let capo = null;   // { id, nome, attivo, voto, stato? }
+const sonoCapo = () => capo?.attivo && capo.id === pid;
+function disegnaCapo() {
+  $('#b-capo').classList.toggle('hidden', !sonoCapo());
+  if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
+  const box = $('#capo-lobby');
+  if (box) {
+    if (!capo?.attivo) box.innerHTML = '';
+    else box.innerHTML = (sonoCapo() ? `<p class="capo-io">👑 Sei il capo lobby!<br><small>Tocca 👑 in alto per scegliere il gioco e mandarlo avanti</small></p>`
+      : capo.nome ? `<p class="capo-chi">👑 Capo lobby: <b>${esc(capo.nome)}</b></p>` : '')
+      + (capo.voto ? '' : `<button class="btn ${capo.nome ? 'panna' : 'giallo'}" id="b-vota-capo">👑 ${capo.nome ? 'Nuova votazione' : 'Votate il capo lobby'}</button>`);
+    const b = $('#b-vota-capo');
+    if (b) b.onclick = () => { sfx.pop(); vibrate(20); room?.send({ t: 'capo-avvia' }); };
+  }
+  if (!$('#capo-tray').classList.contains('hidden')) pannelloCapo();
+}
+const capoCmd = m => { vibrate(25); sfx.pop(); room?.send({ t: 'capo-cmd', ...m }); };
+function pannelloCapo() {
+  const st = capo?.stato, box = $('#capo-box');
+  if (!st) { box.innerHTML = '<p class="capo-vuoto">Aspetto la TV…</p>'; return; }
+  const bt = (cmd, label, cls = 'panna', extra = '') => `<button class="btn ${cls}" data-cmd="${cmd}" ${extra}>${label}</button>`;
+  let h = '';
+  if (st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium') h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
+  if (st.screen === 'lobby') {
+    h += `<p class="capo-t">Scegli il gioco</p><div class="capo-giochi">${st.games.map(g => `<button class="capo-g ${g.id === st.selected ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore || '#B98BFF'}"><span>${g.icona}</span><small>${esc(g.nome)}</small></button>`).join('')}</div>`;
+    h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
+    h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
+  } else if (st.screen === 'game' && st.game) {
+    h += `<p class="capo-t">${st.game.icona} ${esc(st.game.nome)}</p>`;
+    if (!st.waitingNext) h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
+    if (st.game.controls.length) h += `<div class="capo-ctl">${st.game.controls.map(c => `<button class="btn ${c.style || 'panna'}" data-a="${esc(c.id)}">${c.icon ? c.icon + ' ' : ''}${esc(c.label)}</button>`).join('')}</div>`;
+    h += `<div class="capo-riga">${bt('pause', st.paused ? '▶️ Riprendi' : '⏸️ Pausa', st.paused ? 'giallo' : 'panna')}${bt('scores', '📊 Classifica')}</div>`;
+    h += bt('lobby', '🏠 Torna alla lobby', 'corallo sm');
+  }
+  box.innerHTML = h;
+  box.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => {
+    const [cmd, azione] = b.dataset.cmd.split(':');
+    if (cmd === 'lobby' && !confirm('Tornare alla lobby? Il gioco in corso finisce.')) return;
+    if (azione === 'chiudi' && !confirm('Chiudere il torneo con il podio finale?')) return;
+    capoCmd({ cmd, azione });
+  });
+  box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));
+  box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => capoCmd({ cmd: 'action', id: b.dataset.a }));
+}
+$('#b-capo').onclick = () => { sfx.pop(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); };
+$('#capo-x').onclick = () => $('#capo-tray').classList.add('hidden');
+$('#capo-tray').onclick = e => { if (e.target.id === 'capo-tray') $('#capo-tray').classList.add('hidden'); };
+function votoCapo(m) {
+  $('#cvp-t').textContent = 'Tocca chi vuoi votare';
+  $('#cvp-grid').innerHTML = m.candidati.map(c => `<button class="cvp-c" data-id="${c.id}">${renderBust(c.avatar, { size: 64 })}<b>${esc(c.name)}${c.id === pid ? ' (tu)' : ''}</b></button>`).join('');
+  $('#cvp-grid').querySelectorAll('.cvp-c').forEach(b => b.onclick = () => {
+    $$('#cvp-grid .cvp-c').forEach(x => x.classList.toggle('sel', x === b));
+    room?.send({ t: 'capo-vota', id: b.dataset.id }); vibrate(30); sfx.pop();
+    $('#cvp-t').textContent = 'Voto mandato! Puoi ancora cambiarlo';
+  });
+  $('#capo-voto').classList.remove('hidden');
+  vibrate([80, 40, 80]);
+}
 
 // ------------------------------------------------------------
 if (code.length === 4) connect(); else askCode();
