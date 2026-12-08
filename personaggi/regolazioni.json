@@ -45,7 +45,7 @@
   "speciale": "bolla",
   "faccia": [
    506,
-   290,
+   300,
    245
   ]
  },
@@ -78,7 +78,12 @@
  },
  "marco__pilota": {
   "skin": "Pilota",
-  "speciale": "vroom"
+  "speciale": "vroom",
+  "faccia": [
+   506,
+   280,
+   240
+  ]
  },
  "marco__tonystark": {
   "skin": "Tony Stark",
