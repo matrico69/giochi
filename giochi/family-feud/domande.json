@@ -1,0 +1,693 @@
+{
+ "_istruzioni": "Ogni round: 'domanda' (la categoria) e fino a 10 'risposte' in ordine dalla più popolare. Punti: la 1ª vale 10, la 2ª 9… la 10ª 1. Se vuoi punti tuoi aggiungi \"punti\": [35, 20, ...] della stessa lunghezza. errori = quanti errori prima dello STEAL, round = round per partita.",
+ "round": 5,
+ "errori": 3,
+ "mostraCategoria": false,
+ "squadre": [
+  {
+   "nome": "Rossi",
+   "emoji": "🔴"
+  },
+  {
+   "nome": "Blu",
+   "emoji": "🔵"
+  }
+ ],
+ "domande": [
+  {
+   "domanda": "Rapper italiani più ascoltati",
+   "risposte": [
+    "Sfera Ebbasta",
+    "ANNA",
+    "Shiva",
+    "Geolier",
+    "Lazza",
+    "Tedua",
+    "Marracash",
+    "Guè",
+    "Tony Effe",
+    "Artie 5ive"
+   ]
+  },
+  {
+   "domanda": "Città italiane più popolose",
+   "risposte": [
+    "Roma",
+    "Milano",
+    "Napoli",
+    "Torino",
+    "Palermo",
+    "Genova",
+    "Bologna",
+    "Firenze",
+    "Bari",
+    "Catania"
+   ]
+  },
+  {
+   "domanda": "Regioni italiane più popolose",
+   "risposte": [
+    "Lombardia",
+    "Lazio",
+    "Campania",
+    "Sicilia",
+    "Veneto",
+    "Emilia-Romagna",
+    "Piemonte",
+    "Puglia",
+    "Toscana",
+    "Calabria"
+   ]
+  },
+  {
+   "domanda": "Squadre con più scudetti in Serie A",
+   "risposte": [
+    "Juventus",
+    "Inter",
+    "Milan",
+    "Genoa",
+    "Torino",
+    "Bologna",
+    "Pro Vercelli",
+    "Napoli",
+    "Roma",
+    "Lazio"
+   ]
+  },
+  {
+   "domanda": "Le pizze più ordinate in Italia",
+   "risposte": [
+    "Margherita",
+    "Diavola",
+    "Capricciosa",
+    "Quattro formaggi",
+    "Marinara",
+    "Prosciutto e funghi",
+    "Quattro stagioni",
+    "Napoletana",
+    "Wurstel e patatine",
+    "Ortolana"
+   ]
+  },
+  {
+   "domanda": "I gusti di gelato preferiti dagli italiani",
+   "risposte": [
+    "Cioccolato",
+    "Pistacchio",
+    "Nocciola",
+    "Stracciatella",
+    "Fiordilatte",
+    "Limone",
+    "Fragola",
+    "Crema",
+    "Caffè",
+    "Cocco"
+   ]
+  },
+  {
+   "domanda": "Le cose che si portano in spiaggia",
+   "risposte": [
+    "Asciugamano",
+    "Crema solare",
+    "Ombrellone",
+    "Costume",
+    "Occhiali da sole",
+    "Acqua",
+    "Telefono",
+    "Libro",
+    "Panini",
+    "Cappello"
+   ]
+  },
+  {
+   "domanda": "Le cose che fai appena sveglio",
+   "risposte": [
+    "Guardo il telefono",
+    "Vado in bagno",
+    "Caffè",
+    "Spengo la sveglia",
+    "Mi lavo la faccia",
+    "Colazione",
+    "Mi stiracchio",
+    "Bevo acqua",
+    "Mi vesto",
+    "Torno a dormire"
+   ]
+  },
+  {
+   "domanda": "Scuse per arrivare in ritardo",
+   "risposte": [
+    "Traffico",
+    "Treno in ritardo",
+    "Sveglia non suonata",
+    "Non trovavo parcheggio",
+    "Il cane",
+    "Ho perso le chiavi",
+    "Sciopero",
+    "Mi sono sentito male",
+    "Pioggia",
+    "Ho sbagliato strada"
+   ]
+  },
+  {
+   "domanda": "Animali domestici più diffusi",
+   "risposte": [
+    "Cane",
+    "Gatto",
+    "Pesci",
+    "Uccellini",
+    "Coniglio",
+    "Criceto",
+    "Tartaruga",
+    "Porcellino d'India",
+    "Furetto",
+    "Serpente"
+   ]
+  },
+  {
+   "domanda": "I lavori che i bambini sognano di fare",
+   "risposte": [
+    "Calciatore",
+    "Medico",
+    "Youtuber",
+    "Veterinario",
+    "Astronauta",
+    "Poliziotto",
+    "Insegnante",
+    "Cantante",
+    "Pompiere",
+    "Cuoco"
+   ]
+  },
+  {
+   "domanda": "Le app più usate sul telefono",
+   "risposte": [
+    "WhatsApp",
+    "Instagram",
+    "TikTok",
+    "YouTube",
+    "Google",
+    "Facebook",
+    "Spotify",
+    "Gmail",
+    "Telegram",
+    "Netflix"
+   ]
+  },
+  {
+   "domanda": "Cose che si trovano in una borsa da donna",
+   "risposte": [
+    "Portafoglio",
+    "Chiavi",
+    "Telefono",
+    "Fazzoletti",
+    "Rossetto",
+    "Occhiali",
+    "Assorbenti",
+    "Caricabatterie",
+    "Gomme da masticare",
+    "Specchietto"
+   ]
+  },
+  {
+   "domanda": "Le cose che rendono una festa bella",
+   "risposte": [
+    "Musica",
+    "Alcol",
+    "Cibo",
+    "Amici",
+    "Ballare",
+    "Giochi",
+    "Luci",
+    "Gente nuova",
+    "Karaoke",
+    "Torta"
+   ]
+  },
+  {
+   "domanda": "Le materie scolastiche più odiate",
+   "risposte": [
+    "Matematica",
+    "Latino",
+    "Fisica",
+    "Chimica",
+    "Storia",
+    "Filosofia",
+    "Greco",
+    "Inglese",
+    "Educazione fisica",
+    "Religione"
+   ]
+  },
+  {
+   "domanda": "Le cose che si regalano a Natale",
+   "risposte": [
+    "Profumo",
+    "Vestiti",
+    "Libri",
+    "Giochi",
+    "Gioielli",
+    "Panettone",
+    "Calzini",
+    "Videogiochi",
+    "Buoni regalo",
+    "Tecnologia"
+   ]
+  },
+  {
+   "domanda": "Gli sport più seguiti in Italia",
+   "risposte": [
+    "Calcio",
+    "Tennis",
+    "Formula 1",
+    "Pallavolo",
+    "Basket",
+    "MotoGP",
+    "Ciclismo",
+    "Sci",
+    "Nuoto",
+    "Atletica"
+   ]
+  },
+  {
+   "domanda": "Marche di auto più vendute in Italia",
+   "risposte": [
+    "Fiat",
+    "Volkswagen",
+    "Toyota",
+    "Dacia",
+    "Peugeot",
+    "Renault",
+    "Jeep",
+    "Ford",
+    "Audi",
+    "BMW"
+   ]
+  },
+  {
+   "domanda": "Cose che si fanno in vacanza",
+   "risposte": [
+    "Mare",
+    "Dormire",
+    "Mangiare",
+    "Visitare musei",
+    "Foto",
+    "Shopping",
+    "Leggere",
+    "Discoteca",
+    "Escursioni",
+    "Prendere il sole"
+   ]
+  },
+  {
+   "domanda": "I cibi più amati della cucina italiana",
+   "risposte": [
+    "Pizza",
+    "Pasta",
+    "Lasagne",
+    "Carbonara",
+    "Tiramisù",
+    "Risotto",
+    "Parmigiana",
+    "Gelato",
+    "Arancini",
+    "Mozzarella"
+   ]
+  },
+  {
+   "domanda": "Le cose più fastidiose in treno",
+   "risposte": [
+    "Ritardi",
+    "Gente che urla al telefono",
+    "Mancanza di posto",
+    "Caldo",
+    "Puzza",
+    "Bambini che piangono",
+    "Musica alta",
+    "Bagni sporchi",
+    "Wifi che non va",
+    "Piedi sui sedili"
+   ]
+  },
+  {
+   "domanda": "Motivi per litigare con il partner",
+   "risposte": [
+    "Gelosia",
+    "Soldi",
+    "Faccende di casa",
+    "Telefono",
+    "Ritardi",
+    "Suoceri",
+    "Amici",
+    "Vacanze",
+    "Cosa guardare in TV",
+    "Dove mangiare"
+   ]
+  },
+  {
+   "domanda": "I cartoni animati anni '90 più amati",
+   "risposte": [
+    "Dragon Ball",
+    "Pokémon",
+    "Sailor Moon",
+    "Holly e Benji",
+    "Simpson",
+    "Lupin",
+    "Doraemon",
+    "Detective Conan",
+    "Digimon",
+    "Tartarughe Ninja"
+   ]
+  },
+  {
+   "domanda": "Le cose che si dicono quando si è ubriachi",
+   "risposte": [
+    "Ti voglio bene",
+    "Non sono ubriaco",
+    "Un ultimo giro",
+    "Scrivo al mio ex",
+    "Sei il mio migliore amico",
+    "Andiamo a mangiare",
+    "Domani non bevo più",
+    "Voglio ballare",
+    "Cantiamo",
+    "Chiamiamo un taxi"
+   ]
+  },
+  {
+   "domanda": "Cose che si comprano al supermercato",
+   "risposte": [
+    "Pane",
+    "Latte",
+    "Pasta",
+    "Frutta",
+    "Verdura",
+    "Acqua",
+    "Uova",
+    "Carne",
+    "Biscotti",
+    "Carta igienica"
+   ]
+  },
+  {
+   "domanda": "Cose che fanno paura",
+   "risposte": [
+    "Ragni",
+    "Buio",
+    "Morte",
+    "Altezza",
+    "Serpenti",
+    "Fantasmi",
+    "Solitudine",
+    "Clown",
+    "Aerei",
+    "Dentista"
+   ]
+  },
+  {
+   "domanda": "I personaggi Disney più famosi",
+   "risposte": [
+    "Topolino",
+    "Paperino",
+    "Pippo",
+    "Minnie",
+    "Paperina",
+    "Pluto",
+    "Paperon de' Paperoni",
+    "Cenerentola",
+    "Biancaneve",
+    "Simba"
+   ]
+  },
+  {
+   "domanda": "I cantanti italiani più famosi nel mondo",
+   "risposte": [
+    "Andrea Bocelli",
+    "Laura Pausini",
+    "Eros Ramazzotti",
+    "Måneskin",
+    "Luciano Pavarotti",
+    "Zucchero",
+    "Domenico Modugno",
+    "Adriano Celentano",
+    "Il Volo",
+    "Raffaella Carrà"
+   ]
+  },
+  {
+   "domanda": "Le cose che si trovano in una cucina",
+   "risposte": [
+    "Frigorifero",
+    "Forno",
+    "Pentole",
+    "Piatti",
+    "Bicchieri",
+    "Posate",
+    "Lavandino",
+    "Microonde",
+    "Tavolo",
+    "Caffettiera"
+   ]
+  },
+  {
+   "domanda": "Le capitali europee più visitate",
+   "risposte": [
+    "Parigi",
+    "Londra",
+    "Roma",
+    "Barcellona",
+    "Amsterdam",
+    "Berlino",
+    "Praga",
+    "Vienna",
+    "Madrid",
+    "Lisbona"
+   ]
+  },
+  {
+   "domanda": "Cose che si fanno sotto la doccia",
+   "risposte": [
+    "Cantare",
+    "Lavarsi i capelli",
+    "Pensare",
+    "Fare pipì",
+    "Radersi",
+    "Piangere",
+    "Sapone",
+    "Balsamo",
+    "Ascoltare musica",
+    "Prove di discorsi"
+   ]
+  },
+  {
+   "domanda": "Le serie TV più famose di sempre",
+   "risposte": [
+    "Friends",
+    "Breaking Bad",
+    "Il Trono di Spade",
+    "La casa di carta",
+    "Stranger Things",
+    "I Simpson",
+    "The Office",
+    "Squid Game",
+    "Lost",
+    "Gomorra"
+   ]
+  },
+  {
+   "domanda": "Cose che si portano in campeggio",
+   "risposte": [
+    "Tenda",
+    "Sacco a pelo",
+    "Torcia",
+    "Fornelletto",
+    "Acqua",
+    "Zanzariera",
+    "Coltellino",
+    "Cibo in scatola",
+    "Materassino",
+    "Carta igienica"
+   ]
+  },
+  {
+   "domanda": "Le cose che gli italiani fanno a Ferragosto",
+   "risposte": [
+    "Mare",
+    "Grigliata",
+    "Gita fuori porta",
+    "Montagna",
+    "Pranzo in famiglia",
+    "Gavettoni",
+    "Fuochi d'artificio",
+    "Falò in spiaggia",
+    "Riposo",
+    "Lavoro"
+   ]
+  },
+  {
+   "domanda": "I piatti tipici di Natale",
+   "risposte": [
+    "Panettone",
+    "Pandoro",
+    "Tortellini in brodo",
+    "Capitone",
+    "Cotechino e lenticchie",
+    "Baccalà",
+    "Struffoli",
+    "Lasagne",
+    "Torrone",
+    "Agnolotti"
+   ]
+  },
+  {
+   "domanda": "Cose che si fanno al primo appuntamento",
+   "risposte": [
+    "Cena",
+    "Aperitivo",
+    "Cinema",
+    "Passeggiata",
+    "Bacio",
+    "Gelato",
+    "Parlare",
+    "Caffè",
+    "Ballare",
+    "Concerto"
+   ]
+  },
+  {
+   "domanda": "Cose che puzzano",
+   "risposte": [
+    "Calzini",
+    "Piedi",
+    "Spazzatura",
+    "Uova marce",
+    "Fogna",
+    "Pesce",
+    "Peti",
+    "Formaggio",
+    "Sudore",
+    "Bagno pubblico"
+   ]
+  },
+  {
+   "domanda": "Strumenti musicali più suonati",
+   "risposte": [
+    "Chitarra",
+    "Pianoforte",
+    "Batteria",
+    "Violino",
+    "Basso",
+    "Flauto",
+    "Sassofono",
+    "Tromba",
+    "Ukulele",
+    "Fisarmonica"
+   ]
+  },
+  {
+   "domanda": "Le cose che si perdono più spesso",
+   "risposte": [
+    "Chiavi",
+    "Telefono",
+    "Occhiali",
+    "Calzini",
+    "Ombrello",
+    "Portafoglio",
+    "Penne",
+    "Telecomando",
+    "Auricolari",
+    "Pazienza"
+   ]
+  },
+  {
+   "domanda": "Le bevande più bevute dagli italiani",
+   "risposte": [
+    "Acqua",
+    "Caffè",
+    "Vino",
+    "Birra",
+    "Coca-Cola",
+    "Tè",
+    "Latte",
+    "Succo di frutta",
+    "Spritz",
+    "Aranciata"
+   ]
+  },
+  {
+   "domanda": "Parole che si urlano allo stadio",
+   "risposte": [
+    "Gol",
+    "Arbitro venduto",
+    "Forza",
+    "Rigore",
+    "Fuorigioco",
+    "Vai",
+    "Tira",
+    "Scemo",
+    "Campioni",
+    "Olé"
+   ]
+  },
+  {
+   "domanda": "Le peggiori cose da sentire dal medico",
+   "risposte": [
+    "Dobbiamo operare",
+    "Ops",
+    "Niente alcol",
+    "Dieta",
+    "È contagioso",
+    "Le serve un'iniezione",
+    "Ripassi domani",
+    "Siediti",
+    "Analisi del sangue",
+    "Mai visto prima"
+   ]
+  },
+  {
+   "domanda": "Cose che si fanno con il telefono oltre a chiamare",
+   "risposte": [
+    "Messaggi",
+    "Social",
+    "Foto",
+    "Video",
+    "Musica",
+    "Giochi",
+    "Navigare",
+    "Mappe",
+    "Sveglia",
+    "Pagare"
+   ]
+  },
+  {
+   "domanda": "I supereroi più famosi",
+   "risposte": [
+    "Superman",
+    "Batman",
+    "Spider-Man",
+    "Iron Man",
+    "Wonder Woman",
+    "Hulk",
+    "Capitan America",
+    "Thor",
+    "Flash",
+    "Wolverine"
+   ]
+  },
+  {
+   "domanda": "Le cose che si fanno di nascosto al lavoro",
+   "risposte": [
+    "Telefono",
+    "Social",
+    "Pausa caffè lunga",
+    "Shopping online",
+    "Dormire",
+    "Chattare",
+    "Mangiare",
+    "Cercare un altro lavoro",
+    "Guardare video",
+    "Spettegolare"
+   ]
+  }
+ ]
+}

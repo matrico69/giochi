@@ -83,6 +83,7 @@ function drawScreen() {
   c.innerHTML = `<div class="qhead"><h3>${esc(q.titolo || 'Domanda ' + (q.numero || ''))}</h3><span class="chip dark">solo tu vedi la risposta</span></div>
     <p class="qtext">${esc(q.testo || '')}</p>
     ${q.risposte?.length ? `<div class="qans">${q.risposte.map((r, i) => `<div class="qa a${i} ${i === q.corretta ? 'ok' : ''}"><b>${L[i]}</b><span>${esc(r)}</span>${i === q.corretta ? '<i>✓</i>' : ''}</div>`).join('')}</div>` : ''}
+    ${q.elenco?.length ? `<ol class="qlist">${q.elenco.map(x => `<li class="${x.ok ? 'ok' : ''}">${esc(x.t)}</li>`).join('')}</ol>` : ''}
     ${q.vietate?.length ? `<div class="qviet">${q.vietate.map(v => `<span>⛔ ${esc(v)}</span>`).join('')}</div>` : ''}
     ${q.nota ? `<p class="qnote">💡 ${esc(q.nota)}</p>` : ''}
     ${q.prossima ? `<p class="qnext">Prossima: ${esc(q.prossima)}</p>` : ''}`;

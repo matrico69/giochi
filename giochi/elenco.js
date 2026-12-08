@@ -9,4 +9,5 @@ export default [
   'tabu',
   'cinque-secondi',
   'sarabanda',
+  'family-feud',
 ];

@@ -103,6 +103,10 @@ Basi karaoke (senza voce) da playlist YouTube, suonate dal Mac; titolo e cantant
 - **⚔️ 1 contro 1**: 8 caselle e 90 secondi a testa (il tempo scorre solo mentre suona la tua canzone). Ordine: G1 caselle 1-4, G2 1-4, G1 5-8, G2 5-8, poi le caselle passate (gialle) una a testa. Dall'iPad: ✅ Giusto, ❌ Sbagliato, ⏭️ Passo. Vince chi ha più verdi; a parità chi ha più tempo. Sulla TV i due personaggi interi ai lati.
 Tasti: `G` giusto, `X` sbagliato, `N` passo, `R` rivela.
 
+## Family Feud 👨‍👩‍👧‍👦
+Due squadre e un tabellone da 10 risposte (la più popolare vale 10, l'ultima 1). Dall'iPad scegli chi gioca il round (alterna da solo), poi tocchi le risposte giuste per girarle (i punti vanno "in palio") o ❌ Errore. Al 3° errore: **STEAL**, l'altra squadra ha una sola risposta per rubare tutto. A fine round puoi scoprire le risposte rimaste (in grigio). La categoria può essere nascosta o mostrata sulla TV. Tasti: `1-9`, `0` (=10) scopre, `X` errore.
+Round in `giochi/family-feud/domande.json` (45 pronti).
+
 ## Punteggi e modalità torneo 🏆
 Ogni partita ha la sua classifica: si parte da 0 e il podio finale è solo di quella partita.
 Quiz Lampo dà punti in base alla velocità, Passaparola 1 punto per lettera, Tabù 1 punto a parola a tutta la squadra (−1 se il BIP vale).

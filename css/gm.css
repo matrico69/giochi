@@ -108,3 +108,9 @@ body.gm { overflow: auto; font-size: 16px; }
 .tr-cl li b { color: var(--giallo); }
 .tr-row { display: flex; gap: 8px; }
 .tr-row .btn { flex: 1; font-size: .95em; padding: .6em .5em; }
+
+/* elenco risposte (Family Feud) */
+.qlist { margin: 4px 0 8px; padding-left: 1.6em; columns: 2; column-gap: 24px; font-size: 1.05em; }
+.qlist li { padding: 4px 0; break-inside: avoid; }
+.qlist li.ok { color: var(--menta); font-weight: 900; }
+.qlist li.ok::after { content: ' ✓'; }
