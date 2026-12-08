@@ -13,4 +13,5 @@ export default [
   'impostore',
   'indovina-chi',
   'buzzer',
+  'meme',
 ];

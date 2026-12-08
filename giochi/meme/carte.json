@@ -1,0 +1,359 @@
+{
+ "mano": 7,
+ "punti": 1,
+ "didascalie": [
+  "Quando il prof dice \"ultima domanda\" e sono passati 40 minuti",
+  "Io alle 3 di notte quando mi ricordo una figuraccia del 2014",
+  "Quando la mamma dice \"c'è gente a cena\" e tu sei in pigiama",
+  "Quando qualcuno dice \"dobbiamo parlare\"",
+  "Io che faccio finta di capire il tecnico della caldaia",
+  "Quando apri il frigo per la decima volta sperando in un miracolo",
+  "Quando il Wi-Fi cade durante la partita",
+  "Io dopo aver detto \"solo un episodio\"",
+  "Quando il gruppo WhatsApp di famiglia scopre gli sticker",
+  "Quando vedi il conto del ristorante dopo aver detto \"dividiamo alla romana\"",
+  "Io il lunedì mattina",
+  "Io il venerdì alle 18:01",
+  "Quando il navigatore dice \"ricalcolo del percorso\" per la quinta volta",
+  "Quando ti chiedono \"tutto bene?\" e tu non stai bene per niente",
+  "Io che entro in palestra il 2 gennaio",
+  "Io che esco dalla palestra il 3 gennaio",
+  "Quando qualcuno ti spoilera il finale",
+  "Quando trovi 10 euro nella giacca dell'anno scorso",
+  "Quando ti chiamano per nome intero",
+  "Quando il prof chiama il cognome prima del tuo",
+  "Quando senti un rumore in casa e sei da solo",
+  "Io che spiego un meme a mio padre",
+  "Quando la nonna dice \"mangia, sei sciupato\"",
+  "Quando l'ascensore si ferma tra due piani",
+  "Quando qualcuno dice \"facciamo una foto spontanea\"",
+  "Io che controllo se ho chiuso la macchina per la terza volta",
+  "Quando arriva la notifica \"il tuo pacco è in consegna\"",
+  "Quando il cameriere dice \"attenzione, il piatto è caldo\"",
+  "Quando la batteria è all'1% e non hai il caricatore",
+  "Io durante una riunione che poteva essere una mail",
+  "Quando ti dicono \"rilassati\" e ti agiti il doppio",
+  "Quando ti svegli e pensi sia lunedì ma è sabato",
+  "Quando ti svegli e pensi sia sabato ma è lunedì",
+  "Io che provo a fare la dieta davanti alla pizza",
+  "Quando il tuo ex mette like a una foto del 2017",
+  "Quando l'esame è domani e non hai aperto il libro",
+  "Io che dico \"arrivo tra 5 minuti\" mentre sono ancora in doccia",
+  "Quando qualcuno mangia l'ultima fetta che avevi puntato",
+  "Quando il gatto ti guarda mentre butta qualcosa giù dal tavolo",
+  "Quando ti chiedono \"e la fidanzata?\" al pranzo di Natale",
+  "Quando il Bancomat dice \"saldo insufficiente\"",
+  "Io che canto in macchina convinto di essere a Sanremo",
+  "Quando ti accorgi di aver risposto \"anche tu\" al cameriere che dice \"buon appetito\"",
+  "Quando il professore dice \"questo non è nel programma ma…\"",
+  "Io che leggo i termini e condizioni",
+  "Quando la lavatrice ti ritorna un calzino solo",
+  "Quando ti dicono \"è facile, ce la fa anche un bambino\"",
+  "Io che cerco di piegare un lenzuolo con gli angoli",
+  "Quando arriva il vicino col trapano la domenica mattina",
+  "Quando il gruppo decide dove mangiare (dopo 3 ore)",
+  "Io quando dico \"non bevo più\"",
+  "Io il giorno dopo aver detto \"non bevo più\"",
+  "Quando il treno arriva in orario e nessuno ci crede",
+  "Quando l'amico dice \"ti presento una persona\"",
+  "Quando la suocera passa il dito sul mobile",
+  "Quando il tuo piano va esattamente come previsto",
+  "Quando il tuo piano va esattamente come al solito",
+  "Io che entro in una stanza e mi dimentico perché",
+  "Quando qualcuno ti dice \"fidati\"",
+  "Quando prenoti un volo low cost e vedi il prezzo del bagaglio",
+  "Quando ti chiedono \"di che segno sei?\"",
+  "Io davanti all'armadio pieno senza niente da mettere",
+  "Quando l'insegnante dice \"prendete un foglio\"",
+  "Quando ti arriva un audio WhatsApp di 7 minuti",
+  "Quando il cane ti guarda mentre mangi",
+  "Io che provo a sembrare interessato a una partita di golf",
+  "Quando il medico dice \"uhm\"",
+  "Quando hai fame ma non sai cosa vuoi",
+  "Quando sei in coda e quello davanti paga in monetine",
+  "Io che fingo di essere al telefono per non salutare qualcuno",
+  "Quando ti dicono \"non è niente di grave\"",
+  "Quando apri la fotocamera frontale per sbaglio",
+  "Quando la playlist fa partire la canzone triste nel momento sbagliato",
+  "Io alla quinta ora di lezione",
+  "Quando i genitori scoprono TikTok",
+  "Quando il fidanzato dice \"sono quasi pronto\"",
+  "Quando la fidanzata dice \"non sono arrabbiata\"",
+  "Io quando vedo un cane per strada",
+  "Quando qualcuno chiede \"chi ha finito il latte?\"",
+  "Quando hai appena pulito e qualcuno entra con le scarpe sporche",
+  "Quando il capo dice \"ci vediamo un attimo nel mio ufficio\"",
+  "Io dopo il pranzo della domenica",
+  "Quando la maestra dice \"aspetto che si faccia silenzio\"",
+  "Quando provi a montare un mobile senza istruzioni",
+  "Quando avanzano due viti dopo aver montato il mobile",
+  "Quando ti accorgi che il microfono era acceso",
+  "Quando la videochiamata si blocca sulla tua faccia peggiore",
+  "Io che dico \"ultima partita\" alla PlayStation",
+  "Quando ti regalano un maglione fatto a mano",
+  "Quando qualcuno ti chiama invece di scriverti",
+  "Io che rispondo \"ok\" a un messaggio lunghissimo",
+  "Quando scopri che il tuo cantante preferito fa un concerto e i biglietti costano 200 euro",
+  "Quando sei l'unico che ha fatto i compiti",
+  "Quando ti dicono \"ti ricordi di me?\" e non hai idea di chi sia",
+  "Io in vacanza che controllo le mail di lavoro",
+  "Quando il meteo dice sole e piove a dirotto",
+  "Quando entri in un negozio e la commessa chiede \"posso aiutarti?\"",
+  "Io che ordino sempre la stessa cosa al ristorante",
+  "Quando provi un piatto nuovo e fa schifo",
+  "Quando il parcheggio libero è per i motorini",
+  "Io che ballo convinto alla festa",
+  "Il video di me che ballo convinto alla festa",
+  "Quando ti dicono \"sorridi!\" nelle foto",
+  "Quando il tuo amico si fidanza e sparisce",
+  "Quando qualcuno dice \"io non guardo la TV\"",
+  "Quando dimentichi il nome di qualcuno dopo 2 secondi",
+  "Quando hai un'idea geniale sotto la doccia",
+  "Quando la stessa idea fuori dalla doccia non è più geniale",
+  "Io che dico \"lo faccio domani\" da tre settimane",
+  "Quando il prof dice \"interrogo a caso\"",
+  "Quando apri l'app della banca a fine mese",
+  "Quando il bambino del vicino impara la batteria",
+  "Quando ti arriva una multa dalla vacanza dell'anno scorso",
+  "Io che cerco di fare una foto artistica al cibo",
+  "Quando l'ospite resta a dormire \"solo una notte\"",
+  "Quando il film ha un finale aperto",
+  "Quando qualcuno mastica rumorosamente vicino a te",
+  "Quando scopri che la serie che ami è stata cancellata",
+  "Io quando qualcuno dice \"andiamo a fare una passeggiata in montagna\"",
+  "Quando vinci a Monopoly e perdi tutti gli amici",
+  "Quando ti accorgi di aver messo la maglia al rovescio dopo tutta la giornata",
+  "Quando ti dicono \"dai che è venerdì\" ed è martedì",
+  "Io che cerco le chiavi che ho in mano",
+  "Quando l'autocorrettore cambia il senso del messaggio",
+  "Quando mandi il messaggio alla chat sbagliata",
+  "Quando parli male di qualcuno e lui è dietro di te",
+  "Io che faccio la spesa affamato",
+  "Quando apri lo scontrino della spesa fatta affamato",
+  "Quando la gente applaude all'atterraggio dell'aereo",
+  "Quando la tua squadra perde al 90°",
+  "Quando il tuo amico racconta una barzelletta e ride solo lui",
+  "Io che fingo di ridere alla barzelletta del capo",
+  "Quando arriva la bolletta della luce d'inverno",
+  "Quando qualcuno dice \"a me piace la pizza con l'ananas\"",
+  "Quando scopri che hai le cuffie collegate ma l'audio esce dalle casse",
+  "Io dopo 5 minuti di corsa",
+  "Quando i tuoi genitori vogliono vedere le foto della serata",
+  "Quando la nonna scopre le videochiamate",
+  "Quando la torta che hai fatto non somiglia alla foto",
+  "Quando ti presentano il fidanzato dell'amica",
+  "Quando qualcuno ti tocca il telefono",
+  "Io quando sento la parola \"gratis\"",
+  "Quando la discussione su chi deve lavare i piatti diventa una guerra",
+  "Quando l'ultimo giorno di vacanza",
+  "Quando il primo giorno dopo le vacanze",
+  "Quando vedi un ragno grosso e sparisce",
+  "Io che dico \"non sono competitivo\" prima di giocare a Uno",
+  "Quando ti escono quattro +4 di fila a Uno",
+  "Quando ti tocca fare da giudice in questo gioco",
+  "Quando sai che la tua carta è la più divertente",
+  "Io in questo momento"
+ ],
+ "scene": [
+  {
+   "e": "😐",
+   "p": "☕",
+   "bg": "#FFD25C"
+  },
+  {
+   "e": "🧍",
+   "p": "🌧️",
+   "bg": "#63B8FF"
+  },
+  {
+   "e": "😱",
+   "p": "👻",
+   "bg": "#FF8FB8"
+  },
+  {
+   "e": "🐱",
+   "p": "💻",
+   "bg": "#5ED6A8"
+  },
+  {
+   "e": "🤡",
+   "p": "🎂",
+   "bg": "#B98BFF"
+  },
+  {
+   "e": "😎",
+   "p": "🔥",
+   "bg": "#FF7A6B"
+  },
+  {
+   "e": "🥲",
+   "p": "💸",
+   "bg": "#FFA45C"
+  },
+  {
+   "e": "🤯",
+   "p": "📚",
+   "bg": "#7FD3E8"
+  },
+  {
+   "e": "🐶",
+   "p": "🍕",
+   "bg": "#FFD25C"
+  },
+  {
+   "e": "😴",
+   "p": "⏰",
+   "bg": "#63B8FF"
+  },
+  {
+   "e": "🕺",
+   "p": "🪩",
+   "bg": "#FF8FB8"
+  },
+  {
+   "e": "🥶",
+   "p": "🏖️",
+   "bg": "#5ED6A8"
+  },
+  {
+   "e": "🧐",
+   "p": "🍷",
+   "bg": "#B98BFF"
+  },
+  {
+   "e": "🙃",
+   "p": "🧩",
+   "bg": "#FF7A6B"
+  },
+  {
+   "e": "😤",
+   "p": "🛒",
+   "bg": "#FFA45C"
+  },
+  {
+   "e": "🫠",
+   "p": "☀️",
+   "bg": "#7FD3E8"
+  },
+  {
+   "e": "🤠",
+   "p": "🐎",
+   "bg": "#FFD25C"
+  },
+  {
+   "e": "🦖",
+   "p": "🏙️",
+   "bg": "#63B8FF"
+  },
+  {
+   "e": "🥸",
+   "p": "🕵️",
+   "bg": "#FF8FB8"
+  },
+  {
+   "e": "😇",
+   "p": "😈",
+   "bg": "#5ED6A8"
+  },
+  {
+   "e": "👀",
+   "p": "🍰",
+   "bg": "#B98BFF"
+  },
+  {
+   "e": "🐌",
+   "p": "🏁",
+   "bg": "#FF7A6B"
+  },
+  {
+   "e": "🤑",
+   "p": "🧾",
+   "bg": "#FFA45C"
+  },
+  {
+   "e": "🥳",
+   "p": "🎈",
+   "bg": "#7FD3E8"
+  },
+  {
+   "e": "😬",
+   "p": "📞",
+   "bg": "#FFD25C"
+  },
+  {
+   "e": "🦆",
+   "p": "🎤",
+   "bg": "#63B8FF"
+  },
+  {
+   "e": "🧟",
+   "p": "☕",
+   "bg": "#FF8FB8"
+  },
+  {
+   "e": "🐸",
+   "p": "☕",
+   "bg": "#5ED6A8"
+  },
+  {
+   "e": "🙈",
+   "p": "📸",
+   "bg": "#B98BFF"
+  },
+  {
+   "e": "🤖",
+   "p": "❤️",
+   "bg": "#FF7A6B"
+  },
+  {
+   "e": "🧠",
+   "p": "🔋",
+   "bg": "#FFA45C"
+  },
+  {
+   "e": "🐙",
+   "p": "🎹",
+   "bg": "#7FD3E8"
+  },
+  {
+   "e": "🫣",
+   "p": "📺",
+   "bg": "#FFD25C"
+  },
+  {
+   "e": "🦄",
+   "p": "🌈",
+   "bg": "#63B8FF"
+  },
+  {
+   "e": "😵‍💫",
+   "p": "🎢",
+   "bg": "#FF8FB8"
+  },
+  {
+   "e": "👑",
+   "p": "🚽",
+   "bg": "#5ED6A8"
+  },
+  {
+   "e": "🐢",
+   "p": "🚀",
+   "bg": "#B98BFF"
+  },
+  {
+   "e": "🍝",
+   "p": "🧑‍🍳",
+   "bg": "#FF7A6B"
+  },
+  {
+   "e": "🥴",
+   "p": "🍻",
+   "bg": "#FFA45C"
+  },
+  {
+   "e": "🤌",
+   "p": "🍕",
+   "bg": "#7FD3E8"
+  }
+ ]
+}

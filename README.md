@@ -118,6 +118,14 @@ A turno ognuno dice **una parola** legata alla parola segreta (spazio o "Avanti"
 - Beccano l'impostore → ultima chance: se indovina la parola a voce **+1** a lui (decide il GM), altrimenti **+1** a tutti gli altri.
 Impostazioni: categorie, 1 o 2 impostori, giri di parole, categoria visibile o no all'impostore. Parole in `giochi/impostore/parole.json` (12 categorie, 360 parole).
 
+## Che Meme? 🖼️
+Sulla TV esce un'immagine, sul telefono hai 7 didascalie: manda quella che ci sta meglio.
+- **👨‍⚖️ Un giudice a turno** sceglie la migliore dal suo telefono, oppure **🗳️ votano tutti** (non la propria). La didascalia vincente dà +1. Si vince a 3, 5, 7 punti o senza fine.
+- **Immagini**: 40 scene di emoji già pronte, più le vostre:
+  - **al momento**: dalla schermata iniziale del gioco con "＋ Aggiungi foto" (o trascinandole sulla TV), dall'iPad con "📷 Aggiungi foto", oppure da ogni telefono. Restano salvate sul Mac anche per le serate dopo (✕ per toglierne una).
+  - **fisse per sempre**: caricale su GitHub nella cartella `meme/originali/` (Add file → Upload files → Commit changes); il robot le prepara da solo in un minuto.
+- 151 didascalie in `giochi/meme/carte.json`: aggiungine quante vuoi.
+
 ## Buzzer 🔔
 Un pulsantone su ogni telefono per i giochi che vi inventate (domande a voce, indovinelli, quiz fatti da voi…).
 - **🥇 Solo il primo**: sulla TV compare in grande chi ha premuto per primo, gli altri telefoni si bloccano. "Sbagliato" lo esclude e riapre i buzzer agli altri.

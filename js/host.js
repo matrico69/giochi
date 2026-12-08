@@ -833,6 +833,10 @@ function handleGM(m) {
       break;
     case 'next': next(); break;
     case 'action': action(m.id, typeof m.valore === 'string' ? m.valore.slice(0, 40) : undefined); break;
+    case 'foto':
+      if (typeof m.dati === 'string' && m.dati.startsWith('data:image/') && m.dati.length < 1500000)
+        try { S.current?.handlers?.onFoto?.({ dati: m.dati, mini: typeof m.mini === 'string' && m.mini.startsWith('data:image/') ? m.mini : m.dati }, null); } catch (e) { console.error(e); }
+      return;
     case 'scores':
       if (S.overlay === 'scores') next();
       else showScores({ wait: true });

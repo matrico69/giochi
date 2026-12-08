@@ -3,7 +3,7 @@
 // ============================================================
 import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto, preparaFoto } from './ui.js';
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
@@ -106,6 +106,18 @@ function drawGame() {
     c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
       const x = ctl.find(k => k.id === b.dataset.a);
+      if (x?.foto) {                         // il gioco accetta foto (es. Che Meme?)
+        const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true });
+        inp.onchange = async () => {
+          const files = [...inp.files].slice(0, 20);
+          for (const [i, f] of files.entries()) {
+            toast(`📷 Invio foto ${i + 1}/${files.length}…`, 1500);
+            try { const ft = await preparaFoto(f); cmd('foto', { id: x.id, ...ft }); } catch (e) { toast('Foto non valida'); }
+          }
+        };
+        inp.click();
+        return;
+      }
       if (x?.chiedi) {                       // il gioco chiede un testo (es. nome squadra)
         const v = prompt(x.chiedi, x.valore || '');
         if (v === null) return;

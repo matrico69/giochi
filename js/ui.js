@@ -300,3 +300,28 @@ export async function ricaricaTutto(verso) {
   await aggiornaRisorse();
   if (verso) location.replace(verso); else location.reload();
 }
+
+// ------------------------------------------------------------
+//  Foto caricate dai dispositivi: ridimensiona e comprime (JPEG)
+//  → dataURL leggero da mandare in rete. max = lato lungo in px.
+// ------------------------------------------------------------
+export function fotoDaFile(file, max = 1280, q = .82) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = e => { URL.revokeObjectURL(url); ko(e); };
+    img.src = url;
+  });
+}
+export async function preparaFoto(file) {
+  return { dati: await fotoDaFile(file, 1280, .8), mini: await fotoDaFile(file, 360, .72) };
+}

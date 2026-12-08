@@ -1,0 +1,42 @@
+# Quando carichi immagini in meme/originali/, questo robot di GitHub
+# le rimpicciolisce e aggiorna l'elenco per il gioco "Che Meme?".
+name: Prepara meme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'meme/originali/**'
+      - 'tools/prepara_meme.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meme
+  cancel-in-progress: false
+
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python3 tools/prepara_meme.py
+      - name: Salva le immagini pronte
+        run: |
+          git config user.name "robot-meme"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add meme
+          git diff --cached --quiet && exit 0
+          git commit -m "Meme aggiornati"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((i * 3))
+            git pull --rebase -X theirs origin main || git rebase --abort
+          done
+          exit 1
