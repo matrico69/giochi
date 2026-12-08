@@ -8,4 +8,5 @@ export default [
   'passaparola',
   'tabu',
   'cinque-secondi',
+  'sarabanda',
 ];

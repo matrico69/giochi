@@ -1,0 +1,26 @@
+{
+ "_istruzioni": "Ogni categoria è una playlist di YouTube con basi karaoke (senza voce). Per aggiungerne una: copia l'id dopo 'list=' nel link della playlist. durata = secondi massimi di ascolto per canzone, punti = punti per risposta giusta.",
+ "durata": 30,
+ "punti": 1,
+ "categorie": [
+  { "id": "hit", "nome": "Hit italiane", "emoji": "🇮🇹", "playlist": "PL2Qx2RHoSvx_-qeWBZTiocCkFm8wocFYe" },
+  { "id": "60", "nome": "Anni '60", "emoji": "🕺", "playlist": "PL2Qx2RHoSvx_nEG0oheGNv_KvkQ_NaSa7" },
+  { "id": "70", "nome": "Anni '70", "emoji": "🌼", "playlist": "PL2Qx2RHoSvx9Jj5FEhx8lpatNrPfKX-DD" },
+  { "id": "80", "nome": "Anni '80", "emoji": "📼", "playlist": "PL2Qx2RHoSvx87RqFIsHcSepb2fpSPLn8n" },
+  { "id": "90", "nome": "Anni '90", "emoji": "💿", "playlist": "PL2Qx2RHoSvx9C9fz2J2JlXcX4tndiplAX" },
+  { "id": "2000", "nome": "Anni 2000-2010", "emoji": "📱", "playlist": "PL2Qx2RHoSvx_zXl3jBoRHPgnY3Bj7UF1i" },
+  { "id": "2020", "nome": "Dal 2020 a oggi", "emoji": "🔥", "playlist": "PL2Qx2RHoSvx-I6rMNtR9phgiPGPC_XnL-" },
+  { "id": "sanremo", "nome": "Sanremo", "emoji": "🌹", "playlist": "PL2Qx2RHoSvx81xYkkBxrcbAmyX27lcmpE" },
+  { "id": "rap", "nome": "Rap italiano", "emoji": "🎤", "playlist": "PL2Qx2RHoSvx-txlUM-IoYd6LUxk0IRbJ3" },
+  { "id": "trap", "nome": "Trap italiana", "emoji": "💎", "playlist": "PL2Qx2RHoSvx93Krm2ZRYP8cvOfi_4b_fQ" },
+  { "id": "rock", "nome": "Rock italiano", "emoji": "🎸", "playlist": "PL2Qx2RHoSvx8JiYkrllvMqvbG1HNnOiob" },
+  { "id": "indie", "nome": "Indie pop", "emoji": "🌈", "playlist": "PL2Qx2RHoSvx_cDV4I4NJcBsYY7Jmm2cW3" },
+  { "id": "cantautori", "nome": "Cantautori", "emoji": "🎼", "playlist": "PL2Qx2RHoSvx-VnUbAAi-IvrIkHKG1qEVd" },
+  { "id": "napoli", "nome": "Canzoni napoletane", "emoji": "🍕", "playlist": "PL2Qx2RHoSvx-vgecYBy3VvtH6uEBWsAfG" },
+  { "id": "divertenti", "nome": "Canzoni divertenti", "emoji": "🤪", "playlist": "PL2Qx2RHoSvx8KoTNQml1OzqXwCB8ntX3Z" },
+  { "id": "disney", "nome": "Disney", "emoji": "🏰", "playlist": "PLMQKEWsO_AxRfiaBXdaFcHw2lOaKARlA-" },
+  { "id": "inter", "nome": "Internazionali", "emoji": "🌍", "playlist": "PL2Qx2RHoSvx-GT--eIMV9YIeqCZAvG9pY" },
+  { "id": "pop", "nome": "Pop internazionale", "emoji": "✨", "playlist": "PL8D4Iby0Bmm82811c1gtl65U1b5VxF9EN" },
+  { "id": "disco", "nome": "Disco", "emoji": "🪩", "playlist": "PL8D4Iby0Bmm82thC1HNCTFWJtPoz0fKl2" }
+ ]
+}
