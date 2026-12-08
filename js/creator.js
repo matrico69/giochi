@@ -50,16 +50,20 @@ export function mountCreator(root, opts = {}) {
   }
 
   // ---------- personaggi disegnati ----------
+  // skin scelta per ogni personaggio: la sua miniatura in "Personaggio" mostra quella
+  const skinDi = {};
+  const skinPer = id => { const sk = PG.personaggi[id]?.skin || {}; return skinDi[id] in sk ? skinDi[id] : (av.pg === id && av.skin in sk ? av.skin : Object.keys(sk)[0]); };
   function drawPg() {
     const pers = PG.personaggi;
+    if (av.pg) skinDi[av.pg] = av.skin;
     const curPg = av.pg && pers[av.pg] ? av.pg : Object.keys(pers)[0];
     body.innerHTML = `
       <div class="cr-label">Personaggio</div>
-      <div class="cr-grid pg">${Object.entries(pers).map(([id, p]) => `<button class="cr-opt ${id === av.pg ? 'on' : ''}" data-pg="${esc(id)}">${renderBust({ pg: id, skin: Object.keys(p.skin)[0] }, { size: 64, animato: false })}<span>${esc(p.nome)}</span></button>`).join('')}</div>
+      <div class="cr-grid pg">${Object.entries(pers).map(([id, p]) => `<button class="cr-opt ${id === av.pg ? 'on' : ''}" data-pg="${esc(id)}">${renderBust({ pg: id, skin: skinPer(id) }, { size: 64, animato: false })}<span>${esc(p.nome)}</span></button>`).join('')}</div>
       <div class="cr-label">Skin di ${esc(pers[curPg].nome)}</div>
       <div class="cr-grid skin">${Object.entries(pers[curPg].skin).map(([sid, s]) => `<button class="cr-opt ${av.pg === curPg && av.skin === sid ? 'on' : ''}" data-skin="${esc(sid)}">${renderAvatar({ pg: curPg, skin: sid }, { size: 84, animato: false })}<span>${esc(s.nome)}</span></button>`).join('')}</div>`;
-    body.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => set({ pg: b.dataset.pg, skin: Object.keys(pers[b.dataset.pg].skin)[0] }));
-    body.querySelectorAll('[data-skin]').forEach(b => b.onclick = () => set({ pg: curPg, skin: b.dataset.skin }));
+    body.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => set({ pg: b.dataset.pg, skin: skinPer(b.dataset.pg) }));
+    body.querySelectorAll('[data-skin]').forEach(b => b.onclick = () => { skinDi[curPg] = b.dataset.skin; set({ pg: curPg, skin: b.dataset.skin }); });
   }
 
   // ---------- mostrino ----------
