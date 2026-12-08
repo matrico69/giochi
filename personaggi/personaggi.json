@@ -6,6 +6,32 @@
   "r": 245
  },
  "personaggi": {
+  "antoniomispiego": {
+   "nome": "Antoniomispiego",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/antoniomispiego/base.webp"
+    },
+    "villaecartone": {
+     "nome": "Villaecartone",
+     "img": "personaggi/antoniomispiego/villaecartone.webp"
+    }
+   }
+  },
+  "chiara": {
+   "nome": "Chiara",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/chiara/base.webp"
+    },
+    "tennis": {
+     "nome": "Tennis",
+     "img": "personaggi/chiara/tennis.webp"
+    }
+   }
+  },
   "giulia": {
    "nome": "Giulia",
    "skin": {
@@ -28,6 +54,14 @@
       245
      ],
      "speciale": "bolla"
+    },
+    "bobbemalle": {
+     "nome": "Bobbemalle",
+     "img": "personaggi/giulia/bobbemalle.webp"
+    },
+    "bobbymalen": {
+     "nome": "Bobbymalen",
+     "img": "personaggi/giulia/bobbymalen.webp"
     },
     "loki": {
      "nome": "Loki",
