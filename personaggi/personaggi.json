@@ -6,6 +6,31 @@
   "r": 245
  },
  "personaggi": {
+  "anna": {
+   "nome": "Anna",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/anna/base.webp"
+    },
+    "dramione": {
+     "nome": "Dramione",
+     "img": "personaggi/anna/dramione.webp"
+    },
+    "hihihihihi": {
+     "nome": "Hihihihihi",
+     "img": "personaggi/anna/hihihihihi.webp"
+    },
+    "shalom": {
+     "nome": "Shalom",
+     "img": "personaggi/anna/shalom.webp"
+    },
+    "tennents": {
+     "nome": "Tennents",
+     "img": "personaggi/anna/tennents.webp"
+    }
+   }
+  },
   "antoniomispiego": {
    "nome": "Antonio Mi Spiego",
    "skin": {
@@ -64,6 +89,10 @@
      ],
      "speciale": "bacio"
     },
+    "alternative": {
+     "nome": "Alternative",
+     "img": "personaggi/chiara/alternative.webp"
+    },
     "bucky": {
      "nome": "Bucky",
      "img": "personaggi/chiara/bucky.webp",
@@ -93,6 +122,10 @@
       245
      ],
      "speciale": "piastri"
+    },
+    "spidey": {
+     "nome": "Spidey",
+     "img": "personaggi/chiara/spidey.webp"
     },
     "tennis": {
      "nome": "Tennis",
@@ -129,6 +162,10 @@
      ],
      "speciale": "curva"
     },
+    "forzaasa": {
+     "nome": "Forzaasa",
+     "img": "personaggi/fabio/forzaasa.webp"
+    },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
      "img": "personaggi/fabio/manduriacalcio.webp",
@@ -142,6 +179,40 @@
       "nome": "Gol del Manduria",
       "emoji": "⚽"
      }
+    }
+   }
+  },
+  "franci": {
+   "nome": "Franci",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/franci/base.webp"
+    },
+    "ginnasta": {
+     "nome": "Ginnasta",
+     "img": "personaggi/franci/ginnasta.webp"
+    },
+    "sainzfan": {
+     "nome": "Sainzfan",
+     "img": "personaggi/franci/sainzfan.webp"
+    },
+    "spidey": {
+     "nome": "Spidey",
+     "img": "personaggi/franci/spidey.webp"
+    }
+   }
+  },
+  "fuma": {
+   "nome": "Fuma",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/fuma/base.webp"
+    },
+    "djdiglielo": {
+     "nome": "Djdiglielo",
+     "img": "personaggi/fuma/djdiglielo.webp"
     }
    }
   },
@@ -197,6 +268,10 @@
       245
      ],
      "speciale": "elementare"
+    },
+    "wanda": {
+     "nome": "Wanda",
+     "img": "personaggi/gaia/wanda.webp"
     }
    }
   },
@@ -454,6 +529,31 @@
       245
      ],
      "speciale": "reattore"
+    }
+   }
+  },
+  "ottini": {
+   "nome": "Ottini",
+   "skin": {
+    "base": {
+     "nome": "Base",
+     "img": "personaggi/ottini/base.webp"
+    },
+    "batman": {
+     "nome": "Batman",
+     "img": "personaggi/ottini/batman.webp"
+    },
+    "bdsm": {
+     "nome": "Bdsm",
+     "img": "personaggi/ottini/bdsm.webp"
+    },
+    "marioroggiero": {
+     "nome": "Marioroggiero",
+     "img": "personaggi/ottini/marioroggiero.webp"
+    },
+    "vannacci": {
+     "nome": "Vannacci",
+     "img": "personaggi/ottini/vannacci.webp"
     }
    }
   }
