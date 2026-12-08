@@ -87,7 +87,12 @@
  },
  "marco__tonystark": {
   "skin": "Tony Stark",
-  "speciale": "reattore"
+  "speciale": "reattore",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "antoniomispiego": {
   "nome": "Antonio Mi Spiego"
@@ -316,8 +321,8 @@
    245
   ]
  },
- "_fusioni": [
-  {
+ "_fusioni": {
+  "0": {
    "id": "duello",
    "skin": [
     "marco__pilota",
@@ -328,7 +333,7 @@
    "suono": "motore",
    "anim": "sfreccia"
   },
-  {
+  "1": {
    "id": "papaya",
    "skin": [
     "giulia__norrisfan",
@@ -339,7 +344,7 @@
    "suono": "trombetta",
    "anim": "tifo"
   },
-  {
+  "2": {
    "id": "reali",
    "skin": [
     "marco__ilre",
@@ -350,7 +355,7 @@
    "suono": "fanfara",
    "anim": "regale"
   },
-  {
+  "3": {
    "id": "avengers",
    "skin": [
     "marco__tonystark",
@@ -361,7 +366,7 @@
    "suono": "reattore",
    "anim": "illusione"
   },
-  {
+  "4": {
    "id": "derby",
    "skin": [
     "fabio__banditomillanista",
@@ -372,7 +377,7 @@
    "suono": "stadio",
    "anim": "gol"
   },
-  {
+  "5": {
    "id": "tifo",
    "skin": [
     "gaia__cheerleader",
@@ -383,7 +388,7 @@
    "suono": "pompon",
    "anim": "gol"
   },
-  {
+  "6": {
    "id": "vampiro",
    "skin": [
     "luca__vampirobollito",
@@ -394,7 +399,7 @@
    "suono": "mistero",
    "anim": "indaga"
   },
-  {
+  "7": {
    "id": "grigliata",
    "skin": [
     "marco__cuoco",
@@ -405,7 +410,7 @@
    "suono": "sfrigola",
    "anim": "sciolto"
   },
-  {
+  "8": {
    "id": "mister-bomber",
    "skin": [
     "antoniomispiego__manduriacalcio",
@@ -416,7 +421,7 @@
    "suono": "fischio",
    "anim": "gol"
   },
-  {
+  "9": {
    "id": "attacco",
    "skin": [
     "marco__manduriacalcio",
@@ -427,7 +432,7 @@
    "suono": "stadio",
    "anim": "gol"
   },
-  {
+  "10": {
    "id": "spogliatoio",
    "skin": [
     "antoniomispiego__manduriacalcio",
@@ -438,7 +443,7 @@
    "suono": "curva",
    "anim": "tifo"
   },
-  {
+  "11": {
    "id": "tuono-ferro",
    "skin": [
     "luca__thor",
@@ -449,7 +454,7 @@
    "suono": "tuono",
    "anim": "esplodi"
   },
-  {
+  "12": {
    "id": "civil-war",
    "skin": [
     "chiara__bucky",
@@ -460,7 +465,7 @@
    "suono": "metallo",
    "anim": "ninja"
   },
-  {
+  "13": {
    "id": "fratelli",
    "skin": [
     "luca__thor",
@@ -471,18 +476,33 @@
    "suono": "tuono",
    "anim": "illusione"
   }
- ],
+ },
  "antoniomispiego__manduriacalcio": {
   "skin": "Manduria Calcio",
-  "speciale": "mister"
+  "speciale": "mister",
+  "faccia": [
+   506,
+   295,
+   245
+  ]
  },
  "chiara__bucky": {
   "skin": "Bucky",
-  "speciale": "soldato"
+  "speciale": "soldato",
+  "faccia": [
+   506,
+   295,
+   245
+  ]
  },
  "chiara__demoni": {
   "skin": "Demoni",
-  "speciale": "demoni"
+  "speciale": "demoni",
+  "faccia": [
+   506,
+   295,
+   245
+  ]
  },
  "fabio__manduriacalcio": {
   "skin": "Manduria Calcio",
@@ -490,15 +510,30 @@
    "base": "gol",
    "nome": "Gol del Manduria",
    "emoji": "⚽"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "gaia__chescempio": {
   "skin": "Che Scempio",
-  "speciale": "scempio"
+  "speciale": "scempio",
+  "faccia": [
+   502,
+   280,
+   245
+  ]
  },
  "luca__thor": {
   "skin": "Thor",
-  "speciale": "martello"
+  "speciale": "martello",
+  "faccia": [
+   540,
+   275,
+   240
+  ]
  },
  "luca__visinobianco": {
   "skin": "Visino Bianco",
@@ -506,10 +541,20 @@
    "base": "bro",
    "nome": "Tutto in nero",
    "emoji": "🖤"
-  }
+  },
+  "faccia": [
+   506,
+   280,
+   240
+  ]
  },
  "marco__manduriacalcio": {
   "skin": "Manduria Calcio",
-  "speciale": "manduria"
+  "speciale": "manduria",
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  }
 }
