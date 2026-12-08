@@ -32,7 +32,18 @@ const MINIGIOCHI = {
   corsa: { nome: 'Corsa scatenata', e: '🏃', regole: 'Scuoti il telefono (o tocca a raffica) per far correre il tuo personaggio!', durata: 12 },
   crono: { nome: 'Ferma a 7 secondi', e: '⏱️', regole: 'Parte un cronometro che dopo 3 secondi sparisce: fermalo il più vicino possibile a 7,00!', durata: 0 },
   patata: { nome: 'Patata bollente', e: '💣', regole: 'Se hai la bomba, toccala per passarla a un altro! Quando esplode, chi ce l\'ha perde.', durata: 0 },
+  buca: { nome: 'Pallina in buca', e: '🎯', regole: 'Inclina il telefono (o trascina col dito) per mandare la pallina nella buca. 3 buche: vince il più veloce!', durata: 30 },
+  frittata: { nome: 'Gira la frittata', e: '🍳', regole: 'La lancetta va avanti e indietro: tocca quando è nel verde per girare la frittata perfetta. 5 lanci!', durata: 25 },
+  pesca: { nome: 'Pesca', e: '🎣', regole: 'Aspetta che il pesce abbocchi ❗ e tira subito! Se tiri prima, scappa. Attenti alle finte… 3 lanci.', durata: 35 },
+  fermo: { nome: 'Tienilo fermo', e: '🧘', regole: 'Tieni il dito sul telefono e non muoverlo per 10 secondi! Vince il più immobile.', durata: 12 },
+  conta: { nome: 'Conta veloce', e: '🔢', regole: 'Sulla TV passano un sacco di cose: conta solo quelle giuste! Poi scrivi il numero sul telefono.', durata: 0 },
+  colori: { nome: 'Colore giusto', e: '🎨', regole: 'Tocca il COLORE con cui è scritta la parola, non quello che dice! 20 secondi.', durata: 20 },
+  porte: { nome: 'Le tre porte', e: '🚪', regole: 'Scegli una porta: dietro una c\'è il coccodrillo 🐊! Chi resta per ultimo vince.', durata: 0 },
+  numero: { nome: 'Numero unico', e: '🎰', regole: 'Scegli un numero da 1 a 10: vince il più ALTO che nessun altro ha scelto. 3 giri!', durata: 0 },
+  fune: { nome: 'Tiro alla fune', e: '🪢', regole: 'Due squadre: scuotete il telefono (o toccate a raffica) per tirare la corda dalla vostra parte!', durata: 15 },
+  simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
 };
+const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata'];
 const BONUS = [3, 2, 1];
 
 export default {
@@ -305,7 +316,17 @@ export default {
       else if (k === 'riflessi') risultati = await mgRiflessi();
       else if (k === 'corsa') risultati = await mgCorsa();
       else if (k === 'crono') risultati = await mgCrono();
-      else risultati = await mgPatata();
+      else if (k === 'patata') risultati = await mgPatata();
+      else if (k === 'buca') risultati = await mgBuca();
+      else if (k === 'frittata') risultati = await mgFrittata();
+      else if (k === 'pesca') risultati = await mgPesca();
+      else if (k === 'fermo') risultati = await mgFermo();
+      else if (k === 'conta') risultati = await mgConta();
+      else if (k === 'colori') risultati = await mgColori();
+      else if (k === 'porte') risultati = await mgPorte();
+      else if (k === 'numero') risultati = await mgNumero();
+      else if (k === 'fune') risultati = await mgFune();
+      else risultati = await mgSimon();
       await mostraRisultati(m, risultati);
     }
     async function conto() {
@@ -449,6 +470,204 @@ export default {
         .sort((a, b) => (a.perso - b.perso) || (a.ms - b.ms))
         .map(r => ({ id: r.id, v: r.perso ? 1e9 : r.ms, testo: r.perso ? '💥 esploso!' : `bomba in mano ${(r.ms / 1000).toFixed(1).replace('.', ',')} s`, zero: r.perso }));
     }
+
+    // ---------- vista generica "chi ha finito" con un valore per giocatore ----------
+    const righePunti = (testo = '') => `<div class="pt-chi">${giocanti.map(p => `<div class="pt-p" data-id="${p.id}">${renderBust(p.avatar, { size: 56 })}<span>${esc(p.name)}</span><b>${testo}</b></div>`).join('')}</div>`;
+    const scrivi = (id, t, ok) => { const el = ctx.stage.querySelector(`.pt-p[data-id="${id}"]`); if (!el) return; el.querySelector('b').textContent = t; if (ok !== undefined) el.classList.toggle('ok', ok); };
+    async function aspettaTutti(dati, max, fine = x => x?.fine) {
+      const t0 = Date.now(), bar = () => ctx.stage.querySelector('.pt-tempo i');
+      while (Date.now() - t0 < max * 1000 && !giocanti.every(p => fine(dati.get(p.id)))) {
+        const b = bar(); if (b) b.style.width = (100 - (Date.now() - t0) / (max * 10)) + '%';
+        await attendi(150);
+      }
+    }
+    // ---------- 🎯 pallina in buca ----------
+    async function mgBuca() {
+      mgDati = new Map();
+      vistaMg('🎯 Pallina in buca!', `${tempoBar()}${righePunti('⚪⚪⚪')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-buca', { buche: 3 });
+      mgDati.agg = (id, d) => { mgDati.set(id, d); scrivi(id, '🟢'.repeat(d.n) + '⚪'.repeat(3 - d.n), d.n >= 3); if (d.n) sfx.pop(); };
+      await aspettaTutti(mgDati, MINIGIOCHI.buca.durata, x => x?.n >= 3);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) || { n: 0, ms: 0 } })).sort((a, b) => (b.d.n - a.d.n) || (a.d.ms - b.d.ms))
+        .map(r => ({ id: r.id, v: -(r.d.n * 1e6 - (r.d.ms || 0)), testo: r.d.n >= 3 ? `3 buche in ${(r.d.ms / 1000).toFixed(1).replace('.', ',')} s` : `${r.d.n} ${r.d.n === 1 ? 'buca' : 'buche'}`, zero: !r.d.n }));
+    }
+    // ---------- 🍳 frittata ----------
+    async function mgFrittata() {
+      mgDati = new Map();
+      vistaMg('🍳 Gira la frittata!', `${tempoBar()}${righePunti('🍳 0/5')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-frittata', { lanci: 5 });
+      mgDati.agg = (id, d) => { mgDati.set(id, d); scrivi(id, `🍳 ${d.fatti}/5 · ${d.punti}`, d.fatti >= 5); sfx.pop(); };
+      await aspettaTutti(mgDati, MINIGIOCHI.frittata.durata, x => x?.fatti >= 5);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) || { punti: 0, fatti: 0 } })).sort((a, b) => b.d.punti - a.d.punti)
+        .map(r => ({ id: r.id, v: -r.d.punti, testo: `${r.d.punti} punti di bontà`, zero: !r.d.punti }));
+    }
+    // ---------- 🎣 pesca ----------
+    async function mgPesca() {
+      mgDati = new Map();
+      vistaMg('🎣 Pesca!', `${tempoBar()}<div class="pt-lago">🌊</div>${righePunti('🐟 0')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-pesca', { lanci: 3 });
+      mgDati.agg = (id, d) => { const prima = mgDati.get(id)?.pesci || 0; mgDati.set(id, d); scrivi(id, `🐟 ${d.pesci}`, d.fine); if (d.pesci > prima) sfx.correct(); };
+      await aspettaTutti(mgDati, MINIGIOCHI.pesca.durata);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) || { pesci: 0, ms: 0 } })).sort((a, b) => (b.d.pesci - a.d.pesci) || (a.d.ms - b.d.ms))
+        .map(r => ({ id: r.id, v: -(r.d.pesci * 1e6 - r.d.ms), testo: `${r.d.pesci} ${r.d.pesci === 1 ? 'pesce' : 'pesci'}${r.d.pesci ? ` · ${Math.round(r.d.ms / r.d.pesci)} ms` : ''}`, zero: !r.d.pesci }));
+    }
+    // ---------- 🧘 tienilo fermo ----------
+    async function mgFermo() {
+      mgDati = new Map();
+      vistaMg('🧘 Shhh… immobili!', `${tempoBar()}${righePunti('🧘')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-fermo', { sec: 10 });
+      mgDati.agg = (id, d) => { mgDati.set(id, d); scrivi(id, d.fine ? `✅ ${d.v}` : d.v > 40 ? '😵' : d.v > 15 ? '😬' : '🧘', d.fine); };
+      await aspettaTutti(mgDati, MINIGIOCHI.fermo.durata + 2);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) })).sort((a, b) => (a.d?.v ?? 1e9) - (b.d?.v ?? 1e9))
+        .map(r => ({ id: r.id, v: r.d?.v ?? 1e9, testo: r.d ? `${r.d.v} di tremarella` : 'non ha giocato', zero: !r.d }));
+    }
+    // ---------- 🔢 conta veloce ----------
+    async function mgConta() {
+      const temi = [['🐑', ['🐐', '🐄', '🐖']], ['🍕', ['🍔', '🌭', '🥪']], ['🦆', ['🐔', '🐤', '🦢']], ['⚽', ['🏀', '🏐', '🎾']], ['🍌', ['🍋', '🌽', '🧀']], ['👻', ['💀', '👽', '🤖']]];
+      const [giusto, falsi] = temi[Math.floor(Math.random() * temi.length)];
+      const n = caso(7, 16), m = caso(6, 14);
+      const cose = shuffle([...Array(n).fill(giusto), ...Array(m).fill(0).map(() => falsi[Math.floor(Math.random() * falsi.length)])]);
+      vistaMg(`🔢 Quanti ${giusto} vedi?`, `<div class="pt-conta-area">${cose.map((e, i) => `<span style="left:${caso(3, 92)}%;top:${caso(5, 85)}%;animation-delay:${(i * 6 / cose.length).toFixed(2)}s">${e}</span>`).join('')}</div>`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-attesa', { e: '👀', t: `Conta i ${giusto} sulla TV!` });
+      await attendi(7500);
+      mgDati = new Map();
+      vistaMg(`🔢 Quanti ${giusto} erano?`, `${tempoBar()}${righePunti('⏳')}`);
+      const t0 = Date.now();
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-conta', { e: giusto });
+      mgDati.agg = (id, d) => { if (!mgDati.has(id)) { mgDati.set(id, { n: d.n, ms: Date.now() - t0, fine: true }); scrivi(id, '✅', true); } };
+      await aspettaTutti(mgDati, 12);
+      for (const p of giocanti) { ctx.sendTo(p.id, 'mg-stop', {}); const d = mgDati.get(p.id); scrivi(p.id, d ? String(d.n) : '—'); }
+      ctx.stage.querySelector('.pt-mgt').innerHTML = `🔢 Erano <b class="pt-giusto">${n} ${giusto}</b>!`;
+      sfx.fanfare();
+      await attendi(2500);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) })).sort((a, b) => ((a.d ? Math.abs(a.d.n - n) : 999) - (b.d ? Math.abs(b.d.n - n) : 999)) || ((a.d?.ms || 1e9) - (b.d?.ms || 1e9)))
+        .map(r => ({ id: r.id, v: r.d ? Math.abs(r.d.n - n) * 1e6 + r.d.ms : 1e12, testo: r.d ? `${r.d.n}${r.d.n === n ? ' 🎯 esatto!' : ` (${r.d.n > n ? '+' : ''}${r.d.n - n})`}` : 'nessuna risposta', zero: !r.d }));
+    }
+    // ---------- 🎨 colore giusto ----------
+    async function mgColori() {
+      mgDati = new Map();
+      vistaMg('🎨 Tocca il COLORE, non la parola!', `${tempoBar()}<div class="pt-stroop"><span style="color:#63B8FF">ROSSO</span><span style="color:#FFD25C">VERDE</span><span style="color:#FF7A6B">BLU</span></div>${righePunti('0')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-colori', { sec: MINIGIOCHI.colori.durata });
+      mgDati.agg = (id, d) => { mgDati.set(id, d); scrivi(id, `✅ ${d.ok}  ❌ ${d.ko}`, d.fine); };
+      await aspettaTutti(mgDati, MINIGIOCHI.colori.durata + 2);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) || { ok: 0, ko: 0 } })).sort((a, b) => (b.d.ok - b.d.ko) - (a.d.ok - a.d.ko))
+        .map(r => ({ id: r.id, v: -(r.d.ok - r.d.ko), testo: `${r.d.ok} giusti, ${r.d.ko} sbagliati`, zero: r.d.ok - r.d.ko <= 0 }));
+    }
+    // ---------- 🚪 le tre porte ----------
+    async function mgPorte() {
+      const vivi = new Set(giocanti.map(p => p.id)), uscito = new Map();
+      for (let g = 1; g <= 6 && vivi.size > 1; g++) {
+        mgDati = new Map();
+        const disegna = (rivela = null) => vistaMg(`🚪 Le tre porte · giro ${g}`, `<div class="pt-porte">${[1, 2, 3].map(k => `<div class="pt-porta ${rivela === k ? 'trappola' : rivela ? 'salva' : ''}"><div class="pt-anta">${rivela === k ? '🐊' : rivela ? '🎉' : `🚪<b>${k}</b>`}</div>
+          <div class="pt-dietro">${[...mgDati].filter(([, d]) => d === k).map(([id]) => P(id) ? renderBust(P(id).avatar, { size: 46, emote: rivela ? (rivela === k ? 'triste' : 'esulta') : undefined }) : '').join('')}</div></div>`).join('')}</div>
+          <div class="pt-fuori">${giocanti.filter(p => !vivi.has(p.id)).map(p => `<span>${renderBust(p.avatar, { size: 36 })}</span>`).join('')}</div>`);
+        disegna();
+        for (const p of giocanti) ctx.sendTo(p.id, vivi.has(p.id) ? 'mg-porte' : 'mg-attesa', vivi.has(p.id) ? { giro: g } : { e: '👻', t: 'Sei fuori: guarda gli altri!' });
+        mgDati.agg = (id, d) => { if (vivi.has(id) && !mgDati.has(id) && [1, 2, 3].includes(d)) { mgDati.set(id, d); sfx.pop(); disegna(); } };
+        const t0 = Date.now();
+        while (Date.now() - t0 < 10000 && [...vivi].some(id => !mgDati.has(id))) await attendi(150);
+        for (const id of vivi) if (!mgDati.has(id)) mgDati.set(id, caso(1, 3));
+        disegna();
+        await attendi(1200);
+        const trappola = caso(1, 3);
+        const presi = [...vivi].filter(id => mgDati.get(id) === trappola);
+        sfx.whoosh(); disegna(trappola);
+        if (presi.length === vivi.size) { ctx.stage.querySelector('.pt-mgt').textContent = '😅 Tutti nella stessa porta: salvi per stavolta!'; }
+        else { presi.forEach(id => { vivi.delete(id); uscito.set(id, g); ctx.emote(id, 'triste', 2000); }); if (presi.length) sfx.wrong(); else sfx.correct(); }
+        await attendi(2600);
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      return giocanti.map(p => ({ id: p.id, g: vivi.has(p.id) ? 99 : uscito.get(p.id) })).sort((a, b) => b.g - a.g)
+        .map(r => ({ id: r.id, v: -r.g, testo: r.g === 99 ? '🏆 sopravvissuto!' : `🐊 mangiato al giro ${r.g}`, zero: r.g === 1 }));
+    }
+    // ---------- 🎰 numero unico più alto ----------
+    async function mgNumero() {
+      const vinti = new Map(giocanti.map(p => [p.id, 0]));
+      for (let g = 1; g <= 3; g++) {
+        mgDati = new Map();
+        vistaMg(`🎰 Numero unico · giro ${g}/3`, `${tempoBar()}${righePunti('🤔')}`);
+        for (const p of giocanti) ctx.sendTo(p.id, 'mg-numero', { giro: g });
+        mgDati.agg = (id, n) => { if (!mgDati.has(id) && n >= 1 && n <= 10) { mgDati.set(id, n); scrivi(id, '✅', true); sfx.pop(); } };
+        const t0 = Date.now();
+        while (Date.now() - t0 < 12000 && giocanti.some(p => !mgDati.has(p.id))) { const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (Date.now() - t0) / 120) + '%'; await attendi(150); }
+        const conta = {}; for (const n of mgDati.values()) conta[n] = (conta[n] || 0) + 1;
+        const unici = Object.keys(conta).map(Number).filter(n => conta[n] === 1);
+        const top = unici.length ? Math.max(...unici) : null;
+        let vince = null;
+        for (const [id, n] of mgDati) { const el = ctx.stage.querySelector(`.pt-p[data-id="${id}"]`); if (!el) continue; el.querySelector('b').textContent = n; el.classList.toggle('ok', n === top); el.classList.toggle('doppio', conta[n] > 1); if (n === top) vince = id; }
+        if (vince) { vinti.set(vince, vinti.get(vince) + 1); sfx.correct(); ctx.emote(vince, 'esulta', 1500); ctx.stage.querySelector('.pt-mgt').textContent = `🎰 Vince ${P(vince)?.name} col ${top}!`; }
+        else { sfx.wrong(); ctx.stage.querySelector('.pt-mgt').textContent = '🎰 Nessun numero unico!'; }
+        await attendi(2800);
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      return [...vinti].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, v: -n, testo: `${n} ${n === 1 ? 'giro vinto' : 'giri vinti'}`, zero: !n }));
+    }
+    // ---------- 🪢 tiro alla fune ----------
+    async function mgFune() {
+      const sq = [[], []];
+      shuffle(giocanti).forEach((p, i) => sq[i % 2].push(p));
+      mgDati = new Map(giocanti.map(p => [p.id, 0]));
+      let corda = 0;
+      const lato = s => `<div class="pt-squadra s${s}">${sq[s].map(p => renderBust(p.avatar, { size: 64, emote: 'arrabbiato' })).join('')}</div>`;
+      vistaMg('🪢 Tirate!', `${tempoBar()}<div class="pt-fune">${lato(0)}<div class="pt-corda"><i class="segno"></i><span class="nodo">🎀</span></div>${lato(1)}</div><p class="pt-sq">🔴 ${sq[0].map(p => esc(p.name)).join(', ')} &nbsp;contro&nbsp; 🔵 ${sq[1].map(p => esc(p.name)).join(', ')}</p>`);
+      sq.forEach((l, s) => l.forEach(p => ctx.sendTo(p.id, 'mg-scuoti', { durata: MINIGIOCHI.fune.durata, testo: s ? 'TIRA! 🔵' : 'TIRA! 🔴', squadra: s })));
+      let vinto = null;
+      const t0 = Date.now();
+      while (Date.now() - t0 < MINIGIOCHI.fune.durata * 1000 && vinto === null) {
+        const forza = s => sq[s].reduce((t, p) => t + (mgDati.get(p.id) || 0), 0) / sq[s].length;
+        corda += (forza(1) - forza(0)) * 1.2; corda = Math.max(-100, Math.min(100, corda));
+        for (const id of mgDati.keys()) mgDati.set(id, 0);
+        const n = ctx.stage.querySelector('.pt-corda .nodo'); if (n) n.style.left = `${50 + corda / 2}%`;
+        const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (Date.now() - t0) / (MINIGIOCHI.fune.durata * 10)) + '%';
+        if (Math.abs(corda) >= 100) vinto = corda < 0 ? 0 : 1;
+        await attendi(150);
+      }
+      if (vinto === null) vinto = corda < 0 ? 0 : corda > 0 ? 1 : -1;
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      ctx.stage.querySelector('.pt-mgt').textContent = vinto < 0 ? '🪢 Pareggio!' : `🪢 Vince la squadra ${vinto ? '🔵' : '🔴'}!`;
+      sfx.fanfare();
+      await attendi(1800);
+      return giocanti.map(p => ({ id: p.id, s: sq[0].includes(p) ? 0 : 1 })).sort((a, b) => (a.s === vinto ? 0 : 1) - (b.s === vinto ? 0 : 1))
+        .map(r => ({ id: r.id, v: vinto < 0 ? 0 : r.s === vinto ? 0 : 1, testo: vinto < 0 ? 'pareggio' : r.s === vinto ? '💪 ha vinto' : '😮‍💨 ha perso', zero: vinto >= 0 && r.s !== vinto }));
+    }
+    // ---------- 🧠 sequenza a colori ----------
+    async function mgSimon() {
+      const COL = ['#FF5A5F', '#3BC47E', '#3E8EF7', '#FFC83D'];
+      const seq = [], vivi = new Set(giocanti.map(p => p.id)), livello = new Map(giocanti.map(p => [p.id, 0])), tempi = new Map(giocanti.map(p => [p.id, 0]));
+      for (let L = 1; L <= 15 && vivi.size > (giocanti.length > 1 ? 1 : 0); L++) {
+        seq.push(caso(0, 3));
+        vistaMg(`🧠 Livello ${L}: guarda!`, `<div class="pt-simon">${COL.map((c, i) => `<i style="--c:${c}" data-i="${i}"></i>`).join('')}</div>${righePunti('')}`);
+        for (const p of giocanti) { scrivi(p.id, vivi.has(p.id) ? '👀' : '❌'); ctx.sendTo(p.id, 'mg-attesa', { e: vivi.has(p.id) ? '👀' : '👻', t: vivi.has(p.id) ? 'Guarda la sequenza sulla TV!' : 'Sei fuori: guarda gli altri' }); }
+        await attendi(900);
+        const vel = Math.max(320, 650 - L * 25);
+        for (const k of seq) {
+          const el = ctx.stage.querySelector(`.pt-simon i[data-i="${k}"]`);
+          el?.classList.add('on'); sfx.tick(); await attendi(vel); el?.classList.remove('on'); await attendi(160);
+        }
+        ctx.stage.querySelector('.pt-mgt').textContent = `🧠 Livello ${L}: rifatela!`;
+        mgDati = new Map();
+        for (const id of vivi) ctx.sendTo(id, 'mg-simon', { n: seq.length, seq });
+        mgDati.agg = (id, d) => { if (!vivi.has(id) || mgDati.has(id)) return; mgDati.set(id, d); scrivi(id, d.ok ? '✅' : '❌', d.ok); d.ok ? sfx.pop() : sfx.wrong(); };
+        const t0 = Date.now();
+        while (Date.now() - t0 < 4000 + seq.length * 1200 && [...vivi].some(id => !mgDati.has(id))) await attendi(150);
+        for (const id of [...vivi]) { const d = mgDati.get(id); if (d?.ok) { livello.set(id, L); tempi.set(id, tempi.get(id) + (d.ms || 0)); } else { vivi.delete(id); ctx.emote(id, 'triste', 1500); } }
+        await attendi(1300);
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      return giocanti.map(p => ({ id: p.id, l: livello.get(p.id), ms: tempi.get(p.id) })).sort((a, b) => (b.l - a.l) || (a.ms - b.ms))
+        .map(r => ({ id: r.id, v: -(r.l * 1e7 - r.ms), testo: `livello ${r.l}`, zero: !r.l }));
+    }
+
     const PALETTE = ['#FF7A6B', '#5ED6A8', '#63B8FF', '#B98BFF', '#FFD25C', '#FF8FB8', '#FFA45C', '#7FD3E8'];
     const colore = p => PALETTE[giocanti.indexOf(p) % PALETTE.length];
 
@@ -500,6 +719,16 @@ export default {
         else if (d.a === 'rif' && mgAttuale === 'riflessi' && mgDati?.risposte && !mgDati.risposte.has(p.id)) mgDati.risposte.set(p.id, d.ms == null ? null : Math.max(80, Math.min(2500, Math.round(Number(d.ms)))));
         else if (d.a === 'crono' && mgAttuale === 'crono' && mgDati instanceof Map && !mgDati.has(p.id)) mgDati.set(p.id, Math.max(0, Math.min(30000, Math.round(Number(d.ms)))));
         else if (d.a === 'passa' && mgAttuale === 'patata') mgDati?.passa?.(p.id);
+        else if (d.a === 'scuoti' && mgAttuale === 'fune' && mgDati?.has(p.id)) mgDati.set(p.id, mgDati.get(p.id) + Math.max(0, Math.min(8, Number(d.v) || 0)));
+        else if (d.a === 'buca' && mgAttuale === 'buca') mgDati?.agg?.(p.id, { n: Math.min(3, Number(d.n) || 0), ms: Number(d.ms) || 0 });
+        else if (d.a === 'frittata' && mgAttuale === 'frittata') mgDati?.agg?.(p.id, { punti: Math.max(0, Math.min(500, Math.round(Number(d.punti) || 0))), fatti: Number(d.fatti) || 0 });
+        else if (d.a === 'pesca' && mgAttuale === 'pesca') mgDati?.agg?.(p.id, { pesci: Math.min(3, Number(d.pesci) || 0), ms: Number(d.ms) || 0, fine: !!d.fine });
+        else if (d.a === 'fermo' && mgAttuale === 'fermo') mgDati?.agg?.(p.id, { v: Math.max(0, Math.round(Number(d.v) || 0)), fine: !!d.fine });
+        else if (d.a === 'conta' && mgAttuale === 'conta') mgDati?.agg?.(p.id, { n: Math.max(0, Math.min(99, Math.round(Number(d.n) || 0))) });
+        else if (d.a === 'colori' && mgAttuale === 'colori') mgDati?.agg?.(p.id, { ok: Number(d.ok) || 0, ko: Number(d.ko) || 0, fine: !!d.fine });
+        else if (d.a === 'porta' && mgAttuale === 'porte') mgDati?.agg?.(p.id, Number(d.d));
+        else if (d.a === 'num' && mgAttuale === 'numero') mgDati?.agg?.(p.id, Math.round(Number(d.n)));
+        else if (d.a === 'simon' && mgAttuale === 'simon') mgDati?.agg?.(p.id, { ok: !!d.ok, ms: Number(d.ms) || 0 });
       },
       onPlayerJoin(p) { if (fase === 'impostazioni') schermataImpostazioni(); },
       destroy() { fermo = true; svegliaNext?.(); pulisci(); document.body.classList.remove('pt-on'); },
@@ -522,8 +751,10 @@ export default {
     const chiediMovimento = async () => {
       if (T.movOk !== undefined) return T.movOk;
       try {
-        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') T.movOk = (await DeviceMotionEvent.requestPermission()) === 'granted';
-        else T.movOk = typeof DeviceMotionEvent !== 'undefined';
+        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+          T.movOk = (await DeviceMotionEvent.requestPermission()) === 'granted';
+          try { if (typeof DeviceOrientationEvent?.requestPermission === 'function') await DeviceOrientationEvent.requestPermission(); } catch (e) {}
+        } else T.movOk = typeof DeviceMotionEvent !== 'undefined';
       } catch (e) { T.movOk = false; }
       return T.movOk;
     };
@@ -552,7 +783,7 @@ export default {
       root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-num">${d.v}</div><h1>Hai fatto ${d.v}!</h1>${d.bonus ? `<p>+${d.bonus} bonus = <b>${d.v + d.bonus}</b> passi</p>` : ''}<p>Guarda la tua pedina sulla TV 📺</p></div>`;
     } else if (view === 'mg-intro') {
       root.innerHTML = `<div class="ptp ptp-msg"><p class="ptp-t">Minigioco!</p><div class="ptp-big">${d.e}</div><h1>${esc(d.nome)}</h1><p>${esc(d.regole)}</p>
-        ${d.k === 'corsa' ? '<button class="btn big cielo ptp-perm">📱 Attiva il movimento</button>' : ''}<p class="ptp-pronti">Preparati…</p></div>`;
+        ${MOVIMENTO.includes(d.k) ? '<button class="btn big cielo ptp-perm">📱 Attiva il movimento</button>' : ''}<p class="ptp-pronti">Preparati…</p></div>`;
       const b = root.querySelector('.ptp-perm');
       if (b) { if (T.movOk) b.remove(); else b.onclick = async () => { const ok = await chiediMovimento(); b.textContent = ok ? '✅ Movimento attivo' : '👆 Userai i tocchi'; b.disabled = true; }; }
     } else if (view === 'mg-tap') {
@@ -564,7 +795,7 @@ export default {
       pulizia.push(() => { clearInterval(t); api.send({ a: 'tap', n }); });
     } else if (view === 'mg-scuoti') {
       let acc = 0;
-      root.innerHTML = `<div class="ptp ptp-tap scuoti"><button class="ptp-pad"><span>🏃</span><b>SCUOTI!</b><small>(o tocca a raffica)</small></button></div>`;
+      root.innerHTML = `<div class="ptp ptp-tap scuoti ${d.squadra === 0 ? 'rossa' : d.squadra === 1 ? 'blu' : ''}"><button class="ptp-pad"><span>${d.testo ? '🪢' : '🏃'}</span><b>${d.testo || 'SCUOTI!'}</b><small>(scuoti o tocca a raffica)</small></button></div>`;
       const pad = root.querySelector('.ptp-pad');
       const spinta = v => { acc += v; pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); };
       pad.addEventListener('pointerdown', e => { e.preventDefault(); spinta(0.9); api.vibrate(6); });
@@ -607,6 +838,146 @@ export default {
     } else if (view === 'mg-stop') {
       if (d.boom) { root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-big">💥</div><h1>BOOM!</h1><p>La bomba è esplosa in mano a te 😭</p></div>`; api.vibrate([400, 100, 400]); }
       else root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-big">⏱️</div><h1>Stop!</h1><p>Guarda i risultati sulla TV 📺</p></div>`;
+    } else if (view === 'mg-attesa') {
+      root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-big">${d.e || '👀'}</div><h1>${esc(d.t || 'Guarda la TV')}</h1></div>`;
+    } else if (view === 'mg-buca') {
+      // 🎯 pallina in buca: inclinazione o dito
+      root.innerHTML = `<div class="ptp ptp-buca"><p class="ptp-t">🎯 <span class="nb">0</span>/${d.buche} · inclina o trascina</p><div class="ptp-arena"><i class="buca"></i><i class="palla"></i></div></div>`;
+      const ar = root.querySelector('.ptp-arena'), palla = ar.querySelector('.palla'), buca = ar.querySelector('.buca'), nb = root.querySelector('.nb');
+      let W = ar.clientWidth, H = ar.clientHeight, x = W / 2, y = H / 2, vx = 0, vy = 0, gx = 0, gy = 0, dito = null, n = 0, bx, by, raf;
+      const t0 = performance.now(), R = 18, RB = 30;
+      const nuovaBuca = () => { do { bx = RB + Math.random() * (W - 2 * RB); by = RB + Math.random() * (H - 2 * RB); } while (Math.hypot(bx - x, by - y) < W * .35); buca.style.transform = `translate(${bx - RB}px, ${by - RB}px)`; };
+      nuovaBuca();
+      const ori = e => { if (e.gamma == null) return; gx = Math.max(-1, Math.min(1, e.gamma / 35)); gy = Math.max(-1, Math.min(1, (e.beta - 20) / 35)); };
+      addEventListener('deviceorientation', ori); pulizia.push(() => removeEventListener('deviceorientation', ori));
+      const pos = e => { const r = ar.getBoundingClientRect(); dito = [e.clientX - r.left, e.clientY - r.top]; };
+      ar.addEventListener('pointerdown', e => { e.preventDefault(); pos(e); try { ar.setPointerCapture(e.pointerId); } catch (x) {} });
+      ar.addEventListener('pointermove', e => { if (dito) pos(e); });
+      ar.addEventListener('pointerup', () => { dito = null; }); ar.addEventListener('pointercancel', () => { dito = null; });
+      const passo = () => {
+        if (dito) { vx += (dito[0] - x) * .012; vy += (dito[1] - y) * .012; } else { vx += gx * .9; vy += gy * .9; }
+        vx *= .92; vy *= .92; x += vx; y += vy;
+        if (x < R) { x = R; vx = -vx * .5; } if (x > W - R) { x = W - R; vx = -vx * .5; }
+        if (y < R) { y = R; vy = -vy * .5; } if (y > H - R) { y = H - R; vy = -vy * .5; }
+        palla.style.transform = `translate(${x - R}px, ${y - R}px)`;
+        if (Math.hypot(bx - x, by - y) < RB * .7 && n < d.buche) {
+          n++; nb.textContent = n; api.vibrate([40, 30, 80]); api.sfx.pop();
+          api.send({ a: 'buca', n, ms: Math.round(performance.now() - t0) });
+          if (n >= d.buche) { root.querySelector('.ptp-t').textContent = '✅ Fatto! Aspetta gli altri'; return; }
+          vx = vy = 0; nuovaBuca();
+        }
+        raf = requestAnimationFrame(passo);
+      };
+      raf = requestAnimationFrame(passo); pulizia.push(() => cancelAnimationFrame(raf));
+    } else if (view === 'mg-frittata') {
+      // 🍳 lancetta avanti e indietro: tocca nel verde
+      root.innerHTML = `<div class="ptp ptp-fritt"><p class="ptp-t">🍳 Lancio <span class="nl">1</span>/${d.lanci}</p><div class="ptp-padella"><span>🍳</span></div>
+        <div class="ptp-barra"><i class="verde"></i><i class="ago"></i></div><p class="ptp-esito">Tocca quando l'ago è nel verde!</p><button class="btn big giallo ptp-gira">🍳 GIRA!</button></div>`;
+      let fatti = 0, punti = 0, t0 = performance.now(), vel = 1.4, raf, ferma = false;
+      const ago = root.querySelector('.ago'), es = root.querySelector('.ptp-esito'), pad = root.querySelector('.ptp-padella span');
+      const posAgo = () => (Math.sin((performance.now() - t0) / 1000 * vel * Math.PI) + 1) / 2;
+      const anima = () => { ago.style.left = `${posAgo() * 100}%`; raf = requestAnimationFrame(anima); };
+      raf = requestAnimationFrame(anima); pulizia.push(() => cancelAnimationFrame(raf));
+      const gira = () => {
+        if (ferma || fatti >= d.lanci) return;
+        const v = Math.max(0, Math.round(100 - Math.abs(posAgo() - .5) * 2 * 100 * 1.6));
+        fatti++; punti += v;
+        es.textContent = v >= 85 ? `🤩 Perfetta! +${v}` : v >= 50 ? `🙂 Buona +${v}` : v > 0 ? `😬 Bruciacchiata +${v}` : '💀 Per terra! +0';
+        pad.classList.remove('vola'); void pad.offsetWidth; pad.classList.add('vola');
+        api.vibrate(v >= 85 ? [30, 30, 60] : 40); api.send({ a: 'frittata', punti, fatti });
+        if (fatti >= d.lanci) { ferma = true; root.querySelector('.ptp-gira').disabled = true; root.querySelector('.ptp-t').textContent = `✅ ${punti} punti!`; return; }
+        root.querySelector('.nl').textContent = fatti + 1; vel += .35; ferma = true; setTimeout(() => { ferma = false; }, 450);
+      };
+      root.querySelector('.ptp-gira').addEventListener('pointerdown', e => { e.preventDefault(); gira(); });
+    } else if (view === 'mg-pesca') {
+      // 🎣 abbocca!
+      root.innerHTML = `<div class="ptp ptp-pesca"><p class="ptp-t">🎣 Lancio <span class="nl">1</span>/${d.lanci} · 🐟 <span class="np">0</span></p><div class="ptp-acqua"><span class="gall">🪝</span><b class="avviso"></b></div><button class="btn big cielo ptp-tira">🎣 TIRA!</button></div>`;
+      let lancio = 1, pesci = 0, ms = 0, stato = 'aspetta', tAbb = 0, timers = [];
+      const acq = root.querySelector('.ptp-acqua'), avv = root.querySelector('.avviso');
+      const t = (f, ms2) => { const x = setTimeout(f, ms2); timers.push(x); };
+      pulizia.push(() => timers.forEach(clearTimeout));
+      const fine = () => { api.send({ a: 'pesca', pesci, ms, fine: true }); stato = 'fine'; root.querySelector('.ptp-t').textContent = `✅ ${pesci} ${pesci === 1 ? 'pesce' : 'pesci'}! Aspetta gli altri`; root.querySelector('.ptp-tira').disabled = true; };
+      const prossimo = () => {
+        if (lancio > d.lanci) return fine();
+        root.querySelector('.nl').textContent = lancio; acq.className = 'ptp-acqua'; avv.textContent = ''; stato = 'aspetta';
+        const attesa = 1800 + Math.random() * 3500;
+        const finte = Math.floor(Math.random() * 3);
+        for (let i = 0; i < finte; i++) t(() => { if (stato !== 'aspetta') return; acq.classList.add('finta'); api.vibrate(25); t(() => acq.classList.remove('finta'), 250); }, Math.random() * (attesa - 400));
+        t(() => { if (stato !== 'aspetta') return; stato = 'abbocca'; tAbb = performance.now(); acq.className = 'ptp-acqua abbocca'; avv.textContent = '❗'; api.vibrate([200]);
+          t(() => { if (stato === 'abbocca') { stato = 'perso'; acq.className = 'ptp-acqua perso'; avv.textContent = '💨 scappato'; lancio++; api.send({ a: 'pesca', pesci, ms }); t(prossimo, 1200); } }, 900); }, attesa);
+      };
+      const tira = () => {
+        if (stato === 'aspetta') { stato = 'presto'; acq.className = 'ptp-acqua perso'; avv.textContent = '😱 troppo presto!'; lancio++; timers.forEach(clearTimeout); api.send({ a: 'pesca', pesci, ms }); t(prossimo, 1300); }
+        else if (stato === 'abbocca') { stato = 'preso'; const r = Math.round(performance.now() - tAbb); pesci++; ms += r; acq.className = 'ptp-acqua preso'; avv.textContent = `🐟 ${r} ms`; root.querySelector('.np').textContent = pesci; api.vibrate([40, 30, 40]); lancio++; api.send({ a: 'pesca', pesci, ms }); t(prossimo, 1300); }
+      };
+      root.querySelector('.ptp-tira').addEventListener('pointerdown', e => { e.preventDefault(); tira(); });
+      if (T.movOk) ascoltaScosse(() => tira(), 20);
+      prossimo();
+    } else if (view === 'mg-fermo') {
+      // 🧘 dito giù e niente movimento
+      root.innerHTML = `<div class="ptp ptp-fermo"><p class="ptp-t">🧘 Tieni premuto e non muoverti</p><button class="ptp-zen"><span>🧘</span><b>TIENI PREMUTO</b></button><div class="ptp-tremo"><i></i></div><p class="ptp-esito"></p></div>`;
+      const zen = root.querySelector('.ptp-zen'), bar = root.querySelector('.ptp-tremo i'), es = root.querySelector('.ptp-esito');
+      let premuto = false, iniziato = 0, tremo = 0, prima = null, fine = false;
+      const mot = e => { const a = e.accelerationIncludingGravity; if (!a || !premuto) return; if (prima) tremo += (Math.abs(a.x - prima.x) + Math.abs(a.y - prima.y) + Math.abs(a.z - prima.z)) * .6; prima = { x: a.x, y: a.y, z: a.z }; };
+      addEventListener('devicemotion', mot); pulizia.push(() => removeEventListener('devicemotion', mot));
+      zen.addEventListener('pointerdown', e => { e.preventDefault(); if (fine) return; premuto = true; if (!iniziato) iniziato = performance.now(); zen.classList.add('giu'); });
+      const su = () => { if (premuto && !fine) { tremo += 25; api.vibrate(80); es.textContent = '😬 Hai alzato il dito! +25'; } premuto = false; zen.classList.remove('giu'); };
+      zen.addEventListener('pointerup', su); zen.addEventListener('pointerleave', su); zen.addEventListener('pointercancel', su);
+      const iv = setInterval(() => {
+        if (!iniziato || fine) return;
+        const s2 = (performance.now() - iniziato) / 1000;
+        bar.style.width = Math.min(100, tremo) + '%';
+        zen.querySelector('b').textContent = s2 < d.sec ? `${Math.ceil(d.sec - s2)}…` : 'FATTO!';
+        api.send({ a: 'fermo', v: Math.round(tremo) });
+        if (s2 >= d.sec) { fine = true; api.send({ a: 'fermo', v: Math.round(tremo), fine: true }); es.textContent = `✅ Tremarella: ${Math.round(tremo)}`; api.vibrate(60); }
+      }, 300);
+      pulizia.push(() => clearInterval(iv));
+    } else if (view === 'mg-conta') {
+      let val = '';
+      root.innerHTML = `<div class="ptp ptp-num"><p class="ptp-t">Quanti ${d.e} erano?</p><div class="ptp-disp">?</div>
+        <div class="ptp-tast">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map(k => `<button data-k="${k}" class="${k === '✓' ? 'ok' : ''}">${k}</button>`).join('')}</div></div>`;
+      const disp = root.querySelector('.ptp-disp');
+      root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+        const k = b.dataset.k; api.vibrate(10);
+        if (k === '⌫') val = val.slice(0, -1); else if (k === '✓') { if (!val) return; api.send({ a: 'conta', n: Number(val) }); root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-big">${d.e}</div><h1>Hai detto ${val}</h1><p>Vediamo…</p></div>`; return; }
+        else if (val.length < 2) val += k;
+        disp.textContent = val || '?';
+      });
+    } else if (view === 'mg-colori') {
+      // 🎨 parola colorata (effetto Stroop)
+      const C = [['ROSSO', '#FF4D5A'], ['VERDE', '#2DBE6C'], ['BLU', '#3E7BF7'], ['GIALLO', '#F5B800']];
+      let ok = 0, ko = 0, giusto = 0, fine = false;
+      root.innerHTML = `<div class="ptp ptp-stroop"><p class="ptp-t">✅ <span class="ok">0</span> · ❌ <span class="ko">0</span> · <span class="tm">${d.sec}</span> s</p><div class="ptp-parola"></div>
+        <div class="ptp-bott">${C.map(([n, c], i) => `<button data-i="${i}" style="--c:${c}">${n}</button>`).join('')}</div></div>`;
+      const par = root.querySelector('.ptp-parola');
+      const nuova = () => { const w = Math.floor(Math.random() * 4); giusto = Math.floor(Math.random() * 4); if (giusto === w && Math.random() < .75) giusto = (w + 1 + Math.floor(Math.random() * 3)) % 4; par.textContent = C[w][0]; par.style.color = C[giusto][1]; };
+      nuova();
+      const t0 = performance.now();
+      root.querySelectorAll('[data-i]').forEach(b => b.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (fine) return;
+        if (Number(b.dataset.i) === giusto) { ok++; api.vibrate(10); } else { ko++; api.vibrate([60]); par.classList.remove('no'); void par.offsetWidth; par.classList.add('no'); }
+        root.querySelector('.ok').textContent = ok; root.querySelector('.ko').textContent = ko;
+        api.send({ a: 'colori', ok, ko }); nuova();
+      }));
+      const iv = setInterval(() => { const r = Math.max(0, d.sec - (performance.now() - t0) / 1000); root.querySelector('.tm').textContent = Math.ceil(r); if (r <= 0 && !fine) { fine = true; clearInterval(iv); api.send({ a: 'colori', ok, ko, fine: true }); par.textContent = `${ok - ko} punti!`; par.style.color = 'var(--ink)'; } }, 200);
+      pulizia.push(() => clearInterval(iv));
+    } else if (view === 'mg-porte') {
+      root.innerHTML = `<div class="ptp ptp-porte"><p class="ptp-t">🚪 Giro ${d.giro}: scegli una porta</p><div class="ptp-tre">${[1, 2, 3].map(k => `<button data-k="${k}"><span>🚪</span><b>${k}</b></button>`).join('')}</div><p>Dietro una c'è il 🐊…</p></div>`;
+      root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'porta', d: Number(b.dataset.k) }); });
+    } else if (view === 'mg-numero') {
+      root.innerHTML = `<div class="ptp ptp-numero"><p class="ptp-t">🎰 Giro ${d.giro}/3</p><h1>Il numero più alto<br>che nessun altro sceglie!</h1><div class="ptp-dieci">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
+      root.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-n]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'num', n: Number(b.dataset.n) }); });
+    } else if (view === 'mg-simon') {
+      const COL = ['#FF5A5F', '#3BC47E', '#3E8EF7', '#FFC83D'];
+      let i = 0, fine = false; const t0 = performance.now(); T.seq = d.seq;
+      root.innerHTML = `<div class="ptp ptp-simon"><p class="ptp-t">🧠 Rifai la sequenza: <span class="k">0</span>/${d.n}</p><div class="ptp-quattro">${COL.map((c, k) => `<button data-k="${k}" style="--c:${c}"></button>`).join('')}</div></div>`;
+      root.querySelectorAll('[data-k]').forEach(b => b.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (fine) return;
+        const k = Number(b.dataset.k); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); api.vibrate(15);
+        if (k !== d.seq[i]) { fine = true; api.vibrate([200]); root.querySelector('.ptp-t').textContent = '❌ Sbagliato!'; api.send({ a: 'simon', ok: false }); return; }
+        i++; root.querySelector('.k').textContent = i;
+        if (i >= d.n) { fine = true; root.querySelector('.ptp-t').textContent = '✅ Giusto!'; api.send({ a: 'simon', ok: true, ms: Math.round(performance.now() - t0) }); }
+      }));
     } else if (view === 'mg-fine') {
       root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-big">${['🥇', '🥈', '🥉'][d.pos - 1] || '🙂'}</div><h1>${d.pos}° posto</h1><p>${esc(d.testo)}</p>${d.bonus ? `<p class="ptp-bonus">+${d.bonus} passi bonus per il dado!</p>` : ''}</div>`;
     }

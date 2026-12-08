@@ -130,3 +130,88 @@ body.pt-on #timer { display: none !important; }
 .ptp-cr.nascosto { opacity: .35; }
 .ptp-cr.top { color: #1F9E6A; }
 .ptp-crono .ptp-stop { width: 100%; font-size: 2em; padding: 1em; }
+
+/* ============ minigiochi nuovi: TV ============ */
+.pt-chi .pt-p.ok { background: color-mix(in srgb, var(--menta) 28%, transparent); }
+.pt-chi .pt-p.doppio b { color: #FF8F9B; text-decoration: line-through; }
+.pt-lago { font-size: 120px; line-height: 1; animation: wiggle 3s ease-in-out infinite; }
+.pt-conta-area { position: relative; flex: 1; width: 1400px; }
+.pt-conta-area span { position: absolute; font-size: 64px; opacity: 0; animation: pt-appare 1.6s ease-in-out both; }
+@keyframes pt-appare { 0% { opacity: 0; transform: scale(.2); } 20%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.6) translateY(-30px); } }
+.pt-giusto { color: var(--giallo); }
+.pt-stroop { display: flex; gap: 40px; font-family: var(--font-title); font-size: 70px; margin: 10px 0 20px; }
+.pt-porte { display: flex; gap: 40px; margin-top: 20px; }
+.pt-porta { width: 260px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pt-anta { width: 220px; height: 300px; border-radius: 110px 110px 16px 16px; background: linear-gradient(#B87A4B, #8A5530); box-shadow: inset 0 0 0 10px #6E4122, 0 10px 0 rgba(0,0,0,.3); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 90px; transition: all .4s; }
+.pt-anta b { font-family: var(--font-title); font-size: 46px; color: #FFF6E8; }
+.pt-porta.trappola .pt-anta { background: #2F8F4E; animation: pop-in .4s both; font-size: 140px; }
+.pt-porta.salva .pt-anta { background: #FFD25C; font-size: 110px; }
+.pt-dietro { min-height: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.pt-fuori { display: flex; gap: 6px; opacity: .45; filter: grayscale(1); }
+.pt-fune { display: flex; align-items: center; gap: 20px; width: 1450px; margin-top: 30px; }
+.pt-squadra { display: flex; gap: 4px; flex-wrap: wrap; width: 230px; justify-content: center; }
+.pt-squadra.s0 { filter: drop-shadow(0 0 12px #FF5A5F); }
+.pt-squadra.s1 { filter: drop-shadow(0 0 12px #3E8EF7); }
+.pt-corda { position: relative; flex: 1; height: 26px; border-radius: 13px; background: repeating-linear-gradient(60deg, #C9A16B 0 12px, #A57F4D 12px 24px); box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+.pt-corda .segno { position: absolute; left: 50%; top: -30px; bottom: -30px; width: 4px; margin-left: -2px; background: rgba(255,255,255,.5); border-radius: 2px; }
+.pt-corda .nodo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: 56px; transition: left .15s linear; }
+.pt-sq { font-size: 22px; font-weight: 800; opacity: .85; margin: 30px 0 0; }
+.pt-simon { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 14px 0; }
+.pt-simon i { width: 170px; height: 170px; border-radius: 36px; background: var(--c); opacity: .25; transition: opacity .1s, transform .1s; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+.pt-simon i.on { opacity: 1; transform: scale(1.08); box-shadow: 0 0 40px var(--c); }
+
+/* ============ minigiochi nuovi: telefono ============ */
+.ptp-tap.scuoti.rossa .ptp-pad { background: linear-gradient(160deg, #FF8F9B, #FF5A5F); box-shadow: 0 10px 0 #B8323A; }
+.ptp-tap.scuoti.blu .ptp-pad { background: linear-gradient(160deg, #7FB5FF, #3E8EF7); box-shadow: 0 10px 0 #2459B8; }
+.ptp-buca { justify-content: flex-start; }
+.ptp-arena { position: relative; flex: 1; width: 100%; border-radius: 30px; background: radial-gradient(circle at 50% 40%, #8FE3A8, #4CB872); box-shadow: inset 0 0 0 8px #3A8F58, 0 8px 0 #2E7046; overflow: hidden; touch-action: none; }
+.ptp-arena .palla { position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #E8E8E8 40%, #A9A9A9); box-shadow: 0 6px 8px rgba(0,0,0,.35); z-index: 2; }
+.ptp-arena .buca { position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, #1A2B1F 55%, #2E5B3B); box-shadow: inset 0 6px 10px rgba(0,0,0,.6); }
+.ptp-arena .buca::after { content: '🚩'; position: absolute; left: 34px; top: -34px; font-size: 34px; }
+.ptp-fritt { gap: 16px; }
+.ptp-padella span { display: inline-block; font-size: 120px; }
+.ptp-padella span.vola { animation: pt-vola .6s ease-out; }
+@keyframes pt-vola { 40% { transform: translateY(-90px) rotate(200deg); } 100% { transform: none; } }
+.ptp-barra { position: relative; width: 100%; height: 46px; border-radius: 23px; background: linear-gradient(90deg, #FF8F9B, #FFD25C 35%, #FFD25C 65%, #FF8F9B); box-shadow: inset 0 0 0 4px rgba(0,0,0,.08); }
+.ptp-barra .verde { position: absolute; left: 42%; width: 16%; top: 0; bottom: 0; background: #2DBE6C; border-radius: 6px; }
+.ptp-barra .ago { position: absolute; top: -10px; bottom: -10px; width: 8px; margin-left: -4px; background: #2A1840; border-radius: 4px; }
+.ptp-esito { font-weight: 900; color: var(--ink) !important; min-height: 1.4em; }
+.ptp-gira { width: 100%; font-size: 1.8em; }
+.ptp-acqua { position: relative; width: 100%; flex: 1; max-height: 340px; border-radius: 30px; background: linear-gradient(#7FD3E8, #3E8EF7); display: grid; place-items: center; box-shadow: inset 0 -20px 40px rgba(0,0,0,.15); transition: background .2s; }
+.ptp-acqua .gall { font-size: 80px; transition: transform .2s; }
+.ptp-acqua .avviso { position: absolute; top: 20px; font-family: var(--font-title); font-size: 2.2em; color: #fff; }
+.ptp-acqua.finta .gall { transform: translateY(14px) rotate(-10deg); }
+.ptp-acqua.abbocca { background: linear-gradient(#FFD25C, #FF7A6B); }
+.ptp-acqua.abbocca .gall { animation: wiggle .2s infinite; }
+.ptp-acqua.abbocca .avviso { font-size: 6em; top: 0; }
+.ptp-acqua.preso { background: linear-gradient(#8FE3A8, #2DBE6C); }
+.ptp-acqua.perso { background: linear-gradient(#C9BFD6, #8B7FA0); }
+.ptp-tira { width: 100%; font-size: 1.8em; }
+.ptp-zen { flex: 1; max-height: 380px; width: 100%; border: 0; border-radius: 40px; background: linear-gradient(160deg, #C9B5FF, #9C7BF0); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 10px 0 #6E4FC2; touch-action: none; font-family: var(--font); }
+.ptp-zen span { font-size: 110px; }
+.ptp-zen b { font-family: var(--font-title); font-size: 2.2em; }
+.ptp-zen.giu { transform: translateY(8px); box-shadow: 0 2px 0 #6E4FC2; }
+.ptp-tremo { width: 100%; height: 18px; border-radius: 9px; background: #EADBC6; overflow: hidden; }
+.ptp-tremo i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2DBE6C, #FFD25C, #FF5A5F); transition: width .3s; }
+.ptp-disp { width: 100%; padding: 12px; border-radius: 22px; background: #fff; font-family: var(--font-title); font-size: 4em; box-shadow: 0 6px 0 #EADBC6; }
+.ptp-tast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.ptp-tast button, .ptp-dieci button { border: 0; padding: 16px 0; border-radius: 18px; background: #fff; box-shadow: 0 5px 0 #EADBC6; font: 900 1.7em var(--font-title); color: var(--ink); }
+.ptp-tast button.ok { background: #5ED6A8; box-shadow: 0 5px 0 #2E9C73; }
+.ptp-tast button:active, .ptp-dieci button:active { transform: translateY(4px); box-shadow: none; }
+.ptp-parola { font-family: var(--font-title); font-size: 3.6em; min-height: 1.3em; text-shadow: 0 3px 0 rgba(0,0,0,.08); }
+.ptp-parola.no { animation: shake .3s; }
+.ptp-bott { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.ptp-bott button { border: 0; padding: 26px 0; border-radius: 22px; background: var(--c); color: #fff; font: 900 1.3em var(--font-title); box-shadow: 0 6px 0 rgba(0,0,0,.2); touch-action: manipulation; }
+.ptp-bott button:active { transform: translateY(5px); box-shadow: none; }
+.ptp-tre { display: flex; gap: 10px; width: 100%; }
+.ptp-tre button { flex: 1; border: 0; padding: 20px 0 14px; border-radius: 80px 80px 16px 16px; background: linear-gradient(#B87A4B, #8A5530); box-shadow: inset 0 0 0 6px #6E4122, 0 6px 0 rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; color: #FFF6E8; }
+.ptp-tre button span { font-size: 54px; }
+.ptp-tre button b { font: 900 1.8em var(--font-title); }
+.ptp-tre button.sel { outline: 5px solid var(--giallo); transform: scale(1.05); }
+.ptp-tre button:disabled:not(.sel), .ptp-dieci button:disabled:not(.sel) { opacity: .35; }
+.ptp-dieci { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+.ptp-dieci button.sel { background: var(--giallo); }
+.ptp-quattro { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; flex: 1; max-height: 420px; }
+.ptp-quattro button { border: 0; border-radius: 30px; background: var(--c); opacity: .8; box-shadow: 0 8px 0 rgba(0,0,0,.2); touch-action: manipulation; }
+.ptp-quattro button.on { animation: pt-lampo .25s; }
+@keyframes pt-lampo { 50% { opacity: 1; transform: scale(.94); filter: brightness(1.3); } }

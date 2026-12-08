@@ -125,7 +125,12 @@ Tabellone stile Wii Party: le pedine sono i vostri personaggi. Ogni giro:
 2. **tutti tirano il dado** scuotendo il telefono (o toccando il dado);
 3. le pedine avanzano; caselle speciali: 🚀 +3, 🐌 −3, 🎲 tira ancora, 🌀 scambio di posto con qualcuno.
 Vince chi arriva per primo al 🏆. Percorso corto (30), medio (40) o lungo (55).
-**Minigiochi**: 🎈 Gonfia il palloncino (tocca a raffica), ⚡ Riflessi (tocca al verde), 🏃 Corsa scatenata (scuoti il telefono), ⏱️ Ferma a 7 secondi, 💣 Patata bollente. Su iPhone, la prima volta, il telefono chiede il permesso per il movimento.
+**Minigiochi** (15, scegli dall'iPad quali usare):
+- 🎈 Gonfia il palloncino (tocca a raffica), ⚡ Riflessi (tocca al verde), 🏃 Corsa scatenata (scuoti il telefono), ⏱️ Ferma a 7 secondi, 💣 Patata bollente;
+- 🎯 Pallina in buca (inclina il telefono o trascina), 🍳 Gira la frittata (tocca quando l'ago è nel verde), 🎣 Pesca (tira appena abbocca), 🧘 Shhh… immobili (tieni premuto senza muoverti);
+- 🔢 Conta veloce (quanti 🍕 sulla TV?), 🎨 Tocca il COLORE non la parola, 🚪 Le tre porte (dietro una c'è il 🐊), 🎰 Numero unico più alto, 🪢 Tiro alla fune (a squadre), 🧠 Rifai la sequenza.
+
+Su iPhone, la prima volta, il telefono chiede il permesso per il movimento.
 
 ## Che Meme? 🖼️
 Sulla TV esce un'immagine, sul telefono hai 7 didascalie: manda quella che ci sta meglio.
