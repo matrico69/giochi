@@ -105,6 +105,25 @@ def main():
     def ordine(f):
         pg, _, sk = os.path.splitext(f)[0].lower().partition('__')
         return (pg, sk.strip() not in ('', 'base'), sk)
+    # stesso personaggio+skin caricato due volte (es. chiara__base.png e chiara__base.PNG):
+    # vince il file caricato per ultimo su GitHub (o il più recente sul disco)
+    import subprocess
+    def quando(f):
+        try:
+            t = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', os.path.join(SRC, f)], capture_output=True, text=True).stdout.strip()
+            if t: return (int(t), os.path.getmtime(os.path.join(SRC, f)))
+        except Exception: pass
+        return (0, os.path.getmtime(os.path.join(SRC, f)))
+    chiave = lambda f: re.sub(r'[^a-z0-9_-]', '', os.path.splitext(f)[0].lower())
+    scelti = {}
+    for f in files:
+        k = chiave(f)
+        if k in scelti:
+            vecchio, nuovo = sorted([scelti[k], f], key=quando)
+            print(f'⚠️  doppione per {k}: uso {nuovo}, ignoro {vecchio}')
+            scelti[k] = nuovo
+        else: scelti[k] = f
+    files = list(scelti.values())
     files.sort(key=ordine)
     # via le cartelle dei personaggi che non hanno più l'originale
     import shutil

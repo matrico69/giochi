@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # serve la storia per capire quale file è stato caricato per ultimo
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
