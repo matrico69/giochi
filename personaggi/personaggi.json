@@ -24,7 +24,7 @@
      "img": "personaggi/giulia/bigbabol.webp",
      "faccia": [
       506,
-      290,
+      300,
       245
      ],
      "speciale": "bolla"
@@ -90,6 +90,11 @@
     "pilota": {
      "nome": "Pilota",
      "img": "personaggi/marco/pilota.webp",
+     "faccia": [
+      506,
+      280,
+      240
+     ],
      "speciale": "vroom"
     },
     "tonystark": {
