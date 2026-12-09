@@ -624,7 +624,7 @@
   "skin": "Che Scempio",
   "speciale": "scempio",
   "faccia": [
-   502,
+   518,
    280,
    245
   ]
@@ -771,7 +771,7 @@
   },
   "faccia": [
    506,
-   275,
+   290,
    245
   ]
  },
@@ -810,7 +810,7 @@
   },
   "faccia": [
    506,
-   275,
+   290,
    245
   ]
  },
@@ -873,7 +873,7 @@
    "emoji": "👔"
   },
   "faccia": [
-   524,
+   528,
    275,
    245
   ]
@@ -919,7 +919,12 @@
    "base": "ninja",
    "nome": "Ragnatela!",
    "emoji": "🕸️"
-  }
+  },
+  "faccia": [
+   506,
+   340,
+   245
+  ]
  },
  "fuma__unocasino": {
   "skin": "Uno casino",
@@ -927,21 +932,36 @@
    "base": "bordello",
    "nome": "Uno casino!",
    "emoji": "🤪"
-  }
+  },
+  "faccia": [
+   506,
+   275,
+   245
+  ]
  },
  "gaia__ginnasta": {
   "speciale": {
    "base": "ballo",
    "nome": "Volteggio",
    "emoji": "🤸‍♀️"
-  }
+  },
+  "faccia": [
+   500,
+   280,
+   245
+  ]
  },
  "ottini__ludopatico": {
   "speciale": {
    "base": "soldi",
    "nome": "Gratta e vinci",
    "emoji": "🎰"
-  }
+  },
+  "faccia": [
+   542,
+   275,
+   245
+  ]
  },
  "ottini__salisbury": {
   "skin": "Salisbury",
@@ -949,6 +969,11 @@
    "base": "ace",
    "nome": "Ace!",
    "emoji": "🎾"
-  }
+  },
+  "faccia": [
+   550,
+   275,
+   245
+  ]
  }
 }
