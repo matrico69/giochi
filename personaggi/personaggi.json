@@ -279,7 +279,7 @@
      "img": "personaggi/franci/base.webp",
      "faccia": [
       506,
-      275,
+      290,
       245
      ],
      "speciale": {
@@ -321,7 +321,7 @@
      "img": "personaggi/franci/spidey.webp",
      "faccia": [
       506,
-      275,
+      290,
       245
      ],
      "speciale": {
@@ -365,6 +365,11 @@
     "spiderman": {
      "nome": "Spider-Man",
      "img": "personaggi/fuma/spiderman.webp",
+     "faccia": [
+      506,
+      340,
+      245
+     ],
      "speciale": {
       "base": "ninja",
       "nome": "Ragnatela!",
@@ -374,6 +379,11 @@
     "unocasino": {
      "nome": "Uno casino",
      "img": "personaggi/fuma/unocasino.webp",
+     "faccia": [
+      506,
+      275,
+      245
+     ],
      "speciale": {
       "base": "bordello",
       "nome": "Uno casino!",
@@ -399,7 +409,7 @@
      "nome": "Che Scempio",
      "img": "personaggi/gaia/chescempio.webp",
      "faccia": [
-      502,
+      518,
       280,
       245
      ],
@@ -418,6 +428,11 @@
     "ginnasta": {
      "nome": "Ginnasta",
      "img": "personaggi/gaia/ginnasta.webp",
+     "faccia": [
+      500,
+      280,
+      245
+     ],
      "speciale": {
       "base": "ballo",
       "nome": "Volteggio",
@@ -751,6 +766,11 @@
     "ludopatico": {
      "nome": "Ludopatico",
      "img": "personaggi/ottini/ludopatico.webp",
+     "faccia": [
+      542,
+      275,
+      245
+     ],
      "speciale": {
       "base": "soldi",
       "nome": "Gratta e vinci",
@@ -761,7 +781,7 @@
      "nome": "Mario Roggiero",
      "img": "personaggi/ottini/marioroggiero.webp",
      "faccia": [
-      524,
+      528,
       275,
       245
      ],
@@ -774,6 +794,11 @@
     "salisbury": {
      "nome": "Salisbury",
      "img": "personaggi/ottini/salisbury.webp",
+     "faccia": [
+      550,
+      275,
+      245
+     ],
      "speciale": {
       "base": "ace",
       "nome": "Ace!",
