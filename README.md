@@ -12,14 +12,14 @@ Niente app da installare, niente account: si entra scansionando un QR.
 Tutto da **studio.html**, scheda 🔊 Suoni. Su ogni suono (emote, emote speciali, fusioni, suoni dei giochi):
 - **✂️ Da un tuo video o audio**: scegli un file (anche un video dal rullino del telefono), ascolta, premi **✂️ Inizia da qui** nel punto giusto, sistema la fine con le maniglie gialle, **✓**.
 - **🎙️ Registra** col microfono e taglia allo stesso modo.
-- **📺 Da YouTube**: incolla il link, premi **✂️ Inizia da qui** mentre il video va, scegli la durata, **🤖 Crea suono**. Il robot su GitHub lo scarica e in 1-2 minuti è pronto (lo Studio te lo dice e lo suona).
-  Piano B se il robot non ce la fa: **📼 Prendi da qui** (Chrome/Edge sul computer) cattura l'audio della pagina mentre suona il pezzo.
+- **📺 Da YouTube** (Chrome o Edge sul computer): incolla il link, porta il video un po' prima del punto giusto, premi **📼 Registra** (la prima volta Chrome chiede cosa condividere: **questa scheda** + **"Condividi anche l'audio"**). Il video parte e lo Studio ne prende l'audio; premi **⏹️ Fine** dopo il pezzo e lo ritagli con la forma d'onda come i tuoi video.
+  In alternativa c'è **🤖 il robot** (nel riquadro sotto il video): scarica da solo da YouTube, ma di solito serve dargli i cookie del tuo account (vedi sotto).
 
 Ogni suono diventa un **mp3 leggero** (~50 KB, max 6 s) col **volume uniformato** e senza silenzio iniziale, e lo Studio lo **salva su GitHub da solo**: vale per tutti i dispositivi. Il gioco usa solo questi file: niente YouTube durante la serata.
 
 **Una volta sola: collegare GitHub** (nello Studio c'è la guida passo passo): crea una chiave su GitHub → *Only select repositories* → `giochi` → *Contents: Read and write* → incollala nello Studio. Resta salvata in quel browser.
 
-**Solo se YouTube blocca il robot** (lo Studio scrive "YouTube ha bloccato il robot"):
+**Solo se vuoi usare il robot** e YouTube lo blocca (lo Studio scrive "YouTube ha bloccato il robot"):
 1. Installa nel browser l'estensione **Get cookies.txt LOCALLY**, vai su youtube.com con il tuo account, premi l'estensione → **Export** (formato Netscape).
 2. Su GitHub: **Settings → Secrets and variables → Actions → New repository secret**, nome `YT_COOKIES`, incolla tutto il contenuto del file, **Add secret**.
 3. Rifai 🤖 Crea suono. Ogni tanto (qualche mese) i cookie scadono: si rifà l'export.

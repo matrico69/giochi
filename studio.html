@@ -228,6 +228,7 @@ async function usa(k, { blob, nome }) {
 async function daYouTube(k) {
   const r = await apriYouTube({ max: 6, robot: ghOk });
   if (!r) return;
+  if (r.registrato) { const t = await apriTaglia(r.registrato, { max: 6 }); if (t) usa(k, t); return; }
   if (r.blob) return usa(k, r);
   const rid = `${Date.now()}-${fileDaChiave(k)}`;
   try {

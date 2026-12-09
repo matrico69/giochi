@@ -7,8 +7,8 @@
 //      usa il video come lettore e registra il pezzo scelto in tempo reale.
 //  apriYouTube({max}) → Promise<{id, da, a} | {blob, nome} | null>
 //    · link → player YouTube SOLO nello studio → inizio + durata →
-//      {id, da, a} per il robot su GitHub (yt-dlp), oppure piano B
-//      "📼 Prendi da qui" (Chrome: cattura l'audio della scheda) → {blob}.
+//      "📼 Registra" (Chrome/Edge: cattura l'audio della scheda finché premi Fine)
+//      → {registrato: File} da passare ad apriTaglia; oppure {id, da, a} per il robot.
 //  Ogni pezzo esce "pronto": mono, silenzio iniziale tolto, volume
 //  uniformato, dissolvenze ai bordi (WAV; il robot lo fa diventare mp3).
 // ============================================================
@@ -258,13 +258,13 @@ export function caricaYT() {
 export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
   return new Promise(fine => {
     const f = finestra(`<h2>📺 Suono da YouTube</h2>
-      <p class="tg-sub">Incolla il link del video (va bene anche uno Short). Fai partire il video, premi <b>✂️ Inizia da qui</b> nel punto giusto e scegli quanto dura (max ${max} s). Poi <b>🤖 Crea suono</b>: il robot su GitHub lo scarica, lo taglia e lo mette nel gioco.</p>
+      <p class="tg-sub">Incolla il link (va bene anche uno Short). Porta il video un po' prima del punto che ti serve, premi <b>📼 Registra</b>: il video parte e lo studio ne prende l'audio. Premi <b>⏹️ Fine</b> quando hai passato il pezzo e lo ritagli con precisione.</p>
       <div class="tg-riga"><input type="text" placeholder="https://youtu.be/…" value="${vecchio ? 'https://youtu.be/' + vecchio.id + '?t=' + Math.floor(vecchio.da) : ''}"><button data-a="carica">Apri</button></div>
       <div class="tg-corpo"></div>
       <div class="tg-riga"><button class="no" data-a="annulla">Annulla</button></div>`);
     const tg = f.querySelector('.tg'), inp = tg.querySelector('input');
-    let player = null, id = null, da = 0, lung = Math.min(2, max), stop = 0, iv = 0;
-    const chiudi = x => { clearTimeout(stop); clearInterval(iv); try { player?.destroy(); } catch (e) {} f.remove(); fine(x); };
+    let player = null, id = null, da = 0, lung = Math.min(2, max), stop = 0, iv = 0, flusso = null, reg = null, regIv = 0;
+    const chiudi = x => { clearTimeout(stop); clearInterval(iv); clearInterval(regIv); try { reg?.state === 'recording' && reg.stop(); } catch (e) {} flusso?.getTracks().forEach(t => t.stop()); try { player?.destroy(); } catch (e) {} f.remove(); fine(x); };
     tg.querySelector('[data-a="annulla"]').onclick = () => chiudi(null);
     const apri = async () => {
       const x = idYouTube(inp.value);
@@ -272,12 +272,14 @@ export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
       inp.style.borderColor = ''; id = x.id; da = vecchio && vecchio.id === id ? vecchio.da : x.t; if (vecchio && vecchio.id === id) lung = Math.min(max, vecchio.a - vecchio.da);
       const corpo = tg.querySelector('.tg-corpo');
       corpo.innerHTML = `<div class="tg-yt"><div id="tg-ytp"></div></div>
+        ${navigator.mediaDevices?.getDisplayMedia ? `<div class="tg-riga"><button class="taglia" data-a="reg" style="font-size:18px;padding:12px 20px">📼 Registra</button><span class="tg-info tg-regstato">La prima volta Chrome chiede cosa condividere: scegli <b>questa scheda</b> e lascia acceso <b>"Condividi anche l'audio"</b>.</span></div>`
+          : `<p class="tg-sub" style="margin-top:10px">⚠️ Questo browser non sa registrare l'audio della pagina: usa <b>Chrome</b> (o Edge) sul computer.</p>`}
+        <details class="tg-robot" style="margin-top:12px"><summary class="tg-info" style="cursor:pointer">🤖 Oppure col robot su GitHub (serve configurare i cookie di YouTube)</summary>
         <div class="tg-riga"><button class="taglia" data-a="qui">✂️ Inizia da qui</button><button data-a="m5">−0,5</button><button data-a="m1">−0,1</button><button data-a="p1">+0,1</button><button data-a="p5">+0,5</button><span class="tg-info ini"></span></div>
         <div class="tg-riga"><span class="tg-info">Durata</span><input type="range" min="0.3" max="${max}" step="0.1" value="${lung}"><span class="tg-info lung"></span></div>
         <div class="tg-riga"><button data-a="pezzo">🔊 Ascolta il pezzo</button>
-          ${navigator.mediaDevices?.getDisplayMedia ? '<button data-a="prendi" title="Piano B: cattura l\'audio di questa scheda mentre suona il pezzo">📼 Prendi da qui</button>' : ''}
           <button class="ok" data-a="ok" ${robot ? '' : 'disabled title="Collega prima GitHub (in alto nello Studio)"'}>🤖 Crea suono</button></div>
-        <p class="tg-sub tg-nota" style="margin-top:8px">${robot ? '' : '🔑 Per il robot serve collegare GitHub (in alto nello Studio). Intanto puoi usare 📼 Prendi da qui.'}</p>`;
+        ${robot ? '' : '<p class="tg-sub" style="margin-top:8px">🔑 Per il robot serve collegare GitHub (in alto nello Studio).</p>'}</details>`;
       const info = () => { corpo.querySelector('.ini').innerHTML = `inizio <b>${t2(da)}</b>`; corpo.querySelector('.lung').innerHTML = `<b>${lung.toFixed(1)} s</b>`; };
       const pezzo = () => { if (!player?.seekTo) return; clearInterval(iv); player.seekTo(da, true); player.playVideo(); iv = setInterval(() => { if (player.getCurrentTime() >= da + lung) { player.pauseVideo(); clearInterval(iv); } }, 40); };
       info();
@@ -290,29 +292,30 @@ export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
       r.oninput = () => { lung = Number(r.value); info(); }; r.onchange = pezzo;
       corpo.querySelector('[data-a="pezzo"]').onclick = pezzo;
       corpo.querySelector('[data-a="ok"]').onclick = () => chiudi({ id, da: Math.round(da * 10) / 10, a: Math.round((da + lung) * 10) / 10 });
-      // piano B: cattura l'audio di questa scheda mentre il player suona il pezzo (Chrome/Edge sul computer)
-      const pb = corpo.querySelector('[data-a="prendi"]');
-      if (pb) pb.onclick = async () => {
-        if (!player?.seekTo) return;
-        let st;
-        try { st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); }
-        catch (e) { return alert('Serve il permesso: scegli "Questa scheda" e lascia acceso "Condividi anche l\'audio".'); }
-        const tracce = st.getAudioTracks();
-        if (!tracce.length) { st.getTracks().forEach(t => t.stop()); return alert('Manca l\'audio: nella finestra di condivisione accendi "Condividi anche l\'audio della scheda".'); }
-        pb.disabled = true; pb.textContent = '⏺️ Prendo il pezzo…';
-        try {
-          const rec = new MediaRecorder(new MediaStream(tracce)), pezzi = [];
-          rec.ondataavailable = e => e.data.size && pezzi.push(e.data);
-          const fatto = new Promise(ok => rec.onstop = ok);
-          player.pauseVideo(); player.seekTo(da, true);
-          await new Promise(ok => setTimeout(ok, 400));
-          rec.start(); player.playVideo();
-          await new Promise(ok => setTimeout(ok, lung * 1000 + 700));
-          player.pauseVideo(); rec.stop(); await fatto;
-          st.getTracks().forEach(t => t.stop());
-          const blob = await pezzoDaBlob(new Blob(pezzi, { type: rec.mimeType || 'audio/webm' }), max);
-          chiudi({ blob, nome: `youtube-${id}.wav` });
-        } catch (e) { st.getTracks().forEach(t => t.stop()); pb.disabled = false; pb.textContent = '📼 Prendi da qui'; alert('Non sono riuscito a prendere l\'audio 😕'); }
+      // 📼 registra l'audio di questa scheda mentre il video suona (Chrome/Edge sul computer) → poi la taglierina
+      const rb = corpo.querySelector('[data-a="reg"]');
+      if (rb) rb.onclick = async () => {
+        if (reg) return reg.stop();
+        if (!flusso || !flusso.getAudioTracks().some(t => t.readyState === 'live')) {
+          try { flusso = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); }
+          catch (e) { return corpo.querySelector('.tg-regstato').innerHTML = '❌ Serve il permesso: scegli <b>questa scheda</b> e lascia acceso <b>"Condividi anche l\'audio"</b>.'; }
+          if (!flusso.getAudioTracks().length) { flusso.getTracks().forEach(t => t.stop()); flusso = null; return corpo.querySelector('.tg-regstato').innerHTML = '❌ Manca l\'audio: nella finestra di Chrome accendi <b>"Condividi anche l\'audio della scheda"</b>.'; }
+        }
+        const pezzi = [], t0 = Date.now();
+        reg = new MediaRecorder(new MediaStream(flusso.getAudioTracks()));
+        reg.ondataavailable = e => e.data.size && pezzi.push(e.data);
+        reg.onstop = async () => {
+          clearInterval(regIv); reg = null;
+          try { player?.pauseVideo(); } catch (e) {}
+          const blob = new Blob(pezzi, { type: pezzi[0]?.type || 'audio/webm' });
+          if (blob.size < 2000) { rb.textContent = '📼 Registra'; return corpo.querySelector('.tg-regstato').textContent = 'Non ho sentito niente: il video stava suonando? Riprova.'; }
+          chiudi({ registrato: new File([blob], `youtube-${id}${blob.type.includes('mp4') ? '.m4a' : '.webm'}`, { type: blob.type }) });
+        };
+        reg.start(250);
+        try { player?.playVideo(); } catch (e) {}
+        const agg = () => { const s = Math.floor((Date.now() - t0) / 1000); rb.textContent = `⏹️ Fine (${s} s)`; if (s >= 90) reg?.stop(); };
+        agg(); regIv = setInterval(agg, 250);
+        corpo.querySelector('.tg-regstato').innerHTML = '🔴 Sto registrando: lascia suonare il pezzo che ti serve, poi <b>⏹️ Fine</b> (massimo 90 s).';
       };
     };
     tg.querySelector('[data-a="carica"]').onclick = apri;
