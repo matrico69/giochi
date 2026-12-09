@@ -256,8 +256,13 @@
      }
     },
     "lemmeborrow20": {
-     "nome": "Lemmeborrow20",
-     "img": "personaggi/fabio/lemmeborrow20.webp"
+     "nome": "Lemme borrow 20$",
+     "img": "personaggi/fabio/lemmeborrow20.webp",
+     "speciale": {
+      "base": "soldi",
+      "nome": "Mi presti 20$?",
+      "emoji": "💸"
+     }
     },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
@@ -705,8 +710,13 @@
      "speciale": "bro"
     },
     "marinabeach": {
-     "nome": "Marinabeach",
-     "img": "personaggi/marco/marinabeach.webp"
+     "nome": "Marina Beach",
+     "img": "personaggi/marco/marinabeach.webp",
+     "speciale": {
+      "base": "disco",
+      "nome": "Serata al Marina",
+      "emoji": "🏖️"
+     }
     },
     "peperoncino": {
      "nome": "Peperoncino",
@@ -814,8 +824,13 @@
      }
     },
     "sbrr": {
-     "nome": "Sbrr",
-     "img": "personaggi/ottini/sbrr.webp"
+     "nome": "SB*RR*",
+     "img": "personaggi/ottini/sbrr.webp",
+     "speciale": {
+      "base": "bordello",
+      "nome": "Linguaccia",
+      "emoji": "😜"
+     }
     },
     "vannacci": {
      "nome": "Vannacci",

@@ -975,5 +975,29 @@
    275,
    245
   ]
+ },
+ "fabio__lemmeborrow20": {
+  "skin": "Lemme borrow 20$",
+  "speciale": {
+   "base": "soldi",
+   "nome": "Mi presti 20$?",
+   "emoji": "💸"
+  }
+ },
+ "marco__marinabeach": {
+  "skin": "Marina Beach",
+  "speciale": {
+   "base": "disco",
+   "nome": "Serata al Marina",
+   "emoji": "🏖️"
+  }
+ },
+ "ottini__sbrr": {
+  "skin": "SB*RR*",
+  "speciale": {
+   "base": "bordello",
+   "nome": "Linguaccia",
+   "emoji": "😜"
+  }
  }
 }
