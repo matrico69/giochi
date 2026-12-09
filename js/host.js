@@ -1196,7 +1196,9 @@ document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')
 setTema(localStorage.getItem('caciara-tema') || 'notte');
 restore();
 caricaSuoniCustom().catch(() => {});
-if (sessionStorage.getItem('caciara-dritto')) { sessionStorage.removeItem('caciara-dritto'); lobby(); } else titleScreen();
+// per il laboratorio (segnalazioni): com'è messa la TV adesso
+window.__statoCaciara = () => ({ schermata: S.screen, gioco: S.current?.meta?.nome || null, scelto: S.selected, overlay: S.overlay || null, pausa: !!S.paused, giocatori: playersList().map(p => p.name), capo: S.players.get(S.capo)?.name || null });
+if (sessionStorage.getItem('caciara-dritto') || new URLSearchParams(location.search).has('lab')) { sessionStorage.removeItem('caciara-dritto'); lobby(); } else titleScreen();
 renderTicket();
 renderPlayers();
 loadGames();

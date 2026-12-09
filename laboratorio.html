@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Caciara · 🧪 laboratorio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    html, body { height: 100%; }
+    body { margin: 0; overflow: hidden; color: #fff; font-family: var(--font); }
+    .hidden { display: none !important; }
+    /* ---------- lucchetto ---------- */
+    #chiuso { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; z-index: 2; }
+    #chiuso .card { max-width: 520px; padding: 28px; color: var(--ink); }
+    #chiuso h1 { margin: 0 0 8px; font-size: 32px; }
+    /* ---------- barra ---------- */
+    #lab { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; padding: 8px 10px 10px; z-index: 1; }
+    header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    header h1 { margin: 0 6px 0 0; font-size: 22px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); font-weight: 800; font-size: 14px; border: 0; color: #fff; cursor: pointer; font-family: var(--font); }
+    .chip.on { background: var(--menta); color: #0F4A35; }
+    .chip b { font-family: var(--font-title); font-size: 16px; }
+    .chip.num button { border: 0; background: rgba(255,255,255,.18); color: #fff; width: 24px; height: 24px; border-radius: 50%; font-weight: 900; cursor: pointer; }
+    .sp { flex: 1; }
+    .chip.bug { background: #FF6B6B; color: #fff; font-size: 16px; padding: 8px 16px; box-shadow: 0 4px 0 #C2414B; }
+    .chip.bug i { font-style: normal; background: #fff; color: #C2414B; border-radius: 999px; padding: 0 7px; font-size: 13px; min-width: 20px; text-align: center; }
+    .chip.bug i:empty { display: none; }
+    /* ---------- TV + iPad ---------- */
+    main { display: grid; grid-template-columns: 1fr auto; gap: 10px; min-height: 0; }
+    .tv { position: relative; min-height: 0; display: grid; place-items: center; }
+    .tv .box { position: relative; aspect-ratio: 16 / 9; width: 100%; max-height: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.4); background: #000; }
+    .tv iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .etichetta { position: absolute; top: 6px; left: 8px; z-index: 2; font-size: 12px; font-weight: 900; background: rgba(0,0,0,.45); padding: 2px 8px; border-radius: 999px; pointer-events: none; }
+    .gm { position: relative; width: var(--gw, 360px); height: calc(var(--gw, 360px) * 820 / 1180); align-self: start; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,.12); background: #000; }
+    .gm iframe { position: absolute; top: 0; left: 0; width: 1180px; height: 820px; border: 0; transform-origin: 0 0; transform: scale(calc(var(--gw, 360px) / 1180px)); }
+    .gm.grande { position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -50%); --gw: min(92vw, 1180px); z-index: 20; box-shadow: 0 0 0 4px #fff, 0 30px 80px rgba(0,0,0,.6); }
+    /* ---------- telefoni ---------- */
+    .telefoni { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 2px; }
+    .tel { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; }
+    .tel .testa { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; }
+    .tel .testa .n { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+    .tel .testa button { border: 0; border-radius: 8px; padding: 2px 6px; font-size: 13px; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
+    .tel .testa button.on { background: var(--menta); }
+    .tel .schermo { position: relative; width: calc(390px * var(--ps)); height: calc(780px * var(--ps)); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,.14); background: #FFF8EE; }
+    .tel iframe { position: absolute; top: 0; left: 0; width: 390px; height: 780px; border: 0; transform-origin: 0 0; transform: scale(var(--ps)); }
+    .tel.tu .schermo { box-shadow: 0 0 0 3px var(--giallo); }
+    .tel.grande { position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -50%); z-index: 20; --ps: min(1, calc((100vh - 80px) / 780px)) !important; }
+    .tel.grande .schermo { box-shadow: 0 0 0 4px #fff, 0 30px 80px rgba(0,0,0,.6); }
+    #velo { position: fixed; inset: 0; background: rgba(15,8,35,.6); z-index: 15; }
+    /* ---------- finestre ---------- */
+    .modale { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(15,8,35,.7); padding: 14px; }
+    .modale .card { width: min(880px, 100%); max-height: 94vh; overflow-y: auto; color: var(--ink); padding: 18px 20px; }
+    .modale h2 { margin: 0 0 8px; }
+    .scelte { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+    .scelte button { border: 0; border-radius: 999px; padding: 8px 14px; font: 800 14px var(--font); background: #fff; color: var(--ink); box-shadow: 0 3px 0 #E6D6BF; cursor: pointer; }
+    .scelte button.on { background: var(--lilla); color: #fff; box-shadow: 0 3px 0 #7A52C7; }
+    textarea { width: 100%; min-height: 90px; border-radius: 14px; border: 3px solid #E6D6BF; padding: 10px 12px; font: 700 15px var(--font); color: var(--ink); resize: vertical; box-sizing: border-box; }
+    .foto { position: relative; margin-top: 10px; border-radius: 12px; overflow: hidden; background: #2E2443; display: grid; place-items: center; min-height: 120px; }
+    .foto canvas { max-width: 100%; max-height: 46vh; display: block; touch-action: none; cursor: crosshair; }
+    .foto p { color: #fff; opacity: .7; font-weight: 800; padding: 20px; margin: 0; text-align: center; }
+    .riga { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .riga .sp { flex: 1; }
+    .piccolo { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+    .elenco { display: flex; flex-direction: column; gap: 8px; }
+    .seg { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #E6D6BF; text-decoration: none; color: var(--ink); }
+    .seg .e { font-size: 26px; }
+    .seg small { display: block; color: var(--ink-soft); font-weight: 700; }
+    .stato { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; background: #FFE7A3; }
+    .stato.risolta { background: #DDF7EA; color: #1F7A52; }
+    .errori { max-height: 120px; overflow: auto; font: 12px/1.4 ui-monospace, Menlo, monospace; background: #2E2443; color: #FFB3BC; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div id="chiuso"><div class="card"><h1>🔒 Laboratorio</h1><p id="chiuso-t">Controllo la chiave…</p></div></div>
+
+  <div id="lab" class="hidden">
+    <header>
+      <h1>🧪 Laboratorio</h1>
+      <span class="chip num">🤖 Robot <button data-n="-1">−</button><b id="n-robot">3</b><button data-n="1">＋</button></span>
+      <button class="chip" id="t-tu" title="Un telefono sullo schermo per giocare tu">🙋 Il mio telefono qui</button>
+      <button class="chip" id="t-online" title="Acceso: puoi entrare anche col tuo telefono vero inquadrando il QR della TV (serve internet). Spento: tutto solo in questo browser.">📱 Anche telefono vero</button>
+      <button class="chip" id="b-ricomincia">🔄 Ricomincia</button>
+      <span class="sp"></span>
+      <button class="chip" id="b-elenco">📋 Segnalazioni</button>
+      <button class="chip bug" id="b-segnala">🐞 Segnala <i id="n-err"></i></button>
+    </header>
+    <main>
+      <section class="tv"><div class="box" id="box-tv"><span class="etichetta">📺 TV · clic per usarla</span></div></section>
+      <section class="gm" id="box-gm"><span class="etichetta">🎛️ iPad · 🔍</span></section>
+    </main>
+    <section class="telefoni" id="telefoni"></section>
+  </div>
+  <div id="velo" class="hidden"></div>
+
+  <!-- 🐞 segnala -->
+  <div class="modale hidden" id="m-segnala"><div class="card">
+    <h2>🐞 Segnala</h2>
+    <div class="scelte" id="s-tipo">
+      <button data-v="bug" class="on">🐞 Qualcosa non va</button><button data-v="grafica">🎨 Cambio di grafica</button><button data-v="idea">💡 Idea / richiesta</button>
+    </div>
+    <div class="piccolo">Dove?</div>
+    <div class="scelte" id="s-dove"></div>
+    <textarea id="s-testo" placeholder="Cosa succede, o cosa vorresti? (es. &quot;il bottone Avanti è troppo piccolo&quot;, &quot;qui si blocca dopo il voto&quot;)"></textarea>
+    <div class="foto" id="s-foto"><p>📸 Foto dello schermo…</p></div>
+    <div class="riga"><span class="piccolo">✏️ Disegna sulla foto per segnare il punto</span><span class="sp"></span><button class="btn panna sm" id="s-pulisci">↩️ Togli i segni</button><button class="btn panna sm" id="s-rifoto">📸 Rifai la foto</button></div>
+    <div id="s-errori"></div>
+    <div class="riga"><button class="btn panna" id="s-annulla">Annulla</button><span class="sp"></span><button class="btn menta big" id="s-invia">📨 Invia</button></div>
+  </div></div>
+
+  <!-- 📋 elenco -->
+  <div class="modale hidden" id="m-elenco"><div class="card">
+    <div class="riga" style="margin:0 0 8px"><h2 style="margin:0">📋 Le tue segnalazioni</h2><span class="sp"></span><button class="btn panna sm" id="e-chiudi">Chiudi</button></div>
+    <p class="piccolo" style="margin:0 0 10px">Nella chat con Claude scrivi <b>"guarda le segnalazioni"</b>: le legge (con foto ed errori), le sistema e le segna come risolte.</p>
+    <div class="elenco" id="e-lista"><p class="piccolo">Carico…</p></div>
+  </div></div>
+
+<script type="module">
+import { toast, esc } from './js/ui.js';
+import * as GH from './js/github.js';
+import { robot } from './js/robot.js';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// ======================================================
+//  🔒 solo per chi ha la chiave GitHub (Marco)
+// ======================================================
+const v = await GH.verifica();
+if (!v.ok) {
+  $('#chiuso-t').innerHTML = `Il laboratorio è <b>riservato</b>.<br>Si apre solo nel browser dove hai collegato GitHub nello <a href="studio.html">🎛️ Studio</a>.<br><small>(${esc(v.perche)})</small>`;
+  throw new Error('laboratorio chiuso');
+}
+$('#chiuso').classList.add('hidden'); $('#lab').classList.remove('hidden');
+
+// ======================================================
+//  impostazioni
+// ======================================================
+const CHIAVE = 'caciara-lab';
+const imp = Object.assign({ robot: 3, tu: true, online: true }, (() => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) { return {}; } })());
+const salvaImp = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(imp)); } catch (e) {} };
+const mioNome = (() => { try { return localStorage.getItem('caciara-studio-nome') || 'Marco'; } catch (e) { return 'Marco'; } })();
+const NOMI = ['Robottino', 'Bip', 'Tostapane', 'Pixel', 'Gigabyte', 'Bullone', 'Chip'];
+const disegnaBarra = () => {
+  $('#n-robot').textContent = imp.robot;
+  $('#t-tu').classList.toggle('on', imp.tu);
+  $('#t-online').classList.toggle('on', imp.online);
+};
+
+// ======================================================
+//  errori catturati da TV, iPad e telefoni
+// ======================================================
+const errori = [];
+function spia(frame, chi) {
+  frame.addEventListener('load', () => {
+    try {
+      const w = frame.contentWindow;
+      const metti = msg => { errori.push({ chi, msg: String(msg).slice(0, 600), quando: new Date().toLocaleTimeString('it-IT') }); $('#n-err').textContent = errori.length || ''; };
+      w.addEventListener('error', e => metti(`${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`));
+      w.addEventListener('unhandledrejection', e => metti('Promise: ' + (e.reason?.stack || e.reason)));
+      const ce = w.console.error.bind(w.console);
+      w.console.error = (...a) => { metti(a.map(x => x?.stack || x).join(' ')); ce(...a); };
+    } catch (e) {}
+  });
+}
+
+// ======================================================
+//  avvio: TV → (codice) → iPad + telefoni
+// ======================================================
+let codice = null, pin = null, telefoni = [];
+const extra = () => imp.online ? '' : '&local=1';
+const aspetta = ms => new Promise(ok => setTimeout(ok, ms));
+
+async function avvia(nuovo) {
+  for (const t of telefoni) t.r?.ferma();
+  telefoni = [];
+  $('#telefoni').innerHTML = '';
+  $('#box-tv').querySelector('iframe')?.remove(); $('#box-gm').querySelector('iframe')?.remove();
+  if (nuovo) for (const k of Object.keys(sessionStorage)) sessionStorage.removeItem(k);
+  // TV
+  const tv = document.createElement('iframe'); tv.id = 'f-tv'; tv.allow = 'autoplay; fullscreen';
+  tv.src = `index.html?lab=1${extra()}`; spia(tv, '📺 TV');
+  $('#box-tv').appendChild(tv);
+  for (let i = 0; i < 60 && !sessionStorage.getItem('caciara-code'); i++) await aspetta(100);
+  codice = sessionStorage.getItem('caciara-code'); pin = sessionStorage.getItem('caciara-pin');
+  await aspetta(imp.online ? 2500 : 600);   // il tempo che la TV apra la stanza
+  // iPad
+  const gm = document.createElement('iframe'); gm.id = 'f-gm';
+  gm.src = `gm.html?c=${codice}&pin=${pin}${extra()}`; spia(gm, '🎛️ iPad');
+  $('#box-gm').appendChild(gm);
+  // telefoni
+  if (imp.tu) aggiungiTelefono({ nome: mioNome, tu: true });
+  for (let i = 0; i < imp.robot; i++) { aggiungiTelefono({ nome: NOMI[i % NOMI.length] }); await aspetta(250); }
+  dimensiona();
+}
+
+function aggiungiTelefono({ nome, tu = false }) {
+  const posto = tu ? 'tu' : 'r' + (telefoni.filter(t => !t.tu).length + 1);
+  const card = document.createElement('div');
+  card.className = 'tel' + (tu ? ' tu' : '');
+  card.innerHTML = `<div class="testa"><span class="n">${tu ? '🙋' : '🤖'} ${esc(nome)}</span>
+      <button data-a="bot" title="Fallo giocare da solo">🤖</button><button data-a="scuoti" title="Scuoti il telefono (dado, corsa, fune…)">📳</button><button data-a="zoom" title="Ingrandisci per giocare">🔍</button></div>
+    <div class="schermo"></div>`;
+  const f = document.createElement('iframe');
+  f.src = `play.html?c=${codice}&lab=${posto}&nome=${encodeURIComponent(nome)}${extra()}`;
+  f.allow = 'autoplay';
+  spia(f, `📱 ${nome}`);
+  card.querySelector('.schermo').appendChild(f);
+  $('#telefoni').appendChild(card);
+  const t = { nome, tu, card, f, r: robot(f) };
+  t.r.attivo = !tu;
+  const bb = card.querySelector('[data-a="bot"]');
+  const aggBot = () => { bb.classList.toggle('on', t.r.attivo); card.querySelector('.n').textContent = `${t.r.attivo ? '🤖' : '🙋'} ${nome}`; };
+  bb.onclick = () => { t.r.attivo = !t.r.attivo; aggBot(); };
+  card.querySelector('[data-a="scuoti"]').onclick = () => t.r.scuoti();
+  card.querySelector('[data-a="zoom"]').onclick = () => ingrandisci(card);
+  aggBot();
+  telefoni.push(t);
+  dimensiona();
+}
+function togliTelefono() {
+  const t = [...telefoni].reverse().find(x => !x.tu); if (!t) return;
+  t.r.ferma(); t.card.remove(); telefoni = telefoni.filter(x => x !== t);
+  dimensiona();
+}
+// grandezze: telefoni in fila sotto, iPad a destra
+function dimensiona() {
+  const n = Math.max(1, telefoni.length);
+  const alt = Math.max(170, Math.min(innerHeight * .36, 330));
+  const ps = Math.min(alt / 780, (innerWidth - 30) / n / 390 * .98);
+  $('#telefoni').style.setProperty('--ps', ps.toFixed(3));
+  $$('.tel').forEach(c => c.style.setProperty('--ps', ps.toFixed(3)));
+  $('#box-gm').style.setProperty('--gw', Math.round(Math.min(innerWidth * .27, 420)) + 'px');
+}
+addEventListener('resize', dimensiona);
+// ingrandisci un telefono o l'iPad per usarli comodamente
+let grande = null;
+function ingrandisci(el) {
+  if (grande) { grande.classList.remove('grande'); $('#velo').classList.add('hidden'); if (grande === el) { grande = null; return; } }
+  grande = el; el.classList.add('grande'); $('#velo').classList.remove('hidden');
+}
+$('#velo').onclick = () => grande && ingrandisci(grande);
+$('#box-gm .etichetta').style.pointerEvents = 'auto'; $('#box-gm .etichetta').style.cursor = 'pointer';
+$('#box-gm .etichetta').onclick = () => ingrandisci($('#box-gm'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && grande) ingrandisci(grande); });
+
+// ---------- barra ----------
+$$('[data-n]').forEach(b => b.onclick = () => {
+  const d = Number(b.dataset.n), n = Math.max(0, Math.min(7, imp.robot + d));
+  if (n === imp.robot) return;
+  imp.robot = n; salvaImp(); disegnaBarra();
+  if (d > 0) aggiungiTelefono({ nome: NOMI[(n - 1) % NOMI.length] }); else togliTelefono();
+});
+$('#t-tu').onclick = () => { imp.tu = !imp.tu; salvaImp(); disegnaBarra(); avvia(true); };
+$('#t-online').onclick = () => { imp.online = !imp.online; salvaImp(); disegnaBarra(); avvia(true); };
+$('#b-ricomincia').onclick = () => avvia(true);
+disegnaBarra();
+avvia(false);
+
+// ======================================================
+//  🐞 SEGNALA
+// ======================================================
+let flusso = null, fotoIntera = null, segni = [], tipo = 'bug', dove = 'tv';
+async function fotoSchermo() {
+  // una sola autorizzazione per sessione: Chrome/Dia chiedono "Condividi questa scheda"
+  if (!flusso || !flusso.getVideoTracks().some(t => t.readyState === 'live')) {
+    try { flusso = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'browser' }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include' }); }
+    catch (e) { flusso = null; return null; }
+  }
+  const v = document.createElement('video'); v.muted = true; v.srcObject = flusso; await v.play();
+  await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0); v.pause(); v.srcObject = null;
+  return c;
+}
+const rettangolo = () => {
+  const el = dove === 'tv' ? $('#box-tv') : dove === 'gm' ? $('#box-gm') : dove === 'tutto' ? document.body : telefoni.find(t => t.nome === dove)?.card.querySelector('.schermo') || document.body;
+  return el.getBoundingClientRect();
+};
+function disegnaFoto() {
+  const box = $('#s-foto');
+  if (!fotoIntera) { box.innerHTML = '<p>Niente foto: Chrome/Dia chiedono il permesso di condividere <b>questa scheda</b>. Premi 📸 Rifai la foto per riprovare (la segnalazione si può mandare anche senza).</p>'; return; }
+  const r = rettangolo(), k = fotoIntera.width / innerWidth;
+  const sx = Math.max(0, r.left * k), sy = Math.max(0, r.top * k), sw = Math.min(fotoIntera.width - sx, r.width * k), sh = Math.min(fotoIntera.height - sy, r.height * k);
+  const c = document.createElement('canvas'); c.width = Math.round(sw); c.height = Math.round(sh);
+  const g = c.getContext('2d');
+  const ridisegna = () => {
+    g.drawImage(fotoIntera, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    g.strokeStyle = '#FF2D55'; g.lineWidth = Math.max(4, c.width / 160); g.lineCap = g.lineJoin = 'round';
+    for (const s of segni) { g.beginPath(); s.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+  };
+  ridisegna();
+  let tratto = null;
+  const pos = e => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) * c.width / b.width, (e.clientY - b.top) * c.height / b.height]; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); tratto = [pos(e)]; segni.push(tratto); };
+  c.onpointermove = e => { if (tratto) { tratto.push(pos(e)); ridisegna(); } };
+  c.onpointerup = c.onpointercancel = () => { tratto = null; };
+  box.innerHTML = ''; box.appendChild(c);
+  box._canvas = c;
+}
+function disegnaDove() {
+  const opz = [['tv', '📺 TV'], ['gm', '🎛️ iPad'], ...telefoni.map(t => [t.nome, `📱 ${t.nome}`]), ['tutto', '🧪 Tutto lo schermo']];
+  $('#s-dove').innerHTML = opz.map(([k, l]) => `<button data-v="${esc(k)}" class="${k === dove ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $$('#s-dove button').forEach(b => b.onclick = () => { dove = b.dataset.v; segni = []; disegnaDove(); disegnaFoto(); });
+}
+$$('#s-tipo button').forEach(b => b.onclick = () => { tipo = b.dataset.v; $$('#s-tipo button').forEach(x => x.classList.toggle('on', x === b)); });
+$('#b-segnala').onclick = async () => {
+  if (grande) dove = grande.id === 'box-gm' ? 'gm' : telefoni.find(t => t.card === grande)?.nome || 'tv';
+  fotoIntera = await fotoSchermo();          // prima la foto, poi si apre la finestra (così non c'è dentro)
+  segni = []; disegnaDove(); disegnaFoto();
+  $('#s-errori').innerHTML = errori.length ? `<div class="piccolo" style="margin-top:8px">⚠️ ${errori.length} errori catturati, li allego da soli:</div><div class="errori">${errori.slice(-8).map(e => esc(`[${e.quando}] ${e.chi}: ${e.msg}`)).join('\n')}</div>` : '';
+  $('#m-segnala').classList.remove('hidden');
+  setTimeout(() => $('#s-testo').focus(), 50);
+};
+$('#s-rifoto').onclick = async () => { $('#m-segnala').classList.add('hidden'); await aspetta(250); fotoIntera = await fotoSchermo(); segni = []; $('#m-segnala').classList.remove('hidden'); disegnaFoto(); };
+$('#s-pulisci').onclick = () => { segni = []; disegnaFoto(); };
+$('#s-annulla').onclick = () => $('#m-segnala').classList.add('hidden');
+
+function contesto() {
+  let tv = null, gmInfo = null;
+  try { tv = $('#f-tv').contentWindow.__statoCaciara?.(); } catch (e) {}
+  try { gmInfo = $('#f-gm').contentDocument.querySelector('.info')?.textContent || null; } catch (e) {}
+  return { tv, gmInfo };
+}
+$('#s-invia').onclick = async () => {
+  const testo = $('#s-testo').value.trim();
+  if (!testo) { $('#s-testo').focus(); return toast('Scrivi due parole su cosa succede 🙂'); }
+  const b = $('#s-invia'); b.disabled = true; b.textContent = '⏳ Invio…';
+  const d = new Date(), pad = n => String(n).padStart(2, '0');
+  const id = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}-${tipo}`;
+  const { tv, gmInfo } = contesto();
+  const doveTxt = dove === 'tv' ? 'TV' : dove === 'gm' ? 'iPad (game master)' : dove === 'tutto' ? 'tutto il laboratorio' : `telefono di ${dove}${telefoni.find(t => t.nome === dove)?.tu ? ' (giocato da Marco)' : ' (robot)'}`;
+  let foto = null;
+  try {
+    if ($('#s-foto')._canvas && fotoIntera) {
+      const blob = await new Promise(ok => $('#s-foto')._canvas.toBlob(ok, 'image/png'));
+      await GH.scrivi(`segnalazioni/${id}.png`, blob, `Segnalazione ${id}: foto`);
+      foto = `${id}.png`;
+    }
+    const md = `---
+stato: aperta
+tipo: ${tipo}
+dove: ${doveTxt}
+gioco: ${tv?.gioco || tv?.scelto || '-'}
+quando: ${d.toLocaleString('it-IT')}
+---
+
+${testo}
+${foto ? `\n![foto](${foto})\n` : ''}
+## Contesto
+- TV: schermata \`${tv?.schermata || '?'}\`${tv?.overlay ? `, overlay \`${tv.overlay}\`` : ''}${tv?.pausa ? ', in pausa' : ''}
+- iPad: ${gmInfo ? '`' + gmInfo.replace(/`/g, "'") + '`' : '-'}
+- giocatori: ${(tv?.giocatori || []).join(', ') || '-'}${tv?.capo ? ` (capo: ${tv.capo})` : ''}
+- telefoni: ${telefoni.map(t => `${t.nome}${t.r.attivo ? ' 🤖' : ' 🙋'}`).join(', ')}
+- modalità: ${imp.online ? 'online (PeerJS)' : 'locale'}
+- browser: ${navigator.userAgent}
+- schermo: ${innerWidth}×${innerHeight} @${devicePixelRatio}x
+${errori.length ? `\n## Errori catturati\n\`\`\`\n${errori.slice(-20).map(e => `[${e.quando}] ${e.chi}: ${e.msg}`).join('\n')}\n\`\`\`\n` : ''}`;
+    await GH.scrivi(`segnalazioni/${id}.md`, md, `Segnalazione ${id}: ${testo.slice(0, 60)}`);
+    $('#m-segnala').classList.add('hidden'); $('#s-testo').value = '';
+    errori.length = 0; $('#n-err').textContent = '';
+    toast('📨 Segnalazione mandata! Dillo a Claude: "guarda le segnalazioni"', 4500);
+  } catch (e) {
+    toast(`😕 GitHub non ha risposto (${esc(e.dettagli || e.message)}): riprova`, 6000);
+  }
+  b.disabled = false; b.textContent = '📨 Invia';
+};
+
+// ======================================================
+//  📋 elenco delle segnalazioni
+// ======================================================
+const EMOJI = { bug: '🐞', grafica: '🎨', idea: '💡' };
+$('#b-elenco').onclick = async () => {
+  $('#m-elenco').classList.remove('hidden');
+  $('#e-lista').innerHTML = '<p class="piccolo">Carico…</p>';
+  try {
+    const files = (await GH.elenco('segnalazioni')).filter(f => f.name.endsWith('.md') && f.name !== 'LEGGIMI.md').sort((a, b) => b.name.localeCompare(a.name)).slice(0, 40);
+    if (!files.length) { $('#e-lista').innerHTML = '<p class="piccolo">Ancora nessuna segnalazione.</p>'; return; }
+    const righe = await Promise.all(files.map(async f => {
+      const t = await GH.leggiTesto(f.path).catch(() => '') || '';
+      const campo = k => (t.match(new RegExp(`^${k}:\\s*(.*)$`, 'm')) || [])[1] || '';
+      const corpo = t.split(/^---$/m)[2]?.trim().split('\n')[0] || f.name;
+      const stato = campo('stato') || 'aperta';
+      return `<a class="seg" href="${GH.urlFile(f.path)}" target="_blank" rel="noopener"><span class="e">${EMOJI[campo('tipo')] || '📝'}</span>
+        <span><b>${esc(corpo.slice(0, 90))}</b><small>${esc(campo('quando'))} · ${esc(campo('dove'))} · ${esc(campo('gioco'))}</small>${campo('nota') ? `<small>✅ ${esc(campo('nota'))}</small>` : ''}</span>
+        <span class="stato ${stato.startsWith('risolt') ? 'risolta' : ''}">${stato.startsWith('risolt') ? '✅ risolta' : '⏳ aperta'}</span></a>`;
+    }));
+    $('#e-lista').innerHTML = righe.join('');
+  } catch (e) { $('#e-lista').innerHTML = '<p class="piccolo">😕 Non riesco a leggere le segnalazioni da GitHub.</p>'; }
+};
+$('#e-chiudi').onclick = () => $('#m-elenco').classList.add('hidden');
+</script>
+</body>
+</html>

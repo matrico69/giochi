@@ -39,6 +39,12 @@ export async function leggiJSON(percorso) {
   if (!f) return null;
   return JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g, '')))));
 }
+export async function leggiTesto(percorso) {
+  const f = await api(`/contents/${percorso}`);
+  if (!f) return null;
+  return decodeURIComponent(escape(atob(f.content.replace(/\n/g, ''))));
+}
+export const urlFile = percorso => { const { owner, repo } = REPO(); return `https://github.com/${owner}/${repo}/blob/main/${percorso}`; };
 const base64 = blob => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); });
 // se due persone salvano nello stesso istante GitHub risponde 409 (o 422): si rilegge e si riprova
 async function conRiprova(fn) {

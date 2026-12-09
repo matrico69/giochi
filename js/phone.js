@@ -10,14 +10,26 @@ import { EMOTE, specialeDi } from './emote.js';
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();
-// in modalità prova ogni scheda è un giocatore diverso
-const store = isLocal ? sessionStorage : localStorage;
+// in modalità prova ogni scheda è un giocatore diverso;
+// nel laboratorio (?lab=<posto>) ogni telefono finto ha la sua identità anche se stanno nella stessa pagina
+const postoLab = params.get('lab');
+const store = postoLab
+  ? { getItem: k => sessionStorage.getItem(k + '#' + postoLab), setItem: (k, v) => sessionStorage.setItem(k + '#' + postoLab, v) }
+  : (isLocal ? sessionStorage : localStorage);
 let pid = store.getItem('caciara-pid');
 if (!pid) { pid = 'P' + randomId(); store.setItem('caciara-pid', pid); }
 let profile = null;
 try { profile = JSON.parse(store.getItem('caciara-profilo')); } catch (e) {}
 // personaggio che non esiste più (rimosso): si passa a un mostrino a caso
 if (profile?.avatar?.pg && !PG.personaggi?.[profile.avatar.pg]) { profile.avatar = randomAvatar(); store.setItem('caciara-profilo', JSON.stringify(profile)); }
+// laboratorio: il telefono finto entra da solo con un nome e un personaggio a caso
+if (postoLab && !profile && params.get('nome')) {
+  const pgs = Object.entries(PG.personaggi || {});
+  let avatar = randomAvatar();
+  if (pgs.length) { const [pg, v] = pgs[Math.floor(Math.random() * pgs.length)]; const sk = Object.keys(v.skin || {}); if (sk.length) avatar = { pg, skin: sk[Math.floor(Math.random() * sk.length)] }; }
+  profile = { name: params.get('nome').slice(0, 14), avatar };
+  store.setItem('caciara-profilo', JSON.stringify(profile));
+}
 
 let room = null, me = null, joined = false, creator = null, lastScreen = null;
 const gameModules = new Map();
@@ -39,7 +51,7 @@ function askCode(msg) {
   const go = () => {
     if (inp.value.length !== 4) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
     code = inp.value;
-    history.replaceState(null, '', `?c=${code}${params.has('local') ? '&local=1' : ''}`);
+    if (!postoLab) history.replaceState(null, '', `?c=${code}${params.has('local') ? '&local=1' : ''}`);
     connect();
   };
   $('#b-code').onclick = go;
