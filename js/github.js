@@ -40,14 +40,26 @@ export async function leggiJSON(percorso) {
   return JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g, '')))));
 }
 const base64 = blob => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); });
+// se due persone salvano nello stesso istante GitHub risponde 409 (o 422): si rilegge e si riprova
+async function conRiprova(fn) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) { if (![409, 422].includes(e.status) || i >= 3) throw e; await new Promise(ok => setTimeout(ok, 700 + Math.random() * 1200 * (i + 1))); }
+  }
+}
 export async function scrivi(percorso, contenuto, messaggio) {
   const blob = contenuto instanceof Blob ? contenuto : new Blob([typeof contenuto === 'string' ? contenuto : JSON.stringify(contenuto, null, 1)]);
-  const prima = await api(`/contents/${percorso}`);
-  return api(`/contents/${percorso}`, { method: 'PUT', body: JSON.stringify({ message: messaggio, content: await base64(blob), ...(prima?.sha ? { sha: prima.sha } : {}) }) });
+  const dati = await base64(blob);
+  return conRiprova(async () => {
+    const prima = await api(`/contents/${percorso}`);
+    return api(`/contents/${percorso}`, { method: 'PUT', body: JSON.stringify({ message: messaggio, content: dati, ...(prima?.sha ? { sha: prima.sha } : {}) }) });
+  });
 }
 export async function cancella(percorso, messaggio) {
-  const f = await api(`/contents/${percorso}`);
-  if (!f?.sha) return false;
-  await api(`/contents/${percorso}`, { method: 'DELETE', body: JSON.stringify({ message: messaggio, sha: f.sha }) });
-  return true;
+  return conRiprova(async () => {
+    const f = await api(`/contents/${percorso}`);
+    if (!f?.sha) return false;
+    await api(`/contents/${percorso}`, { method: 'DELETE', body: JSON.stringify({ message: messaggio, sha: f.sha }) });
+    return true;
+  });
 }
