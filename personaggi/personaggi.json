@@ -232,6 +232,10 @@
      ],
      "speciale": "curva"
     },
+    "comodo": {
+     "nome": "Comodo",
+     "img": "personaggi/fabio/comodo.webp"
+    },
     "forzaasa": {
      "nome": "Forza ASA",
      "img": "personaggi/fabio/forzaasa.webp",
@@ -343,6 +347,18 @@
       "nome": "Diglielo, DJ!",
       "emoji": "🎧"
      }
+    },
+    "forzaasa": {
+     "nome": "Forzaasa",
+     "img": "personaggi/fuma/forzaasa.webp"
+    },
+    "spiderman": {
+     "nome": "Spiderman",
+     "img": "personaggi/fuma/spiderman.webp"
+    },
+    "unocasino": {
+     "nome": "Unocasino",
+     "img": "personaggi/fuma/unocasino.webp"
     }
    }
   },
@@ -378,6 +394,10 @@
       245
      ],
      "speciale": "pompon"
+    },
+    "ginnasta": {
+     "nome": "Ginnasta",
+     "img": "personaggi/gaia/ginnasta.webp"
     },
     "prom": {
      "nome": "Prom",
@@ -703,6 +723,10 @@
       "emoji": "🪢"
      }
     },
+    "ludopatico": {
+     "nome": "Ludopatico",
+     "img": "personaggi/ottini/ludopatico.webp"
+    },
     "marioroggiero": {
      "nome": "Mario Roggiero",
      "img": "personaggi/ottini/marioroggiero.webp",
@@ -716,6 +740,10 @@
       "nome": "Giacca e cravatta",
       "emoji": "👔"
      }
+    },
+    "salisbury": {
+     "nome": "Salisbury",
+     "img": "personaggi/ottini/salisbury.webp"
     },
     "vannacci": {
      "nome": "Vannacci",
