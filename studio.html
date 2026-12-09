@@ -136,7 +136,6 @@ import { EMOTE, EMOTE_BASE, SPECIALI, SUONI_SPECIALI, ANIM_SPECIALI, specialeDi 
 import { PG, renderBust } from './js/avatar.js';
 import { apriTaglia, apriYouTube } from './js/taglia.js';
 import * as GH from './js/github.js';
-import { insieme } from './js/insieme.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -184,7 +183,10 @@ const mioColore = COLORI[Math.floor(Math.random() * COLORI.length)];
 const mioId = Math.random().toString(36).slice(2, 10);
 let presenti = [];
 const NOMI_TAB = { suoni: '🔊 Suoni', speciali: '⭐ Nomi delle emote', fusioni: '🤝 Fusioni' };
-const ins = insieme({
+// se le presenze non partono (rete, file vecchi in cache…) lo studio funziona lo stesso
+const insFinto = { aggiorna() {}, evento() {}, chiudi() {} };
+let ins = insFinto;
+try { const { insieme } = await import('./js/insieme.js?v=2'); ins = insieme({
   stanza: `${GH.REPO().owner}-${GH.REPO().repo}`,
   io: { id: mioId, nome: mioNome || 'Ospite', colore: mioColore },
   onStato: l => { presenti = l; disegnaPresenti(); decora(); },
@@ -194,7 +196,7 @@ const ins = insieme({
       await ricarica(); if (tab === 'suoni') disegna();
     } else if (ev.t === 'regolazioni') toast(`⚠️ <b>${esc(ev.da)}</b> sta salvando nomi delle emote / fusioni: <b>ricarica la pagina</b> prima di modificarli tu`, 7000);
   },
-});
+}); } catch (e) { console.warn('presenze non disponibili', e); $('#ins-lista').innerHTML = '<span class="sub" style="margin:0">Presenze non disponibili adesso (ricarica la pagina)</span>'; }
 $('#ins-nome').value = mioNome;
 $('#ins-nome').onchange = () => { mioNome = $('#ins-nome').value.trim().slice(0, 16); try { localStorage.setItem('caciara-studio-nome', mioNome); } catch (e) {} ins.aggiorna({ nome: mioNome || 'Ospite' }); };
 if (!mioNome) setTimeout(() => $('#ins-nome').focus(), 400);
@@ -374,13 +376,17 @@ function disegnaSuoni() {
   decora();
 }
 
+let ctxStudio = null, inCorso = null;
 function suonaChiaveOFabbrica(k, extra) {
   const c = suoniCustom.get(k);
   if (c?.buf) {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = ctxStudio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    try { inCorso?.stop(); } catch (e) {}
     const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = c.buf; g.gain.value = c.vol ?? 1; src.connect(g).connect(ctx.destination); src.start(); src.stop(ctx.currentTime + 6);
-  } else suonaOriginale(k, extra);
+    inCorso = src;
+  } else { audio.unlock(); suonaOriginale(k, extra); }
 }
 let registrando = null;
 async function registra(k, b) {

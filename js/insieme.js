@@ -9,7 +9,15 @@
 //  s.aggiorna({k, cosa})   // cosa sto toccando (k = chiave del suono o null)
 //  s.evento({t:'salvato', k})  // avvisa gli altri
 // ============================================================
-import { loadPeerJS, isLocal } from './net.js';
+// (autonomo: non importa niente, così una versione vecchia di altri file in cache non lo rompe)
+const isLocal = new URLSearchParams(location.search).has('local');
+let peerjs = null;
+const loadPeerJS = () => window.Peer ? Promise.resolve() : (peerjs ||= new Promise((ok, ko) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+  s.onload = ok; s.onerror = () => { peerjs = null; ko(new Error('PeerJS')); };
+  document.head.appendChild(s);
+}));
 
 const PAUSA_VIVO = 4000, SCADE = 13000;
 
