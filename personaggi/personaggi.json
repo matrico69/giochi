@@ -255,6 +255,10 @@
       "emoji": "🏀"
      }
     },
+    "lemmeborrow20": {
+     "nome": "Lemmeborrow20",
+     "img": "personaggi/fabio/lemmeborrow20.webp"
+    },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
      "img": "personaggi/fabio/manduriacalcio.webp",
@@ -700,6 +704,10 @@
      ],
      "speciale": "bro"
     },
+    "marinabeach": {
+     "nome": "Marinabeach",
+     "img": "personaggi/marco/marinabeach.webp"
+    },
     "peperoncino": {
      "nome": "Peperoncino",
      "img": "personaggi/marco/peperoncino.webp",
@@ -804,6 +812,10 @@
       "nome": "Ace!",
       "emoji": "🎾"
      }
+    },
+    "sbrr": {
+     "nome": "Sbrr",
+     "img": "personaggi/ottini/sbrr.webp"
     },
     "vannacci": {
      "nome": "Vannacci",
