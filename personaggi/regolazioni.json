@@ -533,6 +533,51 @@
    "emoji": "🛡️",
    "suono": "fanfara",
    "anim": "gloria"
+  },
+  {
+   "id": "asa",
+   "skin": [
+    "fabio__forzaasa",
+    "fuma__forzaasa"
+   ],
+   "nome": "Forza ASA!",
+   "emoji": "🏀",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "ginnaste",
+   "skin": [
+    "franci__ginnasta",
+    "gaia__ginnasta"
+   ],
+   "nome": "Squadra di ginnastica",
+   "emoji": "🤸",
+   "suono": "valzer",
+   "anim": "regale"
+  },
+  {
+   "id": "doppio",
+   "skin": [
+    "ottini__salisbury",
+    "chiara__tennis"
+   ],
+   "nome": "Doppio misto",
+   "emoji": "🎾",
+   "suono": "pallina",
+   "anim": "servizio"
+  },
+  {
+   "id": "spiderverse",
+   "skin": [
+    "fuma__spiderman",
+    "chiara__spidey",
+    "franci__spidey"
+   ],
+   "nome": "Spider-verse",
+   "emoji": "🕷️",
+   "suono": "ninja",
+   "anim": "ninja"
   }
  ],
  "antoniomispiego__manduriacalcio": {
@@ -852,5 +897,58 @@
  },
  "ottini": {
   "nome": "Ottini"
+ },
+ "fabio__comodo": {
+  "speciale": {
+   "base": "matcha",
+   "nome": "Comodissimo",
+   "emoji": "🛋️"
+  }
+ },
+ "fuma__forzaasa": {
+  "skin": "Forza ASA",
+  "speciale": {
+   "base": "gol",
+   "nome": "Schiacciata!",
+   "emoji": "🏀"
+  }
+ },
+ "fuma__spiderman": {
+  "skin": "Spider-Man",
+  "speciale": {
+   "base": "ninja",
+   "nome": "Ragnatela!",
+   "emoji": "🕸️"
+  }
+ },
+ "fuma__unocasino": {
+  "skin": "Uno casino",
+  "speciale": {
+   "base": "bordello",
+   "nome": "Uno casino!",
+   "emoji": "🤪"
+  }
+ },
+ "gaia__ginnasta": {
+  "speciale": {
+   "base": "ballo",
+   "nome": "Volteggio",
+   "emoji": "🤸‍♀️"
+  }
+ },
+ "ottini__ludopatico": {
+  "speciale": {
+   "base": "soldi",
+   "nome": "Gratta e vinci",
+   "emoji": "🎰"
+  }
+ },
+ "ottini__salisbury": {
+  "skin": "Salisbury",
+  "speciale": {
+   "base": "ace",
+   "nome": "Ace!",
+   "emoji": "🎾"
+  }
  }
 }

@@ -234,7 +234,12 @@
     },
     "comodo": {
      "nome": "Comodo",
-     "img": "personaggi/fabio/comodo.webp"
+     "img": "personaggi/fabio/comodo.webp",
+     "speciale": {
+      "base": "matcha",
+      "nome": "Comodissimo",
+      "emoji": "🛋️"
+     }
     },
     "forzaasa": {
      "nome": "Forza ASA",
@@ -349,16 +354,31 @@
      }
     },
     "forzaasa": {
-     "nome": "Forzaasa",
-     "img": "personaggi/fuma/forzaasa.webp"
+     "nome": "Forza ASA",
+     "img": "personaggi/fuma/forzaasa.webp",
+     "speciale": {
+      "base": "gol",
+      "nome": "Schiacciata!",
+      "emoji": "🏀"
+     }
     },
     "spiderman": {
-     "nome": "Spiderman",
-     "img": "personaggi/fuma/spiderman.webp"
+     "nome": "Spider-Man",
+     "img": "personaggi/fuma/spiderman.webp",
+     "speciale": {
+      "base": "ninja",
+      "nome": "Ragnatela!",
+      "emoji": "🕸️"
+     }
     },
     "unocasino": {
-     "nome": "Unocasino",
-     "img": "personaggi/fuma/unocasino.webp"
+     "nome": "Uno casino",
+     "img": "personaggi/fuma/unocasino.webp",
+     "speciale": {
+      "base": "bordello",
+      "nome": "Uno casino!",
+      "emoji": "🤪"
+     }
     }
    }
   },
@@ -397,7 +417,12 @@
     },
     "ginnasta": {
      "nome": "Ginnasta",
-     "img": "personaggi/gaia/ginnasta.webp"
+     "img": "personaggi/gaia/ginnasta.webp",
+     "speciale": {
+      "base": "ballo",
+      "nome": "Volteggio",
+      "emoji": "🤸‍♀️"
+     }
     },
     "prom": {
      "nome": "Prom",
@@ -725,7 +750,12 @@
     },
     "ludopatico": {
      "nome": "Ludopatico",
-     "img": "personaggi/ottini/ludopatico.webp"
+     "img": "personaggi/ottini/ludopatico.webp",
+     "speciale": {
+      "base": "soldi",
+      "nome": "Gratta e vinci",
+      "emoji": "🎰"
+     }
     },
     "marioroggiero": {
      "nome": "Mario Roggiero",
@@ -743,7 +773,12 @@
     },
     "salisbury": {
      "nome": "Salisbury",
-     "img": "personaggi/ottini/salisbury.webp"
+     "img": "personaggi/ottini/salisbury.webp",
+     "speciale": {
+      "base": "ace",
+      "nome": "Ace!",
+      "emoji": "🎾"
+     }
     },
     "vannacci": {
      "nome": "Vannacci",
@@ -969,6 +1004,51 @@
    "emoji": "🛡️",
    "suono": "fanfara",
    "anim": "gloria"
+  },
+  {
+   "id": "asa",
+   "skin": [
+    "fabio__forzaasa",
+    "fuma__forzaasa"
+   ],
+   "nome": "Forza ASA!",
+   "emoji": "🏀",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "ginnaste",
+   "skin": [
+    "franci__ginnasta",
+    "gaia__ginnasta"
+   ],
+   "nome": "Squadra di ginnastica",
+   "emoji": "🤸",
+   "suono": "valzer",
+   "anim": "regale"
+  },
+  {
+   "id": "doppio",
+   "skin": [
+    "ottini__salisbury",
+    "chiara__tennis"
+   ],
+   "nome": "Doppio misto",
+   "emoji": "🎾",
+   "suono": "pallina",
+   "anim": "servizio"
+  },
+  {
+   "id": "spiderverse",
+   "skin": [
+    "fuma__spiderman",
+    "chiara__spidey",
+    "franci__spidey"
+   ],
+   "nome": "Spider-verse",
+   "emoji": "🕷️",
+   "suono": "ninja",
+   "anim": "ninja"
   }
  ],
  "emote": {}
