@@ -1,0 +1,323 @@
+// ============================================================
+//  ✂️ TAGLIA: da un video/audio (o da YouTube) a un suono corto.
+//  apriTaglia(file, {max}) → Promise<{blob, nome} | null>
+//    · decodifica l'audio (anche dai video del rullino), forma d'onda,
+//      "✂️ Inizia da qui" mentre ascolti, maniglie per l'inizio e la fine.
+//    · se il browser non riesce a decodificare (es. .mov su Chrome),
+//      usa il video come lettore e registra il pezzo scelto in tempo reale.
+//  apriYouTube({max}) → Promise<{id, da, a} | {blob, nome} | null>
+//    · link → player YouTube SOLO nello studio → inizio + durata →
+//      {id, da, a} per il robot su GitHub (yt-dlp), oppure piano B
+//      "📼 Prendi da qui" (Chrome: cattura l'audio della scheda) → {blob}.
+//  Ogni pezzo esce "pronto": mono, silenzio iniziale tolto, volume
+//  uniformato, dissolvenze ai bordi (WAV; il robot lo fa diventare mp3).
+// ============================================================
+import { decodifica } from './ui.js';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const t2 = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, '0')}`; };
+
+function css() {
+  if (document.getElementById('tg-css')) return;
+  const st = document.createElement('style'); st.id = 'tg-css';
+  st.textContent = `
+  .tg-fondo { position: fixed; inset: 0; z-index: 9999; background: rgba(20,12,40,.72); display: grid; place-items: center; padding: 12px; }
+  .tg { width: min(860px, 100%); max-height: 96vh; overflow-y: auto; background: #FFF8EE; color: #3A2E4D; border-radius: 26px; padding: 18px 18px 16px; box-shadow: 0 20px 60px rgba(0,0,0,.4); font-family: Nunito, system-ui, sans-serif; }
+  .tg h2 { margin: 0 0 4px; font-family: Fredoka, Nunito, sans-serif; font-size: 24px; }
+  .tg p.tg-sub { margin: 0 0 12px; color: #7A6E8A; font-size: 14px; }
+  .tg canvas { width: 100%; display: block; border-radius: 14px; background: #2E2443; touch-action: none; cursor: pointer; }
+  .tg .tg-zoom { margin-top: 10px; cursor: ew-resize; }
+  .tg-riga { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .tg button { font: 800 15px Nunito, sans-serif; border: 0; border-radius: 14px; padding: 10px 14px; background: #fff; color: #3A2E4D; box-shadow: 0 3px 0 #E6D6BF; cursor: pointer; }
+  .tg button:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6D6BF; }
+  .tg button.taglia { background: #FFD25C; box-shadow: 0 3px 0 #C8891C; }
+  .tg button.ok { background: #5ED6A8; color: #fff; box-shadow: 0 3px 0 #2E9C73; margin-left: auto; }
+  .tg button.no { background: transparent; box-shadow: none; color: #7A6E8A; }
+  .tg button:disabled { opacity: .4; }
+  .tg .tg-info { font-weight: 800; color: #7A6E8A; font-size: 14px; }
+  .tg .tg-info b { color: #3A2E4D; }
+  .tg input[type=text] { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 14px; border: 3px solid #E6D6BF; font: 700 15px Nunito, sans-serif; }
+  .tg input[type=range] { flex: 1; min-width: 160px; accent-color: #9B6BFF; }
+  .tg .tg-yt { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #000; margin-top: 10px; }
+  .tg .tg-yt > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tg video { width: 100%; max-height: 300px; border-radius: 14px; background: #000; margin-top: 4px; }
+  .tg .tg-attesa { padding: 40px; text-align: center; font-weight: 800; color: #7A6E8A; }
+  `;
+  document.head.appendChild(st);
+}
+function finestra(html) {
+  css();
+  const f = document.createElement('div'); f.className = 'tg-fondo';
+  f.innerHTML = `<div class="tg">${html}</div>`;
+  document.body.appendChild(f);
+  return f;
+}
+
+// ---------- pezzo pronto: mono, via il silenzio iniziale, volume uniformato, WAV ----------
+export function preparaPezzo(buf, da, a, max = 6) {
+  const sr = buf.sampleRate, ch = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i));
+  let i0 = Math.max(0, Math.floor(da * sr)), i1 = Math.min(buf.length, Math.floor(a * sr));
+  const mono = i => { let v = 0; for (const c of ch) v += c[i] || 0; return v / ch.length; };
+  // silenzio iniziale: salta finché il suono non supera la soglia (lascia 10 ms prima)
+  let picco = 0; for (let i = i0; i < i1; i++) picco = Math.max(picco, Math.abs(mono(i)));
+  const soglia = Math.max(.008, picco * .06);
+  let k = i0; while (k < i1 && Math.abs(mono(k)) < soglia) k++;
+  if (k < i1) i0 = Math.max(i0, k - Math.floor(sr * .01));
+  i1 = Math.min(i1, i0 + Math.floor(max * sr));
+  const n = Math.max(1, i1 - i0), dati = new Float32Array(n);
+  let somma = 0, conta = 0; picco = 0;
+  for (let i = 0; i < n; i++) { const v = mono(i0 + i); dati[i] = v; picco = Math.max(picco, Math.abs(v)); if (Math.abs(v) > soglia) { somma += v * v; conta++; } }
+  // volume: verso un livello comune (RMS ≈ −16 dB), senza mai superare −1 dB di picco
+  const rms = Math.sqrt(somma / Math.max(1, conta)) || 1e-4;
+  const g = Math.min(.158 / rms, .89 / Math.max(picco, 1e-4), 12);
+  const fade = Math.min(Math.floor(sr * .012), Math.floor(n / 4));
+  const out = new DataView(new ArrayBuffer(44 + n * 2));
+  const s = (o, t) => [...t].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  s(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); s(8, 'WAVE'); s(12, 'fmt ');
+  out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, sr, true); out.setUint32(28, sr * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  s(36, 'data'); out.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    let v = dati[i] * g;
+    if (i < fade) v *= i / fade; else if (i > n - fade) v *= (n - i) / fade;
+    out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true);
+  }
+  return new Blob([out], { type: 'audio/wav' });
+}
+const pezzoDaBlob = async (blob, max) => { const b = await decodifica(await blob.arrayBuffer()); return preparaPezzo(b, 0, b.duration, max); };
+function picchi(buf, da, a, w) {
+  const d = buf.getChannelData(0), sr = buf.sampleRate, out = new Float32Array(w);
+  const i0 = Math.floor(da * sr), passo = Math.max(1, Math.floor((a - da) * sr / w));
+  for (let x = 0; x < w; x++) { let m = 0; const b = i0 + x * passo; for (let j = 0; j < passo; j += 4) { const v = Math.abs(d[b + j] || 0); if (v > m) m = v; } out[x] = m; }
+  return out;
+}
+
+// ======================================================
+//  FILE (audio o video)
+// ======================================================
+export async function apriTaglia(file, { max = 6 } = {}) {
+  const f = finestra(`<h2>✂️ Taglia il suono</h2><p class="tg-sub">${esc(file.name || 'file')}</p><div class="tg-attesa">🎧 Tiro fuori l'audio…</div>`);
+  let buf = null;
+  try { buf = await decodifica(await file.arrayBuffer()); } catch (e) { buf = null; }
+  if (!buf) return tagliaVideo(f, file, max);
+  return tagliaBuffer(f, buf, file.name, max);
+}
+
+function tagliaBuffer(f, buf, nome, max) {
+  return new Promise(fine => {
+    const dur = buf.duration;
+    let da = 0, a = Math.min(dur, Math.min(3, max)), testa = 0;
+    if (dur <= max) a = dur;
+    const tg = f.querySelector('.tg');
+    tg.innerHTML = `<h2>✂️ Taglia il suono</h2>
+      <p class="tg-sub">Ascolta e premi <b>✂️ Inizia da qui</b> nel punto giusto, poi trascina le maniglie gialle. Massimo ${max} secondi.</p>
+      <canvas class="tg-tutto" height="70"></canvas>
+      <div class="tg-riga"><button data-a="play">▶️ Ascolta</button><button class="taglia" data-a="qui">✂️ Inizia da qui</button><span class="tg-info pos">0:00.0 / ${t2(dur)}</span></div>
+      <canvas class="tg-zoom" height="120"></canvas>
+      <div class="tg-riga"><button data-a="pezzo">🔊 Ascolta il pezzo</button><span class="tg-info sel"></span>
+        <button class="no" data-a="annulla">Annulla</button><button class="ok" data-a="ok">✓ Usa questo pezzo</button></div>`;
+    const c1 = tg.querySelector('.tg-tutto'), c2 = tg.querySelector('.tg-zoom');
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let src = null, t0 = 0, off = 0, suona = false, raf = 0, soloPezzo = false;
+    const ferma = () => { try { src?.stop(); } catch (e) {} src = null; suona = false; tg.querySelector('[data-a="play"]').textContent = '▶️ Ascolta'; };
+    const parti = (da1, a1, pezzo) => {
+      ferma(); ctx.resume();
+      src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+      src.start(0, da1, a1 ? a1 - da1 : undefined); t0 = ctx.currentTime; off = da1; suona = true; soloPezzo = pezzo;
+      src.onended = () => { if (suona) { suona = false; tg.querySelector('[data-a="play"]').textContent = '▶️ Ascolta'; } };
+      if (!pezzo) tg.querySelector('[data-a="play"]').textContent = '⏸️ Pausa';
+    };
+    const ora = () => suona ? off + (ctx.currentTime - t0) : testa;
+    // finestra di zoom: un po' prima dell'inizio, fino a dopo la fine
+    const zoom = () => { const w0 = Math.max(0, da - 1), w1 = Math.min(dur, Math.max(da + max + 1, w0 + 4)); return [w0, Math.max(w1, Math.min(dur, w0 + .5))]; };
+    let p1 = null, p2 = null, z = null;
+    const dimensiona = () => {
+      for (const c of [c1, c2]) { c.width = Math.round(c.clientWidth * devicePixelRatio); c.height = Math.round(parseInt(c.getAttribute('height')) * devicePixelRatio); }
+      p1 = picchi(buf, 0, dur, c1.width); ricalcolaZoom();
+    };
+    const ricalcolaZoom = () => { z = zoom(); p2 = picchi(buf, z[0], z[1], c2.width); };
+    const onda = (c, p, colore) => { const g = c.getContext('2d'), h = c.height; g.fillStyle = colore; for (let x = 0; x < p.length; x++) { const y = Math.max(1, p[x] * h * .92); g.fillRect(x, (h - y) / 2, 1, y); } };
+    const disegna = () => {
+      const g1 = c1.getContext('2d'); g1.clearRect(0, 0, c1.width, c1.height);
+      const X1 = s => s / dur * c1.width;
+      g1.fillStyle = 'rgba(255,210,92,.35)'; g1.fillRect(X1(da), 0, Math.max(2, X1(a) - X1(da)), c1.height);
+      onda(c1, p1, '#B98BFF');
+      g1.fillStyle = '#fff'; g1.fillRect(X1(ora()) - 1, 0, 2 * devicePixelRatio, c1.height);
+      const g2 = c2.getContext('2d'); g2.clearRect(0, 0, c2.width, c2.height);
+      const X2 = s => (s - z[0]) / (z[1] - z[0]) * c2.width;
+      g2.fillStyle = 'rgba(255,210,92,.28)'; g2.fillRect(X2(da), 0, X2(a) - X2(da), c2.height);
+      onda(c2, p2, '#E9DDFF');
+      for (const s of [da, a]) { g2.fillStyle = '#FFD25C'; g2.fillRect(X2(s) - 3 * devicePixelRatio, 0, 6 * devicePixelRatio, c2.height); g2.beginPath(); g2.arc(X2(s), c2.height / 2, 11 * devicePixelRatio, 0, 7); g2.fill(); }
+      const o = ora(); if (o >= z[0] && o <= z[1]) { g2.fillStyle = '#fff'; g2.fillRect(X2(o) - 1, 0, 2 * devicePixelRatio, c2.height); }
+      tg.querySelector('.pos').textContent = `${t2(o)} / ${t2(dur)}`;
+      tg.querySelector('.sel').innerHTML = `da <b>${t2(da)}</b> a <b>${t2(a)}</b> · <b>${(a - da).toFixed(1)} s</b>`;
+      if (suona && soloPezzo && o >= a) ferma();
+      raf = requestAnimationFrame(disegna);
+    };
+    const metti = (nda, na) => {
+      nda = Math.max(0, Math.min(nda, dur - .1)); na = Math.max(nda + .1, Math.min(na, dur, nda + max));
+      da = nda; a = na;
+    };
+    // overview: tocca per spostare la testina (e ascoltare da lì)
+    const posX = (c, e) => (e.clientX - c.getBoundingClientRect().left) / c.clientWidth;
+    c1.onpointerdown = e => { testa = posX(c1, e) * dur; if (suona) parti(testa); };
+    // zoom: trascina la maniglia più vicina (o sposta tutto se tocchi in mezzo)
+    let drag = null;
+    c2.onpointerdown = e => {
+      c2.setPointerCapture(e.pointerId);
+      const s = z[0] + posX(c2, e) * (z[1] - z[0]), soglia = (z[1] - z[0]) * .05;
+      drag = Math.abs(s - da) < soglia ? 'da' : Math.abs(s - a) < soglia ? 'a' : (s > da && s < a) ? { sposta: s - da } : (s < da ? 'da' : 'a');
+      c2.onpointermove(e);
+    };
+    c2.onpointermove = e => {
+      if (!drag) return;
+      const s = z[0] + Math.max(0, Math.min(1, posX(c2, e))) * (z[1] - z[0]);
+      if (drag === 'da') { const l = a - da; metti(s, Math.max(s + .1, Math.min(a, s + max))); if (a - da < .1) metti(s, s + l); }
+      else if (drag === 'a') metti(da, s);
+      else { const l = a - da; metti(s - drag.sposta, s - drag.sposta + l); }
+    };
+    c2.onpointerup = c2.onpointercancel = () => { if (drag) { drag = null; ricalcolaZoom(); parti(da, a, true); } };
+    tg.querySelector('[data-a="play"]').onclick = () => suona && !soloPezzo ? (testa = ora(), ferma()) : parti(testa >= dur - .05 ? (testa = 0) : testa);
+    tg.querySelector('[data-a="qui"]').onclick = () => { const o = ora(); ferma(); testa = o; metti(o, o + Math.min(3, max)); ricalcolaZoom(); parti(da, a, true); };
+    tg.querySelector('[data-a="pezzo"]').onclick = () => parti(da, a, true);
+    const chiudi = r => { ferma(); cancelAnimationFrame(raf); ctx.close?.(); removeEventListener('resize', dimensiona); f.remove(); fine(r); };
+    tg.querySelector('[data-a="annulla"]').onclick = () => chiudi(null);
+    tg.querySelector('[data-a="ok"]').onclick = () => chiudi({ blob: preparaPezzo(buf, da, a, max), nome: (nome || 'suono').replace(/\.[^.]+$/, '') + '.wav' });
+    addEventListener('resize', dimensiona);
+    dimensiona(); disegna();
+  });
+}
+
+// --- riserva: il browser non decodifica il file (es. .mov su Chrome) → lettore video + registrazione del pezzo
+function tagliaVideo(f, file, max) {
+  return new Promise(fine => {
+    const url = URL.createObjectURL(file);
+    const tg = f.querySelector('.tg');
+    let da = 0, lung = Math.min(3, max);
+    tg.innerHTML = `<h2>✂️ Taglia il suono</h2>
+      <p class="tg-sub">Fai partire il video e premi <b>✂️ Inizia da qui</b> nel punto giusto, poi scegli quanto dura.</p>
+      <video src="${url}" controls playsinline></video>
+      <div class="tg-riga"><button class="taglia" data-a="qui">✂️ Inizia da qui</button><button data-a="m">−0,1 s</button><button data-a="p">+0,1 s</button><span class="tg-info ini"></span></div>
+      <div class="tg-riga"><span class="tg-info">Durata</span><input type="range" min="0.3" max="${max}" step="0.1" value="${lung}"><span class="tg-info lung"></span></div>
+      <div class="tg-riga"><button data-a="pezzo">🔊 Ascolta il pezzo</button>
+        <button class="no" data-a="annulla">Annulla</button><button class="ok" data-a="ok">✓ Usa questo pezzo</button></div>`;
+    const v = tg.querySelector('video'), r = tg.querySelector('input[type=range]');
+    let stop = 0;
+    const info = () => { tg.querySelector('.ini').innerHTML = `inizio <b>${t2(da)}</b>`; tg.querySelector('.lung').innerHTML = `<b>${lung.toFixed(1)} s</b>`; };
+    const pezzo = () => { v.currentTime = da; v.play(); clearTimeout(stop); stop = setTimeout(() => v.pause(), lung * 1000); };
+    tg.querySelector('[data-a="qui"]').onclick = () => { da = v.currentTime; info(); pezzo(); };
+    tg.querySelector('[data-a="m"]').onclick = () => { da = Math.max(0, da - .1); info(); pezzo(); };
+    tg.querySelector('[data-a="p"]').onclick = () => { da += .1; info(); pezzo(); };
+    r.oninput = () => { lung = Number(r.value); info(); };
+    r.onchange = pezzo;
+    tg.querySelector('[data-a="pezzo"]').onclick = pezzo;
+    const chiudi = x => { clearTimeout(stop); v.pause(); URL.revokeObjectURL(url); f.remove(); fine(x); };
+    tg.querySelector('[data-a="annulla"]').onclick = () => chiudi(null);
+    tg.querySelector('[data-a="ok"]').onclick = async () => {
+      // registra in tempo reale il pezzo scelto dal video
+      const b = tg.querySelector('[data-a="ok"]'); b.disabled = true; b.textContent = '⏺️ Registro il pezzo…';
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume();
+        const s = ctx.createMediaElementSource(v), dest = ctx.createMediaStreamDestination();
+        s.connect(dest); s.connect(ctx.destination);
+        const rec = new MediaRecorder(dest.stream), pezzi = [];
+        rec.ondataavailable = e => e.data.size && pezzi.push(e.data);
+        const fatto = new Promise(ok => rec.onstop = ok);
+        v.currentTime = da; await new Promise(ok => v.onseeked = ok);
+        rec.start(); await v.play();
+        await new Promise(ok => setTimeout(ok, lung * 1000)); v.pause(); rec.stop(); await fatto;
+        const grezzo = new Blob(pezzi, { type: rec.mimeType || 'audio/webm' });
+        chiudi({ blob: await pezzoDaBlob(grezzo, max), nome: (file.name || 'video').replace(/\.[^.]+$/, '') + '.wav' });
+      } catch (e) { b.disabled = false; b.textContent = '✓ Usa questo pezzo'; alert('Non riesco a prendere l\'audio da questo video 😕'); }
+    };
+    info();
+  });
+}
+
+// ======================================================
+//  YOUTUBE
+// ======================================================
+export function idYouTube(t) {
+  t = String(t || '').trim();
+  const m = t.match(/(?:youtube\.com\/(?:watch\?.*?v=|shorts\/|embed\/|live\/)|youtu\.be\/|music\.youtube\.com\/watch\?.*?v=)([\w-]{11})/) || t.match(/^([\w-]{11})$/);
+  if (!m) return null;
+  const s = t.match(/[?&#]t=(?:(\d+)h)?(?:(\d+)m)?(\d+)s?/);
+  return { id: m[1], t: s ? (+(s[1] || 0)) * 3600 + (+(s[2] || 0)) * 60 + (+s[3]) : 0 };
+}
+let apiYT = null;
+export function caricaYT() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  return apiYT ||= new Promise(ok => {
+    const prima = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prima?.(); ok(window.YT); };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    }
+  });
+}
+export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
+  return new Promise(fine => {
+    const f = finestra(`<h2>📺 Suono da YouTube</h2>
+      <p class="tg-sub">Incolla il link del video (va bene anche uno Short). Fai partire il video, premi <b>✂️ Inizia da qui</b> nel punto giusto e scegli quanto dura (max ${max} s). Poi <b>🤖 Crea suono</b>: il robot su GitHub lo scarica, lo taglia e lo mette nel gioco.</p>
+      <div class="tg-riga"><input type="text" placeholder="https://youtu.be/…" value="${vecchio ? 'https://youtu.be/' + vecchio.id + '?t=' + Math.floor(vecchio.da) : ''}"><button data-a="carica">Apri</button></div>
+      <div class="tg-corpo"></div>
+      <div class="tg-riga"><button class="no" data-a="annulla">Annulla</button></div>`);
+    const tg = f.querySelector('.tg'), inp = tg.querySelector('input');
+    let player = null, id = null, da = 0, lung = Math.min(2, max), stop = 0, iv = 0;
+    const chiudi = x => { clearTimeout(stop); clearInterval(iv); try { player?.destroy(); } catch (e) {} f.remove(); fine(x); };
+    tg.querySelector('[data-a="annulla"]').onclick = () => chiudi(null);
+    const apri = async () => {
+      const x = idYouTube(inp.value);
+      if (!x) { inp.style.borderColor = '#FF6B6B'; return; }
+      inp.style.borderColor = ''; id = x.id; da = vecchio && vecchio.id === id ? vecchio.da : x.t; if (vecchio && vecchio.id === id) lung = Math.min(max, vecchio.a - vecchio.da);
+      const corpo = tg.querySelector('.tg-corpo');
+      corpo.innerHTML = `<div class="tg-yt"><div id="tg-ytp"></div></div>
+        <div class="tg-riga"><button class="taglia" data-a="qui">✂️ Inizia da qui</button><button data-a="m5">−0,5</button><button data-a="m1">−0,1</button><button data-a="p1">+0,1</button><button data-a="p5">+0,5</button><span class="tg-info ini"></span></div>
+        <div class="tg-riga"><span class="tg-info">Durata</span><input type="range" min="0.3" max="${max}" step="0.1" value="${lung}"><span class="tg-info lung"></span></div>
+        <div class="tg-riga"><button data-a="pezzo">🔊 Ascolta il pezzo</button>
+          ${navigator.mediaDevices?.getDisplayMedia ? '<button data-a="prendi" title="Piano B: cattura l\'audio di questa scheda mentre suona il pezzo">📼 Prendi da qui</button>' : ''}
+          <button class="ok" data-a="ok" ${robot ? '' : 'disabled title="Collega prima GitHub (in alto nello Studio)"'}>🤖 Crea suono</button></div>
+        <p class="tg-sub tg-nota" style="margin-top:8px">${robot ? '' : '🔑 Per il robot serve collegare GitHub (in alto nello Studio). Intanto puoi usare 📼 Prendi da qui.'}</p>`;
+      const info = () => { corpo.querySelector('.ini').innerHTML = `inizio <b>${t2(da)}</b>`; corpo.querySelector('.lung').innerHTML = `<b>${lung.toFixed(1)} s</b>`; };
+      const pezzo = () => { if (!player?.seekTo) return; clearInterval(iv); player.seekTo(da, true); player.playVideo(); iv = setInterval(() => { if (player.getCurrentTime() >= da + lung) { player.pauseVideo(); clearInterval(iv); } }, 40); };
+      info();
+      try { player?.destroy(); } catch (e) {}
+      const YT = await caricaYT();
+      player = new YT.Player('tg-ytp', { videoId: id, playerVars: { start: Math.floor(da), playsinline: 1, rel: 0, modestbranding: 1 } });
+      corpo.querySelector('[data-a="qui"]').onclick = () => { if (!player?.getCurrentTime) return; da = Math.max(0, player.getCurrentTime() - .15); info(); pezzo(); };
+      for (const [k, d] of [['m5', -.5], ['m1', -.1], ['p1', .1], ['p5', .5]]) corpo.querySelector(`[data-a="${k}"]`).onclick = () => { da = Math.max(0, da + d); info(); pezzo(); };
+      const r = corpo.querySelector('input[type=range]');
+      r.oninput = () => { lung = Number(r.value); info(); }; r.onchange = pezzo;
+      corpo.querySelector('[data-a="pezzo"]').onclick = pezzo;
+      corpo.querySelector('[data-a="ok"]').onclick = () => chiudi({ id, da: Math.round(da * 10) / 10, a: Math.round((da + lung) * 10) / 10 });
+      // piano B: cattura l'audio di questa scheda mentre il player suona il pezzo (Chrome/Edge sul computer)
+      const pb = corpo.querySelector('[data-a="prendi"]');
+      if (pb) pb.onclick = async () => {
+        if (!player?.seekTo) return;
+        let st;
+        try { st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); }
+        catch (e) { return alert('Serve il permesso: scegli "Questa scheda" e lascia acceso "Condividi anche l\'audio".'); }
+        const tracce = st.getAudioTracks();
+        if (!tracce.length) { st.getTracks().forEach(t => t.stop()); return alert('Manca l\'audio: nella finestra di condivisione accendi "Condividi anche l\'audio della scheda".'); }
+        pb.disabled = true; pb.textContent = '⏺️ Prendo il pezzo…';
+        try {
+          const rec = new MediaRecorder(new MediaStream(tracce)), pezzi = [];
+          rec.ondataavailable = e => e.data.size && pezzi.push(e.data);
+          const fatto = new Promise(ok => rec.onstop = ok);
+          player.pauseVideo(); player.seekTo(da, true);
+          await new Promise(ok => setTimeout(ok, 400));
+          rec.start(); player.playVideo();
+          await new Promise(ok => setTimeout(ok, lung * 1000 + 700));
+          player.pauseVideo(); rec.stop(); await fatto;
+          st.getTracks().forEach(t => t.stop());
+          const blob = await pezzoDaBlob(new Blob(pezzi, { type: rec.mimeType || 'audio/webm' }), max);
+          chiudi({ blob, nome: `youtube-${id}.wav` });
+        } catch (e) { st.getTracks().forEach(t => t.stop()); pb.disabled = false; pb.textContent = '📼 Prendi da qui'; alert('Non sono riuscito a prendere l\'audio 😕'); }
+      };
+    };
+    tg.querySelector('[data-a="carica"]').onclick = apri;
+    inp.onkeydown = e => { if (e.key === 'Enter') apri(); };
+    inp.onpaste = () => setTimeout(apri, 50);
+    if (vecchio) apri(); else inp.focus();
+  });
+}

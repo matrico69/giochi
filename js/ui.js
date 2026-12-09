@@ -290,18 +290,25 @@ export function repoGitHub() {
   if (!h.endsWith('.github.io')) return null;
   return { owner: h.split('.')[0], repo: location.pathname.split('/').filter(Boolean)[0] || '' };
 }
-export async function caricaSuoniCustom() {
+// opz.repo / opz.token: lo studio passa il repo e la sua chiave (vede subito i file appena salvati)
+export async function caricaSuoniCustom(opz = {}) {
   CUSTOM.clear();
   const base = new URL('../', import.meta.url);
-  const gh = repoGitHub();
+  const gh = opz.repo || repoGitHub();
   if (gh?.repo) {
     try {
-      const r = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/suoni`, { cache: 'no-cache' });
+      const r = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/suoni`, { cache: 'no-store', headers: opz.token ? { Authorization: `Bearer ${opz.token}` } : {} });
       if (r.ok) {
-        const files = (await r.json()).filter(f => f.type === 'file' && /\.(mp3|m4a|aac|wav|ogg|oga|webm|mp4)$/i.test(f.name));
+        // se per la stessa chiave ci sono più file (es. .wav appena caricato e .mp3 vecchio), vince l'mp3 solo se non c'è niente di più nuovo:
+        // il robot trasforma i .wav in .mp3 e cancella il .wav, quindi un .wav presente è sempre il più recente
+        const tutti = (await r.json()).filter(f => f.type === 'file' && /\.(mp3|m4a|aac|wav|ogg|oga|webm|mp4)$/i.test(f.name));
+        const scelti = new Map();
+        for (const f of tutti) { const k = chiaveDaFile(f.name), x = scelti.get(k); if (!x || /\.wav$/i.test(f.name)) scelti.set(k, f); }
+        const files = [...scelti.values()];
         await Promise.all(files.map(async f => {
           try {
-            const url = new URL('suoni/' + f.name, base).href;
+            // raw.githubusercontent: subito aggiornato (le Pages ci mettono un minuto); ?v=sha evita la cache
+            const url = f.download_url ? `${f.download_url}?v=${f.sha}` : new URL('suoni/' + f.name, base).href;
             const buf = await decodifica(await (await fetch(url)).arrayBuffer());
             CUSTOM.set(chiaveDaFile(f.name), { buf, vol: 1, fonte: 'github', url, file: f.name });
           } catch (e) {}

@@ -30,6 +30,12 @@
     .chip { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 900; white-space: nowrap; background: rgba(255,255,255,.14); color: #fff; }
     .chip.mac { background: var(--menta); color: #0F4A35; }
     .chip.github { background: #63B8FF; color: #0D3557; }
+    .chip.robot { background: var(--giallo); color: #5A3A00; animation: pulse 1.6s infinite; }
+    .chip.err { background: #FF8F9B; color: #5A0D16; }
+    .azioni button.yt { background: #FF6B6B; color: #fff; }
+    #gh .row { margin-bottom: 8px; }
+    #gh ol { margin: 6px 0 10px; padding-left: 1.3em; line-height: 1.7; }
+    #gh input[type=password] { flex: 1; min-width: 260px; border: 0; border-radius: 12px; padding: 10px 12px; font: 700 15px var(--font); background: #FFF6E8; color: var(--ink); }
     .azioni { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
     .azioni button, .azioni a { border: 0; border-radius: 12px; padding: 8px 12px; font: 800 15px var(--font); cursor: pointer; background: #FFF6E8; color: var(--ink); text-decoration: none; }
     .azioni button.rec { background: #FF8F9B; }
@@ -60,11 +66,14 @@
 
     <!-- ============ SUONI ============ -->
     <section id="t-suoni">
+      <div class="panel" id="gh">
+        <div class="row"><h2 style="margin:0">🔑 Collegamento a GitHub</h2><span id="gh-stato" class="chip">…</span></div>
+        <div id="gh-corpo"></div>
+      </div>
       <div class="panel info">
-        <b>Come funziona:</b> per ogni suono puoi <b>📁 caricare un file</b> (mp3, m4a, wav…) o <b>🎙️ registrarlo</b> col microfono (max 5 s).
-        Il suono si salva <b>in questo browser</b>: apri questa pagina <b>sul Mac della TV</b>, con lo stesso browser, e premi poi 🔄 Aggiorna in lobby.<br>
-        Per averlo su <b>qualsiasi computer</b>: premi <b>⬇️</b> (scarica il file col nome giusto) e caricalo su GitHub nella cartella
-        <a class="btn" style="padding:2px 10px;font-size:14px" target="_blank" rel="noopener" href="https://github.com/matrico69/giochi/upload/main/suoni">📁 suoni/</a> (Commit changes). Si suona per massimo 6 secondi.
+        <b>Come funziona:</b> su ogni suono premi <b>✂️</b> per prenderlo da un <b>tuo video o audio</b> (anche dal rullino del telefono), <b>🎙️</b> per registrarlo,
+        <b>📺</b> per prenderlo da <b>YouTube</b>. Tagli il pezzo giusto e premi ✓: lo Studio toglie il silenzio iniziale, uniforma il volume e
+        <b>lo salva su GitHub da solo</b>. Il robot lo trasforma in un mp3 leggerissimo e in 1-2 minuti è nel gioco su tutti i dispositivi (🔄 Aggiorna in lobby). Massimo 6 secondi a suono.
       </div>
       <div id="suoni" class="lista"></div>
     </section>
@@ -105,6 +114,8 @@
 import { sfx, audio, esc, toast, ETICHETTE_GIOCO, suoniCustom, caricaSuoniCustom, SuoniDB, suonaOriginale, fileDaChiave, decodifica } from './js/ui.js';
 import { EMOTE, EMOTE_BASE, SPECIALI, SUONI_SPECIALI, ANIM_SPECIALI, specialeDi } from './js/emote.js';
 import { PG, renderBust } from './js/avatar.js';
+import { apriTaglia, apriYouTube } from './js/taglia.js';
+import * as GH from './js/github.js';
 
 const $ = s => document.querySelector(s);
 addEventListener('pointerdown', () => audio.unlock(), { once: true });
@@ -112,7 +123,9 @@ addEventListener('pointerdown', () => audio.unlock(), { once: true });
 let regol = {};
 try { regol = await (await fetch('personaggi/regolazioni.json', { cache: 'no-store' })).json(); } catch (e) {}
 let fusioni = Object.values(regol._fusioni || PG.fusioni || {}).map(f => ({ ...f, skin: [...f.skin] }));
-await caricaSuoniCustom();
+let ghOk = false;
+const ricarica = () => caricaSuoniCustom(ghOk ? { repo: GH.REPO(), token: GH.token() } : {});
+await ricarica();
 
 const skins = [];
 for (const [pg, p] of Object.entries(PG.personaggi || {})) for (const [sk, s] of Object.entries(p.skin || {})) skins.push({ k: `${pg}__${sk}`, pg, sk, nome: `${p.nome} · ${s.nome}`, av: { pg, skin: sk } });
@@ -139,21 +152,114 @@ function righeSuoni() {
   g.push({ titolo: '🎮 Suoni dei giochi', righe: Object.entries(ETICHETTE_GIOCO).map(([k, l]) => ({ k: 'gioco:' + k, e: l.split(' ')[0], nome: l.split(' ').slice(1).join(' '), sub: k })) });
   return g;
 }
+// ---------- collegamento a GitHub ----------
+async function disegnaGH() {
+  const stato = $('#gh-stato'), corpo = $('#gh-corpo');
+  const v = GH.token() ? await GH.verifica() : { ok: false, perche: 'nessuna chiave' };
+  ghOk = v.ok;
+  stato.className = 'chip ' + (v.ok ? 'mac' : 'err');
+  stato.textContent = v.ok ? `✅ collegato a ${v.repo}` : '❌ non collegato';
+  corpo.innerHTML = v.ok
+    ? `<p class="sub" style="margin:0">I suoni che crei qui vanno <b>dritti su GitHub</b> e valgono per tutti. <button class="btn panna" id="gh-via" style="padding:4px 12px;font-size:14px">Scollega</button></p>`
+    : `<p class="sub" style="margin:0 0 6px">${GH.token() ? `La chiave salvata non va: <b>${esc(v.perche)}</b>.<br>` : ''}Serve una volta sola, per far salvare i suoni allo Studio e usare il robot di YouTube:</p>
+      <ol>
+        <li>Apri <a class="btn cielo" style="padding:2px 10px;font-size:14px" target="_blank" rel="noopener" href="${GH.URL_NUOVO_TOKEN}">🔑 Crea una chiave su GitHub</a></li>
+        <li>Nome: <code>studio caciara</code> · Scadenza: quella che vuoi (anche <i>No expiration</i>)</li>
+        <li><b>Repository access</b> → <i>Only select repositories</i> → scegli <code>${esc(GH.REPO().repo)}</code></li>
+        <li><b>Permissions</b> → <i>Repository permissions</i> → <b>Contents</b> → <b>Read and write</b></li>
+        <li><b>Generate token</b>, copia la chiave (inizia con <code>github_pat_</code>) e incollala qui sotto</li>
+      </ol>
+      <div class="row"><input type="password" id="gh-tok" placeholder="github_pat_…" autocomplete="off"><button class="btn menta" id="gh-ok">Collega</button></div>`;
+  if ($('#gh-ok')) $('#gh-ok').onclick = async () => { GH.salvaToken($('#gh-tok').value); await disegnaGH(); if (ghOk) { toast('🔑 Collegato a GitHub'); await ricarica(); disegna(); } };
+  if ($('#gh-via')) $('#gh-via').onclick = () => { GH.salvaToken(''); disegnaGH(); disegna(); };
+}
+
+// ---------- richieste al robot di YouTube in attesa (sopravvivono a un ricarica della pagina) ----------
+const ATTESE = 'caciara-studio-attese';
+const attese = () => { try { return JSON.parse(localStorage.getItem(ATTESE) || '{}'); } catch (e) { return {}; } };
+const salvaAttese = a => { try { localStorage.setItem(ATTESE, JSON.stringify(a)); } catch (e) {} };
+const errori = {};                     // chiave → ultimo errore del robot (solo in questa sessione)
+let giroAttese = 0;
+async function controllaAttese() {
+  clearTimeout(giroAttese);
+  const a = attese(); if (!Object.keys(a).length || !ghOk) return;
+  let cambiato = false;
+  for (const [k, x] of Object.entries(a)) {
+    try {
+      const e = await GH.leggiJSON(`suoni/esiti/${x.rid}.json`);
+      if (!e) { if (Date.now() - x.t > 15 * 60e3) { delete a[k]; errori[k] = 'il robot non ha risposto in 15 minuti'; cambiato = true; } continue; }
+      delete a[k]; cambiato = true;
+      if (e.ok) { delete errori[k]; toast(`🤖 Pronto: <b>${esc(etichetta(k))}</b>`, 3500); x.suona = true; }
+      else { errori[k] = e.errore || 'errore'; toast(`🤖 Il robot non ce l'ha fatta: ${esc(e.errore || '')}`, 7000); }
+      GH.cancella(`suoni/esiti/${x.rid}.json`, 'Esito letto dallo studio').catch(() => {});
+      if (e.ok) { salvaAttese(a); await ricarica(); disegna(); suonaChiaveOFabbrica(k); }
+    } catch (err) {}
+  }
+  salvaAttese(a);
+  if (cambiato) disegna();
+  if (Object.keys(attese()).length) giroAttese = setTimeout(controllaAttese, 8000);
+}
+const etichetta = k => righeSuoni().flatMap(g => g.righe).find(r => r.k === k)?.nome || k;
+
+// ---------- un suono pronto (dal ✂️, dal 🎙️ o dal piano B) → su GitHub, o solo qui se non collegato ----------
+async function usa(k, { blob, nome }) {
+  if (!ghOk) {
+    await SuoniDB.metti({ chiave: k, blob, vol: 1, nome });
+    await ricarica(); disegna(); suonaChiaveOFabbrica(k);
+    return toast('🎵 Salvato <b>solo su questo browser</b>: collega GitHub per averlo ovunque', 4500);
+  }
+  const t = toast('☁️ Salvo su GitHub…', 20000);
+  try {
+    const nomeFile = fileDaChiave(k);
+    // via le versioni vecchie della stessa chiave (il robot farà l'mp3 da questo .wav)
+    for (const f of await GH.elenco('suoni')) if (f.type === 'file' && f.name.replace(/\.[^.]+$/, '') === nomeFile && f.name !== nomeFile + '.wav') await GH.cancella(f.path, `Suono ${k}: via la versione vecchia`);
+    await GH.scrivi(`suoni/${nomeFile}.wav`, blob, `Suono ${k} (dallo studio)`);
+    await SuoniDB.togli(k);
+    delete errori[k];
+    await ricarica(); disegna(); suonaChiaveOFabbrica(k);
+    toast('☁️ Salvato su GitHub: il robot lo comprime e in 1-2 minuti è nel gioco', 4500);
+  } catch (e) {
+    await SuoniDB.metti({ chiave: k, blob, vol: 1, nome });
+    await ricarica(); disegna();
+    toast(`😕 GitHub non ha risposto (${esc(e.dettagli || e.message)}): per ora l'ho salvato su questo browser`, 6000);
+  }
+  t?.remove?.();
+}
+async function daYouTube(k) {
+  const r = await apriYouTube({ max: 6, robot: ghOk });
+  if (!r) return;
+  if (r.blob) return usa(k, r);
+  const rid = `${Date.now()}-${fileDaChiave(k)}`;
+  try {
+    await GH.scrivi(`suoni/richieste/${rid}.json`, { chiave: k, yt: r.id, da: r.da, a: r.a }, `Richiesta suono ${k} da YouTube`);
+    const a = attese(); a[k] = { rid, t: Date.now() }; salvaAttese(a);
+    delete errori[k];
+    toast('🤖 Richiesta mandata: il robot ci mette 1-2 minuti. Puoi intanto fare altro', 5000);
+    disegna(); giroAttese = setTimeout(controllaAttese, 30000);
+  } catch (e) { toast(`😕 Non riesco a mandare la richiesta (${esc(e.dettagli || e.message)})`, 6000); }
+}
+
 function disegnaSuoni() {
+  const att = attese();
   $('#suoni').innerHTML = righeSuoni().map(g => `<div class="gruppo"><h2>${g.titolo}</h2><div class="lista">${g.righe.map(r => {
     const c = suoniCustom.get(r.k);
-    const chip = c ? (c.fonte === 'mac' ? '<span class="chip mac">🎵 tuo · su questo browser</span>' : '<span class="chip github">☁️ da GitHub</span>') : '<span class="chip">🎹 di fabbrica</span>';
+    const chip = att[r.k] ? '<span class="chip robot">🤖 il robot ci lavora…</span>'
+      : errori[r.k] ? `<span class="chip err" title="${esc(errori[r.k])}">❌ robot: ${esc(errori[r.k].slice(0, 40))}…</span>`
+      : !c ? '<span class="chip">🎹 di fabbrica</span>'
+      : c.fonte === 'mac' ? '<span class="chip mac">🎵 solo su questo browser</span>'
+      : /\.wav$/i.test(c.file || '') ? '<span class="chip github">☁️ su GitHub · ⏳ in compressione</span>' : '<span class="chip github">☁️ su GitHub</span>';
     return `<div class="riga" data-k="${esc(r.k)}" data-x="${esc(r.extra || '')}">
       <div class="nome">${r.av ? `<span class="av">${renderBust(r.av, { size: 40 })}</span>` : `<span class="e">${r.e}</span>`}<div>${esc(r.nome)}<small>${esc(r.sub || '')}</small></div></div>
       ${chip}
       <div class="azioni">
         <button data-a="play" title="Ascolta">▶️</button>
         ${c ? '<button data-a="orig" title="Il suono di fabbrica">🎹</button>' : ''}
-        <button data-a="file" title="Carica un file audio">📁</button>
+        <button data-a="file" title="Da un tuo video o audio (anche dal rullino)">✂️</button>
         <button data-a="rec" class="rec" title="Registra col microfono">🎙️</button>
+        <button data-a="yt" class="yt" title="Da YouTube">📺</button>
         ${c?.fonte === 'mac' ? `<input type="range" min="0.1" max="2" step="0.05" value="${c.vol ?? 1}" data-a="vol" title="Volume">
-          <button data-a="giu" title="Scarica il file per GitHub">⬇️</button>
-          <button data-a="via" title="Togli e torna al suono di fabbrica">✕</button>` : ''}
+          ${ghOk ? '' : '<button data-a="giu" title="Scarica il file">⬇️</button>'}` : ''}
+        ${c ? '<button data-a="via" title="Togli e torna al suono di fabbrica">✕</button>' : ''}
       </div></div>`;
   }).join('')}</div></div>`).join('');
   $('#suoni').querySelectorAll('.riga').forEach(r => {
@@ -162,17 +268,26 @@ function disegnaSuoni() {
     btn('play').onclick = () => { audio.unlock(); suonaChiaveOFabbrica(k, x); };
     if (btn('orig')) btn('orig').onclick = () => { audio.unlock(); suonaOriginale(k, x); };
     btn('file').onclick = () => {
-      const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.aac,.webm' });
-      inp.onchange = () => inp.files[0] && salva(k, inp.files[0], inp.files[0].name);
+      const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'audio/*,video/*,.m4a,.mp3,.wav,.ogg,.aac,.webm,.mov,.mp4' });
+      inp.onchange = async () => { if (!inp.files[0]) return; const t = await apriTaglia(inp.files[0], { max: 6 }); if (t) usa(k, t); };
       inp.click();
     };
     btn('rec').onclick = () => registra(k, btn('rec'));
+    btn('yt').onclick = () => daYouTube(k);
     if (btn('vol')) btn('vol').oninput = e => { const c = suoniCustom.get(k); if (c) { c.vol = Number(e.target.value); clearTimeout(c._t); c._t = setTimeout(async () => { const l = await SuoniDB.tutti(); const d = l.find(z => z.chiave === k); if (d) SuoniDB.metti({ ...d, vol: c.vol }); }, 300); } };
     if (btn('vol')) btn('vol').onchange = () => suonaChiaveOFabbrica(k, x);
-    if (btn('via')) btn('via').onclick = async () => { await SuoniDB.togli(k); await caricaSuoniCustom(); disegna(); toast('Tornato al suono di fabbrica'); };
+    if (btn('via')) btn('via').onclick = async () => {
+      const c = suoniCustom.get(k);
+      if (c?.fonte === 'github') {
+        if (!ghOk) return toast('Per togliere un suono da GitHub collega prima GitHub (qui in alto)');
+        if (!confirm(`Togliere "${etichetta(k)}" da GitHub? Torna il suono di fabbrica per tutti.`)) return;
+        try { await GH.cancella(`suoni/${c.file}`, `Via il suono ${k}`); } catch (e) { return toast('😕 GitHub non ha risposto'); }
+      }
+      await SuoniDB.togli(k); delete errori[k]; await ricarica(); disegna(); toast('Tornato al suono di fabbrica');
+    };
     if (btn('giu')) btn('giu').onclick = async () => {
       const l = await SuoniDB.tutti(); const d = l.find(z => z.chiave === k); if (!d) return;
-      const est = (d.nome?.match(/\.[a-z0-9]+$/i)?.[0] || (d.blob.type.includes('mp4') ? '.m4a' : d.blob.type.includes('webm') ? '.webm' : d.blob.type.includes('mpeg') ? '.mp3' : d.blob.type.includes('wav') ? '.wav' : '.m4a')).toLowerCase();
+      const est = (d.nome?.match(/\.[a-z0-9]+$/i)?.[0] || (d.blob.type.includes('wav') ? '.wav' : d.blob.type.includes('mp4') ? '.m4a' : d.blob.type.includes('webm') ? '.webm' : '.mp3')).toLowerCase();
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(d.blob), download: fileDaChiave(k) + est });
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       toast(`Scaricato <b>${esc(fileDaChiave(k) + est)}</b>: caricalo in suoni/ su GitHub`, 4000);
@@ -187,14 +302,6 @@ function suonaChiaveOFabbrica(k, extra) {
     src.buffer = c.buf; g.gain.value = c.vol ?? 1; src.connect(g).connect(ctx.destination); src.start(); src.stop(ctx.currentTime + 6);
   } else suonaOriginale(k, extra);
 }
-async function salva(k, blob, nome) {
-  if (blob.size > 3 * 1024 * 1024) return toast('File troppo grande (max 3 MB): taglialo prima');
-  try { await decodifica(await blob.arrayBuffer()); } catch (e) { return toast('Questo file audio non si riesce a leggere 😕'); }
-  await SuoniDB.metti({ chiave: k, blob, vol: 1, nome });
-  await caricaSuoniCustom(); disegna();
-  suonaChiaveOFabbrica(k);
-  toast('🎵 Suono salvato');
-}
 let registrando = null;
 async function registra(k, b) {
   if (registrando) { registrando.stop(); return; }
@@ -204,12 +311,13 @@ async function registra(k, b) {
   registrando = rec; b.classList.add('on'); b.textContent = '⏹️';
   rec.ondataavailable = e => e.data.size && pezzi.push(e.data);
   rec.onstop = async () => {
-    stream.getTracks().forEach(t => t.stop()); registrando = null;
+    stream.getTracks().forEach(t => t.stop()); registrando = null; b.classList.remove('on'); b.textContent = '🎙️';
     const blob = new Blob(pezzi, { type: rec.mimeType || 'audio/webm' });
-    await salva(k, blob, 'registrato' + (blob.type.includes('mp4') ? '.m4a' : '.webm'));
+    const t = await apriTaglia(new File([blob], 'registrazione' + (blob.type.includes('mp4') ? '.m4a' : '.webm'), { type: blob.type }), { max: 6 });
+    if (t) usa(k, t);
   };
   rec.start();
-  setTimeout(() => rec.state === 'recording' && rec.stop(), 5000);
+  setTimeout(() => rec.state === 'recording' && rec.stop(), 8000);
 }
 
 // ======================================================
@@ -348,6 +456,8 @@ $('#b-copia').onclick = async () => {
 };
 
 function disegna() { if (tab === 'suoni') disegnaSuoni(); else if (tab === 'speciali') disegnaSpeciali(); else disegnaFusioni(); }
+await disegnaGH();
+if (ghOk) { await ricarica(); controllaAttese(); }
 aggiornaJSON();
 disegna();
 </script>
