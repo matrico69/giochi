@@ -192,7 +192,7 @@ export function joinRoom(code, { onMessage, onOpen, onClose }) {
 
 // ------------------------------------------------------------
 let peerjsPromise = null;
-function loadPeerJS() {
+export function loadPeerJS() {
   if (window.Peer) return Promise.resolve();
   if (!peerjsPromise) peerjsPromise = new Promise((res, rej) => {
     const s = document.createElement('script');

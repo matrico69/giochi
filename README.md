@@ -17,6 +17,8 @@ Tutto da **studio.html**, scheda 🔊 Suoni. Su ogni suono (emote, emote special
 
 Ogni suono diventa un **mp3 leggero** (~50 KB, max 6 s) col **volume uniformato** e senza silenzio iniziale, e lo Studio lo **salva su GitHub da solo**: vale per tutti i dispositivi. Il gioco usa solo questi file: niente YouTube durante la serata.
 
+**Lavorare in due (o più)**: chi apre lo Studio con la chiave compare in alto in **👥 Chi c'è adesso**, con il nome e cosa sta facendo. Il suono che un altro sta toccando si colora col suo colore ("✋ Luca · ✂️ taglia") e quando qualcuno salva gli altri lo vedono subito. In alto c'è anche il conteggio dei suoni personalizzati, con il filtro *Tutti / Personalizzati / Di fabbrica*.
+
 **Una volta sola: collegare GitHub** (nello Studio c'è la guida passo passo): crea una chiave su GitHub → *Only select repositories* → `giochi` → *Contents: Read and write* → incollala nello Studio. Resta salvata in quel browser.
 
 **Solo se vuoi usare il robot** e YouTube lo blocca (lo Studio scrive "YouTube ha bloccato il robot"):

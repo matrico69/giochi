@@ -54,6 +54,20 @@
     .steps { margin: 0; padding-left: 1.3em; line-height: 1.8; }
     .gruppo h2 { margin-top: 6px; }
     .hidden { display: none !important; }
+    #insieme { position: sticky; top: 8px; z-index: 5; backdrop-filter: blur(10px); background: rgba(40,28,70,.78); }
+    #ins-lista { gap: 8px; }
+    .pers { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border-radius: 999px; background: rgba(255,255,255,.1); font-weight: 800; font-size: 14px; }
+    .pers i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); display: grid; place-items: center; font-style: normal; font-size: 12px; color: #fff; font-weight: 900; }
+    .pers small { opacity: .75; font-weight: 700; }
+    .pers.io { outline: 2px solid rgba(255,255,255,.35); }
+    #ins-nome { width: 200px; }
+    .riga.occupata { box-shadow: 0 0 0 3px var(--c) inset; position: relative; }
+    .riga .chi { position: absolute; top: -10px; right: 14px; background: var(--c); color: #fff; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.3); white-space: nowrap; }
+    .riga.custom { background: rgba(94,214,168,.1); }
+    #filtri { justify-content: space-between; margin: 4px 0; }
+    .seg { display: flex; gap: 6px; }
+    .seg button { border: 0; border-radius: 999px; padding: 7px 14px; font: 800 14px var(--font); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+    .seg button.on { background: var(--giallo); color: var(--ink); }
     .vuoto { opacity: .6; }
   </style>
 </head>
@@ -62,6 +76,10 @@
   <div class="wrap">
     <h1>🎛️ Studio CACIARA</h1>
     <p class="sub">Suoni personalizzati per emote, skin, fusioni e giochi · emote speciale di ogni skin · emote fusione tra due o più skin.</p>
+    <div class="panel" id="insieme">
+      <div class="row"><h2 style="margin:0">👥 Chi c'è adesso</h2><div id="ins-lista" class="row"></div></div>
+      <div class="row" style="margin-top:8px"><span class="sub" style="margin:0">Il tuo nome</span><input type="text" id="ins-nome" maxlength="16" placeholder="Come ti chiami?"></div>
+    </div>
     <div class="tabs"><button data-t="suoni" class="on">🔊 Suoni</button><button data-t="speciali">⭐ Nomi delle emote</button><button data-t="fusioni">🤝 Fusioni</button></div>
 
     <!-- ============ SUONI ============ -->
@@ -75,6 +93,8 @@
         <b>📺</b> per prenderlo da <b>YouTube</b>. Tagli il pezzo giusto e premi ✓: lo Studio toglie il silenzio iniziale, uniforma il volume e
         <b>lo salva su GitHub da solo</b>. Il robot lo trasforma in un mp3 leggerissimo e in 1-2 minuti è nel gioco su tutti i dispositivi (🔄 Aggiorna in lobby). Massimo 6 secondi a suono.
       </div>
+      <div class="row" id="filtri"><span>🎵 <b id="conta"></b></span>
+        <div class="seg"><button data-f="tutti" class="on">Tutti</button><button data-f="custom">Personalizzati</button><button data-f="fabbrica">Di fabbrica</button></div></div>
       <div id="suoni" class="lista"></div>
     </section>
 
@@ -116,8 +136,10 @@ import { EMOTE, EMOTE_BASE, SPECIALI, SUONI_SPECIALI, ANIM_SPECIALI, specialeDi 
 import { PG, renderBust } from './js/avatar.js';
 import { apriTaglia, apriYouTube } from './js/taglia.js';
 import * as GH from './js/github.js';
+import { insieme } from './js/insieme.js';
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 addEventListener('pointerdown', () => audio.unlock(), { once: true });
 
 let regol = {};
@@ -137,6 +159,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   tab = b.dataset.t;
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   for (const t of ['suoni', 'speciali', 'fusioni']) $('#t-' + t).classList.toggle('hidden', t !== tab);
+  ins.aggiorna({ tab, k: null, cosa: null });
   $('#salva').classList.toggle('hidden', tab === 'suoni');
   disegna();
 });
@@ -152,6 +175,53 @@ function righeSuoni() {
   g.push({ titolo: '🎮 Suoni dei giochi', righe: Object.entries(ETICHETTE_GIOCO).map(([k, l]) => ({ k: 'gioco:' + k, e: l.split(' ')[0], nome: l.split(' ').slice(1).join(' '), sub: k })) });
   return g;
 }
+// ======================================================
+//  👥 CHI C'È ADESSO (presenze in tempo reale)
+// ======================================================
+const COLORI = ['#FF6FA3', '#4FA8FF', '#2FBF8A', '#F5A623', '#9B6BFF', '#FF8A4C', '#18B5C4'];
+let mioNome = ''; try { mioNome = localStorage.getItem('caciara-studio-nome') || ''; } catch (e) {}
+const mioColore = COLORI[Math.floor(Math.random() * COLORI.length)];
+const mioId = Math.random().toString(36).slice(2, 10);
+let presenti = [];
+const NOMI_TAB = { suoni: '🔊 Suoni', speciali: '⭐ Nomi delle emote', fusioni: '🤝 Fusioni' };
+const ins = insieme({
+  stanza: `${GH.REPO().owner}-${GH.REPO().repo}`,
+  io: { id: mioId, nome: mioNome || 'Ospite', colore: mioColore },
+  onStato: l => { presenti = l; disegnaPresenti(); decora(); },
+  onEvento: async ev => {
+    if (ev.t === 'salvato' || ev.t === 'tolto') {
+      toast(`${ev.t === 'salvato' ? '🎵' : '↩️'} <b>${esc(ev.da)}</b> ha ${ev.t === 'salvato' ? 'cambiato' : 'tolto'} <b>${esc(etichetta(ev.k))}</b>`, 3500);
+      await ricarica(); if (tab === 'suoni') disegna();
+    } else if (ev.t === 'regolazioni') toast(`⚠️ <b>${esc(ev.da)}</b> sta salvando nomi delle emote / fusioni: <b>ricarica la pagina</b> prima di modificarli tu`, 7000);
+  },
+});
+$('#ins-nome').value = mioNome;
+$('#ins-nome').onchange = () => { mioNome = $('#ins-nome').value.trim().slice(0, 16); try { localStorage.setItem('caciara-studio-nome', mioNome); } catch (e) {} ins.aggiorna({ nome: mioNome || 'Ospite' }); };
+if (!mioNome) setTimeout(() => $('#ins-nome').focus(), 400);
+ins.aggiorna({ tab: 'suoni' });
+const tocca = (k, cosa) => ins.aggiorna({ k, cosa });
+const lascia = () => ins.aggiorna({ k: null, cosa: null });
+function disegnaPresenti() {
+  $('#ins-lista').innerHTML = presenti.map(p => {
+    const io = p.id === mioId;
+    const cosa = p.k ? `${p.cosa || '✋'} ${etichetta(p.k)}` : NOMI_TAB[p.tab] || '👀';
+    return `<span class="pers ${io ? 'io' : ''}" style="--c:${p.colore}"><i>${esc((p.nome || '?')[0].toUpperCase())}</i>${esc(p.nome)}${io ? ' (tu)' : ''} <small>· ${esc(cosa)}</small></span>`;
+  }).join('') + (presenti.length < 2 ? '<span class="sub" style="margin:0">Ci sei solo tu: chi apre lo Studio con la chiave compare qui</span>' : '');
+}
+function decora() {
+  $$('#suoni .riga').forEach(r => { r.classList.remove('occupata'); r.querySelector('.chi')?.remove(); });
+  for (const p of presenti) {
+    if (!p.k || p.id === mioId) continue;
+    const r = $(`#suoni .riga[data-k="${CSS.escape(p.k)}"]`); if (!r) continue;
+    r.classList.add('occupata'); r.style.setProperty('--c', p.colore);
+    r.insertAdjacentHTML('beforeend', `<span class="chi">✋ ${esc(p.nome)} · ${esc(p.cosa || '')}</span>`);
+  }
+}
+// i cambiamenti fatti da altri (e dal robot) arrivano anche da soli ogni minuto e mezzo
+setInterval(async () => { if (document.hidden || tab !== 'suoni' || presenti.find(p => p.id === mioId)?.k) return; const prima = [...suoniCustom].map(([k, c]) => k + (c.file || '')).join(); await ricarica(); if ([...suoniCustom].map(([k, c]) => k + (c.file || '')).join() !== prima) disegna(); }, 90000);
+let filtro = 'tutti';
+$$('#filtri [data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; $$('#filtri [data-f]').forEach(x => x.classList.toggle('on', x === b)); disegna(); });
+
 // ---------- collegamento a GitHub ----------
 async function disegnaGH() {
   const stato = $('#gh-stato'), corpo = $('#gh-corpo');
@@ -192,7 +262,7 @@ async function controllaAttese() {
       if (e.ok) { delete errori[k]; toast(`🤖 Pronto: <b>${esc(etichetta(k))}</b>`, 3500); x.suona = true; }
       else { errori[k] = e.errore || 'errore'; toast(`🤖 Il robot non ce l'ha fatta: ${esc(e.errore || '')}`, 7000); }
       GH.cancella(`suoni/esiti/${x.rid}.json`, 'Esito letto dallo studio').catch(() => {});
-      if (e.ok) { salvaAttese(a); await ricarica(); disegna(); suonaChiaveOFabbrica(k); }
+      if (e.ok) { salvaAttese(a); ins.evento({ t: 'salvato', k }); await ricarica(); disegna(); suonaChiaveOFabbrica(k); }
     } catch (err) {}
   }
   salvaAttese(a);
@@ -216,6 +286,7 @@ async function usa(k, { blob, nome }) {
     await GH.scrivi(`suoni/${nomeFile}.wav`, blob, `Suono ${k} (dallo studio)`);
     await SuoniDB.togli(k);
     delete errori[k];
+    ins.evento({ t: 'salvato', k });
     await ricarica(); disegna(); suonaChiaveOFabbrica(k);
     toast('☁️ Salvato su GitHub: il robot lo comprime e in 1-2 minuti è nel gioco', 4500);
   } catch (e) {
@@ -242,14 +313,18 @@ async function daYouTube(k) {
 
 function disegnaSuoni() {
   const att = attese();
-  $('#suoni').innerHTML = righeSuoni().map(g => `<div class="gruppo"><h2>${g.titolo}</h2><div class="lista">${g.righe.map(r => {
+  const gruppi = righeSuoni();
+  const tutte = gruppi.flatMap(g => g.righe), nCustom = tutte.filter(r => suoniCustom.has(r.k)).length;
+  $('#conta').textContent = `${nCustom} su ${tutte.length} suoni personalizzati`;
+  const passa = r => filtro === 'tutti' || (filtro === 'custom') === (suoniCustom.has(r.k) || !!att[r.k]);
+  $('#suoni').innerHTML = gruppi.map(g => ({ ...g, righe: g.righe.filter(passa) })).filter(g => g.righe.length).map(g => `<div class="gruppo"><h2>${g.titolo} <small style="opacity:.6;font-size:15px">${g.righe.filter(r => suoniCustom.has(r.k)).length} personalizzati</small></h2><div class="lista">${g.righe.map(r => {
     const c = suoniCustom.get(r.k);
     const chip = att[r.k] ? '<span class="chip robot">🤖 il robot ci lavora…</span>'
       : errori[r.k] ? `<span class="chip err" title="${esc(errori[r.k])}">❌ robot: ${esc(errori[r.k].slice(0, 40))}…</span>`
       : !c ? '<span class="chip">🎹 di fabbrica</span>'
       : c.fonte === 'mac' ? '<span class="chip mac">🎵 solo su questo browser</span>'
       : /\.wav$/i.test(c.file || '') ? '<span class="chip github">☁️ su GitHub · ⏳ in compressione</span>' : '<span class="chip github">☁️ su GitHub</span>';
-    return `<div class="riga" data-k="${esc(r.k)}" data-x="${esc(r.extra || '')}">
+    return `<div class="riga ${c ? 'custom' : ''}" data-k="${esc(r.k)}" data-x="${esc(r.extra || '')}">
       <div class="nome">${r.av ? `<span class="av">${renderBust(r.av, { size: 40 })}</span>` : `<span class="e">${r.e}</span>`}<div>${esc(r.nome)}<small>${esc(r.sub || '')}</small></div></div>
       ${chip}
       <div class="azioni">
@@ -270,11 +345,13 @@ function disegnaSuoni() {
     if (btn('orig')) btn('orig').onclick = () => { audio.unlock(); suonaOriginale(k, x); };
     btn('file').onclick = () => {
       const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'audio/*,video/*,.m4a,.mp3,.wav,.ogg,.aac,.webm,.mov,.mp4' });
-      inp.onchange = async () => { if (!inp.files[0]) return; const t = await apriTaglia(inp.files[0], { max: 6 }); if (t) usa(k, t); };
+      tocca(k, '✂️ taglia');
+      inp.oncancel = lascia;
+      inp.onchange = async () => { if (!inp.files[0]) return lascia(); const t = await apriTaglia(inp.files[0], { max: 6 }); if (t) await usa(k, t); lascia(); };
       inp.click();
     };
-    btn('rec').onclick = () => registra(k, btn('rec'));
-    btn('yt').onclick = () => daYouTube(k);
+    btn('rec').onclick = () => { if (!registrando) tocca(k, '🎙️ registra'); registra(k, btn('rec')); };
+    btn('yt').onclick = async () => { tocca(k, '📺 YouTube'); await daYouTube(k); lascia(); };
     if (btn('vol')) btn('vol').oninput = e => { const c = suoniCustom.get(k); if (c) { c.vol = Number(e.target.value); clearTimeout(c._t); c._t = setTimeout(async () => { const l = await SuoniDB.tutti(); const d = l.find(z => z.chiave === k); if (d) SuoniDB.metti({ ...d, vol: c.vol }); }, 300); } };
     if (btn('vol')) btn('vol').onchange = () => suonaChiaveOFabbrica(k, x);
     if (btn('via')) btn('via').onclick = async () => {
@@ -284,7 +361,7 @@ function disegnaSuoni() {
         if (!confirm(`Togliere "${etichetta(k)}" da GitHub? Torna il suono di fabbrica per tutti.`)) return;
         try { await GH.cancella(`suoni/${c.file}`, `Via il suono ${k}`); } catch (e) { return toast('😕 GitHub non ha risposto'); }
       }
-      await SuoniDB.togli(k); delete errori[k]; await ricarica(); disegna(); toast('Tornato al suono di fabbrica');
+      await SuoniDB.togli(k); delete errori[k]; if (c?.fonte === 'github') ins.evento({ t: 'tolto', k }); await ricarica(); disegna(); toast('Tornato al suono di fabbrica');
     };
     if (btn('giu')) btn('giu').onclick = async () => {
       const l = await SuoniDB.tutti(); const d = l.find(z => z.chiave === k); if (!d) return;
@@ -294,7 +371,9 @@ function disegnaSuoni() {
       toast(`Scaricato <b>${esc(fileDaChiave(k) + est)}</b>: caricalo in suoni/ su GitHub`, 4000);
     };
   });
+  decora();
 }
+
 function suonaChiaveOFabbrica(k, extra) {
   const c = suoniCustom.get(k);
   if (c?.buf) {
@@ -315,7 +394,8 @@ async function registra(k, b) {
     stream.getTracks().forEach(t => t.stop()); registrando = null; b.classList.remove('on'); b.textContent = '🎙️';
     const blob = new Blob(pezzi, { type: rec.mimeType || 'audio/webm' });
     const t = await apriTaglia(new File([blob], 'registrazione' + (blob.type.includes('mp4') ? '.m4a' : '.webm'), { type: blob.type }), { max: 6 });
-    if (t) usa(k, t);
+    if (t) await usa(k, t);
+    lascia();
   };
   rec.start();
   setTimeout(() => rec.state === 'recording' && rec.stop(), 8000);
@@ -451,6 +531,7 @@ function aggiornaJSON() {
   $('#json').value = JSON.stringify(r, null, 1);
 }
 $('#b-copia').onclick = async () => {
+  ins.evento({ t: 'regolazioni' });
   aggiornaJSON();
   try { await navigator.clipboard.writeText($('#json').value); } catch (e) { $('#json').select(); document.execCommand('copy'); }
   $('#copiato').textContent = '✅ Copiato!'; setTimeout(() => $('#copiato').textContent = '', 2500);
