@@ -578,6 +578,17 @@
    "emoji": "🕷️",
    "suono": "ninja",
    "anim": "ninja"
+  },
+  {
+   "id": "sogno-americano",
+   "skin": [
+    "giulia__2468",
+    "fabio__lemmeborrow20"
+   ],
+   "nome": "Sogno americano",
+   "emoji": "🗽",
+   "suono": "fanfara",
+   "anim": "gloria"
   }
  ],
  "antoniomispiego__manduriacalcio": {
@@ -999,5 +1010,18 @@
    "nome": "Linguaccia",
    "emoji": "😜"
   }
+ },
+ "giulia__2468": {
+  "skin": "2468",
+  "speciale": {
+   "base": "regina",
+   "nome": "American Dream",
+   "emoji": "🇺🇸"
+  },
+  "faccia": [
+   506,
+   290,
+   245
+  ]
  }
 }
