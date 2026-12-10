@@ -5,6 +5,7 @@
 // ============================================================
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter, PG } from './avatar.js';
+import { avviaTrailer } from './trailer.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
@@ -242,6 +243,7 @@ function titleScreen() {
 
 async function lobby() {
   stopGame();
+  chiudiVetrina(true);
   show('lobby');
   for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' });
   renderPlayers();
@@ -463,8 +465,87 @@ async function chiudiTorneo() {
 }
 
 function selectGame(id) {
-  if (S.selected === id) return;
-  S.selected = id; sfx.pop(); evidenziaGioco(); updateStart(); gmSync();
+  if (S.selected !== id) { S.selected = id; sfx.pop(); evidenziaGioco(); updateStart(); gmSync(); }
+  apriVetrina();
+}
+
+// ------------------------------------------------------------
+//  Vetrina del gioco scelto (la carta si allarga, trailer sotto)
+// ------------------------------------------------------------
+let fermaTrailer = null, vetrinaId = null;
+const vetrinaAperta = () => !$('#vetrina').classList.contains('hidden');
+function castTrailer() {
+  const av = playersList().map(p => p.avatar).filter(Boolean);
+  // pochi giocatori: si aggiungono personaggi a caso, così il trailer ha sempre un po' di gente
+  const pers = Object.entries(PG?.personaggi || {}).flatMap(([pg, v]) => Object.keys(v.skin || {}).map(skin => ({ pg, skin })));
+  while (av.length < 4 && pers.length) av.push(pers.splice(Math.floor(Math.random() * pers.length), 1)[0]);
+  return av;
+}
+// rettangolo della carta dentro il pannello (in px della tela, il pannello è scalato)
+function insetCarta(id) {
+  const pan = $('.games-panel'), i = S.games.findIndex(g => g.id === id);
+  const card = $$('#games .game-card')[i];
+  const pr = pan.getBoundingClientRect(), k = pr.width / pan.offsetWidth || 1;
+  if (!card) return 'inset(40% 40% 40% 40% round 26px)';
+  const r = card.getBoundingClientRect();
+  const t = (r.top - pr.top) / k, l = (r.left - pr.left) / k, b = (pr.bottom - r.bottom) / k, rt = (pr.right - r.right) / k;
+  return `inset(${t}px ${rt}px ${b}px ${l}px round 26px)`;
+}
+function riempiVetrina(g, dir = 0) {
+  const inn = $('#vt-in');
+  inn.style.setProperty('--gc', g.colore || '#B98BFF');
+  $('#vetrina').style.setProperty('--gc', g.colore || '#B98BFF');
+  inn.innerHTML = `<div class="vt-sx ${dir ? 'cambio' : ''}" style="--dir:${dir}">
+      <div class="vt-ic">${g.icona || '🎲'}</div>
+      <h2 class="vt-nome">${esc(g.nome)}</h2>
+      <div class="vt-chips"><span>${g.collegamento ? '📱 Coi telefoni' : '📺 Solo TV'}</span><span>👥 ${g.minGiocatori || 1}+ giocatori</span></div>
+    </div>
+    <div class="vt-dx ${dir ? 'cambio' : ''}" style="--dir:${dir}">
+      <p class="vt-desc">${esc(g.descrizione || '')}</p>
+      <p class="vt-hint">▶ <b>Inizia</b> per giocare · <kbd>‹</kbd> <kbd>›</kbd> cambia gioco</p>
+    </div>
+    <div class="vt-bar"><button class="btn round panna" data-vt="-1">‹</button><button class="btn panna" data-vt="griglia">▦ Tutti i giochi</button><button class="btn round panna" data-vt="1">›</button></div>`;
+  inn.querySelectorAll('[data-vt]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const v = b.dataset.vt;
+    if (v === 'griglia') return chiudiVetrina();
+    moveSelection(Number(v), 0);
+  });
+  fermaTrailer?.();
+  fermaTrailer = avviaTrailer($('#vt-trailer'), { id: g.id, icona: g.icona, colore: g.colore, nome: g.nome, cast: castTrailer() });
+}
+function apriVetrina() {
+  const g = S.games.find(x => x.id === S.selected && !x.presto);
+  if (!g || S.screen !== 'lobby') return;
+  const v = $('#vetrina');
+  if (vetrinaAperta()) {
+    if (vetrinaId === g.id) return;
+    // già aperta: cambio gioco con scivolata nella direzione giusta
+    const dir = S.games.findIndex(x => x.id === g.id) > S.games.findIndex(x => x.id === vetrinaId) ? 1 : -1;
+    vetrinaId = g.id; riempiVetrina(g, dir);
+    return;
+  }
+  vetrinaId = g.id;
+  riempiVetrina(g);
+  // parte dalla forma della carta e si allarga fino a riempire il pannello
+  v.classList.remove('hidden', 'chiude');
+  v.style.transition = 'none';
+  v.style.clipPath = insetCarta(g.id);
+  void v.offsetWidth;
+  v.style.transition = '';
+  v.classList.add('apre');
+  v.style.clipPath = 'inset(0px 0px 0px 0px round 30px)';
+  sfx.whoosh();
+}
+function chiudiVetrina(subito = false) {
+  const v = $('#vetrina');
+  if (!vetrinaAperta()) return;
+  const fine = () => { v.classList.add('hidden'); v.classList.remove('apre', 'chiude'); fermaTrailer?.(); fermaTrailer = null; vetrinaId = null; };
+  if (subito) return fine();
+  v.classList.add('chiude');
+  v.style.clipPath = insetCarta(vetrinaId);
+  sfx.click();
+  setTimeout(fine, 480);
 }
 function moveSelection(dx, dy) {
   const ok = S.games.filter(g => !g.presto);
@@ -991,6 +1072,7 @@ async function startGame(id) {
   const meta = S.games.find(g => g.id === id && !g.presto);
   if (!meta) return;
   S.selected = id;
+  chiudiVetrina(true);
   closeOverlay(); $$('.popover').forEach(x => x.remove());
   show('game');
   const stage = $('#stage');
@@ -1169,6 +1251,7 @@ addEventListener('keydown', e => {
   // in lobby: classifica del torneo / podio finale aperti → Avanti
   else if (S.screen === 'lobby' && S.nextWaiters.length && (k === ' ' || k === 'enter')) { e.preventDefault(); next(); }
   else if (S.screen === 'lobby' && k === 'enter' && !S.overlay && canStart()) startGame(S.selected);
+  else if (k === 'escape' && S.screen === 'lobby' && !S.overlay && vetrinaAperta()) chiudiVetrina();
   else if (k === 'escape') {
     if (S.overlay && S.overlay !== 'pause' && S.overlay !== 'scores' && S.overlay !== 'podium') { if (S.overlay === 'capo') chiudiVotoCapo(true); else closeOverlay(); }
     else if (S.screen === 'game') { if (confirm('Tornare alla lobby? Il gioco in corso finisce.')) lobby(); }
