@@ -286,3 +286,6 @@ body.pt-on #timer { display: none !important; }
 .ptp, .ptp * { -webkit-touch-callout: none; }
 .ptp-perm { flex: 0 0 auto; margin-top: 4px; font-size: 1em; padding: 12px 18px; }
 .ptp-tap .ptp-perm { width: 100%; }
+/* conta: tastierino sul telefono (prima usava .ptp-num del dado e diventava un quadrato giallo gigante) */
+.ptp-conta { gap: 14px; padding: 0 6px; }
+.ptp-conta .ptp-t { font-size: 1.1em !important; text-align: center; }

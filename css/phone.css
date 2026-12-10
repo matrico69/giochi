@@ -144,3 +144,9 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .vp-e { font-size: 56px; line-height: 1; }
 .vp-box b { font: 700 2em var(--font-title); }
 .vp-box small { color: var(--ink-soft); font-weight: 700; }
+
+/* menu ⚙️ del capo */
+.capo-menu { display: flex; flex-direction: column; gap: 10px; }
+.capo-menu h2 { margin-bottom: 6px; }
+/* nome nella barra: più spazio */
+#em-off { display: block; text-align: center; }

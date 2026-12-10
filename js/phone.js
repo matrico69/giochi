@@ -128,7 +128,6 @@ function onMessage(m) {
     case 'emote-stato':
       emoteOn = !!m.on;
       $('#em-off').classList.toggle('hidden', emoteOn);
-      $('#b-muto').textContent = emoteOn ? '🔊' : '🔇';
       break;
     case 'you':
       me = m.player; if (m.sp) spTv = m.sp; drawHeader(); disegnaSpeciale();
@@ -275,7 +274,6 @@ let capo = null;   // { id, nome, attivo, voto, stato? }
 const sonoCapo = () => capo?.attivo && capo.id === pid;
 function disegnaCapo() {
   $('#b-capo').classList.toggle('hidden', !sonoCapo());
-  $('#b-muto').classList.toggle('hidden', !sonoCapo());
   if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
   const box = $('#capo-lobby');
   if (box) {
@@ -323,15 +321,29 @@ function pannelloCapo() {
   box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));
   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => capoCmd({ cmd: 'action', id: b.dataset.a }));
 }
-// 🔊/🔇 in alto (solo il capo): audio delle emote acceso/spento per tutti (le emote si mandano sempre)
-$('#b-muto').onclick = () => { vibrate(20); capoCmd({ cmd: 'emote-mute' }); };
-// 👑 in alto (solo il capo): rifare la votazione, con conferma
-$('#b-capo').onclick = () => {
-  sfx.pop();
+// ⚙️ in alto (solo il capo): un solo tasto con le sue impostazioni, così il nome nella barra resta leggibile
+function rifaiVoto() {
   if (capo?.voto) return;
   if (capo?.stato && capo.stato.screen !== 'lobby') return toast('La votazione si può rifare solo in lobby');
   conferma({ e: '👑', titolo: 'Nuova votazione?', testo: 'Tutti votano di nuovo il capo lobby: potresti non esserlo più!', si: '🗳️ Sì, rifacciamola', no: 'No, resto io' })
     .then(ok => { if (ok) { vibrate(20); room?.send({ t: 'capo-avvia' }); } });
+}
+$('#b-capo').onclick = () => {
+  sfx.pop();
+  const d = document.createElement('div');
+  d.className = 'fus-chiede';
+  d.innerHTML = `<div class="fus-box capo-menu"><div class="fus-e">⚙️</div><h2>Impostazioni del capo</h2>
+    <button class="btn big ${emoteOn ? 'panna' : 'giallo'}" data-m="muto">${emoteOn ? '🔇 Spegni l\'audio delle emote' : '🔊 Riaccendi l\'audio delle emote'}</button>
+    <button class="btn big panna" data-m="voto">🗳️ Rifai la votazione del capo</button>
+    <button class="btn" data-m="chiudi">Chiudi</button></div>`;
+  document.body.appendChild(d);
+  d.onclick = e => {
+    const m = e.target.closest('[data-m]')?.dataset.m;
+    if (!m && e.target !== d) return;
+    d.remove();
+    if (m === 'muto') { vibrate(20); capoCmd({ cmd: 'emote-mute' }); }
+    else if (m === 'voto') rifaiVoto();
+  };
 };
 // finestrella di conferma
 function conferma({ e = '❓', titolo, testo = '', si = 'Sì', no = 'Annulla' }) {

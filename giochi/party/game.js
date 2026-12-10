@@ -1174,7 +1174,7 @@ export default {
       pulizia.push(() => clearInterval(iv));
     } else if (view === 'mg-conta') {
       let val = '';
-      root.innerHTML = `<div class="ptp ptp-num"><p class="ptp-t">Quanti ${d.e} erano?</p><div class="ptp-disp">?</div>
+      root.innerHTML = `<div class="ptp ptp-conta"><p class="ptp-t">Quanti ${d.e} erano?</p><div class="ptp-disp">?</div>
         <div class="ptp-tast">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map(k => `<button data-k="${k}" class="${k === '✓' ? 'ok' : ''}">${k}</button>`).join('')}</div></div>`;
       const disp = root.querySelector('.ptp-disp');
       root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {

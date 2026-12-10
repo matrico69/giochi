@@ -200,7 +200,6 @@ function statoRete(p) {
   if (q && (q.silenzio > SILENZIO_LENTO || (q.rtt ?? 0) > SOGLIA_LENTO)) return 'lento';
   return 'ok';
 }
-const pallino = p => { const r = statoRete(p); return r ? `<i class="rete r-${r}" title="${{ ok: 'collegato', lento: 'connessione lenta', off: 'scollegato' }[r]}"></i>` : ''; };
 function aggiornaPallini() {
   let cambiato = false;
   for (const p of S.players.values()) {
@@ -385,11 +384,11 @@ function renderPlayers(newId) {
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderBust(p.avatar, { size: 84 })}${pallino(p)}</div>
+      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
       <div class="nm">${esc(p.name)}</div>
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
-      ${p.id === S.capo ? '<div class="corona" title="capo lobby">👑</div>' : ''}
+      ${p.id === S.capo && !gmCollegato() ? '<div class="corona" title="capo lobby">👑</div>' : ''}
     </div>`);
     d.onclick = e => playerMenu(p, d);
     box.appendChild(d);
@@ -561,12 +560,14 @@ function apriVetrina() {
   v.style.transition = '';
   v.classList.add('apre');
   v.style.clipPath = 'inset(0px 0px 0px 0px round 30px)';
+  $('.games-panel').classList.add('vetrina-on');
   sfx.whoosh();
 }
 function chiudiVetrina(subito = false) {
   const v = $('#vetrina');
   if (!vetrinaAperta()) return;
   const fine = () => { v.classList.add('hidden'); v.classList.remove('apre', 'chiude'); fermaTrailer?.(); fermaTrailer = null; vetrinaId = null; };
+  $('.games-panel').classList.remove('vetrina-on');
   if (subito) return fine();
   v.classList.add('chiude');
   v.style.clipPath = insetCarta(vetrinaId);
@@ -632,6 +633,7 @@ async function gmPanel() {
 function updateGmDot() {
   const on = [...S.peers.values()].some(x => x.kind === 'gm');
   $('#gm-dot')?.classList.toggle('on', on);
+  if (S.screen === 'lobby') renderPlayers(); else bottoneCapo();
   capoSync();
 }
 
@@ -748,8 +750,11 @@ async function chiudiVotoCapo(annulla) {
 function bottoneCapo() {
   const b = $('#b-capo'); if (!b) return;
   const p = S.players.get(S.capo);
-  b.textContent = p ? `👑 Capo: ${p.name}` : '👑 Vota il capo';
-  b.classList.toggle('giallo', !!p); b.classList.toggle('panna', !p);
+  const gm = gmCollegato();
+  // col game master il capo lobby non conta: niente "Capo: …" né corona
+  b.textContent = p && !gm ? `👑 Capo: ${p.name}` : '👑 Vota il capo';
+  b.classList.toggle('giallo', !!p && !gm); b.classList.toggle('panna', !p || gm);
+  $$('.pl .corona').forEach(c => c.classList.toggle('hidden', gm));
   b.title = gmCollegato() ? 'C\'è il game master: il capo lobby è in pausa' : 'Nuova votazione per il capo lobby';
   b.classList.toggle('spento', gmCollegato());
 }
@@ -836,7 +841,7 @@ function renderScorebar(marks = {}) {
   for (const p of list) {
     let e = existing.get(p.id);
     if (!e) {
-      e = el(`<div class="sb pop-in" data-id="${p.id}"><span class="av">${renderBust(p.avatar, { size: 62 })}${pallino(p)}</span><div class="col"><span class="n"></span><span class="s"></span></div></div>`);
+      e = el(`<div class="sb pop-in" data-id="${p.id}"><span class="av">${renderBust(p.avatar, { size: 62 })}</span><div class="col"><span class="n"></span><span class="s"></span></div></div>`);
       bar.appendChild(e);
     }
     e.querySelector('.n').textContent = p.name;
