@@ -37,15 +37,17 @@ async function openRelay() {
     return [{ urls: [`turn:${h}:80`, `turn:${h}:443`, `turn:${h}:443?transport=tcp`, `turns:${h}:443?transport=tcp`], username, credential }];
   } catch (e) { return []; }
 }
-let icePromise = null;
-export function iceServers() {
-  if (icePromise) return icePromise;
-  icePromise = (async () => {
+// Metered a pagamento-gratis (500 MB/mese): si usa SOLO come riserva, quando il primo tentativo
+// (Open Relay senza account + server pubblici) non riesce a collegare. Così i 500 MB durano.
+let meteredPromise = null;
+function metered() {
+  if (meteredPromise) return meteredPromise;
+  meteredPromise = (async () => {
     try {
-      const c = JSON.parse(sessionStorage.getItem('caciara-ice') || 'null');
-      if (c && Date.now() - c.t < 6 * 3600e3 && c.v === 2) return c.list;
+      const c = JSON.parse(sessionStorage.getItem('caciara-metered') || 'null');
+      if (c && Date.now() - c.t < 6 * 3600e3) return c.list;
     } catch (e) {}
-    let extra = [];
+    let list = [];
     try {
       const conf = await fetch(new URL('../rete.json', import.meta.url), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
       const m = conf?.metered;
@@ -53,16 +55,21 @@ export function iceServers() {
         const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 5000);
         const r = await fetch(`https://${m.app}.metered.live/api/v1/turn/credentials?apiKey=${encodeURIComponent(m.apiKey)}`, { signal: ctrl.signal });
         clearTimeout(t);
-        if (r.ok) extra = (await r.json()).filter(x => x && x.urls);
+        if (r.ok) list = (await r.json()).filter(x => x && x.urls);
       }
-    } catch (e) { /* senza chiave o offline: restano i server di base */ }
-    const list = [...extra, ...(await openRelay()), ...ICE_BASE];
-    try { sessionStorage.setItem('caciara-ice', JSON.stringify({ t: Date.now(), list, v: 2 })); } catch (e) {}
+    } catch (e) { /* senza chiave o offline: niente Metered */ }
+    if (list.length) try { sessionStorage.setItem('caciara-metered', JSON.stringify({ t: Date.now(), list })); } catch (e) {}
+    else meteredPromise = null;   // riprova la prossima volta
     return list;
   })();
-  return icePromise;
+  return meteredPromise;
 }
-const configPeer = async () => ({ debug: 0, config: { iceServers: await iceServers(), iceCandidatePoolSize: 2 } });
+// livello 0 = Open Relay + pubblici; livello 1 = in più Metered (500 MB)
+export async function iceServers(livello = 0) {
+  const base = [...(await openRelay()), ...ICE_BASE];
+  return livello >= 1 ? [...(await metered()), ...base] : base;
+}
+const configPeer = async (livello = 0) => ({ debug: 0, config: { iceServers: await iceServers(livello), iceCandidatePoolSize: 2 } });
 
 export function randomCode(len = 4) {
   let s = '';
@@ -233,7 +240,9 @@ export function joinRoom(code, { onMessage, onOpen, onClose, onQualita }) {
     if (!alive) return;
     if (!peer || peer.destroyed) {
       // id nuovo a ogni sessione PeerJS per evitare conflitti dopo standby del telefono
-      peer = new window.Peer(myId + '-' + randomId().slice(0, 4), await configPeer());
+      // primo tentativo: ponti gratuiti; se non si è collegato, dal secondo in poi anche Metered
+      const livello = Number(sessionStorage.getItem('caciara-livello') || 0);
+      peer = new window.Peer(myId + '-' + randomId().slice(0, 4), await configPeer(livello));
       if (!alive) return;
       peer.on('error', err => { if (err.type === 'peer-unavailable') closed(); });
       peer.on('disconnected', () => { setTimeout(() => peer && !peer.destroyed && peer.reconnect(), 1000); });
@@ -252,6 +261,8 @@ export function joinRoom(code, { onMessage, onOpen, onClose, onQualita }) {
     if (!alive) return;
     if (!connected && Date.now() - connectStarted < 16000) return; // sta ancora collegandosi (coi dati può volerci di più)
     if (!connected || Date.now() - lastPong > 14000) {
+      // non è riuscito a collegarsi: al prossimo giro si prova anche con Metered (e lo si ricorda per questa sessione)
+      if (!connected) sessionStorage.setItem('caciara-livello', '1');
       closed();
       try { peer && peer.destroy(); } catch (e) {}
       peer = null;
