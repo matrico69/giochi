@@ -44,7 +44,8 @@ let vol = Number(localStorage.getItem('caciara-musica') ?? .35);
 if (!Number.isFinite(vol)) vol = .35;
 let attenuazione = 1;
 let corrente = null;   // { id, stop() }
-const LIVELLO = .22;   // sottofondo: anche al 100% resta bassa rispetto agli effetti
+const LIVELLO = .22;
+const DISSOLVENZA = .45;   // s: brevissima dissolvenza incrociata tra un brano e l'altro (es. cambiando gioco nella vetrina)   // sottofondo: anche al 100% resta bassa rispetto agli effetti
 
 function prepara() {
   ctx = contestoAudio();
@@ -118,7 +119,8 @@ function avviaGenerato(id) {
   const A = frase(), Bf = frase();
   const forma = [A, A, Bf, A];
   const passo = 60 / B.bpm / 4;   // un sedicesimo
-  const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
+  const bus = ctx.createGain(); bus.connect(master);
+  bus.gain.setValueAtTime(0, ctx.currentTime); bus.gain.linearRampToValueAtTime(1, ctx.currentTime + DISSOLVENZA);
   let s = 0, prossimo = ctx.currentTime + .08, vivo = true;
   const ritmo = RITMI[B.batt] || RITMI.morbida;
   const giro = () => {
@@ -146,14 +148,22 @@ function avviaGenerato(id) {
     }
   };
   const iv = setInterval(giro, 60); giro();
-  return () => { vivo = false; clearInterval(iv); const t = ctx.currentTime; bus.gain.setTargetAtTime(0, t, .25); setTimeout(() => bus.disconnect(), 1500); };
+  return () => {
+    vivo = false; clearInterval(iv);
+    const t = ctx.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(0, t + DISSOLVENZA);
+    setTimeout(() => bus.disconnect(), DISSOLVENZA * 1000 + 600);
+  };
 }
 // ---------- un file personalizzato (suoni/musica--<id>.mp3) in loop ----------
 function avviaFile(buf) {
   const src = ctx.createBufferSource(), g = ctx.createGain();
-  src.buffer = buf; src.loop = true; g.gain.value = 1;
+  src.buffer = buf; src.loop = true;
+  g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(1, ctx.currentTime + DISSOLVENZA);
   src.connect(g).connect(master); src.start();
-  return () => { const t = ctx.currentTime; g.gain.setTargetAtTime(0, t, .25); setTimeout(() => { try { src.stop(); } catch (e) {} g.disconnect(); }, 1500); };
+  return () => {
+    const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + DISSOLVENZA);
+    setTimeout(() => { try { src.stop(); } catch (e) {} g.disconnect(); }, DISSOLVENZA * 1000 + 600);
+  };
 }
 
 export const musica = {
@@ -167,8 +177,7 @@ export const musica = {
     if (!id) return;
     const c = suoniCustom.get('musica:' + id);
     corrente = { id, stop: c?.buf ? avviaFile(c.buf) : avviaGenerato(id) };
-    master.gain.setValueAtTime(0, ctx.currentTime);
-    applicaVolume(1.2);
+    applicaVolume(.3);   // il volume generale resta: ogni brano sfuma da solo in entrata e in uscita
   },
   ferma() { this.suona(null); },
   /** volume 0..1 (salvato su questa TV) */

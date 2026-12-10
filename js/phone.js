@@ -308,6 +308,7 @@ function pannelloCapo() {
   if (st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium') h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
   if (st.screen === 'lobby') {
     h += `<p class="capo-t">Scegli il gioco</p><div class="capo-giochi">${st.games.map(g => `<button class="capo-g ${g.id === st.selected ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore || '#B98BFF'}"><span>${g.icona}</span><small>${esc(g.nome)}</small></button>`).join('')}</div>`;
+    if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
     h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
     h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
   } else if (st.screen === 'game' && st.game) {

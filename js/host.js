@@ -312,7 +312,7 @@ function layoutGiochi() {
   box.classList.toggle('compact', n > 8);
   box.classList.toggle('scroll', n > 12);
   $('#gnav').classList.toggle('hidden', n <= 12);
-  $('#games-hint').classList.toggle('hidden', n > 12);
+  $('#games-hint')?.classList.toggle('hidden', n > 12);   // la scritta "tocca una carta" è stata tolta
   return cols;
 }
 function pagGiochi() {
@@ -563,12 +563,13 @@ function apriVetrina() {
   v.classList.add('apre');
   v.style.clipPath = 'inset(0px 0px 0px 0px round 30px)';
   $('.games-panel').classList.add('vetrina-on');
+  gmSync();
   sfx.whoosh();
 }
 function chiudiVetrina(subito = false) {
   const v = $('#vetrina');
   if (!vetrinaAperta()) return;
-  const fine = () => { v.classList.add('hidden'); v.classList.remove('apre', 'chiude'); fermaTrailer?.(); fermaTrailer = null; vetrinaId = null; };
+  const fine = () => { v.classList.add('hidden'); v.classList.remove('apre', 'chiude'); fermaTrailer?.(); fermaTrailer = null; vetrinaId = null; gmSync(); };
   if (!subito) musica.suona('lobby');
   $('.games-panel').classList.remove('vetrina-on');
   if (subito) return fine();
@@ -671,7 +672,7 @@ function capoSync(now) {
     const g = S.current;
     const stato = attivo ? {
       screen: S.screen, paused: S.paused, overlay: S.overlay, waitingNext: S.nextWaiters.length > 0,
-      selected: S.selected, puoIniziare: canStart(),
+      selected: S.selected, puoIniziare: canStart(), vetrina: vetrinaAperta(),
       games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore })),
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
@@ -686,7 +687,7 @@ function capoSync(now) {
 function comandoCapo(pid, m) {
   if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
   const ok = {
-    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1,
+    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
     lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
@@ -1236,6 +1237,7 @@ function handleGM(m) {
       break;
     case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
     case 'musica-vol': musica.volume(m.v); gmSync(); break;
+    case 'griglia': if (S.screen === 'lobby') chiudiVetrina(); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
@@ -1258,6 +1260,7 @@ function gmSync(now) {
       waitingNext: S.nextWaiters.length > 0,
       code,
       selected: S.selected,
+      vetrina: vetrinaAperta(),
       players: playersList().map(pub),
       games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
       game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio } : null,

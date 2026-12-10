@@ -106,7 +106,8 @@ export async function apriTaglia(file, { max = 6 } = {}) {
 function tagliaBuffer(f, buf, nome, max) {
   return new Promise(fine => {
     const dur = buf.duration;
-    let da = 0, a = Math.min(dur, Math.min(3, max)), testa = 0;
+    const base = max > 6 ? 60 : 3;   // musiche: si parte da un pezzo lungo
+    let da = 0, a = Math.min(dur, Math.min(base, max)), testa = 0;
     if (dur <= max) a = dur;
     const tg = f.querySelector('.tg');
     tg.innerHTML = `<h2>✂️ Taglia il suono</h2>
@@ -178,7 +179,7 @@ function tagliaBuffer(f, buf, nome, max) {
     };
     c2.onpointerup = c2.onpointercancel = () => { if (drag) { drag = null; ricalcolaZoom(); parti(da, a, true); } };
     tg.querySelector('[data-a="play"]').onclick = () => suona && !soloPezzo ? (testa = ora(), ferma()) : parti(testa >= dur - .05 ? (testa = 0) : testa);
-    tg.querySelector('[data-a="qui"]').onclick = () => { const o = ora(); ferma(); testa = o; metti(o, o + Math.min(3, max)); ricalcolaZoom(); parti(da, a, true); };
+    tg.querySelector('[data-a="qui"]').onclick = () => { const o = ora(); ferma(); testa = o; metti(o, o + Math.min(base, max)); ricalcolaZoom(); parti(da, a, true); };
     tg.querySelector('[data-a="pezzo"]').onclick = () => parti(da, a, true);
     const chiudi = r => { ferma(); cancelAnimationFrame(raf); ctx.close?.(); removeEventListener('resize', dimensiona); f.remove(); fine(r); };
     tg.querySelector('[data-a="annulla"]').onclick = () => chiudi(null);
@@ -313,9 +314,9 @@ export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
         };
         reg.start(250);
         try { player?.playVideo(); } catch (e) {}
-        const agg = () => { const s = Math.floor((Date.now() - t0) / 1000); rb.textContent = `⏹️ Fine (${s} s)`; if (s >= 90) reg?.stop(); };
+        const agg = () => { const s = Math.floor((Date.now() - t0) / 1000); rb.textContent = `⏹️ Fine (${s} s)`; if (s >= Math.max(90, max + 15)) reg?.stop(); };
         agg(); regIv = setInterval(agg, 250);
-        corpo.querySelector('.tg-regstato').innerHTML = '🔴 Sto registrando: lascia suonare il pezzo che ti serve, poi <b>⏹️ Fine</b> (massimo 90 s).';
+        corpo.querySelector('.tg-regstato').innerHTML = '🔴 Sto registrando: lascia suonare il pezzo che ti serve, poi <b>⏹️ Fine</b> (massimo ' + Math.max(90, max + 15) + ' s).';
       };
     };
     tg.querySelector('[data-a="carica"]').onclick = apri;

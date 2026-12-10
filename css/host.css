@@ -383,6 +383,6 @@
 @keyframes rete-pulsa { 50% { box-shadow: 0 0 0 6px rgba(255,201,60,.35); } }
 
 /* con la vetrina aperta la griglia sotto sparisce (le carte ai bordi, ingrandite, spuntavano fuori) */
-.games-panel.vetrina-on #games { opacity: 0; transition: opacity .2s .45s; }
+.games-panel.vetrina-on #games { opacity: 0; visibility: hidden; transition: none; }   /* subito: le carte ai lati spuntavano sotto */
 .games-panel #games { transition: opacity .15s; }
 .pl .corona.hidden { display: none; }
