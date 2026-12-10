@@ -74,6 +74,9 @@ export default {
     let giocanti = [], scelte = new Map(), brani = [], idx = 0, votiDi = new Map();
     let tInt = null, tFine = 0, audio = null, chiudiOra = null;
     const totVoti = new Map(); let hit = null;  // per le medaglie
+    // scheda del giocatore (ricerca e voto): avatar, nome, stato; .ok = ha fatto
+    const scheda = (p, stato) => `<div class="dj-p" data-id="${p.id}"><div class="dj-av">${renderBust(p.avatar, { size: 112 })}<i class="dj-spunta">✓</i></div><b class="dj-nome">${esc(p.name)}</b><span class="dj-st">${stato}</span></div>`;
+    const segnaFatto = (id, testo) => { const el = ctx.stage.querySelector(`.dj-p[data-id="${id}"]`); if (!el) return; el.classList.add('ok'); el.querySelector('.dj-st').textContent = testo; };
     let fermo = false;
     const vivo = () => ctx.alive && !fermo;
     const pausa = ms => new Promise(ok => { const t = setTimeout(ok, ms); chiudiOra = () => { clearTimeout(t); ok(); }; }).then(() => { chiudiOra = null; });
@@ -169,7 +172,7 @@ export default {
         <div class="dj-cat"><span>${cat.e}</span><h1>${esc(cat.t)}</h1></div>
         <div class="dj-tempo"><i></i></div>
         <p class="dj-hint">🔎 Cercate la canzone dal telefono e mandatela · <b class="dj-sec">${secCerca}</b> s</p>
-        <div class="dj-chi">${giocanti.map(p => `<div class="dj-p" data-id="${p.id}">${renderBust(p.avatar, { size: 78 })}<b>${esc(p.name)}</b><span>🎧 cerca…</span></div>`).join('')}</div>
+        <div class="dj-chi">${giocanti.map(p => scheda(p, '🎧 cerca<i class="dj-pun"><i>.</i><i>.</i><i>.</i></i>')).join('')}</div>
       </div></div>`;
       sfx.whoosh();
       for (const p of giocanti) ctx.sendTo(p.id, 'cerca', { cat, sec: secCerca });
@@ -186,8 +189,7 @@ export default {
       const br = pulisciBrano(b); if (!br) return;
       const prima = !scelte.has(p.id);
       scelte.set(p.id, br);
-      const el = ctx.stage.querySelector(`.dj-p[data-id="${p.id}"]`);
-      if (el) { el.classList.add('ok'); el.querySelector('span').textContent = '✅ scelta!'; }
+      segnaFatto(p.id, 'Pronto!');
       if (prima) sfx.pop();
       ctx.sendTo(p.id, 'cerca', { cat, sec: Math.max(1, Math.ceil((tFine - Date.now()) / 1000)), mia: br });
       controlli();
@@ -232,7 +234,7 @@ export default {
         <h1>🗳️ Votate la migliore dal telefono!</h1>
         <div class="dj-tempo"><i></i></div>
         <div class="dj-griglia">${brani.map(b => `<div class="dj-br"><div class="dj-cover" style="${b.img ? `background-image:url('${esc(b.img)}')` : ''}">${b.img ? '' : '🎵'}</div><div><b>${esc(b.t)}</b><span>${esc(b.a)}</span></div></div>`).join('')}</div>
-        <div class="dj-chi piccolo">${giocanti.map(p => `<div class="dj-p" data-id="${p.id}">${renderBust(p.avatar, { size: 54 })}<span>🤔</span></div>`).join('')}</div>
+        <div class="dj-chi">${giocanti.map(p => scheda(p, '🤔 sta votando')).join('')}</div>
         <p class="dj-hint">Non si può votare la propria · <b class="dj-sec">20</b> s</p>
       </div></div>`;
       const lista = brani.map(({ k, t, a, img }) => ({ k, t, a, img }));
@@ -247,8 +249,7 @@ export default {
       if (!b || b.di === p.id) return;
       const prima = !votiDi.has(p.id);
       votiDi.set(p.id, k);
-      const el = ctx.stage.querySelector(`.dj-p[data-id="${p.id}"]`);
-      if (el) { el.classList.add('ok'); el.querySelector('span').textContent = '✅'; }
+      segnaFatto(p.id, 'Ha votato');
       if (prima) sfx.pop();
       controlli();
       // votano tutti quelli che possono (chi ha scelto ha almeno un brano altrui da votare)

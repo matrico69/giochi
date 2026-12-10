@@ -321,7 +321,7 @@ export default {
         { id: 'impostazioni', label: 'Impostazioni', icon: '⚙️', style: 'panna' },
         { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
       ]);
-      if (arrivato) tOut = setTimeout(() => ctx.alive && fase === 'vincitore' && fine(), 4500);
+      if (arrivato) tOut = setTimeout(() => ctx.alive && fase === 'vincitore' && fine(), 6000);
     }
 
     // ======================================================

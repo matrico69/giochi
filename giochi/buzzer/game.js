@@ -172,7 +172,7 @@ export default {
       const sotto = ctx.stage.querySelector('.bz-primo p');
       if (sotto) sotto.outerHTML = `<div class="bz-esito ok">✅ Giusto! +${punti}</div>`;
       else ctx.stage.querySelector('.bz-centro')?.insertAdjacentHTML('beforeend', `<div class="bz-esito ok fisso">✅ Giusto! +${punti}</div>`);
-      clearTimeout(tAuto); tAuto = setTimeout(() => ctx.alive && nuovoGiro(true), 2200);
+      clearTimeout(tAuto); tAuto = setTimeout(() => ctx.alive && nuovoGiro(true), 2800);
     }
     function sbagliato() {
       const a = attivo(); if (!a) return;

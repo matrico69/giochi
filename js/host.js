@@ -858,12 +858,14 @@ function setEmoteMute(v) {
 }
 
 // ---------- intermezzi animati ----------
+// pause più lunghe tra una scena e l'altra (richiesta di Marco: i cambi erano troppo veloci)
+const RESPIRO = { via: 900, classifica: 1200, round: 1500 };
 function intermezzo(tipo = 'round', o = {}) {
   const list = playersList().slice(0, 10);
   const app = $('#app');
   let html = '', dur = o.durata;
   if (tipo === 'via') {
-    dur = dur || 3300;
+    dur = (dur || 3300) + RESPIRO.via;
     html = `<div class="inter inter-via">
       <div class="iv-num" style="animation-delay:0s">3</div><div class="iv-num" style="animation-delay:.75s">2</div><div class="iv-num" style="animation-delay:1.5s">1</div>
       <div class="iv-go">${esc(o.titolo || 'VIA!')}</div>
@@ -872,14 +874,14 @@ function intermezzo(tipo = 'round', o = {}) {
     [0, 750, 1500].forEach(t => setTimeout(() => sfx.tock(), t));
     setTimeout(() => sfx.fanfare(), 2250);
   } else if (tipo === 'classifica') {
-    dur = dur || 2600;
+    dur = (dur || 2600) + RESPIRO.classifica;
     html = `<div class="inter inter-cl">
       <div class="ic-title">${esc(o.titolo || 'Rullo di tamburi…')}</div>
       <div class="ic-crew">${list.map((p, i) => `<div style="animation-delay:${i * .05}s">${renderAvatar(p.avatar, { size: 110, emote: i % 2 ? 'sorpreso' : 'balla' })}</div>`).join('')}</div>
     </div>`;
     for (let t = 0; t < 1800; t += 90) setTimeout(() => sfx.tick(), t);
   } else {
-    dur = dur || 1900;
+    dur = (dur || 1900) + RESPIRO.round;
     html = `<div class="inter inter-round">
       <div class="ir-band"><div class="ir-title">${esc(o.titolo || '')}</div>${o.sottotitolo ? `<div class="ir-sub">${esc(o.sottotitolo)}</div>` : ''}</div>
       <div class="ir-run">${list.map((p, i) => `<div style="animation-delay:${i * .09}s;bottom:${(i % 3) * 22}px">${renderAvatar(p.avatar, { size: 92, emote: 'corre' })}</div>`).join('')}</div>
@@ -1197,6 +1199,10 @@ setTema(localStorage.getItem('caciara-tema') || 'notte');
 restore();
 caricaSuoniCustom().catch(() => {});
 // per il laboratorio (segnalazioni): com'è messa la TV adesso
+// audio: si sblocca al primo tocco/tasto ovunque (dopo Aggiorna o nel laboratorio la TV salta il titolo,
+// che prima era l'unico punto in cui si sbloccava → emote e suoni muti)
+for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => audio.unlock(), { capture: true, passive: true });
+window.__sbloccaAudio = () => audio.unlock();  // il laboratorio lo chiama al clic sulla sua pagina
 window.__statoCaciara = () => ({ schermata: S.screen, gioco: S.current?.meta?.nome || null, scelto: S.selected, overlay: S.overlay || null, pausa: !!S.paused, giocatori: playersList().map(p => p.name), capo: S.players.get(S.capo)?.name || null });
 if (sessionStorage.getItem('caciara-dritto') || new URLSearchParams(location.search).has('lab')) { sessionStorage.removeItem('caciara-dritto'); lobby(); } else titleScreen();
 renderTicket();

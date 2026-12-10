@@ -112,6 +112,7 @@ export default {
       if (!pool.length) { usate.clear(); pool = cats.flatMap(c => CAT[c].map(w => [c, w])); }
       [categoria, parola] = pool[Math.floor(Math.random() * pool.length)];
       usate.add(parola);
+      parola = parola.toUpperCase();  // parola importante = in maiuscolo
       return true;
     }
 
@@ -269,7 +270,7 @@ export default {
       ctx.setControls([]);
       ctx.setInfo(accusato ? `Accusato: ${accusato.name}` : 'Parità: nessuno accusato');
       sfx.whoosh();
-      tOut = setTimeout(smaschera, 3000);
+      tOut = setTimeout(smaschera, 4000);
     }
 
     function smaschera() {
@@ -278,7 +279,7 @@ export default {
       if (!accusato) {
         riv.insertAdjacentHTML('beforeend', `<div class="im-big ko"><h2>🤝 Parità!</h2><p>Nessuno viene accusato…</p></div>`);
         sfx.wrong();
-        tOut = setTimeout(() => esito('scappato'), 2600);
+        tOut = setTimeout(() => esito('scappato'), 3500);
         return;
       }
       const era = impostori.has(accusato.id);
@@ -289,7 +290,7 @@ export default {
       sfx.whoosh();
       tOut = setTimeout(() => {
         if (era) { sfx.correct(); ctx.confetti({ count: 60 }); ultimaChance(); }
-        else { sfx.wrong(); tOut = setTimeout(() => esito('scappato'), 2400); }
+        else { sfx.wrong(); tOut = setTimeout(() => esito('scappato'), 3300); }
       }, 1500);
     }
 

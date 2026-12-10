@@ -45,6 +45,11 @@
     .tel .testa button.on { background: var(--menta); }
     .tel .schermo { position: relative; width: calc(390px * var(--ps)); height: calc(780px * var(--ps)); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,.14); background: #FFF8EE; }
     .tel iframe { position: absolute; top: 0; left: 0; width: 390px; height: 780px; border: 0; transform-origin: 0 0; transform: scale(var(--ps)); }
+    /* zoom invece di scale: il browser ridisegna testo ed emoji alla misura vera (con scale le emoji Apple venivano storte/sgranate) */
+    @supports (zoom: 1) {
+      .gm iframe { transform: none; zoom: calc(var(--gw, 360px) / 1180px); }
+      .tel iframe { transform: none; zoom: var(--ps); }
+    }
     .tel.tu .schermo { box-shadow: 0 0 0 3px var(--giallo); }
     .tel.grande { position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -50%); z-index: 20; --ps: min(1, calc((100vh - 80px) / 780px)) !important; }
     .tel.grande .schermo { box-shadow: 0 0 0 4px #fff, 0 30px 80px rgba(0,0,0,.6); }
@@ -183,6 +188,8 @@ async function avvia(nuovo) {
   const tv = document.createElement('iframe'); tv.id = 'f-tv'; tv.allow = 'autoplay; fullscreen';
   tv.src = `index.html?lab=1${extra()}`; spia(tv, '📺 TV');
   $('#box-tv').appendChild(tv);
+  // il browser tiene muta la TV finché non ci si clicca dentro: un clic qualsiasi sul laboratorio la sblocca
+  if (!window.__audioLab) { window.__audioLab = true; for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { try { $('#box-tv iframe')?.contentWindow?.__sbloccaAudio?.(); } catch {} }, true); }
   for (let i = 0; i < 60 && !sessionStorage.getItem('caciara-code'); i++) await aspetta(100);
   codice = sessionStorage.getItem('caciara-code'); pin = sessionStorage.getItem('caciara-pin');
   await aspetta(imp.online ? 2500 : 600);   // il tempo che la TV apra la stanza

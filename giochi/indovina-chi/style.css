@@ -74,3 +74,5 @@ body.ich-on #timer { display: none !important; }
 .icp-conta { position: absolute; inset: 0; z-index: 4; display: none; place-items: center; font-family: var(--font-title); font-size: 160px; color: #fff; text-shadow: 0 8px 0 #2F7FC4; pointer-events: none; }
 .icp-fronte.conto .icp-conta { display: grid; animation: pulse .8s ease-in-out infinite; }
 .icp-fronte.conto .icp-velo > * { opacity: 0; }
+/* nome da indovinare in maiuscolo */
+.icp-nome { text-transform: uppercase; }

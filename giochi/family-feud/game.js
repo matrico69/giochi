@@ -197,12 +197,12 @@ export default {
         bigX(errori); aggiorna();
         membri(attiva).forEach(p => ctx.emote(p.id, 'triste', 1500));
         if (errori >= MAXERR) {
-          tOut = setTimeout(() => steal(), 1400);
+          tOut = setTimeout(() => steal(), 2200);
           ctx.setControls([]);
         } else controlliGioco();
       } else if (fase === 'steal') {
         stealErr = true; bigX(1); aggiorna();
-        tOut = setTimeout(() => chiudi(attiva, `Steal fallito! ${esc(SQ[attiva].nome)} si tiene il piatto`), 1400);
+        tOut = setTimeout(() => chiudi(attiva, `Steal fallito! ${esc(SQ[attiva].nome)} si tiene il piatto`), 2200);
         ctx.setControls([]);
       }
     }

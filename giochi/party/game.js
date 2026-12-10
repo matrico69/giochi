@@ -207,7 +207,7 @@ export default {
         disegnaTabellone(`<h2>🎲 Caciara Party</h2><p>Arriva per primo al 🏆!</p>`);
         sfx.fanfare();
         for (const p of giocanti) ctx.phoneWait(p.id, { title: 'Si parte! 🎲', text: 'Guarda il tabellone sulla TV', emoji: '🎲' });
-        await attendi(2500);
+        await attendi(3500);
         while (true) {
           giro++;
           // nuovi arrivati
@@ -250,7 +250,7 @@ export default {
       </div></div>`;
       righe.forEach((p, i) => ctx.phoneWait(p.id, { title: `${posto[i]}° in classifica`, text: `${P(p.id)?.score || 0} punti · arriva un altro minigioco!`, emoji: '⭐' }));
       aggiornaGM();
-      await attendi(5000);
+      await attendi(6500);
     }
     async function fineMinigiochi() {
       fase = 'fine'; pulisci();
@@ -339,7 +339,7 @@ export default {
       const best = Math.max(0, ...vinteMg.values());
       if (best > 0) for (const [id, n] of vinteMg) if (n === best) ctx.medaglia(id, { emoji: '🎮', nome: 'Re dei minigiochi', desc: `${n} vinti` });
       ctx.setControls([{ id: 'end', label: 'Al podio!', icon: '🏆', style: 'lilla' }]);
-      try { await attendi(6000); } catch (e) { return; }
+      try { await attendi(7000); } catch (e) { return; }
       ctx.end();
     }
 
@@ -359,7 +359,7 @@ export default {
       sfx.whoosh();
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-intro', { k, nome: m.nome, e: m.e, regole: m.regole });
       aggiornaGM();
-      await attendi(5500);
+      await attendi(8000);
       await conto();
       fase = 'mg';
       let risultati;
@@ -408,7 +408,7 @@ export default {
       </div></div>`;
       for (const r of ris) ctx.sendTo(r.id, 'mg-fine', { pos: r.rango + 1, testo: r.testo, bonus: bonus.get(r.id) || 0, punti: modo === 'minigiochi' });
       aggiornaGM();
-      await attendi(5500);
+      await attendi(7000);
     }
     function vistaMg(titolo, corpo) {
       ctx.stage.innerHTML = `<div class="pt"><div class="pt-mg"><div class="pt-mgt">${titolo}</div>${corpo}</div></div>`;
@@ -522,7 +522,7 @@ export default {
       ctx.stage.querySelector('.pt-mg')?.insertAdjacentHTML('beforeend', `<div class="pt-boom">💥<b>BOOM! ${esc(P(perde)?.name || '')}</b></div>`);
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', { boom: p.id === perde });
       mgDati = null;
-      await attendi(2200);
+      await attendi(3000);
       return giocanti.map(p => ({ id: p.id, ms: tenuta.get(p.id), perso: p.id === perde }))
         .sort((a, b) => (a.perso - b.perso) || (a.ms - b.ms))
         .map(r => ({ id: r.id, v: r.perso ? 1e9 : r.ms, testo: r.perso ? '💥 esploso!' : `bomba in mano ${(r.ms / 1000).toFixed(1).replace('.', ',')} s`, zero: r.perso }));
@@ -604,7 +604,7 @@ export default {
       for (const p of giocanti) { ctx.sendTo(p.id, 'mg-stop', {}); const d = mgDati.get(p.id); scrivi(p.id, d ? String(d.n) : '—'); }
       ctx.stage.querySelector('.pt-mgt').innerHTML = `🔢 Erano <b class="pt-giusto">${n} ${giusto}</b>!`;
       sfx.fanfare();
-      await attendi(2500);
+      await attendi(3500);
       return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) })).sort((a, b) => ((a.d ? Math.abs(a.d.n - n) : 999) - (b.d ? Math.abs(b.d.n - n) : 999)) || ((a.d?.ms || 1e9) - (b.d?.ms || 1e9)))
         .map(r => ({ id: r.id, v: r.d ? Math.abs(r.d.n - n) * 1e6 + r.d.ms : 1e12, testo: r.d ? `${r.d.n}${r.d.n === n ? ' 🎯 esatto!' : ` (${r.d.n > n ? '+' : ''}${r.d.n - n})`}` : 'nessuna risposta', zero: !r.d }));
     }
@@ -641,7 +641,7 @@ export default {
         sfx.whoosh(); disegna(trappola);
         if (presi.length === vivi.size) { ctx.stage.querySelector('.pt-mgt').textContent = '😅 Tutti nella stessa porta: salvi per stavolta!'; }
         else { presi.forEach(id => { vivi.delete(id); uscito.set(id, g); ctx.emote(id, 'triste', 2000); }); if (presi.length) sfx.wrong(); else sfx.correct(); }
-        await attendi(2600);
+        await attendi(3200);
       }
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
       return giocanti.map(p => ({ id: p.id, g: vivi.has(p.id) ? 99 : uscito.get(p.id) })).sort((a, b) => b.g - a.g)
@@ -664,7 +664,7 @@ export default {
         for (const [id, n] of mgDati) { const el = ctx.stage.querySelector(`.pt-p[data-id="${id}"]`); if (!el) continue; el.querySelector('b').textContent = n; el.classList.toggle('ok', n === top); el.classList.toggle('doppio', conta[n] > 1); if (n === top) vince = id; }
         if (vince) { vinti.set(vince, vinti.get(vince) + 1); sfx.correct(); ctx.emote(vince, 'esulta', 1500); ctx.stage.querySelector('.pt-mgt').textContent = `🎰 Vince ${P(vince)?.name} col ${top}!`; }
         else { sfx.wrong(); ctx.stage.querySelector('.pt-mgt').textContent = '🎰 Nessun numero unico!'; }
-        await attendi(2800);
+        await attendi(3500);
       }
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
       return [...vinti].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, v: -n, testo: `${n} ${n === 1 ? 'giro vinto' : 'giri vinti'}`, zero: !n }));
@@ -828,7 +828,7 @@ export default {
       ctx.stage.querySelector('.pt-mgt').innerHTML = `🏆 Vince ${vince.e} <b class="pt-giusto">${esc(vince.nome)}</b>!`;
       sfx.fanfare(); ctx.confetti({ count: 80 });
       for (const p of giocanti) if (borsa.get(p.id).r === vince.i) ctx.emote(p.id, 'esulta', 2500);
-      await attendi(3000);
+      await attendi(4000);
       return giocanti.map(p => { const b = borsa.get(p.id); return { id: p.id, b, tot: b.g + (b.r === vince.i ? b.n * PAGA : 0) }; })
         .sort((a, b) => b.tot - a.tot)
         .map(({ id, b, tot }) => ({ id, v: -tot, zero: !tot, testo: `🪙 ${tot}${b.r == null ? ' · nessuna puntata' : b.r === vince.i ? ` · ✅ ${b.n}×${PAGA} su ${R[b.r].nome}` : ` · ❌ ${R[b.r].nome}`}` }));

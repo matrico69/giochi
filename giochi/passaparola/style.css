@@ -1,7 +1,7 @@
 /* ---------- Passaparola: TV ---------- */
 body.pp-on #timer { display: none !important; }
 .pp { position: absolute; inset: 0; }
-.pp-main { position: absolute; left: 0; top: 0; bottom: 0; right: 210px; }
+.pp-main { position: absolute; inset: 0; }
 
 /* colonna pubblico */
 .pp-pub { position: absolute; right: 22px; top: 22px; bottom: 6px; width: 176px; padding: 14px 10px; border-radius: 26px;
@@ -45,9 +45,10 @@ body.pp-on #timer { display: none !important; }
   animation: pop-in .45s cubic-bezier(.2,1.4,.4,1) both; transition: transform .3s cubic-bezier(.2,1.4,.4,1), background .3s; }
 .pp-l.st-giusta { background: radial-gradient(circle at 35% 30%, #9DF0C8, #28B97C 65%); }
 .pp-l.st-sbagliata { background: radial-gradient(circle at 35% 30%, #FFB1A8, #E5484D 65%); }
-.pp-l.st-passata { background: radial-gradient(circle at 35% 30%, #D9C8FF, #8F6CF0 65%); }
-.pp-l.cur { transform: scale(1.32); background: radial-gradient(circle at 35% 30%, #FFF2B0, #FFBE2E 65%); color: var(--ink); z-index: 2; animation: pp-cur 1s ease-in-out infinite; }
-@keyframes pp-cur { 0%,100% { box-shadow: 0 0 0 5px #fff, 0 0 30px 4px rgba(255,210,92,.5); } 50% { box-shadow: 0 0 0 5px #fff, 0 0 55px 14px rgba(255,210,92,.85); } }
+.pp-l.st-passata { background: radial-gradient(circle at 35% 30%, #FFF2B0, #FFBE2E 65%); color: var(--ink); }
+/* lettera di adesso: bianca, bordo e alone blu */
+.pp-l.cur { transform: scale(1.34); background: radial-gradient(circle at 35% 30%, #fff, #E6F1FF 70%); color: #2F6FE0; z-index: 2; animation: pp-cur 1s ease-in-out infinite; }
+@keyframes pp-cur { 0%,100% { box-shadow: 0 0 0 5px #3F8DF0, 0 0 26px 6px rgba(80,160,255,.55); } 50% { box-shadow: 0 0 0 5px #3F8DF0, 0 0 52px 16px rgba(80,160,255,.9); } }
 .pp-center { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
   background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.14), rgba(255,255,255,.03)); border: 1.5px solid rgba(255,255,255,.12); transition: box-shadow .3s; }
 .pp-big { font-family: var(--font-title); font-weight: 700; font-size: 160px; line-height: 1; color: #FFE38A; text-shadow: 0 8px 0 #B8433F, 0 16px 30px rgba(0,0,0,.4); animation: pop-in .4s cubic-bezier(.2,1.4,.4,1) both; }
@@ -58,9 +59,9 @@ body.pp-on #timer { display: none !important; }
 
 /* cronometro */
 .pp-timebox { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.pp-time { font-family: var(--font-title); font-weight: 700; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }
+.pp-time { font-family: var(--font-title); font-weight: 700; font-size: 150px; text-shadow: 0 8px 24px rgba(0,0,0,.35); line-height: 1; font-variant-numeric: tabular-nums; }
 .pp-time.low { color: #FF8A80; animation: pulse .5s ease-in-out infinite; }
-.pp-bar { width: 220px; height: 12px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+.pp-bar { width: 260px; height: 14px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
 .pp-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #FFD25C, #FF9A3D); transition: width 1s linear; }
 .pp-timebox.paused .pp-time { opacity: .55; }
 .pp-timebox.paused .pp-bar i { background: #9B90B8; }
@@ -106,32 +107,33 @@ kbd { font-family: var(--font); font-weight: 900; background: rgba(255,255,255,.
 .ppp-em:active { transform: translateY(4px); box-shadow: 0 1px 0 #EADBC6; }
 .ppp-em.hit span { animation: pop-in .35s cubic-bezier(.2,1.4,.4,1); }
 
-/* ruota al centro, timer dentro */
-.pp-cc { font-size: 20px; font-weight: 900; opacity: .75; }
-.pp-center .pp-big { margin: -6px 0 -4px; }
-.pp-center .pp-timebox { gap: 6px; }
-.pp-timebox.paused::after { font-size: 14px; }
+/* ruota al centro, timer grande dentro */
+.pp-cc { font-size: 22px; font-weight: 900; opacity: .75; margin-bottom: 4px; }
+.pp-center .pp-timebox { gap: 14px; }
+.pp-timebox.paused::after { font-size: 16px; }
 
-/* sinistra: chi gioca */
-.pp-left { position: absolute; left: 24px; top: 40px; width: 300px; display: flex; flex-direction: column; gap: 22px; }
-.pp-left .pp-who { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.pp-left .pp-name { font-size: 44px; }
-.pp-left .pp-count { justify-content: flex-start; font-size: 24px; }
+/* sinistra: chi gioca — destra: definizione (stessa altezza, simmetrici) */
+.pp-left { position: absolute; left: 40px; width: 360px; top: 392px; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+.pp-left .pp-who { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pp-left .pp-name { font-size: 46px; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-left .pp-count { justify-content: center; font-size: 26px; }
 .pp-left .rest { opacity: .6; font-size: 18px; }
 /* chi ha giocato prima, in piccolo */
-.pp-beat { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto auto; column-gap: 10px; align-items: center; width: 220px;
+.pp-beat { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto auto; column-gap: 10px; align-items: center; width: 240px; text-align: left;
   padding: 12px 14px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.14); animation: slide-up .4s both; }
 .pp-beat .t { grid-column: 1 / -1; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; opacity: .7; margin-bottom: 6px; }
 .pp-beat .avatar { grid-row: span 2; }
 .pp-beat b { font-size: 18px; }
 .pp-beat .s { font-size: 16px; color: #FFE38A; font-weight: 900; }
 
-/* destra: definizione */
-.pp-right { position: absolute; left: 1060px; right: 8px; top: 60px; }
-.pp-right .pp-clue { padding: 24px 24px; }
-.pp-right .pp-def { font-size: 32px; }
+.pp-right { position: absolute; right: 40px; width: 380px; top: 392px; transform: translateY(-50%); }
+.pp-right .pp-clue { padding: 26px 28px; }
+.pp-right .pp-def { font-size: 34px; }
 .pp-right .pp-def.muted { font-size: 26px; }
 .pp-right .pp-tag { font-size: 16px; }
+.pp-right .pp-tag b { width: 1.9em; height: 1.9em; background: #3F8DF0; color: #fff; }
+/* risposta giusta dopo un errore: solo la parola, grande */
+.pp-right .pp-def.pp-risp { font-size: 52px; letter-spacing: .02em; word-break: break-word; }
 
 /* categorie */
 .pp-cats { display: grid; grid-template-columns: repeat(3, 230px); gap: 18px; }

@@ -63,9 +63,8 @@ export default {
 
     // ---------- base: area di gioco + colonna pubblico ----------
     function shell(inner) {
-      ctx.stage.innerHTML = `<div class="pp"><div class="pp-main">${inner}</div>
-        <aside class="pp-pub"><div class="pp-pub-h">Pubblico</div><div class="pp-pub-list"></div></aside></div>`;
-      drawPubblico();
+      // niente colonna pubblico: i giocatori (e le loro emote) sono già nella barra in basso
+      ctx.stage.innerHTML = `<div class="pp"><div class="pp-main">${inner}</div></div>`;
     }
     function drawPubblico() {
       const box = ctx.stage.querySelector('.pp-pub-list');
@@ -254,7 +253,7 @@ export default {
       const n = prossimo(e, e.i);
       if (n < 0) e.done = true; else e.i = n;
       // errore: il tempo si ferma, si riparte dal game master
-      if (esito === 'sbagliata') return ferma({ tipo: 'errore', testo: `Era: ${x.q.risposta}` });
+      if (esito === 'sbagliata') return ferma({ tipo: 'errore', testo: x.q.risposta.toUpperCase() });
       if (e.done) return fineTurno('completo');
       update(); syncGM();
     }
@@ -317,7 +316,7 @@ export default {
     }
 
     // ---------- disegno del turno: ruota al centro, timer dentro ----------
-    const CX = 695, CY = 380, R = 305, B = 72;
+    const CX = 800, CY = 392, R = 310, B = 72;  // tela 1600: ruota al centro esatto
     function drawTurno() {
       const e = cur();
       shell(`<div class="pp-wheel">
@@ -325,7 +324,7 @@ export default {
             const a = (j / e.ruota.length) * Math.PI * 2 - Math.PI / 2;
             return `<div class="pp-l" data-j="${j}" style="left:${CX + R * Math.cos(a) - B / 2}px;top:${CY + R * Math.sin(a) - B / 2}px;width:${B}px;height:${B}px;font-size:${B * .5}px;animation-delay:${j * .025}s">${x.l}</div>`;
           }).join('')}
-          <div class="pp-center" style="left:${CX - 225}px;top:${CY - 225}px;width:450px;height:450px"></div>
+          <div class="pp-center" style="left:${CX - 230}px;top:${CY - 230}px;width:460px;height:460px"></div>
         </div>
         <div class="pp-left"></div>
         <div class="pp-right"><div class="pp-clue card"></div></div>`);
@@ -353,7 +352,7 @@ export default {
       const da = e.ruota.filter(y => y.stato === 'attesa' || y.stato === 'passata').length;
       // centro: categoria, lettera, cronometro
       ctx.stage.querySelector('.pp-center').innerHTML = live && !e.done
-        ? `<div class="pp-cc">${CAT[x.q.cat]?.emoji || ''} ${esc(x.q.cat)}</div><div class="pp-big">${x.l}</div>
+        ? `<div class="pp-cc">${CAT[x.q.cat]?.emoji || ''} ${esc(x.q.cat)}</div>
            <div class="pp-timebox ${match.stato === 'run' ? '' : 'paused'}"><div class="pp-time">${fmt(e.rem)}</div><div class="pp-bar"><i style="width:${(e.rem / TEMPO) * 100}%"></i></div></div>`
         : `<div class="pp-big small">${e.giuste}/${e.ruota.length}</div><div class="pp-cc">lettere giuste</div>`;
       // sinistra: chi gioca (+ chi ha giocato prima, in piccolo)
@@ -368,7 +367,7 @@ export default {
       const av = match.avviso;
       clue.className = `pp-clue card ${av?.tipo === 'errore' ? 'err' : ''}`;
       clue.innerHTML = av
-        ? `<div class="pp-tag">❌ Sbagliato!</div><div class="pp-def">${esc(av.testo)}</div><div class="pp-wait">⏸️ Tempo fermo · si riparte dal game master</div>`
+        ? `<div class="pp-tag">❌ Sbagliato!</div><div class="pp-def pp-risp">${esc(av.testo)}</div><div class="pp-wait">⏸️ Tempo fermo · si riparte dal game master</div>`
         : `<div class="pp-tag">${etichetta(x.q)} <b>${x.l}</b></div>
            ${mostraDef ? `<div class="pp-def">${esc(x.q.definizione)}</div>` : '<div class="pp-def muted">Ascolta il game master… 🎙️</div>'}`;
     }
@@ -380,7 +379,7 @@ export default {
       ctx.setQuestion(e.done ? null : {
         numero: `${x.l} · ${e.p.name} · ${x.q.cat}`,
         testo: `${etichetta(x.q)} ${x.l}: ${x.q.definizione}`,
-        risposte: [x.q.risposta], corretta: 0,
+        risposte: [x.q.risposta.toUpperCase()], corretta: 0,
         nota: x.stato === 'passata' ? 'Lettera già passata una volta' : '',
         prossima: n >= 0 && n !== e.i ? `${e.ruota[n].l} — ${e.ruota[n].q.definizione}` : '',
       });

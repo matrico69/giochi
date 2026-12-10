@@ -267,7 +267,7 @@ export default {
       for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, p.id === chi.id
         ? (ok ? { title: 'Valida! +' + PUNTI, emoji: '🎉', mood: 'felice' } : { title: 'Bocciata…', text: 'Sarà per la prossima', emoji: '😬', mood: 'triste' })
         : { title: ok ? `${chi.name}: valida 👍` : `${chi.name}: bocciata 👎`, emoji: ok ? '👍' : '👎' });
-      tOut = setTimeout(() => { if (ctx.alive && fase === 'esito') schermataScelta(); }, 3200);
+      tOut = setTimeout(() => { if (ctx.alive && fase === 'esito') schermataScelta(); }, 4500);
     }
 
     // ======================================================

@@ -567,7 +567,7 @@ export default {
       ctx.stage.querySelector('.sb-stato').textContent = esito === 'giusta' ? '✅ Giusto!' : esito === 'sbagliata' ? '❌ Sbagliato!' : '⏭️ Passo';
       ctx.stage.querySelector('.sbs-riv').innerHTML = i.titolo ? `<div class="card"><b>${esc(i.titolo)}</b>${i.artista ? `<span>${esc(i.artista)}</span>` : ''}</div>` : '';
       ctx.setControls([]);
-      tOut = setTimeout(() => { if (ctx.alive && fase === 'giudicata') prossimoTurno(); }, 1800);
+      tOut = setTimeout(() => { if (ctx.alive && fase === 'giudicata') prossimoTurno(); }, 2600);
     }
     function tempoFinito() {
       pulisci();
@@ -579,7 +579,7 @@ export default {
       ctx.stage.querySelector('.sb-stato').textContent = `⏰ Tempo finito per ${x.p.name}!`;
       aggiornaSfida();
       ctx.setControls([]);
-      tOut = setTimeout(() => { if (ctx.alive && fase === 'giudicata') prossimoTurno(); }, 2500);
+      tOut = setTimeout(() => { if (ctx.alive && fase === 'giudicata') prossimoTurno(); }, 3300);
     }
     function cambiaCanzoneSfida(errore) {
       if (!['ascolto', 'cambio'].includes(fase)) return;

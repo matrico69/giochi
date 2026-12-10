@@ -77,3 +77,5 @@
 .ffp h1 { font-size: 2.1em; }
 .ffp.sq0 h1 { color: #C9405A; } .ffp.sq1 h1 { color: #2F6FCB; }
 .ffp p { color: var(--ink-soft); margin: 0 0 12px; }
+/* risposte = parole importanti: in maiuscolo */
+.ff-c .bk .tx { text-transform: uppercase; }
