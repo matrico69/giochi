@@ -23,13 +23,27 @@ const ICE_BASE = [
   { urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
   { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
 ];
+// Open Relay di Metered, accesso "a chiave condivisa" pubblicato sulla loro pagina (niente account):
+// username = scadenza:nome, password = base64(HMAC-SHA1(chiave, username)), calcolata qui nel browser.
+const OPENRELAY = { host: 'staticauth.openrelay.metered.ca', segreto: 'openrelayprojectsecret' };
+async function openRelay() {
+  try {
+    if (!crypto?.subtle) return [];
+    const username = `${Math.floor(Date.now() / 1000) + 24 * 3600}:caciara`;
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(OPENRELAY.segreto), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+    const firma = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(username)));
+    const credential = btoa(String.fromCharCode(...firma));
+    const h = OPENRELAY.host;
+    return [{ urls: [`turn:${h}:80`, `turn:${h}:443`, `turn:${h}:443?transport=tcp`, `turns:${h}:443?transport=tcp`], username, credential }];
+  } catch (e) { return []; }
+}
 let icePromise = null;
 export function iceServers() {
   if (icePromise) return icePromise;
   icePromise = (async () => {
     try {
       const c = JSON.parse(sessionStorage.getItem('caciara-ice') || 'null');
-      if (c && Date.now() - c.t < 6 * 3600e3) return c.list;
+      if (c && Date.now() - c.t < 6 * 3600e3 && c.v === 2) return c.list;
     } catch (e) {}
     let extra = [];
     try {
@@ -42,8 +56,8 @@ export function iceServers() {
         if (r.ok) extra = (await r.json()).filter(x => x && x.urls);
       }
     } catch (e) { /* senza chiave o offline: restano i server di base */ }
-    const list = [...extra, ...ICE_BASE];
-    try { sessionStorage.setItem('caciara-ice', JSON.stringify({ t: Date.now(), list })); } catch (e) {}
+    const list = [...extra, ...(await openRelay()), ...ICE_BASE];
+    try { sessionStorage.setItem('caciara-ice', JSON.stringify({ t: Date.now(), list, v: 2 })); } catch (e) {}
     return list;
   })();
   return icePromise;
