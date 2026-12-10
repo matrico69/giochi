@@ -1,4 +1,7 @@
 {
   "_spiegazione": "Server ponte (TURN) per collegarsi anche coi dati del telefono. Metti qui app e apiKey di Metered (gratis): vedi rete/LEGGIMI in CLAUDE.md o la chat. Vuoto = si usano i server pubblici di PeerJS.",
-  "metered": { "app": "", "apiKey": "" }
+  "metered": {
+    "app": "caciara",
+    "apiKey": "9680440258bec6969e6a0ec9d3553a5f7c19"
+  }
 }
