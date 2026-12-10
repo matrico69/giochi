@@ -75,6 +75,18 @@
     .stato { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; background: #FFE7A3; }
     .stato.risolta { background: #DDF7EA; color: #1F7A52; }
     .errori { max-height: 120px; overflow: auto; font: 12px/1.4 ui-monospace, Menlo, monospace; background: #2E2443; color: #FFB3BC; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; margin-top: 8px; }
+    /* game master spento */
+    .gm.spento { background: rgba(255,255,255,.05); }
+    .gm .senza { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; font-weight: 900; font-size: 15px; padding: 14px; color: #fff; }
+    .gm .senza small { font-weight: 700; opacity: .7; }
+    /* QR grande per il telefono vero */
+    .qr-lab { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(20,10,40,.7); }
+    .qr-card { background: #FFF7EC; color: var(--ink, #2A1840); border-radius: 28px; padding: 24px 28px; width: min(420px, 92vw); text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .qr-card h2 { margin: 0; }
+    .qr-box { width: 280px; height: 280px; background: #fff; border-radius: 18px; padding: 12px; }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .qr-cod { font-size: 20px; margin: 0; } .qr-cod b { letter-spacing: .15em; }
+    .qr-url { font-size: 12px; opacity: .6; word-break: break-all; margin: 0; }
   </style>
 </head>
 <body>
@@ -87,6 +99,8 @@
       <h1>🧪 Laboratorio</h1>
       <span class="chip num">🤖 Robot <button data-n="-1">−</button><b id="n-robot">3</b><button data-n="1">＋</button></span>
       <button class="chip" id="t-tu" title="Un telefono sullo schermo per giocare tu">🙋 Il mio telefono qui</button>
+      <button class="chip" id="t-gm" title="Acceso: c'è l'iPad del game master. Spento: niente game master, così potete provare il 👑 capo lobby dai telefoni">🎛️ Game master</button>
+      <button class="chip" id="b-qr" title="QR grande per entrare col tuo telefono vero">📲 Entra col telefono</button>
       <button class="chip" id="t-online" title="Acceso: puoi entrare anche col tuo telefono vero inquadrando il QR della TV (serve internet). Spento: tutto solo in questo browser.">📱 Anche telefono vero</button>
       <button class="chip" id="b-ricomincia">🔄 Ricomincia</button>
       <span class="sp"></span>
@@ -124,7 +138,7 @@
   </div></div>
 
 <script type="module">
-import { toast, esc } from './js/ui.js';
+import { toast, esc, qrSvg } from './js/ui.js';
 import * as GH from './js/github.js';
 import { robot } from './js/robot.js';
 
@@ -144,7 +158,7 @@ $('#chiuso').classList.add('hidden'); $('#lab').classList.remove('hidden');
 //  impostazioni
 // ======================================================
 const CHIAVE = 'caciara-lab';
-const imp = Object.assign({ robot: 3, tu: true, online: true }, (() => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) { return {}; } })());
+const imp = Object.assign({ robot: 3, tu: true, online: true, gm: true }, (() => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) { return {}; } })());
 const salvaImp = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(imp)); } catch (e) {} };
 const mioNome = (() => { try { return localStorage.getItem('caciara-studio-nome') || 'Marco'; } catch (e) { return 'Marco'; } })();
 const NOMI = ['Robottino', 'Bip', 'Tostapane', 'Pixel', 'Gigabyte', 'Bullone', 'Chip'];
@@ -152,6 +166,7 @@ const disegnaBarra = () => {
   $('#n-robot').textContent = imp.robot;
   $('#t-tu').classList.toggle('on', imp.tu);
   $('#t-online').classList.toggle('on', imp.online);
+  $('#t-gm').classList.toggle('on', imp.gm);
 };
 
 // ======================================================
@@ -193,14 +208,46 @@ async function avvia(nuovo) {
   for (let i = 0; i < 60 && !sessionStorage.getItem('caciara-code'); i++) await aspetta(100);
   codice = sessionStorage.getItem('caciara-code'); pin = sessionStorage.getItem('caciara-pin');
   await aspetta(imp.online ? 2500 : 600);   // il tempo che la TV apra la stanza
-  // iPad
-  const gm = document.createElement('iframe'); gm.id = 'f-gm';
-  gm.src = `gm.html?c=${codice}&pin=${pin}${extra()}`; spia(gm, '🎛️ iPad');
-  $('#box-gm').appendChild(gm);
+  // iPad (si può spegnere per provare il capo lobby)
+  mettiGM();
   // telefoni
   if (imp.tu) aggiungiTelefono({ nome: mioNome, tu: true });
   for (let i = 0; i < imp.robot; i++) { aggiungiTelefono({ nome: NOMI[i % NOMI.length] }); await aspetta(250); }
   dimensiona();
+}
+
+function mettiGM() {
+  const box = $('#box-gm');
+  box.classList.toggle('spento', !imp.gm);
+  box.querySelector('.senza')?.remove();
+  if (!imp.gm) { box.insertAdjacentHTML('beforeend', `<div class="senza">🎛️ Niente game master<br><small>Votate il 👑 capo lobby dai telefoni (tasto 👑 in alto)</small></div>`); return; }
+  if (box.querySelector('iframe')) return;
+  const gm = document.createElement('iframe'); gm.id = 'f-gm';
+  gm.src = `gm.html?c=${codice}&pin=${pin}${extra()}`; spia(gm, '🎛️ iPad');
+  box.appendChild(gm);
+}
+function togliGM() {
+  const f = $('#box-gm iframe'); if (!f) return;
+  // prima lo faccio "uscire" (la TV vede subito che il game master se n'è andato), poi lo tolgo
+  try { f.src = 'about:blank'; } catch (e) {}
+  setTimeout(() => f.remove(), 400);
+}
+// QR grande per il telefono vero (quello dentro la TV rimpicciolita è troppo piccolo da inquadrare)
+async function mostraQR() {
+  document.querySelector('.qr-lab')?.remove();
+  const url = new URL(`play.html?c=${codice}`, location.href).href;
+  const d = document.createElement('div'); d.className = 'qr-lab';
+  if (!imp.online) {
+    d.innerHTML = `<div class="qr-card"><h2>📲 Entra col telefono</h2><p>Ora il laboratorio è <b>solo in questo browser</b>: un telefono vero non può entrare.</p>
+      <button class="btn menta" id="qr-on">📱 Accendi “Anche telefono vero” e ricomincia</button><button class="btn panna" id="qr-x">Chiudi</button></div>`;
+  } else {
+    d.innerHTML = `<div class="qr-card"><h2>📲 Entra col telefono</h2><div class="qr-box">${await qrSvg(url, { dark: '#2A1840', light: '#fff' })}</div>
+      <p class="qr-cod">Codice <b>${esc(codice || '?')}</b></p><p class="qr-url">${esc(url)}</p>
+      <p><small>Serve internet sul telefono. Se resta su “collegamento…”, tocca 🔄 Ricomincia qui e riprova.</small></p><button class="btn panna" id="qr-x">Chiudi</button></div>`;
+  }
+  document.body.appendChild(d);
+  d.onclick = e => { if (e.target === d || e.target.id === 'qr-x') d.remove(); };
+  d.querySelector('#qr-on')?.addEventListener('click', () => { d.remove(); imp.online = true; salvaImp(); disegnaBarra(); avvia(true); });
 }
 
 function aggiungiTelefono({ nome, tu = false }) {
@@ -261,6 +308,8 @@ $$('[data-n]').forEach(b => b.onclick = () => {
   if (d > 0) aggiungiTelefono({ nome: NOMI[(n - 1) % NOMI.length] }); else togliTelefono();
 });
 $('#t-tu').onclick = () => { imp.tu = !imp.tu; salvaImp(); disegnaBarra(); avvia(true); };
+$('#t-gm').onclick = () => { imp.gm = !imp.gm; salvaImp(); disegnaBarra(); if (imp.gm) mettiGM(); else { togliGM(); mettiGM(); } toast(imp.gm ? '🎛️ Game master collegato' : '🎛️ Game master tolto: ora c\'è il 👑 capo lobby'); };
+$('#b-qr').onclick = mostraQR;
 $('#t-online').onclick = () => { imp.online = !imp.online; salvaImp(); disegnaBarra(); avvia(true); };
 $('#b-ricomincia').onclick = () => avvia(true);
 disegnaBarra();

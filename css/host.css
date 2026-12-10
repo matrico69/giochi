@@ -227,9 +227,9 @@
 .ir-title { font-family: var(--font-title); font-weight: 700; font-size: 110px; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.18); transform: skewY(4deg); white-space: nowrap; }
 .ir-sub { font-size: 30px; font-weight: 800; color: rgba(255,255,255,.9); transform: skewY(4deg); }
 @keyframes ir-band { 0% { transform: translateX(-110%) skewY(-4deg); } 22%, 78% { transform: translateX(0) skewY(-4deg); } 100% { transform: translateX(110%) skewY(-4deg); } }
-.ir-run { position: absolute; left: 0; right: 0; bottom: 120px; height: 160px; }
-.ir-run > div { position: absolute; left: -140px; animation: ir-run var(--dur) linear both; }
-@keyframes ir-run { from { transform: translateX(0); } to { transform: translateX(1900px); } }
+.ir-run { position: absolute; left: 0; right: 0; bottom: 60px; height: 260px; }
+.ir-run > div { position: absolute; left: -220px; animation: ir-run var(--dur) linear both; }
+@keyframes ir-run { from { transform: translateX(0); } to { transform: translateX(2050px); } }
 /* classifica: rullo di tamburi */
 .inter-cl { background: radial-gradient(circle at 50% 40%, rgba(60,30,120,.75), rgba(8,4,24,.92)); animation: fade-in .3s both; }
 .ic-title { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-family: var(--font-title); font-weight: 700; font-size: 96px; color: #FFE7C2; animation: shake .25s linear infinite; }
