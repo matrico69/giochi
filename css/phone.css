@@ -117,11 +117,29 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .capo-riga { display: flex; gap: 8px; }
 .capo-riga .btn { flex: 1; }
 .capo-vuoto { text-align: center; color: var(--ink-soft); }
-.capo-io { margin: 6px 0 0; padding: 10px 14px; border-radius: 18px; background: #FFE7A3; color: var(--ink); font-weight: 800; }
+.capo-io { margin: 6px 0 0; padding: 10px 14px; border-radius: 18px; background: #FFE7A3; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+.capo-io b { font: 700 1.15em var(--font-title); }
 .capo-io small { font-weight: 700; color: var(--ink-soft); }
-.capo-chi { margin: 6px 0 0; color: var(--ink-soft); }
+.capo-apri { margin-top: 10px; width: 100%; }
+.capo-nota { margin: 6px 0 0; font-size: .8em; color: var(--ink-soft); }
+/* chi è il capo (per gli altri) */
+.capo-chi { margin: 8px auto 0; display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF1C2, #FFE08A); box-shadow: 0 4px 0 #E8C25A, 0 8px 20px rgba(245,184,0,.25); color: var(--ink); text-align: left; animation: pop-in .4s cubic-bezier(.2,1.5,.4,1) both; }
+.capo-chi-av { position: relative; width: 54px; height: 54px; flex: none; }
+.capo-chi-av i { position: absolute; top: -12px; right: -8px; font-size: 22px; font-style: normal; transform: rotate(18deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.capo-chi-t { display: flex; flex-direction: column; line-height: 1.1; }
+.capo-chi-t small { font-size: .7em; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; color: #A27300; }
+.capo-chi-t b { font: 700 1.35em var(--font-title); }
+.conf-btn { display: flex; flex-direction: column; gap: 10px; }
 .cvp { max-height: 88vh; overflow-y: auto; }
 .cvp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
 .cvp-c { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #EADBC6; color: var(--ink); }
 .cvp-c b { font-size: .95em; }
 .cvp-c.sel { background: #FFE7A3; box-shadow: 0 0 0 3px #F5B800, 0 4px 0 #EADBC6; }
+
+/* pausa decisa dalla TV: copre il gioco e blocca i tocchi */
+#velo-pausa { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(42,24,64,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade-in .2s both; }
+.vp-box { background: #FFF8EE; border-radius: 30px; padding: 26px 34px; text-align: center; display: flex; flex-direction: column; gap: 4px; color: var(--ink); box-shadow: 0 14px 40px rgba(0,0,0,.3); animation: pop-in .4s cubic-bezier(.2,1.5,.4,1) both; }
+.vp-e { font-size: 56px; line-height: 1; }
+.vp-box b { font: 700 2em var(--font-title); }
+.vp-box small { color: var(--ink-soft); font-weight: 700; }

@@ -117,6 +117,12 @@ function editProfile(first) {
 // ------------------------------------------------------------
 function onMessage(m) {
   switch (m.t) {
+    case 'pausa': {
+      let v = $('#velo-pausa');
+      if (m.on && !v) { v = el(`<div id="velo-pausa"><div class="vp-box"><div class="vp-e">☕</div><b>Pausa</b><small>Si riprende tra poco…</small></div></div>`); document.body.appendChild(v); vibrate(30); }
+      if (!m.on && v) v.remove();
+      break;
+    }
     case 'emote-stato':
       emoteOn = !!m.on;
       $('#em-off').classList.toggle('hidden', emoteOn);
@@ -272,12 +278,20 @@ function disegnaCapo() {
   if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
   const box = $('#capo-lobby');
   if (box) {
+    // senza capo (o capo scollegato) chiunque può far partire il voto; altrimenti solo il capo, dalla 👑 in alto
+    const libero = !capo?.nome || capo.online === false;
     if (!capo?.attivo) box.innerHTML = '';
-    else box.innerHTML = (sonoCapo() ? `<p class="capo-io">👑 Sei il capo lobby!<br><small>Tocca 👑 in alto per scegliere il gioco e mandarlo avanti</small></p>`
-      : capo.nome ? `<p class="capo-chi">👑 Capo lobby: <b>${esc(capo.nome)}</b></p>` : '')
-      + (capo.voto ? '' : `<button class="btn ${capo.nome ? 'panna' : 'giallo'}" id="b-vota-capo">👑 ${capo.nome ? 'Nuova votazione' : 'Votate il capo lobby'}</button>`);
+    else if (sonoCapo()) box.innerHTML = `<div class="capo-io"><b>👑 Sei il capo lobby!</b><small>Scegli il gioco e mandalo avanti da qui</small></div>
+      <button class="btn big giallo capo-apri" id="b-capo-apri">🎮 Comandi da capo</button>
+      <p class="capo-nota">Tocca 👑 in alto per rifare la votazione</p>`;
+    else if (capo.nome && !libero) box.innerHTML = `<div class="capo-chi">
+        <div class="capo-chi-av">${capo.avatar ? renderBust(capo.avatar, { size: 54 }) : ''}<i>👑</i></div>
+        <div class="capo-chi-t"><small>Capo lobby</small><b>${esc(capo.nome)}</b></div></div>`;
+    else box.innerHTML = capo.voto ? '' : `<button class="btn big giallo" id="b-vota-capo">👑 Votate il capo lobby</button>`;
     const b = $('#b-vota-capo');
     if (b) b.onclick = () => { sfx.pop(); vibrate(20); room?.send({ t: 'capo-avvia' }); };
+    const a = $('#b-capo-apri');
+    if (a) a.onclick = () => { sfx.pop(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); };
   }
   if (!$('#capo-tray').classList.contains('hidden')) pannelloCapo();
 }
@@ -309,7 +323,25 @@ function pannelloCapo() {
   box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));
   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => capoCmd({ cmd: 'action', id: b.dataset.a }));
 }
-$('#b-capo').onclick = () => { sfx.pop(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); };
+// 👑 in alto (solo il capo): rifare la votazione, con conferma
+$('#b-capo').onclick = () => {
+  sfx.pop();
+  if (capo?.voto) return;
+  if (capo?.stato && capo.stato.screen !== 'lobby') return toast('La votazione si può rifare solo in lobby');
+  conferma({ e: '👑', titolo: 'Nuova votazione?', testo: 'Tutti votano di nuovo il capo lobby: potresti non esserlo più!', si: '🗳️ Sì, rifacciamola', no: 'No, resto io' })
+    .then(ok => { if (ok) { vibrate(20); room?.send({ t: 'capo-avvia' }); } });
+};
+// finestrella di conferma
+function conferma({ e = '❓', titolo, testo = '', si = 'Sì', no = 'Annulla' }) {
+  return new Promise(ok => {
+    const d = document.createElement('div');
+    d.className = 'fus-chiede';
+    d.innerHTML = `<div class="fus-box"><div class="fus-e">${e}</div><h2>${esc(titolo)}</h2><p>${esc(testo)}</p>
+      <div class="conf-btn"><button class="btn big giallo" data-r="1">${esc(si)}</button><button class="btn panna" data-r="0">${esc(no)}</button></div></div>`;
+    document.body.appendChild(d);
+    d.onclick = ev => { const b = ev.target.closest('[data-r]'); if (!b && ev.target !== d) return; d.remove(); sfx.pop(); ok(b?.dataset.r === '1'); };
+  });
+}
 $('#capo-x').onclick = () => $('#capo-tray').classList.add('hidden');
 $('#capo-tray').onclick = e => { if (e.target.id === 'capo-tray') $('#capo-tray').classList.add('hidden'); };
 function votoCapo(m) {

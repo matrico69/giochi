@@ -114,7 +114,12 @@ function onMessage(peerId, msg) {
       if (q) rispostaFusione(q, msg.id, msg.da, !!msg.si);
       return;
     }
-    case 'capo-avvia': if (who?.pid) avviaVotoCapo(); return;
+    case 'capo-avvia': {
+      // nuova votazione: solo il capo (o chiunque se non c'è un capo o il capo è scollegato)
+      const c = S.players.get(S.capo);
+      if (who?.pid && (!c || !c.connected || who.pid === S.capo)) avviaVotoCapo();
+      return;
+    }
     case 'capo-vota': if (who?.pid) votaCapo(who.pid, msg.id); return;
     case 'capo-cmd': if (who?.pid) comandoCapo(who.pid, msg); return;
     case 'gm-hello':
@@ -153,6 +158,7 @@ function playerHello(peerId, msg) {
   net.send(peerId, { t: 'you', player: pub(p), sp: spDi(p) });
   fusUltime.delete(p.id);
   net.send(peerId, { t: 'emote-stato', on: !S.emoteMute });
+  net.send(peerId, { t: 'pausa', on: !!S.paused && S.screen === 'game' });
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
@@ -294,6 +300,19 @@ function paginaGiochi() {
 function vaiPagina(d) {
   const pag = Math.ceil(S.games.length / 12), p = (paginaGiochi() + d + pag) % pag;
   $('#games').scrollTo({ left: inizioPagina(p), behavior: 'smooth' }); sfx.click();
+}
+// cambio di selezione: solo evidenziare (prima ridisegnava tutte le carte con l'entrata a cascata)
+function evidenziaGioco() {
+  const box = $('#games');
+  const carte = [...box.querySelectorAll('.game-card')];
+  if (carte.length !== S.games.length) return renderGames();
+  carte.forEach((c, i) => {
+    const on = S.games[i].id === S.selected;
+    if (on && !c.classList.contains('sel')) { c.classList.remove('sel-pop'); void c.offsetWidth; c.classList.add('sel-pop'); }
+    c.classList.toggle('sel', on);
+  });
+  const i = S.games.findIndex(g => g.id === S.selected);
+  if (box.classList.contains('scroll') && i >= 0 && Math.floor(i / 12) !== paginaGiochi()) box.scrollTo({ left: inizioPagina(Math.floor(i / 12)), behavior: 'smooth' });
 }
 function renderGames() {
   const box = $('#games');
@@ -442,7 +461,7 @@ async function chiudiTorneo() {
 
 function selectGame(id) {
   if (S.selected === id) return;
-  S.selected = id; sfx.pop(); renderGames(); updateStart(); gmSync();
+  S.selected = id; sfx.pop(); evidenziaGioco(); updateStart(); gmSync();
 }
 function moveSelection(dx, dy) {
   const ok = S.games.filter(g => !g.presto);
@@ -531,7 +550,7 @@ function capoSync(now) {
     capoTimer = null;
     const attivo = !gmCollegato();
     const capo = S.players.get(S.capo);
-    const base = { t: 'capo', id: S.capo, nome: capo?.name || null, attivo, voto: !!S.votoCapo };
+    const base = { t: 'capo', id: S.capo, nome: capo?.name || null, avatar: capo?.avatar || null, online: !!capo?.connected, attivo, voto: !!S.votoCapo };
     for (const p of S.players.values()) if (p.peer && p.id !== S.capo) net.send(p.peer, base);
     if (!capo?.peer) return;
     const g = S.current;
@@ -957,6 +976,8 @@ function setPaused(v) {
     if (S.overlay === 'pause') closeOverlay();
     S.current?.handlers?.onPause?.(false);
   }
+  // anche i telefoni si fermano (velo "Pausa" sopra il gioco)
+  net?.broadcast({ t: 'pausa', on: !!v });
   timer.draw(); gmSync();
 }
 
@@ -977,7 +998,7 @@ async function startGame(id) {
   // punteggio della singola partita: si riparte da zero
   for (const p of S.players.values()) { p.score = 0; sendYou(p); }
   save();
-  S.paused = false;
+  S.paused = false; net?.broadcast({ t: 'pausa', on: false });
   renderScorebar();
 
   for (const p of playersList()) sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: meta.nome, text: 'Si parte! Guarda la TV 📺', emoji: meta.icona } });
@@ -1002,7 +1023,7 @@ async function startGame(id) {
 function stopGame() {
   if (!S.current) return;
   try { S.current.handlers?.destroy?.(); } catch (e) { console.error(e); }
-  S.current = null; S.paused = false; S.nextWaiters = [];
+  S.current = null; S.paused = false; S.nextWaiters = []; net?.broadcast({ t: 'pausa', on: false });
   timer.stop();
   $('#stage').innerHTML = '';
   closeOverlay();

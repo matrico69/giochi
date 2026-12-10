@@ -24,7 +24,9 @@ body.pt-on #timer { display: none !important; }
 .pt-c:not(.normale) { background: var(--c); }
 .pt-c.start, .pt-c.fine { width: 78px; height: 78px; margin: -39px 0 0 -39px; font-size: 40px; background: #FFD25C; box-shadow: 0 6px 0 #C27F00, 0 0 0 6px rgba(255,210,92,.3); }
 .pt-c.fine { animation: pulse 1.6s ease-in-out infinite; }
-.pt-pedina { position: absolute; z-index: 10; transform: translate(-50%, -50%); transition: left .22s ease-out, top .22s ease-out; filter: drop-shadow(0 6px 6px rgba(0,0,0,.4)); }
+.pt-pedina { position: absolute; z-index: 10; transform: translate(-50%, -100%); transition: left .22s ease-out, top .22s ease-out; filter: drop-shadow(0 6px 6px rgba(0,0,0,.4)); pointer-events: none; }
+.pt-pedina .intero { display: block; } .pt-pedina .busto { display: none; }
+.pt-pedina.folla .intero { display: none; } .pt-pedina.folla .busto { display: block; }
 .pt-pedina.salto { animation: pt-salto .26s ease-out; }
 @keyframes pt-salto { 0% { translate: 0 0; } 45% { translate: 0 -22px; } 100% { translate: 0 0; } }
 .pt-testa { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20; text-align: center; min-height: 60px; }
@@ -61,7 +63,7 @@ body.pt-on #timer { display: none !important; }
 .pt-regole { font-size: 28px; max-width: 1100px; text-align: center; margin: 0; line-height: 1.35; }
 .pt-premi { display: flex; gap: 14px; }
 .pt-premi span { padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 22px; font-weight: 800; }
-.pt-conto { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; font-family: var(--font-title); font-size: 300px; color: #fff; text-shadow: 0 12px 0 rgba(0,0,0,.3); background: rgba(20,10,40,.6); animation: pop-in .35s cubic-bezier(.2,1.6,.4,1) both; }
+.pt-conto { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; font-family: var(--font-title); font-size: 300px; color: #fff; text-shadow: 0 12px 0 rgba(0,0,0,.3); box-shadow: 0 0 0 2000px rgba(20,10,40,.6); background: rgba(20,10,40,.6); animation: pop-in .35s cubic-bezier(.2,1.6,.4,1) both; }
 .pt-mg { justify-content: flex-start; padding-top: 24px; }
 .pt-mgt { font-family: var(--font-title); font-size: 54px; }
 .pt-tempo { width: 900px; height: 18px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
@@ -93,8 +95,10 @@ body.pt-on #timer { display: none !important; }
 .pt-rr { display: flex; align-items: center; gap: 16px; padding: 6px 22px 6px 12px; border-radius: 30px; background: rgba(255,255,255,.08); font-size: 24px; animation: slide-up .4s both; }
 .pt-rr .pos { width: 50px; font-family: var(--font-title); font-size: 34px; text-align: center; }
 .pt-rr .n { flex: 1; font-weight: 900; }
-.pt-rr .v { opacity: .85; font-weight: 700; }
-.pt-rr .b { padding: 4px 14px; border-radius: 999px; background: var(--menta); color: #0F4A35; font-weight: 900; }
+.pt-rr .v { opacity: .85; font-weight: 700; width: 190px; text-align: right; white-space: nowrap; }
+/* colonna bonus sempre larga uguale (anche senza bonus): righe allineate */
+.pt-rr .b { width: 104px; text-align: center; padding: 4px 0; border-radius: 999px; background: var(--menta); color: #0F4A35; font-weight: 900; white-space: nowrap; }
+.pt-rr .b.vuoto { background: rgba(255,255,255,.07); color: rgba(255,255,255,.35); }
 .pt-rr.oro { background: color-mix(in srgb, var(--giallo) 28%, transparent); box-shadow: 0 0 0 3px var(--giallo); }
 
 /* ============ Caciara Party: telefono ============ */

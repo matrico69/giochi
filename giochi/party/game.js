@@ -62,7 +62,7 @@ export default {
   async host(ctx) {
     css();
     document.body.classList.add('pt-on');
-    const { esc, sfx, renderBust } = ctx;
+    const { esc, sfx, renderBust, renderAvatar } = ctx;
     const conTel = p => p && !p.local && p.connected !== false;
     const P = id => ctx.player(id);
 
@@ -79,7 +79,21 @@ export default {
     // ---------- attese che si possono saltare con Avanti ----------
     class Stop extends Error {}
     const vivo = () => { if (!ctx.alive || fermo) throw new Stop(); };
-    const attendi = ms => new Promise(ok => { const t = setTimeout(ok, ms); svegliaNext = () => { clearTimeout(t); ok(); }; }).then(() => { svegliaNext = null; vivo(); });
+    // ---------- orologio che si ferma con la Pausa ----------
+    // prima la pausa copriva la TV ma la partita andava avanti sotto (attese e cronometri con Date.now)
+    let inPausa = false, pausaDa = 0, pausaTot = 0;
+    const orologio = () => (inPausa ? pausaDa : Date.now()) - pausaTot;
+    const pausa = on => {
+      if (on === inPausa) return;
+      if (on) { inPausa = true; pausaDa = Date.now(); }
+      else { pausaTot += Date.now() - pausaDa; inPausa = false; }
+    };
+    const attendi = ms => new Promise(ok => {
+      const fineA = orologio() + ms; let t;
+      const controlla = () => { const resta = fineA - orologio(); if (resta <= 0 && !inPausa) ok(); else t = setTimeout(controlla, inPausa ? 200 : resta); };
+      t = setTimeout(controlla, ms);
+      svegliaNext = () => { clearTimeout(t); ok(); };
+    }).then(() => { svegliaNext = null; vivo(); });
     const aspettaAvanti = () => new Promise(ok => { svegliaNext = ok; }).then(() => { svegliaNext = null; vivo(); });
     const pulisci = () => { clearTimeout(tOut); clearInterval(tInt); };
 
@@ -159,19 +173,26 @@ export default {
         <svg class="pt-strada" viewBox="0 0 1600 770"><path d="${strada}"/></svg>
         ${caselle.map((t, i) => { const [x, y] = XY[i], c = CASELLE[t];
           return `<div class="pt-c ${t} ${i === 0 ? 'start' : i === n ? 'fine' : ''}" style="left:${x}px;top:${y}px;${c.col ? `--c:${c.col}` : ''}">${i === 0 ? '🏠' : i === n ? '🏆' : c.e || `<small>${i}</small>`}</div>`; }).join('')}
-        ${giocanti.map(p => `<div class="pt-pedina" data-id="${p.id}">${renderBust(p.avatar, { size: 58 })}</div>`).join('')}
+        ${giocanti.map(p => `<div class="pt-pedina" data-id="${p.id}"><div class="intero">${renderAvatar(p.avatar, { size: 128 })}</div><div class="busto">${renderBust(p.avatar, { size: 52 })}</div></div>`).join('')}
       </div>`;
       piazzaPedine(false);
     }
     function piazzaPedine(anim = true) {
       const per = {};
       for (const p of giocanti) { const k = pos.get(p.id) || 0; (per[k] ||= []).push(p.id); }
+      // fino a 2 sulla stessa casella: personaggi interi, in piedi sulla casella, uno accanto all'altro;
+      // da 3 in su: si torna ai mezzi busti, a ventaglio sopra la casella (prima si accavallavano)
       for (const [k, ids] of Object.entries(per)) ids.forEach((id, j) => {
         const el = ctx.stage.querySelector(`.pt-pedina[data-id="${id}"]`); if (!el) return;
         const [x, y] = XY[Math.min(Number(k), XY.length - 1)];
-        const off = (j - (ids.length - 1) / 2) * 30;
+        const m = ids.length, folla = m > 2;
+        const passo = folla ? Math.min(30, 130 / (m - 1)) : 42;
+        const off = (j - (m - 1) / 2) * passo;
+        el.classList.toggle('folla', folla);
         el.style.transition = anim ? '' : 'none';
-        el.style.left = `${x + off}px`; el.style.top = `${y - 34 - (j % 2) * 8}px`; el.style.zIndex = 10 + j;
+        el.style.left = `${x + off}px`;
+        el.style.top = folla ? `${y - 10 - (j % 2) * 14}px` : `${y + 18}px`;
+        el.style.zIndex = 10 + (folla ? j % 2 ? 0 : 1 : 0) + Math.round(y / 10);
       });
     }
     const classifica = () => [...giocanti].sort((a, b) => (pos.get(b.id) || 0) - (pos.get(a.id) || 0));
@@ -269,8 +290,8 @@ export default {
       for (const p of giocanti) ctx.sendTo(p.id, 'dado', { bonus: bonus.get(p.id) || 0 });
       aggiornaGM();
       // fino a 20 s, poi tira il computer per chi manca
-      const t0 = Date.now();
-      while (tiri.size < giocanti.filter(p => conTel(P(p.id))).length && Date.now() - t0 < 20000) {
+      const t0 = orologio();
+      while (tiri.size < giocanti.filter(p => conTel(P(p.id))).length && orologio() - t0 < 20000) {
         await attendi(300).catch(e => { throw e; });
         if (svegliaForzata) { svegliaForzata = false; break; }
       }
@@ -404,7 +425,7 @@ export default {
         <h1>${m.e} ${esc(m.nome)}: risultati</h1>
         <div class="pt-rl">${ris.map((r, i) => { const p = P(r.id); return p ? `<div class="pt-rr ${r.rango === 0 && !r.zero ? 'oro' : ''}" style="animation-delay:${i * .12}s">
           <b class="pos">${r.rango + 1}°</b>${renderBust(p.avatar, { size: 64, emote: r.rango === 0 ? 'esulta' : undefined })}<span class="n">${esc(p.name)}</span>
-          <span class="v">${esc(r.testo)}</span>${bonus.get(r.id) ? `<span class="b">+${bonus.get(r.id)} ${modo === 'tabellone' ? '👣' : '⭐'}</span>` : ''}</div>` : ''; }).join('')}</div>
+          <span class="v">${esc(r.testo)}</span><span class="b ${bonus.get(r.id) ? '' : 'vuoto'}">${bonus.get(r.id) ? `+${bonus.get(r.id)} ${modo === 'tabellone' ? '👣' : '⭐'}` : '—'}</span></div>` : ''; }).join('')}</div>
       </div></div>`;
       for (const r of ris) ctx.sendTo(r.id, 'mg-fine', { pos: r.rango + 1, testo: r.testo, bonus: bonus.get(r.id) || 0, punti: modo === 'minigiochi' });
       aggiornaGM();
@@ -415,9 +436,9 @@ export default {
     }
     const tempoBar = () => '<div class="pt-tempo"><i></i></div>';
     async function conTempo(sec, ogni) {
-      const t0 = Date.now(), bar = () => ctx.stage.querySelector('.pt-tempo i');
-      while (Date.now() - t0 < sec * 1000) {
-        const r = 1 - (Date.now() - t0) / (sec * 1000);
+      const t0 = orologio(), bar = () => ctx.stage.querySelector('.pt-tempo i');
+      while (orologio() - t0 < sec * 1000) {
+        const r = 1 - (orologio() - t0) / (sec * 1000);
         const b = bar(); if (b) b.style.width = (r * 100) + '%';
         ogni?.();
         await attendi(100);
@@ -442,12 +463,12 @@ export default {
       const arrivo = new Map();
       vistaMg('🏃 Scuoti il telefono!', `${tempoBar()}<div class="pt-pista">${giocanti.map(p => `<div class="pt-corsia" data-id="${p.id}"><span class="n">${esc(p.name)}</span><div class="pt-corridore">${renderBust(p.avatar, { size: 56, emote: 'corre' })}</div><span class="tr">🏁</span></div>`).join('')}</div>`);
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-scuoti', { durata: MINIGIOCHI.corsa.durata });
-      const t0 = Date.now();
+      const t0 = orologio();
       await conTempo(MINIGIOCHI.corsa.durata, () => {
         for (const [id, v] of mgDati) {
           const el = ctx.stage.querySelector(`.pt-corsia[data-id="${id}"] .pt-corridore`); if (!el) continue;
           const r = Math.min(1, v / 100); el.style.left = `calc(${r * 100}% * .86)`;
-          if (r >= 1 && !arrivo.has(id)) { arrivo.set(id, Date.now() - t0); sfx.correct(); }
+          if (r >= 1 && !arrivo.has(id)) { arrivo.set(id, orologio() - t0); sfx.correct(); }
         }
       });
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
@@ -467,8 +488,8 @@ export default {
         await attendi(ritardo);
         const sem = ctx.stage.querySelector('.pt-semaforo'); if (sem) { sem.className = 'pt-semaforo verde'; sem.textContent = 'VIA!'; }
         sfx.tock();
-        const t0 = Date.now();
-        while (risposte.size < giocanti.length && Date.now() - t0 < 2500) {
+        const t0 = orologio();
+        while (risposte.size < giocanti.length && orologio() - t0 < 2500) {
           for (const [id, ms] of risposte) { const b = ctx.stage.querySelector(`.pt-p[data-id="${id}"] b`); if (b && !b.textContent) b.textContent = ms == null ? '❌ presto!' : `${ms} ms`; }
           await attendi(100);
         }
@@ -487,8 +508,8 @@ export default {
       mgDati = new Map();
       vistaMg('⏱️ Ferma a 7,00 secondi!', `<div class="pt-crono">7,00</div><div class="pt-chi">${giocanti.map(p => `<div class="pt-p" data-id="${p.id}">${renderBust(p.avatar, { size: 56 })}<span>${esc(p.name)}</span><b>⏳</b></div>`).join('')}</div>`);
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-crono', {});
-      const t0 = Date.now();
-      while (mgDati.size < giocanti.length && Date.now() - t0 < 15000) {
+      const t0 = orologio();
+      while (mgDati.size < giocanti.length && orologio() - t0 < 15000) {
         for (const id of mgDati.keys()) { const b = ctx.stage.querySelector(`.pt-p[data-id="${id}"] b`); if (b) b.textContent = '✅'; }
         await attendi(150);
       }
@@ -499,24 +520,24 @@ export default {
     // ---------- 💣 patata bollente ----------
     async function mgPatata() {
       const tenuta = new Map(giocanti.map(p => [p.id, 0]));
-      let chi = giocanti[Math.floor(Math.random() * giocanti.length)].id, dal = Date.now();
-      const durata = caso(12000, 22000), t0 = Date.now();
+      let chi = giocanti[Math.floor(Math.random() * giocanti.length)].id, dal = orologio();
+      const durata = caso(12000, 22000), t0 = orologio();
       const disegna = () => vistaMg('💣 Passa la bomba!', `<div class="pt-patata">${giocanti.map(p => `<div class="pt-p ${p.id === chi ? 'bomba' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: 80, emote: p.id === chi ? 'sorpreso' : undefined })}<span>${esc(p.name)}</span>${p.id === chi ? '<i>💣</i>' : ''}</div>`).join('')}</div>`);
       const invia = () => { for (const p of giocanti) ctx.sendTo(p.id, 'mg-patata', { mia: p.id === chi }); };
       mgDati = { passa: id => {
-        if (id !== chi || Date.now() - dal < 250) return;
-        tenuta.set(chi, tenuta.get(chi) + Date.now() - dal);
+        if (id !== chi || orologio() - dal < 250) return;
+        tenuta.set(chi, tenuta.get(chi) + orologio() - dal);
         const altri = giocanti.filter(p => p.id !== chi);
-        chi = altri[Math.floor(Math.random() * altri.length)].id; dal = Date.now();
+        chi = altri[Math.floor(Math.random() * altri.length)].id; dal = orologio();
         sfx.whoosh(); disegna(); invia();
       } };
       disegna(); invia();
-      while (Date.now() - t0 < durata) {
-        const r = (Date.now() - t0) / durata;
+      while (orologio() - t0 < durata) {
+        const r = (orologio() - t0) / durata;
         if (Math.random() < .2 + r * .6) sfx.tick();
         await attendi(Math.max(120, 450 - r * 330));
       }
-      tenuta.set(chi, tenuta.get(chi) + Date.now() - dal);
+      tenuta.set(chi, tenuta.get(chi) + orologio() - dal);
       const perde = chi;
       sfx.buzzer(); ctx.emote(perde, 'triste', 3000);
       ctx.stage.querySelector('.pt-mg')?.insertAdjacentHTML('beforeend', `<div class="pt-boom">💥<b>BOOM! ${esc(P(perde)?.name || '')}</b></div>`);
@@ -532,9 +553,9 @@ export default {
     const righePunti = (testo = '') => `<div class="pt-chi">${giocanti.map(p => `<div class="pt-p" data-id="${p.id}">${renderBust(p.avatar, { size: 56 })}<span>${esc(p.name)}</span><b>${testo}</b></div>`).join('')}</div>`;
     const scrivi = (id, t, ok) => { const el = ctx.stage.querySelector(`.pt-p[data-id="${id}"]`); if (!el) return; el.querySelector('b').textContent = t; if (ok !== undefined) el.classList.toggle('ok', ok); };
     async function aspettaTutti(dati, max, fine = x => x?.fine) {
-      const t0 = Date.now(), bar = () => ctx.stage.querySelector('.pt-tempo i');
-      while (Date.now() - t0 < max * 1000 && !giocanti.every(p => fine(dati.get(p.id)))) {
-        const b = bar(); if (b) b.style.width = (100 - (Date.now() - t0) / (max * 10)) + '%';
+      const t0 = orologio(), bar = () => ctx.stage.querySelector('.pt-tempo i');
+      while (orologio() - t0 < max * 1000 && !giocanti.every(p => fine(dati.get(p.id)))) {
+        const b = bar(); if (b) b.style.width = (100 - (orologio() - t0) / (max * 10)) + '%';
         await attendi(150);
       }
     }
@@ -597,9 +618,9 @@ export default {
       await attendi(7500);
       mgDati = new Map();
       vistaMg(`🔢 Quanti ${giusto} erano?`, `${tempoBar()}${righePunti('⏳')}`);
-      const t0 = Date.now();
+      const t0 = orologio();
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-conta', { e: giusto });
-      mgDati.agg = (id, d) => { if (!mgDati.has(id)) { mgDati.set(id, { n: d.n, ms: Date.now() - t0, fine: true }); scrivi(id, '✅', true); } };
+      mgDati.agg = (id, d) => { if (!mgDati.has(id)) { mgDati.set(id, { n: d.n, ms: orologio() - t0, fine: true }); scrivi(id, '✅', true); } };
       await aspettaTutti(mgDati, 12);
       for (const p of giocanti) { ctx.sendTo(p.id, 'mg-stop', {}); const d = mgDati.get(p.id); scrivi(p.id, d ? String(d.n) : '—'); }
       ctx.stage.querySelector('.pt-mgt').innerHTML = `🔢 Erano <b class="pt-giusto">${n} ${giusto}</b>!`;
@@ -631,8 +652,8 @@ export default {
         disegna();
         for (const p of giocanti) ctx.sendTo(p.id, vivi.has(p.id) ? 'mg-porte' : 'mg-attesa', vivi.has(p.id) ? { giro: g } : { e: '👻', t: 'Sei fuori: guarda gli altri!' });
         mgDati.agg = (id, d) => { if (vivi.has(id) && !mgDati.has(id) && [1, 2, 3].includes(d)) { mgDati.set(id, d); sfx.pop(); disegna(); } };
-        const t0 = Date.now();
-        while (Date.now() - t0 < 10000 && [...vivi].some(id => !mgDati.has(id))) await attendi(150);
+        const t0 = orologio();
+        while (orologio() - t0 < 10000 && [...vivi].some(id => !mgDati.has(id))) await attendi(150);
         for (const id of vivi) if (!mgDati.has(id)) mgDati.set(id, caso(1, 3));
         disegna();
         await attendi(1200);
@@ -655,8 +676,8 @@ export default {
         vistaMg(`🎰 Numero unico · giro ${g}/3`, `${tempoBar()}${righePunti('🤔')}`);
         for (const p of giocanti) ctx.sendTo(p.id, 'mg-numero', { giro: g });
         mgDati.agg = (id, n) => { if (!mgDati.has(id) && n >= 1 && n <= 10) { mgDati.set(id, n); scrivi(id, '✅', true); sfx.pop(); } };
-        const t0 = Date.now();
-        while (Date.now() - t0 < 12000 && giocanti.some(p => !mgDati.has(p.id))) { const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (Date.now() - t0) / 120) + '%'; await attendi(150); }
+        const t0 = orologio();
+        while (orologio() - t0 < 12000 && giocanti.some(p => !mgDati.has(p.id))) { const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (orologio() - t0) / 120) + '%'; await attendi(150); }
         const conta = {}; for (const n of mgDati.values()) conta[n] = (conta[n] || 0) + 1;
         const unici = Object.keys(conta).map(Number).filter(n => conta[n] === 1);
         const top = unici.length ? Math.max(...unici) : null;
@@ -679,13 +700,13 @@ export default {
       vistaMg('🪢 Tirate!', `${tempoBar()}<div class="pt-fune">${lato(0)}<div class="pt-corda"><i class="segno"></i><span class="nodo">🎀</span></div>${lato(1)}</div><p class="pt-sq">🔴 ${sq[0].map(p => esc(p.name)).join(', ')} &nbsp;contro&nbsp; 🔵 ${sq[1].map(p => esc(p.name)).join(', ')}</p>`);
       sq.forEach((l, s) => l.forEach(p => ctx.sendTo(p.id, 'mg-scuoti', { durata: MINIGIOCHI.fune.durata, testo: s ? 'TIRA! 🔵' : 'TIRA! 🔴', squadra: s })));
       let vinto = null;
-      const t0 = Date.now();
-      while (Date.now() - t0 < MINIGIOCHI.fune.durata * 1000 && vinto === null) {
+      const t0 = orologio();
+      while (orologio() - t0 < MINIGIOCHI.fune.durata * 1000 && vinto === null) {
         const forza = s => sq[s].reduce((t, p) => t + (mgDati.get(p.id) || 0), 0) / sq[s].length;
         corda += (forza(1) - forza(0)) * 1.2; corda = Math.max(-100, Math.min(100, corda));
         for (const id of mgDati.keys()) mgDati.set(id, 0);
         const n = ctx.stage.querySelector('.pt-corda .nodo'); if (n) n.style.left = `${50 + corda / 2}%`;
-        const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (Date.now() - t0) / (MINIGIOCHI.fune.durata * 10)) + '%';
+        const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (orologio() - t0) / (MINIGIOCHI.fune.durata * 10)) + '%';
         if (Math.abs(corda) >= 100) vinto = corda < 0 ? 0 : 1;
         await attendi(150);
       }
@@ -715,8 +736,8 @@ export default {
         mgDati = new Map();
         for (const id of vivi) ctx.sendTo(id, 'mg-simon', { n: seq.length, seq });
         mgDati.agg = (id, d) => { if (!vivi.has(id) || mgDati.has(id)) return; mgDati.set(id, d); scrivi(id, d.ok ? '✅' : '❌', d.ok); d.ok ? sfx.pop() : sfx.wrong(); };
-        const t0 = Date.now();
-        while (Date.now() - t0 < 4000 + seq.length * 1200 && [...vivi].some(id => !mgDati.has(id))) await attendi(150);
+        const t0 = orologio();
+        while (orologio() - t0 < 4000 + seq.length * 1200 && [...vivi].some(id => !mgDati.has(id))) await attendi(150);
         for (const id of [...vivi]) { const d = mgDati.get(id); if (d?.ok) { livello.set(id, L); tempi.set(id, tempi.get(id) + (d.ms || 0)); } else { vivi.delete(id); ctx.emote(id, 'triste', 1500); } }
         await attendi(1300);
       }
@@ -761,7 +782,7 @@ export default {
           scommettitori(); if (prima) sfx.pop();
         },
         boost(id) {
-          const b = borsa.get(id), now = Date.now();
+          const b = borsa.get(id), now = orologio();
           if (!inGara || !b || b.r == null || b.g < COSTO_BOOST || now - b.ultimo < 900) return;
           b.g -= COSTO_BOOST; b.ultimo = now;
           const r = R[b.r]; r.turbo = Math.max(r.turbo, now) + 1500;
@@ -769,7 +790,7 @@ export default {
           notizia(`🚀 <b>${esc(P(id)?.name)}</b> dà un boost a ${r.e} ${esc(r.nome)}!`);
         },
         buccia(id) {
-          const b = borsa.get(id), now = Date.now();
+          const b = borsa.get(id), now = orologio();
           if (!inGara || !b || b.g < COSTO_BUCCIA || now - b.ultimo < 900) return;
           b.g -= COSTO_BUCCIA; b.ultimo = now;
           const r = [...R].sort((a, c) => c.x - a.x)[0];
@@ -782,9 +803,9 @@ export default {
         },
       };
       // --- scommesse: 15 s o finché tutti hanno puntato
-      let t0 = Date.now();
-      while (Date.now() - t0 < 15000 && giocanti.some(p => borsa.get(p.id).r == null)) {
-        const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (Date.now() - t0) / 150) + '%';
+      let t0 = orologio();
+      while (orologio() - t0 < 15000 && giocanti.some(p => borsa.get(p.id).r == null)) {
+        const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = (100 - (orologio() - t0) / 150) + '%';
         await attendi(150);
       }
       await attendi(600);
@@ -800,10 +821,10 @@ export default {
         { t: r => `💨 Vento a favore per ${r.e} ${esc(r.nome)}!`, fx: '💨', fai: (r, now) => { r.turbo = Math.max(r.turbo, now) + 1400; } },
         { t: r => `🍬 ${r.e} ${esc(r.nome)} trova una caramella: scatto!`, fx: '🍬', fai: (r, now) => { r.turbo = Math.max(r.turbo, now) + 1100; } },
       ];
-      t0 = Date.now();
-      let vince = null, ultimoEv = Date.now();
+      t0 = orologio();
+      let vince = null, ultimoEv = orologio();
       while (vince === null) {
-        const now = Date.now();
+        const now = orologio();
         for (const r of R) {
           if (now < r.stop) continue;
           r.x += .4 * r.forma * (.7 + Math.random() * .6) * (r.turbo > now ? 2.3 : 1);
@@ -884,6 +905,7 @@ export default {
 
     return {
       onAction: azione,
+      onPause(on) { pausa(!!on); },
       onInput(p, d) {
         if (!d) return;
         if (d.a === 'tira') tira(p);
