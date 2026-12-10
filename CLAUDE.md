@@ -82,6 +82,7 @@ Pubblicata con GitHub Pages dal branch `main` (sito statico, nessun build step, 
 - **Quando Marco dice "guarda le segnalazioni"**: leggi `segnalazioni/*.md` con `stato: aperta` (guarda anche il .png), sistema, poi nel file metti `stato: risolta` e una riga `nota: <cosa hai fatto>` (l'elenco 📋 del laboratorio la mostra). Non cancellarle.
 
 ## Schermata iniziale
+- Titolo: riquadro `.t-entra` in basso a destra con QR (`#t-qr`) e codice (`#t-code`), riempiti da `renderTicket()`: si entra coi telefoni anche dal titolo (il laboratorio parte da lì).
 - `titleScreen()` in host.js: personaggi disegnati interi (`.floaters`), ognuno una volta sola con skin a caso, al massimo 8, posti in base al numero; senza personaggi torna ai mostrini.
 
 ## Manutenzione

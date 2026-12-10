@@ -253,7 +253,10 @@ async function lobby() {
 async function renderTicket() {
   $('#code').innerHTML = [...code].map((c, i) => `<span style="animation-delay:${.15 + i * .08}s">${c}</span>`).join('');
   const url = pageUrl('play.html', { c: code });
-  $('#qr').innerHTML = await qrSvg(url);
+  const svg = await qrSvg(url);
+  $('#qr').innerHTML = svg;
+  // anche sulla schermata del titolo (prima il codice si vedeva solo in lobby)
+  if ($('#t-qr')) { $('#t-qr').innerHTML = svg; $('#t-code').textContent = code; }
   const short = new URL('play.html', location.href);
   $('#url').textContent = short.host + short.pathname.replace(/\/play\.html$/, '/play');
 }
