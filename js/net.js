@@ -9,6 +9,46 @@ const PREFIX = 'caciara-v1-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // niente I e O, si confondono
 
 export const isLocal = new URLSearchParams(location.search).has('local');
+// solo per i test: ?lag=ms ritarda i messaggi (simula una connessione lenta, in modalità locale)
+const LAG = Number(new URLSearchParams(location.search).get('lag')) || 0;
+const conLag = fn => LAG ? (...a) => setTimeout(() => fn(...a), LAG / 2 + Math.random() * LAG * .3) : fn;
+
+// ------------------------------------------------------------
+//  Server per collegarsi anche coi dati del telefono
+//  Con i dati mobili (e certe reti Wi-Fi) il collegamento diretto spesso fallisce:
+//  serve un server "ponte" (TURN). Se in rete.json c'è la chiave Metered (gratis, 20 GB/mese)
+//  si usano i suoi; in più quelli pubblici di PeerJS e gli STUN di Google/Cloudflare.
+// ------------------------------------------------------------
+const ICE_BASE = [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
+];
+let icePromise = null;
+export function iceServers() {
+  if (icePromise) return icePromise;
+  icePromise = (async () => {
+    try {
+      const c = JSON.parse(sessionStorage.getItem('caciara-ice') || 'null');
+      if (c && Date.now() - c.t < 6 * 3600e3) return c.list;
+    } catch (e) {}
+    let extra = [];
+    try {
+      const conf = await fetch(new URL('../rete.json', import.meta.url), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+      const m = conf?.metered;
+      if (m?.app && m?.apiKey) {
+        const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 5000);
+        const r = await fetch(`https://${m.app}.metered.live/api/v1/turn/credentials?apiKey=${encodeURIComponent(m.apiKey)}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (r.ok) extra = (await r.json()).filter(x => x && x.urls);
+      }
+    } catch (e) { /* senza chiave o offline: restano i server di base */ }
+    const list = [...extra, ...ICE_BASE];
+    try { sessionStorage.setItem('caciara-ice', JSON.stringify({ t: Date.now(), list })); } catch (e) {}
+    return list;
+  })();
+  return icePromise;
+}
+const configPeer = async () => ({ debug: 0, config: { iceServers: await iceServers(), iceCandidatePoolSize: 2 } });
 
 export function randomCode(len = 4) {
   let s = '';
@@ -45,12 +85,15 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
       for (const [id, c] of conns) if (!filter || filter(id)) try { c.send(msg); } catch (e) {}
     },
     peers: () => [...conns.keys()],
+    // qualità del collegamento: ritardo medio (ms) e da quanto tace (ms)
+    qualita(id) { const c = conns.get(id); return c ? { rtt: c.rtt ?? null, silenzio: Date.now() - c.lastSeen } : null; },
   };
 
   const touch = id => { const c = conns.get(id); if (c) c.lastSeen = Date.now(); };
   const handle = (id, msg) => {
     touch(id);
-    if (msg && msg.t === 'ping') return host.send(id, { t: 'pong' });
+    // il telefono manda ping ogni 2 s con il ritardo che ha misurato (rtt): la TV lo usa per il pallino
+    if (msg && msg.t === 'ping') { const c = conns.get(id); if (c && typeof msg.rtt === 'number') c.rtt = c.rtt == null ? msg.rtt : c.rtt * .6 + msg.rtt * .4; return host.send(id, { t: 'pong', n: msg.n }); }
     onMessage && onMessage(id, msg);
   };
   const drop = id => {
@@ -84,10 +127,11 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
   }
 
   await loadPeerJS();
+  const cfg = await configPeer();
   let attempt = 0;
   await new Promise((resolve, reject) => {
     const open = () => {
-      const peer = new window.Peer(PREFIX + code, { debug: 0 });
+      const peer = new window.Peer(PREFIX + code, cfg);
       peer.on('open', () => { status('online'); resolve(); });
       peer.on('connection', conn => {
         conn.on('open', () => {
@@ -120,9 +164,9 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
 // ------------------------------------------------------------
 //  CLIENT (telefoni e iPad)
 // ------------------------------------------------------------
-export function joinRoom(code, { onMessage, onOpen, onClose }) {
+export function joinRoom(code, { onMessage, onOpen, onClose, onQualita }) {
   code = code.toUpperCase();
-  let alive = true, connected = false, sendFn = null;
+  let alive = true, connected = false, sendFn = null, lastPong = Date.now();
   let myId = sessionStorage.getItem('caciara-peer') || randomId();
   sessionStorage.setItem('caciara-peer', myId);
 
@@ -135,17 +179,32 @@ export function joinRoom(code, { onMessage, onOpen, onClose }) {
   const opened = () => { connected = true; onOpen && onOpen(); };
   const closed = () => { if (!connected) return; connected = false; onClose && onClose(); };
 
-  setInterval(() => api.send({ t: 'ping' }), 5000);
+  // ping ogni 2 s: tiene vivo il collegamento e misura il ritardo (rtt) che poi la TV mostra col pallino
+  let nPing = 0, inviati = new Map(), rtt = null;
+  api.qualita = () => ({ rtt, silenzio: Date.now() - lastPong });
+  const riceviPong = m => {
+    lastPong = Date.now();
+    const t0 = inviati.get(m.n); if (t0 == null) return;
+    inviati.delete(m.n);
+    const r = performance.now() - t0; rtt = rtt == null ? r : rtt * .6 + r * .4;
+    onQualita && onQualita(api.qualita());
+  };
+  setInterval(() => {
+    if (!connected) return;
+    const n = ++nPing; inviati.set(n, performance.now());
+    if (inviati.size > 10) inviati.delete(inviati.keys().next().value);
+    api.send({ t: 'ping', n, rtt: rtt == null ? undefined : Math.round(rtt) });
+  }, 2000);
 
   if (isLocal) {
     const bc = new BroadcastChannel(PREFIX + code);
     const id = myId + '-' + randomId().slice(0, 3);
-    bc.onmessage = ({ data }) => {
-      if (!data || data.to !== id) return;
+    const ricevi = conLag(data => {
       if (data.kind === 'welcome') opened();
-      else if (data.kind === 'msg') onMessage && onMessage(data.data);
-    };
-    sendFn = m => bc.postMessage({ to: 'host', from: id, kind: 'msg', data: m });
+      else if (data.kind === 'msg') { if (data.data?.t === 'pong') riceviPong(data.data); else onMessage && onMessage(data.data); }
+    });
+    bc.onmessage = ({ data }) => { if (!data || data.to !== id) return; ricevi(data); };
+    sendFn = conLag(m => bc.postMessage({ to: 'host', from: id, kind: 'msg', data: m }));
     const hello = () => { if (!connected && alive) { bc.postMessage({ to: 'host', from: id, kind: 'hello' }); setTimeout(hello, 1500); } };
     hello();
     addEventListener('beforeunload', () => bc.postMessage({ to: 'host', from: id, kind: 'bye' }));
@@ -153,21 +212,22 @@ export function joinRoom(code, { onMessage, onOpen, onClose }) {
     return api;
   }
 
-  let peer = null, lastPong = Date.now(), connectStarted = 0;
+  let peer = null, connectStarted = 0;
   const connect = async () => {
     connectStarted = Date.now();
     await loadPeerJS();
     if (!alive) return;
     if (!peer || peer.destroyed) {
       // id nuovo a ogni sessione PeerJS per evitare conflitti dopo standby del telefono
-      peer = new window.Peer(myId + '-' + randomId().slice(0, 4), { debug: 0 });
+      peer = new window.Peer(myId + '-' + randomId().slice(0, 4), await configPeer());
+      if (!alive) return;
       peer.on('error', err => { if (err.type === 'peer-unavailable') closed(); });
       peer.on('disconnected', () => { setTimeout(() => peer && !peer.destroyed && peer.reconnect(), 1000); });
       await new Promise(r => peer.open ? r() : peer.once('open', r));
     }
     const conn = peer.connect(PREFIX + code, { reliable: true });
     conn.on('open', () => { sendFn = m => conn.send(m); lastPong = Date.now(); opened(); });
-    conn.on('data', m => { if (m && m.t === 'pong') { lastPong = Date.now(); return; } onMessage && onMessage(m); });
+    conn.on('data', m => { if (m && m.t === 'pong') return riceviPong(m); onMessage && onMessage(m); });
     conn.on('close', () => { closed(); });
     conn.on('error', () => closed());
     cleanup = () => { try { conn.close(); peer.destroy(); } catch (e) {} };
@@ -176,8 +236,8 @@ export function joinRoom(code, { onMessage, onOpen, onClose }) {
   // se non arrivano "pong" per 12s, ricollega
   setInterval(() => {
     if (!alive) return;
-    if (!connected && Date.now() - connectStarted < 10000) return; // sta ancora collegandosi
-    if (!connected || Date.now() - lastPong > 12000) {
+    if (!connected && Date.now() - connectStarted < 16000) return; // sta ancora collegandosi (coi dati può volerci di più)
+    if (!connected || Date.now() - lastPong > 14000) {
       closed();
       try { peer && peer.destroy(); } catch (e) {}
       peer = null;

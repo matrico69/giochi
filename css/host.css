@@ -371,3 +371,13 @@
 .tr-titolo { gap: 4px; align-content: center; }
 .tr-titolo span { font-size: 200px; animation: tr-zoom var(--d) cubic-bezier(.2,.8,.3,1) both; }
 .tr-titolo b { font: 700 100px var(--font-title); color: #fff; animation: tr-slam var(--d) cubic-bezier(.2,1.4,.4,1) both; animation-delay: .15s; }
+
+/* pallino del collegamento sull'avatar */
+.rete { position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--bg-2, #241645); z-index: 4; transition: background .3s; }
+.sb .av { position: relative; }
+.sb .rete { width: 18px; height: 18px; right: -2px; bottom: -2px; border-width: 3px; }
+.pl .bub { position: relative; }
+.rete.r-ok { background: #3DDC97; }
+.rete.r-lento { background: #FFC93C; animation: rete-pulsa 1s ease-in-out infinite; }
+.rete.r-off { background: #FF5A5F; }
+@keyframes rete-pulsa { 50% { box-shadow: 0 0 0 6px rgba(255,201,60,.35); } }

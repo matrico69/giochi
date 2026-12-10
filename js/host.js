@@ -185,7 +185,33 @@ function onDisconnect(peerId) {
   }
 }
 
-const pub = p => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, local: !!p.local, connected: !!p.connected });
+const pub = p => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, local: !!p.local, connected: !!p.connected, rete: statoRete(p) });
+
+// ------------------------------------------------------------
+//  Pallino del collegamento: 🟢 ok · 🟡 lento (si gioca, ma con ritardo) · 🔴 scollegato
+//  Limiti provati con ?lag (vedi CLAUDE.md): fino a ~350 ms di andata e ritorno i giochi vanno bene,
+//  oltre si sente (buzzer, prenota, riflessi), oltre ~6 s di silenzio il telefono è quasi perso.
+// ------------------------------------------------------------
+const SOGLIA_LENTO = 350, SILENZIO_LENTO = 6000;
+function statoRete(p) {
+  if (p.local) return null;
+  if (!p.connected) return 'off';
+  const q = p.peer && net?.qualita?.(p.peer);
+  if (q && (q.silenzio > SILENZIO_LENTO || (q.rtt ?? 0) > SOGLIA_LENTO)) return 'lento';
+  return 'ok';
+}
+const pallino = p => { const r = statoRete(p); return r ? `<i class="rete r-${r}" title="${{ ok: 'collegato', lento: 'connessione lenta', off: 'scollegato' }[r]}"></i>` : ''; };
+function aggiornaPallini() {
+  let cambiato = false;
+  for (const p of S.players.values()) {
+    const r = statoRete(p);
+    if (r === p._rete) continue;
+    p._rete = r; cambiato = true;
+    for (const d of $$(`.pl[data-id="${p.id}"] .rete, .sb[data-id="${p.id}"] .rete`)) d.className = `rete r-${r}`;
+  }
+  if (cambiato) gmSync();
+}
+setInterval(aggiornaPallini, 2000);
 
 function sendScreen(pid, msg) {
   S.phoneScreens.set(pid, msg);
@@ -359,7 +385,7 @@ function renderPlayers(newId) {
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
+      <div class="bub">${renderBust(p.avatar, { size: 84 })}${pallino(p)}</div>
       <div class="nm">${esc(p.name)}</div>
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
@@ -644,6 +670,7 @@ function capoSync(now) {
       games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore })),
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
+      emoteMute: !!S.emoteMute,
     } : null;
     net.send(capo.peer, { ...base, stato });
   };
@@ -653,7 +680,7 @@ function capoSync(now) {
 function comandoCapo(pid, m) {
   if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
   const ok = {
-    next: 1, pause: 1, scores: 1, torneo: 1,
+    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1,
     lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
@@ -809,7 +836,7 @@ function renderScorebar(marks = {}) {
   for (const p of list) {
     let e = existing.get(p.id);
     if (!e) {
-      e = el(`<div class="sb pop-in" data-id="${p.id}"><span class="av">${renderBust(p.avatar, { size: 62 })}</span><div class="col"><span class="n"></span><span class="s"></span></div></div>`);
+      e = el(`<div class="sb pop-in" data-id="${p.id}"><span class="av">${renderBust(p.avatar, { size: 62 })}${pallino(p)}</span><div class="col"><span class="n"></span><span class="s"></span></div></div>`);
       bar.appendChild(e);
     }
     e.querySelector('.n').textContent = p.name;
@@ -846,19 +873,20 @@ function emote(pid, em, ms = 2600) {
 const emoteUltima = new Map(), emoteCoda = new Map();
 function riceviEmote(p, id) {
   const em = id === 'speciale' ? specialeDi(p.avatar) : trovaEmote(id);
-  if (!em || S.emoteMute) return;
+  if (!em) return;
   const now = Date.now(), wait = (emoteUltima.get(p.id) || 0) + ATTESA_EMOTE - now;
   if (wait <= 0 && !emoteCoda.has(p.id)) return mostraEmote(p, em);
   const giaInCoda = emoteCoda.has(p.id);
   emoteCoda.set(p.id, em);
   if (!giaInCoda) setTimeout(() => {
     const e = emoteCoda.get(p.id); emoteCoda.delete(p.id);
-    if (e && !S.emoteMute && S.players.has(p.id)) mostraEmote(p, e);
+    if (e && S.players.has(p.id)) mostraEmote(p, e);
   }, Math.max(0, wait));
 }
 function mostraEmote(p, em, muto = false) {
   emoteUltima.set(p.id, Date.now());
-  if (muto) {}
+  // "emote silenziate" (dicembre 2026) = solo senza audio: si vedono e si mandano sempre
+  if (muto || S.emoteMute) {}
   else if (em.id === 'speciale') sfx.speciale(em.suono, chiaveSkin(p.avatar));   // suono della skin
   else sfx.emote(em.id);
   const anim = em.av || em.id;
@@ -892,7 +920,6 @@ function chiediFusione(p, id, con) {
   const ids = (Array.isArray(con) ? con : [con]).map(String);
   const disp = fusioniPer(p, giocatoriCollegati()).find(x => x.id === id && x.con.length === ids.length && x.con.every(c => ids.includes(c)));
   if (!f || !disp) return esitoFusione(p, false, 'Fusione non disponibile');
-  if (S.emoteMute) return esitoFusione(p, false, 'Le emote sono silenziate');
   const altri = disp.con.map(c => S.players.get(c)).filter(q => q?.peer);
   if (altri.length !== disp.con.length) return esitoFusione(p, false, 'Fusione non disponibile');
   const chiave = [p.id, ...disp.con].sort().join('|');
@@ -930,14 +957,13 @@ function rispostaFusione(q, id, daId, si) {
     return;
   }
   clearTimeout(g.timer); fusGruppi.delete(chiave);
-  if (S.emoteMute) return esitoFusione(p, false, 'Le emote sono silenziate');
   const lista = [p, ...g.altri.map(c => S.players.get(c)).filter(Boolean)];
   fusRecenti.set(chiave, Date.now());
   mostraFusione(f, lista);
   for (const x of lista) esitoFusione(x, true, `${f.emoji || '🤝'} ${f.nome}!`);
 }
 function mostraFusione(f, lista) {
-  sfx.fusione(f.id, f.suono);
+  if (!S.emoteMute) sfx.fusione(f.id, f.suono);
   const em = { id: 'fusione', emoji: f.emoji || '🤝', av: 'sp-' + (f.anim || 'gloria') };
   for (const x of lista) mostraEmote(x, em, true);
   const size = lista.length <= 2 ? 96 : lista.length === 3 ? 84 : lista.length === 4 ? 72 : 60;
@@ -955,9 +981,9 @@ function emojiVolante(box, emoji) {
 }
 function setEmoteMute(v) {
   S.emoteMute = v;
-  if (v) emoteCoda.clear();
   for (const [peerId, w] of S.peers) if (w.kind === 'player') net.send(peerId, { t: 'emote-stato', on: !v });
-  toast(v ? '🔇 Emote silenziate' : '🔊 Emote attive');
+  toast(v ? '🔇 Audio delle emote spento' : '🔊 Audio delle emote acceso');
+  gmSync();
 }
 
 // ---------- intermezzi animati ----------

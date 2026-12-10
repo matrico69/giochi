@@ -86,6 +86,8 @@ function connect() {
       if (joined) toast('◌ Riconnessione…', 1500);
     },
     onMessage,
+    // pallino giallo anche sul proprio telefono se la connessione è lenta (stesse soglie della TV)
+    onQualita(q) { $('#cdot').classList.toggle('lento', (q.rtt ?? 0) > 350); },
   });
 }
 
@@ -126,8 +128,7 @@ function onMessage(m) {
     case 'emote-stato':
       emoteOn = !!m.on;
       $('#em-off').classList.toggle('hidden', emoteOn);
-      $('#b-em').classList.toggle('muto', !emoteOn);
-      $('#em-grid').classList.toggle('off', !emoteOn);
+      $('#b-muto').textContent = emoteOn ? '🔊' : '🔇';
       break;
     case 'you':
       me = m.player; if (m.sp) spTv = m.sp; drawHeader(); disegnaSpeciale();
@@ -220,7 +221,6 @@ bottoneSchermoIntero($('#b-fs'));
 let emoteOn = true;
 function mandaEmote(id) {
   if (!room || !joined) return;
-  if (!emoteOn) { toast('🔇 Emote silenziate dal game master', 1600); return; }
   vibrate(20);
   room.send({ t: 'emote', id });
 }
@@ -239,7 +239,7 @@ function disegnaFusioni() {
   box.innerHTML = fusioni.length ? `<p class="em-fus-t">🤝 Fusioni con chi è in stanza</p>` + fusioni.map((f, i) =>
     `<button class="em-fb" data-i="${i}"><span class="e">${f.emoji}</span><span class="t"><b>${esc(f.nome)}</b><small>con ${esc(f.conNome)}</small></span></button>`).join('') : '';
   box.querySelectorAll('.em-fb').forEach(b => b.onclick = () => {
-    const f = fusioni[Number(b.dataset.i)]; if (!f || !emoteOn) return;
+    const f = fusioni[Number(b.dataset.i)]; if (!f) return;
     room?.send({ t: 'fusione', id: f.id, con: f.con });
     sfx.pop(); vibrate(30);
     toast(`${f.emoji} Aspetto che ${esc(f.conNome)} ${f.con.length > 1 ? 'accettino' : 'accetti'}…`, 2500);
@@ -275,6 +275,7 @@ let capo = null;   // { id, nome, attivo, voto, stato? }
 const sonoCapo = () => capo?.attivo && capo.id === pid;
 function disegnaCapo() {
   $('#b-capo').classList.toggle('hidden', !sonoCapo());
+  $('#b-muto').classList.toggle('hidden', !sonoCapo());
   if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
   const box = $('#capo-lobby');
   if (box) {
@@ -282,8 +283,7 @@ function disegnaCapo() {
     const libero = !capo?.nome || capo.online === false;
     if (!capo?.attivo) box.innerHTML = '';
     else if (sonoCapo()) box.innerHTML = `<div class="capo-io"><b>👑 Sei il capo lobby!</b><small>Scegli il gioco e mandalo avanti da qui</small></div>
-      <button class="btn big giallo capo-apri" id="b-capo-apri">🎮 Comandi da capo</button>
-      <p class="capo-nota">Tocca 👑 in alto per rifare la votazione</p>`;
+      <button class="btn big giallo capo-apri" id="b-capo-apri">🎮 Comandi da capo</button>`;
     else if (capo.nome && !libero) box.innerHTML = `<div class="capo-chi">
         <div class="capo-chi-av">${capo.avatar ? renderBust(capo.avatar, { size: 54 }) : ''}<i>👑</i></div>
         <div class="capo-chi-t"><small>Capo lobby</small><b>${esc(capo.nome)}</b></div></div>`;
@@ -323,6 +323,8 @@ function pannelloCapo() {
   box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));
   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => capoCmd({ cmd: 'action', id: b.dataset.a }));
 }
+// 🔊/🔇 in alto (solo il capo): audio delle emote acceso/spento per tutti (le emote si mandano sempre)
+$('#b-muto').onclick = () => { vibrate(20); capoCmd({ cmd: 'emote-mute' }); };
 // 👑 in alto (solo il capo): rifare la votazione, con conferma
 $('#b-capo').onclick = () => {
   sfx.pop();

@@ -65,7 +65,7 @@ function draw() {
   $('#g-room').textContent = 'Stanza ' + st.code;
   if (st.tema) document.documentElement.dataset.tema = st.tema;
   $('#g-tema').textContent = '🎨 ' + (st.tema || 'notte');
-  $('#g-emote').textContent = st.emoteMute ? '🔇 Emote spente' : '🔊 Emote';
+  $('#g-emote').textContent = st.emoteMute ? '🔇 Audio emote spento' : '🔊 Audio emote';
   $('#g-emote').classList.toggle('muto', !!st.emoteMute);
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
   drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
@@ -182,8 +182,8 @@ function drawPlayers() {
     <div class="plist">${list.length ? list.map((p, i) => `
       <div class="prow ${p.connected ? '' : 'off'}">
         <span class="pos">${i + 1}</span>
-        ${renderBust(p.avatar, { size: 52, animato: false })}
-        <span class="nm">${esc(p.name)}${p.local ? ' 📺' : ''}${p.connected ? '' : ' <small>offline</small>'}</span>
+        <span class="g-av">${renderBust(p.avatar, { size: 52, animato: false })}${p.rete ? `<i class="rete r-${p.rete}"></i>` : ''}</span>
+        <span class="nm">${esc(p.name)}${p.local ? ' 📺' : ''}${p.connected ? (p.rete === 'lento' ? ' <small class="lento">connessione lenta</small>' : '') : ' <small>offline</small>'}</span>
         <button class="sc" data-set="${p.id}">${p.score}</button>
         <button class="pm minus" data-p="${p.id}" data-d="-1">−${step}</button>
         <button class="pm plus" data-p="${p.id}" data-d="1">+${step}</button>

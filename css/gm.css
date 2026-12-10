@@ -116,3 +116,9 @@ body.gm { overflow: auto; font-size: 16px; }
 .qlist li { padding: 4px 0; break-inside: avoid; }
 .qlist li.ok { color: var(--menta); font-weight: 900; }
 .qlist li.ok::after { content: ' ✓'; }
+
+/* pallino del collegamento */
+.g-av { position: relative; display: inline-block; flex: none; }
+.rete { position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #241645; }
+.rete.r-ok { background: #3DDC97; } .rete.r-lento { background: #FFC93C; } .rete.r-off { background: #FF5A5F; }
+small.lento { color: #FFC93C; }

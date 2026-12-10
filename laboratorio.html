@@ -69,11 +69,14 @@
     .riga .sp { flex: 1; }
     .piccolo { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
     .elenco { display: flex; flex-direction: column; gap: 8px; }
-    .seg { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #E6D6BF; text-decoration: none; color: var(--ink); }
+    .seg { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 #E6D6BF; text-decoration: none; color: var(--ink); }
     .seg .e { font-size: 26px; }
     .seg small { display: block; color: var(--ink-soft); font-weight: 700; }
     .stato { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; background: #FFE7A3; }
     .stato.risolta { background: #DDF7EA; color: #1F7A52; }
+    .seg-x { width: 34px; height: 34px; border-radius: 50%; border: 0; background: #FFE4E1; color: #C9405A; font-size: 16px; cursor: pointer; }
+    .seg-x:hover { background: #FFC9C2; }
+    .seg.via { opacity: .35; pointer-events: none; }
     .errori { max-height: 120px; overflow: auto; font: 12px/1.4 ui-monospace, Menlo, monospace; background: #2E2443; color: #FFB3BC; padding: 8px 10px; border-radius: 10px; white-space: pre-wrap; margin-top: 8px; }
     /* game master spento */
     .gm.spento { background: rgba(255,255,255,.05); }
@@ -441,9 +444,22 @@ $('#b-elenco').onclick = async () => {
       const stato = campo('stato') || 'aperta';
       return `<a class="seg" href="${GH.urlFile(f.path)}" target="_blank" rel="noopener"><span class="e">${EMOJI[campo('tipo')] || '📝'}</span>
         <span><b>${esc(corpo.slice(0, 90))}</b><small>${esc(campo('quando'))} · ${esc(campo('dove'))} · ${esc(campo('gioco'))}</small>${campo('nota') ? `<small>✅ ${esc(campo('nota'))}</small>` : ''}</span>
-        <span class="stato ${stato.startsWith('risolt') ? 'risolta' : ''}">${stato.startsWith('risolt') ? '✅ risolta' : '⏳ aperta'}</span></a>`;
+        <span class="stato ${stato.startsWith('risolt') ? 'risolta' : ''}">${stato.startsWith('risolt') ? '✅ risolta' : '⏳ aperta'}</span>
+        <button class="seg-x" data-del="${esc(f.path)}" title="Elimina la segnalazione">🗑️</button></a>`;
     }));
     $('#e-lista').innerHTML = righe.join('');
+    // 🗑️ elimina: il .md e la sua foto .png
+    $('#e-lista').querySelectorAll('[data-del]').forEach(b => b.onclick = async e => {
+      e.preventDefault(); e.stopPropagation();
+      if (!confirm('Eliminare questa segnalazione (testo e foto)? Non si torna indietro.')) return;
+      const riga = b.closest('.seg'); riga.classList.add('via');
+      const md = b.dataset.del;
+      try {
+        await GH.cancella(md, 'Laboratorio: segnalazione eliminata');
+        await GH.cancella(md.replace(/\.md$/, '.png'), 'Laboratorio: foto della segnalazione eliminata').catch(() => {});
+        riga.remove(); toast('🗑️ Segnalazione eliminata');
+      } catch (err) { riga.classList.remove('via'); toast('😕 Non sono riuscito a eliminarla'); }
+    });
   } catch (e) { $('#e-lista').innerHTML = '<p class="piccolo">😕 Non riesco a leggere le segnalazioni da GitHub.</p>'; }
 };
 $('#e-chiudi').onclick = () => $('#m-elenco').classList.add('hidden');
