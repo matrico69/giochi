@@ -84,7 +84,7 @@ function drawCmd() {
       <button class="dk" data-c="lobby" ${st.screen === 'lobby' ? 'disabled' : ''}><span>🏠</span>Lobby</button>
       <button class="dk ${st.paused ? 'on' : ''}" data-c="pause" ${inGame ? '' : 'disabled'}><span>${st.paused ? '▶️' : '⏸️'}</span>${st.paused ? 'Riprendi' : 'Pausa'}</button>
       <button class="dk ${st.overlay === 'scores' ? 'on' : ''}" data-c="scores"><span>🏆</span>Classifica</button>
-      <button class="btn menta next ${st.waitingNext ? 'glow' : ''}" data-c="next" ${inGame ? '' : 'disabled'}>Avanti ▶</button>`;
+      <button class="btn menta next ${st.waitingNext ? 'glow' : ''}" data-c="next" ${inGame || st.waitingNext ? '' : 'disabled'}>Avanti ▶</button>`;
   }
   c.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
     if (b.dataset.c === 'lobby' && st.screen === 'game' && !confirm('Tornare alla lobby? Il gioco finisce.')) return;

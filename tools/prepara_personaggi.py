@@ -20,7 +20,7 @@ Regolazioni a mano (facoltative) in  personaggi/regolazioni.json , per esempio:
 
 Uso:  python3 tools/prepara_personaggi.py
 """
-import json, os, re
+import hashlib, json, os, re
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -143,7 +143,9 @@ def main():
         im.save(dest, 'WEBP', quality=92, method=6)
         r = regol.get(f'{pg}__{skin}', {})
         p = pers.setdefault(pg, {'nome': regol.get(pg, {}).get('nome', pg.replace('_', ' ').title()), 'skin': {}})
-        p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp'}
+        # v = impronta del file: cambia solo se cambia l'immagine → telefoni e TV la tengono in cache finché non cambia
+        v = hashlib.md5(open(dest, 'rb').read()).hexdigest()[:8]
+        p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'v': v}
         if r.get('faccia'):
             p['skin'][skin]['faccia'] = r['faccia']   # cerchio su misura solo se lo chiedi
         if r.get('speciale'):

@@ -213,9 +213,10 @@
 /* ---------- intermezzi ---------- */
 .inter { position: absolute; inset: 0; z-index: 45; overflow: visible; pointer-events: none; }
 .inter::before { content: ''; position: absolute; inset: -2000px; background: var(--bg-inter, transparent); }
+.inter-via::before { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .inter.out { opacity: 0; transition: opacity .35s; }
 /* 3-2-1 via */
-.inter-via { --bg-inter: radial-gradient(circle at 50% 45%, rgba(40,20,90,.85), rgba(10,6,30,.96)); animation: fade-in .3s both; }
+.inter-via { --bg-inter: radial-gradient(circle 900px at 50% calc(50% - 40px), rgba(34,16,76,.96), rgba(6,3,18,.985)); animation: fade-in .3s both; }
 .iv-num, .iv-go { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--font-title); font-weight: 700; opacity: 0; }
 .iv-num { font-size: 300px; line-height: 1; color: #fff; text-shadow: 0 10px 0 #5B1F45, 0 30px 60px rgba(0,0,0,.5); animation: iv-pop .75s cubic-bezier(.2,1.4,.4,1) both; }
 .iv-go { top: 270px; font-size: 220px; line-height: 1; background: linear-gradient(180deg,#FFE38A,#FFB347 55%,#FF7A6B); -webkit-background-clip: text; background-clip: text; color: transparent;

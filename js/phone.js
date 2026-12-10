@@ -71,13 +71,39 @@ function askCode(msg) {
 // ------------------------------------------------------------
 function connect() {
   screen('p-conn');
-  $('#conn-msg').textContent = 'Mi collego alla stanza ' + code + '…';
-  let firstTry = true;
-  const giveUp = setTimeout(() => { if (!room?.connected && firstTry) $('#conn-msg').innerHTML = `Non trovo la stanza <b>${esc(code)}</b>.<br>Controlla che la TV sia accesa.<br><br><button class="btn panna" id="b-recode">Cambia codice</button>`; const b = $('#b-recode'); if (b) b.onclick = () => { room?.close(); room = null; askCode(); }; }, 12000);
+  let trovata = false, nonTrovo = false;
+  const passi = $('#conn-passi');
+  passi.innerHTML = isLocal ? '' : `
+    <div class="cps" data-l="0"><span>⚡</span>Server veloci</div>
+    <div class="cps" data-l="1"><span>🛰️</span>Server di riserva</div>`;
+  passi.classList.toggle('hidden', isLocal);
+  const scrivi = t => { if (!nonTrovo) $('#conn-msg').innerHTML = t; };
+  scrivi(`Cerco la stanza <b>${esc(code)}</b>…`);
+  // niente da fare: stesso messaggio di prima, ma si continua a riprovare in sottofondo
+  const nonLaTrovo = () => {
+    if (trovata || joined) return;
+    nonTrovo = true;
+    passi.querySelectorAll('.cps.prova').forEach(el => el.className = 'cps ko');
+    $('.spinner', $('#p-conn'))?.classList.add('fermo');
+    $('#conn-msg').innerHTML = `Non trovo la stanza <b>${esc(code)}</b>.<br>Controlla che la TV sia accesa.<br><small>Continuo a riprovare da solo…</small><br><br><button class="btn panna" id="b-recode">Cambia codice</button>`;
+    $('#b-recode').onclick = () => { clearTimeout(giveUp); room?.close(); room = null; askCode(); };
+  };
+  const giveUp = setTimeout(nonLaTrovo, isLocal ? 12000 : 45000);
   room = joinRoom(code, {
+    onTentativo({ livello = 0, n, nonEsiste }) {
+      if (trovata || joined) return;
+      if (nonEsiste) return nonLaTrovo();   // il server dice che quella stanza non esiste (TV spenta o codice sbagliato)
+      passi.querySelectorAll('.cps').forEach(el => {
+        const l = +el.dataset.l;
+        el.className = 'cps ' + (l < livello ? 'ko' : l === livello ? 'prova' : '');
+      });
+      if (livello >= 1 && n >= 3) return nonLaTrovo();   // provati anche quelli di riserva un paio di volte
+      scrivi(livello ? `I server veloci non rispondono.<br>Provo i <b>server di riserva</b>…` : `Provo i <b>server veloci</b>…`);
+    },
     onOpen() {
-      firstTry = false; clearTimeout(giveUp);
+      trovata = true; clearTimeout(giveUp);
       $('#cdot').classList.remove('off');
+      passi.querySelectorAll('.cps.prova').forEach(el => el.className = 'cps ok');
       if (profile) hello();
       else editProfile(true);
     },
@@ -121,7 +147,7 @@ function onMessage(m) {
   switch (m.t) {
     case 'pausa': inPausa = !!m.on; disegnaVeloPausa(true); break;
     case 'emote-stato':
-      emoteOn = !!m.on;
+      emoteOn = !!m.on; aggiornaPillola();
       $('#em-off').classList.toggle('hidden', emoteOn);
       break;
     case 'you':
@@ -280,6 +306,7 @@ const sonoCapo = () => capo?.attivo && capo.id === pid;
 function disegnaCapo() {
   $('#b-capo').classList.toggle('hidden', !sonoCapo());
   if (!sonoCapo()) { $('#capo-tray').classList.add('hidden'); chiudiPillola(); }
+  else aggiornaPillola();
   disegnaVeloPausa();
   const box = $('#capo-lobby');
   if (box) {
@@ -337,8 +364,17 @@ function rifaiVoto() {
 }
 // pillola sotto la ⚙️ (solo icone): comandi da capo, pausa, audio emote, musica (slider), nuova votazione.
 // La ⚙️ apre e richiude; 🎵 trasforma la pillola nello slider del volume, ritoccato torna alle icone.
-function chiudiPillola() { $('#capo-pillola')?.remove(); removeEventListener('pointerdown', fuoriPillola, true); }
-function fuoriPillola(ev) { const t = $('#capo-pillola'); if (!t || t.contains(ev.target) || $('#b-capo').contains(ev.target)) return; chiudiPillola(); }
+// la pillola si chiude SOLO ritoccando l'ingranaggio (Marco): toccare fuori o una voce non la chiude
+function chiudiPillola() { $('#capo-pillola')?.remove(); }
+// ridisegna le icone (pausa/audio cambiano) senza chiuderla e senza uscire dallo slider
+function aggiornaPillola() {
+  const t = $('#capo-pillola'); if (!t) return;
+  if (t.classList.contains('slider')) return;   // mentre si muove il volume non si tocca niente
+  const firma = [...t.querySelectorAll('[data-m]')].map(b => b.textContent).join();
+  t.remove(); apriPillola();
+  const n = $('#capo-pillola');
+  if ([...n.querySelectorAll('[data-m]')].map(b => b.textContent).join() === firma) n.style.animation = 'none';
+}
 function apriPillola() {
   const st = capo?.stato || {};
   const voci = [
@@ -352,7 +388,6 @@ function apriPillola() {
   const t = el(`<div id="capo-pillola">${voci.map(([k, e, l]) => `<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`).join('')}
     <div class="cp-slider"><div class="cp-bin"><input type="range" min="0" max="100" step="1" value="${vol}" aria-label="Volume musica"></div><small>${vol}%</small></div></div>`);
   document.body.appendChild(t);
-  setTimeout(() => addEventListener('pointerdown', fuoriPillola, true), 0);
   const r = t.querySelector('input'), num = t.querySelector('small');
   let ultimo = 0;
   const manda = () => room?.send({ t: 'capo-cmd', cmd: 'musica-vol', v: r.value / 100 });
@@ -361,7 +396,7 @@ function apriPillola() {
   t.onclick = ev => {
     const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return;
     if (m === 'musica') { t.classList.toggle('slider'); vibrate(10); return; }
-    chiudiPillola();
+    vibrate(10);
     if (m === 'comandi') { pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
     else if (m === 'pausa') capoCmd({ cmd: 'pause' });
     else if (m === 'muto') { vibrate(20); capoCmd({ cmd: 'emote-mute' }); }

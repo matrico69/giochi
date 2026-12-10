@@ -7,7 +7,7 @@
    così lo studio sa quando è pronto. La richiesta viene cancellata.
 2. Ogni altro audio in suoni/ che non è già un mp3 pronto (wav dallo studio, m4a/ogg/webm caricati a mano)
    → ffmpeg → mp3 con lo stesso nome; l'originale viene cancellato.
-Ogni mp3 esce uguale: mono 44,1 kHz, max 6 s, silenzio iniziale tolto, volume uniformato (loudnorm), dissolvenze corte.
+Ogni mp3 esce uguale: mono 44,1 kHz, max 6 s, silenzio iniziale tolto, volume ORIGINALE (niente loudnorm/equalizzazione, scelta di Marco), dissolvenze corte.
 Se c'è il segreto YT_COOKIES (cookie del proprio account YouTube in formato Netscape) yt-dlp lo usa,
 per non farsi bloccare come "bot" dai server di GitHub.
 """
@@ -50,11 +50,11 @@ def a_mp3(sorgente, dest, inizio=0.0, lung=None):
         d = durata(tmp)
         if d < 0.05:
             raise RuntimeError('il pezzo è vuoto (solo silenzio?)')
-        # 2) volume uniformato + dissolvenze + mp3
+        # 2) dissolvenze + mp3, volume lasciato com'è (niente loudnorm)
         fuori = max(0.0, d - 0.04)
-        filtro2 = f'loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=0.01,afade=t=out:st={fuori:.3f}:d=0.04'
+        filtro2 = f'afade=t=in:d=0.01,afade=t=out:st={fuori:.3f}:d=0.04'
         if musica:   # niente dissolvenze (si sentirebbe il "buco" del loop), un po' più di qualità
-            filtro2 = 'loudnorm=I=-18:TP=-1.5:LRA=11'
+            filtro2 = 'anull'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', filtro2, '-ac', '1', '-ar', '44100',
                         '-codec:a', 'libmp3lame', '-b:a', '128k' if musica else '96k', dest], check=True)
 

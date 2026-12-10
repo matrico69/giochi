@@ -10,7 +10,7 @@
 //      "📼 Registra" (Chrome/Edge: cattura l'audio della scheda finché premi Fine)
 //      → {registrato: File} da passare ad apriTaglia; oppure {id, da, a} per il robot.
 //  Ogni pezzo esce "pronto": mono, silenzio iniziale tolto, volume
-//  uniformato, dissolvenze ai bordi (WAV; il robot lo fa diventare mp3).
+//  originale (niente normalizzazione), dissolvenze ai bordi (WAV; il robot lo fa diventare mp3).
 // ============================================================
 import { decodifica } from './ui.js';
 
@@ -53,7 +53,7 @@ function finestra(html) {
   return f;
 }
 
-// ---------- pezzo pronto: mono, via il silenzio iniziale, volume uniformato, WAV ----------
+// ---------- pezzo pronto: mono, via il silenzio iniziale, volume originale, WAV ----------
 export function preparaPezzo(buf, da, a, max = 6) {
   const sr = buf.sampleRate, ch = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i));
   let i0 = Math.max(0, Math.floor(da * sr)), i1 = Math.min(buf.length, Math.floor(a * sr));
@@ -67,9 +67,8 @@ export function preparaPezzo(buf, da, a, max = 6) {
   const n = Math.max(1, i1 - i0), dati = new Float32Array(n);
   let somma = 0, conta = 0; picco = 0;
   for (let i = 0; i < n; i++) { const v = mono(i0 + i); dati[i] = v; picco = Math.max(picco, Math.abs(v)); if (Math.abs(v) > soglia) { somma += v * v; conta++; } }
-  // volume: verso un livello comune (RMS ≈ −16 dB), senza mai superare −1 dB di picco
-  const rms = Math.sqrt(somma / Math.max(1, conta)) || 1e-4;
-  const g = Math.min(.158 / rms, .89 / Math.max(picco, 1e-4), 12);
+  // volume: lasciato com'è (Marco non vuole equalizzazione/normalizzazione); si abbassa solo se andrebbe a saturare
+  const g = picco > 1 ? 1 / picco : 1;
   const fade = Math.min(Math.floor(sr * .012), Math.floor(n / 4));
   const out = new DataView(new ArrayBuffer(44 + n * 2));
   const s = (o, t) => [...t].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));

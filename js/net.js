@@ -194,7 +194,10 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
 // ------------------------------------------------------------
 //  CLIENT (telefoni e iPad)
 // ------------------------------------------------------------
-export function joinRoom(code, { onMessage, onOpen, onClose, onQualita }) {
+export function joinRoom(code, { onMessage, onOpen, onClose, onQualita, onTentativo }) {
+  // onTentativo({livello, n, nonEsiste}): per far vedere sul telefono quali server sta provando
+  let nTentativo = 0;
+  const avvisa = x => { try { onTentativo && onTentativo(x); } catch (e) {} };
   code = code.toUpperCase();
   let alive = true, connected = false, sendFn = null, lastPong = Date.now();
   let myId = sessionStorage.getItem('caciara-peer') || randomId();
@@ -245,7 +248,8 @@ export function joinRoom(code, { onMessage, onOpen, onClose, onQualita }) {
   let peer = null, connectStarted = 0;
   const connect = async () => {
     connectStarted = Date.now();
-    await loadPeerJS();
+    avvisa({ livello: Number(sessionStorage.getItem('caciara-livello') || 0), n: ++nTentativo });
+    try { await loadPeerJS(); } catch (e) { console.warn(e); return; }   // riprova il controllo ogni 4 s
     if (!alive) return;
     if (!peer || peer.destroyed) {
       // id nuovo a ogni sessione PeerJS per evitare conflitti dopo standby del telefono
@@ -253,7 +257,7 @@ export function joinRoom(code, { onMessage, onOpen, onClose, onQualita }) {
       const livello = Number(sessionStorage.getItem('caciara-livello') || 0);
       peer = new window.Peer(myId + '-' + randomId().slice(0, 4), await configPeer(livello));
       if (!alive) return;
-      peer.on('error', err => { if (err.type === 'peer-unavailable') closed(); });
+      peer.on('error', err => { if (err.type === 'peer-unavailable') { if (!connected) avvisa({ nonEsiste: true, n: nTentativo }); closed(); } });
       peer.on('disconnected', () => { setTimeout(() => peer && !peer.destroyed && peer.reconnect(), 1000); });
       await new Promise(r => peer.open ? r() : peer.once('open', r));
     }
@@ -291,7 +295,7 @@ export function loadPeerJS() {
   if (!peerjsPromise) peerjsPromise = new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-    s.onload = res; s.onerror = () => rej(new Error('PeerJS non caricato: controlla la connessione'));
+    s.onload = res; s.onerror = () => { peerjsPromise = null; s.remove(); rej(new Error('PeerJS non caricato: controlla la connessione')); };
     document.head.appendChild(s);
   });
   return peerjsPromise;

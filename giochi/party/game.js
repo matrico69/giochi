@@ -235,6 +235,7 @@ export default {
       caselle = creaCaselle(lunghezza);
       pos = new Map(giocanti.map(p => [p.id, 0]));
       bonus = new Map(); giro = 0; mgCoda = [];
+      let errori = 0;
       try {
         disegnaTabellone(`<h2>🎲 Caciara Party</h2><p>Arriva per primo al 🏆!</p>`);
         sfx.fanfare();
@@ -245,9 +246,17 @@ export default {
           // nuovi arrivati
           for (const p of ctx.players().filter(conTel)) if (!pos.has(p.id)) { giocanti.push(p); pos.set(p.id, 0); }
           giocanti = giocanti.filter(p => P(p.id));
-          await minigioco();
-          const vincitore = await dadi();
-          if (vincitore) return finePartita(vincitore);
+          try {
+            await minigioco();
+            const vincitore = await dadi();
+            if (vincitore) return finePartita(vincitore);
+            errori = 0;
+          } catch (e) {
+            if (e instanceof Stop || ++errori > 3) throw e;
+            console.error('giro', giro, e);
+            fase = 'partita'; ritiro = null; ctx.markPlayers({});
+            await attendi(1000);
+          }
         }
       } catch (e) { if (!(e instanceof Stop)) console.error(e); }
     }
@@ -307,7 +316,7 @@ export default {
         if (svegliaForzata) { svegliaForzata = false; break; }
       }
       for (const p of giocanti) if (!tiri.has(p.id)) tira(p, true);
-      await attendi(1200);
+      await attendi(ROTOLA + 1300);   // aspetta che anche l'ultimo dado si fermi
       // movimento: dal tiro più alto
       const ordine = [...giocanti].sort((a, b) => (tiri.get(b.id) + (bonus.get(b.id) || 0)) - (tiri.get(a.id) + (bonus.get(a.id) || 0)));
       fase = 'movimento';
@@ -330,16 +339,57 @@ export default {
       return null;
     }
     let svegliaForzata = false;
+    // il dado "rotola" per ROTOLA ms (facce a caso) prima di fermarsi: più suspense
+    const ROTOLA = 2800;
+    function rotolaDado(f, v, fine) {
+      if (!f) { fine && fine(); return; }
+      f.classList.add('rotola');
+      let n = 0;
+      const giro = setInterval(() => { if (!ctx.alive) return clearInterval(giro); f.textContent = caso(1, 6); if (++n % 3 === 0) sfx.tick?.(); }, 110);
+      setTimeout(() => { clearInterval(giro); f.classList.remove('rotola'); f.textContent = v; f.classList.add('fermo'); sfx.pop(); fine && fine(); }, ROTOLA);
+    }
     function tira(p, auto = false) {
+      // "Tira ancora!": tiro singolo di chi è sulla casella
+      if (fase === 'ancora') {
+        if (!ritiro || ritiro.id !== p.id || ritiro.v != null) return;
+        ritiro.v = caso(1, 6);
+        const v = ritiro.v;
+        rotolaDado(ctx.stage.querySelector('.pt-ritiro .f'), v, () => { ritiro.fermo = true; if (!auto) ctx.sendTo(p.id, 'tirato', { v, bonus: 0 }); });
+        if (auto) ctx.phoneWait(p.id, { title: 'Tiro automatico', text: 'Guarda il tabellone 📺', emoji: '🎲' });
+        return;
+      }
       if (fase !== 'dadi' || tiri.has(p.id)) return;
       const v = caso(1, 6);
       tiri.set(p.id, v);
       const el = ctx.stage.querySelector(`.pt-d[data-id="${p.id}"]`);
-      if (el) { el.classList.add('fatto'); const f = el.querySelector('.f'); f.classList.add('gira'); setTimeout(() => { f.textContent = v; f.classList.remove('gira'); }, 500); }
-      sfx.pop();
-      if (!auto) ctx.sendTo(p.id, 'tirato', { v, bonus: bonus.get(p.id) || 0 });
-      else ctx.phoneWait(p.id, { title: `Hai fatto ${v}`, text: 'Guarda il tabellone 📺', emoji: '🎲' });
+      if (el) el.classList.add('fatto');
+      rotolaDado(el?.querySelector('.f'), v, () => {
+        if (!auto) ctx.sendTo(p.id, 'tirato', { v, bonus: bonus.get(p.id) || 0 });
+      });
+      if (auto) ctx.phoneWait(p.id, { title: 'Tiro automatico', text: 'Guarda il tabellone 📺', emoji: '🎲' });
       aggiornaGM();
+    }
+    // casella "Tira ancora!": il giocatore ritira davvero dal telefono (15 s, poi tira il computer)
+    let ritiro = null;
+    async function ritira(p) {
+      const prima = fase;
+      fase = 'ancora'; ritiro = { id: p.id, v: null, fermo: false };
+      ctx.stage.querySelector('.pt-board').insertAdjacentHTML('beforeend', `<div class="pt-dadi pt-ritiro"><div class="pt-d" data-id="${p.id}">${renderBust(p.avatar, { size: 70 })}<span class="f">🎲</span><b class="pt-ritiro-t">${esc(p.name)}, tira ancora!</b></div></div>`);
+      if (conTel(P(p.id))) ctx.sendTo(p.id, 'dado', { bonus: 0, ancora: true });
+      aggiornaGM();
+      const t0 = orologio();
+      while (ritiro.v == null && conTel(P(p.id)) && orologio() - t0 < 15000) {
+        await attendi(250);
+        if (svegliaForzata) { svegliaForzata = false; break; }
+      }
+      if (ritiro.v == null) tira(p, true);
+      while (!ritiro.fermo) await attendi(150);
+      await attendi(900);
+      ctx.stage.querySelector('.pt-ritiro')?.remove();
+      const v = ritiro.v;
+      ritiro = null; fase = prima;
+      aggiornaGM();
+      return v;
     }
     async function effetto(p) {
       const t = caselle[pos.get(p.id)], c = CASELLE[t];
@@ -348,7 +398,7 @@ export default {
       await attendi(1100);
       if (t === 'avanti') { sfx.correct(); await muovi(p, 3); }
       else if (t === 'indietro') { sfx.wrong(); ctx.emote(p.id, 'triste', 1500); await muovi(p, -3); }
-      else if (t === 'ancora') { const v = caso(1, 6); sfx.pop(); testa(`<div class="pt-evento" style="--c:${c.col}"><span>🎲</span><b>${esc(p.name)} tira ancora: ${FACCE[v]} ${v}!</b></div>`); await attendi(900); await muovi(p, v); }
+      else if (t === 'ancora') { const v = await ritira(p); testa(`<div class="pt-evento" style="--c:${c.col}"><span>🎲</span><b>${esc(p.name)} tira ancora: ${FACCE[v]} ${v}!</b></div>`); await attendi(900); await muovi(p, v); }
       else if (t === 'scambio') {
         const altri = giocanti.filter(q => q.id !== p.id);
         if (altri.length) {
@@ -395,6 +445,7 @@ export default {
       await conto();
       fase = 'mg';
       let risultati;
+      try {
       if (k === 'palloncino') risultati = await mgPalloncino();
       else if (k === 'riflessi') risultati = await mgRiflessi();
       else if (k === 'corsa') risultati = await mgCorsa();
@@ -411,6 +462,15 @@ export default {
       else if (k === 'fune') risultati = await mgFune();
       else if (k === 'gara') risultati = await mgGara();
       else risultati = await mgSimon();
+      } catch (e) {
+        // un errore in un minigioco non deve bloccare tutta la partita: si salta e si va avanti
+        if (e instanceof Stop) throw e;
+        console.error('minigioco', k, e);
+        for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+        risultati = null;
+      }
+      // tiene solo chi c'è ancora (se qualcuno è uscito durante il minigioco)
+      risultati = (risultati || giocanti.map(p => ({ id: p.id, v: 0, testo: '—', zero: true }))).filter(r => P(r.id));
       await mostraRisultati(m, risultati);
     }
     async function conto() {
@@ -673,6 +733,12 @@ export default {
         sfx.whoosh(); disegna(trappola);
         if (presi.length === vivi.size) { ctx.stage.querySelector('.pt-mgt').textContent = '😅 Tutti nella stessa porta: salvi per stavolta!'; }
         else { presi.forEach(id => { vivi.delete(id); uscito.set(id, g); ctx.emote(id, 'triste', 2000); }); if (presi.length) sfx.wrong(); else sfx.correct(); }
+        // il telefono non deve restare sulle porte: fa vedere com'è andata
+        for (const id of mgDati.keys()) {
+          if (!giocanti.some(p => p.id === id)) continue;
+          const preso = presi.includes(id) && !vivi.has(id);
+          ctx.sendTo(id, 'mg-attesa', preso ? { e: '🐊', t: `PRESO! Il coccodrillo era dietro la porta ${trappola}` } : { e: '🎉', t: `SALVO! Il coccodrillo era dietro la porta ${trappola}` });
+        }
         await attendi(3200);
       }
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
@@ -883,7 +949,7 @@ export default {
       ctx.setQuestion(fase === 'impostazioni' ? null : { titolo: `🎲 Giro ${giro}`, elenco: classifica().map(p => ({ t: `${p.name}: casella ${pos.get(p.id)}/${n}${bonus.get(p.id) ? ` (+${bonus.get(p.id)})` : ''}${fase === 'dadi' ? (tiri.has(p.id) ? ` · 🎲 ${tiri.get(p.id)}` : ' · deve tirare') : ''}`, ok: fase === 'dadi' && tiri.has(p.id) })) });
       ctx.setInfo(fase === 'dadi' ? `Dadi: ${tiri.size}/${giocanti.length}` : fase.startsWith('mg') ? `Minigioco: ${MINIGIOCHI[mgAttuale]?.nome}` : `Giro ${giro}`);
       ctx.setControls([
-        ...(fase === 'dadi' ? [{ id: 'tira-tutti', label: 'Tira per chi manca', icon: '🎲', style: 'lilla' }] : []),
+        ...(fase === 'dadi' || fase === 'ancora' ? [{ id: 'tira-tutti', label: 'Tira per chi manca', icon: '🎲', style: 'lilla' }] : []),
         { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
       ]);
     }
@@ -1020,14 +1086,22 @@ export default {
     pulizia.push(() => { T.aggiornaPerm = null; });
 
     if (view === 'dado') {
-      root.innerHTML = `<div class="ptp ptp-dado"><p class="ptp-t">🎲 Tocca a te!</p>
+      root.innerHTML = `<div class="ptp ptp-dado"><p class="ptp-t">${d.ancora ? '🎲 Tira ancora!' : '🎲 Tocca a te!'}</p>
         <button class="ptp-dadone"><span>🎲</span></button>
         <h1>Scuoti il telefono<br>o tocca il dado</h1>${d.bonus ? `<p class="ptp-bonus">+${d.bonus} passi bonus dal minigioco 🎉</p>` : ''}</div>`;
       api.vibrate([80, 40, 80]);
       let fatto = false;
-      const tira = () => { if (fatto) return; fatto = true; api.vibrate(60); api.sfx.pop(); root.querySelector('.ptp-dadone').classList.add('gira'); api.send({ a: 'tira' }); };
+      const tira = () => {
+        if (fatto) return; fatto = true; api.vibrate(60); api.sfx.pop();
+        const dd = root.querySelector('.ptp-dadone'), sp = dd.querySelector('span');
+        dd.classList.add('gira'); root.querySelector('h1').textContent = 'Sta rotolando…';
+        // facce a caso finché la TV non dice il numero (vista 'tirato')
+        const g = setInterval(() => { sp.textContent = FACCE[1 + Math.floor(Math.random() * 6)]; api.vibrate(4); }, 120);
+        pulizia.push(() => clearInterval(g));
+        api.send({ a: 'tira' });
+      };
       root.querySelector('.ptp-dadone').onclick = () => { chiediMovimento(); tira(); };
-      ascoltaScosse(() => tira(), 9);
+      ascoltaScosse(() => tira(), 12);
       tastoMovimento(root.querySelector('.ptp-dado'));
     } else if (view === 'tirato') {
       root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-num">${d.v}</div><h1>Hai fatto ${d.v}!</h1>${d.bonus ? `<p>+${d.bonus} bonus = <b>${d.v + d.bonus}</b> passi</p>` : ''}<p>Guarda la tua pedina sulla TV 📺</p></div>`;
@@ -1048,7 +1122,7 @@ export default {
       const pad = root.querySelector('.ptp-pad');
       const spinta = v => { acc += v; pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); };
       pad.addEventListener('pointerdown', e => { e.preventDefault(); spinta(0.9); api.vibrate(6); });
-      ascoltaScosse(f => { spinta(Math.min(1.8, f / 8)); api.vibrate(5); }, 4);
+      ascoltaScosse(f => { spinta(Math.min(1.8, f / 8)); api.vibrate(5); }, 5.5);
       tastoMovimento(root.querySelector('.ptp-tap'));
       const t = setInterval(() => { if (acc > 0) { api.send({ a: 'scuoti', v: acc }); acc = 0; } }, 200);
       pulizia.push(() => clearInterval(t));
@@ -1161,7 +1235,7 @@ export default {
         else if (stato === 'abbocca') { stato = 'preso'; const r = Math.round(performance.now() - tAbb); pesci++; ms += r; acq.className = 'ptp-acqua preso'; avv.textContent = `🐟 ${r} ms`; root.querySelector('.np').textContent = pesci; api.vibrate([40, 30, 40]); lancio++; api.send({ a: 'pesca', pesci, ms }); t(prossimo, 1300); }
       };
       root.querySelector('.ptp-tira').addEventListener('pointerdown', e => { e.preventDefault(); tira(); });
-      ascoltaScosse(() => tira(), 10, 400);
+      ascoltaScosse(() => tira(), 13, 400);
       prossimo();
     } else if (view === 'mg-fermo') {
       // 🧘 dito giù e niente movimento

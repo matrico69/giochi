@@ -5,6 +5,12 @@
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// cache dei file (sw.js): immagini, suoni e librerie si scaricano una volta sola
+try {
+  if ('serviceWorker' in navigator && window.isSecureContext)
+    navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});
+} catch (e) {}
+
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -430,7 +436,7 @@ export async function aggiornaRisorse() {
     const pj = new URL('personaggi/personaggi.json', location.href).href;
     const r = await fetch(pj, { cache: 'reload' });
     const d = await r.json();
-    for (const pg of Object.values(d.personaggi || {})) for (const sk of Object.values(pg.skin || {})) if (sk.img) urls.add(new URL(sk.img, location.href).href);
+    for (const pg of Object.values(d.personaggi || {})) for (const sk of Object.values(pg.skin || {})) if (sk.img) urls.add(new URL(sk.img + (sk.v ? '?v=' + sk.v : ''), location.href).href);
   } catch (e) {}
   await Promise.allSettled([...urls].map(u => fetch(u, { cache: 'reload' })));
 }

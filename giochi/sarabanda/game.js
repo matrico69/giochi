@@ -43,6 +43,36 @@ export function pulisciTitolo(raw = '') {
   return r.length ? { artista: a.trim(), titolo: r.join(' - ').trim(), completo: t } : { artista: '', titolo: t, completo: t };
 }
 
+// ---------- senza game master: la TV controlla da sola la risposta scritta ----------
+const VUOTE = new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'l', 'un', 'una', 'uno', 'di', 'a', 'e', 'the', 'an', 'of', 'and', 'feat', 'ft']);
+const normale = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\b(feat|ft)\.?\b.*$/, ' ')
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+const parole = t => normale(t).split(' ').filter(w => w && !VUOTE.has(w));
+function distanza(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prima = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const ora = [i];
+    for (let j = 1; j <= n; j++) ora[j] = Math.min(prima[j] + 1, ora[j - 1] + 1, prima[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prima = ora;
+  }
+  return prima[n];
+}
+const simile = (a, b) => { const d = distanza(a, b); return 1 - d / Math.max(a.length, b.length, 1); };
+// 0..1: quanto la risposta assomiglia al titolo (si perdonano errori di battitura, articoli, maiuscole e accenti)
+export function voto(risposta, titolo) {
+  const r = parole(risposta), t = parole(titolo);
+  if (!r.length || !t.length) return 0;
+  // ogni parola del titolo trovata (anche con un errorino) nella risposta
+  const trovate = t.filter(w => r.some(x => x === w || (w.length >= 4 && simile(x, w) >= .75))).length / t.length;
+  // tutta la frase, senza spazi
+  const intera = simile(r.join(''), t.join(''));
+  // risposte lunghissime con dentro anche il titolo: va bene lo stesso, ma non si vince scrivendo un romanzo
+  const troppe = r.length > t.length * 2 + 3 ? .15 : 0;
+  return Math.max(0, Math.max(trovate, intera) - troppe);
+}
+
 export default {
   nome: 'Sarabanda',
   icona: '🎵',
@@ -74,6 +104,8 @@ export default {
     const usati = new Set();
     let n = 0, canzone = null;           // { cat, id, info }
     let prenota = null, bloccati = new Set(), ascoltati = 0, tInt = null, tOut = null, avvio = null;
+    let tRisp = null, dubbio = null;     // senza GM: tempo per scrivere la risposta, voto degli altri nei casi incerti
+    const SCRIVI = 20, VOTO = 12;
     const stats = new Map();
     const st = pid => { if (!stats.has(pid)) stats.set(pid, { giuste: 0, sbagliate: 0, veloce: Infinity }); return stats.get(pid); };
     const conTel = p => p && !p.local && p.connected !== false;
@@ -120,7 +152,7 @@ export default {
     addEventListener('pointerdown', sblocca, true);
     addEventListener('keydown', sblocca, true);
 
-    function pulisci() { clearInterval(tInt); clearTimeout(tOut); clearTimeout(avvio); }
+    function pulisci() { clearInterval(tInt); clearTimeout(tOut); clearTimeout(avvio); clearInterval(tRisp); }
 
     // ======================================================
     //  IMPOSTAZIONI
@@ -191,7 +223,7 @@ export default {
 
     function prossima() {
       pulisci();
-      fase = 'pronto'; n++; prenota = null; bloccati = new Set(); ascoltati = 0;
+      fase = 'pronto'; n++; prenota = null; bloccati = new Set(); ascoltati = 0; dubbio = null; clearInterval(tRisp);
       canzone = pesca();
       const c = catDi(canzone.cat);
       ctx.stage.innerHTML = `<div class="sbg sb-gioco">
@@ -322,14 +354,88 @@ export default {
       ctx.emote(p.id, 'sorpreso', 2500);
       const g = ctx.stage.querySelector('.sb-gioco');
       g?.classList.remove('suona');
-      g?.insertAdjacentHTML('beforeend', `<div class="sb-pren"><div class="av">${renderBust(p.avatar, { size: 190, emote: 'sorpreso' })}</div><h2>${esc(p.name)}</h2><p>ha prenotato! 🔔 Che canzone è?</p></div>`);
-      ctx.sendTo(p.id, 'rispondi', {});
+      g?.insertAdjacentHTML('beforeend', `<div class="sb-pren"><div class="av">${renderBust(p.avatar, { size: 190 })}</div><h2>${esc(p.name)}</h2><p>ha prenotato! 🔔 Che canzone è?</p></div>`);
       for (const x of ctx.players()) if (conTel(x) && x.id !== p.id) ctx.phoneWait(x.id, { title: `${p.name} ha prenotato!`, text: 'Vediamo se ci prende… 👀', emoji: '🔔' });
       ctx.setInfo(`🔔 ${p.name} ha prenotato`);
+      if (!ctx.gm) return aspettaRisposta(p);
+      ctx.sendTo(p.id, 'rispondi', {});
       ctx.setControls([
         { id: 'giusta', label: `Giusta! +${PUNTI} a ${p.name}`, icon: '✅', style: 'menta' },
         { id: 'sbagliata', label: 'Sbagliata (riparte la musica)', icon: '❌', style: 'corallo' },
       ]);
+    }
+    // ---------- senza game master ----------
+    // chi prenota SCRIVE il titolo sul telefono; la TV lo confronta col titolo vero:
+    // sicuro giusto → punto; sicuro sbagliato → bloccato e riparte; a metà → decidono gli altri col voto
+    function aspettaRisposta(p) {
+      ctx.sendTo(p.id, 'rispondi', { scrivi: true, sec: SCRIVI });
+      const pr = ctx.stage.querySelector('.sb-pren p');
+      if (pr) pr.innerHTML = `sta scrivendo la risposta… ✍️ <b class="sb-sec">${SCRIVI}</b>`;
+      ctx.setControls([
+        { id: 'rivela', label: 'Nessuno: rivela', icon: '👁️', style: 'panna' },
+        { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
+      ]);
+      let resta = SCRIVI;
+      clearInterval(tRisp);
+      tRisp = setInterval(() => {
+        if (ctx.paused) return;
+        if (fase !== 'prenotato' || prenota !== p) return clearInterval(tRisp);
+        resta--;
+        const b = ctx.stage.querySelector('.sb-sec'); if (b) b.textContent = Math.max(0, resta);
+        if (resta <= 0) { clearInterval(tRisp); esitoScritto(p, '', 0); }
+      }, 1000);
+    }
+    function rispostaScritta(p, testo) {
+      if (fase !== 'prenotato' || prenota?.id !== p.id || dubbio) return;
+      clearInterval(tRisp);
+      testo = String(testo || '').slice(0, 80).trim();
+      const titolo = canzone.info?.titolo || '';
+      // titolo sconosciuto (YouTube non l'ha dato): decidono gli altri
+      const v = titolo ? voto(testo, titolo) : .5;
+      esitoScritto(p, testo, v);
+    }
+    function esitoScritto(p, testo, v) {
+      const g = ctx.stage.querySelector('.sb-pren');
+      const scritta = testo ? `«${esc(testo.toUpperCase())}»` : '⏰ Tempo scaduto!';
+      if (g) g.querySelector('p').innerHTML = `<span class="sb-scritta">${scritta}</span>`;
+      if (v >= .75) { ctx.toast?.('✅ Giusta!'); return setTimeout(() => giudica(true), 1400); }
+      if (!testo || v < .4) { sfx.wrong(); return setTimeout(() => giudica(false), 1800); }
+      chiediVoto(p, testo);
+    }
+    function chiediVoto(p, testo) {
+      const titolo = canzone.info?.titolo || '???', artista = canzone.info?.artista || '';
+      const votanti = ctx.players().filter(x => conTel(x) && x.id !== p.id);
+      if (!votanti.length) return giudica(true);   // nessuno da far votare: buona fede
+      dubbio = { p, voti: new Map(), votanti: new Set(votanti.map(x => x.id)) };
+      const g = ctx.stage.querySelector('.sb-pren');
+      if (g) g.innerHTML = `<div class="av">${renderBust(p.avatar, { size: 120 })}</div><h2 class="sb-dub-n">${esc(p.name)}</h2>
+        <p class="sb-scritta">ha scritto «${esc(testo.toUpperCase())}»</p>
+        <p class="sb-dub-vero">Il titolo è: <b>${esc(titolo.toUpperCase())}</b>${artista ? ` <small>(${esc(artista)})</small>` : ''}</p>
+        <p class="sb-dub-q">Vale? Votate dal telefono! 👍👎 <b class="sb-sec">${VOTO}</b></p>`;
+      sfx.pop();
+      for (const x of votanti) ctx.sendTo(x.id, 'vota', { chi: p.name, testo, titolo, artista, sec: VOTO });
+      ctx.phoneWait(p.id, { title: 'Gli altri stanno votando…', text: `Hai scritto «${testo}»`, emoji: '🗳️' });
+      let resta = VOTO;
+      clearInterval(tRisp);
+      tRisp = setInterval(() => {
+        if (ctx.paused) return;
+        resta--;
+        const b = ctx.stage.querySelector('.sb-sec'); if (b) b.textContent = Math.max(0, resta);
+        if (resta <= 0 || dubbio?.voti.size >= dubbio?.votanti.size) chiudiVoto();
+      }, 1000);
+    }
+    function chiudiVoto() {
+      if (!dubbio) return;
+      clearInterval(tRisp);
+      const si = [...dubbio.voti.values()].filter(Boolean).length, no = dubbio.voti.size - si;
+      const p = dubbio.p; dubbio = null;
+      // parità (o nessun voto) = vale: chi ha prenotato è in buona fede
+      if (si >= no) return giudica(true);
+      // il titolo ormai si è visto: la canzone finisce senza vincitore
+      st(p.id).sbagliate++; sfx.wrong(); ctx.emote(p.id, 'triste', 2000);
+      ctx.sendTo(p.id, 'bloccato', { voto: true });
+      prenota = null; fase = 'ascolto';
+      rivela(null);
     }
     function giudica(ok) {
       if (fase !== 'prenotato' || !prenota) return;
@@ -356,7 +462,7 @@ export default {
 
     function rivela(vince) {
       if (!['ascolto', 'prenotato'].includes(fase)) return;
-      pulisci();
+      pulisci(); dubbio = null;
       fase = 'rivela';
       const i = canzone.info || { titolo: '???', artista: '' };
       const g = ctx.stage.querySelector('.sb-gioco');
@@ -662,7 +768,11 @@ export default {
 
     return {
       onAction: azione,
-      onInput(p, d) { if (d?.a === 'prenota' && d.n === n) prenotazione(p); },
+      onInput(p, d) {
+        if (d?.a === 'prenota' && d.n === n) prenotazione(p);
+        else if (d?.a === 'risposta') rispostaScritta(p, d.testo);
+        else if (d?.a === 'voto' && dubbio?.votanti.has(p.id)) dubbio.voti.set(p.id, !!d.si);
+      },
       onKey(e) {
         const k = e.key.toLowerCase();
         if (k === 'g') azione('giusta');
@@ -701,12 +811,39 @@ export default {
       </div>`;
       const b = root.querySelector('#sbp-b');
       b.onclick = () => { b.disabled = true; b.classList.add('premuto'); api.vibrate(80); api.send({ a: 'prenota', n: data.n }); };
+    } else if (view === 'rispondi' && data.scrivi) {
+      // senza game master: si scrive il titolo e la TV controlla
+      api.vibrate([150, 60, 150]);
+      root.innerHTML = `<div class="sbp sbp-scrivi"><p class="sbp-top">🎤 Tocca a te! <b class="sbp-sec">${data.sec}</b></p>
+        <h1>Scrivi il TITOLO</h1>
+        <input id="sbp-in" type="text" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="es. Il mio canto libero">
+        <button class="btn big menta" id="sbp-ok">Invia ✅</button>
+        <p class="sbp-hint">Basta il titolo: maiuscole, accenti e piccoli errori non contano</p></div>`;
+      const inp = root.querySelector('#sbp-in'), ok = root.querySelector('#sbp-ok'), sec = root.querySelector('.sbp-sec');
+      setTimeout(() => inp.focus(), 50);
+      let resta = data.sec;
+      const t = setInterval(() => { resta--; if (sec) sec.textContent = Math.max(0, resta); if (resta <= 0) clearInterval(t); }, 1000);
+      const manda = () => { if (!inp.value.trim()) return inp.focus(); clearInterval(t); api.vibrate(40); api.send({ a: 'risposta', testo: inp.value }); root.innerHTML = `<div class="sbp sbp-msg"><div class="big">🤞</div><h1>${api.esc(inp.value.toUpperCase())}</h1><p>Guarda la TV…</p></div>`; };
+      ok.onclick = manda;
+      inp.onkeydown = e => { if (e.key === 'Enter') manda(); };
     } else if (view === 'rispondi') {
       api.vibrate([150, 60, 150]);
       root.innerHTML = `<div class="sbp sbp-msg"><div class="big">🎤</div><h1>Tocca a te!</h1><p>Dì titolo (e cantante) a voce alta!</p></div>`;
+    } else if (view === 'vota') {
+      api.vibrate([60, 40, 60]);
+      root.innerHTML = `<div class="sbp sbp-vota"><p class="sbp-top">🗳️ Vale? <b class="sbp-sec">${data.sec}</b></p>
+        <p>${api.esc(data.chi)} ha scritto</p><h1>«${api.esc(data.testo.toUpperCase())}»</h1>
+        <p>Il titolo è <b>${api.esc(data.titolo.toUpperCase())}</b>${data.artista ? ` <small>(${api.esc(data.artista)})</small>` : ''}</p>
+        <div class="sbp-due"><button class="btn big menta" data-si="1">👍 Vale</button><button class="btn big corallo" data-si="0">👎 No</button></div></div>`;
+      root.querySelectorAll('[data-si]').forEach(b => b.onclick = () => {
+        root.querySelectorAll('[data-si]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); });
+        api.vibrate(30); api.send({ a: 'voto', si: b.dataset.si === '1' });
+      });
     } else if (view === 'bloccato') {
       api.vibrate(250);
-      root.innerHTML = `<div class="sbp sbp-msg"><div class="big">🔒</div><h1>Sbagliata!</h1><p>Per questa canzone sei fuori.<br>Alla prossima! 🍀</p></div>`;
+      root.innerHTML = data.voto
+        ? `<div class="sbp sbp-msg"><div class="big">👎</div><h1>Non vale!</h1><p>Gli altri hanno votato no.<br>Alla prossima! 🍀</p></div>`
+        : `<div class="sbp sbp-msg"><div class="big">🔒</div><h1>Sbagliata!</h1><p>Per questa canzone sei fuori.<br>Alla prossima! 🍀</p></div>`;
     }
   },
 };

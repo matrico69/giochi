@@ -219,7 +219,7 @@ export function pgSkin(av) {
   if (!p) return null;
   return p.skin[av.skin] || Object.values(p.skin)[0];
 }
-const pgUrl = s => new URL('../' + s.img, import.meta.url).href; // s = { img }
+const pgUrl = s => new URL('../' + s.img + (s.v ? '?v=' + s.v : ''), import.meta.url).href; // s = { img, v } (v = impronta: si tiene in cache finché non cambia)
 const EMOTE_DA_UMORE = { felice: 'esulta', triste: 'triste', arrabbiato: 'arrabbiato', sorpreso: 'sorpreso' };
 // colore di sfondo del cerchio, stabile per personaggio
 const PG_BG = ['#BFE3FF', '#FFD3E6', '#D8F5C8', '#FFE7B3', '#E3D6FF', '#C8F0EA'];

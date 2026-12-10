@@ -53,6 +53,13 @@ body.pt-on #timer { display: none !important; }
 .pt-d .f { width: 64px; height: 64px; border-radius: 16px; background: #FFF6E8; color: #2A1840; display: grid; place-items: center; font-family: var(--font-title); font-size: 40px; animation: wiggle 1s ease-in-out infinite; }
 .pt-d.fatto .f { animation: none; background: var(--giallo); }
 .pt-d .f.gira { animation: pt-gira .5s linear; }
+.pt-d .f.rotola { animation: pt-rotola .22s linear infinite; background: #FFE8A8; }
+.pt-d .f.fermo { animation: pt-fermo .5s cubic-bezier(.3,1.6,.5,1) both; background: #FFF; box-shadow: 0 0 0 4px var(--menta); }
+@keyframes pt-rotola { 0% { transform: rotate(0) translateY(0); } 25% { transform: rotate(90deg) translateY(-8px); } 50% { transform: rotate(180deg) translateY(0); } 75% { transform: rotate(270deg) translateY(-6px); } 100% { transform: rotate(360deg); } }
+@keyframes pt-fermo { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.pt-ritiro .pt-d { padding: 16px 26px; }
+.pt-ritiro .f { width: 110px; height: 110px; font-size: 70px; border-radius: 26px; }
+.pt-ritiro-t { color: #FFF; font-family: var(--font-title); font-size: 30px; margin-top: 6px; }
 @keyframes pt-gira { to { transform: rotate(720deg) scale(1.2); } }
 .pt-d em { position: absolute; top: -6px; right: -6px; font-style: normal; font-weight: 900; background: var(--menta); color: #0F4A35; border-radius: 999px; padding: 2px 8px; font-size: 15px; }
 
@@ -65,7 +72,7 @@ body.pt-on #timer { display: none !important; }
 .pt-premi span { padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 22px; font-weight: 800; }
 /* conto 3-2-1: il velo esce dalla tela (::before) e solo il numero fa il "pop" (prima il bordo del velo si vedeva) */
 .pt-conto { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; font-family: var(--font-title); font-size: 300px; color: #fff; text-shadow: 0 12px 0 rgba(0,0,0,.3); }
-.pt-conto::before { content: ''; position: absolute; inset: -2000px; background: rgba(20,10,40,.6); animation: fade-in .2s both; }
+.pt-conto::before { content: ''; position: absolute; inset: -2000px; background: rgba(12,6,28,.86); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: fade-in .2s both; }
 .pt-conto b { position: relative; font-weight: inherit; animation: pop-in .35s cubic-bezier(.2,1.6,.4,1) both; }
 .pt-mg { justify-content: flex-start; padding-top: 24px; }
 .pt-mgt { font-family: var(--font-title); font-size: 54px; }
@@ -117,7 +124,7 @@ body.pt-on #timer { display: none !important; }
 .ptp-bonus { color: #1F9E6A !important; font-weight: 900; }
 .ptp-pronti { font-weight: 900; animation: pulse 1s ease-in-out infinite; }
 .ptp-dadone { width: 220px; height: 220px; border: 0; border-radius: 48px; background: #FFF; box-shadow: 0 14px 0 #EADBC6, 0 20px 40px rgba(0,0,0,.15); font-size: 140px; display: grid; place-items: center; animation: wiggle 1.2s ease-in-out infinite; touch-action: manipulation; }
-.ptp-dadone.gira { animation: pt-gira .6s linear; }
+.ptp-dadone.gira { animation: pt-rotola .25s linear infinite; }
 .ptp-num { width: 160px; height: 160px; border-radius: 40px; background: var(--giallo); display: grid; place-items: center; font-family: var(--font-title); font-size: 110px; color: #3A2400; box-shadow: 0 10px 0 #C27F00; animation: pop-in .5s cubic-bezier(.2,1.6,.4,1) both; }
 .ptp-tap { justify-content: stretch; }
 .ptp-pad { flex: 1; width: 100%; border: 0; border-radius: 36px; background: linear-gradient(160deg, #FF8FB8, #FF7A6B); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 10px 0 #C9405A; touch-action: manipulation; font-family: var(--font); }
@@ -216,7 +223,8 @@ body.pt-on #timer { display: none !important; }
 .ptp-bott button:active { transform: translateY(5px); box-shadow: none; }
 .ptp-tre { display: flex; gap: 10px; width: 100%; }
 .ptp-tre button { flex: 1; border: 0; padding: 20px 0 14px; border-radius: 80px 80px 16px 16px; background: linear-gradient(#B87A4B, #8A5530); box-shadow: inset 0 0 0 6px #6E4122, 0 6px 0 rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; color: #FFF6E8; }
-.ptp-tre button span { font-size: 54px; }
+.ptp-tre button span { font-size: 54px; line-height: 1.3; padding: .1em; margin: -.1em; }
+.ptp-tre button { min-width: 0; overflow: visible; }
 .ptp-tre button b { font: 900 1.8em var(--font-title); }
 .ptp-tre button.sel { outline: 5px solid var(--giallo); transform: scale(1.05); }
 .ptp-tre button:disabled:not(.sel), .ptp-dieci button:disabled:not(.sel) { opacity: .35; }

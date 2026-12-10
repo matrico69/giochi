@@ -51,8 +51,16 @@ body.sb-on #timer { display: none !important; }
 .sb-p i { position: absolute; right: -6px; bottom: -4px; font-style: normal; font-size: 22px; }
 
 /* prenotazione */
-.sb-pren { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  background: radial-gradient(circle at 50% 45%, #5B2E86, #241345 75%); animation: fade-in .15s both; }
+.sb-pren { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; animation: fade-in .15s both; }
+/* il viola esce dalla tela 16:9 fino ai bordi dello schermo (sotto resta la barra punti) */
+.sb-pren::before { content: ''; position: absolute; inset: -2000px -2000px 0 -2000px; z-index: -1; background: radial-gradient(circle 900px at 50% calc(100% - 520px), #5B2E86, #241345); }
+.sb-pren .av { position: relative; display: grid; place-items: center; }
+.sb-pren .av::after { content: '🔔'; position: absolute; left: calc(50% + 70px); bottom: -14px; transform: translateX(-50%); font-size: 54px; line-height: 1.3; padding: .1em; animation: sb-trilla .5s ease-in-out infinite; }
+@keyframes sb-trilla { 0%,100% { transform: translateX(-50%) rotate(-14deg); } 50% { transform: translateX(-50%) rotate(14deg); } }
+.sb-pren p b, .sb-sec { display: inline-block; min-width: 1.6em; text-align: center; font-variant-numeric: tabular-nums; }
+.sb-scritta { display: block; font-family: var(--font-title); font-size: 46px; }
+.sb-dub-vero { font-size: 32px !important; opacity: 1 !important; color: var(--giallo); }
+.sb-dub-q { margin-top: 10px !important; }
 .sb-pren .av { animation: pop-in .4s cubic-bezier(.2,1.6,.4,1) both; }
 .sb-pren .avatar { width: 190px; height: 190px; }
 .sb-pren h2 { font-size: 84px; margin: 8px 0 0; text-shadow: 0 6px 0 #7752C4; animation: pop-in .4s .1s cubic-bezier(.2,1.6,.4,1) both; }
@@ -138,3 +146,14 @@ body.sb-on #timer { display: none !important; }
 .sbs-riv .card b { font-family: var(--font-title); font-size: 32px; line-height: 1.1; }
 .sbs-riv .card span { font-size: 20px; color: var(--ink-soft); }
 .sbs-riv .card.fin b { font-size: 64px; }
+
+/* telefono: risposta scritta e voto (senza game master) */
+.sbp-scrivi input { width: min(86vw, 360px); font: 700 1.3em var(--font-body, inherit); padding: 14px 16px; border-radius: 18px; border: 3px solid #E2D3F5; text-align: center; text-transform: uppercase; }
+.sbp-scrivi input:focus { outline: none; border-color: var(--lilla); }
+.sbp-scrivi h1, .sbp-vota h1 { margin: 0; }
+.sbp-sec { display: inline-block; min-width: 1.8em; padding: 0 .3em; border-radius: 99px; background: var(--lilla); color: #fff; font-variant-numeric: tabular-nums; }
+.sbp-vota p { margin: 0; color: var(--ink-soft); }
+.sbp-due { display: flex; gap: 12px; width: min(88vw, 380px); }
+.sbp-due .btn { flex: 1; }
+.sbp-due .btn.sel { outline: 4px solid var(--giallo); }
+.sbp-due .btn:disabled:not(.sel) { opacity: .4; }

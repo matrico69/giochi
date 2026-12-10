@@ -1200,6 +1200,8 @@ function makeCtx(meta) {
     },
     get alive() { return alive(); },
     get paused() { return S.paused; },
+    // c'è un game master collegato? (senza: decide il capo lobby o il gioco da solo)
+    get gm() { return gmCollegato(); },
   };
 }
 
