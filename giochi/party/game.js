@@ -186,13 +186,24 @@ export default {
         const el = ctx.stage.querySelector(`.pt-pedina[data-id="${id}"]`); if (!el) return;
         const [x, y] = XY[Math.min(Number(k), XY.length - 1)];
         const m = ids.length, folla = m > 2;
-        const passo = folla ? Math.min(30, 130 / (m - 1)) : 42;
-        const off = (j - (m - 1) / 2) * passo;
         el.classList.toggle('folla', folla);
         el.style.transition = anim ? '' : 'none';
-        el.style.left = `${x + off}px`;
-        el.style.top = folla ? `${y - 10 - (j % 2) * 14}px` : `${y + 18}px`;
-        el.style.zIndex = 10 + (folla ? j % 2 ? 0 : 1 : 0) + Math.round(y / 10);
+        if (!folla) {
+          // 1 o 2: interi, affiancati e centrati sulla casella
+          el.style.left = `${x + (j - (m - 1) / 2) * 42}px`;
+          el.style.top = `${y + 18}px`;
+          el.style.zIndex = 10 + Math.round(y / 10);
+          return;
+        }
+        // 3 o più: busti in file ordinate e simmetriche sopra la casella
+        // (3 per fila fino a 6, poi 4 per fila)
+        const perFila = m <= 6 ? 3 : 4, file = Math.ceil(m / perFila);
+        // fila 0 = davanti (completa), le file dietro salgono; l'ultima, se incompleta, sta dietro centrata
+        const fila = Math.floor(j / perFila), posto = j % perFila;
+        const inFila = fila === file - 1 ? m - fila * perFila : perFila;
+        el.style.left = `${Math.max(30, Math.min(1570, x + (posto - (inFila - 1) / 2) * 40))}px`;
+        el.style.top = `${y - 4 - fila * 30}px`;
+        el.style.zIndex = 10 + Math.round(y / 10) + (file - fila);
       });
     }
     const classifica = () => [...giocanti].sort((a, b) => (pos.get(b.id) || 0) - (pos.get(a.id) || 0));

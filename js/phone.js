@@ -119,12 +119,7 @@ function editProfile(first) {
 // ------------------------------------------------------------
 function onMessage(m) {
   switch (m.t) {
-    case 'pausa': {
-      let v = $('#velo-pausa');
-      if (m.on && !v) { v = el(`<div id="velo-pausa"><div class="vp-box"><div class="vp-e">☕</div><b>Pausa</b><small>Si riprende tra poco…</small></div></div>`); document.body.appendChild(v); vibrate(30); }
-      if (!m.on && v) v.remove();
-      break;
-    }
+    case 'pausa': inPausa = !!m.on; disegnaVeloPausa(true); break;
     case 'emote-stato':
       emoteOn = !!m.on;
       $('#em-off').classList.toggle('hidden', emoteOn);
@@ -271,10 +266,21 @@ $('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').clas
 //  mai risposte, domande o immagini segrete).
 // ------------------------------------------------------------
 let capo = null;   // { id, nome, attivo, voto, stato? }
+// velo "Pausa": blocca i tocchi a tutti, tranne il bottone Riprendi del capo (prima il capo restava bloccato sotto)
+let inPausa = false;
+function disegnaVeloPausa(nuova = false) {
+  let v = $('#velo-pausa');
+  if (!inPausa) { v?.remove(); return; }
+  if (!v) { v = el('<div id="velo-pausa"></div>'); document.body.appendChild(v); if (nuova) vibrate(30); }
+  const io = sonoCapo();
+  v.innerHTML = `<div class="vp-box"><div class="vp-e">☕</div><b>Pausa</b><small>${io ? 'Sei il capo: riprendi quando volete' : 'Si riprende tra poco…'}</small>${io ? '<button class="btn big menta" id="vp-riprendi">▶️ Riprendi</button>' : ''}</div>`;
+  const r = $('#vp-riprendi'); if (r) r.onclick = () => capoCmd({ cmd: 'pause' });
+}
 const sonoCapo = () => capo?.attivo && capo.id === pid;
 function disegnaCapo() {
   $('#b-capo').classList.toggle('hidden', !sonoCapo());
-  if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
+  if (!sonoCapo()) { $('#capo-tray').classList.add('hidden'); $('#capo-tendina')?.remove(); }
+  disegnaVeloPausa();
   const box = $('#capo-lobby');
   if (box) {
     // senza capo (o capo scollegato) chiunque può far partire il voto; altrimenti solo il capo, dalla 👑 in alto
@@ -328,20 +334,27 @@ function rifaiVoto() {
   conferma({ e: '👑', titolo: 'Nuova votazione?', testo: 'Tutti votano di nuovo il capo lobby: potresti non esserlo più!', si: '🗳️ Sì, rifacciamola', no: 'No, resto io' })
     .then(ok => { if (ok) { vibrate(20); room?.send({ t: 'capo-avvia' }); } });
 }
-$('#b-capo').onclick = () => {
-  sfx.pop();
-  const d = document.createElement('div');
-  d.className = 'fus-chiede';
-  d.innerHTML = `<div class="fus-box capo-menu"><div class="fus-e">⚙️</div><h2>Impostazioni del capo</h2>
-    <button class="btn big ${emoteOn ? 'panna' : 'giallo'}" data-m="muto">${emoteOn ? '🔇 Spegni l\'audio delle emote' : '🔊 Riaccendi l\'audio delle emote'}</button>
-    <button class="btn big panna" data-m="voto">🗳️ Rifai la votazione del capo</button>
-    <button class="btn" data-m="chiudi">Chiudi</button></div>`;
-  document.body.appendChild(d);
-  d.onclick = e => {
-    const m = e.target.closest('[data-m]')?.dataset.m;
-    if (!m && e.target !== d) return;
-    d.remove();
-    if (m === 'muto') { vibrate(20); capoCmd({ cmd: 'emote-mute' }); }
+// tendina sotto la ⚙️: comandi da capo, pausa, audio emote, nuova votazione
+$('#b-capo').onclick = e => {
+  e.stopPropagation(); sfx.pop();
+  if ($('#capo-tendina')) return $('#capo-tendina').remove();
+  const st = capo?.stato || {};
+  const voci = [
+    ['comandi', '🎮', 'Comandi da capo'],
+    st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Metti in pausa'] : null,
+    ['muto', emoteOn ? '🔇' : '🔊', emoteOn ? 'Spegni audio emote' : 'Riaccendi audio emote'],
+    st.screen !== 'game' && !capo?.voto ? ['voto', '🗳️', 'Rifai la votazione'] : null,
+  ].filter(Boolean);
+  const t = el(`<div id="capo-tendina">${voci.map(([k, e, l], i) => `<button data-m="${k}" style="--i:${i}"><span>${e}</span>${esc(l)}</button>`).join('')}</div>`);
+  document.body.appendChild(t);
+  const chiudi = ev => { if (ev && t.contains(ev.target)) return; t.remove(); removeEventListener('pointerdown', chiudi, true); };
+  setTimeout(() => addEventListener('pointerdown', chiudi, true), 0);
+  t.onclick = ev => {
+    const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return;
+    t.remove(); removeEventListener('pointerdown', chiudi, true);
+    if (m === 'comandi') { pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
+    else if (m === 'pausa') capoCmd({ cmd: 'pause' });
+    else if (m === 'muto') { vibrate(20); capoCmd({ cmd: 'emote-mute' }); }
     else if (m === 'voto') rifaiVoto();
   };
 };
