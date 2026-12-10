@@ -279,7 +279,7 @@ function disegnaVeloPausa(nuova = false) {
 const sonoCapo = () => capo?.attivo && capo.id === pid;
 function disegnaCapo() {
   $('#b-capo').classList.toggle('hidden', !sonoCapo());
-  if (!sonoCapo()) { $('#capo-tray').classList.add('hidden'); $('#capo-tendina')?.remove(); }
+  if (!sonoCapo()) { $('#capo-tray').classList.add('hidden'); chiudiPillola(); }
   disegnaVeloPausa();
   const box = $('#capo-lobby');
   if (box) {
@@ -334,29 +334,42 @@ function rifaiVoto() {
   conferma({ e: '👑', titolo: 'Nuova votazione?', testo: 'Tutti votano di nuovo il capo lobby: potresti non esserlo più!', si: '🗳️ Sì, rifacciamola', no: 'No, resto io' })
     .then(ok => { if (ok) { vibrate(20); room?.send({ t: 'capo-avvia' }); } });
 }
-// tendina sotto la ⚙️: comandi da capo, pausa, audio emote, nuova votazione
-$('#b-capo').onclick = e => {
-  e.stopPropagation(); sfx.pop();
-  if ($('#capo-tendina')) return $('#capo-tendina').remove();
+// pillola sotto la ⚙️ (solo icone): comandi da capo, pausa, audio emote, musica (slider), nuova votazione.
+// La ⚙️ apre e richiude; 🎵 trasforma la pillola nello slider del volume, ritoccato torna alle icone.
+function chiudiPillola() { $('#capo-pillola')?.remove(); removeEventListener('pointerdown', fuoriPillola, true); }
+function fuoriPillola(ev) { const t = $('#capo-pillola'); if (!t || t.contains(ev.target) || $('#b-capo').contains(ev.target)) return; chiudiPillola(); }
+function apriPillola() {
   const st = capo?.stato || {};
   const voci = [
     ['comandi', '🎮', 'Comandi da capo'],
-    st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Metti in pausa'] : null,
-    ['muto', emoteOn ? '🔇' : '🔊', emoteOn ? 'Spegni audio emote' : 'Riaccendi audio emote'],
+    st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Pausa'] : null,
+    ['muto', emoteOn ? '🔔' : '🔕', emoteOn ? 'Spegni audio emote' : 'Riaccendi audio emote'],
+    ['musica', '🎵', 'Volume musica'],
     st.screen !== 'game' && !capo?.voto ? ['voto', '🗳️', 'Rifai la votazione'] : null,
   ].filter(Boolean);
-  const t = el(`<div id="capo-tendina">${voci.map(([k, e, l], i) => `<button data-m="${k}" style="--i:${i}"><span>${e}</span>${esc(l)}</button>`).join('')}</div>`);
+  const vol = Math.round((st.musicaVol ?? .35) * 100);
+  const t = el(`<div id="capo-pillola">${voci.map(([k, e, l]) => `<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`).join('')}
+    <div class="cp-slider"><div class="cp-bin"><input type="range" min="0" max="100" step="1" value="${vol}" aria-label="Volume musica"></div><small>${vol}%</small></div></div>`);
   document.body.appendChild(t);
-  const chiudi = ev => { if (ev && t.contains(ev.target)) return; t.remove(); removeEventListener('pointerdown', chiudi, true); };
-  setTimeout(() => addEventListener('pointerdown', chiudi, true), 0);
+  setTimeout(() => addEventListener('pointerdown', fuoriPillola, true), 0);
+  const r = t.querySelector('input'), num = t.querySelector('small');
+  let ultimo = 0;
+  const manda = () => room?.send({ t: 'capo-cmd', cmd: 'musica-vol', v: r.value / 100 });
+  r.oninput = () => { num.textContent = r.value + '%'; if (Date.now() - ultimo > 120) { ultimo = Date.now(); manda(); } };
+  r.onchange = manda;
   t.onclick = ev => {
     const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return;
-    t.remove(); removeEventListener('pointerdown', chiudi, true);
+    if (m === 'musica') { t.classList.toggle('slider'); vibrate(10); return; }
+    chiudiPillola();
     if (m === 'comandi') { pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
     else if (m === 'pausa') capoCmd({ cmd: 'pause' });
     else if (m === 'muto') { vibrate(20); capoCmd({ cmd: 'emote-mute' }); }
     else if (m === 'voto') rifaiVoto();
   };
+}
+$('#b-capo').onclick = e => {
+  e.stopPropagation(); sfx.pop();
+  if ($('#capo-pillola')) chiudiPillola(); else apriPillola();
 };
 // finestrella di conferma
 function conferma({ e = '❓', titolo, testo = '', si = 'Sì', no = 'Annulla' }) {

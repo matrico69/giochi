@@ -67,6 +67,8 @@ function draw() {
   $('#g-tema').textContent = '🎨 ' + (st.tema || 'notte');
   $('#g-emote').textContent = st.emoteMute ? '🔇 Audio emote spento' : '🔊 Audio emote';
   $('#g-emote').classList.toggle('muto', !!st.emoteMute);
+  // volume musica: non lo sovrascrivo mentre il dito ci è sopra
+  if (typeof st.musicaVol === 'number' && !musicaTocco) $('#g-musica').value = Math.round(st.musicaVol * 100);
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
   drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
 }
@@ -205,6 +207,12 @@ function drawPlayers() {
 // ------------------------------------------------------------
 $('#g-tema').onclick = () => cmd('tema');
 $('#g-emote').onclick = () => cmd('emote-mute');
+// 🎵 volume della musica della TV (manda al massimo ~8 aggiornamenti al secondo)
+let musicaTocco = false, musicaT = 0;
+const mandaVol = () => room?.send({ t: 'gm', cmd: 'musica-vol', v: $('#g-musica').value / 100 });
+$('#g-musica').addEventListener('pointerdown', () => { musicaTocco = true; });
+$('#g-musica').addEventListener('input', () => { if (Date.now() - musicaT > 120) { musicaT = Date.now(); mandaVol(); } });
+$('#g-musica').addEventListener('change', () => { mandaVol(); musicaTocco = false; });
 $('#g-agg').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi, giochi, grafica) su TV, telefoni e iPad?')) cmd('aggiorna'); };
 $('#g-cod').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad passano da soli al nuovo codice.')) cmd('nuovo-codice'); };
 bottoneSchermoIntero($('#g-fs'), { testo: 'Schermo intero' });

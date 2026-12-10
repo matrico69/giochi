@@ -6,6 +6,7 @@
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter, PG } from './avatar.js';
 import { avviaTrailer } from './trailer.js';
+import { musica, suonaInGioco } from './musica.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
@@ -269,6 +270,7 @@ function titleScreen() {
 async function lobby() {
   stopGame();
   chiudiVetrina(true);
+  musica.suona('lobby');
   show('lobby');
   for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' });
   renderPlayers();
@@ -527,7 +529,6 @@ function riempiVetrina(g, dir = 0) {
     </div>
     <div class="vt-dx ${dir ? 'cambio' : ''}" style="--dir:${dir}">
       <p class="vt-desc">${esc(g.descrizione || '')}</p>
-      <p class="vt-hint">▶ <b>Inizia</b> per giocare · <kbd>‹</kbd> <kbd>›</kbd> cambia gioco</p>
     </div>
     <div class="vt-bar"><button class="btn round panna" data-vt="-1">‹</button><button class="btn panna" data-vt="griglia">▦ Tutti i giochi</button><button class="btn round panna" data-vt="1">›</button></div>`;
   inn.querySelectorAll('[data-vt]').forEach(b => b.onclick = e => {
@@ -536,6 +537,7 @@ function riempiVetrina(g, dir = 0) {
     if (v === 'griglia') return chiudiVetrina();
     moveSelection(Number(v), 0);
   });
+  musica.suona(g.id);   // ogni gioco ha la sua musica nel trailer
   fermaTrailer?.();
   fermaTrailer = avviaTrailer($('#vt-trailer'), { id: g.id, icona: g.icona, colore: g.colore, nome: g.nome, cast: castTrailer() });
 }
@@ -567,6 +569,7 @@ function chiudiVetrina(subito = false) {
   const v = $('#vetrina');
   if (!vetrinaAperta()) return;
   const fine = () => { v.classList.add('hidden'); v.classList.remove('apre', 'chiude'); fermaTrailer?.(); fermaTrailer = null; vetrinaId = null; };
+  if (!subito) musica.suona('lobby');
   $('.games-panel').classList.remove('vetrina-on');
   if (subito) return fine();
   v.classList.add('chiude');
@@ -673,6 +676,7 @@ function capoSync(now) {
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
       emoteMute: !!S.emoteMute,
+      musicaVol: musica.vol,
     } : null;
     net.send(capo.peer, { ...base, stato });
   };
@@ -682,13 +686,13 @@ function capoSync(now) {
 function comandoCapo(pid, m) {
   if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
   const ok = {
-    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1,
+    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1,
     lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
   if (!ok[m.cmd]) return;
   if (m.cmd === 'torneo' && !['inizia', 'classifica', 'chiudi'].includes(m.azione)) return;
-  handleGM({ cmd: m.cmd, id: m.id, azione: m.azione });
+  handleGM({ cmd: m.cmd, id: m.id, azione: m.azione, v: m.v });
   capoSync();
 }
 
@@ -1085,10 +1089,12 @@ function setPaused(v) {
   if (S.screen !== 'game') return;
   S.paused = v;
   if (v) {
+    musica.attenua(.35);
     openOverlay('pause', `<div class="pause-card card"><div class="ic">☕</div><h1>Pausa</h1><p>Si riprende tra poco…</p></div>`);
     S.current?.handlers?.onPause?.(true);
   } else {
     if (S.overlay === 'pause') closeOverlay();
+    musica.attenua(1);
     S.current?.handlers?.onPause?.(false);
   }
   // anche i telefoni si fermano (velo "Pausa" sopra il gioco)
@@ -1104,6 +1110,7 @@ async function startGame(id) {
   if (!meta) return;
   S.selected = id;
   chiudiVetrina(true);
+  musica.suona(suonaInGioco(id) ? id : null);   // Sarabanda e DJ Guerra hanno già la loro musica
   closeOverlay(); $$('.popover').forEach(x => x.remove());
   show('game');
   const stage = $('#stage');
@@ -1114,7 +1121,7 @@ async function startGame(id) {
   // punteggio della singola partita: si riparte da zero
   for (const p of S.players.values()) { p.score = 0; sendYou(p); }
   save();
-  S.paused = false; net?.broadcast({ t: 'pausa', on: false });
+  S.paused = false; net?.broadcast({ t: 'pausa', on: false }); musica.attenua(1);
   renderScorebar();
 
   for (const p of playersList()) sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: meta.nome, text: 'Si parte! Guarda la TV 📺', emoji: meta.icona } });
@@ -1228,6 +1235,7 @@ function handleGM(m) {
       else if (m.azione === 'chiudi' && !S.overlay) chiudiTorneo();
       break;
     case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
+    case 'musica-vol': musica.volume(m.v); gmSync(); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
@@ -1256,6 +1264,7 @@ function gmSync(now) {
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
       emoteMute: S.emoteMute,
+      musicaVol: musica.vol,
       torneo: S.torneo ? { partite: S.torneo.partite.map(g => g.icona + ' ' + g.nome), classifica: classificaTorneo().map(r => ({ id: r.p.id, name: r.p.name, punti: r.punti })) } : null,
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
@@ -1273,7 +1282,7 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (S.screen === 'title' && (k === 'enter' || k === ' ')) { e.preventDefault(); audio.unlock(); sfx.whoosh(); lobby(); return; }
   if (k === 'f') toggleFullscreen();
-  else if (k === 'm') { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; }
+  else if (k === 'm') { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; musica.aggiorna(); }
   else if (k === 't' && !S.overlay) nextTema();
   else if (S.screen === 'lobby' && !S.overlay && ['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(k)) {
     e.preventDefault();
@@ -1330,7 +1339,7 @@ $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo()
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;
 $('#b-mute').textContent = audio.muted ? '🔇' : '🔊';
-$('#b-mute').onclick = () => { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; };
+$('#b-mute').onclick = () => { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; musica.aggiorna(); };
 document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')) $$('.popover').forEach(x => x.remove()); });
 
 setTema(localStorage.getItem('caciara-tema') || 'notte');

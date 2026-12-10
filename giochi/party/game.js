@@ -415,7 +415,7 @@ export default {
     }
     async function conto() {
       for (const n of [3, 2, 1]) {
-        ctx.stage.querySelector('.pt')?.insertAdjacentHTML('beforeend', `<div class="pt-conto">${n}</div>`);
+        ctx.stage.querySelector('.pt')?.insertAdjacentHTML('beforeend', `<div class="pt-conto"><b>${n}</b></div>`);
         sfx.tick();
         await attendi(700);
         ctx.stage.querySelectorAll('.pt-conto').forEach(x => x.remove());
@@ -773,7 +773,7 @@ export default {
       const R = shuffle(sc.nomi).slice(0, nR).map((nome, i) => ({ i, nome, e: sc.e, col: PALETTE[i], x: 0, stop: 0, turbo: 0, forma: .92 + Math.random() * .16 }));
       const borsa = new Map(giocanti.map(p => [p.id, { g: GETTONI, r: null, n: 0, ultimo: 0 }]));
       let inGara = false;
-      const notizia = t => { const n = ctx.stage.querySelector('.pt-gnews'); if (!n) return; n.insertAdjacentHTML('afterbegin', `<div>${t}</div>`); [...n.children].slice(3).forEach(x => x.remove()); };
+      const notizia = t => { const n = ctx.stage.querySelector('.pt-gnews'); if (!n) return; n.insertAdjacentHTML('afterbegin', `<div>${t}</div>`); [...n.children].slice(2).forEach(x => x.remove()); };
       const fx = (r, t, cls = '') => { const el = ctx.stage.querySelector(`.pt-gl[data-r="${r.i}"] .pt-gtrack`); if (!el) return; const f = document.createElement('span'); f.className = 'pt-gfx ' + cls; f.textContent = t; f.style.left = `calc(${Math.min(100, r.x) * .9}% + 20px)`; el.appendChild(f); setTimeout(() => f.remove(), 1600); };
       const scommettitori = () => R.forEach(r => {
         const box = ctx.stage.querySelector(`.pt-gl[data-r="${r.i}"] .pt-gbet`); if (!box) return;

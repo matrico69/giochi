@@ -210,7 +210,7 @@ async function avvia(nuovo) {
   if (!window.__audioLab) { window.__audioLab = true; for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { try { $('#box-tv iframe')?.contentWindow?.__sbloccaAudio?.(); } catch {} }, true); }
   for (let i = 0; i < 60 && !sessionStorage.getItem('caciara-code'); i++) await aspetta(100);
   codice = sessionStorage.getItem('caciara-code'); pin = sessionStorage.getItem('caciara-pin');
-  await aspetta(imp.online ? 2500 : 600);   // il tempo che la TV apra la stanza
+  await aspetta(600);   // robot e iPad entrano dal canale interno: non serve aspettare internet
   // iPad (si può spegnere per provare il capo lobby)
   mettiGM();
   // telefoni
@@ -226,7 +226,7 @@ function mettiGM() {
   if (!imp.gm) { box.insertAdjacentHTML('beforeend', `<div class="senza">🎛️ Niente game master<br><small>Votate il 👑 capo lobby dai telefoni (tasto 👑 in alto)</small></div>`); return; }
   if (box.querySelector('iframe')) return;
   const gm = document.createElement('iframe'); gm.id = 'f-gm';
-  gm.src = `gm.html?c=${codice}&pin=${pin}${extra()}`; spia(gm, '🎛️ iPad');
+  gm.src = `gm.html?c=${codice}&pin=${pin}&local=1`; spia(gm, '🎛️ iPad');   // stesso browser: canale interno, subito
   box.appendChild(gm);
 }
 function togliGM() {
@@ -261,7 +261,7 @@ function aggiungiTelefono({ nome, tu = false }) {
       <button data-a="bot" title="Fallo giocare da solo">🤖</button><button data-a="scuoti" title="Scuoti il telefono (dado, corsa, fune…)">📳</button><button data-a="zoom" title="Ingrandisci per giocare">🔍</button></div>
     <div class="schermo"></div>`;
   const f = document.createElement('iframe');
-  f.src = `play.html?c=${codice}&lab=${posto}&nome=${encodeURIComponent(nome)}${extra()}`;
+  f.src = `play.html?c=${codice}&lab=${posto}&nome=${encodeURIComponent(nome)}&local=1`;   // robot e 'tu': canale interno (la TV lo ascolta sempre)
   f.allow = 'autoplay';
   spia(f, `📱 ${nome}`);
   card.querySelector('.schermo').appendChild(f);

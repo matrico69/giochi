@@ -20,7 +20,7 @@ const conLag = fn => LAG ? (...a) => setTimeout(() => fn(...a), LAG / 2 + Math.r
 //  si usano i suoi; in più quelli pubblici di PeerJS e gli STUN di Google/Cloudflare.
 // ------------------------------------------------------------
 const ICE_BASE = [
-  { urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
+  { urls: 'stun:stun.l.google.com:19302' },
   { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
 ];
 // Open Relay di Metered, accesso "a chiave condivisa" pubblicato sulla loro pagina (niente account):
@@ -69,7 +69,7 @@ export async function iceServers(livello = 0) {
   const base = [...(await openRelay()), ...ICE_BASE];
   return livello >= 1 ? [...(await metered()), ...base] : base;
 }
-const configPeer = async (livello = 0) => ({ debug: 0, config: { iceServers: await iceServers(livello), iceCandidatePoolSize: 2 } });
+const configPeer = async (livello = 0) => ({ debug: 0, config: { iceServers: await iceServers(livello) } });
 
 export function randomCode(len = 4) {
   let s = '';
@@ -129,12 +129,15 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
     for (const [id, c] of conns) if (now - c.lastSeen > 15000) { try { c.close && c.close(); } catch (e) {} drop(id); }
   }, 3000);
 
-  if (isLocal) {
+  // canale interno del browser: sempre acceso (anche online), così i telefoni/iPad aperti nello STESSO browser
+  // (robot e iPad del laboratorio, schede di prova) entrano subito senza passare da internet
+  const ascoltaLocale = () => {
     const bc = new BroadcastChannel(PREFIX + code);
     bc.onmessage = ({ data }) => {
       if (!data || data.to !== 'host') return;
       const id = data.from;
       if (data.kind === 'hello') {
+        if (!pronto) return;   // la TV non ha ancora finito di aprire la stanza: il telefono riprova da solo
         conns.set(id, { send: m => bc.postMessage({ to: id, from: 'host', kind: 'msg', data: m }), lastSeen: Date.now(), close() {} });
         bc.postMessage({ to: id, from: 'host', kind: 'welcome' });
         onConnect && onConnect(id);
@@ -143,7 +146,12 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
         handle(id, data.data);
       } else if (data.kind === 'bye') drop(id);
     };
+  };
+  let pronto = false;
+  ascoltaLocale();
+  if (isLocal) {
     status('online');
+    setTimeout(() => { pronto = true; }, 0);
     return host;
   }
 
@@ -179,6 +187,7 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
     };
     open();
   });
+  setTimeout(() => { pronto = true; }, 0);
   return host;
 }
 

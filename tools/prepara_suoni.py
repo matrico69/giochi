@@ -31,9 +31,13 @@ def durata(path):
         return MAX
 
 
+MAX_MUSICA = 240.0   # le musiche (suoni/musica--<id>) restano lunghe: girano in loop
+
 def a_mp3(sorgente, dest, inizio=0.0, lung=None):
     """Taglia, toglie il silenzio iniziale, uniforma il volume e comprime in mp3."""
-    lung = min(MAX, lung or MAX)
+    musica = os.path.basename(dest).startswith('musica--')
+    massimo = MAX_MUSICA if musica else MAX
+    lung = min(massimo, lung or massimo)
     with tempfile.TemporaryDirectory() as t:
         tmp = os.path.join(t, 'p.wav')
         # 1) pezzo mono senza silenzio iniziale, al massimo 6 s
@@ -49,8 +53,10 @@ def a_mp3(sorgente, dest, inizio=0.0, lung=None):
         # 2) volume uniformato + dissolvenze + mp3
         fuori = max(0.0, d - 0.04)
         filtro2 = f'loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=0.01,afade=t=out:st={fuori:.3f}:d=0.04'
+        if musica:   # niente dissolvenze (si sentirebbe il "buco" del loop), un po' più di qualità
+            filtro2 = 'loudnorm=I=-18:TP=-1.5:LRA=11'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', filtro2, '-ac', '1', '-ar', '44100',
-                        '-codec:a', 'libmp3lame', '-b:a', '96k', dest], check=True)
+                        '-codec:a', 'libmp3lame', '-b:a', '128k' if musica else '96k', dest], check=True)
 
 
 def togli_altri(nome_base, tieni):

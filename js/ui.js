@@ -265,6 +265,9 @@ export function suonaOriginale(chiave, extra) {
   if (tipo === 'gioco') return ORIGINALI[nome]?.();
 }
 export const suonaChiave = chiave => suonaCustom(chiave);
+// per la musica di sottofondo (js/musica.js): stesso AudioContext e stesso "muto" della TV
+export const contestoAudio = () => { audio.unlock(); return actx; };
+export const audioMuto = () => muted;
 
 export const fileDaChiave = k => k.replace(/:/g, '--');
 export const chiaveDaFile = f => f.replace(/\.[a-z0-9]+$/i, '').replace(/--/g, ':');
