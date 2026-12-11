@@ -1,9 +1,9 @@
 // ============================================================
 //  creator.js — scelta dell'avatar (telefono e TV)
-//  Due modi: "Personaggi" (disegni PNG in /personaggi, con skin)
-//  e "Mostrino" (editor dei mostriciattoli SVG).
+//  Solo "Personaggi" (disegni in /personaggi, con skin). I mostriciattoli SVG sono stati tolti
+//  (dicembre 2026): l'editor resta solo come riserva se non ci fosse nessun personaggio.
 // ============================================================
-import { renderAvatar, renderBust, randomAvatar, OPZIONI, COLORI, PG, haPersonaggi } from './avatar.js';
+import { renderAvatar, renderBust, randomAvatar, OPZIONI, COLORI, PG, haPersonaggi, normalizzaAvatar } from './avatar.js';
 import { el, esc, sfx, vibrate } from './ui.js';
 
 const TABS = [
@@ -20,15 +20,14 @@ const TABS = [
  */
 export function mountCreator(root, opts = {}) {
   const conPg = haPersonaggi();
-  let av = opts.avatar && (opts.avatar.pg ? PG.personaggi[opts.avatar.pg] : true) ? { ...opts.avatar } : null;
-  if (!av) av = conPg ? primoPg() : randomAvatar();
-  let modo = av.pg ? 'pg' : 'mostro';
+  let av = opts.avatar && (opts.avatar.pg ? PG.personaggi[opts.avatar.pg] : !conPg) ? { ...opts.avatar } : null;
+  if (!av) av = conPg ? (opts.avatar ? normalizzaAvatar(opts.avatar) : primoPg()) : randomAvatar();
+  let modo = conPg ? 'pg' : 'mostro';
   let mostro = av.pg ? randomAvatar() : { ...av };
   let tab = 'specie';
 
   root.innerHTML = `
     <div class="creator">
-      ${conPg ? `<div class="cr-mode"><button data-m="pg">🧑 Personaggi</button><button data-m="mostro">👾 Mostrino</button></div>` : ''}
       <div class="cr-preview"><div class="cr-av"></div><button class="cr-dice btn round panna" title="A caso">🎲</button></div>
       <input class="cr-name" maxlength="12" placeholder="Il tuo nome" value="${esc(opts.name || '')}" autocomplete="off" autocapitalize="words" spellcheck="false">
       <div class="cr-body"></div>

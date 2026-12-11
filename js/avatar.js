@@ -26,7 +26,24 @@ export const OPZIONI = {
 
 const pick = o => { const k = Object.keys(o); return k[Math.floor(Math.random() * k.length)]; };
 
+// Mostriciattoli TOLTI dal gioco (dicembre 2026, richiesta di Marco): se ci sono i personaggi disegnati,
+// "a caso" = un personaggio a caso, e un vecchio avatar-mostrino si mostra come un personaggio (fisso, scelto dall'hash).
+const hashAv = x => [...JSON.stringify(x || {})].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+export function pgCasuale(seme) {
+  const pgs = Object.entries(PG.personaggi || {});
+  if (!pgs.length) return null;
+  const r = seme == null ? () => Math.random() : (() => { let h = hashAv(seme); return () => ((h = (h * 1103515245 + 12345) >>> 0) / 4294967296); })();
+  const [pg, v] = pgs[Math.floor(r() * pgs.length)];
+  const sk = Object.keys(v.skin || {});
+  return { pg, skin: sk[Math.floor(r() * sk.length)] || 'base' };
+}
+/** avatar sempre "personaggio" quando i personaggi esistono (i vecchi mostrini diventano un personaggio fisso) */
+export function normalizzaAvatar(av) {
+  if (av?.pg && PG.personaggi?.[av.pg]) return av;
+  return pgCasuale(av?.pg ? null : av) || av;
+}
 export function randomAvatar() {
+  const pg = pgCasuale(); if (pg) return pg;
   return {
     specie: pick(OPZIONI.specie),
     colore: pick(COLORI),
@@ -51,6 +68,7 @@ export const EMOTE = ['idle', 'esulta', 'balla', 'ride', 'saluta', 'triste', 'ar
 
 /** Restituisce una stringa SVG dell'avatar. opts: { size, animato, umore, emote } */
 export function renderAvatar(av = {}, opts = {}) {
+  if (!av?.pg && haPersonaggi()) av = normalizzaAvatar(av);
   if (av && av.pg) return renderPg(av, opts);
   const a = { specie: 'blob', colore: 'rosa', occhi: 'tondi', bocca: 'sorriso', accessorio: 'nessuno', ...av };
   const base = COLORI[a.colore] || a.colore || COLORI.rosa;
@@ -185,6 +203,7 @@ export function renderAvatar(av = {}, opts = {}) {
 
 /** Mezzo busto nel cerchio (zoom sulla faccia). opts: { size, bg, emote, umore, animato } */
 export function renderBust(av = {}, opts = {}) {
+  if (!av?.pg && haPersonaggi()) av = normalizzaAvatar(av);
   if (av && av.pg) return renderPgBust(av, opts);
   const base = COLORI[av.colore] || av.colore || COLORI.rosa;
   const id = 'bu' + (++uid);
@@ -211,7 +230,7 @@ try {
   if (r.ok) Object.assign(PG, await r.json());
   // la skin "base" sempre per prima (scelta avatar, skin di partenza…)
   for (const p of Object.values(PG.personaggi || {})) if (p.skin?.base) p.skin = { base: p.skin.base, ...p.skin };
-} catch (e) { /* nessun personaggio: si usano solo i mostrini */ }
+} catch (e) { /* nessun personaggio: resta solo il disegno di riserva */ }
 
 export const haPersonaggi = () => Object.keys(PG.personaggi || {}).length > 0;
 export function pgSkin(av) {

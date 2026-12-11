@@ -5,7 +5,7 @@
 //  partono appena scadono i 2 secondi (tiene solo l'ultima).
 //  Il game master può silenziarle tutte (🔇 Emote).
 // ============================================================
-import { pgSkin, PG } from './avatar.js';
+import { pgSkin, PG, normalizzaAvatar } from './avatar.js';
 
 export const EMOTE = [
   { id: 'ride', emoji: '😂', label: 'Ahah' },
@@ -92,6 +92,7 @@ const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>>
 
 /** L'emote speciale di un avatar: quella scelta per la skin, altrimenti una fissa "a sorte". */
 export function specialeDi(av = {}) {
+  av = normalizzaAvatar(av) || av;
   let sp = null, chiave;
   if (av.pg) { const s = pgSkin(av); chiave = `${av.pg}__${av.skin}`; sp = s?.speciale; }
   else chiave = 'mostro-' + (av.specie || 'blob');

@@ -4,7 +4,7 @@
 //  e fa partire i giochi che stanno in /giochi
 // ============================================================
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
-import { renderAvatar, renderBust, COLORI, lighter, PG } from './avatar.js';
+import { renderAvatar, renderBust, COLORI, lighter, PG, normalizzaAvatar } from './avatar.js';
 import { avviaTrailer } from './trailer.js';
 import { musica, suonaInGioco } from './musica.js';
 import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom } from './ui.js';
@@ -107,7 +107,7 @@ function onMessage(peerId, msg) {
     case 'profile': {
       const p = who && S.players.get(who.pid);
       if (!p) return;
-      p.name = clean(msg.name) || p.name; p.avatar = msg.avatar || p.avatar;
+      p.name = clean(msg.name) || p.name; p.avatar = normalizzaAvatar(msg.avatar || p.avatar);
       renderPlayers(); renderScorebar(); save(); gmSync(); sendYou(p);
       return;
     }
@@ -183,12 +183,12 @@ function playerHello(peerId, msg) {
   if (isNew && !msg.lab) { const prot = nomeProtetto(msg.pid, clean(msg.name)); if (prot) return net.send(peerId, { t: 'nome-preso', ...prot }); }
   if (isNew) {
     if (S.players.size >= MAX_GIOCATORI) return net.send(peerId, { t: 'full' });
-    p = { id: msg.pid, name: clean(msg.name) || 'Giocatore', avatar: msg.avatar, score: 0, local: false };
+    p = { id: msg.pid, name: clean(msg.name) || 'Giocatore', avatar: normalizzaAvatar(msg.avatar), score: 0, local: false };
     S.players.set(p.id, p);
   } else {
     // stesso telefono che si ricollega: chiudi il vecchio collegamento
     if (p.peer && p.peer !== peerId) S.peers.delete(p.peer);
-    p.name = clean(msg.name) || p.name; p.avatar = msg.avatar || p.avatar;
+    p.name = clean(msg.name) || p.name; p.avatar = normalizzaAvatar(msg.avatar || p.avatar);
   }
   p.lab = !!msg.lab;   // 🧪 telefono del laboratorio: non finisce nell'albo
   const wasOff = !p.connected;

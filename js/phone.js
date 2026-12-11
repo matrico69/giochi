@@ -2,7 +2,7 @@
 //  phone.js — il telefono del giocatore (controller)
 // ============================================================
 import { joinRoom, randomId, isLocal } from './net.js';
-import { renderAvatar, renderBust, PG, randomAvatar } from './avatar.js';
+import { renderAvatar, renderBust, PG, randomAvatar, normalizzaAvatar, haPersonaggi } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
@@ -20,8 +20,8 @@ let pid = store.getItem('caciara-pid');
 if (!pid) { pid = 'P' + randomId(); store.setItem('caciara-pid', pid); }
 let profile = null;
 try { profile = JSON.parse(store.getItem('caciara-profilo')); } catch (e) {}
-// personaggio che non esiste più (rimosso): si passa a un mostrino a caso
-if (profile?.avatar?.pg && !PG.personaggi?.[profile.avatar.pg]) { profile.avatar = randomAvatar(); store.setItem('caciara-profilo', JSON.stringify(profile)); }
+// personaggio che non esiste più, o vecchio mostrino (i mostriciattoli sono stati tolti): diventa un personaggio
+if (profile?.avatar && haPersonaggi() && !(profile.avatar.pg && PG.personaggi?.[profile.avatar.pg])) { profile.avatar = normalizzaAvatar(profile.avatar); store.setItem('caciara-profilo', JSON.stringify(profile)); }
 // laboratorio: il telefono finto entra da solo con un nome e un personaggio a caso (il nome del lab vince sempre)
 if (postoLab && profile && params.get('nome') && profile.name !== params.get('nome').slice(0, 14)) { profile.name = params.get('nome').slice(0, 14); store.setItem('caciara-profilo', JSON.stringify(profile)); }
 if (postoLab && !profile && params.get('nome')) {

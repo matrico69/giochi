@@ -85,7 +85,7 @@ export default {
     let FOTO = (await DB.tutte().catch(() => [])).map(x => ({ k: x.id, tipo: 'url', src: x.dati, mini: x.mini, nome: x.nome && x.nome !== 'Foto' ? x.nome : '', da: x.da }));
     const etichetta = x => x?.nome || (x?.tipo === 'url' ? 'una foto' : '—');
 
-    const fonti = { ...Object.fromEntries(Object.keys(EMO).map(c => [c, true])), mostrini: true, personaggi: true, foto: true };
+    const fonti = { ...Object.fromEntries(Object.keys(EMO).map(c => [c, true])), personaggi: true, foto: true };   // mostriciattoli tolti (dicembre 2026)
     const conTel = p => p && !p.local && p.connected !== false;
     const P = id => ctx.player(id);
 
@@ -104,19 +104,19 @@ export default {
         out.push({ k: `pg:${id}:${sk}`, tipo: 'pg', src: new URL('../../' + s.img, import.meta.url).href, nome: sk === 'base' ? p.nome : `${p.nome} ${s.nome}` });
       return out;
     }
-    const nuovoMostro = () => { const av = randomAvatar(); return { k: 'm:' + Math.random().toString(36).slice(2, 8), tipo: 'mostro', av, nome: nomeMostro(av) }; };
     function pool() {
       const out = [];
       for (const [c, l] of Object.entries(EMO)) if (fonti[c]) out.push(...l.map((x, i) => ({ k: `e:${c}:${i}`, tipo: 'emoji', e: x.e, nome: x.nome })));
       if (fonti.personaggi) out.push(...personaggi());
       if (fonti.foto) out.push(...FOTO);
-      if (fonti.mostrini) for (let i = 0; i < 12; i++) out.push(nuovoMostro());
       return out;
     }
     const occupate = () => new Set([...ass.values()].map(x => x.k));
     function aCaso(escludi = occupate()) {
       const l = pool().filter(x => !escludi.has(x.k));
-      return l.length ? caso(l) : nuovoMostro();
+      if (l.length) return caso(l);
+      const tutte = Object.entries(EMO).flatMap(([c, x]) => x.map((y, i) => ({ k: `e:${c}:${i}`, tipo: 'emoji', e: y.e, nome: y.nome })));
+      return caso(tutte.filter(x => !escludi.has(x.k)).length ? tutte.filter(x => !escludi.has(x.k)) : tutte);
     }
 
     // ---------- foto ----------
@@ -147,7 +147,6 @@ export default {
         <p class="ich-sub">Metti il telefono sulla fronte: gli altri vedono chi sei, tu no.<br>Fai domande sì/no e scoprilo!</p>
         <div class="ich-box"><h3>Immagini da usare</h3><div class="ich-seg">
           ${Object.entries(EMO).map(([c, l]) => chip(c, `${l[0].e} ${c} (${l.length})`)).join('')}
-          ${chip('mostrini', '👾 Mostriciattoli')}
           ${nPg ? chip('personaggi', `🧑‍🤝‍🧑 I nostri personaggi (${nPg})`) : ''}
           ${chip('foto', `📷 Foto caricate (${FOTO.length})`)}
         </div>
@@ -168,7 +167,6 @@ export default {
         { id: 'via', label: 'Distribuisci le immagini', icon: '▶️', style: 'lilla' },
         { id: 'foto', label: 'Aggiungi foto', icon: '📷', style: 'cielo', foto: true },
         ...Object.keys(EMO).map(c => ({ id: 'f:' + c, label: c, icon: fonti[c] ? '✅' : '⬜', style: 'panna' })),
-        { id: 'f:mostrini', label: 'Mostriciattoli', icon: fonti.mostrini ? '✅' : '⬜', style: 'panna' },
         ...(nPg ? [{ id: 'f:personaggi', label: 'I nostri personaggi', icon: fonti.personaggi ? '✅' : '⬜', style: 'panna' }] : []),
         { id: 'f:foto', label: `Foto caricate (${FOTO.length})`, icon: fonti.foto ? '✅' : '⬜', style: 'panna' },
         ...(FOTO.length ? [{ id: 'svuota', label: 'Cancella le foto caricate', icon: '🗑️', style: 'corallo' }] : []),
