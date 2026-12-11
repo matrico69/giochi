@@ -404,14 +404,15 @@
 .pd-av { position: relative; display: inline-block; }
 .pd-av .cap { top: -40px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 72px; }
 .step .mo { font-family: var(--font-title); font-size: 22px; color: var(--giallo); margin: -6px 0 10px; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
-.pl[class*="cornice-"] .bub { border-radius: 50%; padding: 4px; }
-.cornice-oro .bub, .sb.cornice-oro { box-shadow: 0 0 0 4px #FFD25C, 0 0 18px 4px rgba(255,210,92,.55); }
-.cornice-fuoco .bub, .sb.cornice-fuoco { box-shadow: 0 0 0 4px #FF6B3D, 0 0 22px 6px rgba(255,107,61,.6); animation: cor-fuoco 1.2s ease-in-out infinite; }
-.cornice-ghiaccio .bub, .sb.cornice-ghiaccio { box-shadow: 0 0 0 4px #8FE3FF, 0 0 18px 4px rgba(143,227,255,.6); }
-.cornice-arcobaleno .bub, .sb.cornice-arcobaleno { box-shadow: 0 0 0 4px transparent; background: conic-gradient(#ff5e5e, #ffd25c, #5ed6a8, #4fa8ff, #b98bff, #ff5e5e) border-box; animation: cor-arco 3s linear infinite; }
-.sb.cornice-arcobaleno { background: linear-gradient(rgba(36,22,69,.85), rgba(36,22,69,.85)) padding-box, conic-gradient(#ff5e5e, #ffd25c, #5ed6a8, #4fa8ff, #b98bff, #ff5e5e) border-box; border: 3px solid transparent; animation: none; }
-@keyframes cor-fuoco { 50% { box-shadow: 0 0 0 4px #FFB13D, 0 0 30px 10px rgba(255,140,61,.7); } }
-@keyframes cor-arco { to { filter: hue-rotate(360deg); } }
+.pl .bub, .sb .av { position: relative; }
+/* cornice = anello DIETRO l'avatar, un po' più grande (prima era storto: il riquadro e l'avatar non coincidevano) */
+[class*="cornice-"] > .bub::before, .sb[class*="cornice-"] .av::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -1; }
+.cornice-oro > .bub::before, .sb.cornice-oro .av::before { background: radial-gradient(circle closest-side, transparent calc(100% - 6px), #FFD25C calc(100% - 5px)); box-shadow: 0 0 18px 4px rgba(255,210,92,.6); }
+.cornice-ghiaccio > .bub::before, .sb.cornice-ghiaccio .av::before { background: radial-gradient(circle closest-side, transparent calc(100% - 6px), #8FE3FF calc(100% - 5px)); box-shadow: 0 0 18px 4px rgba(143,227,255,.6); }
+.cornice-fuoco > .bub::before, .sb.cornice-fuoco .av::before { background: radial-gradient(circle closest-side, transparent calc(100% - 6px), #FF6B3D calc(100% - 5px)); box-shadow: 0 0 22px 6px rgba(255,107,61,.6); animation: cor-fuoco 1.2s ease-in-out infinite; }
+.cornice-arcobaleno > .bub::before, .sb.cornice-arcobaleno .av::before { background: conic-gradient(#ff5e5e, #ffd25c, #5ed6a8, #4fa8ff, #b98bff, #ff5e5e); -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); animation: cor-gira 3s linear infinite; }
+@keyframes cor-fuoco { 50% { box-shadow: 0 0 30px 10px rgba(255,140,61,.75); } }
+@keyframes cor-gira { to { transform: rotate(360deg); } }
 
 /* ============================================================
    🎰 slot machine dei giochi

@@ -541,7 +541,8 @@ export default {
       await conTempo(MINIGIOCHI.corsa.durata, () => {
         for (const [id, v] of mgDati) {
           const el = ctx.stage.querySelector(`.pt-corsia[data-id="${id}"] .pt-corridore`); if (!el) continue;
-          const r = Math.min(1, v / 100); el.style.left = `calc(${r * 100}% * .86)`;
+          // a 100% il corridore finisce SOPRA la bandierina (prima si fermava prima)
+          const r = Math.min(1, v / 100); el.style.left = `calc(80px + (100% - 80px - 64px) * ${r})`; el.classList.toggle('arrivato', r >= 1);
           if (r >= 1 && !arrivo.has(id)) { arrivo.set(id, orologio() - t0); sfx.correct(); }
         }
       });
@@ -1291,7 +1292,12 @@ export default {
       pulizia.push(() => clearInterval(iv));
     } else if (view === 'mg-porte') {
       root.innerHTML = `<div class="ptp ptp-porte"><p class="ptp-t">🚪 Giro ${d.giro}: scegli una porta</p><div class="ptp-tre">${[1, 2, 3].map(k => `<button data-k="${k}"><span>🚪</span><b>${k}</b></button>`).join('')}</div><p>Dietro una c'è il 🐊…</p></div>`;
-      root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'porta', d: Number(b.dataset.k) }); });
+      root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+        const k = Number(b.dataset.k);
+        api.vibrate(30); api.send({ a: 'porta', d: k });
+        // scelta fatta: niente più porte "bloccate" a metà, solo la porta scelta e l'attesa
+        root.innerHTML = `<div class="ptp ptp-porte scelta"><p class="ptp-t">🚪 Giro ${d.giro}</p><div class="ptp-tre una"><button disabled class="sel"><span>🚪</span><b>${k}</b></button></div><h1>Porta ${k}</h1><p>Guarda la TV… 🤞</p></div>`;
+      });
     } else if (view === 'mg-numero') {
       root.innerHTML = `<div class="ptp ptp-numero"><p class="ptp-t">🎰 Giro ${d.giro}/3</p><h1>Il numero più alto<br>che nessun altro sceglie!</h1><div class="ptp-dieci">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
       root.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-n]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'num', n: Number(b.dataset.n) }); });

@@ -90,7 +90,10 @@
     .qr-box svg { width: 100%; height: 100%; display: block; }
     .qr-cod { font-size: 20px; margin: 0; } .qr-cod b { letter-spacing: .15em; }
     .qr-url { font-size: 12px; opacity: .6; word-break: break-all; margin: 0; }
-  </style>
+    .mon-card { min-width: 560px; }
+  .mon-r { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .mon-r b { flex: 1; text-align: left; font-size: 18px; } .mon-n { min-width: 80px; font-weight: 900; }
+</style>
 </head>
 <body>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -106,6 +109,7 @@
       <button class="chip" id="b-qr" title="QR grande per entrare col tuo telefono vero">📲 Entra col telefono</button>
       <button class="chip" id="t-online" title="Acceso: puoi entrare anche col tuo telefono vero inquadrando il QR della TV (serve internet). Spento: tutto solo in questo browser.">📱 Anche telefono vero</button>
       <button class="chip" id="b-ricomincia">🔄 Ricomincia</button>
+      <button class="chip" id="b-monete" title="Regala monete ai giocatori (per provare il negozio)">🪙 Monete</button>
       <span class="sp"></span>
       <button class="chip" id="b-elenco">📋 Segnalazioni</button>
       <button class="chip bug" id="b-segnala">🐞 Segnala <i id="n-err"></i></button>
@@ -313,6 +317,25 @@ $$('[data-n]').forEach(b => b.onclick = () => {
 $('#t-tu').onclick = () => { imp.tu = !imp.tu; salvaImp(); disegnaBarra(); avvia(true); };
 $('#t-gm').onclick = () => { imp.gm = !imp.gm; salvaImp(); disegnaBarra(); if (imp.gm) mettiGM(); else { togliGM(); mettiGM(); } toast(imp.gm ? '🎛️ Game master collegato' : '🎛️ Game master tolto: ora c\'è il 👑 capo lobby'); };
 $('#b-qr').onclick = mostraQR;
+// 🪙 regala monete a chi vuoi (scritto nell'albo della TV, come se le avesse vinte)
+function finestraMonete() {
+  document.querySelector('.qr-lab')?.remove();
+  const tvw = $('#f-tv')?.contentWindow;
+  const lista = tvw?.caciara?.monete?.() || [];
+  const d = document.createElement('div'); d.className = 'qr-lab';
+  d.innerHTML = `<div class="qr-card mon-card"><h2>🪙 Regala monete</h2>${lista.length ? lista.map(g => `<div class="mon-r" data-id="${esc(g.id)}"><b>${esc(g.nome)}</b><span class="mon-n">${g.monete} 🪙</span>
+      ${[-50, 10, 50, 100, 500].map(n => `<button class="btn ${n < 0 ? 'corallo' : 'panna'} sm" data-n="${n}">${n > 0 ? '+' : ''}${n}</button>`).join('')}</div>`).join('') : '<p>Nessun giocatore nella TV.</p>'}
+    <button class="btn panna" id="qr-x">Chiudi</button></div>`;
+  document.body.appendChild(d);
+  d.onclick = e => {
+    if (e.target === d || e.target.id === 'qr-x') return d.remove();
+    const b = e.target.closest('[data-n]'); if (!b) return;
+    const r = b.closest('.mon-r');
+    const tot = tvw?.caciara?.regalaMonete?.(r.dataset.id, Number(b.dataset.n));
+    if (tot != null) r.querySelector('.mon-n').textContent = tot + ' 🪙';
+  };
+}
+$('#b-monete').onclick = finestraMonete;
 $('#t-online').onclick = () => { imp.online = !imp.online; salvaImp(); disegnaBarra(); avvia(true); };
 $('#b-ricomincia').onclick = () => avvia(true);
 disegnaBarra();

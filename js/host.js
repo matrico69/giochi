@@ -11,7 +11,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, compra, portafoglio } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, compra, portafoglio, scheda, salvaAlbo } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
@@ -1426,3 +1426,11 @@ startNet();
 
 // per i test dalla console
 window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, action, next, slotGiochi, mostraAlbo, wrapped };
+// 🧪 laboratorio: regala (o toglie) monete a un giocatore
+window.caciara.regalaMonete = (pid, n) => {
+  const p = S.players.get(pid); if (!p) return null;
+  const g = scheda(p); g.monete = Math.max(0, (g.monete || 0) + (Number(n) || 0)); salvaAlbo();
+  mandaPortafoglio(p); toast(`🪙 ${n > 0 ? '+' : ''}${n} a ${p.name}`);
+  return g.monete;
+};
+window.caciara.monete = () => playersList().map(p => ({ id: p.id, nome: p.name, monete: portafoglio(p.id).monete }));

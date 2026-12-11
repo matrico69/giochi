@@ -156,6 +156,9 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
   box-shadow: 0 4px 0 #EADBC6, 0 12px 28px rgba(42,24,64,.2); display: flex; flex-direction: column; align-items: center;
   transform-origin: top center; animation: pillola .3s cubic-bezier(.2,1.4,.4,1) both; overflow: hidden; }
 @keyframes pillola { from { opacity: 0; transform: translateY(-10px) scaleY(.6); } to { opacity: 1; transform: none; } }
+/* chiusura = l'apertura al contrario */
+#capo-pillola.chiude { animation: pillola-via .22s cubic-bezier(.5,0,.75,0) both; pointer-events: none; }
+@keyframes pillola-via { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-10px) scaleY(.6); } }
 #capo-pillola button { width: 46px; height: 46px; flex: none; border: 0; border-radius: 50%; background: transparent; font-size: 24px; line-height: 1.3;
   display: grid; place-items: center; transition: height .28s, opacity .2s, background .2s, margin .28s; }
 #capo-pillola button:active { background: #F4EADB; }

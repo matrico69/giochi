@@ -381,6 +381,10 @@ function disegnaCapo() {
   if (box) {
     // senza capo (o capo scollegato) chiunque può far partire il voto; altrimenti solo il capo, dalla 👑 in alto
     const libero = !capo?.nome || capo.online === false;
+    // si ridisegna solo se cambia davvero qualcosa (il volume della musica del capo arriva a raffica e faceva lampeggiare la card)
+    const firma = JSON.stringify([capo?.attivo, sonoCapo(), capo?.nome, libero, capo?.voto, capo?.avatar]);
+    if (box.dataset.firma === firma) { if (!$('#capo-tray').classList.contains('hidden')) pannelloCapo(); return; }
+    box.dataset.firma = firma;
     if (!capo?.attivo) box.innerHTML = '';
     else if (sonoCapo()) box.innerHTML = `<div class="capo-io"><b>👑 Sei il capo lobby!</b><small>Scegli il gioco e mandalo avanti da qui</small></div>
       <button class="btn big giallo capo-apri" id="b-capo-apri">🎮 Comandi da capo</button>`;
@@ -437,7 +441,12 @@ function rifaiVoto() {
 // pillola sotto la ⚙️ (solo icone): comandi da capo, pausa, audio emote, musica (slider), nuova votazione.
 // La ⚙️ apre e richiude; 🎵 trasforma la pillola nello slider del volume, ritoccato torna alle icone.
 // la pillola si chiude SOLO ritoccando l'ingranaggio (Marco): toccare fuori o una voce non la chiude
-function chiudiPillola() { $('#capo-pillola')?.remove(); }
+function chiudiPillola(subito = false) {
+  const t = $('#capo-pillola'); if (!t) return;
+  if (subito || t.classList.contains('chiude')) { t.remove(); return; }
+  t.classList.add('chiude');          // chiusura animata (l'apertura al contrario), poi via
+  setTimeout(() => t.isConnected && t.classList.contains('chiude') && t.remove(), 240);
+}
 // ridisegna le icone (pausa/audio cambiano) senza chiuderla e senza uscire dallo slider
 function vociPillola() {
   const st = capo?.stato || {};
@@ -451,7 +460,7 @@ function vociPillola() {
 }
 // aggiorna le icone SENZA ridisegnare la pillola (prima "lampeggiava" toccando la campanella)
 function aggiornaPillola() {
-  const t = $('#capo-pillola'); if (!t) return;
+  const t = $('#capo-pillola:not(.chiude)'); if (!t) return;
   const voci = vociPillola();
   const ora = [...t.querySelectorAll('[data-m]')];
   if (ora.map(b => b.dataset.m).join() !== voci.map(v => v[0]).join()) {
@@ -467,6 +476,7 @@ function apriPillola() {
   const st = capo?.stato || {};
   const voci = vociPillola();
   const vol = Math.round((st.musicaVol ?? .35) * 100);
+  $('#capo-pillola')?.remove();
   const t = el(`<div id="capo-pillola">${voci.map(([k, e, l]) => `<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`).join('')}
     <div class="cp-slider"><div class="cp-bin"><input type="range" min="0" max="100" step="1" value="${vol}" aria-label="Volume musica"></div><small>${vol}%</small></div></div>`);
   document.body.appendChild(t);
@@ -488,7 +498,7 @@ function apriPillola() {
 }
 $('#b-capo').onclick = e => {
   e.stopPropagation(); sfx.pop();
-  if ($('#capo-pillola')) chiudiPillola(); else apriPillola();
+  if ($('#capo-pillola:not(.chiude)')) chiudiPillola(); else apriPillola();
 };
 // finestrella di conferma
 function conferma({ e = '❓', titolo, testo = '', si = 'Sì', no = 'Annulla' }) {
