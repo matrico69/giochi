@@ -47,7 +47,7 @@ export default {
   nome: 'Che Meme?',
   icona: '🖼️',
   colore: '#FFA45C',
-  descrizione: "Un'immagine, 7 didascalie in mano: vince la più divertente. Anche con le vostre foto!",
+  descrizione: "Un'immagine sulla TV: scrivete la didascalia più divertente (o pescate dalle carte). Anche con le vostre foto!",
   collegamento: true,
   minGiocatori: 3,
   timerProprio: false,
@@ -72,6 +72,7 @@ export default {
     let modo = 'giudice';             // giudice | voto
     let fonti = { scene: true, github: true, caricate: true };
     let obiettivo = 5;                // punti per vincere (0 = senza fine)
+    let frasi = 'scrivi';             // scrivi (le scrivete voi, di base) | carte (quelle pronte) | misto
 
     // partita
     let fase = 'impostazioni';
@@ -128,11 +129,15 @@ export default {
       const custom = [...GITHUB, ...CARICATE];
       ctx.stage.innerHTML = `<div class="mm"><div class="mm-setup">
         <h1 class="mm-title">🖼️ Che Meme?</h1>
-        <p class="mm-sub">Un'immagine, 7 didascalie in mano: vince la più divertente</p>
+        <p class="mm-sub">Un'immagine sulla TV: scrivete (o scegliete) la didascalia, vince la più divertente</p>
         <div class="mm-row">
           <div class="mm-box"><h3>Chi sceglie</h3><div class="mm-seg">
             <button class="${modo === 'giudice' ? 'on' : ''}" data-m="giudice">👨‍⚖️ Un giudice a turno</button>
             <button class="${modo === 'voto' ? 'on' : ''}" data-m="voto">🗳️ Votano tutti</button></div></div>
+          <div class="mm-box"><h3>Didascalie</h3><div class="mm-seg">
+            <button class="${frasi === 'scrivi' ? 'on' : ''}" data-d="scrivi">✍️ Le scrivete voi</button>
+            <button class="${frasi === 'misto' ? 'on' : ''}" data-d="misto">🃏✍️ Carte o scritte</button>
+            <button class="${frasi === 'carte' ? 'on' : ''}" data-d="carte">🃏 Solo carte</button></div></div>
           <div class="mm-box"><h3>Si vince a</h3><div class="mm-seg">${[3, 5, 7, 0].map(k => `<button class="${obiettivo === k ? 'on' : ''}" data-o="${k}">${k || '∞'}</button>`).join('')}</div></div>
         </div>
         <div class="mm-box mm-fonti"><h3>Immagini</h3><div class="mm-seg">
@@ -149,6 +154,7 @@ export default {
       const S = ctx.stage;
       S.querySelectorAll('[data-m]').forEach(b => b.onclick = () => azione('m:' + b.dataset.m));
       S.querySelectorAll('[data-o]').forEach(b => b.onclick = () => azione('o:' + b.dataset.o));
+      S.querySelectorAll('[data-d]').forEach(b => b.onclick = () => azione('d:' + b.dataset.d));
       S.querySelectorAll('[data-f]').forEach(b => b.onclick = () => azione('f:' + b.dataset.f));
       S.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { await DB.togli(b.dataset.x); CARICATE = CARICATE.filter(x => x.id !== b.dataset.x); schermataImpostazioni(); });
       S.querySelector('[data-a="foto"]').onclick = scegliFile;
@@ -158,6 +164,7 @@ export default {
         { id: 'via', label: 'Si gioca!', icon: '▶️', style: 'lilla' },
         { id: 'foto', label: 'Aggiungi foto', icon: '📷', style: 'cielo', foto: true },
         { id: 'm:' + (modo === 'giudice' ? 'voto' : 'giudice'), label: modo === 'giudice' ? 'Chi sceglie: un giudice a turno' : 'Chi sceglie: votano tutti', icon: modo === 'giudice' ? '👨‍⚖️' : '🗳️', style: 'panna' },
+        { id: 'd:' + ({ scrivi: 'misto', misto: 'carte', carte: 'scrivi' }[frasi]), label: `Didascalie: ${{ scrivi: 'le scrivete voi', misto: 'carte o scritte', carte: 'solo carte' }[frasi]}`, icon: frasi === 'carte' ? '🃏' : '✍️', style: 'panna' },
         { id: 'o:' + ({ 3: 5, 5: 7, 7: 0, 0: 3 }[obiettivo]), label: `Si vince a: ${obiettivo || '∞'} punti`, icon: '🏁', style: 'panna' },
         { id: 'f:scene', label: `Scene emoji (${SCENE.length})`, icon: fonti.scene ? '✅' : '⬜', style: 'panna' },
         { id: 'f:github', label: `Da GitHub (${GITHUB.length})`, icon: fonti.github ? '✅' : '⬜', style: 'panna' },
@@ -207,11 +214,13 @@ export default {
       const mini = { ...img, src: img.mini || img.src };
       for (const p of giocanti) {
         if (giudice?.id === p.id) ctx.sendTo(p.id, 'giudice', { img: mini, n: 0, tot: giocanti.length - 1 });
-        else ctx.sendTo(p.id, 'mano', { img: mini, carte: mani.get(p.id), giudice: giudice?.name || null, round });
+        else ctx.sendTo(p.id, 'mano', datiMano(p));
       }
       for (const p of ctx.players()) if (!giocanti.includes(p) && !p.local) ctx.phoneWait(p.id, { title: 'Guarda la TV 📺', text: 'Entri dal prossimo round', emoji: '🖼️' });
       aggiornaGM();
     }
+    // cosa mandare al telefono di chi deve rispondere
+    const datiMano = p => ({ img: { ...img, src: img.mini || img.src }, carte: frasi === 'scrivi' ? [] : (mani.get(p.id) || []), giudice: giudice?.name || null, round, scrivi: frasi !== 'carte' });
     const giocatoriRisposta = () => giocanti.filter(p => p.id !== giudice?.id);
 
     function disegnaRisposte() {
@@ -221,7 +230,7 @@ export default {
         <div class="mm-lato">
           <div class="mm-tag">Round ${round}${obiettivo ? ` · si vince a ${obiettivo}` : ''}</div>
           ${giudice ? `<div class="mm-giudice">${renderBust(giudice.avatar, { size: 90 })}<div><small>giudice</small><b>${esc(giudice.name)}</b></div></div>` : '<div class="mm-giudice voto"><span>🗳️</span><div><small>alla fine</small><b>votano tutti</b></div></div>'}
-          <h2>Scegliete la didascalia! 📱</h2>
+          <h2>${frasi === 'carte' ? 'Scegliete la didascalia! 📱' : 'Scrivete la didascalia! ✍️📱'}</h2>
           <div class="mm-chi">${chi.map(p => `<div class="mm-p ${inviate.has(p.id) ? 'ok' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: 62 })}<span>${esc(p.name)}</span><i>✅</i></div>`).join('')}</div>
         </div>
       </div>`;
@@ -229,11 +238,15 @@ export default {
 
     function invia(p, t) {
       if (fase !== 'risposte' || giudice?.id === p.id || inviate.has(p.id)) return;
-      const m = mani.get(p.id); const i = m?.indexOf(t);
-      if (!m || i < 0) return;
-      m.splice(i, 1); scarti.push(t);
+      if (typeof t !== 'string') return;
+      const m = mani.get(p.id); const i = frasi === 'scrivi' ? -1 : (m?.indexOf(t) ?? -1);
+      if (i >= 0) { m.splice(i, 1); scarti.push(t); riempi(p.id); }
+      else {   // didascalia scritta da lui
+        if (frasi === 'carte') return;
+        t = t.replace(/\s+/g, ' ').trim().slice(0, 100);
+        if (!t) return;
+      }
       inviate.set(p.id, t);
-      riempi(p.id);
       sfx.pop();
       ctx.stage.querySelector(`.mm-p[data-id="${p.id}"]`)?.classList.add('ok');
       ctx.sendTo(p.id, 'inviata', { t });
@@ -364,6 +377,7 @@ export default {
     function azione(id) {
       if (fase === 'impostazioni') {
         if (id.startsWith('m:')) { modo = id.slice(2); sfx.click(); return schermataImpostazioni(); }
+        if (id.startsWith('d:') && ['scrivi', 'misto', 'carte'].includes(id.slice(2))) { frasi = id.slice(2); sfx.click(); return schermataImpostazioni(); }
         if (id.startsWith('o:')) { obiettivo = Number(id.slice(2)) || 0; sfx.click(); return schermataImpostazioni(); }
         if (id.startsWith('f:')) { const f = id.slice(2); fonti[f] = !fonti[f]; sfx.click(); return schermataImpostazioni(); }
         if (id === 'svuota') { if (confirm('Cancellare tutte le foto caricate su questo Mac?')) DB.svuota().then(() => { CARICATE = []; schermataImpostazioni(); }); return; }
@@ -373,7 +387,7 @@ export default {
       switch (id) {
         case 'via': if (fase === 'impostazioni') inizia(); break;
         case 'rivela': rivela(); break;
-        case 'cambia': if (fase === 'risposte') { if (!mazzoImg.length) mazzoImg = shuffle(tutteImg()); img = mazzoImg.pop(); disegnaRisposte(); for (const p of giocanti) { if (giudice?.id === p.id) ctx.sendTo(p.id, 'giudice', { img: { ...img, src: img.mini || img.src }, n: inviate.size, tot: giocatoriRisposta().length }); else if (!inviate.has(p.id)) ctx.sendTo(p.id, 'mano', { img: { ...img, src: img.mini || img.src }, carte: mani.get(p.id), giudice: giudice?.name || null, round }); } } break;
+        case 'cambia': if (fase === 'risposte') { if (!mazzoImg.length) mazzoImg = shuffle(tutteImg()); img = mazzoImg.pop(); disegnaRisposte(); for (const p of giocanti) { if (giudice?.id === p.id) ctx.sendTo(p.id, 'giudice', { img: { ...img, src: img.mini || img.src }, n: inviate.size, tot: giocatoriRisposta().length }); else if (!inviate.has(p.id)) ctx.sendTo(p.id, 'mano', datiMano(p)); } } break;
         case 'chiudi': chiudiVoto(); break;
         case 'continua': obiettivo = 0; nuovoRound(); break;
         case 'impostazioni': if (fase === 'vincitore') schermataImpostazioni(); break;
@@ -404,7 +418,7 @@ export default {
       onPlayerJoin(p) {
         if (fase === 'impostazioni') schermataImpostazioni();
         else if (fase === 'risposte' && giocanti.some(x => x.id === p.id) && !inviate.has(p.id) && giudice?.id !== p.id)
-          ctx.sendTo(p.id, 'mano', { img: { ...img, src: img.mini || img.src }, carte: mani.get(p.id), giudice: giudice?.name || null, round });
+          ctx.sendTo(p.id, 'mano', datiMano(p));
       },
       destroy() { clearTimeout(tOut); removeEventListener('dragover', onDrag); removeEventListener('drop', onDrop); },
     };
@@ -438,19 +452,27 @@ export default {
       };
     } else if (view === 'mano') {
       let scelta = null;
+      const carte = d.carte || [];
       root.innerHTML = `<div class="mmp">
         ${quadretto}
-        <p class="mmp-st">${d.giudice ? `👨‍⚖️ Giudice: <b>${esc(d.giudice)}</b> · ` : ''}scegli la didascalia migliore</p>
-        <div class="mmp-carte">${d.carte.map((t, i) => `<button class="mmp-c" data-i="${i}">${esc(t)}</button>`).join('')}</div>
-        <button class="btn big menta mmp-invia" disabled>Scegli una carta</button>
+        <p class="mmp-st">${d.giudice ? `👨‍⚖️ Giudice: <b>${esc(d.giudice)}</b> · ` : ''}${d.scrivi ? (carte.length ? 'scrivi la tua o scegli una carta' : 'scrivi la didascalia più divertente') : 'scegli la didascalia migliore'}</p>
+        ${d.scrivi ? `<div class="mmp-scrivi"><textarea maxlength="100" rows="3" placeholder="Quando…"></textarea><small><span class="mmp-n">0</span>/100</small></div>` : ''}
+        ${carte.length ? `${d.scrivi ? '<p class="mmp-o">oppure una carta</p>' : ''}<div class="mmp-carte">${carte.map((t, i) => `<button class="mmp-c" data-i="${i}">${esc(t)}</button>`).join('')}</div>` : '<div class="mmp-spazio"></div>'}
+        <button class="btn big menta mmp-invia" disabled>${d.scrivi ? 'Scrivi qualcosa' : 'Scegli una carta'}</button>
       </div>`;
-      const btn = root.querySelector('.mmp-invia');
+      const btn = root.querySelector('.mmp-invia'), ta = root.querySelector('.mmp-scrivi textarea');
+      const pronto = (t, testo) => { scelta = t; btn.disabled = !t; btn.textContent = t ? testo : (d.scrivi ? 'Scrivi qualcosa' : 'Scegli una carta'); };
+      if (ta) ta.oninput = () => {
+        root.querySelector('.mmp-n').textContent = ta.value.length;
+        root.querySelectorAll('.mmp-c').forEach(x => x.classList.remove('sel'));
+        pronto(ta.value.trim() || null, '📤 Manda la mia');
+      };
       root.querySelectorAll('.mmp-c').forEach(b => b.onclick = () => {
-        scelta = d.carte[Number(b.dataset.i)];
+        if (ta) ta.value = '', root.querySelector('.mmp-n').textContent = 0;
         root.querySelectorAll('.mmp-c').forEach(x => x.classList.toggle('sel', x === b));
-        btn.disabled = false; btn.textContent = '📤 Manda questa'; api.vibrate(15);
+        pronto(carte[Number(b.dataset.i)], '📤 Manda questa'); api.vibrate(15);
       });
-      btn.onclick = () => { if (!scelta) return; btn.disabled = true; api.sfx.pop(); api.send({ a: 'invia', t: scelta }); };
+      btn.onclick = () => { if (!scelta) return; btn.disabled = true; ta?.blur(); api.sfx.pop(); api.send({ a: 'invia', t: scelta }); };
     } else if (view === 'inviata') {
       root.innerHTML = `<div class="mmp mmp-msg"><div class="mmp-big">📤</div><h1>Mandata!</h1><p class="mmp-q">“${esc(d.t)}”</p><p>Aspettiamo gli altri…</p></div>`;
     } else if (view === 'giudice') {
