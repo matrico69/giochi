@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797026465713,
+ "aggiornato": 1797026714912,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "marco",
     "skin": "marinabeach"
    },
-   "partite": 4,
+   "partite": 5,
    "vittorie": 1,
-   "podi": 4,
+   "podi": 5,
    "ultimi": 0,
    "punti": 40,
    "medaglie": {
@@ -18,7 +18,7 @@
     "Re dei minigiochi": 1,
     "Panico totale": 1
    },
-   "monete": 15,
+   "monete": 40,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -325,8 +325,68 @@
   {
    "id": "2026-12-11-pjic",
    "inizio": 1797007653143,
-   "ultima": 1797015436720,
-   "partite": [],
+   "ultima": 1797026714912,
+   "partite": [
+    {
+     "id": "bomba",
+     "nome": "Bomba!",
+     "icona": "💣",
+     "quando": 1797026714912,
+     "classifica": [
+      {
+       "pid": "Px5sep1yc",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "2468"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Ph7plsjwl",
+       "nome": "MARCO🧪",
+       "avatar": {
+        "pg": "luca",
+        "skin": "bossetti"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pzdsl5b9k",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "marinabeach"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Px5sep1yc": 25,
+      "Ph7plsjwl": 25,
+      "Pzdsl5b9k": 25,
+      "Pf3v4oed8": 25
+     }
+    }
+   ],
    "emote": {
     "P3914flp7": 64,
     "Pf3v4oed8": 1
