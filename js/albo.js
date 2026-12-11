@@ -300,6 +300,13 @@ export const NEGOZIO = [
   { ...C('buconero', '🕳️', 'Buco nero', 0), solo: true }, { ...C('olimpo', '⚡', 'Olimpo', 0), solo: true },
   { ...N('oroliquido', '🫠', 'Oro liquido', 0), solo: true }, { ...M('teletrasporto', '🌀', 'Teletrasporto', 0), solo: true },
   { ...P('creatore', '👑', 'Podio del Creatore', 0), solo: true }, { ...T('boss', '😎', 'Il Boss', 0), solo: true }, { ...T('dio', '🌩️', 'Dio della Caciara', 0), solo: true }, { ...T('admin', '🛠️', 'Admin supremo', 0), solo: true },
+  // 👑 altri esclusivi del creatore (dicembre 2026)
+  ...[['supernova', '💥', 'Supernova'], ['matrix', '🟩', 'Matrix'], ['fenice', '🐦‍🔥', 'Fenice'], ['corona', '👑', 'Corona di stelle'], ['ologramma', '🪩', 'Ologramma']].map(([id, e, n]) => ({ ...C(id, e, n, 0), solo: true })),
+  ...[['supernova', '💥', 'Nome supernova'], ['matrix', '🟩', 'Nome Matrix'], ['fenice', '🐦‍🔥', 'Nome fenice'], ['diamante', '💎', 'Nome di diamante'], ['neonreale', '🌈', 'Neon reale']].map(([id, e, n]) => ({ ...N(id, e, n, 0), solo: true })),
+  ...[['vortice', '🌪️', 'Vortice'], ['inchino', '🙇', 'Inchino reale'], ['astronave', '🚀', 'Decollo'], ['glitchreale', '📺', 'Glitch'], ['supereroe', '🦸', 'Posa da eroe']].map(([id, e, n]) => ({ ...M(id, e, n, 0), solo: true })),
+  ...[['viva', '🦄', 'Leggenda vivente'], ['mente', '🧠', 'Mente suprema'], ['designer', '🎮', 'Il Game Designer'], ['imperatore', '🔥', 'Imperatore della Caciara'], ['goat', '🐐', 'Il GOAT'], ['futuro', '🛸', 'Viene dal futuro'], ['padrone', '🏰', 'Padrone di casa'], ['codice', '💻', 'Scrive il codice del gioco']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
+  ...[['supernova', '💥', 'Podio supernova'], ['matrix', '🟩', 'Podio Matrix'], ['trono', '🪑', 'Trono di velluto']].map(([id, e, n]) => ({ ...P(id, e, n, 0), solo: true })),
+  ...[['reale', '👑', 'Tema reale'], ['olografico', '🪩', 'Tema olografico'], ['stelleoro', '⭐', 'Stelle d\'oro']].map(([id, e, n]) => ({ ...TT(id, e, n, 0), solo: true })),
 ];
 // cappelli di prima: rimborsati una volta (prezzi di allora)
 const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };

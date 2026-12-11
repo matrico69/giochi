@@ -355,3 +355,7 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .ng-imp .barra { height: 8px; border-radius: 99px; background: #F1E6FF; overflow: hidden; margin: 4px 0 2px; }
 .ng-imp .barra i { display: block; height: 100%; background: linear-gradient(90deg, #63B8FF, #5ED6A8); border-radius: 99px; }
 .ng-col.set .tt small { color: #8A6A00; }
+/* 👑 temi esclusivi del creatore (sempre chiari) */
+.tematel-reale { --tt-a: #FFE9A8; --tt-b: #F6D9E8; --tt-base: #FFFBF0; --tt-pat: radial-gradient(circle at 50% 60%, rgba(224,168,0,.22) 0 5px, transparent 5.5px), linear-gradient(135deg, transparent 47%, rgba(139,15,46,.06) 48% 52%, transparent 53%); --tt-size: 44px 44px, 22px 22px; --tt-anim: tt-sale 24s linear infinite; }
+.tematel-olografico { --tt-a: #D9FFF6; --tt-b: #F0D9FF; --tt-base: #FFFDFE; --tt-pat: linear-gradient(115deg, rgba(255,200,240,.35), rgba(200,230,255,.35), rgba(255,244,200,.35), rgba(200,255,244,.35), rgba(255,200,240,.35)); --tt-size: 300% 100%; --tt-anim: tt-luccica 6s linear infinite; }
+.tematel-stelleoro { --tt-a: #FFF0B8; --tt-b: #FFE0C8; --tt-base: #FFFDF5; --tt-pat: radial-gradient(circle, rgba(224,168,0,.45) 0 2px, transparent 2.5px), radial-gradient(circle, rgba(255,201,60,.35) 0 1.2px, transparent 1.8px); --tt-size: 36px 36px, 19px 19px; --tt-anim: tt-cade 16s linear infinite; }
