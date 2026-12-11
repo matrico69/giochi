@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797000617746,
+ "aggiornato": 1797000678474,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -387,7 +387,8 @@
      "scorreggia": 1
     }
    },
-   "fusioni": []
+   "fusioni": [],
+   "chiusa": true
   }
  ],
  "record": {
