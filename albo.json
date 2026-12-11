@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797031440909,
+ "aggiornato": 1797031445698,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -39,7 +39,7 @@
     "nome": "n-oroliquido",
     "mossa": "m-trono",
     "podio": "p-creatore",
-    "tema": "h-olografico"
+    "tema": "h-reale"
    },
    "serie": 0,
    "serieMax": 1,
