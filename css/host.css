@@ -57,7 +57,8 @@
 .panel-head h2 { font-size: 36px; }
 .panel-head span { opacity: .6; font-size: 18px; }
 .games-grid { --cols: 4; position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(2, 196px); gap: 20px;
-  padding: 14px 14px 22px; margin: -14px -14px -22px; overflow: hidden; }
+  padding: 40px 44px 46px; margin: -40px -44px -46px; overflow: hidden; pointer-events: none; }
+.games-grid > * { pointer-events: auto; }   /* il bordo largo (per l'alone) non deve coprire le frecce ‹ › sopra */
 /* più di 8 giochi: 6 per riga, carte più compatte */
 .games-grid.compact { gap: 14px; }
 .games-grid.compact .game-card .art { height: 104px; }
@@ -300,7 +301,7 @@
   background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--gc) 90%, #fff), color-mix(in srgb, var(--gc) 45%, #160C30) 70%);
   box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 24px 60px rgba(0,0,0,.45);
   transition: clip-path .62s cubic-bezier(.75,0,.2,1); }
-.vetrina.chiude { transition: clip-path .45s cubic-bezier(.6,0,.4,1); }
+.vetrina.chiude { transition: clip-path .5s cubic-bezier(.65,0,.35,1), opacity .22s .34s ease, box-shadow .3s; opacity: 0; box-shadow: none; }
 .vt-trailer { position: absolute; inset: 0; opacity: .5; mix-blend-mode: screen; }
 .vt-velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,6,30,.55), rgba(12,6,30,.15) 45%, rgba(12,6,30,.6)); pointer-events: none; }
 .vt-in { position: absolute; inset: 0; display: grid; grid-template-columns: 42% 1fr; align-items: center; padding: 30px 46px 70px; gap: 30px; }
@@ -384,6 +385,10 @@
 @keyframes rete-pulsa { 50% { box-shadow: 0 0 0 6px rgba(255,201,60,.35); } }
 
 /* con la vetrina aperta la griglia sotto sparisce (le carte ai bordi, ingrandite, spuntavano fuori) */
-.games-panel.vetrina-on #games { opacity: 0; visibility: hidden; transition: none; }   /* subito: le carte ai lati spuntavano sotto */
-.games-panel #games { transition: opacity .15s; }
+.games-panel.vetrina-on #games { opacity: 0; visibility: hidden; transform: scale(.96); transition: none; }   /* subito: le carte ai lati spuntavano sotto */
+/* ritorno alla griglia: le carte rientrano piano mentre la vetrina si richiude sulla sua carta */
+.games-panel #games { transition: opacity .38s .1s ease, transform .5s .05s cubic-bezier(.2,.9,.3,1); }
+/* "Scegli un gioco" sparisce sotto la vetrina (prima restava dietro) */
+.games-panel .panel-head { transition: opacity .3s ease; }
+.games-panel.vetrina-on .panel-head { opacity: 0; transition: opacity .12s; }
 .pl .corona.hidden { display: none; }

@@ -576,7 +576,7 @@ function chiudiVetrina(subito = false) {
   v.classList.add('chiude');
   v.style.clipPath = insetCarta(vetrinaId);
   sfx.click();
-  setTimeout(fine, 480);
+  setTimeout(fine, 560);
 }
 function moveSelection(dx, dy) {
   const ok = S.games.filter(g => !g.presto);

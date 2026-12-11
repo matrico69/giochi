@@ -367,23 +367,33 @@ function rifaiVoto() {
 // la pillola si chiude SOLO ritoccando l'ingranaggio (Marco): toccare fuori o una voce non la chiude
 function chiudiPillola() { $('#capo-pillola')?.remove(); }
 // ridisegna le icone (pausa/audio cambiano) senza chiuderla e senza uscire dallo slider
-function aggiornaPillola() {
-  const t = $('#capo-pillola'); if (!t) return;
-  if (t.classList.contains('slider')) return;   // mentre si muove il volume non si tocca niente
-  const firma = [...t.querySelectorAll('[data-m]')].map(b => b.textContent).join();
-  t.remove(); apriPillola();
-  const n = $('#capo-pillola');
-  if ([...n.querySelectorAll('[data-m]')].map(b => b.textContent).join() === firma) n.style.animation = 'none';
-}
-function apriPillola() {
+function vociPillola() {
   const st = capo?.stato || {};
-  const voci = [
+  return [
     ['comandi', '🎮', 'Comandi da capo'],
     st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Pausa'] : null,
     ['muto', emoteOn ? '🔔' : '🔕', emoteOn ? 'Spegni audio emote' : 'Riaccendi audio emote'],
     ['musica', '🎵', 'Volume musica'],
     st.screen !== 'game' && !capo?.voto ? ['voto', '🗳️', 'Rifai la votazione'] : null,
   ].filter(Boolean);
+}
+// aggiorna le icone SENZA ridisegnare la pillola (prima "lampeggiava" toccando la campanella)
+function aggiornaPillola() {
+  const t = $('#capo-pillola'); if (!t) return;
+  const voci = vociPillola();
+  const ora = [...t.querySelectorAll('[data-m]')];
+  if (ora.map(b => b.dataset.m).join() !== voci.map(v => v[0]).join()) {
+    // cambiano le voci (es. si entra in gioco e compare la pausa): si rifanno solo i bottoni
+    ora.forEach(b => b.remove());
+    const slider = t.querySelector('.cp-slider');
+    voci.forEach(([k, e, l]) => t.insertBefore(el(`<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`), slider));
+    return;
+  }
+  voci.forEach(([k, e, l], i) => { if (ora[i].textContent !== e) ora[i].textContent = e; ora[i].title = l; ora[i].setAttribute('aria-label', l); });
+}
+function apriPillola() {
+  const st = capo?.stato || {};
+  const voci = vociPillola();
   const vol = Math.round((st.musicaVol ?? .35) * 100);
   const t = el(`<div id="capo-pillola">${voci.map(([k, e, l]) => `<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`).join('')}
     <div class="cp-slider"><div class="cp-bin"><input type="range" min="0" max="100" step="1" value="${vol}" aria-label="Volume musica"></div><small>${vol}%</small></div></div>`);
@@ -397,9 +407,10 @@ function apriPillola() {
     const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return;
     if (m === 'musica') { t.classList.toggle('slider'); vibrate(10); return; }
     vibrate(10);
-    if (m === 'comandi') { pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
-    else if (m === 'pausa') capoCmd({ cmd: 'pause' });
-    else if (m === 'muto') { vibrate(20); capoCmd({ cmd: 'emote-mute' }); }
+    // comandi e pausa chiudono la pillola da soli; campanella e volume la lasciano aperta
+    if (m === 'comandi') { chiudiPillola(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
+    else if (m === 'pausa') { chiudiPillola(); capoCmd({ cmd: 'pause' }); }
+    else if (m === 'muto') { vibrate(20); emoteOn = !emoteOn; aggiornaPillola(); capoCmd({ cmd: 'emote-mute' }); }
     else if (m === 'voto') rifaiVoto();
   };
 }
