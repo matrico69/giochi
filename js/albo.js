@@ -47,7 +47,9 @@ function indicizza() {
 }
 // x = chiave (nickname) o pid di un telefono
 export const chiaveDi = x => (x in A.giocatori ? x : IDX.get(x)) || null;
-export const voce = x => { const k = chiaveDi(x); return k ? A.giocatori[k] : null; };
+export const voce = x => { if (LAB.has(x)) return LAB.get(x); const k = chiaveDi(x); return k ? A.giocatori[k] : null; };
+// 🧪 giocatori del laboratorio (robot, MARCO🧪): voce solo in memoria, MAI nell'albo (restano nel laboratorio)
+const LAB = new Map();
 function unisci(a, b) {   // b dentro a
   for (const n of ['partite', 'vittorie', 'podi', 'ultimi', 'punti', 'monete']) a[n] = (a[n] || 0) + (b[n] || 0);
   a.serieMax = Math.max(a.serieMax || 0, b.serieMax || 0);
@@ -95,6 +97,11 @@ async function salvaSuGitHub() {
 const nuovaVoce = p => ({ nome: p.name, avatar: p.avatar, pid: p.id, telefoni: [p.id], partite: 0, vittorie: 0, podi: 0, ultimi: 0, punti: 0, medaglie: {}, monete: 0, possiede: [], indossa: {}, serie: 0, serieMax: 0 });
 // voce dell'albo di un giocatore (p = {id, name, avatar}); la crea se serve
 export function scheda(p) {
+  if (p.lab) {
+    let g = LAB.get(p.id); if (!g) { g = nuovaVoce(p); LAB.set(p.id, g); }
+    g.nome = p.name || g.nome; if (p.avatar) g.avatar = p.avatar;
+    return g;
+  }
   let k = chiaveDi(p.id);
   const kn = chiaveNome(p.name);
   if (!k) {
@@ -139,8 +146,9 @@ export const MONETE = { partecipa: 5, posti: [20, 12, 8], medaglia: 5 };
  * ritorna Map(pid → monete guadagnate)
  */
 export function registraPartita(meta, classifica, medaglie = new Map()) {
-  const s = serataCorrente();
-  const righe = classifica.map((r, i) => ({ pid: r.p.id, nome: r.p.name, avatar: r.p.avatar, punti: r.punti, pos: i + 1 }));
+  const soloLab = classifica.every(r => r.p.lab);   // partita del laboratorio coi soli robot: monete sì (in memoria), serata/record no
+  const s = soloLab ? { partite: [] } : serataCorrente();
+  const righe = classifica.map((r, i) => ({ pid: r.p.id, nome: r.p.name, avatar: r.p.avatar, punti: r.punti, pos: i + 1, lab: !!r.p.lab }));
   // a pari punti, stessa posizione
   righe.forEach((r, i) => { if (i && r.punti === righe[i - 1].punti) r.pos = righe[i - 1].pos; });
   const med = [];
@@ -162,13 +170,13 @@ export function registraPartita(meta, classifica, medaglie = new Map()) {
     g.monete += m; guadagni.set(r.pid, m);
     // record: più punti in una partita di questo gioco
     const k = 'punti:' + meta.id, rec = A.record[k];
-    if ((r.punti || 0) > 0 && (!rec || r.punti > rec.valore)) A.record[k] = { valore: r.punti, pid: r.pid, nome: r.nome, avatar: r.avatar, gioco: meta.nome, icona: meta.icona, quando: Date.now() };
+    if (!r.lab && (r.punti || 0) > 0 && (!rec || r.punti > rec.valore)) A.record[k] = { valore: r.punti, pid: r.pid, nome: r.nome, avatar: r.avatar, gioco: meta.nome, icona: meta.icona, quando: Date.now() };
   }
   s.partite[s.partite.length - 1].monete = Object.fromEntries(guadagni);
   // record: serie di vittorie più lunga
   for (const r of righe) {
     const g = voce(r.pid), rec = A.record.serie;
-    if (!g) continue;
+    if (!g || r.lab) continue;
     if (g.serieMax > 1 && (!rec || g.serieMax > rec.valore)) A.record.serie = { valore: g.serieMax, pid: r.pid, nome: r.nome, avatar: r.avatar, quando: Date.now() };
   }
   salvaAlbo();
@@ -176,6 +184,7 @@ export function registraPartita(meta, classifica, medaglie = new Map()) {
 }
 
 export function contaEmote(p, id) {
+  if (p.lab) return;
   const s = serataCorrente(); s.ultima = Date.now();
   s.emote[p.id] = (s.emote[p.id] || 0) + 1;
   const pr = s.emotePreferite[p.id] ||= {}; pr[id] = (pr[id] || 0) + 1;
@@ -184,6 +193,7 @@ export function contaEmote(p, id) {
   clearTimeout(contaEmote._t); contaEmote._t = setTimeout(salvaAlbo, 5000);
 }
 export function contaFusione(f, lista) {
+  if (lista.every(x => x.lab)) return;
   const s = serataCorrente();
   s.fusioni.push({ id: f.id, nome: f.nome, emoji: f.emoji, chi: lista.map(x => x.id) });
   salvaAlbo();

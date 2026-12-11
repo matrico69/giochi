@@ -190,6 +190,7 @@ function playerHello(peerId, msg) {
     if (p.peer && p.peer !== peerId) S.peers.delete(p.peer);
     p.name = clean(msg.name) || p.name; p.avatar = msg.avatar || p.avatar;
   }
+  p.lab = !!msg.lab;   // 🧪 telefono del laboratorio: non finisce nell'albo
   const wasOff = !p.connected;
   p.peer = peerId; p.connected = true;
   S.peers.set(peerId, { kind: 'player', pid: p.id });
@@ -280,17 +281,20 @@ function mandaPortafoglio(p) { if (p?.peer) net?.send(p.peer, { t: 'portafoglio'
 //  È il profilo 'marco' dell'albo protetto dal SUO PIN (il PIN non è scritto da nessuna parte:
 //  lo sceglie lui dal telefono). 'marco🧪' = il suo telefono del laboratorio.
 // ------------------------------------------------------------
-const CREATORI = new Set(['marco']);
+// il profilo del creatore = la voce dell'albo il cui telefono principale è questo (vale anche se cambia nickname);
+// i comandi admin si sbloccano solo rimettendo il PIN sul telefono (il pid da solo non basta: è scritto in albo.json)
+const CREATORI = new Set(['Pf3v4oed8']);
+const adminSbloccato = new Set();   // peerId che hanno rimesso il PIN in questa sessione della TV
 function eCreatore(p) {
-  if (!p || p.local) return false;
-  const k = chiaveDi(p.id) || chiaveNome(p.name);
-  if (k === 'marco🧪') return true;
-  return CREATORI.has(k) && chiaveDi(p.id) === k && haPin(k);
+  if (!p || p.local || p.lab) return false;
+  const g = voce(p.id);
+  return !!g && CREATORI.has(g.pid) && !!g.pin;
 }
+const adminOk = p => eCreatore(p) && adminSbloccato.has(p.peer);
 function listaAdmin() {
   return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
 }
-function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, { t: 'admin', lista: listaAdmin(), gm: gmCollegato() }); }
+function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato() } : { t: 'admin', sbloccato: false }); }
 let ultimaEntrata = 0;
 function entrataCreatore(p) {
   if (Date.now() - ultimaEntrata < 10 * 60e3) return false;   // non a ogni ricollegamento
@@ -307,8 +311,15 @@ function annuncio(testo, da) {
   $('#app').appendChild(d); sfx.pop();
   setTimeout(() => d.classList.add('via'), 6000); setTimeout(() => d.remove(), 6600);
 }
-function comandoAdmin(p, m) {
+async function comandoAdmin(p, m) {
   if (!eCreatore(p)) return;
+  if (m.cmd === 'sblocca') {
+    const ok = await controllaPin(p.id, String(m.pin || ''));
+    if (ok) adminSbloccato.add(p.peer);
+    net.send(p.peer, { t: 'admin-sblocco', ok });
+    return mandaAdmin();
+  }
+  if (!adminOk(p)) return;
   const q = m.id && S.players.get(m.id);
   switch (m.cmd) {
     case 'monete': if (q) window.caciara.regalaMonete(q.id, Math.max(-1000, Math.min(1000, Number(m.n) || 0))); break;

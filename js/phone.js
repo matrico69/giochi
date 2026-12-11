@@ -157,6 +157,7 @@ function onMessage(m) {
     case 'pin-esito': esitoPin(m); break;
     case 'nome-preso': nomePreso(m); break;
     case 'admin': admin = m; $('#b-admin').classList.remove('hidden'); if (document.querySelector('.admin-modale')) disegnaAdmin(); break;
+    case 'admin-sblocco': if (!m.ok) padAdmin?.reset('PIN sbagliato', true); else { toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
     case 'pin-chiedi':
       if (postoLab) break;
       if (m.azzerato) store.setItem('caciara-ha-pin', '');
@@ -548,7 +549,7 @@ function votoCapo(m) {
 // ------------------------------------------------------------
 //  👑 pannello del creatore (solo Marco: la TV lo manda solo a lui). Niente vantaggi in partita.
 // ------------------------------------------------------------
-let admin = null;
+let admin = null, padAdmin = null;
 $('#b-admin').onclick = () => { sfx.pop(); apriAdmin(); };
 function apriAdmin() {
   document.querySelector('.admin-modale')?.remove();
@@ -560,6 +561,14 @@ function apriAdmin() {
 }
 function disegnaAdmin() {
   const d = document.querySelector('.admin-modale'); if (!d || !admin) return;
+  if (!admin.sbloccato) {   // prima volta in questa serata: rimetti il PIN
+    if (d.querySelector('.adm-pin')) return;
+    d.innerHTML = `<div class="fus-box adm-pin"><div class="fus-e">🛠️</div><h2>Pannello del creatore</h2><p>Rimetti il tuo PIN per sbloccarlo</p><div class="pin-box"></div><button class="btn panna" id="adm-no">Annulla</button></div>`;
+    padAdmin = tastierino(d.querySelector('.pin-box'), pin => room?.send({ t: 'admin', cmd: 'sblocca', pin }));
+    d.querySelector('#adm-no').onclick = () => d.remove();
+    return;
+  }
+  padAdmin = null;
   const testo = d.querySelector('#adm-testo')?.value || '';
   d.innerHTML = `<div class="fus-box adm-box"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
     <div class="adm-sez">📣 Annuncio sulla TV</div>
