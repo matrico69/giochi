@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797026714912,
+ "aggiornato": 1797026804999,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -325,7 +325,7 @@
   {
    "id": "2026-12-11-pjic",
    "inizio": 1797007653143,
-   "ultima": 1797026714912,
+   "ultima": 1797026799995,
    "partite": [
     {
      "id": "bomba",
@@ -389,7 +389,7 @@
    ],
    "emote": {
     "P3914flp7": 64,
-    "Pf3v4oed8": 1
+    "Pf3v4oed8": 2
    },
    "emotePreferite": {
     "P3914flp7": {
@@ -404,7 +404,7 @@
      "scorreggia": 15
     },
     "Pf3v4oed8": {
-     "speciale": 1
+     "speciale": 2
     }
    },
    "fusioni": []
