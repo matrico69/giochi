@@ -616,3 +616,89 @@ input { font: inherit; }
 @keyframes mo-carica { 0% { transform: scale(1); } 60% { transform: scale(1.06) translateY(-2px); } 66% { transform: scale(1.06) translate(-2px, -2px); } 70% { transform: scale(1.06) translate(2px, -2px); } 74% { transform: scale(1.06) translate(-2px, -2px); } 80% { transform: scale(1.18) translateY(-10px); } 100% { transform: scale(1); } }
 .podio-eclissi { --pod: radial-gradient(circle at 50% 40%, #000 0 26%, #FFF6C8 28%, #FFD23C 34%, #2B1055 55%, #0B0620); --pod-fx: conic-gradient(from 0deg at 50% 40%, transparent, rgba(255,230,140,.55) 6%, transparent 12%, transparent 50%, rgba(255,230,140,.55) 56%, transparent 62%); --pod-anim: pod-brilla 1.6s ease-in-out infinite; --pod-glow: rgba(255,214,90,1); }
 .podio-arcobalenoreale { --pod: linear-gradient(90deg, #FF5E5E, #FFD25C, #5ED6A8, #4FA8FF, #B98BFF, #FF5E5E); --pod-fx: linear-gradient(90deg, #E0A800 0 6px, transparent 6px calc(100% - 6px), #E0A800 calc(100% - 6px)), linear-gradient(115deg, transparent 30%, rgba(255,255,255,.95) 50%, transparent 70%); --pod-size: 100% 100%, 250% 100%; --pod-anim: pod-scorri 1.6s linear infinite; --pod-glow: rgba(255,229,138,1); }
+
+/* 🛍️ quarta ondata (dicembre 2026, generata) */
+.cornice-limone { --cor: conic-gradient(#FFF27A, #FFD23C, #FFFBD1, #FFD23C, #FFF27A); --cor-glow: rgba(255,210,60,.6); --cor-anim: cor-gira 6s linear infinite; }
+.cornice-mirtillo { --cor: conic-gradient(#3B3F99, #6C7BFF, #C8CCFF, #6C7BFF, #3B3F99); --cor-glow: rgba(108,123,255,.6); --cor-anim: cor-gira 5s linear infinite; }
+.cornice-fragola { --cor: conic-gradient(#FF3D5A, #FF8FA0, #FFFFFF, #7BD67B, #FF3D5A); --cor-glow: rgba(255,61,90,.6); --cor-anim: cor-gira 5s linear infinite; }
+.cornice-anguria { --cor: conic-gradient(#FF4F6B, #FF4F6B, #2E9E4F, #9BE36D, #FF4F6B); --cor-glow: rgba(255,79,107,.6); --cor-anim: cor-gira 7s linear infinite; }
+.cornice-cocco { --cor: conic-gradient(#6B4423, #FFFFFF, #E8DCC8, #6B4423); --cor-glow: rgba(232,220,200,.6); --cor-anim: cor-gira 8s linear infinite; }
+.cornice-lavanda { --cor: conic-gradient(#B9A0FF, #E6DBFF, #9C7BFF, #E6DBFF, #B9A0FF); --cor-glow: rgba(185,160,255,.6); --cor-anim: cor-pulsa 3s ease-in-out infinite; }
+.cornice-pesca { --cor: conic-gradient(#FFB38A, #FFE0C2, #FF8F6B, #FFE0C2, #FFB38A); --cor-glow: rgba(255,179,138,.6); --cor-anim: cor-pulsa 3s ease-in-out infinite; }
+.cornice-notte { --cor: conic-gradient(#0B1440, #3A4FB5, #FFF6C8, #3A4FB5, #0B1440); --cor-glow: rgba(58,79,181,.7); --cor-anim: cor-gira 6s linear infinite; }
+.cornice-alba { --cor: conic-gradient(#FF8F6B, #FFD25C, #FFF6C8, #8FD1FF, #FF8F6B); --cor-glow: rgba(255,210,92,.6); --cor-anim: cor-gira 5s linear infinite; }
+.cornice-vulcano { --cor: conic-gradient(#2A0A00, #FF3D00, #FFB300, #2A0A00, #FF3D00); --cor-glow: rgba(255,61,0,.85); --cor-anim: cor-battito 1.4s ease-in-out infinite; }
+.cornice-tempesta { --cor: conic-gradient(#2B3550, #8FA3C8, #FFFFFF, #2B3550, #5A6B8F); --cor-glow: rgba(143,163,200,.7); --cor-anim: cor-brilla 1.8s ease-in-out infinite; }
+.cornice-arcobaleno2 { --cor: conic-gradient(#FFB3B3, #FFE0A3, #B8F2C8, #B3D9FF, #D9C2FF, #FFB3B3); --cor-glow: rgba(217,194,255,.7); --cor-anim: cor-gira 4s linear infinite; }
+.cornice-neve { --cor: conic-gradient(#FFFFFF, #BFE6FF, #FFFFFF, #FF8F6B, #FFFFFF); --cor-glow: rgba(191,230,255,.8); --cor-anim: cor-pulsa 3s ease-in-out infinite; }
+.cornice-pirata2 { --cor: conic-gradient(#FF3D3D, #FFD23C, #2E9E4F, #2E6BFF, #FF3D3D); --cor-glow: rgba(255,210,60,.6); --cor-anim: cor-gira 3s linear infinite; }
+.cornice-cyber { --cor: conic-gradient(#FF00C8, #00FFF0, #FFE600, #FF00C8); --cor-glow: rgba(0,255,240,.8); --cor-anim: cor-scatti 2.4s steps(12) infinite; }
+.cornice-vinile { --cor: conic-gradient(#111, #444, #111, #666, #111, #E5396F, #111); --cor-glow: rgba(229,57,111,.5); --cor-anim: cor-gira 2s linear infinite; }
+.cornice-foglie { --cor: conic-gradient(#B3541E, #FFB347, #7A3B0F, #E0902E, #B3541E); --cor-glow: rgba(224,144,46,.6); --cor-anim: cor-gira 7s linear infinite; }
+.cornice-perla { --cor: conic-gradient(#FFFFFF, #F3E8FF, #E2F6FF, #FFF6F0, #FFFFFF); --cor-glow: rgba(255,255,255,.95); --cor-anim: cor-brilla 2.6s ease-in-out infinite; }
+.cornice-oro-rosso { --cor: conic-gradient(#B3001B, #FFD23C, #B3001B, #FFD23C, #B3001B); --cor-glow: rgba(255,210,60,.8); --cor-anim: cor-gira 4s linear infinite; }
+.cornice-meduse { --cor: conic-gradient(#03045E, #0096C7, #90E0EF, #C77DFF, #03045E); --cor-glow: rgba(0,150,199,.7); --cor-anim: cor-aurora 4s ease-in-out infinite; }
+.cornice-infinito { --cor: conic-gradient(#FFFFFF, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFFFFF); --cor-glow: rgba(255,240,200,1); --cor-anim: cor-aurora 2s ease-in-out infinite; }
+.cornice-sole { --cor: conic-gradient(#000, #FFB300, #FFF6C8, #FFB300, #000); --cor-glow: rgba(255,179,0,1); --cor-anim: cor-battito 1.2s ease-in-out infinite; }
+.cornice-galassia2 { --cor: conic-gradient(#0B0620, #7B2FF7, #FFFFFF, #2BD9FF, #FF2E93, #0B0620); --cor-glow: rgba(123,47,247,1); --cor-anim: cor-gira 2.2s linear infinite; }
+.nome-limone { --nome: linear-gradient(90deg, #FFF27A, #FFD23C, #FFF9C4); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-mirtillo { --nome: linear-gradient(90deg, #6C7BFF, #B3BCFF, #3B3F99); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-fragola { --nome: linear-gradient(90deg, #FF3D5A, #FFB3C1, #FF3D5A); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-lavanda { --nome: linear-gradient(90deg, #B9A0FF, #F0E8FF, #9C7BFF); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-pesca { --nome: linear-gradient(90deg, #FFB38A, #FFE0C2, #FF8F6B); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-alba { --nome: linear-gradient(90deg, #FF8F6B, #FFD25C, #8FD1FF, #FF8F6B); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-cyber { --nome: linear-gradient(90deg, #FF00C8, #00FFF0, #FFE600, #FF00C8); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(0,255,240,.8)); }
+.nome-vulcano { --nome: linear-gradient(90deg, #FFB300, #FF3D00, #7A0A00, #FFB300); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,61,0,.8)); }
+.nome-perla { --nome: linear-gradient(90deg, #FFFFFF, #F3E8FF, #E2F6FF, #FFFFFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,255,255,.9)); }
+.nome-autunno { --nome: linear-gradient(90deg, #B3541E, #FFB347, #7A3B0F); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-abisso { --nome: linear-gradient(90deg, #0096C7, #90E0EF, #C77DFF, #0096C7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(0,150,199,.8)); }
+.nome-fortuna { --nome: linear-gradient(90deg, #FFD23C, #FF3D3D, #FFD23C); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-pastello { --nome: linear-gradient(90deg, #FFB3B3, #FFE0A3, #B8F2C8, #B3D9FF, #D9C2FF, #FFB3B3); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-cioccolato { --nome: linear-gradient(90deg, #D9A066, #7A4A24, #D9A066); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-menta2 { --nome: linear-gradient(90deg, #B8FFD9, #5ED6A8, #2E9E4F); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-pop { --nome: linear-gradient(90deg, #FFE600, #FF2E93, #00B4FF, #FFE600); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-infinito { --nome: linear-gradient(90deg, #FFFFFF, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFFFFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,240,200,1)); }
+.nome-sole { --nome: linear-gradient(90deg, #111, #FFB300, #FFF6C8, #FFB300, #111); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(255,179,0,1)); }
+.nome-vialattea { --nome: linear-gradient(90deg, #7B2FF7, #FFFFFF, #2BD9FF, #FF2E93, #7B2FF7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(123,47,247,1)); }
+.mossa-altalena { --mossa: mo-altalena 3s ease-in-out infinite; }
+@keyframes mo-altalena { 0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(10deg) translateY(-4px)} }
+.mossa-sbadiglio { --mossa: mo-sbadiglio 4s ease-in-out infinite; }
+@keyframes mo-sbadiglio { 0%,70%,100%{transform:none}80%{transform:scale(1.08,.94)}90%{transform:scale(.97,1.05) rotate(-4deg)} }
+.mossa-pinguino { --mossa: mo-pinguino .8s ease-in-out infinite; }
+@keyframes mo-pinguino { 0%,100%{transform:rotate(-8deg) translateX(-3px)}50%{transform:rotate(8deg) translateX(3px)} }
+.mossa-canguro { --mossa: mo-canguro 1.4s ease-in-out infinite; }
+@keyframes mo-canguro { 0%,100%{transform:translateY(0) scale(1)}10%{transform:translateY(0) scale(1.1,.9)}35%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0) scale(1.08,.92)}70%{transform:none} }
+.mossa-rap { --mossa: mo-rap .5s ease-in-out infinite; }
+@keyframes mo-rap { 0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(3px) rotate(-5deg)}75%{transform:translateY(3px) rotate(5deg)} }
+.mossa-timido { --mossa: mo-timido 4s ease-in-out infinite; }
+@keyframes mo-timido { 0%,60%,100%{transform:none}70%,85%{transform:translateX(-6px) scale(.92) rotate(-6deg)} }
+.mossa-freddo { --mossa: mo-freddo .3s linear infinite; }
+@keyframes mo-freddo { 0%,100%{transform:translateX(0)}20%{transform:translateX(-2px)}40%{transform:translateX(2px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)} }
+.mossa-mago { --mossa: mo-mago 4s ease-in-out infinite; }
+@keyframes mo-mago { 0%,60%,100%{transform:none;opacity:1}70%{transform:scale(.4) rotate(180deg);opacity:0}80%{transform:scale(1.2) rotate(360deg);opacity:1} }
+.mossa-nuoto { --mossa: mo-nuoto 2s ease-in-out infinite; }
+@keyframes mo-nuoto { 0%,100%{transform:translateY(0) rotate(-5deg)}25%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(0) rotate(5deg)}75%{transform:translateY(4px) rotate(0)} }
+.mossa-zombi { --mossa: mo-zombi 2.6s ease-in-out infinite; }
+@keyframes mo-zombi { 0%,100%{transform:rotate(-6deg) translateX(-2px)}30%{transform:rotate(4deg) translateX(2px) translateY(2px)}60%{transform:rotate(-2deg)} }
+.mossa-farfalla { --mossa: mo-farfalla 2.4s ease-in-out infinite; }
+@keyframes mo-farfalla { 0%,100%{transform:translate(0,0) scaleX(1)}25%{transform:translate(4px,-8px) scaleX(.85)}50%{transform:translate(0,-12px) scaleX(1)}75%{transform:translate(-4px,-6px) scaleX(.85)} }
+.mossa-trottola { --mossa: mo-trottola 1.6s linear infinite; }
+@keyframes mo-trottola { 0%{transform:rotate(0)}100%{transform:rotate(360deg)} }
+.mossa-regale { --mossa: mo-regale 3s ease-in-out infinite; }
+@keyframes mo-regale { 0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-8px) scale(1.12)}50%{transform:translateY(-8px) scale(1.12) rotate(-3deg)}60%{transform:translateY(-8px) scale(1.12) rotate(3deg)} }
+.mossa-fulmine { --mossa: mo-fulmine 2.6s linear infinite; }
+@keyframes mo-fulmine { 0%,85%,100%{transform:none;opacity:1}87%{transform:translateX(-8px) skewX(-20deg);opacity:.3}89%{transform:translateX(8px) skewX(20deg);opacity:1}91%{transform:scale(1.2)}93%{transform:none} }
+.mossa-levita2 { --mossa: mo-levita2 2.6s ease-in-out infinite; }
+@keyframes mo-levita2 { 0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)} }
+.podio-limone { --pod: linear-gradient(#FFF27A,#FFD23C); --pod-fx: radial-gradient(circle,rgba(255,255,255,.7) 0 3px,transparent 4px) 0 0 / 22px 22px; --pod-anim: pod-sale 4s linear infinite; --pod-glow: rgba(255,210,60,.6); }
+.podio-fragola { --pod: linear-gradient(#FF6F86,#E0304F); --pod-fx: radial-gradient(ellipse 2px 3px,#FFF6C8 60%,transparent 70%) 0 0 / 16px 18px; --pod-glow: rgba(255,61,90,.6); }
+.podio-anguria { --pod: linear-gradient(#FF6F86 0 78%,#FFFFFF 78% 84%,#2E9E4F 84%); --pod-fx: radial-gradient(ellipse 2px 4px,#222 60%,transparent 70%) 0 0 / 22px 20px; --pod-glow: rgba(255,79,107,.5); }
+.podio-lava { --pod: linear-gradient(#FFB300,#FF3D00 50%,#4A0A00); --pod-fx: radial-gradient(circle at 50% 100%,rgba(255,230,120,.8),transparent 60%); --pod-anim: pod-fiamma .7s ease-in-out infinite alternate; --pod-glow: rgba(255,61,0,.8); }
+.podio-ghiaccio { --pod: linear-gradient(#E8FBFF,#8FD1FF); --pod-fx: linear-gradient(115deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%); --pod-size: 250% 100%; --pod-anim: pod-scorri 2.6s linear infinite; --pod-glow: rgba(143,209,255,.8); }
+.podio-pastello { --pod: linear-gradient(90deg,#FFB3B3,#FFE0A3,#B8F2C8,#B3D9FF,#D9C2FF); --pod-fx: linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%); --pod-size: 250% 100%; --pod-anim: pod-scorri 3s linear infinite; --pod-glow: rgba(217,194,255,.6); }
+.podio-cyber { --pod: linear-gradient(#1B0B3A,#000); --pod-fx: repeating-linear-gradient(0deg,rgba(255,0,200,.6) 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,rgba(0,255,240,.6) 0 2px,transparent 2px 12px); --pod-anim: pod-brilla 1.2s ease-in-out infinite; --pod-glow: rgba(0,255,240,.8); }
+.podio-vinile { --pod: repeating-radial-gradient(circle at 50% 50%,#111 0 3px,#2A2A2A 3px 5px); --pod-fx: radial-gradient(circle,#E5396F 0 10px,transparent 11px); --pod-glow: rgba(229,57,111,.5); }
+.podio-mare { --pod: linear-gradient(#8FD1FF 0 45%,#FFE0A3 45%); --pod-fx: radial-gradient(circle at 80% 18%,#FFD23C 0 8px,transparent 9px); --pod-anim: pod-brilla 3s ease-in-out infinite; --pod-glow: rgba(255,210,60,.5); }
+.podio-fortuna { --pod: linear-gradient(#D9001B,#8B0012); --pod-fx: radial-gradient(circle,#FFD23C 0 3px,transparent 4px) 0 0 / 20px 20px; --pod-anim: pod-brilla 1.8s ease-in-out infinite; --pod-glow: rgba(255,210,60,.8); }
+.podio-infinito { --pod: linear-gradient(90deg,#FFE58A,#FF8FD8,#8FE3FF,#B5FF8F,#FFE58A); --pod-fx: conic-gradient(from 0deg at 50% 50%,transparent,rgba(255,255,255,.9) 8%,transparent 16%,transparent 50%,rgba(255,255,255,.9) 58%,transparent 66%); --pod-anim: pod-brilla .9s ease-in-out infinite; --pod-glow: rgba(255,240,200,1); }
+.podio-trono2 { --pod: linear-gradient(#FFF6C8,#FFD23C 40%,#B37A00); --pod-fx: linear-gradient(90deg,#8B0F2E 0 8px,transparent 8px calc(100% - 8px),#8B0F2E calc(100% - 8px)),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%); --pod-size: 100% 100%, 250% 100%; --pod-anim: pod-scorri 1.6s linear infinite; --pod-glow: rgba(255,210,60,1); }
