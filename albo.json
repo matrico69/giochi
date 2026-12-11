@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797028364817,
+ "aggiornato": 1797028438242,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -23,10 +23,12 @@
     "f-oro",
     "f-creatore",
     "n-creatore",
-    "m-trono"
+    "m-trono",
+    "f-buconero",
+    "f-olimpo"
    ],
    "indossa": {
-    "cornice": "f-creatore",
+    "cornice": "f-olimpo",
     "nome": "n-creatore",
     "mossa": "m-trono"
    },
