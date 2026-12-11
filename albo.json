@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797032123959,
+ "aggiornato": 1797032144400,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -47,10 +47,11 @@
     "p-supernova",
     "t-goat",
     "h-diamante",
-    "h-aurorareale"
+    "h-aurorareale",
+    "f-eclissi"
    ],
    "indossa": {
-    "cornice": "f-corona",
+    "cornice": "f-eclissi",
     "nome": "n-diamante",
     "mossa": "m-trono",
     "podio": "p-supernova",
