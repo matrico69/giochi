@@ -276,7 +276,7 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .ng-pod { width: 58px; height: 46px; margin: 2px 0 4px; border-radius: 12px 12px 4px 4px; position: relative; overflow: hidden; background: var(--pod); box-shadow: 0 0 10px 1px var(--pod-glow, transparent); display: grid; place-items: center; font-family: var(--font-title, inherit); font-size: 22px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 .ng-pod::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); }
 .ng-o.raro { background: linear-gradient(160deg, #F3E8FF, #E2F6FF); box-shadow: 0 0 0 2px #B98BFF, 0 3px 0 #EADCF9; }
-.ng-o.raro.bloccato, .ng-o.premio.bloccato { opacity: .55; filter: grayscale(.5); }
+.ng-o.raro.bloccato, .ng-o.premio.bloccato { opacity: .55; }   /* NIENTE filter: su iPhone Safari le carte sparivano o uscivano tagliate */
 .ng-o.premio { background: linear-gradient(160deg, #FFF6D6, #FFFDF4); box-shadow: 0 0 0 2px #FFD25C, 0 3px 0 #EADCF9; }
 .ng-o.box .e { font-size: 40px; animation: ng-box 2.2s ease-in-out infinite; display: inline-block; }
 @keyframes ng-box { 0%, 70%, 100% { transform: none; } 75% { transform: rotate(-12deg); } 80% { transform: rotate(10deg); } 85% { transform: rotate(-6deg); } 90% { transform: none; } }
@@ -346,7 +346,7 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
   background: radial-gradient(40px 30px at 0 0, var(--tt-a, #FFE3EC), transparent 70%), radial-gradient(40px 36px at 100% 100%, var(--tt-b, #E5DBFF), transparent 70%), var(--tt-base, #FFF7EC); }
 .ng-tel::before { content: ''; position: absolute; inset: 0; background-image: var(--tt-pat, none); background-size: var(--tt-size, auto); animation: var(--tt-anim, none); opacity: .9; }
 .ng-tel i { position: relative; font-style: normal; line-height: 1.3; }
-.ng-o.impresa.bloccato { opacity: .55; filter: grayscale(.5); }
+.ng-o.impresa.bloccato { opacity: .55; }
 .ng-o.impresa { background: linear-gradient(160deg, #E8F6FF, #FFFDF4); box-shadow: 0 0 0 2px #63B8FF, 0 3px 0 #EADCF9; }
 .ng-imp { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px 12px; margin-bottom: 7px; box-shadow: 0 3px 0 #EADCF9; }
 .ng-imp.fatta { background: linear-gradient(160deg, #E3FFF1, #FFFDF4); box-shadow: 0 0 0 2px #5ED6A8; }
