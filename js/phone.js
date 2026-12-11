@@ -581,7 +581,18 @@ function disegnaAdmin() {
   d.innerHTML = `<div class="fus-box adm-box"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
     <div class="adm-sez">📣 Annuncio sulla TV</div>
     <div class="adm-ann"><input id="adm-testo" maxlength="80" placeholder="Scrivi un messaggio…" value="${esc(testo)}"><button class="btn giallo" data-a="annuncio">Manda</button></div>
-    <div class="adm-riga"><button class="btn panna" data-a="coriandoli">🎉 Coriandoli</button><button class="btn panna" data-a="aggiorna">🔄 Aggiorna tutti</button><button class="btn panna" data-a="nuovo-codice">🔑 Nuovo codice</button></div>
+    <div class="adm-sez">🎉 Effetti sulla TV</div>
+    <div class="adm-riga"><button class="btn panna" data-a="coriandoli">🎉 Coriandoli</button></div>
+    <div class="adm-emo">${['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'].map(e => `<button data-a="pioggia" data-e="${e}">${e}</button>`).join('')}</div>
+    <p class="adm-nota">Tocca un'emoji: pioggia sulla TV.</p>
+    <div class="adm-sez">🔊 Suoni sulla TV</div>
+    <div class="adm-suoni">${[['fanfara', '🎺', 'Fanfara'], ['applausi', '👏', 'Applausi'], ['ride', '😂', 'Risate'], ['trombone', '📯', 'Che sfiga'], ['boom', '💥', 'Boom'], ['tuono', '⛈️', 'Tuono'], ['stadio', '🏟️', 'Stadio'], ['magia', '🪄', 'Magia'], ['disco', '🪩', 'Disco'], ['mistero', '🕵️', 'Mistero'], ['razzo', '🚀', 'Razzo'], ['fantasma', '👻', 'Fantasma']].map(([s, e, n]) => `<button data-a="suono" data-s="${s}"><span>${e}</span>${n}</button>`).join('')}</div>
+    <div class="adm-sez">🎮 Serata</div>
+    <div class="adm-riga">${admin.schermo === 'game'
+      ? `<button class="btn panna" data-a="pausa">${admin.pausa ? '▶️ Riprendi' : '⏸️ Pausa'}</button><button class="btn panna" data-a="lobby">🏠 Torna alla lobby</button>`
+      : `<button class="btn panna" data-a="slot">🎰 Gioco a caso</button><button class="btn panna" data-a="wrapped">🎁 Wrapped</button>`}
+      <button class="btn panna" data-a="tema">🎨 Cambia tema</button><button class="btn panna" data-a="emote-mute">${admin.emoteMute ? '🔔 Audio emote' : '🔕 Zitti le emote'}</button></div>
+    <div class="adm-riga"><button class="btn giallo" data-a="monete-tutti">💰 +50 a tutti</button><button class="btn panna" data-a="aggiorna">🔄 Aggiorna tutti</button><button class="btn panna" data-a="nuovo-codice">🔑 Nuovo codice</button></div>
     <div class="adm-sez">🎵 La tua musica</div>
     <div class="adm-riga">${admin.musicaMia
       ? `<button class="btn panna" data-a="musica-gioco">🎮 Rimetti la musica del gioco</button><button class="btn panna" data-a="apri-music">🍎 Apri Apple Music</button>`
@@ -590,7 +601,7 @@ function disegnaAdmin() {
     <div class="adm-sez">👥 Giocatori</div>
     ${admin.lista.map(g => `<div class="adm-g" data-id="${esc(g.id)}">
       <div class="adm-chi">${renderBust(g.avatar, { size: 44 })}<span><b>${esc(g.name)}${g.capo ? ' 👑' : ''}</b><small>${g.monete} 💰 · ${g.local ? '📺 senza telefono' : g.pin ? '🔑 PIN' : 'niente PIN'}${g.on || g.local ? '' : ' · scollegato'}</small></span></div>
-      <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>
+      <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>${g.local ? '' : '<button data-a="regalo">🎁</button>'}
       ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
     <p class="adm-nota">Solo estetica e comandi: niente punti né vantaggi in partita.</p></div>`;
   d.querySelector('.adm-box').onclick = async e => {
@@ -602,6 +613,11 @@ function disegnaAdmin() {
     if (a === 'musica-gioco') { room?.send({ t: 'admin', cmd: 'musica-mia', on: false }); return; }
     if (a === 'apri-music') { location.href = 'music://'; return; }
     if (a === 'annuncio') { const t = d.querySelector('#adm-testo').value.trim(); if (!t) return; room?.send({ t: 'admin', cmd: 'annuncio', testo: t }); d.querySelector('#adm-testo').value = ''; return toast('📣 Mandato sulla TV', 1500); }
+    if (a === 'pioggia') return room?.send({ t: 'admin', cmd: 'pioggia', e: b.dataset.e });
+    if (a === 'suono') return room?.send({ t: 'admin', cmd: 'suono', s: b.dataset.s });
+    if (a === 'lobby' && !(await conferma({ e: '🏠', titolo: 'Chiudere la partita e tornare alla lobby?', si: 'Sì, alla lobby' }))) return;
+    if (a === 'wrapped' && !(await conferma({ e: '🎁', titolo: 'Fare la Wrapped e chiudere la serata?', si: 'Sì, Wrapped' }))) return;
+    if (a === 'monete-tutti' && !(await conferma({ e: '💰', titolo: 'Regalare 50 💰 a tutti?', si: 'Sì, offro io' }))) return;
     if (a === 'rimuovi' && !(await conferma({ e: '🚪', titolo: 'Togliere questo giocatore?', si: 'Sì, togli' }))) return;
     if ((a === 'aggiorna' || a === 'nuovo-codice') && !(await conferma({ e: a === 'aggiorna' ? '🔄' : '🔑', titolo: a === 'aggiorna' ? 'Ricaricare tutti i dispositivi?' : 'Cambiare il codice della stanza?', si: 'Sì' }))) return;
     room?.send({ t: 'admin', cmd: a, id, n: Number(b.dataset.n) || 0 });

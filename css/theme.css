@@ -424,6 +424,44 @@ input { font: inherit; }
 @keyframes mo-ubriaco { 25% { transform: rotate(-12deg) translateX(-4px); } 50% { transform: rotate(4deg) translateY(2px); } 75% { transform: rotate(10deg) translateX(4px); } }
 @keyframes mo-disco { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
 
+/* nuovi (dicembre 2026) */
+.cornice-sakura { --cor: conic-gradient(#FFD1E3, #FF8FB8, #FFFFFF, #FFB3D1, #FFD1E3); --cor-glow: rgba(255,179,209,.55); --cor-anim: cor-gira 9s linear infinite; }
+.cornice-tramonto { --cor: conic-gradient(#FF7E5F, #FEB47B, #FF6FA8, #8E54E9, #FF7E5F); --cor-glow: rgba(255,126,95,.5); }
+.cornice-pizza { --cor: repeating-conic-gradient(#F2C14E 0 25deg, #E63946 25deg 40deg, #F2C14E 40deg 55deg, #2A9D8F 55deg 62deg); --cor-glow: rgba(242,193,78,.45); --cor-anim: cor-gira 10s linear infinite; }
+.cornice-mimetica { --cor: conic-gradient(#4B5320, #8A9A5B, #3B3B2B, #A3A380, #4B5320, #6B7B3A, #4B5320); --cor-glow: rgba(138,154,91,.35); }
+.cornice-orosa { --cor: conic-gradient(#F7C6B5, #B76E79, #FFE4D9, #C98B8B, #F7C6B5); --cor-glow: rgba(247,198,181,.6); --cor-anim: cor-brilla 3s ease-in-out infinite; }
+.cornice-vapor { --cor: conic-gradient(#FF71CE, #01CDFE, #05FFA1, #B967FF, #FFFB96, #FF71CE); --cor-glow: rgba(185,103,255,.65); --cor-anim: cor-gira 4s linear infinite; }
+.cornice-aurora { --cor: conic-gradient(#00F5A0, #00D9F5, #7B2FF7, #00F5A0, #B5FFD9, #00F5A0); --cor-glow: rgba(0,245,160,.6); --cor-anim: cor-aurora 5s ease-in-out infinite; }
+.cornice-stellata { --cor: conic-gradient(#0B1D51, #1E3A8A, #FFD23C, #0B1D51, #3B5BDB, #FFE58A, #0B1D51); --cor-glow: rgba(255,210,60,.5); --cor-anim: cor-gira 12s linear infinite; }
+.cornice-radar { --cor: conic-gradient(rgba(61,220,151,0) 0 270deg, #3DDC97 330deg, #CFFFE6 360deg); --cor-glow: rgba(61,220,151,.6); --cor-anim: cor-gira 1.6s linear infinite; }
+.cornice-ape { --cor: repeating-conic-gradient(#FFC800 0 20deg, #1A1A1A 20deg 40deg); --cor-glow: rgba(255,200,0,.45); --cor-anim: cor-scatti 3s steps(9) infinite; }
+@keyframes cor-aurora { 0%, 100% { transform: rotate(0); filter: hue-rotate(0); } 50% { transform: rotate(180deg); filter: hue-rotate(60deg) brightness(1.2); } }
+.nome-orosa { --nome: linear-gradient(90deg, #F7C6B5, #B76E79, #FFE4D9, #B76E79); }
+.nome-oceano { --nome: linear-gradient(90deg, #00B4D8, #90E0EF, #0077B6, #00B4D8); --nome-anim: nome-scorri 3.5s linear infinite; }
+.nome-lava { --nome: linear-gradient(90deg, #FF3D00, #3A0000, #FFB300, #FF3D00); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,61,0,.7)); }
+.nome-vapor { --nome: linear-gradient(90deg, #FF71CE, #01CDFE, #05FFA1, #B967FF, #FF71CE); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-aurora { --nome: linear-gradient(90deg, #00F5A0, #00D9F5, #7B2FF7, #00F5A0); --nome-anim: nome-scorri 4s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(0,245,160,.6)); }
+.nome-glitch { --nome: linear-gradient(90deg, #00FFF0, #FF00C8, #FFFFFF, #00FFF0); --nome-anim: nome-glitch 2s steps(1) infinite; }
+@keyframes nome-glitch { 0%, 100% { background-position: 0 0; } 40% { background-position: 60% 0; } 43% { background-position: 140% 0; } 46% { background-position: 0 0; } 80% { background-position: 100% 0; } }
+.mossa-rimbalzo { --mossa: mo-rimbalzo 1.2s cubic-bezier(.3,0,.5,1) infinite; }
+.mossa-pendolo { --mossa: mo-pendolo 2.4s ease-in-out infinite; }
+.mossa-gelatina { --mossa: mo-gelatina 2s ease-in-out infinite; }
+.mossa-headbang { --mossa: mo-headbang .6s ease-in-out infinite; }
+.mossa-fantasma { --mossa: mo-fantasma 3.5s ease-in-out infinite; }
+.mossa-elicottero { --mossa: mo-elicottero 2.6s ease-in-out infinite; }
+@keyframes mo-rimbalzo { 0%, 100% { transform: translateY(0) scale(1.1, .9); } 10% { transform: translateY(0) scale(1); } 50% { transform: translateY(-18px); } 90% { transform: translateY(0) scale(1); } }
+@keyframes mo-pendolo { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes mo-gelatina { 0%, 60%, 100% { transform: scale(1); } 10% { transform: scale(1.15, .85); } 20% { transform: scale(.88, 1.12); } 30% { transform: scale(1.07, .93); } 40% { transform: scale(.97, 1.03); } }
+@keyframes mo-headbang { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(10deg) translateY(4px); } }
+@keyframes mo-fantasma { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .35; transform: translateY(-8px); } }
+@keyframes mo-elicottero { 0%, 20% { transform: rotate(0) translateY(0); } 50% { transform: rotate(720deg) translateY(-12px); } 70%, 100% { transform: rotate(720deg) translateY(0); } }
+.cornice-buconero { --cor: conic-gradient(#000, #2B1055, #000, #7B2FF7, #000, #FF8C00, #000); --cor-glow: rgba(123,47,247,.9); --cor-anim: cor-gira 1.8s linear infinite; }
+.cornice-olimpo { --cor: conic-gradient(#FFFFFF, #FFE58A, #8FE3FF, #FFFFFF, #FFD23C, #FFFFFF); --cor-glow: rgba(255,240,180,1); --cor-anim: cor-olimpo 1.6s steps(1) infinite; }
+@keyframes cor-olimpo { 0%, 100% { filter: brightness(1); } 8% { filter: brightness(2.2); } 12% { filter: brightness(1); } 16% { filter: brightness(1.8); } 20% { filter: brightness(1); } }
+.nome-oroliquido { --nome: linear-gradient(90deg, #8A5A00, #FFE58A, #FFFFFF, #FFC93C, #8A5A00); --nome-anim: nome-scorri 1.6s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,201,60,.95)); }
+.mossa-teletrasporto { --mossa: mo-teletrasporto 4s steps(1) infinite; }
+@keyframes mo-teletrasporto { 0%, 100% { transform: none; opacity: 1; } 70% { opacity: .2; transform: translateX(-10px) scale(.8); } 72% { opacity: .2; transform: translateX(10px) scale(.8); } 74% { transform: none; opacity: 1; } }
+
 /* 👑 esclusivi del creatore */
 .cornice-creatore { --cor: conic-gradient(#FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A, #FFFFFF, #FFC93C, #FFE58A); --cor-glow: rgba(255,215,120,.95); --cor-anim: cor-creatore 3.5s linear infinite; }
 @keyframes cor-creatore { 0% { transform: rotate(0); filter: brightness(1); } 50% { filter: brightness(1.45) saturate(1.4); } 100% { transform: rotate(360deg); filter: brightness(1); } }

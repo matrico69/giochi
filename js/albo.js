@@ -244,6 +244,23 @@ export const NEGOZIO = [
   { ...M('trono', '🛸', 'Levitazione', 0), solo: true }, { ...T('creatore', '🧪', 'Il Creatore', 0), solo: true },
   T('saggio', '🧙', 'Il Saggio', 120), T('gattaro', '🐱', 'Gattaro/a', 40), T('palestrato', '💪', 'Palestrato', 60),
   T('nonno', '🧓', 'Nonno saggio', 50), T('caciarone', '📣', 'Caciarone', 100), T('immortale', '🦄', 'Immortale', 300),
+  // nuovi (dicembre 2026)
+  C('sakura', '🌸', 'Sakura', 90), C('tramonto', '🌅', 'Tramonto', 80), C('pizza', '🍕', 'Margherita', 70), C('mimetica', '🪖', 'Mimetica', 80),
+  C('orosa', '🌷', 'Oro rosa', 130), C('vapor', '📼', 'Vaporwave', 170), C('aurora', '🌠', 'Aurora boreale', 210), C('stellata', '✨', 'Notte stellata', 190),
+  C('radar', '📡', 'Radar', 160), C('ape', '🐝', 'Ape operosa', 75),
+  N('orosa', '🌷', 'Oro rosa', 90), N('oceano', '🌊', 'Oceano', 70), N('lava', '🌋', 'Lava', 110), N('vapor', '📼', 'Vaporwave', 130),
+  N('aurora', '🌠', 'Aurora', 140), N('glitch', '📺', 'Glitch', 160),
+  M('rimbalzo', '🏀', 'Rimbalzo', 90), M('pendolo', '🕰️', 'Pendolo', 70), M('gelatina', '🍮', 'Gelatina', 110), M('headbang', '🤘', 'Headbang', 120),
+  M('fantasma', '👻', 'Fantasmino', 130), M('elicottero', '🚁', 'Elicottero', 160),
+  T('pigiama', '🩳', 'Sempre in pigiama', 40), T('vip', '🎟️', 'VIP', 120), T('genio', '💡', 'Genio incompreso', 80), T('sirena', '🧜', 'Sirena', 70),
+  T('robot', '🤖', 'Mezzo robot', 70), T('tifoso', '📢', 'Ultrà', 60), T('mago', '🪄', 'Il Mago', 90), T('pirata', '🏴‍☠️', 'Pirata', 70),
+  T('cowboy', '🤠', 'Sceriffo', 70), T('panda', '🐼', 'Panda pigro', 40), T('squalo', '🦈', 'Lo Squalo', 110), T('poeta', '🪶', 'Poeta maledetto', 60),
+  T('ninja', '🥷', 'Ninja', 90), T('scienziato', '🔬', 'Scienziato pazzo', 80), T('re-pizza', '🍝', 'Re della carbonara', 50),
+  T('zombie', '🧟', 'Zombie del lunedì', 40), T('leone', '🦁', 'Cuor di leone', 100), T('diva', '💅', 'La Diva', 90),
+  // 👑 altri esclusivi del creatore (dicembre 2026)
+  { ...C('buconero', '🕳️', 'Buco nero', 0), solo: true }, { ...C('olimpo', '⚡', 'Olimpo', 0), solo: true },
+  { ...N('oroliquido', '🫠', 'Oro liquido', 0), solo: true }, { ...M('teletrasporto', '🌀', 'Teletrasporto', 0), solo: true },
+  { ...T('boss', '😎', 'Il Boss', 0), solo: true }, { ...T('dio', '🌩️', 'Dio della Caciara', 0), solo: true }, { ...T('admin', '🛠️', 'Admin supremo', 0), solo: true },
 ];
 // cappelli di prima: rimborsati una volta (prezzi di allora)
 const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };
@@ -269,6 +286,14 @@ export function compra(p, id, creatore = false) {
   g.monete -= o.prezzo; g.possiede.push(id); g.indossa[o.tipo] = id;
   salvaAlbo();
   return { ok: true, msg: `${o.e} ${o.nome} comprato!` };
+}
+// 🎁 regalo dell'admin: un oggetto a caso (non esclusivo) che non ha ancora, e lo indossa
+export function regalaOggetto(p) {
+  const g = scheda(p), liberi = NEGOZIO.filter(o => !o.solo && !g.possiede.includes(o.id));
+  if (!liberi.length) return null;
+  const o = liberi[Math.floor(Math.random() * liberi.length)];
+  g.possiede.push(o.id); g.indossa[o.tipo] = o.id; salvaAlbo();
+  return o;
 }
 export function indossa(p, id) {
   const o = oggetto(id), g = scheda(p);

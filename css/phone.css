@@ -262,5 +262,11 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .adm-az { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .adm-az button { border: 0; border-radius: 12px; padding: 7px 10px; font: 800 14px Nunito, system-ui, sans-serif; background: #FFE7A8; color: var(--ink); box-shadow: 0 2px 0 rgba(42,24,64,.15); }
 .adm-az button.rosso { background: #FFC2C2; }
+.adm-emo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.adm-emo button { border: 0; border-radius: 14px; padding: 6px 0; font-size: 26px; line-height: 1.3; background: #FFF3D6; box-shadow: 0 2px 0 rgba(42,24,64,.15); }
+.adm-emo button:active, .adm-suoni button:active { transform: translateY(2px); box-shadow: none; }
+.adm-suoni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.adm-suoni button { border: 0; border-radius: 14px; padding: 6px 4px; font: 800 12.5px Nunito, system-ui, sans-serif; color: var(--ink); background: #E8F1FF; box-shadow: 0 2px 0 rgba(42,24,64,.15); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.adm-suoni button span { font-size: 22px; line-height: 1.3; }
 .adm-nota { margin: 10px 0 0; font-size: .8em; color: var(--ink-soft); text-align: center; }
 .ng-o.solo { background: linear-gradient(160deg, #FFF6D6, #FFE3F4 60%, #E2F6FF); box-shadow: 0 0 0 2px #FFD25C, 0 3px 0 #EADCF9; }

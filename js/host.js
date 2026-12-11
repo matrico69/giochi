@@ -11,7 +11,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
@@ -208,8 +208,7 @@ function playerHello(peerId, msg) {
   else if (S.screen === 'game') sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: 'Si gioca!', text: 'Guarda la TV 📺', emoji: '👀' } });
   else sendScreen(p.id, { t: 'screen', view: 'lobby' });
 
-  if (eCreatore(p) && (isNew || wasOff) && entrataCreatore(p)) {}
-  else if (isNew) { sfx.join(); toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
+  if (isNew) { sfx.join(); toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
   else if (wasOff) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è tornato</span>`, 1800);
   renderPlayers(isNew ? p.id : null); renderScorebar(); save(); gmSync();
   if (S.current?.handlers?.onPlayerJoin) try { S.current.handlers.onPlayerJoin(p, isNew); } catch (e) { console.error(e); }
@@ -294,16 +293,15 @@ const adminOk = p => eCreatore(p) && adminSbloccato.has(p.peer);
 function listaAdmin() {
   return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
 }
-function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato(), musicaMia: musica.mia } : { t: 'admin', sbloccato: false }); }
-let ultimaEntrata = 0;
-function entrataCreatore(p) {
-  if (Date.now() - ultimaEntrata < 10 * 60e3) return false;   // non a ogni ricollegamento
-  ultimaEntrata = Date.now();
-  const d = el(`<div class="creatore-arriva"><div class="ca-luce"></div><div class="ca-av">${renderBust(p.avatar, { size: 190, emote: 'esulta' })}</div><div class="ca-t">👑 È arrivato il CREATORE</div><div class="ca-n">${esc(p.name)}</div></div>`);
-  $('#app').appendChild(d);
-  sfx.fanfare(); setTimeout(() => confetti({ count: 160 }), 400);
-  setTimeout(() => d.classList.add('via'), 3600); setTimeout(() => d.remove(), 4300);
-  return true;
+function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato(), musicaMia: musica.mia, schermo: S.screen, pausa: !!S.paused, emoteMute: !!S.emoteMute, overlay: !!S.overlay } : { t: 'admin', sbloccato: false }); }
+const SUONI_ADMIN = ['fanfara', 'applausi', 'ride', 'trombone', 'boom', 'tuono', 'stadio', 'magia', 'disco', 'mistero', 'razzo', 'fantasma'];
+const PIOGGIA_OK = ['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'];
+function pioggia(e) {
+  if (!PIOGGIA_OK.includes(e)) return;
+  $$('.pioggia-tv').forEach(x => x.remove());
+  const d = el(`<div class="pioggia-tv">${Array.from({ length: 46 }, () => `<span style="left:${(Math.random() * 100).toFixed(1)}%; --d:${(Math.random() * 1.6).toFixed(2)}s; --t:${(2.4 + Math.random() * 1.6).toFixed(2)}s; --r:${Math.round(Math.random() * 720 - 360)}deg; font-size:${Math.round(44 + Math.random() * 46)}px">${e}</span>`).join('')}</div>`);
+  $('#app').appendChild(d); sfx.pop();
+  setTimeout(() => d.remove(), 5000);
 }
 function annuncio(testo, da) {
   $$('.annuncio-tv').forEach(x => x.remove());
@@ -331,6 +329,17 @@ async function comandoAdmin(p, m) {
     case 'aggiorna': aggiornaTutti(); return;
     case 'nuovo-codice': nuovoCodice(); return;
     case 'musica-mia': musica.impostaMia(!!m.on); toast(m.on ? `🎵 Musica di ${esc(p.name)}: quella del gioco si spegne` : '🎮 Torna la musica del gioco'); break;
+    // nuovi comandi (dicembre 2026): sempre niente punti né vantaggi in partita
+    case 'regalo': if (q && !q.local) { const o = regalaOggetto(q); if (o) { toast(`🎁 ${esc(q.name)} riceve ${o.e} ${esc(o.nome)}!`); sfx.fanfare(); mandaPortafoglio(q); if (q.peer) net.send(q.peer, { t: 'negozio-esito', ok: true, msg: `🎁 Regalo del creatore: ${o.e} ${o.nome}!` }); } else toast(`🎁 ${esc(q.name)} ha già tutto!`); } break;
+    case 'monete-tutti': { const n = Math.max(0, Math.min(500, Number(m.n) || 50)); for (const x of playersList()) if (!x.local) { const g = scheda(x); g.monete = (g.monete || 0) + n; mandaPortafoglio(x); } salvaAlbo(); sfx.fanfare(); confetti({ count: 120 }); toast(`💰 +${n} a tutti, offre ${esc(p.name)}!`); break; }
+    case 'suono': if (SUONI_ADMIN.includes(m.s)) { audio.unlock?.(); m.s === 'applausi' || m.s === 'ride' ? sfx.emote(m.s) : sfx.speciale(m.s); } return;
+    case 'pioggia': pioggia(String(m.e || '🎉')); return;
+    case 'pausa': if (S.screen === 'game') setPaused(!S.paused); break;
+    case 'lobby': if (S.screen === 'game') lobby(); break;
+    case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
+    case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
+    case 'tema': nextTema(); break;
+    case 'emote-mute': setEmoteMute(!S.emoteMute); break;
   }
   setTimeout(mandaAdmin, 150);
 }
