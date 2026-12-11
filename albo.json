@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797000387804,
+ "aggiornato": 1797000406499,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -196,7 +196,7 @@
   {
    "id": "2026-12-11-tq80",
    "inizio": 1797000365039,
-   "ultima": 1797000382803,
+   "ultima": 1797000401498,
    "partite": [
     {
      "id": "party",
@@ -244,12 +244,13 @@
     }
    ],
    "emote": {
-    "P8w9njxts": 2
+    "P8w9njxts": 3
    },
    "emotePreferite": {
     "P8w9njxts": {
      "speciale": 1,
-     "balla": 1
+     "balla": 1,
+     "scorreggia": 1
     }
    },
    "fusioni": []
