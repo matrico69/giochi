@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797032109924,
+ "aggiornato": 1797032115911,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -46,14 +46,15 @@
     "m-supereroe",
     "p-supernova",
     "t-goat",
-    "h-diamante"
+    "h-diamante",
+    "h-aurorareale"
    ],
    "indossa": {
     "cornice": "f-corona",
     "nome": "n-diamante",
     "mossa": "m-trono",
     "podio": "p-supernova",
-    "tema": "h-diamante",
+    "tema": "h-aurorareale",
     "titolo": "t-goat"
    },
    "serie": 0,
