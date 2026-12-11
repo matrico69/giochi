@@ -294,7 +294,7 @@ const adminOk = p => eCreatore(p) && adminSbloccato.has(p.peer);
 function listaAdmin() {
   return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
 }
-function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato() } : { t: 'admin', sbloccato: false }); }
+function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato(), musicaMia: musica.mia } : { t: 'admin', sbloccato: false }); }
 let ultimaEntrata = 0;
 function entrataCreatore(p) {
   if (Date.now() - ultimaEntrata < 10 * 60e3) return false;   // non a ogni ricollegamento
@@ -330,6 +330,7 @@ async function comandoAdmin(p, m) {
     case 'coriandoli': sfx.fanfare(); confetti({ count: 260 }); break;
     case 'aggiorna': aggiornaTutti(); return;
     case 'nuovo-codice': nuovoCodice(); return;
+    case 'musica-mia': musica.impostaMia(!!m.on); toast(m.on ? `🎵 Musica di ${esc(p.name)}: quella del gioco si spegne` : '🎮 Torna la musica del gioco'); break;
   }
   setTimeout(mandaAdmin, 150);
 }
@@ -1173,13 +1174,13 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 🪙</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
   openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">${esc(titolo || `Vince ${a?.name || '…'}!`)}</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}</div>`);
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
-  const myMed = p => [(S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  '), monete?.get(p.id) ? `+${monete.get(p.id)} 🪙` : ''].filter(Boolean).join('  ');
+  const myMed = p => [(S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  '), monete?.get(p.id) ? `+${monete.get(p.id)} 💰` : ''].filter(Boolean).join('  ');
   for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${pt.get(p)} ${unita} · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${pt.get(p)} ${unita}`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${pt.get(p)} ${unita}`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
   await waitNext();
   closeOverlay();
@@ -1512,7 +1513,7 @@ window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, ac
 window.caciara.regalaMonete = (pid, n) => {
   const p = S.players.get(pid); if (!p) return null;
   const g = scheda(p); g.monete = Math.max(0, (g.monete || 0) + (Number(n) || 0)); salvaAlbo();
-  mandaPortafoglio(p); toast(`🪙 ${n > 0 ? '+' : ''}${n} a ${p.name}`);
+  mandaPortafoglio(p); toast(`💰 ${n > 0 ? '+' : ''}${n} a ${p.name}`);
   return g.monete;
 };
 window.caciara.azzeraPin = pid => { azzeraPin(pid); return true; };

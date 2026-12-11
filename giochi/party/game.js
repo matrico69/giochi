@@ -41,7 +41,7 @@ const MINIGIOCHI = {
   porte: { nome: 'Le tre porte', e: '🚪', regole: 'Scegli una porta: dietro una c\'è il coccodrillo 🐊! Chi resta per ultimo vince.', durata: 0 },
   numero: { nome: 'Numero unico', e: '🎰', regole: 'Scegli un numero da 1 a 10: vince il più ALTO che nessun altro ha scelto. 3 giri!', durata: 0 },
   fune: { nome: 'Tiro alla fune', e: '🪢', regole: 'Due squadre: scuotete il telefono (o toccate a raffica) per tirare la corda dalla vostra parte!', durata: 15 },
-  gara: { nome: 'Corsa delle scommesse', e: '🏇', regole: 'Punta i tuoi 10 🪙 su chi vincerà la corsa! Durante la gara usa i gettoni rimasti: 🚀 boost al tuo corridore (2 🪙) o 🍌 buccia di banana al primo (3 🪙). Chi vince paga ×3: conta chi finisce con più gettoni!', durata: 0 },
+  gara: { nome: 'Corsa delle scommesse', e: '🏇', regole: 'Punta i tuoi 10 💰 su chi vincerà la corsa! Durante la gara usa i gettoni rimasti: 🚀 boost al tuo corridore (2 💰) o 🍌 buccia di banana al primo (3 💰). Chi vince paga ×3: conta chi finisce con più gettoni!', durata: 0 },
   simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
 };
 const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata'];
@@ -933,7 +933,7 @@ export default {
       await attendi(4000);
       return giocanti.map(p => { const b = borsa.get(p.id); return { id: p.id, b, tot: b.g + (b.r === vince.i ? b.n * PAGA : 0) }; })
         .sort((a, b) => b.tot - a.tot)
-        .map(({ id, b, tot }) => ({ id, v: -tot, zero: !tot, testo: `🪙 ${tot}${b.r == null ? ' · nessuna puntata' : b.r === vince.i ? ` · ✅ ${b.n}×${PAGA} su ${R[b.r].nome}` : ` · ❌ ${R[b.r].nome}`}` }));
+        .map(({ id, b, tot }) => ({ id, v: -tot, zero: !tot, testo: `💰 ${tot}${b.r == null ? ' · nessuna puntata' : b.r === vince.i ? ` · ✅ ${b.n}×${PAGA} su ${R[b.r].nome}` : ` · ❌ ${R[b.r].nome}`}` }));
     }
 
     const PALETTE = ['#FF7A6B', '#5ED6A8', '#63B8FF', '#B98BFF', '#FFD25C', '#FF8FB8', '#FFA45C', '#7FD3E8'];
@@ -1318,14 +1318,14 @@ export default {
       const t0 = performance.now();
       root.innerHTML = `<div class="ptp ptp-scom"><p class="ptp-t">🏇 Corsa di ${esc(d.tema)} · <span class="tm">${d.sec}</span> s</p><h1>Su chi punti?</h1>
         <div class="ptp-corr">${d.racers.map(c => `<button data-r="${c.i}" style="--c:${c.col}"><i>${c.i + 1}</i><span>${c.e}</span><b>${esc(c.nome)}</b></button>`).join('')}</div>
-        <div class="ptp-punt"><button data-d="-1">−</button><div><b class="n">${n}</b> 🪙<small>restano <span class="resta">${d.gettoni - n}</span> per sabotare</small></div><button data-d="1">＋</button></div>
-        <button class="btn big giallo ptp-ok" disabled>🪙 Scegli un corridore</button></div>`;
+        <div class="ptp-punt"><button data-d="-1">−</button><div><b class="n">${n}</b> 💰<small>restano <span class="resta">${d.gettoni - n}</span> per sabotare</small></div><button data-d="1">＋</button></div>
+        <button class="btn big giallo ptp-ok" disabled>💰 Scegli un corridore</button></div>`;
       const ok = root.querySelector('.ptp-ok');
       const agg = () => {
         root.querySelector('.n').textContent = n; root.querySelector('.resta').textContent = d.gettoni - n;
         root.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('sel', Number(b.dataset.r) === r));
         ok.disabled = r === null;
-        ok.textContent = r === null ? '🪙 Scegli un corridore' : `${mandata ? '✅ Puntati' : '🪙 Punta'} ${n} su ${d.racers[r].nome}`;
+        ok.textContent = r === null ? '💰 Scegli un corridore' : `${mandata ? '✅ Puntati' : '💰 Punta'} ${n} su ${d.racers[r].nome}`;
         ok.classList.toggle('menta', mandata); ok.classList.toggle('giallo', !mandata);
       };
       root.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { r = Number(b.dataset.r); mandata = false; api.vibrate(15); agg(); });
@@ -1337,10 +1337,10 @@ export default {
       // 🍌 pannello sabotaggio: i gettoni li conta anche la TV
       let g = d.g, pausa = false;
       root.innerHTML = `<div class="ptp ptp-sab"><p class="ptp-t">🏇 Guarda la corsa sulla TV!</p>
-        <div class="ptp-borsa">🪙 <b>${g}</b> <small>gettoni</small></div>
+        <div class="ptp-borsa">💰 <b>${g}</b> <small>gettoni</small></div>
         ${d.mio ? `<div class="ptp-mio" style="--c:${d.mio.col}"><i>${d.mio.i + 1}</i><span>${d.mio.e}</span><b>Hai puntato su ${esc(d.mio.nome)}</b></div>` : '<p>Non hai puntato: puoi solo tirare bucce 😈</p>'}
-        ${d.mio ? `<button class="ptp-sb boost" data-a="boost"><span>🚀</span><b>Boost al mio!</b><small>${d.boost} 🪙</small></button>` : ''}
-        <button class="ptp-sb buccia" data-a="buccia"><span>🍌</span><b>Buccia al primo!</b><small>${d.buccia} 🪙</small></button></div>`;
+        ${d.mio ? `<button class="ptp-sb boost" data-a="boost"><span>🚀</span><b>Boost al mio!</b><small>${d.boost} 💰</small></button>` : ''}
+        <button class="ptp-sb buccia" data-a="buccia"><span>🍌</span><b>Buccia al primo!</b><small>${d.buccia} 💰</small></button></div>`;
       const agg = () => {
         root.querySelector('.ptp-borsa b').textContent = g;
         root.querySelectorAll('[data-a]').forEach(b => b.disabled = pausa || g < d[b.dataset.a]);

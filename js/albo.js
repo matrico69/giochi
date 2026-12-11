@@ -265,7 +265,7 @@ export function compra(p, id, creatore = false) {
   const o = oggetto(id), g = scheda(p);
   if (!o || (o.solo && !creatore)) return { ok: false, msg: 'Oggetto sconosciuto' };
   if (g.possiede.includes(id)) return indossa(p, id);
-  if (g.monete < o.prezzo) return { ok: false, msg: `Ti mancano ${o.prezzo - g.monete} 🪙` };
+  if (g.monete < o.prezzo) return { ok: false, msg: `Ti mancano ${o.prezzo - g.monete} 💰` };
   g.monete -= o.prezzo; g.possiede.push(id); g.indossa[o.tipo] = id;
   salvaAlbo();
   return { ok: true, msg: `${o.e} ${o.nome} comprato!` };

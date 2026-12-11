@@ -90,7 +90,7 @@
     .qr-box svg { width: 100%; height: 100%; display: block; }
     .qr-cod { font-size: 20px; margin: 0; } .qr-cod b { letter-spacing: .15em; }
     .qr-url { font-size: 12px; opacity: .6; word-break: break-all; margin: 0; }
-    /* 🪙 regala monete */
+    /* 💰 regala monete */
     .mon-card { width: min(640px, 94vw); max-height: 88vh; align-items: stretch; }
     .mon-lista { overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px; }
     .mon-r { display: grid; grid-template-columns: 1fr 104px auto; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border-radius: 16px; box-shadow: 0 2px 0 rgba(42,24,64,.08); }
@@ -117,7 +117,7 @@
       <button class="chip" id="b-qr" title="QR grande per entrare col tuo telefono vero">📲 Entra col telefono</button>
       <button class="chip" id="t-online" title="Acceso: puoi entrare anche col tuo telefono vero inquadrando il QR della TV (serve internet). Spento: tutto solo in questo browser.">📱 Anche telefono vero</button>
       <button class="chip" id="b-ricomincia">🔄 Ricomincia</button>
-      <button class="chip" id="b-monete" title="Regala monete ai giocatori (per provare il negozio)">🪙 Monete</button>
+      <button class="chip" id="b-monete" title="Regala monete ai giocatori (per provare il negozio)">💰 Monete</button>
       <span class="sp"></span>
       <button class="chip" id="b-elenco">📋 Segnalazioni</button>
       <button class="chip bug" id="b-segnala">🐞 Segnala <i id="n-err"></i></button>
@@ -325,13 +325,13 @@ $$('[data-n]').forEach(b => b.onclick = () => {
 $('#t-tu').onclick = () => { imp.tu = !imp.tu; salvaImp(); disegnaBarra(); avvia(true); };
 $('#t-gm').onclick = () => { imp.gm = !imp.gm; salvaImp(); disegnaBarra(); if (imp.gm) mettiGM(); else { togliGM(); mettiGM(); } toast(imp.gm ? '🎛️ Game master collegato' : '🎛️ Game master tolto: ora c\'è il 👑 capo lobby'); };
 $('#b-qr').onclick = mostraQR;
-// 🪙 regala monete a chi vuoi (scritto nell'albo della TV, come se le avesse vinte)
+// 💰 regala monete a chi vuoi (scritto nell'albo della TV, come se le avesse vinte)
 function finestraMonete() {
   document.querySelector('.qr-lab')?.remove();
   const tvw = $('#f-tv')?.contentWindow;
   const lista = tvw?.caciara?.monete?.() || [];
   const d = document.createElement('div'); d.className = 'qr-lab';
-  d.innerHTML = `<div class="qr-card mon-card"><h2>🪙 Regala monete</h2><div class="mon-lista">${lista.length ? lista.map(g => `<div class="mon-r" data-id="${esc(g.id)}"><b>${esc(g.nome)}</b><span class="mon-n">${g.monete} 🪙</span>
+  d.innerHTML = `<div class="qr-card mon-card"><h2>💰 Regala monete</h2><div class="mon-lista">${lista.length ? lista.map(g => `<div class="mon-r" data-id="${esc(g.id)}"><b>${esc(g.nome)}</b><span class="mon-n">${g.monete} 💰</span>
       <span class="mon-t">${[-50, 10, 50, 100, 500].map(n => `<button class="mon-b ${n < 0 ? 'meno' : ''}" data-n="${n}">${n > 0 ? '+' : ''}${n}</button>`).join('')}</span></div>`).join('') : '<p>Nessun giocatore nella TV.</p>'}</div>
     <button class="mon-x" id="qr-x">Chiudi</button></div>`;
   document.body.appendChild(d);
@@ -340,7 +340,7 @@ function finestraMonete() {
     const b = e.target.closest('[data-n]'); if (!b) return;
     const r = b.closest('.mon-r');
     const tot = tvw?.caciara?.regalaMonete?.(r.dataset.id, Number(b.dataset.n));
-    if (tot != null) r.querySelector('.mon-n').textContent = tot + ' 🪙';
+    if (tot != null) r.querySelector('.mon-n').textContent = tot + ' 💰';
   };
 }
 $('#b-monete').onclick = finestraMonete;

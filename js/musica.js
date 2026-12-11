@@ -171,12 +171,15 @@ function avviaFile(buf, guad = 1) {
   };
 }
 
+let mia = false, voluto = null;   // musica tua al posto di quella del gioco; ultimo brano chiesto
 export const musica = {
   get vol() { return vol; },
   get id() { return corrente?.id || null; },
   /** fa partire il brano `id` (lobby o id del gioco) con dissolvenza; null = silenzio */
   suona(id) {
-    if (corrente?.id === id) return;
+    voluto = id;
+    if (mia) id = null;              // c'è la musica di Marco (Apple Music dal telefono): il gioco sta zitto
+    if (corrente?.id === id || (!corrente && !id)) return;
     if (!prepara()) return;
     corrente?.stop(); corrente = null;
     if (!id) return;
@@ -185,6 +188,9 @@ export const musica = {
     applicaVolume(.3);   // il volume generale resta: ogni brano sfuma da solo in entrata e in uscita
   },
   ferma() { this.suona(null); },
+  /** la musica la mette qualcuno dal suo telefono (Apple Music + AirPlay/casse): quella del gioco si spegne; false = torna */
+  get mia() { return mia; },
+  impostaMia(on) { mia = !!on; const v = voluto; corrente?.stop(); corrente = null; this.suona(v); },
   /** volume 0..1 (salvato su questa TV) */
   volume(v) {
     vol = Math.max(0, Math.min(1, Number(v) || 0));
