@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797031493338,
+ "aggiornato": 1797031501821,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -48,7 +48,7 @@
    "indossa": {
     "cornice": "f-corona",
     "nome": "n-diamante",
-    "mossa": "m-supereroe",
+    "mossa": "m-trono",
     "podio": "p-creatore",
     "tema": "h-reale"
    },
