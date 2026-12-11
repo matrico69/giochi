@@ -370,3 +370,13 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .phead .me { min-width: 64px; }
 /* titolo del negozio su una riga sola (con 🏆 Collezioni andava a capo) */
 .ng-top h2 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(20px, 6.4vw, 26px); }
+/* 📱 terza ondata dei temi (sempre chiari) */
+.tematel-pistacchio { --tt-a: #E2F5C8; --tt-b: #F3FAE6; --tt-base: #FBFEF5; --tt-pat: radial-gradient(ellipse 5px 7px, rgba(120,170,60,.25) 60%, transparent 70%); --tt-size: 38px 34px; }
+.tematel-ciliegia { --tt-a: #FFD6DE; --tt-b: #FFF0F3; --tt-base: #FFF8F9; --tt-pat: radial-gradient(circle at 40% 60%, rgba(230,40,70,.3) 0 4px, transparent 4.5px), radial-gradient(circle at 60% 60%, rgba(230,40,70,.3) 0 4px, transparent 4.5px); --tt-size: 44px 44px; --tt-anim: tt-cade 20s linear infinite; }
+.tematel-cotone { --tt-a: #FFD6F0; --tt-b: #D6EEFF; --tt-base: #FFFAFE; --tt-pat: radial-gradient(circle, rgba(255,255,255,.95) 0 14px, transparent 15px); --tt-size: 70px 60px; --tt-anim: tt-scorri 26s linear infinite; }
+.tematel-albicocca { --tt-a: #FFE0C2; --tt-b: #FFF1E3; --tt-base: #FFFAF4; --tt-pat: linear-gradient(135deg, rgba(255,160,90,.12) 25%, transparent 25% 50%, rgba(255,160,90,.12) 50% 75%, transparent 75%); --tt-size: 30px 30px; }
+.tematel-ortensia { --tt-a: #E3D9FF; --tt-b: #D9F0FF; --tt-base: #FBFAFF; --tt-pat: radial-gradient(circle, rgba(150,120,230,.22) 0 3px, transparent 3.5px), radial-gradient(circle, rgba(100,170,240,.22) 0 3px, transparent 3.5px); --tt-size: 22px 22px, 31px 31px; --tt-anim: tt-sale 22s linear infinite; }
+.tematel-bosco { --tt-a: #D6F2DD; --tt-b: #EEF8E8; --tt-base: #F8FCF6; --tt-pat: linear-gradient(to top, rgba(60,140,80,.14) 0 30%, transparent 30%), radial-gradient(circle at 50% 30%, rgba(60,140,80,.14) 0 9px, transparent 10px); --tt-size: 36px 48px; }
+/* 👑 temi del creatore */
+.tematel-diamante { --tt-a: #E6F7FF; --tt-b: #F0E8FF; --tt-base: #FDFEFF; --tt-pat: conic-gradient(from 45deg, rgba(155,217,245,.35) 0 25%, transparent 25% 50%, rgba(201,168,255,.3) 50% 75%, transparent 75%), linear-gradient(115deg, transparent 40%, rgba(255,255,255,.9) 50%, transparent 60%); --tt-size: 34px 34px, 300% 100%; --tt-anim: tt-luccica 5s linear infinite; }
+.tematel-aurorareale { --tt-a: #D2FFF0; --tt-b: #E6DBFF; --tt-base: #FBFFFD; --tt-pat: linear-gradient(100deg, rgba(0,245,160,.18), rgba(0,217,245,.18), rgba(123,47,247,.15), rgba(0,245,160,.18)), radial-gradient(circle, rgba(224,168,0,.35) 0 1.5px, transparent 2px); --tt-size: 300% 100%, 30px 30px; --tt-anim: tt-luccica 9s linear infinite; }

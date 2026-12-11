@@ -296,6 +296,17 @@ export const NEGOZIO = [
   { ...T('capitano', '🧑‍🚀', 'Capitano spaziale', 0), impresa: 'fuga' }, { ...T('enciclopedia', '📚', 'Enciclopedia vivente', 0), impresa: 'quiz5' },
   { ...M('chiacchierone', '🗣️', 'Chiacchierone', 0), impresa: 'emote100' }, { ...T('cucchiaio', '🥄', 'Cucchiaio di legno', 0), impresa: 'ultimi10' },
   { ...TT('festaiolo', '🎉', 'Festaiolo', 0), impresa: 'serate5' }, { ...N('collezionista', '🗄️', 'Nome del collezionista', 0), impresa: 'collezioni3' },
+  // 🛍️ terza ondata per tutti (dicembre 2026)
+  C('tigre', '🐯', 'Tigre', 110), C('caffe', '☕', 'Caffè', 50), C('nuvola', '☁️', 'Nuvoletta', 70), C('tropicale', '🌴', 'Tropicale', 120),
+  C('rubino', '❤️', 'Rubino', 160), C('smeraldo', '💚', 'Smeraldo', 160), C('zaffiro', '💙', 'Zaffiro', 160), C('pavone', '🦚', 'Pavone', 190),
+  N('rubino', '❤️', 'Nome rubino', 110), N('smeraldo', '💚', 'Nome smeraldo', 110), N('zaffiro', '💙', 'Nome zaffiro', 110), N('caramello', '🍮', 'Caramello', 70),
+  N('pistacchio', '🌰', 'Pistacchio', 60), N('tigre', '🐯', 'Tigrato', 120), N('bubble', '🫧', 'Bubblegum', 90), N('notte', '🌙', 'Notte stellata', 140),
+  M('robot', '🤖', 'Robot', 100), M('yoga', '🧘', 'Yoga', 70), M('twist', '🕺', 'Twist', 110), M('molla', '🪀', 'Molla', 90), M('ninja', '🥷', 'Scatto ninja', 130), M('saluto', '👋', 'Saluto', 50),
+  T('rapper', '🎤', 'Rapper di quartiere', 70), T('sushi', '🍣', 'Divoratore di sushi', 50), T('gamer', '🎮', 'Gamer incallito', 60), T('ritardatario', '⏰', 'Sempre in ritardo', 40),
+  T('filosofo', '🤔', 'Filosofo da bar', 60), T('ballerino', '💃', 'Re della pista', 80), T('cuoco', '🍝', 'Mamma della pasta', 50), T('spia', '🕵️', 'Agente segreto', 90),
+  T('surfista', '🏄', 'Surfista', 60), T('astrologo', '🔮', 'Astrologo', 70), T('bradipo', '🦥', 'Bradipo ufficiale', 40), T('unicorno', '🦄', 'Unicorno raro', 150),
+  P('cioccolato', '🍫', 'Podio di cioccolato', 120), P('prato', '🌱', 'Podio prato', 100), P('oceano', '🌊', 'Podio oceano', 140), P('caramelle', '🍬', 'Podio caramelle', 150), P('notte', '🌙', 'Podio notturno', 170),
+  TT('pistacchio', '🌰', 'Pistacchio', 70), TT('ciliegia', '🍒', 'Ciliegia', 80), TT('cotone', '🍭', 'Zucchero filato', 100), TT('albicocca', '🍑', 'Albicocca', 60), TT('ortensia', '💐', 'Ortensia', 90), TT('bosco', '🌲', 'Bosco', 90),
   // 👑 altri esclusivi del creatore (dicembre 2026)
   { ...C('buconero', '🕳️', 'Buco nero', 0), solo: true }, { ...C('olimpo', '⚡', 'Olimpo', 0), solo: true },
   { ...N('oroliquido', '🫠', 'Oro liquido', 0), solo: true }, { ...M('teletrasporto', '🌀', 'Teletrasporto', 0), solo: true },
@@ -307,6 +318,13 @@ export const NEGOZIO = [
   ...[['viva', '🦄', 'Leggenda vivente'], ['mente', '🧠', 'Mente suprema'], ['designer', '🎮', 'Il Game Designer'], ['imperatore', '🔥', 'Imperatore della Caciara'], ['goat', '🐐', 'Il GOAT'], ['futuro', '🛸', 'Viene dal futuro'], ['padrone', '🏰', 'Padrone di casa'], ['codice', '💻', 'Scrive il codice del gioco']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
   ...[['supernova', '💥', 'Podio supernova'], ['matrix', '🟩', 'Podio Matrix'], ['trono', '🪑', 'Trono di velluto']].map(([id, e, n]) => ({ ...P(id, e, n, 0), solo: true })),
   ...[['reale', '👑', 'Tema reale'], ['olografico', '🪩', 'Tema olografico'], ['stelleoro', '⭐', 'Stelle d\'oro']].map(([id, e, n]) => ({ ...TT(id, e, n, 0), solo: true })),
+  // 👑 terza ondata del creatore
+  ...[['dragone', '🐉', 'Drago'], ['eclissi', '🌑', 'Eclissi'], ['portale', '🌀', 'Portale']].map(([id, e, n]) => ({ ...C(id, e, n, 0), solo: true })),
+  ...[['plasma', '⚡', 'Nome al plasma'], ['eclissi', '🌑', 'Nome eclissi'], ['cosmo', '🌌', 'Nome cosmico']].map(([id, e, n]) => ({ ...N(id, e, n, 0), solo: true })),
+  ...[['meteora', '☄️', 'Meteora'], ['ologramma', '📡', 'Ologramma'], ['carica', '🔋', 'Supercarica']].map(([id, e, n]) => ({ ...M(id, e, n, 0), solo: true })),
+  ...[['architetto', '📐', 'L\'Architetto'], ['rederere', '👑', 'Re dei Re'], ['fondatore', '🏛️', 'Il Fondatore'], ['mrcaciara', '🎩', 'Mr. Caciara'], ['incognito', '🥸', 'Dev in incognito']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
+  ...[['eclissi', '🌑', 'Podio eclissi'], ['arcobalenoreale', '🌈', 'Arcobaleno reale']].map(([id, e, n]) => ({ ...P(id, e, n, 0), solo: true })),
+  ...[['diamante', '💎', 'Tema diamante'], ['aurorareale', '🌠', 'Aurora reale']].map(([id, e, n]) => ({ ...TT(id, e, n, 0), solo: true })),
 ];
 // cappelli di prima: rimborsati una volta (prezzi di allora)
 const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };

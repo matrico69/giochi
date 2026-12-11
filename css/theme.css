@@ -558,3 +558,61 @@ input { font: inherit; }
 .podio-matrix { --pod: linear-gradient(#002B11, #000); --pod-fx: repeating-linear-gradient(90deg, rgba(0,255,102,.75) 0 2px, transparent 2px 11px), repeating-linear-gradient(0deg, transparent 0 6px, rgba(0,0,0,.85) 6px 11px); --pod-size: 100% 100%, 100% 160px; --pod-anim: pod-matrix 1.4s linear infinite; --pod-glow: rgba(0,255,102,.8); }
 @keyframes pod-matrix { to { background-position: 0 0, 0 160px; } }
 .podio-trono { --pod: linear-gradient(90deg, #E0A800 0 8px, #8B0F2E 8px calc(100% - 8px), #E0A800 calc(100% - 8px)); --pod-fx: radial-gradient(circle, rgba(255,229,138,.55) 0 2px, transparent 3px) 0 0 / 24px 24px, linear-gradient(115deg, transparent 35%, rgba(255,229,138,.6) 50%, transparent 65%); --pod-size: 24px 24px, 250% 100%; --pod-anim: pod-scorri 3s linear infinite; --pod-glow: rgba(255,210,92,.9); }
+
+/* 🛍️ terza ondata (dicembre 2026) */
+.cornice-tigre { --cor: repeating-conic-gradient(#FF9A1F 0 14deg, #1E1208 14deg 22deg); --cor-glow: rgba(255,154,31,.6); --cor-anim: cor-gira 9s linear infinite; }
+.cornice-caffe { --cor: conic-gradient(#3B2314, #8B5A33, #D9B38C, #8B5A33, #3B2314); --cor-glow: rgba(139,90,51,.5); --cor-anim: cor-gira 6s linear infinite; }
+.cornice-nuvola { --cor: conic-gradient(#FFFFFF, #9CCBFF, #FFFFFF, #7FB8F5, #FFFFFF); --cor-glow: rgba(156,203,255,.9); --cor-anim: cor-pulsa 3s ease-in-out infinite; }
+.cornice-tropicale { --cor: conic-gradient(#00C9A7, #FFD25C, #FF6F91, #00C9A7); --cor-glow: rgba(0,201,167,.6); --cor-anim: cor-gira 4s linear infinite; }
+.cornice-rubino { --cor: conic-gradient(#7A0019, #FF2E55, #FFB3C1, #FF2E55, #7A0019); --cor-glow: rgba(255,46,85,.75); --cor-anim: cor-brilla 2.4s ease-in-out infinite; }
+.cornice-smeraldo { --cor: conic-gradient(#004D2A, #00C46A, #B8FFD9, #00C46A, #004D2A); --cor-glow: rgba(0,196,106,.75); --cor-anim: cor-brilla 2.4s ease-in-out infinite; }
+.cornice-zaffiro { --cor: conic-gradient(#001F66, #2E6BFF, #B8CCFF, #2E6BFF, #001F66); --cor-glow: rgba(46,107,255,.75); --cor-anim: cor-brilla 2.4s ease-in-out infinite; }
+.cornice-pavone { --cor: conic-gradient(#0B6E4F, #1FB2A6, #2E6BFF, #7B2FF7, #1FB2A6, #E0A800, #0B6E4F); --cor-glow: rgba(31,178,166,.75); --cor-anim: cor-aurora 5s ease-in-out infinite; }
+
+.nome-rubino { --nome: linear-gradient(90deg, #B3002D, #FF6F8B, #FFFFFF, #FF2E55, #B3002D); --nome-anim: nome-scorri 2.6s linear infinite; }
+.nome-smeraldo { --nome: linear-gradient(90deg, #007A43, #5CFFAE, #FFFFFF, #00C46A, #007A43); --nome-anim: nome-scorri 2.6s linear infinite; }
+.nome-zaffiro { --nome: linear-gradient(90deg, #1B3FB5, #7FA6FF, #FFFFFF, #2E6BFF, #1B3FB5); --nome-anim: nome-scorri 2.6s linear infinite; }
+.nome-caramello { --nome: linear-gradient(180deg, #FFE0A3, #E0902E 60%, #A35A12); }
+.nome-pistacchio { --nome: linear-gradient(180deg, #E6F7C0, #A8D55E 60%, #6E9A2A); }
+.nome-tigre { --nome: repeating-linear-gradient(110deg, #FFB347 0 22px, #FF8A1F 22px 30px, #3A2208 30px 33px); --nome-anim: nome-scorri 6s linear infinite; }
+.nome-bubble { --nome: linear-gradient(90deg, #FF9DD2, #B8E8FF, #FFD1F0, #FF9DD2); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-notte { --nome: linear-gradient(90deg, #3A2A9E, #7FA6FF, #FFF6C8, #7FA6FF, #3A2A9E); --nome-anim: nome-scorri 4s linear infinite; }
+
+.mossa-robot { --mossa: mo-robot 2s steps(1) infinite; }
+@keyframes mo-robot { 0%, 100% { transform: none; } 25% { transform: rotate(-8deg); } 50% { transform: translateY(-5px); } 75% { transform: rotate(8deg); } }
+.mossa-yoga { --mossa: mo-yoga 5s ease-in-out infinite; }
+@keyframes mo-yoga { 0%, 100% { transform: scale(1); } 45%, 55% { transform: scale(1.08) translateY(-3px); } }
+.mossa-twist { --mossa: mo-twist 1s ease-in-out infinite; }
+@keyframes mo-twist { 0%, 100% { transform: skewX(-8deg) rotate(-5deg); } 50% { transform: skewX(8deg) rotate(5deg); } }
+.mossa-molla { --mossa: mo-molla 1.6s ease-in-out infinite; }
+@keyframes mo-molla { 0%, 100% { transform: scaleY(1) translateY(0); } 20% { transform: scaleY(.8) translateY(4px); } 45% { transform: scaleY(1.15) translateY(-16px); } 70% { transform: scaleY(.95) translateY(0); } }
+.mossa-ninja { --mossa: mo-ninja 3s ease-in-out infinite; }
+@keyframes mo-ninja { 0%, 70%, 100% { transform: none; opacity: 1; } 75% { transform: translateX(-14px) skewX(-15deg); opacity: .5; } 80% { transform: translateX(14px) skewX(15deg); opacity: .5; } 85% { transform: none; opacity: 1; } }
+.mossa-saluto { --mossa: mo-saluto 3s ease-in-out infinite; }
+@keyframes mo-saluto { 0%, 50%, 100% { transform: rotate(0); } 60% { transform: rotate(-10deg); } 70% { transform: rotate(8deg); } 80% { transform: rotate(-6deg); } 90% { transform: rotate(3deg); } }
+
+.podio-cioccolato { --pod: linear-gradient(#8B5A33, #4A2A14); --pod-fx: repeating-linear-gradient(90deg, transparent 0 22px, rgba(0,0,0,.18) 22px 24px), repeating-linear-gradient(0deg, transparent 0 22px, rgba(0,0,0,.18) 22px 24px); --pod-glow: rgba(139,90,51,.5); }
+.podio-prato { --pod: linear-gradient(#9BE36D, #3FA34D); --pod-fx: radial-gradient(circle, #FFF 0 2px, #FFE066 2px 3.5px, transparent 4px) 0 0 / 34px 30px; --pod-anim: pod-brilla 3s ease-in-out infinite; --pod-glow: rgba(155,227,109,.6); }
+.podio-oceano { --pod: linear-gradient(#7FD8FF, #1F6FD9); --pod-fx: radial-gradient(circle at 50% 120%, transparent 14px, rgba(255,255,255,.45) 15px 17px, transparent 18px) 0 0 / 40px 22px; --pod-anim: pod-onde 3s linear infinite; --pod-glow: rgba(31,111,217,.6); }
+@keyframes pod-onde { to { background-position: 40px 0; } }
+.podio-caramelle { --pod: repeating-linear-gradient(135deg, #FF6F91 0 14px, #FFFFFF 14px 28px); --pod-fx: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%); --pod-size: 250% 100%; --pod-anim: pod-scorri 2.8s linear infinite; --pod-glow: rgba(255,111,145,.6); }
+.podio-notte { --pod: linear-gradient(#3A2A9E, #120A40); --pod-fx: radial-gradient(circle, #FFF6C8 0 1.5px, transparent 2.5px) 0 0 / 26px 26px, radial-gradient(circle at 75% 25%, #FFF6C8 0 9px, transparent 10px); --pod-anim: pod-brilla 2.4s ease-in-out infinite; --pod-glow: rgba(127,166,255,.6); }
+
+/* 👑 terza ondata del creatore */
+.cornice-dragone { --cor: conic-gradient(#00552E, #19C37D, #FFE066, #FF6B3D, #8B0F2E, #19C37D, #00552E); --cor-glow: rgba(255,107,61,.95); --cor-anim: cor-dragone 1.6s ease-in-out infinite; }
+@keyframes cor-dragone { 0% { transform: rotate(0) scale(1); } 30% { transform: rotate(120deg) scale(1.03); filter: brightness(1.1); } 40% { transform: rotate(150deg) scale(1.1); filter: brightness(1.8) saturate(1.4); } 100% { transform: rotate(360deg) scale(1); } }
+.cornice-eclissi { --cor: conic-gradient(#000 0 300deg, #FFF6C8 320deg, #FFD23C 340deg, #000 360deg); --cor-glow: rgba(255,214,90,1); --cor-anim: cor-gira 3s linear infinite; }
+.cornice-portale { --cor: repeating-conic-gradient(#7B2FF7 0 20deg, #2BD9FF 20deg 40deg, #FF2E93 40deg 60deg); --cor-glow: rgba(43,217,255,1); --cor-anim: cor-portale 1.2s linear infinite; }
+@keyframes cor-portale { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.08); filter: hue-rotate(90deg) brightness(1.3); } 100% { transform: rotate(360deg) scale(1); } }
+.nome-plasma { --nome: linear-gradient(90deg, #2BD9FF, #FFFFFF, #B967FF, #FFFFFF, #2BD9FF); --nome-anim: nome-plasma .9s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(43,217,255,1)); }
+@keyframes nome-plasma { 0% { background-position: 0 0; } 50% { background-position: 120% 0; } 52% { background-position: 30% 0; } 100% { background-position: 200% 0; } }
+.nome-eclissi { --nome: linear-gradient(90deg, #111, #111 40%, #FFE066 48%, #FFFFFF 50%, #FFE066 52%, #111 60%, #111); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,214,90,.95)); }
+.nome-cosmo { --nome: linear-gradient(90deg, #7B2FF7, #2BD9FF, #FFFFFF, #FF2E93, #7B2FF7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(123,47,247,.95)); }
+.mossa-meteora { --mossa: mo-meteora 3.4s ease-in infinite; }
+@keyframes mo-meteora { 0%, 55% { transform: none; opacity: 1; } 70% { transform: translate(18px, -24px) rotate(25deg) scale(.7); opacity: 0; } 71% { transform: translate(-18px, -30px) scale(.7); opacity: 0; } 88% { transform: translateY(4px) scale(1.12, .9); opacity: 1; } 100% { transform: none; } }
+.mossa-ologramma { --mossa: mo-ologramma 2.2s steps(1) infinite; }
+@keyframes mo-ologramma { 0%, 100% { opacity: 1; transform: none; } 10% { opacity: .4; transform: translateX(2px); } 12% { opacity: 1; transform: none; } 50% { opacity: .55; transform: skewX(6deg); } 53% { opacity: 1; transform: none; } 80% { opacity: .3; } 82% { opacity: 1; } }
+.mossa-carica { --mossa: mo-carica 2.8s ease-in-out infinite; }
+@keyframes mo-carica { 0% { transform: scale(1); } 60% { transform: scale(1.06) translateY(-2px); } 66% { transform: scale(1.06) translate(-2px, -2px); } 70% { transform: scale(1.06) translate(2px, -2px); } 74% { transform: scale(1.06) translate(-2px, -2px); } 80% { transform: scale(1.18) translateY(-10px); } 100% { transform: scale(1); } }
+.podio-eclissi { --pod: radial-gradient(circle at 50% 40%, #000 0 26%, #FFF6C8 28%, #FFD23C 34%, #2B1055 55%, #0B0620); --pod-fx: conic-gradient(from 0deg at 50% 40%, transparent, rgba(255,230,140,.55) 6%, transparent 12%, transparent 50%, rgba(255,230,140,.55) 56%, transparent 62%); --pod-anim: pod-brilla 1.6s ease-in-out infinite; --pod-glow: rgba(255,214,90,1); }
+.podio-arcobalenoreale { --pod: linear-gradient(90deg, #FF5E5E, #FFD25C, #5ED6A8, #4FA8FF, #B98BFF, #FF5E5E); --pod-fx: linear-gradient(90deg, #E0A800 0 6px, transparent 6px calc(100% - 6px), #E0A800 calc(100% - 6px)), linear-gradient(115deg, transparent 30%, rgba(255,255,255,.95) 50%, transparent 70%); --pod-size: 100% 100%, 250% 100%; --pod-anim: pod-scorri 1.6s linear infinite; --pod-glow: rgba(255,229,138,1); }
