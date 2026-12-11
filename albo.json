@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797000565082,
+ "aggiornato": 1797000577990,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -96,9 +96,13 @@
     "Re dei minigiochi": 1,
     "Panico totale": 1
    },
-   "monete": 115,
-   "possiede": [],
-   "indossa": {},
+   "monete": 15,
+   "possiede": [
+    "f-oro"
+   ],
+   "indossa": {
+    "cornice": "f-oro"
+   },
    "serie": 0,
    "serieMax": 1
   },
