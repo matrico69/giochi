@@ -219,7 +219,7 @@ let borsa = null, tabNg = 'negozio', stats = null;
 const TIPI = { scatola: '🎁 Scatole a sorpresa', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
 // anteprima dell'oggetto (stesse classi della TV, da theme.css)
 const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><b>${esc(me?.name || 'Nome')}</b></span>`
+  : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><i><b>${esc(me?.name || 'Nome')}</b></i></span>`
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}">1</span>`
   : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
