@@ -17,4 +17,5 @@ export default [
   'party',
   'dj-guerra',
   'caso-chiuso',
+  'bomba',
 ];

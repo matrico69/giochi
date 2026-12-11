@@ -16,6 +16,7 @@ const COPIONI = {
   'family-feud': { e: ['👨‍👩‍👧‍👦', '📋', '❌', '💰', '🔴', '🔵'], w: ['SONDAGGIO', 'STEAL!', 'TRE ERRORI', 'LA PIÙ DETTA'] },
   impostore: { e: ['🕵️', '🤫', '🃏', '🗳️', '😇', '😈'], w: ['CHI BLUFFA?', 'UNA PAROLA', 'VOTA!', 'SMASCHERATO'] },
   'caso-chiuso': { e: ['🔍', '🕵️', '📂', '🧩', '⚖️', '👣'], w: ['CHI È STATO?', 'INDIZI SEGRETI', 'TUTTI INSIEME', 'CASO CHIUSO'] },
+  bomba: { e: ['💣', '✂️', '⏱️', '📖', '💥', '😰'], w: ['TAGLIA IL FILO', 'QUALE?!', '3 ERRORI = BOOM', 'DISINNESCATA'] },
   'indovina-chi': { e: ['🤔', '❓', '🙈', '📱', '🦁', '🍕'], w: ['CHI SONO?', 'SÌ O NO?', 'IN FRONTE', 'INDOVINA!'] },
   buzzer: { e: ['🔔', '⚡', '👆', '🎤', '🥇', '⏱️'], w: ['PREMI!', 'PRIMO!', 'TROPPO TARDI', 'INVENTA TU'] },
   meme: { e: ['🖼️', '😂', '🃏', '🏆', '🤣', '📸'], w: ['CHE MEME?', 'LA DIDASCALIA GIUSTA', 'VOTA!', 'RIDI'] },
