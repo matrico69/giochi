@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797031445698,
+ "aggiornato": 1797031458522,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -32,10 +32,15 @@
     "m-disco",
     "h-reale",
     "h-stelleoro",
-    "h-olografico"
+    "h-olografico",
+    "f-supernova",
+    "f-matrix",
+    "f-ologramma",
+    "f-fenice",
+    "f-corona"
    ],
    "indossa": {
-    "cornice": "f-olimpo",
+    "cornice": "f-corona",
     "nome": "n-oroliquido",
     "mossa": "m-trono",
     "podio": "p-creatore",
