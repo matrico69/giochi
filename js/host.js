@@ -1323,7 +1323,6 @@ function handleGM(m) {
     case 'musica-vol': musica.volume(m.v); gmSync(); break;
     case 'griglia': if (S.screen === 'lobby') chiudiVetrina(); break;
     case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
-    case 'albo': if (S.screen === 'lobby' && !S.overlay) mostraAlbo(); else if (S.overlay === 'albo') next(); break;
     case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
@@ -1427,7 +1426,6 @@ $('#b-codice').onclick = () => { if (confirm('Cambiare il codice della stanza? T
 $('#b-capo').onclick = () => { if (gmCollegato()) return toast('🎛️ C\'è il game master: il capo lobby serve solo senza'); if (!conTelefono().length) return toast('Serve almeno un giocatore col telefono'); avviaVotoCapo(); };
 $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
 $('#b-slot').onclick = e => { e.stopPropagation(); slotGiochi(); };
-$('#b-albo').onclick = () => mostraAlbo();
 $('#b-wrapped').onclick = () => { if (confirm('Chiudere la serata e vedere la CACIARA Wrapped?')) wrapped(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;

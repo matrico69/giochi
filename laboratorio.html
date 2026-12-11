@@ -226,7 +226,7 @@ async function avvia(nuovo) {
   // iPad (si può spegnere per provare il capo lobby)
   mettiGM();
   // telefoni
-  if (imp.tu) aggiungiTelefono({ nome: mioNome, tu: true });
+  if (imp.tu) aggiungiTelefono({ nome: mioNome.toUpperCase().slice(0, 10) + '🧪', tu: true });   // il profilo del laboratorio è separato da quello vero (MARCO🧪)
   for (let i = 0; i < imp.robot; i++) { aggiungiTelefono({ nome: NOMI[i % NOMI.length] }); await aspetta(250); }
   dimensiona();
 }

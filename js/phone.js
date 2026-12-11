@@ -22,7 +22,8 @@ let profile = null;
 try { profile = JSON.parse(store.getItem('caciara-profilo')); } catch (e) {}
 // personaggio che non esiste più (rimosso): si passa a un mostrino a caso
 if (profile?.avatar?.pg && !PG.personaggi?.[profile.avatar.pg]) { profile.avatar = randomAvatar(); store.setItem('caciara-profilo', JSON.stringify(profile)); }
-// laboratorio: il telefono finto entra da solo con un nome e un personaggio a caso
+// laboratorio: il telefono finto entra da solo con un nome e un personaggio a caso (il nome del lab vince sempre)
+if (postoLab && profile && params.get('nome') && profile.name !== params.get('nome').slice(0, 14)) { profile.name = params.get('nome').slice(0, 14); store.setItem('caciara-profilo', JSON.stringify(profile)); }
 if (postoLab && !profile && params.get('nome')) {
   const pgs = Object.entries(PG.personaggi || {});
   let avatar = randomAvatar();
@@ -428,7 +429,7 @@ function pannelloCapo() {
     h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');
     if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
     h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
-    h += `<div class="capo-riga">${bt('albo', st.overlay === 'albo' ? '✕ Chiudi albo' : '📜 Albo d\'oro')}${bt('wrapped', '🎁 Fine serata', 'panna', st.overlay ? 'disabled' : '')}</div>`;
+    h += `<div class="capo-riga">${bt('wrapped', '🎁 Fine serata', 'panna', st.overlay ? 'disabled' : '')}</div>`;
     h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
   } else if (st.screen === 'game' && st.game) {
     h += `<p class="capo-t">${st.game.icona} ${esc(st.game.nome)}</p>`;
