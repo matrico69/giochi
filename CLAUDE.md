@@ -128,6 +128,11 @@ Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometr
 ## Lettore QR
 `js/scanner.js`: `scansionaQR()` apre la fotocamera a schermo intero (overlay `.qr-scan`, CSS in theme.css), usa `BarcodeDetector` se c'è, altrimenti jsQR da jsdelivr; `leggiCodice(testo)` → `{code, pin}`. Telefono: `#b-scan` nella schermata del codice; iPad: `#b-scan` nel login (col QR del game master entra da solo). Serve HTTPS (GitHub Pages ok).
 
+## TV su iPad (dicembre 2026)
+- index.html ha i meta da web app (`apple-mobile-web-app-capable`, viewport senza zoom) e `manifest-tv.webmanifest` (start_url index.html, fullscreen, orizzontale): da Safari → Condividi → Aggiungi a Home = 'Caciara TV' senza barre (memoria separata: l'albo arriva comunque da albo.json).
+- `#b-fs` e `#b-fs-titolo` (solo su touch) usano `bottoneSchermoIntero(btn, {tv:true})`: Mac = Fullscreen API, iPad = finestrella con 'Aggiungi a Home' + 'Usa lo schermo intero di Safari'.
+- Touch (`html.tv-touch`, pointer coarse o maxTouchPoints > 1): tocco sul titolo = entra; bottone fisso `#b-avanti` 'Avanti ▶' in basso a destra in gioco e quando la TV aspetta (fa `next()`, come lo spazio); `touch-action: manipulation`, niente selezione. Premi start → `keepAwake()` (schermo sempre acceso).
+
 ## Schermo intero
 `bottoneSchermoIntero(btn)` in ui.js (telefono header, GM header): Fullscreen API (anche webkit per iPad); su iPhone, dove non esiste, spiega "Aggiungi alla schermata Home" (meta apple-mobile-web-app-capable, icona.png, manifest.webmanifest).
 

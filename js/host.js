@@ -7,7 +7,7 @@ import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter, PG, normalizzaAvatar } from './avatar.js';
 import { avviaTrailer } from './trailer.js';
 import { musica, suonaInGioco } from './musica.js';
-import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom } from './ui.js';
+import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom, bottoneSchermoIntero, keepAwake } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
@@ -402,8 +402,9 @@ function titleScreen() {
       return `<div style="left:${x}px;top:${y}px;--d:${4 + (i % 3)}s;animation-delay:${-i * .7}s">${renderAvatar(av, { size: 120 + (i % 3) * 20 })}</div>`;
     }).join('');
   }
-  const go = () => { audio.unlock(); sfx.whoosh(); lobby(); };
+  const go = () => { audio.unlock(); window.__wantAwake = true; keepAwake(); sfx.whoosh(); lobby(); };   // schermo sempre acceso (iPad usato come TV)
   $('#b-press').onclick = go;
+  $('#s-title').onclick = e => { if (!e.target.closest('button')) go(); };   // su iPad basta toccare il titolo
 }
 
 async function lobby() {
@@ -1507,7 +1508,20 @@ $('#b-slot').onclick = e => { e.stopPropagation(); slotGiochi(); };
 $('#b-foto').onclick = e => { e.stopPropagation(); fotoRicordo(); };
 $('#b-wrapped').onclick = () => { if (confirm('Chiudere la serata e vedere la CACIARA Wrapped?')) wrapped(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
-$('#b-fs').onclick = toggleFullscreen;
+// schermo intero: sul Mac Fullscreen API; su iPad spiega 'Aggiungi a Home' (Caciara TV) o usa quello di Safari
+bottoneSchermoIntero($('#b-fs'), { tv: true });
+bottoneSchermoIntero($('#b-fs-titolo'), { tv: true });
+// 📱 TV su un tablet (niente tastiera): tocca il titolo per entrare e bottone Avanti al posto dello spazio
+const touchTV = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1;
+if (touchTV) {
+  document.documentElement.classList.add('tv-touch');
+  const h = $('#s-title .hint'); if (h) h.textContent = 'o tocca lo schermo';
+}
+$('#b-avanti').onclick = e => { e.stopPropagation(); audio.unlock(); next(); };
+setInterval(() => {
+  const vedi = touchTV && !S.paused && (S.screen === 'game' || S.nextWaiters.length > 0);
+  $('#b-avanti').classList.toggle('vedi', vedi);
+}, 400);
 $('#b-mute').textContent = audio.muted ? '🔇' : '🔊';
 $('#b-mute').onclick = () => { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; musica.aggiorna(); };
 document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')) $$('.popover').forEach(x => x.remove()); });

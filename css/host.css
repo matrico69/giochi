@@ -549,3 +549,10 @@
 /* 🎭 set a tema completo: il busto brilla e il titolo ha le ✨ */
 .pl.set-on > .bub, .sb.set-on .av { filter: drop-shadow(0 0 10px rgba(255,229,138,.95)) drop-shadow(0 0 22px rgba(255,210,92,.55)); }
 .pl.set-on .tit { color: #FFE58A; text-shadow: 0 0 10px rgba(255,210,92,.7); }
+
+/* 📱 TV su iPad / tablet */
+html.tv-touch, html.tv-touch body { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+#s-title .fs-titolo { position: absolute; top: 28px; right: 32px; }
+html:not(.tv-touch) #s-title .fs-titolo { display: none; }
+.avanti-touch { position: fixed; z-index: 90; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); font-size: 22px; padding: .55em 1.2em; display: none; }
+.avanti-touch.vedi { display: block; }

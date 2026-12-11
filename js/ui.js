@@ -416,6 +416,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && wa
 // ---------- schermo intero (Mac, iPad, Android; iPhone: "Aggiungi a Home") ----------
 const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
 export const puoSchermoIntero = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+export const iPadTouch = () => iPad();
 export const comeApp = () => !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
 export function toggleFullscreen() {
   const d = document, r = d.documentElement;
@@ -425,7 +426,7 @@ export function toggleFullscreen() {
   } catch (e) {}
 }
 // collega un bottone: schermo intero dove si può, altrimenti spiega come fare su iPhone
-export function bottoneSchermoIntero(btn, { testo = '' } = {}) {
+export function bottoneSchermoIntero(btn, { testo = '', tv = false } = {}) {
   if (!btn) return;
   if (comeApp()) { btn.remove(); return; }
   const agg = () => { btn.innerHTML = (fsEl() ? '🗗' : '⛶') + (testo ? ` ${fsEl() ? 'Esci' : testo}` : ''); btn.title = fsEl() ? 'Esci da schermo intero' : 'Schermo intero'; };
@@ -434,12 +435,12 @@ export function bottoneSchermoIntero(btn, { testo = '' } = {}) {
   document.addEventListener('webkitfullscreenchange', agg);
   btn.onclick = () => {
     if (fsEl()) return toggleFullscreen();
-    if (!puoSchermoIntero() || iPad()) return spiegaHome();
+    if (!puoSchermoIntero() || iPad()) return spiegaHome(tv);
     toggleFullscreen();
   };
 }
 const iPad = () => /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-function spiegaHome() {
+function spiegaHome(tv = false) {
   if (document.querySelector('.fs-sheet')) return;
   const pad = iPad(), puo = puoSchermoIntero();
   const box = el(`<div class="fs-sheet"><div class="fs-card card">
@@ -449,9 +450,9 @@ function spiegaHome() {
     <ol>
       <li>Tocca <b>Condividi</b> <span class="fs-ic">⬆️</span> in basso</li>
       <li>Scegli <b>Aggiungi alla schermata Home</b></li>
-      <li>Apri <b>Caciara</b> dall'icona: niente barre, tutto schermo 🎉</li>
+      <li>Apri <b>${tv ? 'Caciara TV' : 'Caciara'}</b> dall'icona: niente barre, tutto schermo 🎉</li>
     </ol>
-    <p class="fs-n">La prima volta ti chiederà di nuovo il personaggio.</p>
+    ${tv ? '<p class="fs-n">Tienilo in orizzontale. Dall\'icona la TV ha la sua memoria: monete e albo arrivano comunque da GitHub.</p>' : '<p class="fs-n">La prima volta ti chiederà di nuovo il personaggio.</p>'}
     <button class="btn lilla">Ok!</button>
     ${puo ? '<button class="btn panna fs-safari">Usa lo schermo intero di Safari</button>' : ''}
   </div></div>`);

@@ -2,7 +2,14 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1736">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Caciara TV">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icona.png">
+  <link rel="manifest" href="manifest-tv.webmanifest">
   <title>Caciara · schermo principale</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
   <link rel="stylesheet" href="css/theme.css">
@@ -10,6 +17,7 @@
 </head>
 <body>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="btn giallo avanti-touch" id="b-avanti" aria-label="Avanti">Avanti ▶</button>
   <div id="app">
 
     <!-- SCHERMATA TITOLO -->
@@ -19,6 +27,7 @@
       <div class="sub">party games sul grande schermo</div>
       <button class="btn big start" id="b-press">Premi start</button>
       <div class="hint">o premi INVIO</div>
+      <button class="btn ghost round fs-titolo" id="b-fs-titolo" title="Schermo intero">⛶</button>
     </section>
 
     <!-- LOBBY -->

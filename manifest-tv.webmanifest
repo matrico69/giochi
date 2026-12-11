@@ -1,0 +1,13 @@
+{
+  "name": "Caciara TV",
+  "short_name": "Caciara TV",
+  "start_url": "index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1C1736",
+  "theme_color": "#1C1736",
+  "icons": [
+    { "src": "icona.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
