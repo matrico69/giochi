@@ -44,7 +44,9 @@ body.sb-on #timer { display: none !important; }
 .sb-stato { font-family: var(--font-title); font-size: 44px; }
 .sb-bar { width: 640px; height: 14px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
 .sb-bar i { display: block; width: 0; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--menta), var(--giallo), var(--corallo)); transition: width .1s linear; }
-.sb-giu { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 10px; }
+.sb-giu { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.sb-giu:empty { display: none; }
+.sb-giu .sb-fuori { font-weight: 900; font-size: 20px; opacity: .8; margin-right: 6px; }
 .sb-p { position: relative; }
 .sb-p .avatar { width: 54px; height: 54px; }
 .sb-p.off { filter: grayscale(1); opacity: .45; }
@@ -67,17 +69,21 @@ body.sb-on #timer { display: none !important; }
 .sb-pren p { font-size: 30px; margin: 0; opacity: .85; }
 
 /* rivelazione */
-.sb-riv { position: absolute; left: 0; right: 0; margin: 0 auto; top: 470px; width: 900px; padding: 20px 30px 24px; z-index: 4; text-align: center; color: var(--ink); animation: pop-in .45s cubic-bezier(.2,1.5,.4,1) both; }
+.sb-riv { position: absolute; left: 0; right: 0; margin: 0 auto; top: 390px; width: 900px; padding: 20px 30px 24px; z-index: 4; text-align: center; color: var(--ink); animation: pop-in .45s cubic-bezier(.2,1.5,.4,1) both; }
 .sb-riv .tag { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); }
 .sb-riv.ok .tag { color: #23946A; }
-.sb-riv h1 { font-size: 54px; line-height: 1.1; margin: 6px 0 0; }
+.sb-riv h1 { font-size: 54px; line-height: 1.1; margin: 6px 0 0; text-transform: uppercase; }
 .sb-riv h2 { font-size: 30px; color: var(--ink-soft); margin: 4px 0 0; }
 .sb-riv .chi { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 4px 18px 4px 4px; border-radius: 999px; background: rgba(94,214,168,.2); }
 .sb-riv .chi .avatar { width: 64px; height: 64px; }
 .sb-riv .chi b { font-family: var(--font-title); font-size: 26px; }
 .sb-riv .chi span { font-family: var(--font-title); font-size: 26px; color: #23946A; }
 .sb-gioco:has(.sb-riv) .sb-stato, .sb-gioco:has(.sb-riv) .sb-bar { visibility: hidden; }
-.sb-gioco:has(.sb-riv) .sb-centro { top: 60px; transform: scale(.85); transform-origin: top center; }
+.sb-gioco:has(.sb-riv) .sb-centro { top: 96px; gap: 16px; }
+/* rivelazione: il disco si rimpicciolisce sotto le pillole (prima saliva sopra alle scritte) e la carta col titolo sta sotto */
+.sb-gioco:has(.sb-riv) .sb-disco { width: 210px; height: 210px; }
+.sb-gioco:has(.sb-riv) .sb-eq { height: 44px; }
+.sb-disco { transition: width .45s cubic-bezier(.2,.9,.3,1), height .45s cubic-bezier(.2,.9,.3,1); }
 
 .sb-sblocca { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; padding: 26px 40px; border-radius: 30px; font-size: 32px; font-weight: 900;
   background: var(--giallo); color: var(--ink); box-shadow: 0 10px 0 #C8891C, var(--shadow); animation: pulse 1s ease-in-out infinite; }

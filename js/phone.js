@@ -425,7 +425,7 @@ function apriPillola() {
     if (m === 'comandi') { chiudiPillola(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
     else if (m === 'pausa') { chiudiPillola(); capoCmd({ cmd: 'pause' }); }
     else if (m === 'muto') { vibrate(20); emoteOn = !emoteOn; aggiornaPillola(); capoCmd({ cmd: 'emote-mute' }); }
-    else if (m === 'voto') rifaiVoto();
+    else if (m === 'voto') { chiudiPillola(); rifaiVoto(); }
   };
 }
 $('#b-capo').onclick = e => {

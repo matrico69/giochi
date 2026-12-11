@@ -43,6 +43,23 @@ export function pulisciTitolo(raw = '') {
   return r.length ? { artista: a.trim(), titolo: r.join(' - ').trim(), completo: t } : { artista: '', titolo: t, completo: t };
 }
 
+// Titolo del video SENZA dipendere dal player: getVideoData() a volte torna vuoto (o la canzone non parte),
+// e allora uscivano tutti "???". oEmbed di YouTube, riserva noembed (entrambi permettono la lettura dal browser).
+const titoli = new Map();
+export function titoloDi(id) {
+  if (titoli.has(id)) return titoli.get(id);
+  const url = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  const prova = async u => {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+    try { const r = await fetch(u, { signal: ctrl.signal }); if (!r.ok) return ''; return (await r.json())?.title || ''; }
+    catch (e) { return ''; } finally { clearTimeout(t); }
+  };
+  const p = (async () => (await prova(`https://www.youtube.com/oembed?url=${url}&format=json`)) || (await prova(`https://noembed.com/embed?url=${url}`)))();
+  titoli.set(id, p);
+  p.then(t => { if (!t) titoli.delete(id); });
+  return p;
+}
+
 // ---------- senza game master: la TV controlla da sola la risposta scritta ----------
 const VUOTE = new Set(['il', 'lo', 'la', 'i', 'gli', 'le', 'l', 'un', 'una', 'uno', 'di', 'a', 'e', 'the', 'an', 'of', 'and', 'feat', 'ft']);
 const normale = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -218,7 +235,9 @@ export default {
       const cat = cats[0], libere = ids.get(cat).filter(v => !usati.has(v));
       const id = libere[Math.floor(Math.random() * libere.length)];
       usati.add(id);
-      return { cat, id, info: null };
+      const c = { cat, id, info: null };
+      titoloDi(id).then(t => { if (t && !c.info?.titolo) { c.info = { ...pulisciTitolo(t), raw: t }; if (canzone === c) infoGM(); } });
+      return c;
     }
 
     function prossima() {
@@ -257,7 +276,7 @@ export default {
         if (s !== YT.PlayerState.PLAYING || !primo) return;
         primo = false; statoCb.delete(cb);
         const d = player.getVideoData?.() || {};
-        canzone.info = { ...pulisciTitolo(d.title || ''), raw: d.title || '' };
+        if (d.title) canzone.info = { ...pulisciTitolo(d.title), raw: d.title };
         if (modo === 'caso') { const dur = player.getDuration() || 180; player.seekTo(Math.round(dur * (.2 + Math.random() * .4)), true); }
         infoGM();
       };
@@ -286,7 +305,7 @@ export default {
         if (s !== YT.PlayerState.PLAYING || !primo) return;
         primo = false; statoCb.delete(cb);
         const d = player.getVideoData?.() || {};
-        canzone.info = { ...pulisciTitolo(d.title || ''), raw: d.title || '' };
+        if (d.title) canzone.info = { ...pulisciTitolo(d.title), raw: d.title };
         if (modo === 'caso') { const dur = player.getDuration() || 180; player.seekTo(Math.round(dur * (.2 + Math.random() * .4)), true); }
         infoGM();
       };
@@ -340,8 +359,9 @@ export default {
     function disegnaGiu() {
       const g = ctx.stage.querySelector('.sb-giu');
       if (!g) return;
-      const tel = ctx.players().filter(conTel);
-      g.innerHTML = tel.map(p => `<span class="sb-p ${bloccati.has(p.id) ? 'off' : ''}">${renderBust(p.avatar, { size: 54 })}${bloccati.has(p.id) ? '<i>🔒</i>' : ''}</span>`).join('');
+      // solo chi ha sbagliato ed è fuori per questa canzone (prima c'erano tutti: sembravano un doppione della barra punti)
+      const fuori = ctx.players().filter(p => conTel(p) && bloccati.has(p.id));
+      g.innerHTML = fuori.length ? `<span class="sb-fuori">🔒 Fuori per questa canzone:</span>` + fuori.map(p => `<span class="sb-p off">${renderBust(p.avatar, { size: 54 })}<i>🔒</i></span>`).join('') : '';
     }
 
     // ---------- prenotazione ----------
@@ -475,6 +495,18 @@ export default {
         ${vince ? `<div class="chi">${renderBust(vince.avatar, { size: 64, emote: 'esulta' })}<b>${esc(vince.name)}</b><span>+${PUNTI}</span></div>` : ''}
       </div>`);
       if (vince) { sfx.correct(); ctx.emote(vince.id, 'esulta', 3000); ctx.confetti({ count: 80 }); } else sfx.wrong();
+      // titolo non ancora arrivato: si aggiorna appena c'è
+      if (!i.titolo) {
+        const c = canzone;
+        titoloDi(c.id).then(t => {
+          if (!t || canzone !== c || fase !== 'rivela') return;
+          c.info = { ...pulisciTitolo(t), raw: t };
+          const box = ctx.stage.querySelector('.sb-riv'); if (!box) return;
+          box.querySelector('h1').textContent = c.info.titolo;
+          if (c.info.artista && !box.querySelector('h2')) box.querySelector('h1').insertAdjacentHTML('afterend', `<h2>${esc(c.info.artista)}</h2>`);
+          ctx.setInfo(`Era: ${c.info.titolo}${c.info.artista ? ' — ' + c.info.artista : ''}`);
+        });
+      }
       for (const p of ctx.players()) if (!p.local) ctx.phoneWait(p.id, p.id === vince?.id
         ? { title: `Giusta! +${PUNTI}`, text: `${i.titolo}${i.artista ? ' — ' + i.artista : ''}`, emoji: '🎉', mood: 'felice' }
         : { title: i.titolo || 'Era…', text: i.artista || '', emoji: '🎵' });

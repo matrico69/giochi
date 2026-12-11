@@ -173,7 +173,7 @@ export default {
         <svg class="pt-strada" viewBox="0 0 1600 770"><path d="${strada}"/></svg>
         ${caselle.map((t, i) => { const [x, y] = XY[i], c = CASELLE[t];
           return `<div class="pt-c ${t} ${i === 0 ? 'start' : i === n ? 'fine' : ''}" style="left:${x}px;top:${y}px;${c.col ? `--c:${c.col}` : ''}">${i === 0 ? '🏠' : i === n ? '🏆' : c.e || `<small>${i}</small>`}</div>`; }).join('')}
-        ${giocanti.map(p => `<div class="pt-pedina" data-id="${p.id}"><div class="intero">${renderAvatar(p.avatar, { size: 128 })}</div><div class="busto">${renderBust(p.avatar, { size: 52 })}</div></div>`).join('')}
+        ${giocanti.map(p => `<div class="pt-pedina" data-id="${p.id}"><div class="intero">${renderAvatar(p.avatar, { size: 128 })}</div><div class="busto">${renderBust(p.avatar, { size: 50 })}</div></div>`).join('')}
       </div>`;
       piazzaPedine(false);
     }
@@ -195,14 +195,17 @@ export default {
           el.style.zIndex = 10 + Math.round(y / 10);
           return;
         }
-        // 3 o più: busti in file ordinate e simmetriche sopra la casella
-        // (3 per fila fino a 6, poi 4 per fila)
-        const perFila = m <= 6 ? 3 : 4, file = Math.ceil(m / perFila);
-        // fila 0 = davanti (completa), le file dietro salgono; l'ultima, se incompleta, sta dietro centrata
+        // 3 o più: busti in una griglia ordinata centrata sulla casella, SENZA sovrapporsi
+        // (4 → 2×2, altrimenti 3 per fila: più alta che larga, così non copre le caselle vicine). La fila incompleta va dietro, centrata.
+        const perFila = m === 4 ? 2 : 3, file = Math.ceil(m / perFila);
+        const DX = 60, DY = 56;
         const fila = Math.floor(j / perFila), posto = j % perFila;
         const inFila = fila === file - 1 ? m - fila * perFila : perFila;
-        el.style.left = `${Math.max(30, Math.min(1570, x + (posto - (inFila - 1) / 2) * 40))}px`;
-        el.style.top = `${y - 4 - fila * 30}px`;
+        const larg = (perFila - 1) * DX / 2 + 30;
+        const cx = Math.max(larg, Math.min(1600 - larg, x));
+        el.style.left = `${cx + (posto - (inFila - 1) / 2) * DX}px`;
+        // la fila davanti copre la casella, quelle dietro salgono
+        el.style.top = `${y + 26 + (file > 1 ? DY / 2 : 0) - fila * DY}px`;
         el.style.zIndex = 10 + Math.round(y / 10) + (file - fila);
       });
     }

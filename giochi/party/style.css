@@ -27,6 +27,7 @@ body.pt-on #timer { display: none !important; }
 .pt-pedina { position: absolute; z-index: 10; transform: translate(-50%, -100%); transition: left .22s ease-out, top .22s ease-out; filter: drop-shadow(0 6px 6px rgba(0,0,0,.4)); pointer-events: none; }
 .pt-pedina .intero { display: block; } .pt-pedina .busto { display: none; }
 .pt-pedina.folla .intero { display: none; } .pt-pedina.folla .busto { display: block; }
+.pt-pedina.folla .busto > * { border-radius: 50%; box-shadow: 0 0 0 3px #FFF6E8; }
 .pt-pedina.salto { animation: pt-salto .26s ease-out; }
 @keyframes pt-salto { 0% { translate: 0 0; } 45% { translate: 0 -22px; } 100% { translate: 0 0; } }
 .pt-testa { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20; text-align: center; min-height: 60px; }
