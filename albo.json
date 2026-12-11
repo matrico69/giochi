@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1796997463975,
+ "aggiornato": 1796997503832,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -52,9 +52,13 @@
    "medaglie": {
     "Orecchio bionico": 1
    },
-   "monete": 30,
-   "possiede": [],
-   "indossa": {},
+   "monete": 0,
+   "possiede": [
+    "c-cappellino"
+   ],
+   "indossa": {
+    "cappello": "c-cappellino"
+   },
    "serie": 0,
    "serieMax": 0
   },
