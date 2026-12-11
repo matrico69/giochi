@@ -154,6 +154,7 @@ function onMessage(m) {
       chiSei(m.profili);
       break;
     case 'pin-esito': esitoPin(m); break;
+    case 'nome-preso': nomePreso(m); break;
     case 'pin-chiedi':
       if (postoLab) break;
       if (m.azzerato) store.setItem('caciara-ha-pin', '');
@@ -570,16 +571,26 @@ function chiSei(profili) {
   screen('p-chi');
   const box = $('#p-chi');
   box.innerHTML = `<h1 class="ptitle">Chi sei? 👀</h1><p class="hint">Hai già giocato da un altro telefono? Tocca la tua faccia e metti il tuo PIN: ritrovi monete e look.</p>
-    <div class="chi-grid">${profili.map(g => `<button class="cvp-c" data-id="${esc(g.pid)}">${renderBust(g.avatar, { size: 64 })}<b>${esc(g.nome)}</b><small>${g.monete} 🪙</small></button>`).join('')}</div>
+    <div class="chi-grid">${profili.map(g => `<button class="cvp-c" data-id="${esc(g.id)}">${renderBust(g.avatar, { size: 64 })}<b>${esc(g.nome)}</b><small>${g.monete} 🪙</small></button>`).join('')}</div>
     <button class="btn big menta stick" id="b-nuovo">🙋 Sono nuovo</button>`;
   box.querySelectorAll('.chi-grid .cvp-c').forEach(b => b.onclick = () => {
-    sfx.pop(); const g = profili.find(x => x.pid === b.dataset.id); pinScelto = g;
+    sfx.pop(); const g = profili.find(x => x.id === b.dataset.id); pinScelto = g;
     box.innerHTML = `<button class="pin-indietro" id="pin-ind">‹ Indietro</button><div class="pin-chi">${renderBust(g.avatar, { size: 96 })}<h2>${esc(g.nome)}</h2></div>
       <p class="hint">Metti il tuo PIN</p><div class="pin-box"></div>`;
-    pinPad = tastierino(box.querySelector('.pin-box'), pin => room.send({ t: 'pin-entra', id: g.pid, pin }));
+    pinPad = tastierino(box.querySelector('.pin-box'), pin => room.send({ t: 'pin-entra', id: g.id, pin }));
     $('#pin-ind').onclick = () => { sfx.pop(); chiSei(profili); };
   });
   $('#b-nuovo').onclick = () => { sfx.pop(); profile ? hello() : editProfile(true); };
+}
+// il nickname scelto è già di qualcuno col PIN: "Sei tu?" → PIN, oppure cambia nome
+function nomePreso(m) {
+  screen('p-chi');
+  const box = $('#p-chi');
+  box.innerHTML = `<div class="pin-chi">${renderBust(m.avatar, { size: 96 })}<h2>${esc(m.nome)}</h2></div>
+    <p class="hint">C'è già un <b>${esc(m.nome)}</b> con il PIN. Sei tu? Mettilo per ritrovare monete e look.</p><div class="pin-box"></div>
+    <button class="btn panna" id="b-altro-nome">No, non sono io: cambio nome</button>`;
+  pinPad = tastierino(box.querySelector('.pin-box'), pin => room.send({ t: 'pin-entra', id: m.id, pin }));
+  $('#b-altro-nome').onclick = () => { sfx.pop(); pinPad = null; editProfile(true); };
 }
 function esitoPin(m) {
   if (!m.ok) {

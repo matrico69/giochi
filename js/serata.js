@@ -3,7 +3,7 @@
 //  🎰 slot machine dei giochi, 📜 albo d'oro, 🎁 CACIARA Wrapped
 //  Usa lo stato dell'host attraverso l'oggetto `H` passato da host.js.
 // ============================================================
-import { albo, serataCorrente, chiudiSerata, classificaSempre, look } from './albo.js';
+import { albo, serataCorrente, chiudiSerata, classificaSempre, look, voce } from './albo.js';
 
 let H = null;
 export function initSerata(api) { H = api; }
@@ -79,7 +79,7 @@ export async function mostraAlbo() {
   const rec = Object.entries(A.record || {}).filter(([k]) => k.startsWith('punti:')).map(([, r]) => r).sort((a, b) => b.quando - a.quando).slice(0, 6);
   const serie = A.record?.serie;
   const serate = (A.serate || []).filter(s => s.partite?.length).slice(-5).reverse();
-  const reDi = s => { const v = {}; for (const p of s.partite) { const w = p.classifica.find(r => r.pos === 1 && r.punti > 0); if (w && p.classifica.length > 1) v[w.pid] = (v[w.pid] || 0) + 1; } const [pid, n] = Object.entries(v).sort((a, b) => b[1] - a[1])[0] || []; return pid ? { g: A.giocatori[pid], n } : null; };
+  const reDi = s => { const v = {}; for (const p of s.partite) { const w = p.classifica.find(r => r.pos === 1 && r.punti > 0); if (w && p.classifica.length > 1) v[w.pid] = (v[w.pid] || 0) + 1; } const [pid, n] = Object.entries(v).sort((a, b) => b[1] - a[1])[0] || []; return pid && voce(pid) ? { g: voce(pid), n } : null; };
   const riga = (g, i) => {
     const l = look(g.pid);
     return `<div class="al-r ${i < 3 ? 'top' : ''}" style="animation-delay:${.1 + i * .07}s"><span class="al-pos">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="al-av">${busto(g.avatar, 52)}</span>
@@ -114,7 +114,7 @@ export async function mostraAlbo() {
 // ======================================================
 const PUNTI_POS = [10, 8, 6, 5, 4, 3, 2, 1];
 function calcolaWrapped(s) {
-  const A = albo(), G = pid => A.giocatori[pid] || { nome: '?', avatar: null };
+  const A = albo(), G = pid => voce(pid) || { nome: '?', avatar: null };
   const conta = () => ({});
   const vitt = conta(), podi = conta(), ultimi = conta(), punti = conta(), monete = conta(), giochi = {}, med = [];
   for (const p of s.partite) {

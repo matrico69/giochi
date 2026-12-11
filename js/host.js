@@ -11,7 +11,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
@@ -92,7 +92,7 @@ function onMessage(peerId, msg) {
     case 'hello': return playerHello(peerId, msg);
     // 🔑 PIN: prima di entrare il telefono chiede "mi conosci?"
     case 'chi': {
-      const noto = S.players.has(msg.pid) || !!albo().giocatori[msg.pid];
+      const noto = S.players.has(msg.pid) || !!chiaveDi(msg.pid);
       // anche chi risulta ancora dentro (es. il telefono vecchio non è ancora scaduto): col PIN giusto il nuovo prende il posto del vecchio
       return net.send(peerId, { t: 'chi-esito', noto, profili: noto ? [] : profiliConPin() });
     }
@@ -178,6 +178,8 @@ const clean = s => String(s || '').trim().slice(0, 12);
 function playerHello(peerId, msg) {
   let p = S.players.get(msg.pid);
   const isNew = !p;
+  // 🔑 nickname già preso da qualcuno col PIN: prima deve dimostrare di essere lui (o cambiare nome)
+  if (isNew && !msg.lab) { const prot = nomeProtetto(msg.pid, clean(msg.name)); if (prot) return net.send(peerId, { t: 'nome-preso', ...prot }); }
   if (isNew) {
     if (S.players.size >= MAX_GIOCATORI) return net.send(peerId, { t: 'full' });
     p = { id: msg.pid, name: clean(msg.name) || 'Giocatore', avatar: msg.avatar, score: 0, local: false };
@@ -196,7 +198,7 @@ function playerHello(peerId, msg) {
   net.send(peerId, { t: 'pausa', on: !!S.paused && S.screen === 'game' });
   mandaPortafoglio(p);
   // 🔑 un telefono vero senza PIN: la scheda nell'albo esiste subito (così la prossima volta è "noto") e gli si chiede il PIN
-  if (!p.local && !msg.lab) { const nuovo = !albo().giocatori[p.id]; scheda(p); if (nuovo) salvaAlbo(); if (!haPin(p.id)) net.send(peerId, { t: 'pin-chiedi' }); }
+  if (!p.local && !msg.lab) { const nuovo = !chiaveDi(p.id); scheda(p); if (nuovo) salvaAlbo(); if (!haPin(p.id)) net.send(peerId, { t: 'pin-chiedi' }); }
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
@@ -215,10 +217,10 @@ const tentativiPin = new Map();
 async function pinEntra(peerId, msg) {
   const t = tentativiPin.get(peerId) || { n: 0, fino: 0 };
   if (Date.now() < t.fino) return net.send(peerId, { t: 'pin-esito', ok: false, bloccato: Math.ceil((t.fino - Date.now()) / 1000) });
-  const g = albo().giocatori[msg.id];
+  const g = voce(msg.id);
   if (g && await controllaPin(msg.id, String(msg.pin || ''))) {
     tentativiPin.delete(peerId);
-    return net.send(peerId, { t: 'pin-esito', ok: true, pid: msg.id, name: g.nome, avatar: g.avatar });
+    return net.send(peerId, { t: 'pin-esito', ok: true, pid: g.pid, name: g.nome, avatar: g.avatar });
   }
   t.n++; if (t.n >= 5) { t.n = 0; t.fino = Date.now() + 60000; }
   tentativiPin.set(peerId, t);

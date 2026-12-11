@@ -7,7 +7,9 @@
 //  browser c'è la chiave GitHub dello studio, anche in albo.json
 //  sul repository (così non si perde cambiando browser/computer).
 //  Al caricamento vince la copia aggiornata più di recente.
-//  I giocatori sono riconosciuti dal loro id (fisso per telefono).
+//  I giocatori sono salvati col loro NICKNAME (chiave = nome in minuscolo, senza accenti):
+//  stesso nome = stessa persona. Ogni voce ricorda i telefoni che ha usato (`telefoni`: pid)
+//  e `pid` = il telefono "principale" (sale del PIN). Chi ha il PIN protegge il suo nome.
 // ============================================================
 import * as GH from './github.js';
 
@@ -15,7 +17,7 @@ const CHIAVE = 'caciara-albo';
 const FILE = 'albo.json';
 const PAUSA_SERATA = 6 * 3600e3;    // oltre 6 ore senza partite = serata nuova
 
-const vuoto = () => ({ v: 1, aggiornato: 0, giocatori: {}, serate: [], record: {} });
+const vuoto = () => ({ v: 2, aggiornato: 0, giocatori: {}, serate: [], record: {} });
 let A = vuoto();
 let tSalva = null, inSalvataggio = false, daRisalvare = false;
 
@@ -30,8 +32,44 @@ export async function caricaAlbo() {
   const ok = x => x && typeof x === 'object' && x.giocatori;
   A = [loc, rem].filter(ok).sort((a, b) => (b.aggiornato || 0) - (a.aggiornato || 0))[0] || vuoto();
   A.giocatori ||= {}; A.serate ||= []; A.record ||= {};
+  migraNickname();
   rimborsaCappelli();
   return A;
+}
+
+// ---------- chiavi = nickname ----------
+export const chiaveNome = nome => (String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\s+/g, ' ').trim().slice(0, 24)) || 'giocatore';
+let IDX = new Map();   // pid del telefono → chiave
+function indicizza() {
+  IDX = new Map();
+  for (const [k, g] of Object.entries(A.giocatori)) for (const t of g.telefoni || []) IDX.set(t, k);
+}
+// x = chiave (nickname) o pid di un telefono
+export const chiaveDi = x => (x in A.giocatori ? x : IDX.get(x)) || null;
+export const voce = x => { const k = chiaveDi(x); return k ? A.giocatori[k] : null; };
+function unisci(a, b) {   // b dentro a
+  for (const n of ['partite', 'vittorie', 'podi', 'ultimi', 'punti', 'monete']) a[n] = (a[n] || 0) + (b[n] || 0);
+  a.serieMax = Math.max(a.serieMax || 0, b.serieMax || 0);
+  a.medaglie ||= {}; for (const [m, n] of Object.entries(b.medaglie || {})) a.medaglie[m] = (a.medaglie[m] || 0) + n;
+  a.possiede = [...new Set([...(a.possiede || []), ...(b.possiede || [])])];
+  a.indossa = { ...(b.indossa || {}), ...(a.indossa || {}) };
+  a.telefoni = [...new Set([...(a.telefoni || []), ...(b.telefoni || [])])];
+  if (!a.pin && b.pin) { a.pin = b.pin; a.pid = b.pid; }
+}
+// albo vecchio (chiavi = pid del telefono) → chiavi = nickname, doppioni uniti
+function migraNickname() {
+  if ((A.v || 1) < 2) {
+    const nuovi = {};
+    // prima chi ha più partite: il suo telefono resta il principale
+    for (const [pid, g] of Object.entries(A.giocatori).sort((a, b) => (b[1].partite || 0) - (a[1].partite || 0))) {
+      g.telefoni ||= [pid]; g.pid ||= pid;
+      const k = chiaveNome(g.nome);
+      if (nuovi[k]) unisci(nuovi[k], g); else nuovi[k] = g;
+    }
+    A.giocatori = nuovi; A.v = 2;
+    indicizza(); salvaAlbo();
+  } else indicizza();
 }
 export const albo = () => A;
 
@@ -54,11 +92,31 @@ async function salvaSuGitHub() {
 }
 
 // ---------- giocatori ----------
+const nuovaVoce = p => ({ nome: p.name, avatar: p.avatar, pid: p.id, telefoni: [p.id], partite: 0, vittorie: 0, podi: 0, ultimi: 0, punti: 0, medaglie: {}, monete: 0, possiede: [], indossa: {}, serie: 0, serieMax: 0 });
+// voce dell'albo di un giocatore (p = {id, name, avatar}); la crea se serve
 export function scheda(p) {
-  const g = A.giocatori[p.id] ||= { nome: p.name, avatar: p.avatar, partite: 0, vittorie: 0, podi: 0, ultimi: 0, punti: 0, medaglie: {}, monete: 0, possiede: [], indossa: {}, serie: 0, serieMax: 0 };
+  let k = chiaveDi(p.id);
+  const kn = chiaveNome(p.name);
+  if (!k) {
+    const g0 = A.giocatori[kn];
+    if (g0 && !g0.pin) { k = kn; g0.telefoni = [...new Set([...(g0.telefoni || []), p.id])]; g0.pid ||= p.id; }   // stesso nome, niente PIN: è lui
+    else if (!g0) { k = kn; A.giocatori[k] = nuovaVoce(p); }
+    else { let n = 2; while (A.giocatori[`${kn} ${n}`]) n++; k = `${kn} ${n}`; A.giocatori[k] = nuovaVoce(p); }   // nome protetto da un altro
+    IDX.set(p.id, k);
+  } else if (p.name && kn !== k && !A.giocatori[kn] && !/ \d+$/.test(k)) {
+    // ha cambiato nome e quel nome è libero: la voce si sposta sotto il nome nuovo
+    A.giocatori[kn] = A.giocatori[k]; delete A.giocatori[k]; k = kn; indicizza();
+  }
+  const g = A.giocatori[k];
   g.nome = p.name || g.nome; if (p.avatar) g.avatar = p.avatar;
-  g.medaglie ||= {}; g.possiede ||= []; g.indossa ||= {};
+  g.medaglie ||= {}; g.possiede ||= []; g.indossa ||= {}; g.telefoni ||= [p.id]; g.pid ||= p.id;
   return g;
+}
+// il nome che vuole usare questo telefono è già di qualcuno col PIN? → {id: chiave, nome, avatar}
+export function nomeProtetto(pid, nome) {
+  if (chiaveDi(pid)) return null;
+  const k = chiaveNome(nome), g = A.giocatori[k];
+  return g?.pin ? { id: k, nome: g.nome, avatar: g.avatar } : null;
 }
 
 // ---------- serata ----------
@@ -109,7 +167,8 @@ export function registraPartita(meta, classifica, medaglie = new Map()) {
   s.partite[s.partite.length - 1].monete = Object.fromEntries(guadagni);
   // record: serie di vittorie più lunga
   for (const r of righe) {
-    const g = A.giocatori[r.pid], rec = A.record.serie;
+    const g = voce(r.pid), rec = A.record.serie;
+    if (!g) continue;
     if (g.serieMax > 1 && (!rec || g.serieMax > rec.valore)) A.record.serie = { valore: g.serieMax, pid: r.pid, nome: r.nome, avatar: r.avatar, quando: Date.now() };
   }
   salvaAlbo();
@@ -132,7 +191,7 @@ export function contaFusione(f, lista) {
 
 // ---------- classifiche dell'albo ----------
 export function classificaSempre() {
-  return Object.entries(A.giocatori).map(([pid, g]) => ({ pid, ...g, nMedaglie: Object.values(g.medaglie || {}).reduce((a, b) => a + b, 0) }))
+  return Object.entries(A.giocatori).map(([k, g]) => ({ ...g, pid: k, nMedaglie: Object.values(g.medaglie || {}).reduce((a, b) => a + b, 0) }))
     .filter(g => g.partite > 0)
     .sort((a, b) => b.vittorie - a.vittorie || b.podi - a.podi || b.nMedaglie - a.nMedaglie || b.punti - a.punti);
 }
@@ -207,7 +266,7 @@ export function indossa(p, id) {
 }
 // look da mostrare sulla TV: { cornice: 'oro', nome: 'fuoco', mossa: 'dondola', titolo: '🌪️ Re del Caos' }
 export function look(pid) {
-  const g = A.giocatori[pid]; if (!g) return {};
+  const g = voce(pid); if (!g) return {};
   const i = g.indossa || {}, l = {};
   for (const t of ['cornice', 'nome', 'mossa']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
   if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = `${o.e} ${o.nome}`; }
@@ -216,7 +275,7 @@ export function look(pid) {
 // classi da mettere sulla riga del giocatore (lobby .pl, barra .sb)
 export const classiLook = l => ['cornice', 'nome', 'mossa'].filter(t => l[t]).map(t => `${t}-${l[t]}`).join(' ');
 export function portafoglio(pid) {
-  const g = A.giocatori[pid] || { monete: 0, possiede: [], indossa: {} };
+  const g = voce(pid) || { monete: 0, possiede: [], indossa: {} };
   return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: NEGOZIO };
 }
 
@@ -235,13 +294,14 @@ async function hashPin(pid, pin) {
     return 'p0:' + (h >>> 0).toString(16);
   }
 }
-export const haPin = pid => !!A.giocatori[pid]?.pin;
-export async function impostaPin(p, pin) { const g = scheda(p); g.pin = await hashPin(p.id, pin); salvaAlbo(); }
-export async function controllaPin(pid, pin) { const g = A.giocatori[pid]; return !!g?.pin && g.pin === await hashPin(pid, pin); }
-export function azzeraPin(pid) { const g = A.giocatori[pid]; if (g?.pin) { delete g.pin; salvaAlbo(); } }
-// chi si può "riprendere" da un telefono nuovo: profili con PIN, tranne quelli già in gioco
-export function profiliConPin(esclusi = new Set()) {
-  return Object.entries(A.giocatori).filter(([pid, g]) => g.pin && !esclusi.has(pid))
+// x = chiave o pid; il sale è il telefono principale della voce (non cambia se cambia il nome)
+export const haPin = x => !!voce(x)?.pin;
+export async function impostaPin(p, pin) { const g = scheda(p); g.pin = await hashPin(g.pid, pin); salvaAlbo(); }
+export async function controllaPin(x, pin) { const g = voce(x); return !!g?.pin && g.pin === await hashPin(g.pid, pin); }
+export function azzeraPin(x) { const g = voce(x); if (g?.pin) { delete g.pin; salvaAlbo(); } }
+// chi si può "riprendere" da un telefono nuovo: profili con PIN
+export function profiliConPin() {
+  return Object.entries(A.giocatori).filter(([, g]) => g.pin)
     .sort((a, b) => (b[1].partite || 0) - (a[1].partite || 0)).slice(0, 40)
-    .map(([pid, g]) => ({ pid, nome: g.nome, avatar: g.avatar, monete: g.monete || 0 }));
+    .map(([k, g]) => ({ id: k, pid: g.pid, nome: g.nome, avatar: g.avatar, monete: g.monete || 0 }));
 }
