@@ -423,3 +423,11 @@ input { font: inherit; }
 @keyframes mo-trema { 0%, 80%, 100% { transform: none; } 82% { transform: translateX(-3px) rotate(-3deg); } 85% { transform: translateX(3px) rotate(3deg); } 88% { transform: translateX(-3px) rotate(-2deg); } 91% { transform: translateX(2px); } 94% { transform: none; } }
 @keyframes mo-ubriaco { 25% { transform: rotate(-12deg) translateX(-4px); } 50% { transform: rotate(4deg) translateY(2px); } 75% { transform: rotate(10deg) translateX(4px); } }
 @keyframes mo-disco { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+
+/* 👑 esclusivi del creatore */
+.cornice-creatore { --cor: conic-gradient(#FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A, #FFFFFF, #FFC93C, #FFE58A); --cor-glow: rgba(255,215,120,.95); --cor-anim: cor-creatore 3.5s linear infinite; }
+@keyframes cor-creatore { 0% { transform: rotate(0); filter: brightness(1); } 50% { filter: brightness(1.45) saturate(1.4); } 100% { transform: rotate(360deg); filter: brightness(1); } }
+.nome-creatore { --nome: linear-gradient(90deg, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,215,120,.85)); }
+.mossa-trono { --mossa: mo-trono 3.2s ease-in-out infinite; }
+@keyframes mo-trono { 0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(255,215,120,0)); } 50% { transform: translateY(-10px); filter: drop-shadow(0 0 14px rgba(255,215,120,.9)); } }
+@keyframes fade-out { to { opacity: 0; } }

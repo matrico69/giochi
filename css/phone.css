@@ -58,6 +58,7 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 /* emote: tasto in alto e vassoio */
 .embtn { background: #FFE9A8; }
 .ngbtn { background: #DFF5EA; }
+.adminbtn { background: linear-gradient(135deg, #FFE58A, #FF8FD8, #8FE3FF); }
 .embtn.muto { filter: grayscale(1); opacity: .55; }
 .em-tray { position: fixed; inset: 0; z-index: 50; background: rgba(42,24,64,.35); display: flex; align-items: flex-end; animation: fade-in .2s both; }
 .em-tray.hidden { display: none; }
@@ -244,3 +245,22 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .pin-tasti button:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6; }
 .pin-modale .fus-box { max-height: 94vh; overflow-y: auto; }
 .pin-modale #pin-dopo { margin-top: 12px; }
+
+/* 👑 pannello del creatore */
+.adm-box { max-height: 92vh; overflow-y: auto; text-align: left; max-width: 440px; }
+.adm-top { display: flex; align-items: center; justify-content: space-between; }
+.adm-top h2 { margin: 0; }
+.adm-sez { margin: 14px 0 6px; font-weight: 900; font-size: 1.05em; }
+.adm-ann { display: flex; gap: 8px; }
+.adm-ann input { flex: 1; min-width: 0; font: 700 16px Nunito, system-ui, sans-serif; padding: 10px 12px; border-radius: 14px; border: 2px solid #EADBC6; background: #fff; }
+.adm-riga { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.adm-riga .btn { font-size: .85em; padding: 8px 12px; }
+.adm-g { background: #fff; border-radius: 18px; padding: 8px 10px; margin-bottom: 6px; box-shadow: 0 3px 0 #EADBC6; }
+.adm-chi { display: flex; align-items: center; gap: 8px; }
+.adm-chi span { display: flex; flex-direction: column; min-width: 0; }
+.adm-chi small { color: var(--ink-soft); font-weight: 700; font-size: .78em; }
+.adm-az { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.adm-az button { border: 0; border-radius: 12px; padding: 7px 10px; font: 800 14px Nunito, system-ui, sans-serif; background: #FFE7A8; color: var(--ink); box-shadow: 0 2px 0 rgba(42,24,64,.15); }
+.adm-az button.rosso { background: #FFC2C2; }
+.adm-nota { margin: 10px 0 0; font-size: .8em; color: var(--ink-soft); text-align: center; }
+.ng-o.solo { background: linear-gradient(160deg, #FFF6D6, #FFE3F4 60%, #E2F6FF); box-shadow: 0 0 0 2px #FFD25C, 0 3px 0 #EADCF9; }

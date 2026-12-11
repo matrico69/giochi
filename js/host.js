@@ -11,7 +11,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
@@ -97,10 +97,11 @@ function onMessage(peerId, msg) {
       return net.send(peerId, { t: 'chi-esito', noto, profili: noto ? [] : profiliConPin() });
     }
     case 'pin-entra': return pinEntra(peerId, msg);
+    case 'admin': { const p = who && S.players.get(who.pid); if (p) comandoAdmin(p, msg); return; }
     case 'pin-imposta': {
       const p = who && S.players.get(who.pid);
       if (!p || !/^\d{4}$/.test(String(msg.pin))) return;
-      impostaPin(p, String(msg.pin)).then(() => net.send(peerId, { t: 'pin-salvato' }));
+      impostaPin(p, String(msg.pin)).then(() => { net.send(peerId, { t: 'pin-salvato' }); mandaPortafoglio(p); mandaAdmin(); });
       return;
     }
     case 'profile': {
@@ -150,7 +151,7 @@ function onMessage(peerId, msg) {
     case 'negozio': {
       const p = who && S.players.get(who.pid);
       if (!p || typeof msg.id !== 'string') return;
-      const r = compra(p, msg.id);
+      const r = compra(p, msg.id, eCreatore(p));
       net.send(peerId, { t: 'negozio-esito', ok: r.ok, msg: r.msg });
       mandaPortafoglio(p);
       if (r.ok) { renderPlayers(); renderScorebar(); if (S.screen === 'lobby') sfx.pop(); }
@@ -198,7 +199,7 @@ function playerHello(peerId, msg) {
   net.send(peerId, { t: 'pausa', on: !!S.paused && S.screen === 'game' });
   mandaPortafoglio(p);
   // 🔑 un telefono vero senza PIN: la scheda nell'albo esiste subito (così la prossima volta è "noto") e gli si chiede il PIN
-  if (!p.local && !msg.lab) { const nuovo = !chiaveDi(p.id); scheda(p); if (nuovo) salvaAlbo(); if (!haPin(p.id)) net.send(peerId, { t: 'pin-chiedi' }); }
+  if (!p.local) { const nuovo = !chiaveDi(p.id); scheda(p); if (nuovo) salvaAlbo(); if (!msg.lab && !haPin(p.id)) net.send(peerId, { t: 'pin-chiedi' }); mandaPortafoglio(p); }
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
@@ -206,7 +207,8 @@ function playerHello(peerId, msg) {
   else if (S.screen === 'game') sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: 'Si gioca!', text: 'Guarda la TV 📺', emoji: '👀' } });
   else sendScreen(p.id, { t: 'screen', view: 'lobby' });
 
-  if (isNew) { sfx.join(); toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
+  if (eCreatore(p) && (isNew || wasOff) && entrataCreatore(p)) {}
+  else if (isNew) { sfx.join(); toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è entrato!</span>`); }
   else if (wasOff) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è tornato</span>`, 1800);
   renderPlayers(isNew ? p.id : null); renderScorebar(); save(); gmSync();
   if (S.current?.handlers?.onPlayerJoin) try { S.current.handlers.onPlayerJoin(p, isNew); } catch (e) { console.error(e); }
@@ -271,7 +273,55 @@ function sendScreen(pid, msg) {
   const p = S.players.get(pid);
   if (p?.peer) net?.send(p.peer, msg);
 }
-function mandaPortafoglio(p) { if (p?.peer) net?.send(p.peer, { t: 'portafoglio', ...portafoglio(p.id) }); }
+function mandaPortafoglio(p) { if (p?.peer) net?.send(p.peer, { t: 'portafoglio', ...portafoglio(p.id, eCreatore(p)) }); }
+
+// ------------------------------------------------------------
+//  👑 Creatore (Marco): estetica esclusiva + comandi da admin, MAI vantaggi in partita.
+//  È il profilo 'marco' dell'albo protetto dal SUO PIN (il PIN non è scritto da nessuna parte:
+//  lo sceglie lui dal telefono). 'marco🧪' = il suo telefono del laboratorio.
+// ------------------------------------------------------------
+const CREATORI = new Set(['marco']);
+function eCreatore(p) {
+  if (!p || p.local) return false;
+  const k = chiaveDi(p.id) || chiaveNome(p.name);
+  if (k === 'marco🧪') return true;
+  return CREATORI.has(k) && chiaveDi(p.id) === k && haPin(k);
+}
+function listaAdmin() {
+  return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
+}
+function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, { t: 'admin', lista: listaAdmin(), gm: gmCollegato() }); }
+let ultimaEntrata = 0;
+function entrataCreatore(p) {
+  if (Date.now() - ultimaEntrata < 10 * 60e3) return false;   // non a ogni ricollegamento
+  ultimaEntrata = Date.now();
+  const d = el(`<div class="creatore-arriva"><div class="ca-luce"></div><div class="ca-av">${renderBust(p.avatar, { size: 190, emote: 'esulta' })}</div><div class="ca-t">👑 È arrivato il CREATORE</div><div class="ca-n">${esc(p.name)}</div></div>`);
+  $('#app').appendChild(d);
+  sfx.fanfare(); setTimeout(() => confetti({ count: 160 }), 400);
+  setTimeout(() => d.classList.add('via'), 3600); setTimeout(() => d.remove(), 4300);
+  return true;
+}
+function annuncio(testo, da) {
+  $$('.annuncio-tv').forEach(x => x.remove());
+  const d = el(`<div class="annuncio-tv"><span class="an-e">📣</span><div><small>${esc(da)} dice:</small><b>${esc(testo)}</b></div></div>`);
+  $('#app').appendChild(d); sfx.pop();
+  setTimeout(() => d.classList.add('via'), 6000); setTimeout(() => d.remove(), 6600);
+}
+function comandoAdmin(p, m) {
+  if (!eCreatore(p)) return;
+  const q = m.id && S.players.get(m.id);
+  switch (m.cmd) {
+    case 'monete': if (q) window.caciara.regalaMonete(q.id, Math.max(-1000, Math.min(1000, Number(m.n) || 0))); break;
+    case 'azzera-pin': if (q) { azzeraPin(q.id); toast(`🔑 PIN di ${esc(q.name)} azzerato`); if (q.peer) net.send(q.peer, { t: 'pin-chiedi', azzerato: true }); } break;
+    case 'rimuovi': if (q && q.id !== p.id) removePlayer(q.id); break;
+    case 'capo': if (q && !gmCollegato()) { setCapo(q.id); toast(`👑 ${esc(q.name)} è il nuovo capo lobby`); } break;
+    case 'annuncio': { const t = String(m.testo || '').trim().slice(0, 80); if (t) annuncio(t, p.name); break; }
+    case 'coriandoli': sfx.fanfare(); confetti({ count: 260 }); break;
+    case 'aggiorna': aggiornaTutti(); return;
+    case 'nuovo-codice': nuovoCodice(); return;
+  }
+  setTimeout(mandaAdmin, 150);
+}
 function sendYou(p) { if (p.peer) net?.send(p.peer, { t: 'you', player: pub(p), sp: spDi(p) }); }
 // l'emote speciale la decide la TV (così il telefono mostra sempre quella giusta, anche con file vecchi in cache)
 function spDi(p) { const sp = specialeDi(p.avatar); return { emoji: sp.emoji, nome: sp.nome }; }
@@ -431,7 +481,7 @@ function renderGames() {
 function playersList() { return [...S.players.values()]; }
 
 function renderPlayers(newId) {
-  setTimeout(inviaFusioni, 0);
+  setTimeout(inviaFusioni, 0); setTimeout(mandaAdmin, 0);
   const box = $('#players');
   if (!box) return;
   const list = playersList();

@@ -156,6 +156,7 @@ function onMessage(m) {
       break;
     case 'pin-esito': esitoPin(m); break;
     case 'nome-preso': nomePreso(m); break;
+    case 'admin': admin = m; $('#b-admin').classList.remove('hidden'); if (document.querySelector('.admin-modale')) disegnaAdmin(); break;
     case 'pin-chiedi':
       if (postoLab) break;
       if (m.azzerato) store.setItem('caciara-ha-pin', '');
@@ -232,13 +233,14 @@ function disegnaNegozio() {
     <p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
     ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).map(o => {
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
-      return `<button class="ng-o ${mio ? 'mio' : ''} ${su ? 'su' : ''} ${!mio && !puoi ? 'caro' : ''}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.prezzo + ' 🪙'}</small></button>`;
+      return `<button class="ng-o ${o.solo ? 'solo' : ''} ${mio ? 'mio' : ''} ${su ? 'su' : ''} ${!mio && !puoi ? 'caro' : ''}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.prezzo + ' 🪙'}</small></button>`;
     }).join('')}</div>`).join('')}`;
   $('#ng-x').onclick = () => $('#negozio').classList.add('hidden');
   box.querySelectorAll('[data-o]').forEach(x => x.onclick = () => {
     const o = b.negozio.find(z => z.id === x.dataset.o); if (!o) return;
     const mio = b.possiede.includes(o.id);
     if (!mio && b.monete < o.prezzo) { toast(`Ti mancano ${o.prezzo - b.monete} 🪙`, 1500); vibrate(80); return; }
+    if (!mio && o.solo) return room?.send({ t: 'negozio', id: o.id });   // 👑 esclusivi del creatore: gratis, subito
     if (!mio) conferma({ e: o.e, titolo: `Comprare ${o.nome}?`, testo: `Costa ${o.prezzo} 🪙 (ne hai ${b.monete})`, si: '🛒 Compra', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
     else room?.send({ t: 'negozio', id: o.id });
   });
@@ -541,6 +543,44 @@ function votoCapo(m) {
   });
   $('#capo-voto').classList.remove('hidden');
   vibrate([80, 40, 80]);
+}
+
+// ------------------------------------------------------------
+//  👑 pannello del creatore (solo Marco: la TV lo manda solo a lui). Niente vantaggi in partita.
+// ------------------------------------------------------------
+let admin = null;
+$('#b-admin').onclick = () => { sfx.pop(); apriAdmin(); };
+function apriAdmin() {
+  document.querySelector('.admin-modale')?.remove();
+  const d = document.createElement('div');
+  d.className = 'fus-chiede admin-modale';
+  d.onclick = e => { if (e.target === d) d.remove(); };
+  document.body.appendChild(d);
+  disegnaAdmin();
+}
+function disegnaAdmin() {
+  const d = document.querySelector('.admin-modale'); if (!d || !admin) return;
+  const testo = d.querySelector('#adm-testo')?.value || '';
+  d.innerHTML = `<div class="fus-box adm-box"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
+    <div class="adm-sez">📣 Annuncio sulla TV</div>
+    <div class="adm-ann"><input id="adm-testo" maxlength="80" placeholder="Scrivi un messaggio…" value="${esc(testo)}"><button class="btn giallo" data-a="annuncio">Manda</button></div>
+    <div class="adm-riga"><button class="btn panna" data-a="coriandoli">🎉 Coriandoli</button><button class="btn panna" data-a="aggiorna">🔄 Aggiorna tutti</button><button class="btn panna" data-a="nuovo-codice">🔑 Nuovo codice</button></div>
+    <div class="adm-sez">👥 Giocatori</div>
+    ${admin.lista.map(g => `<div class="adm-g" data-id="${esc(g.id)}">
+      <div class="adm-chi">${renderBust(g.avatar, { size: 44 })}<span><b>${esc(g.name)}${g.capo ? ' 👑' : ''}</b><small>${g.monete} 🪙 · ${g.local ? '📺 senza telefono' : g.pin ? '🔑 PIN' : 'niente PIN'}${g.on || g.local ? '' : ' · scollegato'}</small></span></div>
+      <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>
+      ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
+    <p class="adm-nota">Solo estetica e comandi: niente punti né vantaggi in partita.</p></div>`;
+  d.querySelector('.adm-box').onclick = async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a, id = b.closest('[data-id]')?.dataset.id;
+    sfx.pop(); vibrate(20);
+    if (a === 'x') return d.remove();
+    if (a === 'annuncio') { const t = d.querySelector('#adm-testo').value.trim(); if (!t) return; room?.send({ t: 'admin', cmd: 'annuncio', testo: t }); d.querySelector('#adm-testo').value = ''; return toast('📣 Mandato sulla TV', 1500); }
+    if (a === 'rimuovi' && !(await conferma({ e: '🚪', titolo: 'Togliere questo giocatore?', si: 'Sì, togli' }))) return;
+    if ((a === 'aggiorna' || a === 'nuovo-codice') && !(await conferma({ e: a === 'aggiorna' ? '🔄' : '🔑', titolo: a === 'aggiorna' ? 'Ricaricare tutti i dispositivi?' : 'Cambiare il codice della stanza?', si: 'Sì' }))) return;
+    room?.send({ t: 'admin', cmd: a, id, n: Number(b.dataset.n) || 0 });
+  };
 }
 
 // ------------------------------------------------------------

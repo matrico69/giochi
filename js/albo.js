@@ -229,6 +229,9 @@ export const NEGOZIO = [
   T('dormiglione', '😴', 'Dormiglione', 30), T('fortunato', '🍀', 'Baciato dalla fortuna', 90), T('stratega', '♟️', 'Lo Stratega', 80),
   T('karaoke', '🎤', 'Re del karaoke', 70), T('bugiardo', '🤥', 'Bugiardo seriale', 60), T('detective', '🔎', 'Detective', 60),
   T('pizza', '🍕', 'Pizza Lover', 40), T('vichingo', '🪓', 'Vichingo', 80), T('alieno', '👽', 'Venuto da Marte', 90),
+  // 👑 esclusivi del CREATORE (solo estetica, gratis, visibili solo a lui)
+  { ...C('creatore', '👑', 'Creatore', 0), solo: true }, { ...N('creatore', '🌟', 'Nome olografico', 0), solo: true },
+  { ...M('trono', '🛸', 'Levitazione', 0), solo: true }, { ...T('creatore', '🧪', 'Il Creatore', 0), solo: true },
   T('saggio', '🧙', 'Il Saggio', 120), T('gattaro', '🐱', 'Gattaro/a', 40), T('palestrato', '💪', 'Palestrato', 60),
   T('nonno', '🧓', 'Nonno saggio', 50), T('caciarone', '📣', 'Caciarone', 100), T('immortale', '🦄', 'Immortale', 300),
 ];
@@ -248,9 +251,9 @@ function rimborsaCappelli() {
 }
 export const oggetto = id => NEGOZIO.find(o => o.id === id);
 
-export function compra(p, id) {
+export function compra(p, id, creatore = false) {
   const o = oggetto(id), g = scheda(p);
-  if (!o) return { ok: false, msg: 'Oggetto sconosciuto' };
+  if (!o || (o.solo && !creatore)) return { ok: false, msg: 'Oggetto sconosciuto' };
   if (g.possiede.includes(id)) return indossa(p, id);
   if (g.monete < o.prezzo) return { ok: false, msg: `Ti mancano ${o.prezzo - g.monete} 🪙` };
   g.monete -= o.prezzo; g.possiede.push(id); g.indossa[o.tipo] = id;
@@ -274,9 +277,9 @@ export function look(pid) {
 }
 // classi da mettere sulla riga del giocatore (lobby .pl, barra .sb)
 export const classiLook = l => ['cornice', 'nome', 'mossa'].filter(t => l[t]).map(t => `${t}-${l[t]}`).join(' ');
-export function portafoglio(pid) {
+export function portafoglio(pid, creatore = false) {
   const g = voce(pid) || { monete: 0, possiede: [], indossa: {} };
-  return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: NEGOZIO };
+  return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: creatore ? NEGOZIO : NEGOZIO.filter(o => !o.solo), creatore };
 }
 
 // ---------- 🔑 PIN personale (dicembre 2026) ----------
