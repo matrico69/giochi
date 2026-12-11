@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797000678474,
+ "aggiornato": 1797007658144,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -128,6 +128,24 @@
    "indossa": {
     "cappello": "c-pizza"
    },
+   "serie": 0,
+   "serieMax": 0
+  },
+  "P3914flp7": {
+   "nome": "MARCO",
+   "avatar": {
+    "pg": "giulia",
+    "skin": "bobbymalen"
+   },
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
    "serie": 0,
    "serieMax": 0
   }
@@ -389,6 +407,21 @@
    },
    "fusioni": [],
    "chiusa": true
+  },
+  {
+   "id": "2026-12-11-pjic",
+   "inizio": 1797007653143,
+   "ultima": 1797007653143,
+   "partite": [],
+   "emote": {
+    "P3914flp7": 1
+   },
+   "emotePreferite": {
+    "P3914flp7": {
+     "speciale": 1
+    }
+   },
+   "fusioni": []
   }
  ],
  "record": {
