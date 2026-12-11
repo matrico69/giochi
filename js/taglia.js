@@ -12,7 +12,7 @@
 //  Ogni pezzo esce "pronto": mono, silenzio iniziale tolto, volume
 //  originale (niente normalizzazione), dissolvenze ai bordi (WAV; il robot lo fa diventare mp3).
 // ============================================================
-import { decodifica } from './ui.js';
+import { decodifica, VOLUME_GIUSTO } from './ui.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const t2 = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, '0')}`; };
@@ -69,8 +69,10 @@ export function preparaPezzo(buf, da, a, max = 6) {
   const n = Math.max(1, i1 - i0), dati = new Float32Array(n);
   let somma = 0, conta = 0; picco = 0;
   for (let i = 0; i < n; i++) { const v = mono(i0 + i); dati[i] = v; picco = Math.max(picco, Math.abs(v)); if (Math.abs(v) > soglia) { somma += v * v; conta++; } }
-  // volume: lasciato com'è (Marco non vuole equalizzazione/normalizzazione); si abbassa solo se andrebbe a saturare
-  const g = picco > 1 ? 1 / picco : 1;
+  // volume NORMALIZZATO (dicembre 2026, richiesta di Marco): volume medio delle parti che suonano → VOLUME_GIUSTO,
+  // senza far saturare il picco. Niente equalizzazione: il suono resta quello.
+  const rms = conta ? Math.sqrt(somma / conta) : 0;
+  const g = picco < 1e-4 ? 1 : Math.max(.05, Math.min(rms ? VOLUME_GIUSTO / rms : 1, .98 / picco, 12));
   const fade = Math.min(Math.floor(sr * .012), Math.floor(n / 4));
   const out = new DataView(new ArrayBuffer(44 + n * 2));
   const s = (o, t) => [...t].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));

@@ -5,7 +5,7 @@
 //  Se nello studio/GitHub c'è un suono personalizzato `musica:<id>` (file suoni/musica--<id>.mp3) si usa quello, in loop.
 //  musica.suona(id) · musica.ferma() · musica.volume(v 0..1) · musica.attenua(0..1) per abbassarla un momento
 // ============================================================
-import { contestoAudio, audioMuto, suoniCustom } from './ui.js';
+import { contestoAudio, audioMuto, suoniCustom, volumeDi } from './ui.js';
 
 // note: semitoni sopra il La 440 → Hz
 const hz = n => 440 * Math.pow(2, n / 12);
@@ -155,10 +155,10 @@ function avviaGenerato(id) {
   };
 }
 // ---------- un file personalizzato (suoni/musica--<id>.mp3) in loop ----------
-function avviaFile(buf) {
+function avviaFile(buf, guad = 1) {
   const src = ctx.createBufferSource(), g = ctx.createGain();
   src.buffer = buf; src.loop = true;
-  g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(1, ctx.currentTime + DISSOLVENZA);
+  g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(guad, ctx.currentTime + DISSOLVENZA);
   src.connect(g).connect(master); src.start();
   return () => {
     const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + DISSOLVENZA);
@@ -176,7 +176,7 @@ export const musica = {
     corrente?.stop(); corrente = null;
     if (!id) return;
     const c = suoniCustom.get('musica:' + id);
-    corrente = { id, stop: c?.buf ? avviaFile(c.buf) : avviaGenerato(id) };
+    corrente = { id, stop: c?.buf ? avviaFile(c.buf, volumeDi('musica:' + id)) : avviaGenerato(id) };
     applicaVolume(.3);   // il volume generale resta: ogni brano sfuma da solo in entrata e in uscita
   },
   ferma() { this.suona(null); },

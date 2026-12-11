@@ -7,7 +7,8 @@
    così lo studio sa quando è pronto. La richiesta viene cancellata.
 2. Ogni altro audio in suoni/ che non è già un mp3 pronto (wav dallo studio, m4a/ogg/webm caricati a mano)
    → ffmpeg → mp3 con lo stesso nome; l'originale viene cancellato.
-Ogni mp3 esce uguale: mono 44,1 kHz, max 6 s, silenzio iniziale tolto, volume ORIGINALE (niente loudnorm/equalizzazione, scelta di Marco), dissolvenze corte.
+Ogni mp3 esce uguale: mono 44,1 kHz, max 6 s, silenzio iniziale tolto, volume NORMALIZZATO (volume medio −16 dB, picco max −1 dB; niente equalizzazione), dissolvenze corte.
+`python3 tools/prepara_suoni.py --normalizza-tutti` rinormalizza tutti gli mp3 già in suoni/.
 Se c'è il segreto YT_COOKIES (cookie del proprio account YouTube in formato Netscape) yt-dlp lo usa,
 per non farsi bloccare come "bot" dai server di GitHub.
 """
@@ -31,6 +32,29 @@ def durata(path):
         return MAX
 
 
+OBIETTIVO_DB = -16.0   # volume medio delle parti che suonano
+PICCO_DB = -1.0
+
+
+def guadagno_db(path):
+    """Quanti dB servono per portare il volume medio a OBIETTIVO_DB senza superare PICCO_DB."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'volumedetect', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    media = re.search(r'mean_volume: (-?[\d.]+) dB', r.stderr)
+    picco = re.search(r'max_volume: (-?[\d.]+) dB', r.stderr)
+    if not media or not picco:
+        return 0.0
+    # il picco può superare il tetto di max 6 dB: ci pensa il limitatore (LIMITA) a schiacciarlo
+    return max(-30.0, min(OBIETTIVO_DB - float(media.group(1)), PICCO_DB - float(picco.group(1)) + 6.0, 24.0))
+
+
+def filtro_volume(path):
+    return f'volume={guadagno_db(path):.2f}dB,{LIMITA}'
+
+
+LIMITA = 'alimiter=limit=0.89:level=false:attack=2:release=60'
+
+
 MAX_MUSICA = 240.0   # le musiche (suoni/musica--<id>) restano lunghe: girano in loop
 
 def a_mp3(sorgente, dest, inizio=0.0, lung=None):
@@ -50,11 +74,12 @@ def a_mp3(sorgente, dest, inizio=0.0, lung=None):
         d = durata(tmp)
         if d < 0.05:
             raise RuntimeError('il pezzo è vuoto (solo silenzio?)')
-        # 2) dissolvenze + mp3, volume lasciato com'è (niente loudnorm)
+        # 2) volume normalizzato + dissolvenze + mp3
         fuori = max(0.0, d - 0.04)
-        filtro2 = f'afade=t=in:d=0.01,afade=t=out:st={fuori:.3f}:d=0.04'
-        if musica:   # niente dissolvenze (si sentirebbe il "buco" del loop), un po' più di qualità
-            filtro2 = 'anull'
+        vol = filtro_volume(tmp)
+        filtro2 = f'{vol},afade=t=in:d=0.01,afade=t=out:st={fuori:.3f}:d=0.04'
+        if musica:   # niente dissolvenze (si sentirebbe il "buco" del loop)
+            filtro2 = vol
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', filtro2, '-ac', '1', '-ar', '44100',
                         '-codec:a', 'libmp3lame', '-b:a', '192k', dest], check=True)
 
@@ -140,8 +165,22 @@ def pulisci_esiti():
                 os.remove(p)
 
 
+def normalizza_tutti():
+    for p in sorted(glob.glob(os.path.join(DIR, '*.mp3'))):
+        g = guadagno_db(p)
+        if abs(g) < 0.5:
+            print(f'= {p} già a posto'); continue
+        tmp = p + '.tmp.mp3'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af', f'volume={g:.2f}dB,{LIMITA}', '-ac', '1', '-ar', '44100',
+                        '-codec:a', 'libmp3lame', '-b:a', '192k', tmp], check=True)
+        os.replace(tmp, p)
+        print(f'🔊 {p}: {g:+.1f} dB')
+
+
 if __name__ == '__main__':
     os.makedirs(DIR, exist_ok=True)
+    if '--normalizza-tutti' in sys.argv:
+        normalizza_tutti(); sys.exit(0)
     for r in sorted(glob.glob(os.path.join(DIR, 'richieste', '*.json'))):
         youtube(r)
     converti_caricati()

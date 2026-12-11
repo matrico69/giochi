@@ -75,8 +75,12 @@ export const audio = {
   // lo Studio deve sentire SEMPRE i suoni: il muto della TV (salvato nello stesso browser) non vale lì
   ignoraMuto() { muted = false; },
 };
+// volume dei suoni sintetizzati: le emote passano da conScala() e suonano più basse
+let scalaVol = 1;
+function conScala(s, f) { const p = scalaVol; scalaVol = s; try { return f(); } finally { scalaVol = p; } }
 function tone(freq, { dur = .12, type = 'sine', vol = .18, when = 0, slide = 0 } = {}) {
   if (muted) return;
+  vol *= scalaVol;
   audio.unlock();
   const t = actx.currentTime + when;
   const o = actx.createOscillator(), g = actx.createGain();
@@ -89,6 +93,7 @@ function tone(freq, { dur = .12, type = 'sine', vol = .18, when = 0, slide = 0 }
 // rumore filtrato (applausi, fuoco, scorreggia…)
 function noise({ dur = .3, vol = .2, when = 0, freq = 1000, q = 1, type = 'bandpass', slide = 0 } = {}) {
   if (muted) return;
+  vol *= scalaVol;
   audio.unlock();
   const t = actx.currentTime + when, n = Math.ceil(actx.sampleRate * dur);
   const buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
@@ -110,7 +115,7 @@ function prrr(when = 0) {
   lfo.type = 'square'; lfo.frequency.setValueAtTime(22 + Math.random() * 10, t); lg.gain.value = 35;
   lfo.connect(lg).connect(o.frequency);
   f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 4;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .03); g.gain.setValueAtTime(.3, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32 * scalaVol, t + .03); g.gain.setValueAtTime(.3 * scalaVol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   o.connect(f).connect(g).connect(actx.destination);
   o.start(t); lfo.start(t); o.stop(t + dur + .05); lfo.stop(t + dur + .05);
   noise({ dur: dur * .8, vol: .05, when, freq: 300, type: 'lowpass' });
@@ -131,6 +136,7 @@ const SUONI_EMOTE = {
 // theremin: nota con vibrato (fantasma)
 function vibrato(freq, { dur = 1, vol = .15, when = 0, slide = 1, rate = 6, depth = 18, type = 'sine' } = {}) {
   if (muted) return;
+  vol *= scalaVol;
   audio.unlock();
   const t = actx.currentTime + when;
   const o = actx.createOscillator(), l = actx.createOscillator(), lg = actx.createGain(), g = actx.createGain();
@@ -252,24 +258,57 @@ const CUSTOM = new Map();                 // chiave -> { buf, vol, fonte, url? }
 export const suoniCustom = CUSTOM;
 const DURATA_MAX = 6;
 const nuovoCtx = () => (actx ||= new (window.AudioContext || window.webkitAudioContext)());
+// ---- volume uniforme ----
+// Ogni file personalizzato viene "normalizzato" quando si carica: si misura il volume medio delle parti
+// che suonano (RMS, silenzi esclusi) e si calcola il guadagno per portarlo a VOLUME_GIUSTO, senza
+// mai far saturare il picco. Vale per tutti i suoni dello studio, vecchi e nuovi.
+// Le emote (anche speciali e fusioni) poi suonano molto più basse: VOL_EMOTE.
+export const VOLUME_GIUSTO = .16;           // ~ -16 dBFS
+export const VOL_EMOTE = .3;
+export function guadagnoNormale(buf, obiettivo = VOLUME_GIUSTO) {
+  try {
+    const ch = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i));
+    const n = buf.length, passo = Math.max(1, Math.floor(n / 400000));   // brani lunghi: un campione ogni tanto
+    let picco = 0;
+    for (const d of ch) for (let i = 0; i < n; i += passo) { const v = Math.abs(d[i]); if (v > picco) picco = v; }
+    if (picco < 1e-4) return 1;
+    const soglia = Math.max(.003, picco * .05);
+    let somma = 0, conta = 0;
+    for (const d of ch) for (let i = 0; i < n; i += passo) { const v = d[i]; if (Math.abs(v) > soglia) { somma += v * v; conta++; } }
+    if (!conta) return 1;
+    const rms = Math.sqrt(somma / conta);
+    return Math.max(.05, Math.min(obiettivo / rms, 1 / picco, 12));
+  } catch (e) { return 1; }
+}
+const categoria = k => String(k).slice(0, String(k).indexOf(':'));
+const fattore = k => ['emote', 'speciale', 'fusione'].includes(categoria(k)) ? VOL_EMOTE : 1;
+/** guadagno finale di un suono personalizzato (normalizzazione × regolazione dello studio × categoria) */
+export function volumeDi(k) {
+  const c = CUSTOM.get(k);
+  if (!c?.buf) return 1;
+  if (c.norm == null) c.norm = guadagnoNormale(c.buf);
+  return c.norm * (c.vol ?? 1) * fattore(k);
+}
 function suonaCustom(chiave) {
   const c = CUSTOM.get(chiave);
   if (!c?.buf || muted) return false;
   audio.unlock();
   const src = actx.createBufferSource(), g = actx.createGain();
-  src.buffer = c.buf; g.gain.value = c.vol ?? 1;
+  src.buffer = c.buf; g.gain.value = volumeDi(chiave);
   src.connect(g).connect(actx.destination); src.start(); src.stop(actx.currentTime + DURATA_MAX);
   return true;
 }
 for (const k of Object.keys(ORIGINALI)) if (k !== 'tickSu') sfx[k] = (...a) => suonaCustom('gioco:' + k) || ORIGINALI[k](...a);
-sfx.emote = id => suonaCustom('emote:' + id) || (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)();
-sfx.speciale = (nome, skin) => (skin && suonaCustom('speciale:' + skin)) || (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)();
-sfx.fusione = (id, nome) => suonaCustom('fusione:' + id) || (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)();
+const emoteFabbrica = id => conScala(VOL_EMOTE, () => (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)());
+const specialeFabbrica = nome => conScala(VOL_EMOTE, () => (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)());
+sfx.emote = id => suonaCustom('emote:' + id) || emoteFabbrica(id);
+sfx.speciale = (nome, skin) => (skin && suonaCustom('speciale:' + skin)) || specialeFabbrica(nome);
+sfx.fusione = (id, nome) => suonaCustom('fusione:' + id) || specialeFabbrica(nome);
 // il suono "di fabbrica", anche se ce n'è uno personalizzato
 export function suonaOriginale(chiave, extra) {
   const [tipo, nome] = [chiave.slice(0, chiave.indexOf(':')), chiave.slice(chiave.indexOf(':') + 1)];
-  if (tipo === 'emote') return (SUONI_EMOTE[nome] || SUONI_EMOTE.saluta)();
-  if (tipo === 'speciale' || tipo === 'fusione') return (SUONI_SPECIALI[extra] || SUONI_SPECIALI.fanfara)();
+  if (tipo === 'emote') return emoteFabbrica(nome);
+  if (tipo === 'speciale' || tipo === 'fusione') return specialeFabbrica(extra);
   if (tipo === 'gioco') return ORIGINALI[nome]?.();
 }
 export const suonaChiave = chiave => suonaCustom(chiave);
