@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797000463021,
+ "aggiornato": 1797000535721,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -86,16 +86,17 @@
     "pg": "marco",
     "skin": "marinabeach"
    },
-   "partite": 2,
+   "partite": 3,
    "vittorie": 1,
-   "podi": 2,
+   "podi": 3,
    "ultimi": 0,
    "punti": 40,
    "medaglie": {
     "Primo al traguardo": 1,
-    "Re dei minigiochi": 1
+    "Re dei minigiochi": 1,
+    "Panico totale": 1
    },
-   "monete": 60,
+   "monete": 90,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -107,15 +108,16 @@
     "pg": "giulia",
     "skin": "loki"
    },
-   "partite": 2,
+   "partite": 3,
    "vittorie": 0,
-   "podi": 2,
+   "podi": 3,
    "ultimi": 0,
    "punti": 39,
    "medaglie": {
-    "Orecchio bionico": 1
+    "Orecchio bionico": 1,
+    "Panico totale": 1
    },
-   "monete": 47,
+   "monete": 77,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -198,7 +200,7 @@
   {
    "id": "2026-12-11-tq80",
    "inizio": 1797000365039,
-   "ultima": 1797000463020,
+   "ultima": 1797000535721,
    "partite": [
     {
      "id": "party",
@@ -280,6 +282,50 @@
      ],
      "monete": {
       "Pf3v4oed8": 25,
+      "P8w9njxts": 30
+     }
+    },
+    {
+     "id": "cinque-secondi",
+     "nome": "5 Secondi",
+     "icona": "⏱️",
+     "quando": 1797000535721,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "marinabeach"
+       },
+       "punti": 0,
+       "pos": 1
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "loki"
+       },
+       "punti": 0,
+       "pos": 1
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🫠",
+       "nome": "Panico totale"
+      },
+      {
+       "pid": "P8w9njxts",
+       "emoji": "🫠",
+       "nome": "Panico totale"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 30,
       "P8w9njxts": 30
      }
     }
