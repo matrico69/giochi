@@ -17,7 +17,7 @@ const COPIONI = {
   impostore: { e: ['🕵️', '🤫', '🃏', '🗳️', '😇', '😈'], w: ['CHI BLUFFA?', 'UNA PAROLA', 'VOTA!', 'SMASCHERATO'] },
   'caso-chiuso': { e: ['🔍', '🕵️', '📂', '🧩', '⚖️', '👣'], w: ['CHI È STATO?', 'INDIZI SEGRETI', 'TUTTI INSIEME', 'CASO CHIUSO'] },
   bomba: { e: ['💣', '✂️', '⏱️', '📖', '💥', '😰'], w: ['TAGLIA IL FILO', 'QUALE?!', '3 ERRORI = BOOM', 'DISINNESCATA'] },
-  fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'NON È MIO!', 'IN SALVO'] },
+  fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥', '🔧', '📺'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'SCUOTETE!', 'NON È MIO!', 'IN SALVO'] },
   montagna: { e: ['🏔️', '🔥', '🍖', '🌨️', '🕵️', '🚁'], w: ['7 GIORNI', 'VOTATE!', 'CHI È IL TRADITORE?', 'SALVI'] },
   prezzo: { e: ['💸', '🛒', '🏷️', '🤑', '🎯', '📦'], w: ['QUANTO COSTA?', 'NON SFORARE', 'PREZZO ESATTO', 'AFFARE!'] },
   'indovina-chi': { e: ['🤔', '❓', '🙈', '📱', '🦁', '🍕'], w: ['CHI SONO?', 'SÌ O NO?', 'IN FRONTE', 'INDOVINA!'] },
