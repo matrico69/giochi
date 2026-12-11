@@ -168,6 +168,9 @@ function onMessage(m) {
       render(m);
       break;
     case 'capo': capo = m; disegnaCapo(); break;
+    case 'portafoglio': borsa = m; disegnaBorsa(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
+    case 'negozio-esito': toast(m.msg, 1800); vibrate(m.ok ? [30, 30, 60] : 120); break;
+    case 'wrapped': mostraWrapped(m.img); break;
     case 'capo-voto': votoCapo(m); break;
     case 'capo-voto-fine': $('#capo-voto').classList.add('hidden'); break;
     case 'aggiorna': ricaricaTutto(); break;
@@ -190,6 +193,55 @@ function onMessage(m) {
   }
 }
 
+// ------------------------------------------------------------
+//  🪙 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
+// ------------------------------------------------------------
+let borsa = null;
+const TIPI = { cappello: '🎩 Cappelli', cornice: '🖼️ Cornici', titolo: '🏷️ Titoli' };
+function disegnaBorsa() {
+  const n = borsa?.monete ?? 0;
+  document.querySelectorAll('.borsa-n').forEach(x => x.textContent = `${n} 🪙`);
+}
+function apriNegozio() {
+  $('#negozio').classList.remove('hidden');
+  disegnaNegozio();
+}
+function disegnaNegozio() {
+  const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [] };
+  const box = $('#negozio .ng-box');
+  box.innerHTML = `<div class="ng-top"><h2>🛍️ Negozio</h2><span class="ng-mon">${b.monete} 🪙</span><button class="btn round panna" id="ng-x">✕</button></div>
+    <p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV!</p>
+    ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).map(o => {
+      const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
+      return `<button class="ng-o ${mio ? 'mio' : ''} ${su ? 'su' : ''} ${!mio && !puoi ? 'caro' : ''}" data-o="${o.id}"><span class="e">${o.e}</span><b>${esc(o.nome)}</b><small>${su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.prezzo + ' 🪙'}</small></button>`;
+    }).join('')}</div>`).join('')}`;
+  $('#ng-x').onclick = () => $('#negozio').classList.add('hidden');
+  box.querySelectorAll('[data-o]').forEach(x => x.onclick = () => {
+    const o = b.negozio.find(z => z.id === x.dataset.o); if (!o) return;
+    const mio = b.possiede.includes(o.id);
+    if (!mio && b.monete < o.prezzo) { toast(`Ti mancano ${o.prezzo - b.monete} 🪙`, 1500); vibrate(80); return; }
+    if (!mio) conferma({ e: o.e, titolo: `Comprare ${o.nome}?`, testo: `Costa ${o.prezzo} 🪙 (ne hai ${b.monete})`, si: '🛒 Compra', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
+    else room?.send({ t: 'negozio', id: o.id });
+  });
+}
+// 🎁 riassunto della serata: immagine da condividere nel gruppo
+function mostraWrapped(img) {
+  if (typeof img !== 'string' || !img.startsWith('data:image/')) return;
+  const d = document.createElement('div');
+  d.className = 'fus-chiede wr-tel';
+  d.innerHTML = `<div class="fus-box"><h2>🎁 CACIARA Wrapped</h2><img src="${img}" alt="Riassunto della serata"><div class="wr-tasti"><button class="btn menta" data-w="share">📤 Condividi</button><a class="btn panna" download="caciara-wrapped.jpg" href="${img}">⬇️ Salva</a></div><button class="btn sm panna" data-w="x">Chiudi</button></div>`;
+  document.body.appendChild(d);
+  vibrate([60, 40, 120]);
+  d.querySelector('[data-w="x"]').onclick = () => d.remove();
+  d.querySelector('[data-w="share"]').onclick = async () => {
+    try {
+      const f = new File([await (await fetch(img)).blob()], 'caciara-wrapped.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'CACIARA Wrapped' });
+      else toast('Tieni premuta l\'immagine per salvarla', 2200);
+    } catch (e) {}
+  };
+}
+
 function drawHeader() {
   if (!me) return;
   $('#me-av').innerHTML = renderBust(me.avatar, { size: 44 });
@@ -208,9 +260,12 @@ async function render(m) {
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
       <button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>
+      <button class="btn giallo borsa-btn" id="b-negozio">🛍️ Negozio <span class="borsa-n"></span></button>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
+    $('#b-negozio').onclick = () => { sfx.pop(); apriNegozio(); };
+    disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
     const d = m.data || {};
@@ -349,8 +404,10 @@ function pannelloCapo() {
   if (st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium') h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
   if (st.screen === 'lobby') {
     h += `<p class="capo-t">Scegli il gioco</p><div class="capo-giochi">${st.games.map(g => `<button class="capo-g ${g.id === st.selected ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore || '#B98BFF'}"><span>${g.icona}</span><small>${esc(g.nome)}</small></button>`).join('')}</div>`;
+    h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');
     if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
     h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
+    h += `<div class="capo-riga">${bt('albo', st.overlay === 'albo' ? '✕ Chiudi albo' : '📜 Albo d\'oro')}${bt('wrapped', '🎁 Fine serata', 'panna', st.overlay ? 'disabled' : '')}</div>`;
     h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
   } else if (st.screen === 'game' && st.game) {
     h += `<p class="capo-t">${st.game.icona} ${esc(st.game.nome)}</p>`;
@@ -364,6 +421,7 @@ function pannelloCapo() {
     const [cmd, azione] = b.dataset.cmd.split(':');
     if (cmd === 'lobby' && !confirm('Tornare alla lobby? Il gioco in corso finisce.')) return;
     if (azione === 'chiudi' && !confirm('Chiudere il torneo con il podio finale?')) return;
+    if (cmd === 'wrapped' && !confirm('Chiudere la serata e vedere la CACIARA Wrapped sulla TV?')) return;
     capoCmd({ cmd, azione });
   });
   box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));

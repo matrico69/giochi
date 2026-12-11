@@ -11,6 +11,8 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, compra, portafoglio } from './albo.js';
+import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
 
@@ -131,6 +133,16 @@ function onMessage(peerId, msg) {
       return;
     }
     case 'capo-vota': if (who?.pid) votaCapo(who.pid, msg.id); return;
+    // 🛍️ negozio delle monete: compra o (se già suo) indossa/togli
+    case 'negozio': {
+      const p = who && S.players.get(who.pid);
+      if (!p || typeof msg.id !== 'string') return;
+      const r = compra(p, msg.id);
+      net.send(peerId, { t: 'negozio-esito', ok: r.ok, msg: r.msg });
+      mandaPortafoglio(p);
+      if (r.ok) { renderPlayers(); renderScorebar(); if (S.screen === 'lobby') sfx.pop(); }
+      return;
+    }
     case 'capo-cmd': if (who?.pid) comandoCapo(who.pid, msg); return;
     case 'gm-hello':
       if (String(msg.pin) === S.gmPin) {
@@ -169,6 +181,7 @@ function playerHello(peerId, msg) {
   fusUltime.delete(p.id);
   net.send(peerId, { t: 'emote-stato', on: !S.emoteMute });
   net.send(peerId, { t: 'pausa', on: !!S.paused && S.screen === 'game' });
+  mandaPortafoglio(p);
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
@@ -226,6 +239,7 @@ function sendScreen(pid, msg) {
   const p = S.players.get(pid);
   if (p?.peer) net?.send(p.peer, msg);
 }
+function mandaPortafoglio(p) { if (p?.peer) net?.send(p.peer, { t: 'portafoglio', ...portafoglio(p.id) }); }
 function sendYou(p) { if (p.peer) net?.send(p.peer, { t: 'you', player: pub(p), sp: spDi(p) }); }
 // l'emote speciale la decide la TV (così il telefono mostra sempre quella giusta, anche con file vecchi in cache)
 function spDi(p) { const sp = specialeDi(p.avatar); return { emoji: sp.emoji, nome: sp.nome }; }
@@ -393,9 +407,10 @@ function renderPlayers(newId) {
   box.innerHTML = '';
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
-    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
-      <div class="nm">${esc(p.name)}</div>
+    const lk = look(p.id);
+    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${lk.cornice ? 'cornice-' + lk.cornice : ''}" style="--pc:${lighter(col, .55)}">
+      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${lk.cappello ? `<i class="cap">${lk.cappello}</i>` : ''}
+      <div class="nm">${esc(p.name)}</div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
       ${p.id === S.capo && !gmCollegato() ? '<div class="corona" title="capo lobby">👑</div>' : ''}
@@ -696,6 +711,7 @@ function comandoCapo(pid, m) {
   if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
   const ok = {
     next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
+    slot: S.screen === 'lobby' && !S.overlay, albo: S.screen === 'lobby', wrapped: S.screen === 'lobby' && !S.overlay,
     lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
@@ -858,6 +874,10 @@ function renderScorebar(marks = {}) {
       bar.appendChild(e);
     }
     e.querySelector('.n').textContent = p.name;
+    const lk = look(p.id);
+    e.className = e.className.replace(/\bcornice-\S+/g, '').trim() + (lk.cornice ? ' cornice-' + lk.cornice : '');
+    const av = e.querySelector('.av'); let cap = av.querySelector('.cap');
+    if (lk.cappello) { if (!cap) { cap = document.createElement('i'); cap.className = 'cap'; av.appendChild(cap); } cap.textContent = lk.cappello; } else cap?.remove();
     countTo(e.querySelector('.s'), p.score);
     e.classList.toggle('off', !p.connected);
     if (marks[p.id] !== undefined) e.classList.toggle('done', !!marks[p.id]);
@@ -892,6 +912,7 @@ const emoteUltima = new Map(), emoteCoda = new Map();
 function riceviEmote(p, id) {
   const em = id === 'speciale' ? specialeDi(p.avatar) : trovaEmote(id);
   if (!em) return;
+  try { contaEmote(p, id); } catch (e) {}
   const now = Date.now(), wait = (emoteUltima.get(p.id) || 0) + ATTESA_EMOTE - now;
   if (wait <= 0 && !emoteCoda.has(p.id)) return mostraEmote(p, em);
   const giaInCoda = emoteCoda.has(p.id);
@@ -981,6 +1002,7 @@ function rispostaFusione(q, id, daId, si) {
   for (const x of lista) esitoFusione(x, true, `${f.emoji || '🤝'} ${f.nome}!`);
 }
 function mostraFusione(f, lista) {
+  try { contaFusione(f, lista); } catch (e) {}
   if (!S.emoteMute) sfx.fusione(f.id, f.suono);
   const em = { id: 'fusione', emoji: f.emoji || '🤝', av: 'sp-' + (f.anim || 'gloria') };
   for (const x of lista) mostraEmote(x, em, true);
@@ -1062,18 +1084,18 @@ function showScores({ title = 'Classifica', wait = true } = {}) {
   return waitNext().then(() => { if (S.overlay === 'scores') closeOverlay(); gmSync(); });
 }
 
-async function podium({ righe = null, titolo = null, unita = 'punti' } = {}) {
+async function podium({ righe = null, titolo = null, unita = 'punti', monete = null } = {}) {
   // righe: [{ p, punti }] già in ordine (torneo); se manca, la partita appena finita
   const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}<div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div><div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${look(p.id).cappello ? `<i class="cap">${look(p.id).cappello}</i>` : ''}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 🪙</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
   openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">${esc(titolo || `Vince ${a?.name || '…'}!`)}</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}</div>`);
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
-  const myMed = p => (S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  ');
+  const myMed = p => [(S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  '), monete?.get(p.id) ? `+${monete.get(p.id)} 🪙` : ''].filter(Boolean).join('  ');
   for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${pt.get(p)} ${unita} · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${pt.get(p)} ${unita}`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${pt.get(p)} ${unita}`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
   await waitNext();
   closeOverlay();
@@ -1117,7 +1139,7 @@ function setPaused(v) {
 async function startGame(id) {
   const meta = S.games.find(g => g.id === id && !g.presto);
   if (!meta) return;
-  S.selected = id;
+  S.selected = id; S.ultimoGioco = id;
   chiudiVetrina(true);
   musica.suona(suonaInGioco(id) ? id : null);   // Sarabanda e DJ Guerra hanno già la loro musica
   closeOverlay(); $$('.popover').forEach(x => x.remove());
@@ -1202,7 +1224,14 @@ function makeCtx(meta) {
     end: async ({ podio = true } = {}) => {
       if (!alive()) return;
       timer.stop();
-      if (podio) await podium();
+      // albo d'oro + monete: la partita finita si scrive nella memoria della serata
+      let monete = null;
+      try {
+        const cl = playersList().map(p => ({ p, punti: p.score })).sort((a, b) => b.punti - a.punti);
+        if (cl.length) monete = registraPartita(meta, cl, S.medaglie || new Map());
+      } catch (e) { console.error('albo', e); }
+      if (podio) await podium({ monete });
+      for (const p of playersList()) mandaPortafoglio(p);
       if (S.torneo && alive()) await torneoDopoPartita(meta);
       lobby();
     },
@@ -1257,6 +1286,9 @@ function handleGM(m) {
     case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
     case 'musica-vol': musica.volume(m.v); gmSync(); break;
     case 'griglia': if (S.screen === 'lobby') chiudiVetrina(); break;
+    case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
+    case 'albo': if (S.screen === 'lobby' && !S.overlay) mostraAlbo(); else if (S.overlay === 'albo') next(); break;
+    case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
@@ -1358,6 +1390,9 @@ $('#b-aggiorna').onclick = () => { if (confirm('Riscaricare tutti i file (person
 $('#b-codice').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad collegati passano da soli al nuovo codice.')) nuovoCodice(); };
 $('#b-capo').onclick = () => { if (gmCollegato()) return toast('🎛️ C\'è il game master: il capo lobby serve solo senza'); if (!conTelefono().length) return toast('Serve almeno un giocatore col telefono'); avviaVotoCapo(); };
 $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
+$('#b-slot').onclick = e => { e.stopPropagation(); slotGiochi(); };
+$('#b-albo').onclick = () => mostraAlbo();
+$('#b-wrapped').onclick = () => { if (confirm('Chiudere la serata e vedere la CACIARA Wrapped?')) wrapped(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;
 $('#b-mute').textContent = audio.muted ? '🔇' : '🔊';
@@ -1367,6 +1402,15 @@ document.addEventListener('click', e => { if (!e.target.closest('.popover, .pl')
 setTema(localStorage.getItem('caciara-tema') || 'notte');
 restore();
 caricaSuoniCustom().catch(() => {});
+// 🎰 📜 🎁 cose della serata (serata.js) e memoria tra le serate (albo.js)
+initSerata({
+  S, openOverlay, closeOverlay, waitNext, sfx, confetti, renderAvatar, renderBust, esc, toast, playersList, selectGame, sendScreen, chiudiVetrina, musica,
+  manda: (pid, m) => { const p = S.players.get(pid); if (p?.peer) net?.send(p.peer, m); },
+  emojiEmote: id => id === 'speciale' ? '⭐' : (trovaEmote(id)?.emoji || '😀'),
+  svuotaAttese: () => { S.nextWaiters = []; gmSync(); },
+  rimandaLobby: () => { if (S.screen === 'lobby') for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' }); gmSync(); },
+});
+caricaAlbo().then(() => { renderPlayers(); for (const p of playersList()) mandaPortafoglio(p); }).catch(e => console.warn('albo', e));
 // per il laboratorio (segnalazioni): com'è messa la TV adesso
 // audio: si sblocca al primo tocco/tasto ovunque (dopo Aggiorna o nel laboratorio la TV salta il titolo,
 // che prima era l'unico punto in cui si sbloccava → emote e suoni muti)
@@ -1381,4 +1425,4 @@ loadGames();
 startNet();
 
 // per i test dalla console
-window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo };
+window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, action, next, slotGiochi, mostraAlbo, wrapped };
