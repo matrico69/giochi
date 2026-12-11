@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797032115911,
+ "aggiornato": 1797032123959,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -54,7 +54,7 @@
     "nome": "n-diamante",
     "mossa": "m-trono",
     "podio": "p-supernova",
-    "tema": "h-aurorareale",
+    "tema": "h-reale",
     "titolo": "t-goat"
    },
    "serie": 0,
