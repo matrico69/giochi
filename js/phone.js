@@ -249,7 +249,7 @@ function disegnaNegozio() {
   let corpo = '';
   if (tabNg === 'negozio') {
     corpo = `<p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
-    ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).map(o => {
+    ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).sort((x, y) => !!x.solo - !!y.solo).map(o => {   // 👑 gli esclusivi del creatore SEMPRE in fondo alla categoria (sort stabile: il resto resta nell'ordine di albo.js)
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
       const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.impresa ? '🎯 Premio impresa' : o.prezzo + ' 💰';
       const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', o.impresa && 'impresa', (o.raro || o.premio || o.impresa) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !o.impresa && !puoi && 'caro'].filter(Boolean).join(' ');
