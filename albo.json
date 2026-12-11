@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1796997503832,
+ "aggiornato": 1797000365039,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -79,6 +79,45 @@
    "indossa": {},
    "serie": 0,
    "serieMax": 0
+  },
+  "Pf3v4oed8": {
+   "nome": "bomber",
+   "avatar": {
+    "pg": "marco",
+    "skin": "marinabeach"
+   },
+   "partite": 1,
+   "vittorie": 1,
+   "podi": 1,
+   "ultimi": 0,
+   "punti": 40,
+   "medaglie": {
+    "Primo al traguardo": 1,
+    "Re dei minigiochi": 1
+   },
+   "monete": 35,
+   "possiede": [],
+   "indossa": {},
+   "serie": 1,
+   "serieMax": 1
+  },
+  "P8w9njxts": {
+   "nome": "juj",
+   "avatar": {
+    "pg": "giulia",
+    "skin": "loki"
+   },
+   "partite": 1,
+   "vittorie": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "punti": 39,
+   "medaglie": {},
+   "monete": 17,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
   }
  },
  "serate": [
@@ -153,7 +192,74 @@
    "emotePreferite": {},
    "fusioni": [],
    "chiusa": true
+  },
+  {
+   "id": "2026-12-11-tq80",
+   "inizio": 1797000365039,
+   "ultima": 1797000365039,
+   "partite": [
+    {
+     "id": "party",
+     "nome": "Caciara Party",
+     "icona": "🎲",
+     "quando": 1797000365039,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "marinabeach"
+       },
+       "punti": 40,
+       "pos": 1
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "loki"
+       },
+       "punti": 39,
+       "pos": 2
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🏁",
+       "nome": "Primo al traguardo"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🎮",
+       "nome": "Re dei minigiochi"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 35,
+      "P8w9njxts": 17
+     }
+    }
+   ],
+   "emote": {},
+   "emotePreferite": {},
+   "fusioni": []
   }
  ],
- "record": {}
+ "record": {
+  "punti:party": {
+   "valore": 40,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "marco",
+    "skin": "marinabeach"
+   },
+   "gioco": "Caciara Party",
+   "icona": "🎲",
+   "quando": 1797000365039
+  }
+ }
 }
