@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797008135809,
+ "aggiornato": 1797008151152,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -419,21 +419,22 @@
   {
    "id": "2026-12-11-pjic",
    "inizio": 1797007653143,
-   "ultima": 1797008139493,
+   "ultima": 1797008146151,
    "partite": [],
    "emote": {
-    "P3914flp7": 19
+    "P3914flp7": 53
    },
    "emotePreferite": {
     "P3914flp7": {
      "speciale": 7,
      "ride": 2,
      "esulta": 3,
-     "balla": 2,
-     "triste": 2,
+     "balla": 10,
+     "triste": 13,
      "fuoco": 1,
      "sorpreso": 1,
-     "applausi": 1
+     "applausi": 1,
+     "scorreggia": 15
     }
    },
    "fusioni": []
