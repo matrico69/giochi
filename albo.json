@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797012594861,
+ "aggiornato": 1797012600171,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -135,7 +135,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 4410,
+   "monete": 4110,
    "possiede": [
     "t-cervello",
     "f-ghiaccio",
@@ -156,11 +156,12 @@
     "m-trema",
     "m-giravolta",
     "m-saltella",
-    "m-disco"
+    "m-disco",
+    "t-immortale"
    ],
    "indossa": {
     "cornice": "f-tossico",
-    "titolo": "t-maranza",
+    "titolo": "t-immortale",
     "nome": "n-galassia",
     "mossa": "m-disco"
    },
