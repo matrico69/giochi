@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797032153389,
+ "aggiornato": 1797032176682,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -48,7 +48,11 @@
     "t-goat",
     "h-diamante",
     "h-aurorareale",
-    "f-eclissi"
+    "f-eclissi",
+    "n-eclissi",
+    "n-fenice",
+    "n-plasma",
+    "n-cosmo"
    ],
    "indossa": {
     "cornice": "f-olimpo",
