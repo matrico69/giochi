@@ -26,7 +26,9 @@ function css() {
   .tg h2 { margin: 0 0 4px; font-family: Fredoka, Nunito, sans-serif; font-size: 24px; }
   .tg p.tg-sub { margin: 0 0 12px; color: #7A6E8A; font-size: 14px; }
   .tg canvas { width: 100%; display: block; border-radius: 14px; background: #2E2443; touch-action: none; cursor: pointer; }
-  .tg .tg-zoom { margin-top: 10px; cursor: ew-resize; }
+  .tg .tg-zoom { margin-top: 6px; cursor: text; touch-action: none; }
+  .tg .tg-tutto { cursor: pointer; touch-action: none; }
+  .tg-zoomcmd button { padding: 6px 12px; }
   .tg-riga { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
   .tg button { font: 800 15px Nunito, sans-serif; border: 0; border-radius: 14px; padding: 10px 14px; background: #fff; color: #3A2E4D; box-shadow: 0 3px 0 #E6D6BF; cursor: pointer; }
   .tg button:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6D6BF; }
@@ -110,81 +112,154 @@ function tagliaBuffer(f, buf, nome, max) {
     if (dur <= max) a = dur;
     const tg = f.querySelector('.tg');
     tg.innerHTML = `<h2>✂️ Taglia il suono</h2>
-      <p class="tg-sub">Ascolta e premi <b>✂️ Inizia da qui</b> nel punto giusto, poi trascina le maniglie gialle. Massimo ${max} secondi.</p>
+      <p class="tg-sub">Tocca o trascina sulle onde per spostare la <b>linea bianca</b> e ascoltare da lì. Le <b>maniglie gialle</b> sono inizio e fine (massimo ${max} s): trascinandole senti subito quel punto.</p>
       <canvas class="tg-tutto" height="70"></canvas>
-      <div class="tg-riga"><button data-a="play">▶️ Ascolta</button><button class="taglia" data-a="qui">✂️ Inizia da qui</button><span class="tg-info pos">0:00.0 / ${t2(dur)}</span></div>
-      <canvas class="tg-zoom" height="120"></canvas>
-      <div class="tg-riga"><button data-a="pezzo">🔊 Ascolta il pezzo</button><span class="tg-info sel"></span>
+      <div class="tg-riga"><button data-a="play">▶️ Ascolta</button><button class="taglia" data-a="qui">✂️ Inizia da qui</button><button class="taglia" data-a="finequi">🏁 Finisci qui</button><span class="tg-info pos">0:00.0 / ${t2(dur)}</span></div>
+      <div class="tg-riga tg-zoomcmd"><span class="tg-info">🔍 Zoom</span><button data-a="zmeno" title="Allontana">➖</button><button data-a="zpiu" title="Avvicina">➕</button><button data-a="zfit" title="Inquadra il pezzo scelto">🎯 Sul pezzo</button><button data-a="zsx" title="Sposta a sinistra">◀</button><button data-a="zdx" title="Sposta a destra">▶</button><span class="tg-info zlab"></span></div>
+      <canvas class="tg-zoom" height="130"></canvas>
+      <div class="tg-riga"><button data-a="pezzo">🔊 Ascolta il pezzo</button><button data-a="finale">🔚 Ascolta la fine</button><span class="tg-info sel"></span>
         <button class="no" data-a="annulla">Annulla</button><button class="ok" data-a="ok">✓ Usa questo pezzo</button></div>`;
     const c1 = tg.querySelector('.tg-tutto'), c2 = tg.querySelector('.tg-zoom');
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    let src = null, t0 = 0, off = 0, suona = false, raf = 0, soloPezzo = false;
-    const ferma = () => { try { src?.stop(); } catch (e) {} src = null; suona = false; tg.querySelector('[data-a="play"]').textContent = '▶️ Ascolta'; };
-    const parti = (da1, a1, pezzo) => {
+    let src = null, t0 = 0, off = 0, suona = false, raf = 0, stopA = null;
+    const bPlay = () => tg.querySelector('[data-a="play"]');
+    const ferma = () => { try { src?.stop(); } catch (e) {} src = null; suona = false; stopA = null; bPlay().textContent = '▶️ Ascolta'; };
+    // suona da "da1" fino a "a1" (se c'è) e la linea bianca parte esattamente da lì
+    const parti = (da1, a1 = null) => {
       ferma(); ctx.resume();
+      da1 = Math.max(0, Math.min(da1, dur - .02));
       src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
-      src.start(0, da1, a1 ? a1 - da1 : undefined); t0 = ctx.currentTime; off = da1; suona = true; soloPezzo = pezzo;
-      src.onended = () => { if (suona) { suona = false; tg.querySelector('[data-a="play"]').textContent = '▶️ Ascolta'; } };
-      if (!pezzo) tg.querySelector('[data-a="play"]').textContent = '⏸️ Pausa';
+      const mio = src;
+      src.start(0, da1, a1 != null ? Math.max(.05, a1 - da1) : undefined); t0 = ctx.currentTime; off = da1; suona = true; stopA = a1;
+      src.onended = () => { if (src === mio && suona) { testa = Math.min(dur, a1 ?? dur); suona = false; stopA = null; bPlay().textContent = '▶️ Ascolta'; } };
+      bPlay().textContent = '⏸️ Pausa';
     };
-    const ora = () => suona ? off + (ctx.currentTime - t0) : testa;
-    // finestra di zoom: un po' prima dell'inizio, fino a dopo la fine
-    const zoom = () => { const w0 = Math.max(0, da - 1), w1 = Math.min(dur, Math.max(da + max + 1, w0 + 4)); return [w0, Math.max(w1, Math.min(dur, w0 + .5))]; };
-    let p1 = null, p2 = null, z = null;
+    const ora = () => suona ? Math.min(dur, off + (ctx.currentTime - t0)) : testa;
+
+    // ---- finestra di zoom: [z0, z1], cambiabile coi tasti, la rotellina o trascinando la panoramica ----
+    let z0 = 0, z1 = dur;
+    const MINW = Math.min(dur, .25);
+    const metteZoom = (centro, larg) => {
+      larg = Math.max(MINW, Math.min(dur, larg));
+      z0 = Math.max(0, Math.min(dur - larg, centro - larg / 2)); z1 = z0 + larg;
+      p2 = null;
+    };
+    const sulPezzo = () => { const l = a - da; metteZoom((da + a) / 2, Math.max(l * 1.6, l + 1, MINW)); };
+    let p1 = null, p2 = null;
     const dimensiona = () => {
       for (const c of [c1, c2]) { c.width = Math.round(c.clientWidth * devicePixelRatio); c.height = Math.round(parseInt(c.getAttribute('height')) * devicePixelRatio); }
-      p1 = picchi(buf, 0, dur, c1.width); ricalcolaZoom();
+      p1 = picchi(buf, 0, dur, c1.width); p2 = null;
     };
-    const ricalcolaZoom = () => { z = zoom(); p2 = picchi(buf, z[0], z[1], c2.width); };
     const onda = (c, p, colore) => { const g = c.getContext('2d'), h = c.height; g.fillStyle = colore; for (let x = 0; x < p.length; x++) { const y = Math.max(1, p[x] * h * .92); g.fillRect(x, (h - y) / 2, 1, y); } };
+    const dpr = () => devicePixelRatio || 1;
     const disegna = () => {
+      if (!p2) p2 = picchi(buf, z0, z1, c2.width);
+      const o = ora();
+      // durante l'ascolto la finestra di zoom segue la linea bianca (gira pagina)
+      if (suona && (o > z1 || o < z0)) { metteZoom(o + (z1 - z0) * .4, z1 - z0); p2 = picchi(buf, z0, z1, c2.width); }
       const g1 = c1.getContext('2d'); g1.clearRect(0, 0, c1.width, c1.height);
-      const X1 = s => s / dur * c1.width;
+      const X1 = t => t / dur * c1.width;
       g1.fillStyle = 'rgba(255,210,92,.35)'; g1.fillRect(X1(da), 0, Math.max(2, X1(a) - X1(da)), c1.height);
       onda(c1, p1, '#B98BFF');
-      g1.fillStyle = '#fff'; g1.fillRect(X1(ora()) - 1, 0, 2 * devicePixelRatio, c1.height);
+      // riquadro di quello che si vede nello zoom
+      g1.strokeStyle = 'rgba(255,255,255,.7)'; g1.lineWidth = 2 * dpr(); g1.strokeRect(X1(z0) + 1, 1, Math.max(4, X1(z1) - X1(z0)) - 2, c1.height - 2);
+      g1.fillStyle = '#fff'; g1.fillRect(X1(o) - dpr(), 0, 2 * dpr(), c1.height);
       const g2 = c2.getContext('2d'); g2.clearRect(0, 0, c2.width, c2.height);
-      const X2 = s => (s - z[0]) / (z[1] - z[0]) * c2.width;
+      const X2 = t => (t - z0) / (z1 - z0) * c2.width;
       g2.fillStyle = 'rgba(255,210,92,.28)'; g2.fillRect(X2(da), 0, X2(a) - X2(da), c2.height);
       onda(c2, p2, '#E9DDFF');
-      for (const s of [da, a]) { g2.fillStyle = '#FFD25C'; g2.fillRect(X2(s) - 3 * devicePixelRatio, 0, 6 * devicePixelRatio, c2.height); g2.beginPath(); g2.arc(X2(s), c2.height / 2, 11 * devicePixelRatio, 0, 7); g2.fill(); }
-      const o = ora(); if (o >= z[0] && o <= z[1]) { g2.fillStyle = '#fff'; g2.fillRect(X2(o) - 1, 0, 2 * devicePixelRatio, c2.height); }
+      // righello dei secondi
+      const passo = [.05, .1, .25, .5, 1, 2, 5, 10, 15, 30, 60].find(v => (z1 - z0) / v <= 12) || 60;
+      g2.fillStyle = 'rgba(255,255,255,.45)'; g2.font = `${11 * dpr()}px Nunito, sans-serif`;
+      for (let t = Math.ceil(z0 / passo) * passo; t <= z1; t += passo) { const x = X2(t); g2.fillRect(x, 0, dpr(), 7 * dpr()); g2.fillText(t2(t), x + 3 * dpr(), 16 * dpr()); }
+      for (const t of [da, a]) { g2.fillStyle = '#FFD25C'; g2.fillRect(X2(t) - 3 * dpr(), 0, 6 * dpr(), c2.height); g2.beginPath(); g2.arc(X2(t), c2.height / 2, 11 * dpr(), 0, 7); g2.fill(); }
+      if (o >= z0 && o <= z1) { g2.fillStyle = '#fff'; g2.fillRect(X2(o) - dpr(), 0, 2 * dpr(), c2.height); g2.beginPath(); g2.moveTo(X2(o) - 7 * dpr(), 0); g2.lineTo(X2(o) + 7 * dpr(), 0); g2.lineTo(X2(o), 10 * dpr()); g2.fill(); }
       tg.querySelector('.pos').textContent = `${t2(o)} / ${t2(dur)}`;
       tg.querySelector('.sel').innerHTML = `da <b>${t2(da)}</b> a <b>${t2(a)}</b> · <b>${(a - da).toFixed(1)} s</b>`;
-      if (suona && soloPezzo && o >= a) ferma();
+      tg.querySelector('.zlab').textContent = `si vedono ${(z1 - z0) < 10 ? (z1 - z0).toFixed(1) : Math.round(z1 - z0)} s`;
       raf = requestAnimationFrame(disegna);
     };
     const metti = (nda, na) => {
       nda = Math.max(0, Math.min(nda, dur - .1)); na = Math.max(nda + .1, Math.min(na, dur, nda + max));
       da = nda; a = na;
     };
-    // overview: tocca per spostare la testina (e ascoltare da lì)
-    const posX = (c, e) => (e.clientX - c.getBoundingClientRect().left) / c.clientWidth;
-    c1.onpointerdown = e => { testa = posX(c1, e) * dur; if (suona) parti(testa); };
-    // zoom: trascina la maniglia più vicina (o sposta tutto se tocchi in mezzo)
+    const posX = (c, e) => Math.max(0, Math.min(1, (e.clientX - c.getBoundingClientRect().left) / c.clientWidth));
+    // ascolto della fine: gli ultimi 2 secondi prima della maniglia di fine
+    const ascoltaFine = () => parti(Math.max(da, a - 2), a);
+
+    // ---- panoramica (sopra): tocca/trascina = sposta la linea bianca; la finestra di zoom ci va dietro ----
+    let scorri = false;
+    c1.onpointerdown = e => { c1.setPointerCapture(e.pointerId); scorri = true; const era = suona; ferma(); c1._era = era; c1.onpointermove(e); };
+    c1.onpointermove = e => {
+      if (!scorri) return;
+      testa = posX(c1, e) * dur;
+      if (testa < z0 || testa > z1) metteZoom(testa, z1 - z0);
+    };
+    c1.onpointerup = c1.onpointercancel = () => { if (!scorri) return; scorri = false; parti(testa); };
+
+    // ---- zoom (sotto): maniglie gialle da trascinare; altrove tocca/trascina = linea bianca ----
     let drag = null;
     c2.onpointerdown = e => {
       c2.setPointerCapture(e.pointerId);
-      const s = z[0] + posX(c2, e) * (z[1] - z[0]), soglia = (z[1] - z[0]) * .05;
-      drag = Math.abs(s - da) < soglia ? 'da' : Math.abs(s - a) < soglia ? 'a' : (s > da && s < a) ? { sposta: s - da } : (s < da ? 'da' : 'a');
+      const px = posX(c2, e) * c2.clientWidth, X = t => (t - z0) / (z1 - z0) * c2.clientWidth;
+      const dDa = Math.abs(px - X(da)), dA = Math.abs(px - X(a));
+      if (Math.min(dDa, dA) <= 18) drag = dDa <= dA ? 'da' : 'a';
+      else drag = 'testa';
+      ferma();
       c2.onpointermove(e);
     };
     c2.onpointermove = e => {
-      if (!drag) return;
-      const s = z[0] + Math.max(0, Math.min(1, posX(c2, e))) * (z[1] - z[0]);
-      if (drag === 'da') { const l = a - da; metti(s, Math.max(s + .1, Math.min(a, s + max))); if (a - da < .1) metti(s, s + l); }
-      else if (drag === 'a') metti(da, s);
-      else { const l = a - da; metti(s - drag.sposta, s - drag.sposta + l); }
+      if (!drag) { const px = posX(c2, e) * c2.clientWidth, X = t => (t - z0) / (z1 - z0) * c2.clientWidth; c2.style.cursor = Math.min(Math.abs(px - X(da)), Math.abs(px - X(a))) <= 18 ? 'ew-resize' : 'text'; return; }
+      const t = z0 + posX(c2, e) * (z1 - z0);
+      if (drag === 'da') metti(t, a > t + .1 ? Math.min(a, t + max) : t + Math.min(base, max));
+      else if (drag === 'a') metti(da, t);
+      else testa = t;
     };
-    c2.onpointerup = c2.onpointercancel = () => { if (drag) { drag = null; ricalcolaZoom(); parti(da, a, true); } };
-    tg.querySelector('[data-a="play"]').onclick = () => suona && !soloPezzo ? (testa = ora(), ferma()) : parti(testa >= dur - .05 ? (testa = 0) : testa);
-    tg.querySelector('[data-a="qui"]').onclick = () => { const o = ora(); ferma(); testa = o; metti(o, o + Math.min(base, max)); ricalcolaZoom(); parti(da, a, true); };
-    tg.querySelector('[data-a="pezzo"]').onclick = () => parti(da, a, true);
-    const chiudi = r => { ferma(); cancelAnimationFrame(raf); ctx.close?.(); removeEventListener('resize', dimensiona); f.remove(); fine(r); };
+    c2.onpointerup = c2.onpointercancel = () => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (d === 'da') { testa = da; parti(da, a); }       // senti da dove comincia
+      else if (d === 'a') { testa = Math.max(da, a - 2); ascoltaFine(); }   // senti come finisce
+      else parti(testa);                                   // ascolta dal punto toccato
+    };
+    // rotellina / trackpad: zoom (con Maiusc o scorrimento orizzontale = sposta)
+    c2.addEventListener('wheel', e => {
+      e.preventDefault();
+      const larg = z1 - z0, cursore = z0 + posX(c2, e) * larg;
+      if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) metteZoom((z0 + z1) / 2 + (e.deltaX || e.deltaY) / c2.clientWidth * larg, larg);
+      else {
+        const nuova = Math.max(MINW, Math.min(dur, larg * (e.deltaY > 0 ? 1.25 : .8)));
+        const k = (cursore - z0) / larg;   // tiene fermo il punto sotto il mouse
+        z0 = Math.max(0, Math.min(dur - nuova, cursore - k * nuova)); z1 = z0 + nuova; p2 = null;
+      }
+    }, { passive: false });
+
+    const zoomVerso = k => { const o = ora(); const centro = (o >= z0 && o <= z1) ? o : (z0 + z1) / 2; metteZoom(centro, (z1 - z0) * k); };
+    tg.querySelector('[data-a="zpiu"]').onclick = () => zoomVerso(.5);
+    tg.querySelector('[data-a="zmeno"]').onclick = () => zoomVerso(2);
+    tg.querySelector('[data-a="zfit"]').onclick = sulPezzo;
+    tg.querySelector('[data-a="zsx"]').onclick = () => metteZoom((z0 + z1) / 2 - (z1 - z0) * .5, z1 - z0);
+    tg.querySelector('[data-a="zdx"]').onclick = () => metteZoom((z0 + z1) / 2 + (z1 - z0) * .5, z1 - z0);
+
+    bPlay().onclick = () => suona ? (testa = ora(), ferma()) : parti(testa >= dur - .05 ? (testa = 0) : testa);
+    tg.querySelector('[data-a="qui"]').onclick = () => { const o = ora(); ferma(); testa = o; metti(o, o + Math.min(base, max)); sulPezzo(); parti(da, a); };
+    tg.querySelector('[data-a="finequi"]').onclick = () => { const o = ora(); ferma(); metti(o > da + .1 ? da : Math.max(0, o - Math.min(base, max)), o); testa = Math.max(da, a - 2); ascoltaFine(); };
+    tg.querySelector('[data-a="pezzo"]').onclick = () => { testa = da; parti(da, a); };
+    tg.querySelector('[data-a="finale"]').onclick = () => { testa = Math.max(da, a - 2); ascoltaFine(); };
+    // tastiera: spazio = ascolta/pausa, frecce = sposta la linea di 0,1 s (con Maiusc 1 s)
+    const tasti = e => {
+      if (e.target.closest?.('input, textarea')) return;
+      if (e.code === 'Space') { e.preventDefault(); bPlay().click(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const was = suona; const o = ora() + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 1 : .1); ferma(); testa = Math.max(0, Math.min(dur, o)); if (was) parti(testa); }
+      else if (e.key === '+' || e.key === '=') zoomVerso(.5);
+      else if (e.key === '-') zoomVerso(2);
+    };
+    addEventListener('keydown', tasti);
+    const chiudi = r => { ferma(); cancelAnimationFrame(raf); ctx.close?.(); removeEventListener('resize', dimensiona); removeEventListener('keydown', tasti); f.remove(); fine(r); };
     tg.querySelector('[data-a="annulla"]').onclick = () => chiudi(null);
     tg.querySelector('[data-a="ok"]').onclick = () => chiudi({ blob: preparaPezzo(buf, da, a, max), nome: (nome || 'suono').replace(/\.[^.]+$/, '') + '.wav' });
     addEventListener('resize', dimensiona);
-    dimensiona(); disegna();
+    dimensiona(); sulPezzo(); disegna();
   });
 }
 
