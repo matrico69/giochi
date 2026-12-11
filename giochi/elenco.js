@@ -16,4 +16,5 @@ export default [
   'meme',
   'party',
   'dj-guerra',
+  'caso-chiuso',
 ];

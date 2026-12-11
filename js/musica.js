@@ -24,6 +24,7 @@ export const BRANI = {
   sarabanda:        { bpm: 112, scala: 'maggiore',  tonica: 0,  prog: [0, 3, 4, 3], lead: 'triangle', pad: 'sine',     basso: 'triangle', batt: 'morbida', arp: false, densita: .5, gioco: false },
   'family-feud':    { bpm: 116, scala: 'maggiore',  tonica: -2, prog: [0, 3, 4, 0], lead: 'sawtooth', pad: 'square',   basso: 'square',   batt: 'quiz',    arp: false, densita: .6 },
   impostore:        { bpm: 90,  scala: 'minore',    tonica: -10, prog: [0, 5, 3, 4], lead: 'sine',    pad: 'triangle', basso: 'sine',     batt: 'misteri', arp: true,  densita: .35 },
+  'caso-chiuso':    { bpm: 84,  scala: 'minore',    tonica: -12, prog: [0, 3, 5, 4], lead: 'sine',    pad: 'triangle', basso: 'sine',     batt: 'misteri', arp: true,  densita: .3 },
   'indovina-chi':   { bpm: 104, scala: 'pentatonica', tonica: -3, prog: [0, 3, 1, 4], lead: 'triangle', pad: 'sine',   basso: 'triangle', batt: 'morbida', arp: true,  densita: .55, pizz: true },
   buzzer:           { bpm: 132, scala: 'maggiore',  tonica: -8, prog: [0, 4, 3, 4], lead: 'square',   pad: 'triangle', basso: 'square',   batt: 'veloce',  arp: true,  densita: .6 },
   meme:             { bpm: 100, scala: 'dorica',    tonica: -6, prog: [0, 3, 4, 3], lead: 'triangle', pad: 'sawtooth', basso: 'square',   batt: 'funky',   arp: false, densita: .5, swing: .18 },

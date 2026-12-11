@@ -1,0 +1,108 @@
+{
+  "casi": [
+    {
+      "id": "torta",
+      "titolo": "La Torta della Nonna",
+      "emoji": "🍰",
+      "intro": "Pranzo di Natale da Nonna Pina. Alle 15:00 si apre il frigo per il dolce… e il TIRAMISÙ non c'è più! Cinque sospettati, una casa piena di parenti e un solo colpevole. Trovatelo prima che finisca il caffè.",
+      "domanda": "Chi ha rubato il tiramisù?",
+      "sospettati": [
+        { "id": "gino", "nome": "Zio Gino", "emoji": "🧔", "desc": "Goloso da competizione, dice di aver dormito sul divano" },
+        { "id": "sara", "nome": "Cugina Sara", "emoji": "💅", "desc": "A dieta da tre anni (dice lei)" },
+        { "id": "tito", "nome": "Nonno Tito", "emoji": "👴", "desc": "Giocava a carte in veranda" },
+        { "id": "fido", "nome": "Fido il cane", "emoji": "🐕", "desc": "Sospettato di professione" },
+        { "id": "rosa", "nome": "La vicina Rosa", "emoji": "👵", "desc": "Passata 'solo per un saluto'" }
+      ],
+      "come": [
+        { "id": "cucchiaio", "nome": "Col cucchiaio da portata", "emoji": "🥄" },
+        { "id": "mani", "nome": "A mani nude", "emoji": "🤲" },
+        { "id": "borsetta", "nome": "Nascosta nella borsetta", "emoji": "👜" },
+        { "id": "carrello", "nome": "Col carrello portavivande", "emoji": "🛒" }
+      ],
+      "perche": [
+        { "id": "fame", "nome": "Fame da lupi", "emoji": "🍽️" },
+        { "id": "ricetta", "nome": "Vendetta per una ricetta rubata", "emoji": "🧾" },
+        { "id": "scommessa", "nome": "Una scommessa persa", "emoji": "♠️" },
+        { "id": "dieta", "nome": "Rabbia per la dieta", "emoji": "🥗" }
+      ],
+      "stanze": [
+        { "id": "cucina", "nome": "Cucina", "emoji": "🍳" },
+        { "id": "salotto", "nome": "Salotto", "emoji": "🛋️" },
+        { "id": "veranda", "nome": "Veranda", "emoji": "🌿" },
+        { "id": "ingresso", "nome": "Ingresso", "emoji": "🚪" },
+        { "id": "giardino", "nome": "Giardino", "emoji": "🌳" }
+      ],
+      "indizi": [
+        { "stanza": "cucina", "emoji": "🧊", "testo": "Alle 14:45 Nonna Pina ha aperto il frigo per il limoncello: il tiramisù c'era ancora." },
+        { "stanza": "cucina", "emoji": "🟫", "testo": "Sul pavimento ci sono gocce di cacao che vanno verso l'INGRESSO, non verso il salotto." },
+        { "stanza": "cucina", "emoji": "🥄", "testo": "Nel lavandino c'è il cucchiaio da portata… sporco di BRODO: è quello del pranzo, nessuno l'ha più usato." },
+        { "stanza": "salotto", "emoji": "😴", "testo": "C'è un video di Sara con l'orario: Zio Gino russa sul divano dalle 14:30 alle 15:30, e Sara ride accanto a lui." },
+        { "stanza": "salotto", "emoji": "🍫", "testo": "Nel cestino del salotto ci sono 6 incarti di cioccolatini e una storia di Sara: 'pranzo leggero 🥗'. Ha sgarrato… ma non col tiramisù." },
+        { "stanza": "salotto", "emoji": "📰", "testo": "Giornale della sagra: 'Torta dell'anno a Nonna Pina. Seconda la signora Rosa, che protesta: RICETTA COPIATA!'" },
+        { "stanza": "veranda", "emoji": "🃏", "testo": "Il segnapunti della scopa: Nonno Tito ha giocato col signor Aldo dalle 14:30 alle 16:00, firmato da tutti e due." },
+        { "stanza": "veranda", "emoji": "☕", "testo": "Nonno Tito ha perso a carte, ma la scommessa era su chi offriva il caffè domenica. Niente torte di mezzo." },
+        { "stanza": "veranda", "emoji": "🦮", "testo": "Fido dorme in veranda legato alla cuccia: il guinzaglio è ancora annodato stretto, come stamattina." },
+        { "stanza": "ingresso", "emoji": "👜", "testo": "Sull'appendiabiti c'è una borsetta ENORME. Nella fodera: briciole di savoiardo e una macchia di mascarpone." },
+        { "stanza": "ingresso", "emoji": "🔔", "testo": "Il campanello ha suonato alle 14:55: 'Sono Rosa, passo solo per gli auguri! Due minuti e vado!'" },
+        { "stanza": "ingresso", "emoji": "🐾", "testo": "Sullo zerbino ci sono impronte di cacao: niente zampe, solo scarpe col tacco." },
+        { "stanza": "giardino", "emoji": "❄️", "testo": "Il carrello portavivande è in giardino coperto di neve: nessuno lo tocca da ore." },
+        { "stanza": "giardino", "emoji": "📝", "testo": "Dietro la siepe c'è un foglietto strappato: 'Ricetta del tiramisù — DI ROSA, NON DI PINA!!!'" },
+        { "stanza": "giardino", "emoji": "🗣️", "testo": "Zio Gino giura: 'Ho visto Fido col muso pieno di crema!' (Era yogurt della colazione: Gino dormiva e se l'è sognato.)", "depistaggio": true }
+      ],
+      "soluzione": { "chi": "rosa", "come": "borsetta", "perche": "ricetta" },
+      "epilogo": "Alle 14:55 la vicina Rosa suona per 'gli auguri', sgattaiola in cucina e infila il tiramisù nella sua borsetta gigante: vendetta per la ricetta che Nonna Pina le avrebbe copiato alla sagra. Esce dal giardino lasciando cacao sullo zerbino e il foglietto dietro la siepe. Fido, come sempre, era innocente."
+    },
+    {
+      "id": "festa",
+      "titolo": "Il Furto alla Festa dei 18",
+      "emoji": "🎉",
+      "intro": "Festa dei 18 anni di Giulia in una villa. A mezzanotte si aprono i regali… ma la BUSTA DELLA COLLETTA, 300 euro, è sparita dal tavolo! Musica a palla, cento invitati e cinque sospettati. Chi l'ha presa?",
+      "domanda": "Chi ha rubato la busta della colletta?",
+      "sospettati": [
+        { "id": "max", "nome": "DJ Max", "emoji": "🎧", "desc": "Non si stacca mai dalla console (dice lui)" },
+        { "id": "bea", "nome": "Bea, la migliore amica", "emoji": "👯", "desc": "Ha appena comprato scarpe costosissime" },
+        { "id": "leo", "nome": "Leo, il fidanzato", "emoji": "💪", "desc": "Palestrato, un po' geloso" },
+        { "id": "ugo", "nome": "Ugo, il cameriere", "emoji": "🤵", "desc": "Gira coi vassoi dappertutto" },
+        { "id": "tommi", "nome": "Tommi, il fratellino", "emoji": "🧒", "desc": "Re degli scherzi" }
+      ],
+      "come": [
+        { "id": "finestra", "nome": "Dalla finestra del bagno", "emoji": "🪟" },
+        { "id": "cassa", "nome": "Nascosta nella cassa del DJ", "emoji": "🔊" },
+        { "id": "vassoio", "nome": "Sotto il vassoio delle tartine", "emoji": "🍢" },
+        { "id": "torta", "nome": "Sotto la torta", "emoji": "🎂" }
+      ],
+      "perche": [
+        { "id": "debito", "nome": "Un debito di gioco", "emoji": "🎰" },
+        { "id": "scarpe", "nome": "Pagarsi le scarpe nuove", "emoji": "👟" },
+        { "id": "scherzo", "nome": "Uno scherzo finito male", "emoji": "🤡" },
+        { "id": "paga", "nome": "Farsi pagare la serata", "emoji": "💸" }
+      ],
+      "stanze": [
+        { "id": "pista", "nome": "Pista da ballo", "emoji": "🪩" },
+        { "id": "cucina", "nome": "Cucina", "emoji": "🍳" },
+        { "id": "bagno", "nome": "Bagno", "emoji": "🚽" },
+        { "id": "terrazza", "nome": "Terrazza", "emoji": "🌙" },
+        { "id": "quinte", "nome": "Dietro il palco", "emoji": "🎛️" }
+      ],
+      "indizi": [
+        { "stanza": "pista", "emoji": "📱", "testo": "La diretta Instagram di DJ Max dura dalle 22 a mezzanotte: lui non lascia MAI la console." },
+        { "stanza": "pista", "emoji": "📸", "testo": "In una foto delle 23:00 la busta dorata è ancora sul tavolo dei regali, proprio accanto alla porta della cucina." },
+        { "stanza": "pista", "emoji": "💃", "testo": "Alle 23:15 Leo e Giulia ballano il lento in mezzo alla pista: lo stanno filmando in venti." },
+        { "stanza": "cucina", "emoji": "✨", "testo": "Un vassoio di tartine è tornato in cucina ancora pieno. Sotto il tovagliolo c'è del glitter DORATO, come quello della busta." },
+        { "stanza": "cucina", "emoji": "👨‍🍳", "testo": "Lo chef racconta: alle 23:20 Ugo è uscito con un vassoio ed è rientrato dopo due minuti. 'Strano, di solito ci mette mezz'ora.'" },
+        { "stanza": "cucina", "emoji": "💬", "testo": "Sul telefono di Ugo, dimenticato sul bancone, arriva un messaggio: 'Mi devi 300€ della scommessa entro stanotte 🎰'." },
+        { "stanza": "bagno", "emoji": "🔩", "testo": "La finestra del bagno ha una grata di ferro: da lì non passa nemmeno un gatto." },
+        { "stanza": "bagno", "emoji": "💄", "testo": "Bea è stata in bagno dalle 23:10 alle 23:40 a rifarsi il trucco con tre amiche, che lo confermano tutte." },
+        { "stanza": "bagno", "emoji": "🧾", "testo": "Nel cestino c'è lo scontrino delle scarpe di Bea: 200 euro… pagati con la carta la settimana scorsa.", "depistaggio": true },
+        { "stanza": "terrazza", "emoji": "🎈", "testo": "Tommi ha passato la serata in terrazza a lanciare gavettoni coi cugini: è fradicio da capo a piedi, e la busta è asciutta." },
+        { "stanza": "terrazza", "emoji": "🕯️", "testo": "Tommi confessa il suo scherzo: aveva nascosto le CANDELINE, non la busta. Le candeline erano nel vaso del ficus." },
+        { "stanza": "terrazza", "emoji": "🚗", "testo": "Dalla terrazza si vede il parcheggio: alle 23:22 una figura in camicia bianca e papillon apre il bagagliaio di una Panda." },
+        { "stanza": "quinte", "emoji": "🔌", "testo": "Il tecnico ha aperto la cassa del DJ alle 23:30 per un cavo: dentro solo un groviglio di fili." },
+        { "stanza": "quinte", "emoji": "🎂", "testo": "La torta è stata spostata qui alle 23:50: sotto c'era solo il vassoio di cartone, l'ha controllato il pasticcere." },
+        { "stanza": "quinte", "emoji": "🧾", "testo": "Nello zaino di DJ Max c'è la ricevuta: la serata gliel'hanno già pagata in anticipo." }
+      ],
+      "soluzione": { "chi": "ugo", "come": "vassoio", "perche": "debito" },
+      "epilogo": "Alle 23:20 Ugo il cameriere passa col vassoio di tartine accanto al tavolo dei regali, fa scivolare la busta sotto il tovagliolo e in due minuti la chiude nel bagagliaio della sua Panda: doveva 300 euro per una scommessa persa. Il glitter dorato sul vassoio l'ha tradito. Le candeline? Erano nel ficus, grazie Tommi."
+    }
+  ]
+}
