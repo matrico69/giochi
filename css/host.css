@@ -545,3 +545,7 @@
 /* giochi senza punteggio (meta.senzaPunti: Bomba, Fuga, Caso Chiuso): restano le facce (per le emote), spariscono i numeri */
 #app.senza-punti .sb .s { display: none; }
 #app.senza-punti .sb .col { justify-content: center; }
+
+/* 🎭 set a tema completo: il busto brilla e il titolo ha le ✨ */
+.pl.set-on > .bub, .sb.set-on .av { filter: drop-shadow(0 0 10px rgba(255,229,138,.95)) drop-shadow(0 0 22px rgba(255,210,92,.55)); }
+.pl.set-on .tit { color: #FFE58A; text-shadow: 0 0 10px rgba(255,210,92,.7); }

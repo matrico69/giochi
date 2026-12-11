@@ -184,8 +184,9 @@ function onMessage(m) {
       render(m);
       break;
     case 'capo': capo = m; disegnaCapo(); break;
-    case 'portafoglio': borsa = m; disegnaBorsa(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
+    case 'portafoglio': borsa = m; disegnaBorsa(); applicaTemaTel(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
     case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
+    case 'impresa': vibrate([60, 40, 60, 40, 160]); conferma({ e: '🎯', titolo: 'Impresa completata!', testo: m.lista.map(o => `${o.e} ${o.nome}`).join(', ') + ' è nel tuo armadio: aprilo dal 🛍️ e indossalo!', si: 'Evvai!', no: 'Dopo' }).then(ok => ok && apriNegozio('negozio')); break;
     case 'stats': stats = m.dati || false; if (!$('#negozio').classList.contains('hidden') && tabNg === 'stats') disegnaNegozio(); break;
     case 'wrapped': mostraWrapped(m.img); break;
     case 'foto': mostraWrapped(m.img, '📸 Foto ricordo', 'caciara-foto.jpg'); break;
@@ -215,13 +216,21 @@ function onMessage(m) {
 //  💰 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
 // ------------------------------------------------------------
 let borsa = null, tabNg = 'negozio', stats = null;
-const TIPI = { scatola: '🎁 Scatole a sorpresa', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
+const TIPI = { scatola: '🎁 Scatole a sorpresa', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
 // anteprima dell'oggetto (stesse classi della TV, da theme.css)
 const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><b>${esc(me?.name || 'Nome')}</b></span>`
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}">1</span>`
+  : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
   : `<span class="e">${o.e}</span>`;
+// 📱 tema del telefono: si ricorda anche prima di collegarsi
+function applicaTemaTel(css) {
+  if (css === undefined) { const id = borsa?.indossa?.tema; css = id ? (borsa.negozio.find(o => o.id === id)?.css || '') : ''; try { store.setItem('caciara-tematel', css); } catch (e) {} }
+  [...document.body.classList].filter(c => c.startsWith('tematel-')).forEach(c => document.body.classList.remove(c));
+  if (css) document.body.classList.add('tematel-' + css);
+}
+try { applicaTemaTel(store.getItem('caciara-tematel') || ''); } catch (e) {}
 function disegnaBorsa() {
   const n = borsa?.monete ?? 0;
   document.querySelectorAll('.borsa-n').forEach(x => x.textContent = `${n} 💰`);
@@ -242,19 +251,30 @@ function disegnaNegozio() {
     corpo = `<p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
     ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).map(o => {
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
-      const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.prezzo + ' 💰';
-      const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', (o.raro || o.premio) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !puoi && 'caro'].filter(Boolean).join(' ');
+      const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.impresa ? '🎯 Premio impresa' : o.prezzo + ' 💰';
+      const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', o.impresa && 'impresa', (o.raro || o.premio || o.impresa) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !o.impresa && !puoi && 'caro'].filter(Boolean).join(' ');
       return `<button class="ng-o ${cls}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${nota}</small></button>`;
     }).join('')}</div>`).join('')}`;
   } else if (tabNg === 'collezioni') {
     const nomeDi = id => { const o = b.negozio.find(x => x.id === id); return o ? `${o.e} ${o.nome}` : id; };
-    corpo = `<p class="ng-sub">Completa una collezione e il premio arriva da solo (non si compra!).</p>
+    corpo = `<h3>🏆 Collezioni</h3><p class="ng-sub">Completa una collezione e il premio arriva da solo (non si compra!).</p>
     ${(b.collezioni || []).map(c => {
       const ha = c.pezzi.filter(id => b.possiede.includes(id)).length, fatta = b.possiede.includes(c.premio);
       return `<div class="ng-col ${fatta ? 'fatta' : ''}"><div class="tt"><span>${c.e}</span>${esc(c.nome)}<small>${fatta ? '✅ Completa' : `${ha}/${c.pezzi.length}`}</small></div>
         <div class="pezzi">${c.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div>
         <div class="premio">🏆 Premio: ${esc(nomeDi(c.premio))}</div></div>`;
-    }).join('')}`;
+    }).join('')}
+    <h3>🎭 Set a tema</h3><p class="ng-sub">Indossa tutti e 4 i pezzi insieme: sulla TV brilli e il titolo prende le ✨.</p>
+    ${(b.set || []).map(st => {
+      const ha = st.pezzi.filter(id => b.possiede.includes(id)).length, su = st.pezzi.every(id => Object.values(b.indossa).includes(id));
+      return `<div class="ng-col set ${su ? 'fatta' : ''}"><div class="tt"><span>${st.e}</span>${esc(st.nome)}<small>${su ? '✨ Indossato!' : `${ha}/${st.pezzi.length}`}</small></div>
+        <div class="pezzi">${st.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div></div>`;
+    }).join('')}
+    <h3>🎯 Imprese</h3><p class="ng-sub">Si completano giocando: il premio arriva da solo nel tuo armadio.</p>
+    ${(b.imprese || []).map(im => {
+      const fatta = im.val >= im.ob;
+      return `<div class="ng-imp ${fatta ? 'fatta' : ''}"><span>${im.e}</span><div><b>${esc(im.nome)}</b><div class="barra"><i style="width:${Math.round(im.val / im.ob * 100)}%"></i></div><small>${fatta ? '✅ Fatto · ' : `${im.val}/${im.ob} · `}🎁 ${esc(nomeDi(im.premio))}</small></div></div>`;
+    }).join('') || '<p class="ng-sub">Gioca una partita per vedere le imprese.</p>'}`;
   } else {
     const st = stats;
     if (!st) corpo = `<div class="st-vuoto">${stats === false ? 'Ancora niente: gioca una partita e torna qui! 🎲' : 'Carico le tue statistiche… ⏳'}</div>`;
@@ -282,6 +302,7 @@ function disegnaNegozio() {
     const mio = b.possiede.includes(o.id);
     if (!mio && o.raro) { toast('💎 Questo esce solo dalle scatole a sorpresa', 1800); return; }
     if (!mio && o.premio) { tabNg = 'collezioni'; disegnaNegozio(); toast('🏆 Completa la collezione per averlo', 1800); return; }
+    if (!mio && o.impresa) { tabNg = 'collezioni'; disegnaNegozio(); toast('🎯 Si sblocca con un\'impresa: guarda la lista', 1800); return; }
     if (!mio && b.monete < o.prezzo) { toast(`Ti mancano ${o.prezzo - b.monete} 💰`, 1500); vibrate(80); return; }
     if (!mio && o.solo) return room?.send({ t: 'negozio', id: o.id });   // 👑 esclusivi del creatore: gratis, subito
     if (o.tipo === 'scatola') return conferma({ e: o.e, titolo: `Aprire ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete}). Dentro c'è un oggetto che non hai${o.scatola?.raro > .1 ? ', con più probabilità di un RARO 💎' : ''}.`, si: '🎁 Apri!', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));

@@ -308,6 +308,14 @@ function pioggia(e) {
   $('#app').appendChild(d); sfx.pop();
   setTimeout(() => d.remove(), 5000);
 }
+// 🎯 impresa sbloccata: toast sulla TV + finestrella sul telefono
+function avvisaImpresa(p, lista) {
+  if (!p || !lista?.length) return;
+  toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>🎯 ${esc(p.name)} ha completato un'impresa: ${lista.map(o => o.e + ' ' + esc(o.nome)).join(', ')}!</span>`, 3800);
+  if (p.peer) net.send(p.peer, { t: 'impresa', lista: lista.map(o => ({ e: o.e, nome: o.nome })) });
+  mandaPortafoglio(p);
+}
+contaEmote.sbloccati = (p, lista) => avvisaImpresa(S.players.get(p.id), lista);
 function annuncio(testo, da) {
   $$('.annuncio-tv').forEach(x => x.remove());
   const d = el(`<div class="annuncio-tv"><span class="an-e">📣</span><div><small>${esc(da)} dice:</small><b>${esc(testo)}</b></div></div>`);
@@ -1333,6 +1341,7 @@ function makeCtx(meta) {
       try {
         const cl = playersList().map(p => ({ p, punti: p.score })).sort((a, b) => b.punti - a.punti);
         if (cl.length) monete = registraPartita(meta, cl, S.medaglie || new Map());
+        for (const [pid, lista] of monete?.imprese || []) avvisaImpresa(S.players.get(pid), lista);
       } catch (e) { console.error('albo', e); }
       if (podio && !meta.senzaPunti) await podium({ monete });
       for (const p of playersList()) mandaPortafoglio(p);

@@ -4,13 +4,13 @@
 body.phone {
   color: var(--ink);
   background:
-    radial-gradient(500px 300px at 0% 0%, #FFE3EC, transparent 70%),
-    radial-gradient(500px 360px at 100% 100%, #E5DBFF, transparent 70%),
-    var(--card);
+    radial-gradient(500px 300px at 0% 0%, var(--tt-a, #FFE3EC), transparent 70%),
+    radial-gradient(500px 360px at 100% 100%, var(--tt-b, #E5DBFF), transparent 70%),
+    var(--tt-base, var(--card));
   overflow: hidden;
   font-size: 17px;
 }
-body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px, transparent 1.6px); }
+body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,64,.06) 1.5px, transparent 1.6px)); background-size: var(--tt-size, 26px 26px); animation: var(--tt-anim, none); }
 .pscreen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
   padding: calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 16px); z-index: 1; }
 
@@ -313,3 +313,45 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .sc-premio h2 { margin: 0; }
 .sc-raro { font-weight: 900; color: #fff; background: linear-gradient(90deg, #B98BFF, #4FA8FF, #FF4FD8); padding: 4px 14px; border-radius: 99px; animation: nome-scorri 2s linear infinite; background-size: 200% 100%; }
 .lobby-tasti { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* 📱 temi del telefono (negozio, tipo `tema`): solo sfondo e motivo, i contenuti restano chiari e leggibili */
+.tematel-pesca { --tt-a: #FFD3B8; --tt-b: #FFE9C7; --tt-base: #FFF4EA; }
+.tematel-menta { --tt-a: #C8F7E3; --tt-b: #D9F2FF; --tt-base: #F2FFF8; }
+.tematel-cielo { --tt-a: #CFE8FF; --tt-b: #E6F4FF; --tt-base: #F5FAFF; --tt-pat: radial-gradient(ellipse 40px 16px, rgba(255,255,255,.9) 60%, transparent 62%); --tt-size: 140px 90px; --tt-anim: tt-scorri 30s linear infinite; }
+.tematel-lavanda { --tt-a: #E3D3FF; --tt-b: #F3E3FF; --tt-base: #FBF6FF; }
+.tematel-limone { --tt-a: #FFF3A6; --tt-b: #E9FFC2; --tt-base: #FFFDEB; }
+.tematel-anguria { --tt-a: #FFC2CC; --tt-b: #C8F2C8; --tt-base: #FFF5F6; --tt-pat: radial-gradient(ellipse 3px 5px, #2A1840 60%, transparent 70%); --tt-size: 34px 30px; }
+.tematel-bubblegum { --tt-a: #FFB8E6; --tt-b: #B8E8FF; --tt-base: #FFF2FA; }
+.tematel-spiaggia { --tt-a: #9FE3F5; --tt-b: #FFE3A6; --tt-base: #FFF8E6; --tt-pat: repeating-linear-gradient(170deg, transparent 0 40px, rgba(79,195,255,.08) 40px 46px); --tt-size: auto; }
+.tematel-neve { --tt-a: #E3F4FF; --tt-b: #F2F7FF; --tt-base: #FAFDFF; --tt-pat: radial-gradient(circle, #B9DCF5 0 2.5px, transparent 3px), radial-gradient(circle, #CFE6F7 0 1.5px, transparent 2px); --tt-size: 40px 40px, 23px 23px; --tt-anim: tt-cade 14s linear infinite; }
+.tematel-sakura { --tt-a: #FFD1E3; --tt-b: #FFE9F1; --tt-base: #FFF7FA; --tt-pat: radial-gradient(ellipse 5px 3px, #FFB3CF 60%, transparent 70%); --tt-size: 46px 38px; --tt-anim: tt-cade 18s linear infinite; }
+.tematel-quadretti { --tt-a: #FFD6D6; --tt-b: #FFF0E0; --tt-base: #FFF8F2; --tt-pat: repeating-linear-gradient(0deg, rgba(229,57,79,.08) 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, rgba(229,57,79,.08) 0 14px, transparent 14px 28px); --tt-size: auto; }
+.tematel-cuori { --tt-a: #FFC9DA; --tt-b: #FFE3EC; --tt-base: #FFF5F8; --tt-pat: radial-gradient(circle at 35% 40%, #FF9DBB 0 3px, transparent 3.5px), radial-gradient(circle at 65% 40%, #FF9DBB 0 3px, transparent 3.5px); --tt-size: 30px 30px; --tt-anim: tt-sale 16s linear infinite; }
+.tematel-stelline { --tt-a: #FFE9A6; --tt-b: #E3DBFF; --tt-base: #FFFBF0; --tt-pat: conic-gradient(from 45deg at 50% 50%, transparent 0 25%, #FFD25C 25% 26%, transparent 26% 50%, #FFD25C 50% 51%, transparent 51%); --tt-size: 36px 36px; }
+.tematel-onde { --tt-a: #B8E4FF; --tt-b: #C8F7E3; --tt-base: #F2FBFF; --tt-pat: radial-gradient(circle at 50% 120%, transparent 14px, rgba(63,123,255,.12) 15px 17px, transparent 18px); --tt-size: 40px 22px; --tt-anim: tt-scorri 12s linear infinite; }
+.tematel-pixel { --tt-a: #C2FFD9; --tt-b: #D9E6FF; --tt-base: #F7FFF9; --tt-pat: repeating-conic-gradient(rgba(94,214,168,.12) 0 25%, transparent 0 50%); --tt-size: 24px 24px; }
+.tematel-pois { --tt-a: #FFD6CF; --tt-b: #FFF0C7; --tt-base: #FFFAF3; --tt-pat: radial-gradient(circle, rgba(229,57,79,.16) 0 6px, transparent 6.5px); --tt-size: 36px 36px; }
+.tematel-oro { --tt-a: #FFE58A; --tt-b: #FFF2B8; --tt-base: #FFFBEA; --tt-pat: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%); --tt-size: 300% 100%; --tt-anim: tt-luccica 4s linear infinite; }
+.tematel-arcobaleno { --tt-a: #FFC2C2; --tt-b: #C2E0FF; --tt-base: #FFFDF5; --tt-pat: linear-gradient(90deg, rgba(255,94,94,.1), rgba(255,210,92,.1), rgba(94,214,168,.1), rgba(79,168,255,.1), rgba(185,139,255,.1), rgba(255,94,94,.1)); --tt-size: 200% 100%; --tt-anim: tt-luccica 8s linear infinite; }
+.tematel-trofei { --tt-a: #FFE58A; --tt-b: #FFD3B8; --tt-base: #FFF9EC; --tt-pat: radial-gradient(circle, rgba(224,168,0,.18) 0 4px, transparent 4.5px); --tt-size: 28px 28px; }
+.tematel-festaiolo { --tt-a: #FFC2E8; --tt-b: #C2F0FF; --tt-base: #FFF8FD; --tt-pat: radial-gradient(circle, #FF8FB8 0 2px, transparent 2.5px), radial-gradient(circle, #63B8FF 0 2px, transparent 2.5px), radial-gradient(circle, #FFD25C 0 2px, transparent 2.5px); --tt-size: 31px 31px, 43px 43px, 57px 57px; --tt-anim: tt-cade 10s linear infinite; }
+@keyframes tt-scorri { to { background-position: 280px 0; } }
+@keyframes tt-cade { to { background-position: 0 400px, 0 230px, 0 570px; } }
+@keyframes tt-sale { to { background-position: 0 -300px; } }
+@keyframes tt-luccica { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+/* anteprima nel negozio */
+.ng-tel { width: 40px; height: 60px; margin: 0 0 4px; border-radius: 9px; border: 3px solid #2A1840; position: relative; overflow: hidden; display: grid; place-items: center; font-size: 18px;
+  background: radial-gradient(40px 30px at 0 0, var(--tt-a, #FFE3EC), transparent 70%), radial-gradient(40px 36px at 100% 100%, var(--tt-b, #E5DBFF), transparent 70%), var(--tt-base, #FFF7EC); }
+.ng-tel::before { content: ''; position: absolute; inset: 0; background-image: var(--tt-pat, none); background-size: var(--tt-size, auto); animation: var(--tt-anim, none); opacity: .9; }
+.ng-tel i { position: relative; font-style: normal; line-height: 1.3; }
+.ng-o.impresa.bloccato { opacity: .55; filter: grayscale(.5); }
+.ng-o.impresa { background: linear-gradient(160deg, #E8F6FF, #FFFDF4); box-shadow: 0 0 0 2px #63B8FF, 0 3px 0 #EADCF9; }
+.ng-imp { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px 12px; margin-bottom: 7px; box-shadow: 0 3px 0 #EADCF9; }
+.ng-imp.fatta { background: linear-gradient(160deg, #E3FFF1, #FFFDF4); box-shadow: 0 0 0 2px #5ED6A8; }
+.ng-imp > span { font-size: 28px; line-height: 1.3; }
+.ng-imp div { flex: 1; min-width: 0; }
+.ng-imp b { display: block; font-size: 14px; }
+.ng-imp small { font-size: 12px; font-weight: 800; color: #7A6E8A; }
+.ng-imp .barra { height: 8px; border-radius: 99px; background: #F1E6FF; overflow: hidden; margin: 4px 0 2px; }
+.ng-imp .barra i { display: block; height: 100%; background: linear-gradient(90deg, #63B8FF, #5ED6A8); border-radius: 99px; }
+.ng-col.set .tt small { color: #8A6A00; }

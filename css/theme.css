@@ -492,6 +492,33 @@ input { font: inherit; }
 @keyframes mo-moonwalk { 0%, 100% { transform: translateX(-8px) skewX(-6deg); } 50% { transform: translateX(8px) skewX(6deg); } }
 @keyframes mo-breakdance { 0%, 40%, 100% { transform: none; } 55% { transform: rotate(-180deg) translateY(-6px); } 70% { transform: rotate(-360deg); } 80% { transform: scale(1.12, .9); } }
 
+/* 🎭 set a tema e 🎯 premi delle imprese */
+.cornice-corsaro { --cor: repeating-conic-gradient(#1A1A1A 0 30deg, #F4F1E6 30deg 34deg, #8B1E1E 34deg 60deg); --cor-glow: rgba(139,30,30,.5); --cor-anim: cor-gira 9s linear infinite; }
+.cornice-astronauta { --cor: conic-gradient(#0B1D51, #4FC3FF, #FFFFFF, #B98BFF, #0B1D51); --cor-glow: rgba(79,195,255,.7); --cor-anim: cor-gira 5s linear infinite; }
+.cornice-vampiro { --cor: conic-gradient(#1A0008, #8B0000, #1A0008, #5A0018, #1A0008); --cor-glow: rgba(180,0,30,.7); --cor-anim: cor-pulsa 2.4s ease-in-out infinite; }
+.cornice-eroe { --cor: conic-gradient(#E5394F 0 33%, #FFD25C 0 66%, #3F7BFF 0); --cor-glow: rgba(255,210,92,.6); --cor-anim: cor-gira 3s linear infinite; }
+.cornice-veterano { --cor: conic-gradient(#4B5320, #C9A227, #4B5320, #C9A227, #4B5320); --cor-glow: rgba(201,162,39,.55); }
+.cornice-acciaio { --cor: conic-gradient(#5F6B7A, #E6EBF2, #8A96A6, #FFFFFF, #5F6B7A); --cor-glow: rgba(200,215,235,.65); --cor-anim: cor-brilla 3s ease-in-out infinite; }
+.nome-corsaro { --nome: linear-gradient(90deg, #C9A227, #FFF2B8, #8B1E1E, #C9A227); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-astronauta { --nome: linear-gradient(90deg, #4FC3FF, #FFFFFF, #B98BFF, #4FC3FF); --nome-anim: nome-scorri 2.5s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(79,195,255,.8)); }
+.nome-vampiro { --nome: linear-gradient(90deg, #FF2D2D, #8B0000, #FF5E5E, #8B0000); --nome-anim: nome-scorri 3.5s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,0,0,.6)); }
+.nome-eroe { --nome: linear-gradient(90deg, #E5394F, #FFD25C, #3F7BFF, #E5394F); --nome-anim: nome-scorri 2s linear infinite; }
+.nome-campione { --nome: linear-gradient(90deg, #FFE58A, #FFFFFF, #E0A800, #FFE58A); --nome-anim: nome-scorri 1.8s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,210,92,.9)); }
+.nome-collezionista { --nome: linear-gradient(90deg, #5ED6A8, #4FA8FF, #B98BFF, #FFD25C, #5ED6A8); --nome-anim: nome-scorri 3s linear infinite; }
+.mossa-corsaro { --mossa: mo-mare 3s ease-in-out infinite; }
+.mossa-astronauta { --mossa: mo-gravita 6s ease-in-out infinite; }
+.mossa-vampiro { --mossa: mo-svolazzo 1.4s ease-in-out infinite; }
+.mossa-eroe { --mossa: mo-volo 2.6s ease-in-out infinite; }
+.mossa-inarrestabile { --mossa: mo-fuoco .5s ease-in-out infinite alternate; }
+.mossa-chiacchierone { --mossa: mo-chiacchiera .35s ease-in-out infinite alternate; }
+@keyframes mo-mare { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-5px); } }
+@keyframes mo-gravita { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(4px, -10px) rotate(12deg); } 50% { transform: translate(-3px, -14px) rotate(-8deg); } 75% { transform: translate(-5px, -6px) rotate(6deg); } }
+@keyframes mo-svolazzo { 0%, 100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-8px) scaleX(.9); } }
+@keyframes mo-volo { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(6px, -12px) rotate(-10deg); } }
+@keyframes mo-fuoco { from { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,107,61,0)); } to { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(255,107,61,.9)); } }
+@keyframes mo-chiacchiera { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-2px); } }
+.podio-campione { --pod: linear-gradient(#FFF2B8, #E0A800 60%, #8A5A00); --pod-fx: radial-gradient(circle, #fff 0 2px, transparent 3px) 0 0 / 26px 26px, linear-gradient(115deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%); --pod-size: 26px 26px, 250% 100%; --pod-anim: pod-scorri 2s linear infinite; --pod-glow: rgba(255,210,92,.9); }
+
 /* 👑 esclusivi del creatore */
 .cornice-creatore { --cor: conic-gradient(#FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A, #FFFFFF, #FFC93C, #FFE58A); --cor-glow: rgba(255,215,120,.95); --cor-anim: cor-creatore 3.5s linear infinite; }
 @keyframes cor-creatore { 0% { transform: rotate(0); filter: brightness(1); } 50% { filter: brightness(1.45) saturate(1.4); } 100% { transform: rotate(360deg); filter: brightness(1); } }
