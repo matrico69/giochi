@@ -28,6 +28,7 @@ export const BRANI = {
   bomba:            { bpm: 150, scala: 'minore',    tonica: -7,  prog: [0, 0, 5, 4], lead: 'square',  pad: 'sawtooth', basso: 'square',   batt: 'veloce',  arp: true,  densita: .55 },
   fuga:             { bpm: 138, scala: 'maggiore',  tonica: -3,  prog: [0, 4, 5, 3], lead: 'square',  pad: 'sawtooth', basso: 'sawtooth', batt: 'veloce',  arp: true,  densita: .6 },
   montagna:         { bpm: 76,  scala: 'minore',    tonica: -5,  prog: [0, 5, 3, 4], lead: 'triangle', pad: 'sine',    basso: 'sine',     batt: 'morbida', arp: true,  densita: .3 },
+  prezzo:           { bpm: 118, scala: 'maggiore',  tonica: 0,   prog: [0, 3, 4, 3], lead: 'square',  pad: 'triangle', basso: 'sine',     batt: 'funky',   arp: false, densita: .5 },
   'indovina-chi':   { bpm: 104, scala: 'pentatonica', tonica: -3, prog: [0, 3, 1, 4], lead: 'triangle', pad: 'sine',   basso: 'triangle', batt: 'morbida', arp: true,  densita: .55, pizz: true },
   buzzer:           { bpm: 132, scala: 'maggiore',  tonica: -8, prog: [0, 4, 3, 4], lead: 'square',   pad: 'triangle', basso: 'square',   batt: 'veloce',  arp: true,  densita: .6 },
   meme:             { bpm: 100, scala: 'dorica',    tonica: -6, prog: [0, 3, 4, 3], lead: 'triangle', pad: 'sawtooth', basso: 'square',   batt: 'funky',   arp: false, densita: .5, swing: .18 },

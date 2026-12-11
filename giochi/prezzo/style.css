@@ -1,0 +1,53 @@
+/* ============ IL PREZZO È GIUSTO — TV (.pr-) ============ */
+.pr { position: absolute; inset: 0; padding: 30px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; }
+.pr-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.pr-big { font-size: 120px; line-height: 1.2; animation: pr-gira 3s ease-in-out infinite; }
+@keyframes pr-gira { 50% { transform: rotate(-8deg) scale(1.08); } }
+.pr-logo { font-family: var(--font-title); font-size: 78px; margin: 0; line-height: 1.1; color: #FFD23C; text-shadow: 0 6px 0 #A8740A; }
+.pr-sub { font-size: 25px; margin: 0; opacity: .9; }
+.pr-row { display: flex; gap: 16px; }
+.pr-box { background: rgba(255,255,255,.08); border-radius: 24px; padding: 14px 20px; }
+.pr-box h3 { margin: 0 0 10px; font-size: 22px; }
+.pr-seg { display: flex; gap: 8px; }
+.pr-seg button { border: 0; border-radius: 16px; padding: 12px 18px; font: 800 19px var(--font, Nunito); background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+.pr-seg button.on { background: #FFC93C; color: #3A2A00; box-shadow: 0 4px 0 #A8740A; }
+.pr-seg button:disabled { opacity: .35; }
+.pr-nota { font-size: 17px; opacity: .7; margin: 0; max-width: 1100px; }
+.pr-miei { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 1200px; }
+.pr-miei span { font-size: 16px; font-weight: 800; padding: 6px 12px; border-radius: 99px; background: rgba(255,201,60,.18); }
+.pr-tag { font-size: 24px; font-weight: 800; opacity: .8; }
+.pr-vetrina { position: relative; margin-top: 14px; width: 1000px; padding: 26px 40px 30px; border-radius: 40px; background: radial-gradient(circle at 50% 30%, #FFF8E6, #FFE2A8); color: #3A2A00; text-align: center; box-shadow: 0 0 0 10px #FFC93C, 0 0 60px rgba(255,201,60,.6), 0 30px 60px rgba(0,0,0,.4); animation: pop-in .6s both; overflow: hidden; }
+.pr-luci { position: absolute; inset: 0; background: repeating-conic-gradient(rgba(255,255,255,.35) 0 8deg, transparent 8deg 20deg); animation: cor-gira 18s linear infinite; opacity: .5; }
+.pr-vetrina > * { position: relative; }
+.pr-e { font-size: 170px; line-height: 1.2; display: block; filter: drop-shadow(0 12px 12px rgba(0,0,0,.2)); animation: pr-gira 4s ease-in-out infinite; }
+.pr-vetrina h2 { margin: 0; font-family: var(--font-title); font-size: 52px; line-height: 1.1; }
+.pr-vetrina p { margin: 8px 0 0; font-size: 25px; font-weight: 700; opacity: .75; }
+.pr-vetrina.piccola { width: auto; padding: 8px 30px; display: flex; align-items: center; gap: 16px; margin-top: 0; }
+.pr-vetrina.piccola .pr-e { font-size: 70px; animation: none; }
+.pr-vetrina.piccola h2 { font-size: 34px; }
+.pr-sotto { margin-top: auto; display: flex; align-items: center; gap: 30px; }
+.pr-chi { display: flex; gap: 12px; }
+.pr-p { position: relative; opacity: .5; transition: opacity .3s; }
+.pr-p.ok { opacity: 1; }
+.pr-p i { position: absolute; top: -4px; right: -4px; font-style: normal; font-size: 22px; opacity: 0; }
+.pr-p.ok i { opacity: 1; }
+.pr-tempo { font-family: var(--font-title); font-size: 40px; padding: 6px 22px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.pr-prezzo { margin: 18px 0 14px; font-family: var(--font-title); font-size: 96px; line-height: 1.1; color: #FFD23C; text-shadow: 0 6px 0 #A8740A, 0 0 40px rgba(255,201,60,.6); }
+.pr-righe { display: flex; flex-direction: column; gap: 8px; width: 1000px; }
+.pr-r { display: grid; grid-template-columns: 60px 1fr 180px 260px 70px; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: 22px; animation: pop-in .4s both; }
+.pr-r b { font-size: 22px; } .pr-r .v { font-family: var(--font-title); font-size: 26px; text-align: right; }
+.pr-r .d { font-weight: 800; opacity: .8; text-align: right; } .pr-r .pt { font-family: var(--font-title); font-size: 30px; color: #8FF0C4; text-align: right; }
+.pr-r.sfora { background: rgba(255,94,94,.15); } .pr-r.sfora .d { color: #FFB3B3; }
+.pr-r.premio { background: rgba(94,214,168,.22); box-shadow: inset 0 0 0 2px #5ED6A8; }
+.pr-nessuno, .pr-avviso { font-size: 24px; opacity: .8; }
+
+/* ============ TELEFONO (.prp-) ============ */
+.prp { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 4px calc(env(safe-area-inset-bottom) + 20px); }
+.prp > * { flex-shrink: 0; }
+.prp-prod { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 20px; background: #FFF3D1; box-shadow: 0 0 0 3px #FFC93C; }
+.prp-prod span { font-size: 2.4em; line-height: 1.3; }
+.prp-prod b { font-size: 1.1em; line-height: 1.15; }
+.prp-disp { text-align: center; font-family: var(--font-title); font-size: 3em; padding: 6px; border-radius: 20px; background: #2A1840; color: #FFD23C; }
+.prp-tasti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.prp-tasti button { height: 60px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #EADBC6; font: 800 26px var(--font-title, Fredoka), system-ui, sans-serif; color: var(--ink); }
+.prp-tasti button:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6; }

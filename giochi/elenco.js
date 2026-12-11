@@ -20,4 +20,5 @@ export default [
   'bomba',
   'fuga',
   'montagna',
+  'prezzo',
 ];

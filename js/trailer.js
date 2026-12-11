@@ -19,6 +19,7 @@ const COPIONI = {
   bomba: { e: ['💣', '✂️', '⏱️', '📖', '💥', '😰'], w: ['TAGLIA IL FILO', 'QUALE?!', '3 ERRORI = BOOM', 'DISINNESCATA'] },
   fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'NON È MIO!', 'IN SALVO'] },
   montagna: { e: ['🏔️', '🔥', '🍖', '🌨️', '🕵️', '🚁'], w: ['7 GIORNI', 'VOTATE!', 'CHI È IL TRADITORE?', 'SALVI'] },
+  prezzo: { e: ['💸', '🛒', '🏷️', '🤑', '🎯', '📦'], w: ['QUANTO COSTA?', 'NON SFORARE', 'PREZZO ESATTO', 'AFFARE!'] },
   'indovina-chi': { e: ['🤔', '❓', '🙈', '📱', '🦁', '🍕'], w: ['CHI SONO?', 'SÌ O NO?', 'IN FRONTE', 'INDOVINA!'] },
   buzzer: { e: ['🔔', '⚡', '👆', '🎤', '🥇', '⏱️'], w: ['PREMI!', 'PRIMO!', 'TROPPO TARDI', 'INVENTA TU'] },
   meme: { e: ['🖼️', '😂', '🃏', '🏆', '🤣', '📸'], w: ['CHE MEME?', 'LA DIDASCALIA GIUSTA', 'VOTA!', 'RIDI'] },
