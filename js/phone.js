@@ -641,7 +641,6 @@ function disegnaAdmin() {
     <div class="adm-sez">🎉 Effetti sulla TV</div>
     <div class="adm-riga"><button class="btn panna" data-a="coriandoli">🎉 Coriandoli</button></div>
     <div class="adm-emo">${['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'].map(e => `<button data-a="pioggia" data-e="${e}">${e}</button>`).join('')}</div>
-    <p class="adm-nota">Tocca un'emoji: pioggia sulla TV.</p>
     <div class="adm-sez">🔊 Suoni sulla TV</div>
     <div class="adm-suoni">${[['fanfara', '🎺', 'Fanfara'], ['applausi', '👏', 'Applausi'], ['ride', '😂', 'Risate'], ['trombone', '📯', 'Che sfiga'], ['boom', '💥', 'Boom'], ['tuono', '⛈️', 'Tuono'], ['stadio', '🏟️', 'Stadio'], ['magia', '🪄', 'Magia'], ['disco', '🪩', 'Disco'], ['mistero', '🕵️', 'Mistero'], ['razzo', '🚀', 'Razzo'], ['fantasma', '👻', 'Fantasma']].map(([s, e, n]) => `<button data-a="suono" data-s="${s}"><span>${e}</span>${n}</button>`).join('')}</div>
     <div class="adm-sez">🎮 Serata</div>
@@ -654,13 +653,12 @@ function disegnaAdmin() {
     <div class="adm-riga">${admin.musicaMia
       ? `<button class="btn panna" data-a="musica-gioco">🎮 Rimetti la musica del gioco</button><button class="btn panna" data-a="apri-music">🍎 Apri Apple Music</button>`
       : `<button class="btn giallo" data-a="musica-mia">🍎 Metto la mia (Apple Music)</button>`}</div>
-    <p class="adm-nota">La TV spegne la sua musica e si apre Apple Music sul telefono: falla uscire dalle casse con AirPlay o Bluetooth. Poi torna qui (il gioco si ricollega da solo).</p>
     <div class="adm-sez">👥 Giocatori</div>
     ${admin.lista.map(g => `<div class="adm-g" data-id="${esc(g.id)}">
       <div class="adm-chi">${renderBust(g.avatar, { size: 44 })}<span><b>${esc(g.name)}${g.capo ? ' 👑' : ''}</b><small>${g.monete} 💰 · ${g.local ? '📺 senza telefono' : g.pin ? '🔑 PIN' : 'niente PIN'}${g.on || g.local ? '' : ' · scollegato'}</small></span></div>
       <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>${g.local ? '' : '<button data-a="regalo">🎁</button>'}
       ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
-    <p class="adm-nota">Solo estetica e comandi: niente punti né vantaggi in partita.</p></div>`;
+    </div>`;
   d.querySelector('.adm-box').onclick = async e => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a, id = b.closest('[data-id]')?.dataset.id;
