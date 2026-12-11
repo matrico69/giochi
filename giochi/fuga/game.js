@@ -27,6 +27,7 @@ const SETTORI = [
 
 export default {
   nome: 'Fuga dal Pianeta',
+  corto: 'Fuga Spaziale',
   icona: '🚀',
   colore: '#4FC3FF',
   descrizione: 'Ognuno ha comandi diversi, gli ordini arrivano agli altri: URLATE per far partire la nave prima che esploda!',

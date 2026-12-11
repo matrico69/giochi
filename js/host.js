@@ -419,56 +419,49 @@ async function loadGames() {
 }
 
 // fino a 8 giochi: 4 per riga; fino a 12: 6 per riga (carte più piccole);
-// oltre: 2 righe da 6 che scorrono di lato (frecce ‹ › o tasti freccia)
+// oltre: PAGINE vere da 12 (6×2), frecce ‹ › o tasti freccia; la pagina scivola di lato
+const PER_PAG = 12;
+let pagCorrente = 0;
+const nPagine = () => Math.max(1, Math.ceil(S.games.length / PER_PAG));
 function layoutGiochi() {
   const n = S.games.length, box = $('#games');
   const cols = n <= 8 ? 4 : 6;
   box.style.setProperty('--cols', cols);
   box.classList.toggle('compact', n > 8);
-  box.classList.toggle('scroll', n > 12);
-  $('#gnav').classList.toggle('hidden', n <= 12);
-  $('#games-hint')?.classList.toggle('hidden', n > 12);   // la scritta "tocca una carta" è stata tolta
+  $('#gnav').classList.toggle('hidden', n <= PER_PAG);
+  $('#games-hint')?.classList.add('hidden');
   return cols;
 }
-function pagGiochi() {
-  const box = $('#games');
-  if (!box.classList.contains('scroll')) return;
-  const pag = Math.ceil(S.games.length / 12);
-  $('#g-pag').textContent = `${paginaGiochi() + 1} / ${pag}`;
-}
-// pagina = gruppo di 12 carte (6 colonne x 2 righe)
-const inizioPagina = p => { const c = $('#games').children[p * 12]; return c ? c.offsetLeft - 14 : 0; };
-function paginaGiochi() {
-  const box = $('#games'), pag = Math.ceil(S.games.length / 12);
-  let best = 0;
-  for (let p = 0; p < pag; p++) if (Math.abs(inizioPagina(p) - box.scrollLeft) < Math.abs(inizioPagina(best) - box.scrollLeft)) best = p;
-  return best;
-}
+function giochiPagina() { return S.games.slice(pagCorrente * PER_PAG, pagCorrente * PER_PAG + PER_PAG); }
 function vaiPagina(d) {
-  const pag = Math.ceil(S.games.length / 12), p = (paginaGiochi() + d + pag) % pag;
-  $('#games').scrollTo({ left: inizioPagina(p), behavior: 'smooth' }); sfx.click();
+  if (nPagine() < 2) return;
+  pagCorrente = (pagCorrente + d + nPagine()) % nPagine(); sfx.click();
+  renderGames(d);
 }
 // cambio di selezione: solo evidenziare (prima ridisegnava tutte le carte con l'entrata a cascata)
 function evidenziaGioco() {
   const box = $('#games');
+  const i = S.games.findIndex(g => g.id === S.selected);
+  if (i >= 0 && Math.floor(i / PER_PAG) !== pagCorrente) { const d = Math.floor(i / PER_PAG) > pagCorrente ? 1 : -1; pagCorrente = Math.floor(i / PER_PAG); return renderGames(d); }
   const carte = [...box.querySelectorAll('.game-card')];
-  if (carte.length !== S.games.length) return renderGames();
-  carte.forEach((c, i) => {
-    const on = S.games[i].id === S.selected;
+  if (carte.length !== giochiPagina().length) return renderGames();
+  carte.forEach(c => {
+    const on = c.dataset.id === S.selected;
     if (on && !c.classList.contains('sel')) { c.classList.remove('sel-pop'); void c.offsetWidth; c.classList.add('sel-pop'); }
     c.classList.toggle('sel', on);
   });
-  const i = S.games.findIndex(g => g.id === S.selected);
-  if (box.classList.contains('scroll') && i >= 0 && Math.floor(i / 12) !== paginaGiochi()) box.scrollTo({ left: inizioPagina(Math.floor(i / 12)), behavior: 'smooth' });
 }
-function renderGames() {
+function renderGames(dir = 0) {
   const box = $('#games');
+  if (pagCorrente >= nPagine()) pagCorrente = 0;
   box.innerHTML = '';
   layoutGiochi();
-  S.games.forEach((g, i) => {
-    const card = el(`<button class="game-card ${g.presto ? 'soon' : ''} ${S.selected === g.id ? 'sel' : ''}" style="--gc:${g.colore || '#B98BFF'};animation-delay:${.1 + i * .06}s">
+  box.classList.remove('scivola'); void box.offsetWidth;
+  if (dir) { box.style.setProperty('--dir', dir); box.classList.add('scivola'); }
+  giochiPagina().forEach((g, i) => {
+    const card = el(`<button class="game-card ${g.presto ? 'soon' : ''} ${S.selected === g.id ? 'sel' : ''}" data-id="${g.id}" style="--gc:${g.colore || '#B98BFF'};animation-delay:${dir ? 0 : .1 + i * .06}s">
       <div class="art"><i>${g.icona || '🎲'}</i></div>
-      <div class="info"><h3>${esc(g.nome)}</h3>
+      <div class="info"><h3 class="${(g.corto || g.nome).length > 11 ? 'lungo' : ''}">${esc(g.corto || g.nome)}</h3>
         <div class="chips">${g.presto ? '<span class="chip">🔒 Presto</span>' :
           `<span class="chip">${g.collegamento ? '📱 Telefoni' : '📺 Solo TV'}</span><span class="chip">👥 ${g.minGiocatori || 1}+</span>`}</div></div>
     </button>`);
@@ -479,14 +472,9 @@ function renderGames() {
     }
     box.appendChild(card);
   });
-  // ultima pagina riempita con caselle vuote, così si scorre fino in fondo
-  if (box.classList.contains('scroll')) for (let i = S.games.length; i % 12; i++) box.appendChild(el('<div class="gc-vuoto"></div>'));
-  box.onscroll = pagGiochi; pagGiochi();
+  if (nPagine() > 1) $('#g-pag').textContent = `${pagCorrente + 1} / ${nPagine()}`;
   $('#g-prev').onclick = () => vaiPagina(-1);
   $('#g-next').onclick = () => vaiPagina(1);
-  // la carta selezionata sempre nella pagina visibile
-  const i = S.games.findIndex(g => g.id === S.selected);
-  if (box.classList.contains('scroll') && i >= 0) box.scrollTo({ left: inizioPagina(Math.floor(i / 12)) });
 }
 
 function playersList() { return [...S.players.values()]; }
@@ -632,7 +620,7 @@ function castTrailer() {
 // rettangolo della carta dentro il pannello (in px della tela, il pannello è scalato)
 function insetCarta(id) {
   const pan = $('.games-panel'), i = S.games.findIndex(g => g.id === id);
-  const card = $$('#games .game-card')[i];
+  const card = $(`#games .game-card[data-id="${id}"]`); void i;
   const pr = pan.getBoundingClientRect(), k = pr.width / pan.offsetWidth || 1;
   if (!card) return 'inset(40% 40% 40% 40% round 26px)';
   const r = card.getBoundingClientRect();
@@ -702,10 +690,9 @@ function chiudiVetrina(subito = false) {
 function moveSelection(dx, dy) {
   const ok = S.games.filter(g => !g.presto);
   if (!ok.length) return;
-  const all = S.games, scroll = all.length > 12, cols = layoutGiochi();
+  const all = S.games, cols = layoutGiochi();
   let i = Math.max(0, all.findIndex(g => g.id === S.selected));
-  // in modalità a scorrimento l'ordine è per colonne (2 righe)
-  const passo = scroll ? (dx ? dx * 2 : dy) : dx + dy * cols;
+  const passo = dx + dy * cols;
   for (let tries = 0; tries < all.length; tries++) {
     i = (i + passo + all.length) % all.length;
     if (!all[i].presto) return selectGame(all[i].id);

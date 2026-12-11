@@ -108,6 +108,9 @@ function nuovoModulo(tipo, ser) {
   return { tipo: 'interruttori', stato, obiettivo };
 }
 
+let TOK = 0;
+let PAG = { seriale: null, i: 0, risolti: [] };   // telefono dell'artificiere: modulo mostrato
+
 export default {
   nome: 'Bomba!',
   icona: '💣',
@@ -360,7 +363,7 @@ export default {
   //  TELEFONO
   // ----------------------------------------------------------
   phone(view, d, api) {
-    css();
+    css(); TOK++;
     const root = api.root, esc = api.esc;
     if (view === 'manuale') {
       const pag = t => {
@@ -381,7 +384,6 @@ export default {
         return;
       }
       const prima = !root.querySelector('.bop-bomba');
-      const scroll = root.querySelector('.bop')?.scrollTop || 0;
       const mod = m => {
         let x = '';
         if (m.tipo === 'fili') x = `<div class="bop-fili">${m.colori.map((c, i) => `<button class="${m.tagliati.includes(i) ? 'tagliato' : ''}" data-i="${m.i}" data-a="taglia" data-k="${i}" style="--c:${COLORI[c]}" ${m.risolto || m.tagliati.includes(i) ? 'disabled' : ''}><span>${i + 1}</span><i></i><em>✂️</em></button>`).join('')}</div>`;
@@ -390,9 +392,27 @@ export default {
         if (m.tipo === 'interruttori') x = `<div class="bop-int">${m.stato.map((v, k) => `<button data-i="${m.i}" data-a="leva" data-k="${k}" class="${v ? 'su' : 'giu'}" ${m.risolto ? 'disabled' : ''}><i></i></button>`).join('')}</div>${m.risolto ? '' : `<button class="btn panna bop-conf" data-i="${m.i}" data-a="conferma">✔️ Conferma</button>`}`;
         return `<div class="bop-mod ${m.risolto ? 'ok' : ''}"><h3>${NOME_MOD[m.tipo]} ${m.risolto ? '✅' : ''}</h3>${x}</div>`;
       };
-      root.innerHTML = `<div class="bop bop-bomba"><div class="bop-tit">💣 Disinneschi TU <span>${'✕'.repeat(d.errori)}</span></div>
-        <p class="bop-st">Non hai il manuale: descrivi la bomba agli altri e fai quello che dicono. Seriale <b>${d.seriale}</b></p>${d.moduli.map(mod).join('')}</div>`;
-      const box = root.querySelector('.bop'); if (!prima) box.scrollTop = scroll; else api.vibrate([200, 80, 200]);
+      // un modulo alla volta, con le frecce: nuova bomba = si riparte dal primo;
+      // modulo appena risolto = si passa da soli al prossimo da fare
+      const n = d.moduli.length, tok = ++TOK;
+      if (PAG.seriale !== d.seriale) PAG = { seriale: d.seriale, i: 0, risolti: [] };
+      const appena = d.moduli.findIndex((m, k) => m.risolto && !PAG.risolti.includes(k));
+      PAG.risolti = d.moduli.map((m, k) => m.risolto ? k : -1).filter(k => k >= 0);
+      if (appena === PAG.i) { const prox = [...Array(n).keys()].map(k => (PAG.i + 1 + k) % n).find(k => !d.moduli[k].risolto); if (prox != null) setTimeout(() => { if (tok !== TOK) return; PAG.i = prox; api.vibrate(30); disegna(); }, 900); }
+      PAG.i = Math.min(PAG.i, n - 1);
+      const disegna = () => {
+        root.innerHTML = `<div class="bop bop-bomba"><div class="bop-tit">💣 Disinneschi TU <span>${'✕'.repeat(d.errori)}</span></div>
+          <p class="bop-st">Descrivi la bomba agli altri e fai quello che dicono. Seriale <b>${d.seriale}</b></p>
+          <div class="bop-pag"><button class="bop-fr" data-p="-1" ${n < 2 ? 'disabled' : ''}>‹</button>
+            <div class="bop-pall">${d.moduli.map((m, k) => `<button data-v="${k}" class="${k === PAG.i ? 'on' : ''} ${m.risolto ? 'ok' : ''}">${m.risolto ? '✅' : NOME_MOD[m.tipo].split(' ')[0]}</button>`).join('')}</div>
+            <button class="bop-fr" data-p="1" ${n < 2 ? 'disabled' : ''}>›</button></div>
+          ${mod(d.moduli[PAG.i])}
+          <p class="bop-quanti">Modulo ${PAG.i + 1} di ${n} · risolti ${PAG.risolti.length}</p></div>`;
+        root.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { PAG.i = (PAG.i + Number(b.dataset.p) + n) % n; api.vibrate(12); disegna(); });
+        root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { PAG.i = Number(b.dataset.v); api.vibrate(12); disegna(); });
+        collega();
+      };
+      const collega = () => {
       root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { api.vibrate(25); api.send({ a: b.dataset.a, i: Number(b.dataset.i), k: b.dataset.k != null ? Number(b.dataset.k) : undefined, s: b.dataset.s }); });
       const t = root.querySelector('.bop-tasto');
       if (t) {
@@ -402,6 +422,9 @@ export default {
         t.addEventListener('pointerdown', e => { e.preventDefault(); giu = true; TENENDO = true; t.classList.add('giu'); api.vibrate(30); api.send({ a: 'giu', i }); addEventListener('pointerup', su); addEventListener('pointercancel', su); });
         t.addEventListener('contextmenu', e => e.preventDefault());
       }
+      };
+      if (prima) api.vibrate([200, 80, 200]);
+      disegna();
     }
   },
 };

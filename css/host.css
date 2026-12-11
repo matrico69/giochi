@@ -65,11 +65,11 @@
 .games-grid.compact .game-card .art i { width: 72px; height: 72px; font-size: 44px; border-radius: 22px; }
 .games-grid.compact .game-card .info { padding: 9px 12px 10px; }
 .games-grid.compact .game-card h3 { font-size: 18px; }
+.games-grid.compact .game-card h3.lungo { font-size: 15.5px; }
 .games-grid.compact .game-card .chip { font-size: 11.5px; padding: .25em .5em; }
-/* più di 12: scorrono di lato a pagine da 12 */
-.games-grid.scroll { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6);
-  overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
-.games-grid.scroll::-webkit-scrollbar { display: none; }
+/* più di 12: pagine da 12 che scivolano di lato */
+.games-grid.scivola > .game-card { animation: gc-scivola .42s cubic-bezier(.2,.9,.3,1) both !important; }
+@keyframes gc-scivola { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 120px)); } }
 .gnav { display: flex; align-items: center; gap: 10px; font-size: 18px; }
 .gnav .btn.round { width: 44px; height: 44px; font-size: 26px; line-height: 1; }
 .gnav span { min-width: 54px; text-align: center; opacity: .75; }

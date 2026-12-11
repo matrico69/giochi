@@ -16,6 +16,8 @@ function css() {
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
+let ERA_TURNO = false;   // telefono: il riquadro 'Tocca a te' entra animato solo la prima volta
+
 export default {
   nome: 'Caso Chiuso',
   icona: '🔍',
@@ -371,16 +373,17 @@ export default {
   //  TELEFONO
   // ----------------------------------------------------------
   phone(view, d, api) {
+    if (view !== 'indagine') ERA_TURNO = false;
     css();
     const root = api.root, esc = api.esc;
     if (view === 'indagine') {
       const nuovi = d.indizi.filter(i => i.nuovo).length;
       if (nuovi) api.vibrate([60, 40, 60]);
-      if (d.turno) api.vibrate([150, 60, 150]);
-      const scroll = root.querySelector('.ccp')?.scrollTop || 0;
+      const turnoNuovo = d.turno && !ERA_TURNO; ERA_TURNO = !!d.turno;
+      if (turnoNuovo) api.vibrate([150, 60, 150]);
       root.innerHTML = `<div class="ccp">
-        ${d.turno ? `<div class="ccp-turno"><h2>🔎 Tocca a te!</h2><p>Scegli una stanza da perquisire</p>
-          <div class="ccp-stanze">${d.stanze.map(s => `<button data-s="${s.id}" ${s.n ? '' : 'disabled'}><span>${s.emoji}</span><b>${esc(s.nome)}</b><small>${s.n ? s.n + ' 📄' : '✓'}</small></button>`).join('')}</div></div>`
+        ${d.turno ? `<div class="ccp-turno ${turnoNuovo ? 'entra' : ''}"><h2>🔎 Tocca a te!</h2><p>Scegli una stanza da perquisire</p>
+          <div class="ccp-stanze">${d.stanze.map(s => `<button data-s="${s.id}" ${s.n ? '' : 'disabled'}><span>${s.emoji}</span><b>${esc(s.nome)}</b><small>${s.n ? s.n + ' indizi' : 'vuota ✓'}</small></button>`).join('')}</div></div>`
           : `<p class="ccp-st">🔎 Tocca a <b>${esc(d.chi)}</b></p>`}
         <h3>🤫 I tuoi indizi <small>(non mostrarli: raccontali!)</small></h3>
         <div class="ccp-indizi">${d.indizi.length ? d.indizi.slice().reverse().map(i => `<div class="ccp-i ${i.nuovo ? 'nuovo' : ''}"><span>${i.e}</span><p>${esc(i.t)}<small>${esc(i.s)}</small></p></div>`).join('') : '<p class="ccp-vuoto">Ancora nessun indizio. Aspetta il tuo turno o quello dei compagni!</p>'}</div>
@@ -388,7 +391,6 @@ export default {
         <div class="ccp-sosp">${d.sospettati.map(s => `<button class="${s.via ? 'via' : ''}" data-x="${s.id}"><span>${s.emoji}</span>${esc(s.nome)}</button>`).join('')}</div>
         <button class="btn ${d.pronto ? 'panna' : 'giallo'} ccp-pronto">${d.pronto ? '↩️ Non ancora' : '⚖️ Sono pronto ad accusare'} <small>${d.pronti}/${d.tot}</small></button>
       </div>`;
-      const box = root.querySelector('.ccp'); if (box && !nuovi && !d.turno) box.scrollTop = scroll;
       root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-s]').forEach(x => x.disabled = true); api.sfx.pop(); api.send({ a: 'stanza', id: b.dataset.s }); });
       root.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { b.classList.toggle('via'); api.vibrate(15); api.send({ a: 'scarta', id: b.dataset.x }); });
       root.querySelector('.ccp-pronto').onclick = () => { api.sfx.pop(); api.send({ a: 'pronto' }); };

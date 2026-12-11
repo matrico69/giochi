@@ -18,6 +18,7 @@ const miei = () => { try { return JSON.parse(localStorage.getItem(CHIAVE) || '[]
 
 export default {
   nome: 'Il Prezzo è Giusto',
+  corto: 'Prezzo Giusto',
   icona: '💸',
   colore: '#FFC93C',
   descrizione: 'Prodotti assurdi: indovina quanto costano senza sforare! Potete aggiungere i vostri dall\'iPad.',

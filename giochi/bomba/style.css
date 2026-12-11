@@ -1,5 +1,5 @@
 /* ============ BOMBA — TV (.bo-) ============ */
-.bo { position: absolute; inset: 0; padding: 30px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; }
+#stage > .bo { position: absolute; inset: 0; padding: 30px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; }
 .bo-logo { font-family: var(--font-title); font-size: 80px; margin: 0; line-height: 1.2; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
 .bo-sub { font-size: 24px; opacity: .85; margin: 4px 0 18px; text-align: center; }
 .bo-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
@@ -100,3 +100,12 @@
 .bop-int button i { position: absolute; left: 5px; right: 5px; height: 52px; border-radius: 18px; background: #D9D9D9; transition: top .15s; }
 .bop-int button.su i { top: 5px; } .bop-int button.giu i { top: 63px; }
 .bop-conf { width: 100%; }
+.bop-pag { display: flex; align-items: center; gap: 8px; }
+.bop-fr { width: 48px; height: 48px; flex: 0 0 48px; border: 0; border-radius: 50%; background: #F4F1E6; color: #222; font: 900 1.8em var(--font-title); line-height: 1; box-shadow: 0 4px 0 rgba(0,0,0,.45); }
+.bop-fr:disabled { opacity: .3; }
+.bop-pall { flex: 1; display: flex; justify-content: center; gap: 6px; }
+.bop-pall button { width: 46px; height: 46px; border: 0; border-radius: 14px; background: #1C2027; font-size: 1.4em; line-height: 1.2; box-shadow: inset 0 0 0 2px #111; opacity: .6; }
+.bop-pall button.on { opacity: 1; box-shadow: inset 0 0 0 3px #FFD25C; background: #2C323C; }
+.bop-pall button.ok { opacity: .9; }
+.bop-bomba .bop-mod { min-height: 260px; }
+.bop-quanti { margin: 0; text-align: center; font-weight: 800; opacity: .6; font-size: .9em; }

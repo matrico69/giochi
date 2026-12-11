@@ -20,6 +20,7 @@ const MAX = 10, GIORNI = 7;
 
 export default {
   nome: 'Sopravvivenza',
+  corto: 'Sopravvivenza',
   icona: '🏔️',
   colore: '#7FD1AE',
   descrizione: 'Bloccati in una baita per 7 giorni: votate ogni scelta, gestite cibo e fuoco… e attenti al traditore!',
@@ -236,9 +237,9 @@ export default {
       ctx.stage.innerHTML = `<div class="mo mo-fine ${preso ? '' : 'ko'}"><div class="mo-stelle"></div><h1>${preso ? '🎯 Preso!' : '😈 Fatta franca!'}</h1>
         <div class="mo-trad">${renderBust(traditore.avatar, { size: 180, emote: preso ? 'triste' : 'ride' })}<b>${esc(traditore.name)}</b><span>era il traditore</span></div></div>`;
       preso ? sfx.correct?.() : sfx.buzzer?.();
-      // punti: sopravvissuti onesti +3, chi ha votato giusto +1; traditore +4 se non preso, +2 se il gruppo è morto
+      // punti: sopravvissuti onesti +3, chi ha votato giusto +1; traditore non preso +4 (+2 se il gruppo è morto), preso 0
       for (const p of giocanti) {
-        if (p.id === traditore.id) { ctx.addPoints(p.id, (preso ? 0 : 4) + (salvi ? 0 : 2)); continue; }
+        if (p.id === traditore.id) { ctx.addPoints(p.id, preso ? 0 : 4 + (salvi ? 0 : 2)); continue;   // preso = 0 punti, anche se il gruppo è morto }
         if (salvi) ctx.addPoints(p.id, 3);
         if (voti.get(p.id) === traditore.id) { ctx.addPoints(p.id, 1); ctx.medaglia(p.id, { emoji: '🔎', nome: 'Fiuto', desc: 'Ha scoperto il traditore' }); }
       }

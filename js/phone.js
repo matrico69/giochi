@@ -272,6 +272,7 @@ function drawHeader() {
   if (s.textContent !== String(me.score)) { s.textContent = me.score; s.classList.remove('pop-in'); void s.offsetWidth; s.classList.add('pop-in'); }
 }
 
+let ultimaVistaGioco = '';
 let ultimaVista = { k: null, h: null };
 async function render(m) {
   const view = $('#view');
@@ -288,6 +289,7 @@ async function render(m) {
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
+    ultimaVistaGioco = '';
     const d = m.data || {};
     view.innerHTML = `<div class="wait-p">
       ${d.emoji ? `<div class="emo">${d.emoji}</div>` : ''}
@@ -300,6 +302,11 @@ async function render(m) {
       let mod = gameModules.get(m.game);
       if (!mod) { mod = (await import(`../giochi/${m.game}/game.js`)).default; gameModules.set(m.game, mod); }
       if (lastScreen !== m) return; // nel frattempo è arrivata un'altra schermata
+      // stessa vista ridisegnata (es. dopo un tocco): ricordo dove si era scrollato, se no torna sempre in cima
+      const stessaVista = ultimaVistaGioco === m.game + '|' + m.sub;
+      const scrollPrima = stessaVista ? [...view.querySelectorAll('*')].filter(e => e.scrollTop > 0 && typeof e.className === 'string' && e.className.trim())
+        .map(e => ({ sel: '.' + e.className.trim().split(/\s+/).join('.'), top: e.scrollTop })) : [];
+      ultimaVistaGioco = m.game + '|' + m.sub;
       view.innerHTML = '';
       // ora (sull'orologio della TV) in cui questa schermata è comparsa qui: con l'ora del tocco la TV calcola
       // il tempo di reazione VERO, senza contare i ritardi della rete (coi dati non si è più penalizzati)
@@ -314,6 +321,7 @@ async function render(m) {
         emote: mandaEmote, EMOTE, get emoteOn() { return emoteOn; },
         esc, el, renderAvatar, sfx, vibrate,
       });
+      for (const { sel, top } of scrollPrima) { try { const e = view.querySelector(sel); if (e && !e.scrollTop) e.scrollTop = top; } catch (er) {} }
     } catch (e) {
       console.error(e);
       view.innerHTML = `<div class="wait-p"><h1>Ops!</h1><p>Errore nel gioco: ${esc(e.message)}</p></div>`;
@@ -432,7 +440,7 @@ function pannelloCapo() {
     h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');
     if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
     h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
-    h += `<div class="capo-riga">${bt('wrapped', '🎁 Fine serata', 'panna', st.overlay ? 'disabled' : '')}</div>`;
+    h += `<div class="capo-riga">${bt('wrapped', '🎁 Wrapped', 'panna', st.overlay ? 'disabled' : '')}</div>`;
     h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
   } else if (st.screen === 'game' && st.game) {
     h += `<p class="capo-t">${st.game.icona} ${esc(st.game.nome)}</p>`;

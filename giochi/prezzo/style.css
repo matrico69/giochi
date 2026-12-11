@@ -1,5 +1,5 @@
 /* ============ IL PREZZO È GIUSTO — TV (.pr-) ============ */
-.pr { position: absolute; inset: 0; padding: 30px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; }
+#stage > .pr { position: absolute; inset: 0; padding: 30px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; }
 .pr-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .pr-big { font-size: 120px; line-height: 1.2; animation: pr-gira 3s ease-in-out infinite; }
 @keyframes pr-gira { 50% { transform: rotate(-8deg) scale(1.08); } }
