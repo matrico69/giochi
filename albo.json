@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797017065828,
+ "aggiornato": 1797017084216,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -21,10 +21,14 @@
    "monete": 15,
    "possiede": [
     "f-oro",
-    "f-creatore"
+    "f-creatore",
+    "n-creatore",
+    "m-trono"
    ],
    "indossa": {
-    "cornice": "f-creatore"
+    "cornice": "f-creatore",
+    "nome": "n-creatore",
+    "mossa": "m-trono"
    },
    "serie": 0,
    "serieMax": 1,
