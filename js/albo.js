@@ -214,6 +214,8 @@ const C = (id, e, nome, prezzo, css) => ({ id: 'f-' + id, tipo: 'cornice', e, no
 const N = (id, e, nome, prezzo) => ({ id: 'n-' + id, tipo: 'nome', e, nome, prezzo, css: id });
 const M = (id, e, nome, prezzo) => ({ id: 'm-' + id, tipo: 'mossa', e, nome, prezzo, css: id });
 const T = (id, e, nome, prezzo) => ({ id: 't-' + id, tipo: 'titolo', e, nome, prezzo });
+const P = (id, e, nome, prezzo) => ({ id: 'p-' + id, tipo: 'podio', e, nome, prezzo, css: id });   // sfondo del tuo gradino sul podio
+const SC = (id, e, nome, prezzo, scatola) => ({ id: 's-' + id, tipo: 'scatola', e, nome, prezzo, scatola });   // 🎁 si "consuma": dentro c'è un oggetto a caso
 export const NEGOZIO = [
   C('bronzo', '🥉', 'Bronzo', 40), C('argento', '🥈', 'Argento', 70), C('oro', '🥇', 'Oro', 100),
   C('foresta', '🌲', 'Foresta', 60), C('oceano', '🌊', 'Oceano', 60), C('menta', '🍃', 'Menta', 50),
@@ -257,10 +259,23 @@ export const NEGOZIO = [
   T('cowboy', '🤠', 'Sceriffo', 70), T('panda', '🐼', 'Panda pigro', 40), T('squalo', '🦈', 'Lo Squalo', 110), T('poeta', '🪶', 'Poeta maledetto', 60),
   T('ninja', '🥷', 'Ninja', 90), T('scienziato', '🔬', 'Scienziato pazzo', 80), T('re-pizza', '🍝', 'Re della carbonara', 50),
   T('zombie', '🧟', 'Zombie del lunedì', 40), T('leone', '🦁', 'Cuor di leone', 100), T('diva', '💅', 'La Diva', 90),
+  // 🏆 sfondi del podio
+  P('oro', '🥇', 'Podio d\'oro', 100), P('neve', '❄️', 'Neve', 110), P('cuori', '💘', 'Cuoricini', 130), P('pixel', '👾', 'Pixel', 140),
+  P('fiamme', '🔥', 'Fiamme', 150), P('arcobaleno', '🌈', 'Arcobaleno', 170), P('spazio', '🚀', 'Spazio', 180), P('fulmini', '⚡', 'Fulmini', 200),
+  // 🎁 scatole a sorpresa: un oggetto che non hai, a volte RARO (i rari si trovano solo qui)
+  SC('base', '🎁', 'Scatola a sorpresa', 60, { max: 140, raro: .07 }), SC('oro', '🌟', 'Scatola d\'oro', 150, { max: 1e9, raro: .3 }),
+  // 💎 rari: solo nelle scatole
+  { ...C('unicorno', '🦄', 'Unicorno', 0), raro: true }, { ...N('fantasma', '👻', 'Nome fantasma', 0), raro: true },
+  { ...M('moonwalk', '🌙', 'Moonwalk', 0), raro: true }, { ...T('fortunello', '🍀', 'Fortunello della scatola', 0), raro: true },
+  { ...P('diamanti', '💎', 'Pioggia di diamanti', 0), raro: true },
+  // 🏆 premi delle collezioni: arrivano da soli quando completi la collezione
+  { ...C('elementi', '🌀', 'Quattro elementi', 0), premio: 'elementi' }, { ...T('collezionista', '🏅', 'Collezionista di metalli', 0), premio: 'metalli' },
+  { ...M('breakdance', '🤸', 'Breakdance', 0), premio: 'ballerino' }, { ...N('prisma', '🔮', 'Prisma', 0), premio: 'colori' },
+  { ...T('millefacce', '🎭', 'Mille facce', 0), premio: 'facce' }, { ...P('leggenda', '🏛️', 'Podio leggendario', 0), premio: 'podi' },
   // 👑 altri esclusivi del creatore (dicembre 2026)
   { ...C('buconero', '🕳️', 'Buco nero', 0), solo: true }, { ...C('olimpo', '⚡', 'Olimpo', 0), solo: true },
   { ...N('oroliquido', '🫠', 'Oro liquido', 0), solo: true }, { ...M('teletrasporto', '🌀', 'Teletrasporto', 0), solo: true },
-  { ...T('boss', '😎', 'Il Boss', 0), solo: true }, { ...T('dio', '🌩️', 'Dio della Caciara', 0), solo: true }, { ...T('admin', '🛠️', 'Admin supremo', 0), solo: true },
+  { ...P('creatore', '👑', 'Podio del Creatore', 0), solo: true }, { ...T('boss', '😎', 'Il Boss', 0), solo: true }, { ...T('dio', '🌩️', 'Dio della Caciara', 0), solo: true }, { ...T('admin', '🛠️', 'Admin supremo', 0), solo: true },
 ];
 // cappelli di prima: rimborsati una volta (prezzi di allora)
 const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };
@@ -277,22 +292,59 @@ function rimborsaCappelli() {
   if (cambiato) salvaAlbo();
 }
 export const oggetto = id => NEGOZIO.find(o => o.id === id);
+// 🏆 collezioni: chi le completa riceve il premio (che non si compra)
+export const COLLEZIONI = [
+  { id: 'elementi', e: '🌀', nome: 'Gli elementi', pezzi: ['f-fuoco', 'f-ghiaccio', 'f-lava', 'f-oceano'], premio: 'f-elementi' },
+  { id: 'metalli', e: '🥇', nome: 'I metalli', pezzi: ['f-bronzo', 'f-argento', 'f-oro', 'n-oro', 'n-argento'], premio: 't-collezionista' },
+  { id: 'ballerino', e: '🕺', nome: 'Il ballerino', pezzi: ['m-disco', 'm-dondola', 'm-headbang', 'm-giravolta'], premio: 'm-breakdance' },
+  { id: 'colori', e: '🎨', nome: 'Pittore', pezzi: ['n-arcobaleno', 'n-neon', 'n-tossico', 'n-vapor'], premio: 'n-prisma' },
+  { id: 'facce', e: '🎭', nome: 'Mille facce', pezzi: ['t-maranza', 't-boomer', 't-nerd', 't-pagliaccio', 't-drama'], premio: 't-millefacce' },
+  { id: 'podi', e: '🏛️', nome: 'Architetto', pezzi: ['p-oro', 'p-neve', 'p-fiamme', 'p-spazio'], premio: 'p-leggenda' },
+];
+// dopo ogni acquisto/regalo: premi delle collezioni appena completate
+function premiCollezioni(g) {
+  const nuovi = [];
+  for (const c of COLLEZIONI) if (!g.possiede.includes(c.premio) && c.pezzi.every(id => g.possiede.includes(id))) { g.possiede.push(c.premio); nuovi.push(oggetto(c.premio)); }
+  return nuovi;
+}
+const msgPremi = nuovi => nuovi.length ? ` · 🏆 Collezione completa: ${nuovi.map(o => o.e + ' ' + o.nome).join(', ')}!` : '';
+// cosa può uscire da una scatola
+const pescabile = o => !o.solo && !o.premio && o.tipo !== 'scatola';
 
 export function compra(p, id, creatore = false) {
   const o = oggetto(id), g = scheda(p);
   if (!o || (o.solo && !creatore)) return { ok: false, msg: 'Oggetto sconosciuto' };
   if (g.possiede.includes(id)) return indossa(p, id);
+  if (o.raro) return { ok: false, msg: '🎁 Si trova solo nelle scatole a sorpresa' };
+  if (o.premio) return { ok: false, msg: '🏆 Completa la collezione per averlo' };
   if (g.monete < o.prezzo) return { ok: false, msg: `Ti mancano ${o.prezzo - g.monete} 💰` };
+  if (o.tipo === 'scatola') return apriScatola(g, o);
   g.monete -= o.prezzo; g.possiede.push(id); g.indossa[o.tipo] = id;
+  const nuovi = premiCollezioni(g);
   salvaAlbo();
-  return { ok: true, msg: `${o.e} ${o.nome} comprato!` };
+  return { ok: true, msg: `${o.e} ${o.nome} comprato!${msgPremi(nuovi)}`, premi: nuovi };
+}
+// 🎁 scatola: un oggetto che non hai (prezzo ≤ max), con una probabilità di un RARO
+function apriScatola(g, sc) {
+  const manca = NEGOZIO.filter(o => pescabile(o) && !g.possiede.includes(o.id));
+  const rari = manca.filter(o => o.raro), normali = manca.filter(o => !o.raro && o.prezzo <= sc.scatola.max);
+  let lista = rari.length && Math.random() < sc.scatola.raro ? rari : normali.length ? normali : rari;
+  if (!lista.length) return { ok: false, msg: 'Hai già tutto quello che può uscire! 🤯' };
+  // nella scatola d'oro escono di più gli oggetti cari
+  const pesi = lista.map(o => o.raro ? 1 : sc.scatola.max > 1000 ? 1 + o.prezzo / 60 : 1);
+  let r = Math.random() * pesi.reduce((a, b) => a + b, 0), vinto = lista[lista.length - 1];
+  for (let i = 0; i < lista.length; i++) { r -= pesi[i]; if (r <= 0) { vinto = lista[i]; break; } }
+  g.monete -= sc.prezzo; g.possiede.push(vinto.id); g.indossa[vinto.tipo] = vinto.id;
+  const nuovi = premiCollezioni(g);
+  salvaAlbo();
+  return { ok: true, msg: `${vinto.e} ${vinto.nome}!${msgPremi(nuovi)}`, scatola: { sc, vinto, raro: !!vinto.raro }, premi: nuovi };
 }
 // 🎁 regalo dell'admin: un oggetto a caso (non esclusivo) che non ha ancora, e lo indossa
 export function regalaOggetto(p) {
-  const g = scheda(p), liberi = NEGOZIO.filter(o => !o.solo && !g.possiede.includes(o.id));
+  const g = scheda(p), liberi = NEGOZIO.filter(o => pescabile(o) && !o.raro && !g.possiede.includes(o.id));
   if (!liberi.length) return null;
   const o = liberi[Math.floor(Math.random() * liberi.length)];
-  g.possiede.push(o.id); g.indossa[o.tipo] = o.id; salvaAlbo();
+  g.possiede.push(o.id); g.indossa[o.tipo] = o.id; premiCollezioni(g); salvaAlbo();
   return o;
 }
 export function indossa(p, id) {
@@ -306,7 +358,7 @@ export function indossa(p, id) {
 export function look(pid) {
   const g = voce(pid); if (!g) return {};
   const i = g.indossa || {}, l = {};
-  for (const t of ['cornice', 'nome', 'mossa']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
+  for (const t of ['cornice', 'nome', 'mossa', 'podio']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
   if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = `${o.e} ${o.nome}`; }
   return l;
 }
@@ -314,7 +366,44 @@ export function look(pid) {
 export const classiLook = l => ['cornice', 'nome', 'mossa'].filter(t => l[t]).map(t => `${t}-${l[t]}`).join(' ');
 export function portafoglio(pid, creatore = false) {
   const g = voce(pid) || { monete: 0, possiede: [], indossa: {} };
-  return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: creatore ? NEGOZIO : NEGOZIO.filter(o => !o.solo), creatore };
+  return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: creatore ? NEGOZIO : NEGOZIO.filter(o => !o.solo), collezioni: COLLEZIONI, creatore };
+}
+
+// ---------- 📊 statistiche personali (telefono) ----------
+export function statistiche(pid) {
+  const g = voce(pid);
+  if (!g) return null;
+  const miei = new Set(g.telefoni || [g.pid]);
+  const perGioco = {}, contro = {};   // contro[nome] = { sopra: volte che ti ha battuto, sotto: volte che l'hai battuto }
+  let serate = 0;
+  for (const s of A.serate || []) {
+    let c = false;
+    for (const pa of s.partite || []) {
+      const io = pa.classifica?.find(r => miei.has(r.pid)); if (!io) continue;
+      c = true;
+      const x = perGioco[pa.id] ||= { nome: pa.nome, icona: pa.icona, n: 0, vinte: 0 };
+      x.n++; if (io.pos === 1 && pa.classifica.length > 1 && io.punti > 0) x.vinte++;
+      for (const r of pa.classifica) {
+        if (miei.has(r.pid) || r.lab) continue;
+        const k = r.nome || '?', y = contro[k] ||= { nome: k, avatar: r.avatar, sopra: 0, sotto: 0 };
+        if (r.pos < io.pos) y.sopra++; else if (r.pos > io.pos) y.sotto++;
+      }
+    }
+    if (c) serate++;
+  }
+  const giochi = Object.values(perGioco).sort((a, b) => b.n - a.n);
+  const nemesi = Object.values(contro).filter(x => x.sopra > 0).sort((a, b) => b.sopra - a.sopra || a.sotto - b.sotto)[0] || null;
+  const vittima = Object.values(contro).filter(x => x.sotto > 0).sort((a, b) => b.sotto - a.sotto || a.sopra - b.sopra)[0] || null;
+  const migliore = giochi.filter(x => x.vinte).sort((a, b) => b.vinte / b.n - a.vinte / a.n || b.vinte - a.vinte)[0] || null;
+  const medaglie = Object.entries(g.medaglie || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([nome, n]) => ({ nome, n }));
+  const collezionabili = NEGOZIO.filter(o => !o.solo && o.tipo !== 'scatola');
+  return {
+    nome: g.nome, avatar: g.avatar, partite: g.partite || 0, vittorie: g.vittorie || 0, podi: g.podi || 0, ultimi: g.ultimi || 0,
+    punti: g.punti || 0, serie: g.serie || 0, serieMax: g.serieMax || 0, monete: g.monete || 0, serate,
+    oggetti: (g.possiede || []).filter(id => collezionabili.some(o => o.id === id)).length, oggettiTot: collezionabili.length,
+    collezioni: COLLEZIONI.filter(c => (g.possiede || []).includes(c.premio)).length, collezioniTot: COLLEZIONI.length,
+    preferito: giochi[0] || null, migliore, giochi: giochi.slice(0, 5), nemesi, vittima, medaglie,
+  };
 }
 
 // ---------- 🔑 PIN personale (dicembre 2026) ----------

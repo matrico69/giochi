@@ -142,7 +142,7 @@ function drawGame() {
     c.innerHTML = `<h3>Scegli il gioco</h3>
       <div class="games">${st.games.map(g => `<button class="gbtn ${st.selected === g.id ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore}"><span>${g.icona}</span><div>${esc(g.nome)}<small>${g.collegamento ? '📱 con telefoni' : '📺 solo TV'}</small></div></button>`).join('')}</div>
       ${st.vetrina ? '<button class="btn panna" id="b-griglia" style="width:100%;margin-top:12px">▦ Tutti i giochi sulla TV</button>' : ''}
-      <div class="tr-row" style="margin-top:12px"><button class="btn giallo" id="b-slot">🎰 Gioco a caso</button><button class="btn panna" id="b-wrapped">🎁 Wrapped</button></div>
+      <div class="tr-row" style="margin-top:12px"><button class="btn giallo" id="b-slot">🎰 Gioco a caso</button><button class="btn panna" id="b-fotor">📸 Foto</button><button class="btn panna" id="b-wrapped">🎁 Wrapped</button></div>
       <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>
       <div class="torneo-box ${st.torneo ? 'on' : ''}">${st.torneo ? `
         <div class="tr-h"><b>🏆 Torneo in corso</b><span>${st.torneo.partite.length} ${st.torneo.partite.length === 1 ? 'partita' : 'partite'}</span></div>
@@ -158,6 +158,7 @@ function drawGame() {
     $('#b-gstart').onclick = () => cmd('start', { id: st.selected });
     if ($('#b-griglia')) $('#b-griglia').onclick = () => cmd('griglia');
     $('#b-slot').onclick = () => cmd('slot');
+    $('#b-fotor').onclick = () => cmd('foto-ricordo');
     $('#b-wrapped').onclick = () => { if (confirm('Chiudere la serata e mostrare la CACIARA Wrapped sulla TV?')) cmd('wrapped'); };
   }
 }

@@ -4,7 +4,7 @@
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar, normalizzaAvatar, haPersonaggi } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, confetti, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
 
@@ -185,8 +185,10 @@ function onMessage(m) {
       break;
     case 'capo': capo = m; disegnaCapo(); break;
     case 'portafoglio': borsa = m; disegnaBorsa(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
-    case 'negozio-esito': toast(m.msg, 1800); vibrate(m.ok ? [30, 30, 60] : 120); break;
+    case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
+    case 'stats': stats = m.dati || false; if (!$('#negozio').classList.contains('hidden') && tabNg === 'stats') disegnaNegozio(); break;
     case 'wrapped': mostraWrapped(m.img); break;
+    case 'foto': mostraWrapped(m.img, '📸 Foto ricordo', 'caciara-foto.jpg'); break;
     case 'capo-voto': votoCapo(m); break;
     case 'capo-voto-fine': $('#capo-voto').classList.add('hidden'); break;
     case 'aggiorna': ricaricaTutto(); break;
@@ -212,53 +214,107 @@ function onMessage(m) {
 // ------------------------------------------------------------
 //  💰 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
 // ------------------------------------------------------------
-let borsa = null;
-const TIPI = { cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', titolo: '🏷️ Titoli sotto il nome' };
+let borsa = null, tabNg = 'negozio', stats = null;
+const TIPI = { scatola: '🎁 Scatole a sorpresa', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
 // anteprima dell'oggetto (stesse classi della TV, da theme.css)
 const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><b>${esc(me?.name || 'Nome')}</b></span>`
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
+  : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}">1</span>`
   : `<span class="e">${o.e}</span>`;
 function disegnaBorsa() {
   const n = borsa?.monete ?? 0;
   document.querySelectorAll('.borsa-n').forEach(x => x.textContent = `${n} 💰`);
 }
-function apriNegozio() {
+function apriNegozio(tab) {
+  if (tab) tabNg = tab;
   $('#negozio').classList.remove('hidden');
+  if (tabNg === 'stats') room?.send({ t: 'stats' });
   disegnaNegozio();
 }
 function disegnaNegozio() {
-  const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [] };
+  const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [], collezioni: [] };
   const box = $('#negozio .ng-box');
-  box.innerHTML = `<div class="ng-top"><h2>🛍️ Negozio</h2><span class="ng-mon">${b.monete} 💰</span><button class="btn round panna" id="ng-x">✕</button></div>
-    <p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
+  const scroll = box.scrollTop;
+  const tabs = `<div class="ng-tabs">${[['negozio', '🛍️ Negozio'], ['collezioni', '🏆 Collezioni'], ['stats', '📊 Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${k === tabNg ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  let corpo = '';
+  if (tabNg === 'negozio') {
+    corpo = `<p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
     ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).map(o => {
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
-      return `<button class="ng-o ${o.solo ? 'solo' : ''} ${mio ? 'mio' : ''} ${su ? 'su' : ''} ${!mio && !puoi ? 'caro' : ''}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.prezzo + ' 💰'}</small></button>`;
+      const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.prezzo + ' 💰';
+      const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', (o.raro || o.premio) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !puoi && 'caro'].filter(Boolean).join(' ');
+      return `<button class="ng-o ${cls}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${nota}</small></button>`;
     }).join('')}</div>`).join('')}`;
+  } else if (tabNg === 'collezioni') {
+    const nomeDi = id => { const o = b.negozio.find(x => x.id === id); return o ? `${o.e} ${o.nome}` : id; };
+    corpo = `<p class="ng-sub">Completa una collezione e il premio arriva da solo (non si compra!).</p>
+    ${(b.collezioni || []).map(c => {
+      const ha = c.pezzi.filter(id => b.possiede.includes(id)).length, fatta = b.possiede.includes(c.premio);
+      return `<div class="ng-col ${fatta ? 'fatta' : ''}"><div class="tt"><span>${c.e}</span>${esc(c.nome)}<small>${fatta ? '✅ Completa' : `${ha}/${c.pezzi.length}`}</small></div>
+        <div class="pezzi">${c.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div>
+        <div class="premio">🏆 Premio: ${esc(nomeDi(c.premio))}</div></div>`;
+    }).join('')}`;
+  } else {
+    const st = stats;
+    if (!st) corpo = `<div class="st-vuoto">${stats === false ? 'Ancora niente: gioca una partita e torna qui! 🎲' : 'Carico le tue statistiche… ⏳'}</div>`;
+    else {
+      const pc = n => st.partite ? Math.round(n / st.partite * 100) + '%' : '—';
+      const riga = (e, t, sub) => `<div class="st-r"><span class="e">${e}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
+      corpo = `<div class="st-grid">
+        <div class="st-n"><b>${st.partite}</b><small>Partite</small></div><div class="st-n"><b>${st.vittorie}</b><small>Vittorie · ${pc(st.vittorie)}</small></div><div class="st-n"><b>${st.podi}</b><small>Podi · ${pc(st.podi)}</small></div>
+        <div class="st-n"><b>${st.serate}</b><small>Serate</small></div><div class="st-n"><b>${st.serieMax}</b><small>Serie record 🔥</small></div><div class="st-n"><b>${st.ultimi}</b><small>Volte ultimo 🐈‍⬛</small></div>
+        <div class="st-n"><b>${st.punti}</b><small>Punti totali</small></div><div class="st-n"><b>${st.oggetti}/${st.oggettiTot}</b><small>Oggetti</small></div><div class="st-n"><b>${st.collezioni}/${st.collezioniTot}</b><small>Collezioni</small></div></div>
+        ${st.preferito ? riga(st.preferito.icona, `Gioco preferito: ${esc(st.preferito.nome)}`, `giocato ${st.preferito.n} ${st.preferito.n === 1 ? 'volta' : 'volte'}`) : ''}
+        ${st.migliore ? riga('🏆', `Il tuo forte: ${esc(st.migliore.nome)}`, `vinte ${st.migliore.vinte} su ${st.migliore.n}`) : ''}
+        ${st.nemesi ? riga('😈', `La tua nemesi: ${esc(st.nemesi.nome)}`, `ti ha battuto ${st.nemesi.sopra} ${st.nemesi.sopra === 1 ? 'volta' : 'volte'} (tu lui/lei ${st.nemesi.sotto})`) : ''}
+        ${st.vittima ? riga('😇', `La tua vittima: ${esc(st.vittima.nome)}`, `l'hai battuto/a ${st.vittima.sotto} ${st.vittima.sotto === 1 ? 'volta' : 'volte'}`) : ''}
+        ${st.medaglie.length ? riga('🎖️', 'Medaglie', st.medaglie.map(m => `${esc(m.nome)} ×${m.n}`).join(' · ')) : ''}
+        ${st.giochi.length > 1 ? riga('🎲', 'I tuoi giochi', st.giochi.map(g => `${g.icona} ${g.n}`).join('  ')) : ''}`;
+    }
+  }
+  box.innerHTML = `<div class="ng-top"><h2>${tabNg === 'stats' ? '📊 Tu' : tabNg === 'collezioni' ? '🏆 Collezioni' : '🛍️ Negozio'}</h2><span class="ng-mon">${b.monete} 💰</span><button class="btn round panna" id="ng-x">✕</button></div>${tabs}${corpo}`;
+  box.scrollTop = scroll;
   $('#ng-x').onclick = () => $('#negozio').classList.add('hidden');
+  box.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => { sfx.click(); tabNg = x.dataset.tab; box.scrollTop = 0; if (tabNg === 'stats') room?.send({ t: 'stats' }); disegnaNegozio(); box.scrollTop = 0; });
   box.querySelectorAll('[data-o]').forEach(x => x.onclick = () => {
     const o = b.negozio.find(z => z.id === x.dataset.o); if (!o) return;
     const mio = b.possiede.includes(o.id);
+    if (!mio && o.raro) { toast('💎 Questo esce solo dalle scatole a sorpresa', 1800); return; }
+    if (!mio && o.premio) { tabNg = 'collezioni'; disegnaNegozio(); toast('🏆 Completa la collezione per averlo', 1800); return; }
     if (!mio && b.monete < o.prezzo) { toast(`Ti mancano ${o.prezzo - b.monete} 💰`, 1500); vibrate(80); return; }
     if (!mio && o.solo) return room?.send({ t: 'negozio', id: o.id });   // 👑 esclusivi del creatore: gratis, subito
+    if (o.tipo === 'scatola') return conferma({ e: o.e, titolo: `Aprire ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete}). Dentro c'è un oggetto che non hai${o.scatola?.raro > .1 ? ', con più probabilità di un RARO 💎' : ''}.`, si: '🎁 Apri!', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
     if (!mio) conferma({ e: o.e, titolo: `Comprare ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete})`, si: '🛒 Compra', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
     else room?.send({ t: 'negozio', id: o.id });
   });
 }
+// 🎁 la scatola trema, si apre e mostra cosa c'era dentro
+function apriScatolaTel(m) {
+  const { sc, vinto, raro } = m.scatola;
+  const d = document.createElement('div');
+  d.className = 'fus-chiede sc-apri';
+  d.innerHTML = `<div class="fus-box"><div class="sc-scatola">${esc(sc.e)}</div>
+    <div class="sc-premio">${raro ? '<span class="sc-raro">💎 RARO!</span>' : ''}${anteprima(vinto)}<h2>${esc(vinto.e)} ${esc(vinto.nome)}</h2><p>${m.premi?.length ? `🏆 E hai completato una collezione: ${m.premi.map(o => esc(o.e + ' ' + o.nome)).join(', ')}!` : 'Ce l\'hai già addosso: si vede sulla TV!'}</p><button class="btn menta">Evvai!</button></div></div>`;
+  document.body.appendChild(d);
+  vibrate([40, 40, 40, 40, 40]);
+  setTimeout(() => { d.classList.add('aperta'); sfx.pop(); vibrate(raro ? [80, 40, 80, 40, 200] : [60, 30, 120]); if (raro) confettiTel(); }, 1500);
+  d.querySelector('.btn').onclick = () => d.remove();
+}
+function confettiTel() { try { confetti?.({ count: 120 }); } catch (e) {} }
 // 🎁 riassunto della serata: immagine da condividere nel gruppo
-function mostraWrapped(img) {
+function mostraWrapped(img, titolo = '🎁 CACIARA Wrapped', file = 'caciara-wrapped.jpg') {
   if (typeof img !== 'string' || !img.startsWith('data:image/')) return;
   const d = document.createElement('div');
   d.className = 'fus-chiede wr-tel';
-  d.innerHTML = `<div class="fus-box"><h2>🎁 CACIARA Wrapped</h2><img src="${img}" alt="Riassunto della serata"><div class="wr-tasti"><button class="btn menta" data-w="share">📤 Condividi</button><a class="btn panna" download="caciara-wrapped.jpg" href="${img}">⬇️ Salva</a></div><button class="btn sm panna" data-w="x">Chiudi</button></div>`;
+  d.innerHTML = `<div class="fus-box"><h2>${titolo}</h2><img src="${img}" alt="${titolo}"><div class="wr-tasti"><button class="btn menta" data-w="share">📤 Condividi</button><a class="btn panna" download="${file}" href="${img}">⬇️ Salva</a></div><button class="btn sm panna" data-w="x">Chiudi</button></div>`;
   document.body.appendChild(d);
   vibrate([60, 40, 120]);
   d.querySelector('[data-w="x"]').onclick = () => d.remove();
   d.querySelector('[data-w="share"]').onclick = async () => {
     try {
-      const f = new File([await (await fetch(img)).blob()], 'caciara-wrapped.jpg', { type: 'image/jpeg' });
-      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'CACIARA Wrapped' });
+      const f = new File([await (await fetch(img)).blob()], file, { type: 'image/jpeg' });
+      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: titolo });
       else toast('Tieni premuta l\'immagine per salvarla', 2200);
     } catch (e) {}
   };
@@ -282,10 +338,11 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>
+      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}</div>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
+    if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriNegozio('stats'); };
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
@@ -440,7 +497,7 @@ function pannelloCapo() {
     h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');
     if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
     h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
-    h += `<div class="capo-riga">${bt('wrapped', '🎁 Wrapped', 'panna', st.overlay ? 'disabled' : '')}</div>`;
+    h += `<div class="capo-riga">${bt('foto-ricordo', '📸 Foto ricordo', 'panna', st.overlay ? 'disabled' : '')}${bt('wrapped', '🎁 Wrapped', 'panna', st.overlay ? 'disabled' : '')}</div>`;
     h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
   } else if (st.screen === 'game' && st.game) {
     h += `<p class="capo-t">${st.game.icona} ${esc(st.game.nome)}</p>`;
@@ -590,7 +647,7 @@ function disegnaAdmin() {
     <div class="adm-sez">🎮 Serata</div>
     <div class="adm-riga">${admin.schermo === 'game'
       ? `<button class="btn panna" data-a="pausa">${admin.pausa ? '▶️ Riprendi' : '⏸️ Pausa'}</button><button class="btn panna" data-a="lobby">🏠 Torna alla lobby</button>`
-      : `<button class="btn panna" data-a="slot">🎰 Gioco a caso</button><button class="btn panna" data-a="wrapped">🎁 Wrapped</button>`}
+      : `<button class="btn panna" data-a="slot">🎰 Gioco a caso</button><button class="btn panna" data-a="foto-ricordo">📸 Foto ricordo</button><button class="btn panna" data-a="wrapped">🎁 Wrapped</button>`}
       <button class="btn panna" data-a="tema">🎨 Cambia tema</button><button class="btn panna" data-a="emote-mute">${admin.emoteMute ? '🔔 Audio emote' : '🔕 Zitti le emote'}</button></div>
     <div class="adm-riga"><button class="btn giallo" data-a="monete-tutti">💰 +50 a tutti</button><button class="btn panna" data-a="aggiorna">🔄 Aggiorna tutti</button><button class="btn panna" data-a="nuovo-codice">🔑 Nuovo codice</button></div>
     <div class="adm-sez">🎵 La tua musica</div>

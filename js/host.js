@@ -11,8 +11,8 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto } from './albo.js';
-import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche } from './albo.js';
+import { initSerata, slotGiochi, mostraAlbo, wrapped, fotoRicordo } from './serata.js';
 
 const MAX_GIOCATORI = 12;
 
@@ -152,11 +152,16 @@ function onMessage(peerId, msg) {
       const p = who && S.players.get(who.pid);
       if (!p || typeof msg.id !== 'string') return;
       const r = compra(p, msg.id, eCreatore(p));
-      net.send(peerId, { t: 'negozio-esito', ok: r.ok, msg: r.msg });
+      const vinto = r.scatola && { ...r.scatola.vinto }, sc = r.scatola && { e: r.scatola.sc.e, nome: r.scatola.sc.nome };
+      net.send(peerId, { t: 'negozio-esito', ok: r.ok, msg: r.msg, scatola: r.scatola ? { sc, vinto, raro: r.scatola.raro } : null, premi: r.premi || [] });
       mandaPortafoglio(p);
       if (r.ok) { renderPlayers(); renderScorebar(); if (S.screen === 'lobby') sfx.pop(); }
+      // sulla TV si festeggiano i rari e le collezioni (solo in lobby: in partita niente distrazioni)
+      if (S.screen === 'lobby' && r.scatola?.raro) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>💎 ${esc(p.name)} ha trovato un RARO: ${r.scatola.vinto.e} ${esc(r.scatola.vinto.nome)}!</span>`, 3500);
+      if (S.screen === 'lobby') for (const o of r.premi || []) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>🏆 ${esc(p.name)} ha completato una collezione: ${o.e} ${esc(o.nome)}!</span>`, 3500);
       return;
     }
+    case 'stats': { const p = who && S.players.get(who.pid); if (p && !p.local) net.send(peerId, { t: 'stats', dati: statistiche(p.id) }); return; }
     case 'capo-cmd': if (who?.pid) comandoCapo(who.pid, msg); return;
     case 'gm-hello':
       if (String(msg.pin) === S.gmPin) {
@@ -338,6 +343,7 @@ async function comandoAdmin(p, m) {
     case 'lobby': if (S.screen === 'game') lobby(); break;
     case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
     case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
+    case 'foto-ricordo': if (S.screen === 'lobby' && !S.overlay) fotoRicordo(); break;
     case 'tema': nextTema(); break;
     case 'emote-mute': setEmoteMute(!S.emoteMute); break;
   }
@@ -806,7 +812,7 @@ function comandoCapo(pid, m) {
   if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
   const ok = {
     next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
-    slot: S.screen === 'lobby' && !S.overlay, albo: S.screen === 'lobby', wrapped: S.screen === 'lobby' && !S.overlay,
+    slot: S.screen === 'lobby' && !S.overlay, 'foto-ricordo': S.screen === 'lobby' && !S.overlay, albo: S.screen === 'lobby', wrapped: S.screen === 'lobby' && !S.overlay,
     lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
@@ -1183,7 +1189,8 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const podioDi = p => { const c = look(p.id).podio; return c ? 'podio-' + c : ''; };
+  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
@@ -1382,6 +1389,7 @@ function handleGM(m) {
     case 'griglia': if (S.screen === 'lobby') chiudiVetrina(); break;
     case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
     case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
+    case 'foto-ricordo': if (S.screen === 'lobby' && !S.overlay) fotoRicordo(); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
     case 'kick': removePlayer(m.pid); break;
@@ -1484,6 +1492,7 @@ $('#b-codice').onclick = () => { if (confirm('Cambiare il codice della stanza? T
 $('#b-capo').onclick = () => { if (gmCollegato()) return toast('🎛️ C\'è il game master: il capo lobby serve solo senza'); if (!conTelefono().length) return toast('Serve almeno un giocatore col telefono'); avviaVotoCapo(); };
 $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
 $('#b-slot').onclick = e => { e.stopPropagation(); slotGiochi(); };
+$('#b-foto').onclick = e => { e.stopPropagation(); fotoRicordo(); };
 $('#b-wrapped').onclick = () => { if (confirm('Chiudere la serata e vedere la CACIARA Wrapped?')) wrapped(); };
 $('#b-start').onclick = () => canStart() && startGame(S.selected);
 $('#b-fs').onclick = toggleFullscreen;
@@ -1517,7 +1526,7 @@ loadGames();
 startNet();
 
 // per i test dalla console
-window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, action, next, slotGiochi, mostraAlbo, wrapped };
+window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, action, next, slotGiochi, mostraAlbo, wrapped, fotoRicordo };
 // 🧪 laboratorio: regala (o toglie) monete a un giocatore
 window.caciara.regalaMonete = (pid, n) => {
   const p = S.players.get(pid); if (!p) return null;

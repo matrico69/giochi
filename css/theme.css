@@ -462,6 +462,36 @@ input { font: inherit; }
 .mossa-teletrasporto { --mossa: mo-teletrasporto 4s steps(1) infinite; }
 @keyframes mo-teletrasporto { 0%, 100% { transform: none; opacity: 1; } 70% { opacity: .2; transform: translateX(-10px) scale(.8); } 72% { opacity: .2; transform: translateX(10px) scale(.8); } 74% { transform: none; opacity: 1; } }
 
+/* 🏆 sfondi del podio: --pod = colore del gradino, --pod-fx = strato animato sopra, --pod-glow = alone */
+.podio-oro { --pod: linear-gradient(#FFE58A, #E0A800); --pod-fx: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); --pod-size: 250% 100%; --pod-anim: pod-scorri 2.6s linear infinite; --pod-glow: rgba(255,210,92,.7); }
+.podio-neve { --pod: linear-gradient(#E8FBFF, #7FC8EE); --pod-fx: radial-gradient(circle, #fff 0 2px, transparent 3px) 0 0 / 22px 22px, radial-gradient(circle, rgba(255,255,255,.8) 0 1.5px, transparent 2.5px) 11px 7px / 31px 31px; --pod-anim: pod-cade 5s linear infinite; --pod-glow: rgba(143,227,255,.6); }
+.podio-cuori { --pod: linear-gradient(#FF8FB8, #E5396F); --pod-fx: radial-gradient(circle, rgba(255,255,255,.55) 0 3px, transparent 4px) 0 0 / 26px 26px; --pod-anim: pod-sale 3s linear infinite; --pod-glow: rgba(255,79,140,.6); }
+.podio-pixel { --pod: repeating-conic-gradient(#5ED6A8 0 25%, #4FA8FF 0 50%) 0 0 / 28px 28px; --pod-fx: repeating-conic-gradient(rgba(255,210,92,.7) 0 25%, transparent 0 50%) 0 0 / 56px 56px; --pod-anim: pod-scatti 1.6s steps(4) infinite; --pod-glow: rgba(79,168,255,.5); }
+.podio-fiamme { --pod: linear-gradient(#FFE066, #FF6B3D 45%, #A3141E); --pod-fx: radial-gradient(ellipse at 50% 0%, rgba(255,240,150,.8), transparent 60%); --pod-anim: pod-fiamma .5s ease-in-out infinite alternate; --pod-glow: rgba(255,107,61,.8); }
+.podio-arcobaleno { --pod: linear-gradient(90deg, #FF5E5E, #FFD25C, #5ED6A8, #4FA8FF, #B98BFF, #FF5E5E); --pod-fx: linear-gradient(90deg, #FF5E5E, #FFD25C, #5ED6A8, #4FA8FF, #B98BFF, #FF5E5E); --pod-size: 200% 100%; --pod-anim: pod-scorri 3s linear infinite; --pod-glow: rgba(185,139,255,.6); }
+.podio-spazio { --pod: linear-gradient(#2B1055, #0B0620); --pod-fx: radial-gradient(circle, #fff 0 1.5px, transparent 2.5px) 0 0 / 34px 34px, radial-gradient(circle, #FFE58A 0 1px, transparent 2px) 17px 11px / 47px 47px; --pod-anim: pod-brilla 2s ease-in-out infinite; --pod-glow: rgba(123,47,247,.7); }
+.podio-fulmini { --pod: linear-gradient(#3A1C71, #1B0B3A); --pod-fx: linear-gradient(160deg, transparent 45%, #FFE066 47%, #fff 48%, transparent 50%), linear-gradient(200deg, transparent 60%, #FFE066 62%, transparent 64%); --pod-anim: pod-flash 2.2s steps(1) infinite; --pod-glow: rgba(255,224,102,.7); }
+.podio-diamanti { --pod: linear-gradient(#E0F7FF, #9BD9F5 60%, #C9A8FF); --pod-fx: radial-gradient(circle, #fff 0 2px, transparent 3px) 0 0 / 20px 20px, conic-gradient(from 45deg at 50% 50%, transparent, rgba(255,255,255,.6), transparent 30%); --pod-anim: pod-brilla 1.4s ease-in-out infinite; --pod-glow: rgba(200,240,255,.95); }
+.podio-leggenda { --pod: linear-gradient(#FFFFFF, #E8E1CF 70%, #CFC5A8); --pod-fx: linear-gradient(90deg, #E0A800 0 6px, transparent 6px calc(100% - 6px), #E0A800 calc(100% - 6px)), linear-gradient(115deg, transparent 35%, rgba(255,229,138,.8) 50%, transparent 65%); --pod-size: 100% 100%, 250% 100%; --pod-anim: pod-scorri 3.5s linear infinite; --pod-glow: rgba(255,229,138,.8); }
+.podio-creatore { --pod: linear-gradient(90deg, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A); --pod-fx: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.9) 50%, transparent 70%); --pod-size: 250% 100%; --pod-anim: pod-scorri 1.8s linear infinite; --pod-glow: rgba(255,215,120,1); }
+@keyframes pod-scorri { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes pod-cade { to { background-position: 0 220px, 11px 317px; } }
+@keyframes pod-sale { to { background-position: 0 -260px; } }
+@keyframes pod-scatti { to { background-position: 56px 56px; } }
+@keyframes pod-fiamma { from { opacity: .5; transform: scaleY(.9); } to { opacity: 1; transform: scaleY(1.06); } }
+@keyframes pod-brilla { 50% { opacity: .35; } }
+@keyframes pod-flash { 0%, 100% { opacity: 0; } 10% { opacity: 1; } 14% { opacity: 0; } 18% { opacity: .8; } 24% { opacity: 0; } }
+/* nuovi rari e premi delle collezioni */
+.cornice-unicorno { --cor: conic-gradient(#FFB3E6, #B3E5FF, #D9B3FF, #B3FFD9, #FFF0B3, #FFB3E6); --cor-glow: rgba(255,179,230,.85); --cor-anim: cor-gira 2.5s linear infinite; }
+.cornice-elementi { --cor: conic-gradient(#FF3D00 0 25%, #00B4D8 0 50%, #8FE3FF 0 75%, #3A0000 0); --cor-glow: rgba(255,255,255,.55); --cor-anim: cor-gira 4s linear infinite; }
+.nome-fantasma { --nome: linear-gradient(90deg, #FFFFFF, #C9D6FF, #FFFFFF); --nome-anim: nome-fantasma 3s ease-in-out infinite; --nome-ombra: drop-shadow(0 0 6px rgba(200,214,255,.9)); }
+@keyframes nome-fantasma { 50% { opacity: .35; } }
+.nome-prisma { --nome: linear-gradient(90deg, #FF5E5E, #FFD25C, #5ED6A8, #4FA8FF, #B98BFF, #FF4FD8, #FF5E5E); --nome-anim: nome-scorri 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,255,255,.8)); }
+.mossa-moonwalk { --mossa: mo-moonwalk 2.4s ease-in-out infinite; }
+.mossa-breakdance { --mossa: mo-breakdance 3s ease-in-out infinite; }
+@keyframes mo-moonwalk { 0%, 100% { transform: translateX(-8px) skewX(-6deg); } 50% { transform: translateX(8px) skewX(6deg); } }
+@keyframes mo-breakdance { 0%, 40%, 100% { transform: none; } 55% { transform: rotate(-180deg) translateY(-6px); } 70% { transform: rotate(-360deg); } 80% { transform: scale(1.12, .9); } }
+
 /* 👑 esclusivi del creatore */
 .cornice-creatore { --cor: conic-gradient(#FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A, #FFFFFF, #FFC93C, #FFE58A); --cor-glow: rgba(255,215,120,.95); --cor-anim: cor-creatore 3.5s linear infinite; }
 @keyframes cor-creatore { 0% { transform: rotate(0); filter: brightness(1); } 50% { filter: brightness(1.45) saturate(1.4); } 100% { transform: rotate(360deg); filter: brightness(1); } }

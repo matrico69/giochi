@@ -4,6 +4,7 @@
 //  Usa lo stato dell'host attraverso l'oggetto `H` passato da host.js.
 // ============================================================
 import { albo, serataCorrente, chiudiSerata, classificaSempre, look, voce } from './albo.js';
+import { pgSkin, normalizzaAvatar } from './avatar.js';
 
 let H = null;
 export function initSerata(api) { H = api; }
@@ -216,4 +217,74 @@ function inviaImmagine(W) {
     const url = c.toDataURL('image/jpeg', .86);
     for (const p of H.playersList()) if (!p.local) H.manda(p.id, { t: 'wrapped', img: url });
   } catch (e) { console.warn('immagine wrapped', e); }
+}
+
+// ======================================================
+//  📸 FOTO RICORDO: tutti in posa sulla TV, 3-2-1, flash → foto sui telefoni
+// ======================================================
+const POSE = ['esulta', 'ride', 'saluta', 'balla', 'esulta', 'sorpreso'];
+export async function fotoRicordo() {
+  if (H.S.overlay || H.S.screen !== 'lobby') return;
+  const gente = H.playersList().slice(0, 12);
+  if (!gente.length) return H.toast('📸 Serve almeno un giocatore');
+  H.chiudiVetrina?.(true);
+  for (const p of gente) H.sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: 'Foto ricordo! 📸', text: 'Guarda la TV e sorridi 😁', emoji: '📸' } });
+  const due = gente.length > 6, dietro = due ? gente.slice(0, Math.floor(gente.length / 2)) : [], davanti = due ? gente.slice(dietro.length) : gente;
+  const size = gente.length <= 3 ? 520 : gente.length <= 6 ? 420 : 300;
+  const posa = (p, i) => {
+    const l = look(p.id);
+    return `<div class="fo-p" style="--i:${i}; --s:${size}px">${H.renderAvatar(p.avatar, { size, emote: POSE[(i * 7 + p.name.length) % POSE.length] })}<b class="fo-n ${l.nome ? 'nome-' + l.nome : ''}">${esc(p.name)}</b>${l.titolo ? `<small>${esc(l.titolo)}</small>` : ''}</div>`;
+  };
+  const data = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const o = H.openOverlay('foto', `<div class="foto"><div class="fo-cornice"><div class="fo-set">
+      ${due ? `<div class="fo-fila dietro">${dietro.map(posa).join('')}</div>` : ''}<div class="fo-fila">${davanti.map((p, i) => posa(p, i + dietro.length)).join('')}</div>
+    </div><div class="fo-dida"><b>CACIARA</b><span>${esc(data)}</span></div></div>
+    <div class="fo-conto"></div><div class="fo-flash"></div></div>`);
+  const conto = o.querySelector('.fo-conto');
+  H.musica?.attenua?.(.4);
+  for (const n of ['Sorridete!', '3', '2', '1']) {
+    if (H.S.overlay !== 'foto') return;
+    conto.textContent = n; conto.classList.remove('pop'); void conto.offsetWidth; conto.classList.add('pop');
+    H.sfx.click?.();
+    await pausa(n === 'Sorridete!' ? 1400 : 900);
+  }
+  conto.textContent = '';
+  o.querySelector('.foto').classList.add('scattata');
+  H.sfx.speciale?.('selfie');
+  H.musica?.attenua?.(1);
+  inviaFoto(gente, data).catch(e => console.warn('foto', e));
+  await Promise.race([pausa(15000), H.waitNext()]);
+  H.svuotaAttese?.();
+  if (H.S.overlay === 'foto') H.closeOverlay();
+  H.rimandaLobby();
+}
+// la foto vera (canvas) → telefoni
+const caricaImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 4000); });
+async function inviaFoto(gente, data) {
+  const W = 1600, Ht = 1150, c = document.createElement('canvas'); c.width = W; c.height = Ht;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFF8EE'; g.fillRect(0, 0, W, Ht);                                     // cornice polaroid
+  const gr = g.createLinearGradient(0, 40, 0, 940); gr.addColorStop(0, '#3B1E6B'); gr.addColorStop(1, '#B23A8A');
+  g.fillStyle = gr; g.beginPath(); g.roundRect(40, 40, W - 80, 900, 26); g.fill();
+  const luce = g.createRadialGradient(W / 2, 860, 40, W / 2, 860, 700); luce.addColorStop(0, 'rgba(255,230,160,.45)'); luce.addColorStop(1, 'rgba(255,230,160,0)');
+  g.fillStyle = luce; g.fillRect(40, 40, W - 80, 900);
+  const font = (px, peso = 800) => `${peso} ${px}px Fredoka, Nunito, "Apple Color Emoji", sans-serif`;
+  const due = gente.length > 6, dietro = due ? gente.slice(0, Math.floor(gente.length / 2)) : [], davanti = due ? gente.slice(dietro.length) : gente;
+  const alto = gente.length <= 3 ? 840 : gente.length <= 6 ? 720 : 540;
+  async function fila(lista, yPiedi, h) {
+    const passo = Math.min(h * .42, (W - 160) / lista.length);
+    const x0 = W / 2 - passo * (lista.length - 1) / 2;
+    for (let i = 0; i < lista.length; i++) {
+      const p = lista[i], av = normalizzaAvatar(p.avatar), s = av?.pg && pgSkin(av);
+      const x = x0 + i * passo;
+      if (s) { const img = await caricaImg(new URL('../' + s.img + (s.v ? '?v=' + s.v : ''), import.meta.url).href); if (img) g.drawImage(img, x - h / 2, yPiedi - h, h, h); }
+      g.font = font(Math.max(34, Math.round(h / 16))); g.textAlign = 'center'; g.lineWidth = 8; g.strokeStyle = 'rgba(30,10,50,.75)'; g.strokeText(p.name, x, yPiedi + 6); g.fillStyle = '#fff'; g.fillText(p.name, x, yPiedi + 6);
+    }
+  }
+  if (due) await fila(dietro, 600, alto * .8);
+  await fila(davanti, 890, alto);
+  g.textAlign = 'left'; g.fillStyle = '#2A1840'; g.font = font(64); g.fillText('📸 CACIARA', 70, 1060);
+  g.textAlign = 'right'; g.fillStyle = '#7A6E8A'; g.font = font(38, 700); g.fillText(data, W - 70, 1055);
+  const url = c.toDataURL('image/jpeg', .88);
+  for (const p of gente) if (!p.local) H.manda(p.id, { t: 'foto', img: url });
 }
