@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797007978382,
+ "aggiornato": 1797008015210,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -143,9 +143,17 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 1000,
-   "possiede": [],
-   "indossa": {},
+   "monete": 390,
+   "possiede": [
+    "t-cervello",
+    "f-ghiaccio",
+    "f-oro",
+    "f-fuoco",
+    "f-arcobaleno"
+   ],
+   "indossa": {
+    "cornice": "f-arcobaleno"
+   },
    "serie": 0,
    "serieMax": 0
   }
