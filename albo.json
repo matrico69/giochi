@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797031501821,
+ "aggiornato": 1797031514067,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -43,13 +43,14 @@
     "m-inchino",
     "m-astronave",
     "m-glitchreale",
-    "m-supereroe"
+    "m-supereroe",
+    "p-supernova"
    ],
    "indossa": {
     "cornice": "f-corona",
     "nome": "n-diamante",
     "mossa": "m-trono",
-    "podio": "p-creatore",
+    "podio": "p-supernova",
     "tema": "h-reale"
    },
    "serie": 0,
