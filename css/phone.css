@@ -224,3 +224,23 @@ body.phone::before { background-image: radial-gradient(rgba(42,24,64,.06) 1.5px,
 .ng-nome b { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--nome); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); filter: var(--nome-ombra, none); }
 .ng-mossa { display: grid; place-items: center; height: 46px; margin: 2px 0 4px; }
 .ng-mossa i { font-size: 32px; display: inline-block; animation: var(--mossa, none); }
+
+/* 🔑 PIN personale */
+#p-chi { gap: 10px; overflow-y: auto; padding-bottom: 110px; }
+#p-chi .hint { max-width: 340px; text-align: center; }
+.chi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 420px; }
+.chi-grid .cvp-c small { font-size: .78em; font-weight: 800; color: var(--ink-soft); }
+.pin-indietro { align-self: flex-start; background: none; border: 0; font: 800 17px Nunito, system-ui, sans-serif; color: var(--ink-soft); padding: 4px 6px; }
+.pin-chi { display: flex; flex-direction: column; align-items: center; }
+.pin-chi h2 { margin: 6px 0 0; font-size: 1.8em; }
+.pin-box { width: 100%; max-width: 300px; margin: 0 auto; }
+.pin-pallini { display: flex; justify-content: center; gap: 16px; margin: 8px 0 4px; }
+.pin-pallini i { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #C9B8DE; transition: background .12s, transform .12s; }
+.pin-pallini i.pieno { background: #7A4CE0; border-color: #7A4CE0; transform: scale(1.1); }
+.pin-msg { min-height: 1.3em; margin: 4px 0 8px; text-align: center; font-weight: 800; font-size: .95em; color: var(--ink-soft); }
+.pin-msg.err { color: #D9455F; }
+.pin-tasti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-tasti button { height: 62px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #EADBC6; font: 800 26px var(--font-title, Fredoka), system-ui, sans-serif; color: var(--ink); }
+.pin-tasti button:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6; }
+.pin-modale .fus-box { max-height: 94vh; overflow-y: auto; }
+.pin-modale #pin-dopo { margin-top: 12px; }

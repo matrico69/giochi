@@ -106,8 +106,8 @@ function connect() {
       trovata = true; clearTimeout(giveUp);
       $('#cdot').classList.remove('off');
       passi.querySelectorAll('.cps.prova').forEach(el => el.className = 'cps ok');
-      if (profile) hello();
-      else editProfile(true);
+      if (joined || postoLab) return profile ? hello() : editProfile(true);   // ricollegamento o laboratorio: dritto
+      room.send({ t: 'chi', pid });   // 🔑 la TV mi conosce? se no, magari sono uno che ha già giocato da un altro telefono
     },
     onClose() {
       $('#cdot').classList.add('off');
@@ -120,7 +120,7 @@ function connect() {
 }
 
 function hello() {
-  room.send({ t: 'hello', pid, name: profile.name, avatar: profile.avatar });
+  room.send({ t: 'hello', pid, name: profile.name, avatar: profile.avatar, lab: !!postoLab });
 }
 
 // ------------------------------------------------------------
@@ -148,6 +148,13 @@ function editProfile(first) {
 function onMessage(m) {
   switch (m.t) {
     case 'pausa': inPausa = !!m.on; disegnaVeloPausa(true); break;
+    case 'chi-esito':
+      if (m.noto || !m.profili?.length) { profile ? hello() : editProfile(true); break; }
+      chiSei(m.profili);
+      break;
+    case 'pin-esito': esitoPin(m); break;
+    case 'pin-chiedi': if (!postoLab) scegliPin(m.azzerato); break;
+    case 'pin-salvato': toast('🔑 PIN salvato! Su un altro telefono tocca la tua faccia e mettilo', 3200); sfx.join?.(); break;
     case 'emote-stato':
       emoteOn = !!m.on; aggiornaPillola();
       $('#em-off').classList.toggle('hidden', emoteOn);
@@ -527,6 +534,78 @@ function votoCapo(m) {
   });
   $('#capo-voto').classList.remove('hidden');
   vibrate([80, 40, 80]);
+}
+
+// ------------------------------------------------------------
+//  🔑 PIN personale
+// ------------------------------------------------------------
+// tastierino a 4 cifre: chiama fine(pin) alla quarta cifra
+function tastierino(box, fine) {
+  let v = '';
+  box.innerHTML = `<div class="pin-pallini">${'<i></i>'.repeat(4)}</div><p class="pin-msg"></p>
+    <div class="pin-tasti">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, '⌫'].map(k => k === 'x' ? '<span></span>' : `<button data-k="${k}">${k}</button>`).join('')}</div>`;
+  const disegna = () => box.querySelectorAll('.pin-pallini i').forEach((i, n) => i.classList.toggle('pieno', n < v.length));
+  box.querySelector('.pin-tasti').onclick = e => {
+    const k = e.target.closest('[data-k]')?.dataset.k; if (k == null) return;
+    vibrate(15); sfx.pop();
+    if (k === '⌫') v = v.slice(0, -1); else if (v.length < 4) v += k;
+    disegna();
+    if (v.length === 4) { const pin = v; setTimeout(() => fine(pin), 120); }
+  };
+  return {
+    reset(msg = '', errore = false) {
+      v = ''; disegna(); const m = box.querySelector('.pin-msg'); m.textContent = msg; m.classList.toggle('err', errore);
+      if (errore) { const p = box.querySelector('.pin-pallini'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); vibrate([60, 40, 60]); }
+    },
+  };
+}
+// "Chi sei?": le facce di chi ha già un PIN + "Sono nuovo"
+let pinScelto = null, pinPad = null;
+function chiSei(profili) {
+  screen('p-chi');
+  const box = $('#p-chi');
+  box.innerHTML = `<h1 class="ptitle">Chi sei? 👀</h1><p class="hint">Hai già giocato da un altro telefono? Tocca la tua faccia e metti il tuo PIN: ritrovi monete e look.</p>
+    <div class="chi-grid">${profili.map(g => `<button class="cvp-c" data-id="${esc(g.pid)}">${renderBust(g.avatar, { size: 64 })}<b>${esc(g.nome)}</b><small>${g.monete} 🪙</small></button>`).join('')}</div>
+    <button class="btn big menta stick" id="b-nuovo">🙋 Sono nuovo</button>`;
+  box.querySelectorAll('.chi-grid .cvp-c').forEach(b => b.onclick = () => {
+    sfx.pop(); const g = profili.find(x => x.pid === b.dataset.id); pinScelto = g;
+    box.innerHTML = `<button class="pin-indietro" id="pin-ind">‹ Indietro</button><div class="pin-chi">${renderBust(g.avatar, { size: 96 })}<h2>${esc(g.nome)}</h2></div>
+      <p class="hint">Metti il tuo PIN</p><div class="pin-box"></div>`;
+    pinPad = tastierino(box.querySelector('.pin-box'), pin => room.send({ t: 'pin-entra', id: g.pid, pin }));
+    $('#pin-ind').onclick = () => { sfx.pop(); chiSei(profili); };
+  });
+  $('#b-nuovo').onclick = () => { sfx.pop(); profile ? hello() : editProfile(true); };
+}
+function esitoPin(m) {
+  if (!m.ok) {
+    if (!pinPad) return;
+    return pinPad.reset(m.bloccato ? `Troppi tentativi: riprova tra ${m.bloccato} s` : `PIN sbagliato${m.resto ? ` (ancora ${m.resto} tentativi)` : ''}`, true);
+  }
+  // sono io! prendo il mio vecchio pid e il mio profilo
+  pid = m.pid; store.setItem('caciara-pid', pid);
+  profile = { name: m.name, avatar: m.avatar && (!m.avatar.pg || PG.personaggi?.[m.avatar.pg]) ? m.avatar : (profile?.avatar || randomAvatar()) };
+  store.setItem('caciara-profilo', JSON.stringify(profile));
+  pinPad = null; vibrate([30, 30, 30]); sfx.join();
+  toast(`👋 Bentornato ${esc(m.name)}!`, 2500);
+  hello();
+}
+// scegli il PIN (due volte); "Più tardi" non lo richiede fino al prossimo avvio
+function scegliPin(azzerato) {
+  if (sessionStorage.getItem('caciara-pin-dopo') && !azzerato) return;
+  document.querySelector('.pin-modale')?.remove();
+  const d = document.createElement('div');
+  d.className = 'fus-chiede pin-modale';
+  d.innerHTML = `<div class="fus-box"><div class="fus-e">🔑</div><h2>${azzerato ? 'PIN azzerato' : 'Scegli il tuo PIN'}</h2>
+    <p class="pin-sub">4 cifre da ricordare: se cambi telefono tocchi la tua faccia, metti il PIN e ritrovi monete, look e storico.</p>
+    <div class="pin-box"></div><button class="btn panna" id="pin-dopo">Più tardi</button></div>`;
+  document.body.appendChild(d);
+  let primo = null;
+  const pad = tastierino(d.querySelector('.pin-box'), pin => {
+    if (!primo) { primo = pin; d.querySelector('.pin-sub').textContent = 'Rimettilo per conferma'; return pad.reset(); }
+    if (pin !== primo) { primo = null; d.querySelector('.pin-sub').textContent = 'Non coincidono: rimetti il PIN da capo'; return pad.reset('I due PIN erano diversi', true); }
+    room?.send({ t: 'pin-imposta', pin }); d.remove();
+  });
+  d.querySelector('#pin-dopo').onclick = () => { sessionStorage.setItem('caciara-pin-dopo', '1'); sfx.pop(); d.remove(); };
 }
 
 // ------------------------------------------------------------

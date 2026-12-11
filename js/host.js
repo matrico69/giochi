@@ -11,7 +11,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
@@ -90,6 +90,19 @@ function onMessage(peerId, msg) {
   const who = S.peers.get(peerId);
   switch (msg.t) {
     case 'hello': return playerHello(peerId, msg);
+    // 🔑 PIN: prima di entrare il telefono chiede "mi conosci?"
+    case 'chi': {
+      const noto = S.players.has(msg.pid) || !!albo().giocatori[msg.pid];
+      // anche chi risulta ancora dentro (es. il telefono vecchio non è ancora scaduto): col PIN giusto il nuovo prende il posto del vecchio
+      return net.send(peerId, { t: 'chi-esito', noto, profili: noto ? [] : profiliConPin() });
+    }
+    case 'pin-entra': return pinEntra(peerId, msg);
+    case 'pin-imposta': {
+      const p = who && S.players.get(who.pid);
+      if (!p || !/^\d{4}$/.test(String(msg.pin))) return;
+      impostaPin(p, String(msg.pin)).then(() => net.send(peerId, { t: 'pin-salvato' }));
+      return;
+    }
     case 'profile': {
       const p = who && S.players.get(who.pid);
       if (!p) return;
@@ -182,6 +195,8 @@ function playerHello(peerId, msg) {
   net.send(peerId, { t: 'emote-stato', on: !S.emoteMute });
   net.send(peerId, { t: 'pausa', on: !!S.paused && S.screen === 'game' });
   mandaPortafoglio(p);
+  // 🔑 un telefono vero senza PIN: la scheda nell'albo esiste subito (così la prossima volta è "noto") e gli si chiede il PIN
+  if (!p.local && !msg.lab) { const nuovo = !albo().giocatori[p.id]; scheda(p); if (nuovo) salvaAlbo(); if (!haPin(p.id)) net.send(peerId, { t: 'pin-chiedi' }); }
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
@@ -193,6 +208,21 @@ function playerHello(peerId, msg) {
   else if (wasOff) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${esc(p.name)} è tornato</span>`, 1800);
   renderPlayers(isNew ? p.id : null); renderScorebar(); save(); gmSync();
   if (S.current?.handlers?.onPlayerJoin) try { S.current.handlers.onPlayerJoin(p, isNew); } catch (e) { console.error(e); }
+}
+
+// tentativi di PIN per telefono: 5 sbagliati → 60 s di blocco
+const tentativiPin = new Map();
+async function pinEntra(peerId, msg) {
+  const t = tentativiPin.get(peerId) || { n: 0, fino: 0 };
+  if (Date.now() < t.fino) return net.send(peerId, { t: 'pin-esito', ok: false, bloccato: Math.ceil((t.fino - Date.now()) / 1000) });
+  const g = albo().giocatori[msg.id];
+  if (g && await controllaPin(msg.id, String(msg.pin || ''))) {
+    tentativiPin.delete(peerId);
+    return net.send(peerId, { t: 'pin-esito', ok: true, pid: msg.id, name: g.nome, avatar: g.avatar });
+  }
+  t.n++; if (t.n >= 5) { t.n = 0; t.fino = Date.now() + 60000; }
+  tentativiPin.set(peerId, t);
+  net.send(peerId, { t: 'pin-esito', ok: false, resto: t.fino > Date.now() ? 0 : 5 - t.n, bloccato: t.fino > Date.now() ? 60 : 0 });
 }
 
 function onDisconnect(peerId) {
@@ -426,11 +456,16 @@ function playerMenu(p, anchor) {
   $$('.popover').forEach(x => x.remove());
   const r = anchor.getBoundingClientRect(), app = $('#app').getBoundingClientRect();
   const sc = app.width / 1600;
-  const pop = el(`<div class="popover card"><button class="btn corallo">Rimuovi ${esc(p.name)}</button><button class="btn panna">Annulla</button></div>`);
+  const pin = haPin(p.id);
+  const pop = el(`<div class="popover card"><button class="btn corallo" data-a="via">Rimuovi ${esc(p.name)}</button>${pin ? '<button class="btn panna" data-a="pin">🔑 Azzera PIN</button>' : ''}<button class="btn panna" data-a="x">Annulla</button></div>`);
   pop.style.left = (r.left - app.left) / sc - 20 + 'px';
-  pop.style.top = (r.top - app.top) / sc - 70 + 'px';
-  pop.children[0].onclick = () => { removePlayer(p.id); pop.remove(); };
-  pop.children[1].onclick = () => pop.remove();
+  pop.style.top = (r.top - app.top) / sc - (pin ? 120 : 70) + 'px';
+  pop.onclick = e => {
+    const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'via') removePlayer(p.id);
+    if (a === 'pin') { azzeraPin(p.id); toast(`🔑 PIN di ${esc(p.name)} azzerato: ne sceglierà uno nuovo`); if (p.peer) net.send(p.peer, { t: 'pin-chiedi', azzerato: true }); }
+    pop.remove();
+  };
   $('#app').appendChild(pop);
 }
 
@@ -1432,4 +1467,5 @@ window.caciara.regalaMonete = (pid, n) => {
   mandaPortafoglio(p); toast(`🪙 ${n > 0 ? '+' : ''}${n} a ${p.name}`);
   return g.monete;
 };
+window.caciara.azzeraPin = pid => { azzeraPin(pid); return true; };
 window.caciara.monete = () => playersList().map(p => ({ id: p.id, nome: p.name, monete: portafoglio(p.id).monete }));

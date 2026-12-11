@@ -219,3 +219,29 @@ export function portafoglio(pid) {
   const g = A.giocatori[pid] || { monete: 0, possiede: [], indossa: {} };
   return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: NEGOZIO };
 }
+
+// ---------- 🔑 PIN personale (dicembre 2026) ----------
+// Il PIN (4 cifre) fa ritrovare monete, look e storico su un telefono nuovo: il telefono sceglie la sua faccia
+// dalla lista e mette il PIN, la TV controlla e gli ridà il suo pid. Nell'albo c'è solo l'hash (PBKDF2, sale = pid),
+// mai il PIN in chiaro (albo.json è nel repo).
+async function hashPin(pid, pin) {
+  const t = new TextEncoder();
+  try {
+    const k = await crypto.subtle.importKey('raw', t.encode(String(pin)), 'PBKDF2', false, ['deriveBits']);
+    const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: t.encode('caciara:' + pid), iterations: 60000 }, k, 256);
+    return 'p1:' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) {   // senza WebCrypto (pagina non sicura): hash semplice
+    let h = 2166136261; for (const c of `caciara:${pid}:${pin}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return 'p0:' + (h >>> 0).toString(16);
+  }
+}
+export const haPin = pid => !!A.giocatori[pid]?.pin;
+export async function impostaPin(p, pin) { const g = scheda(p); g.pin = await hashPin(p.id, pin); salvaAlbo(); }
+export async function controllaPin(pid, pin) { const g = A.giocatori[pid]; return !!g?.pin && g.pin === await hashPin(pid, pin); }
+export function azzeraPin(pid) { const g = A.giocatori[pid]; if (g?.pin) { delete g.pin; salvaAlbo(); } }
+// chi si può "riprendere" da un telefono nuovo: profili con PIN, tranne quelli già in gioco
+export function profiliConPin(esclusi = new Set()) {
+  return Object.entries(A.giocatori).filter(([pid, g]) => g.pin && !esclusi.has(pid))
+    .sort((a, b) => (b[1].partite || 0) - (a[1].partite || 0)).slice(0, 40)
+    .map(([pid, g]) => ({ pid, nome: g.nome, avatar: g.avatar, monete: g.monete || 0 }));
+}
