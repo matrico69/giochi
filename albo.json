@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797032186633,
+ "aggiornato": 1797032190925,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -54,12 +54,13 @@
     "n-plasma",
     "n-cosmo",
     "m-carica",
-    "m-meteora"
+    "m-meteora",
+    "m-ologramma"
    ],
    "indossa": {
     "cornice": "f-olimpo",
     "nome": "n-diamante",
-    "mossa": "m-meteora",
+    "mossa": "m-ologramma",
     "podio": "p-supernova",
     "tema": "h-reale",
     "titolo": "t-goat"
