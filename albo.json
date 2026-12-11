@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797031434345,
+ "aggiornato": 1797031440909,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -31,14 +31,15 @@
     "p-creatore",
     "m-disco",
     "h-reale",
-    "h-stelleoro"
+    "h-stelleoro",
+    "h-olografico"
    ],
    "indossa": {
     "cornice": "f-olimpo",
     "nome": "n-oroliquido",
     "mossa": "m-trono",
     "podio": "p-creatore",
-    "tema": "h-stelleoro"
+    "tema": "h-olografico"
    },
    "serie": 0,
    "serieMax": 1,
