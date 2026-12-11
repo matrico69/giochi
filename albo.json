@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797012609164,
+ "aggiornato": 1797014801558,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -100,7 +100,8 @@
     "cornice": "f-oro"
    },
    "serie": 0,
-   "serieMax": 1
+   "serieMax": 1,
+   "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6"
   },
   "P8w9njxts": {
    "nome": "juj",
