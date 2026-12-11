@@ -61,7 +61,7 @@ body.im-on #timer { display: none !important; }
 .im-chi { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; }
 .im-bar .n { font-family: var(--font-title); font-size: 50px; min-width: 60px; text-align: right; }
 .im-bar.top { background: color-mix(in srgb, var(--giallo) 28%, transparent); box-shadow: 0 0 0 3px var(--giallo); }
-.im-big { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(20,10,40,.88); backdrop-filter: blur(6px); animation: fade-in .4s both; }
+.im-big { position: absolute; inset: 0 0 -130px; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; isolation: isolate; }
 .im-big h2 { font-family: var(--font-title); font-size: 110px; margin: 0; text-align: center; }
 .im-big p { font-size: 34px; margin: 0; opacity: .85; }
 .im-era { animation: fade-in .5s both; }
@@ -113,3 +113,5 @@ body.im-on #timer { display: none !important; }
 .imp-big { font-size: 84px; line-height: 1.1; animation: pop-in .5s cubic-bezier(.2,1.4,.4,1) both; }
 .imp-msg.ultima h1 { color: #C9405A; }
 .imp-cat { background: #fff; padding: 8px 16px; border-radius: 16px; }
+
+.im-big::before { content: ''; position: absolute; inset: -2000px; z-index: -1; background: rgba(20,10,40,.93); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); animation: fade-in .4s both; }

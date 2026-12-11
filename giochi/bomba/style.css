@@ -179,14 +179,16 @@
 .bop-lgrid i { display: grid; place-items: center; font-style: normal; font-size: .8em; color: #C9342F; border: 1.5px solid transparent; }
 .bop-lgrid i.mt { border-top-color: #3A2A14; } .bop-lgrid i.mr { border-right-color: #3A2A14; } .bop-lgrid i.mb { border-bottom-color: #3A2A14; } .bop-lgrid i.ml { border-left-color: #3A2A14; }
 .bop-tab th { font-size: .75em; text-align: left; padding: 4px 6px; opacity: .7; }
-.bop-seq td { font-size: .85em !important; letter-spacing: 0 !important; text-align: left !important; padding: 5px 6px !important; white-space: nowrap; }
+.bop-seq { table-layout: fixed; }
+.bop-seq th, .bop-seq td { font-size: clamp(9.5px, 3vw, 13.5px) !important; letter-spacing: 0 !important; text-align: left !important; padding: 5px 2px !important; overflow-wrap: anywhere; line-height: 1.15; }
+.bop-seq th { font-size: clamp(9px, 2.6vw, 11.5px) !important; }
 .bop-seq i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--c); margin-right: 4px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); }
 .bop-liste { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
 .bop-liste div { background: #fff8e8; border-radius: 8px; padding: 5px 8px; font-size: .85em; line-height: 1.3; }
 .bop-liste b { margin-right: 6px; }
 .bop-man-sch { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
 .bop-man-sch div { background: #fff8e8; border-radius: 10px; padding: 6px; text-align: center; }
-.bop-man-sch span { display: block; font-size: 1em; line-height: 1.25; white-space: nowrap; }
+.bop-man-sch span { display: block; font-size: clamp(10px, 3.4vw, 15px); line-height: 1.25; white-space: nowrap; }
 .bop-man-sch em { display: block; font-style: normal; letter-spacing: .05em; }
 .bop-man-sch b { font-size: .9em; }
 .bop-pw { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
@@ -197,3 +199,12 @@
 .bo-moduli.vis .bm-frecce, .bo-moduli.vis .bm-tast, .bo-moduli.vis .bm-conf, .bo-moduli.vis .bm-mrow, .bo-moduli.vis .bm-pw button, .bo-moduli.vis .bm-nota { display: none !important; }
 .bo-moduli.vis .bm-schermo, .bo-moduli.vis .bm-scritto { font-size: 2.2em; }
 .bo-moduli.vis .bm-pw b { font-size: 2.2em; }
+
+/* manuale: niente deve uscire dallo schermo del telefono (segnalazione di Marco) */
+.bop-man section { overflow-x: auto; overflow-wrap: anywhere; }
+.bop-tab td { overflow-wrap: anywhere; }
+.bop-col span { font-size: clamp(1.1em, 6vw, 1.6em); }
+.bop-tab td:last-child { white-space: nowrap; }
+.bop-tab.bop-par td:last-child, .bop-tab.bop-seq td:last-child { letter-spacing: 0; white-space: normal; text-align: left; font-size: .95em; }
+.bop-tab.bop-int td:last-child { letter-spacing: .12em; }
+.bop-par td:first-child { white-space: nowrap; overflow-wrap: normal; padding-right: 6px; }

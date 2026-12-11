@@ -33,6 +33,7 @@ export default {
   collegamento: true,
   minGiocatori: 2,
   timerProprio: true,
+  senzaPunti: true,   // cooperativo: niente numeri nella barra e niente podio
 
   // ----------------------------------------------------------
   //  TV

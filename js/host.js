@@ -400,6 +400,7 @@ function titleScreen() {
 
 async function lobby() {
   stopGame();
+  $('#app').classList.remove('senza-punti');
   chiudiVetrina(true);
   musica.suona('lobby');
   show('lobby');
@@ -1249,6 +1250,8 @@ async function startGame(id) {
   stage.innerHTML = '';
   $('#scorebar').innerHTML = '';
   S.current = { meta, handlers: {}, controls: [], info: '', question: null };
+  // giochi senza punteggio (cooperativi): niente numeri nella barra e niente podio "Vince X"
+  $('#app').classList.toggle('senza-punti', !!meta.senzaPunti);
   S.medaglie = new Map();
   // punteggio della singola partita: si riparte da zero
   for (const p of S.players.values()) { p.score = 0; sendYou(p); }
@@ -1331,7 +1334,7 @@ function makeCtx(meta) {
         const cl = playersList().map(p => ({ p, punti: p.score })).sort((a, b) => b.punti - a.punti);
         if (cl.length) monete = registraPartita(meta, cl, S.medaglie || new Map());
       } catch (e) { console.error('albo', e); }
-      if (podio) await podium({ monete });
+      if (podio && !meta.senzaPunti) await podium({ monete });
       for (const p of playersList()) mandaPortafoglio(p);
       if (S.torneo && alive()) await torneoDopoPartita(meta);
       lobby();

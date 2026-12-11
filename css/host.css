@@ -159,9 +159,9 @@
 .intro p { font-size: 24px; color: var(--ink-soft); margin: 0; line-height: 1.4; }
 
 /* ---------- overlay / modali ---------- */
-.overlay { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; animation: fade-in .25s ease both; }
+.overlay { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; }
 /* il velo esce dalla tela 16:9 e copre tutto lo schermo anche se la finestra è più larga/alta */
-.overlay::before { content: ''; position: absolute; inset: -2000px; z-index: -1; background: rgba(18, 12, 40, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none; }
+.overlay::before { content: ''; position: absolute; inset: -2000px; z-index: -1; background: rgba(18, 12, 40, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; animation: fade-in .25s ease both; }
 .modal { padding: 34px 40px; width: 640px; max-height: 820px; overflow: auto; animation: pop-in .45s cubic-bezier(.2,1.4,.4,1) both; }
 .modal h2 { font-size: 40px; text-align: center; margin-bottom: 6px; }
 .modal .sub { text-align: center; color: var(--ink-soft); margin: 0 0 22px; font-size: 18px; }
@@ -214,10 +214,12 @@
 /* ---------- intermezzi ---------- */
 .inter { position: absolute; inset: 0; z-index: 45; overflow: visible; pointer-events: none; }
 .inter::before { content: ''; position: absolute; inset: -2000px; background: var(--bg-inter, transparent); }
-.inter-via::before { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.inter::before { backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); animation: fade-in .3s both; }
+/* ATTENZIONE: MAI animare l'opacità del CONTENITORE di un velo (.inter, .overlay, ecc.): con un antenato a opacità animata
+   Chrome spegne backdrop-filter e dietro si legge tutto. La dissolvenza va sul ::before (il velo) e sui figli. */   /* tutti i veli degli intermezzi: scuri e sfocati (Marco: in trasparenza non si capiva) */
 .inter.out { opacity: 0; transition: opacity .35s; }
 /* 3-2-1 via */
-.inter-via { --bg-inter: radial-gradient(circle 900px at 50% calc(50% - 40px), rgba(34,16,76,.96), rgba(6,3,18,.985)); animation: fade-in .3s both; }
+.inter-via { --bg-inter: radial-gradient(circle 900px at 50% calc(50% - 40px), rgba(34,16,76,.96), rgba(6,3,18,.985)); }
 .iv-num, .iv-go { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--font-title); font-weight: 700; opacity: 0; }
 .iv-num { font-size: 300px; line-height: 1; color: #fff; text-shadow: 0 10px 0 #5B1F45, 0 30px 60px rgba(0,0,0,.5); animation: iv-pop .75s cubic-bezier(.2,1.4,.4,1) both; }
 .iv-go { top: 270px; font-size: 220px; line-height: 1; background: linear-gradient(180deg,#FFE38A,#FFB347 55%,#FF7A6B); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -227,18 +229,18 @@
 .iv-crew { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; gap: 10px; }
 .iv-crew > div { animation: slide-up .5s cubic-bezier(.2,1,.3,1) both; }
 /* round: fascia che passa + mostrini che corrono */
-.inter-round { --bg-inter: rgba(10,6,30,.55); animation: fade-in .25s both; }
-.ir-band { position: absolute; left: -1500px; right: -1500px; top: 300px; height: 220px; transform: skewY(-4deg);
+.inter-round { --bg-inter: radial-gradient(circle 1000px at 50% 45%, rgba(34,16,76,.93), rgba(6,3,18,.97)); }
+.ir-band { position: absolute; left: -2000px; right: -2000px; top: 300px; height: 220px;
   background: linear-gradient(90deg, #FF7A6B, #FFB347 30%, #B98BFF 70%, #63B8FF); box-shadow: 0 30px 80px rgba(0,0,0,.45);
   display: flex; flex-direction: column; align-items: center; justify-content: center; animation: ir-band var(--dur) cubic-bezier(.7,0,.3,1) both; }
-.ir-title { font-family: var(--font-title); font-weight: 700; font-size: 110px; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.18); transform: skewY(4deg); white-space: nowrap; }
-.ir-sub { font-size: 30px; font-weight: 800; color: rgba(255,255,255,.9); transform: skewY(4deg); }
-@keyframes ir-band { 0% { transform: translateX(-110%) skewY(-4deg); } 22%, 78% { transform: translateX(0) skewY(-4deg); } 100% { transform: translateX(110%) skewY(-4deg); } }
+.ir-title { font-family: var(--font-title); font-weight: 700; font-size: 100px; line-height: 1.1; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.18); white-space: nowrap; max-width: 1500px; overflow: hidden; text-overflow: ellipsis; }
+.ir-sub { font-size: 30px; font-weight: 800; color: rgba(255,255,255,.92); max-width: 1450px; text-align: center; }
+@keyframes ir-band { 0% { transform: translateX(-110%); } 22%, 78% { transform: translateX(0); } 100% { transform: translateX(110%); } }
 .ir-run { position: absolute; left: 0; right: 0; bottom: 60px; height: 260px; }
 .ir-run > div { position: absolute; left: -900px; animation: ir-run var(--dur) linear both; }
 @keyframes ir-run { from { transform: translateX(0); } to { transform: translateX(3400px); } }
 /* classifica: rullo di tamburi */
-.inter-cl { --bg-inter: radial-gradient(circle at 50% 40%, rgba(60,30,120,.75), rgba(8,4,24,.92)); animation: fade-in .3s both; }
+.inter-cl { --bg-inter: radial-gradient(circle 1000px at 50% 40%, rgba(60,30,120,.93), rgba(8,4,24,.97)); }
 .ic-title { position: absolute; left: 0; right: 0; top: 240px; text-align: center; font-family: var(--font-title); font-weight: 700; font-size: 96px; color: #FFE7C2; animation: shake .25s linear infinite; }
 .ic-crew { position: absolute; left: 0; right: 0; top: 460px; display: flex; justify-content: center; gap: 14px; }
 .ic-crew > div { animation: pop-in .5s cubic-bezier(.2,1.4,.4,1) both; }
@@ -539,3 +541,7 @@
 .fo-p { margin: 0 calc(var(--s, 300px) * -.27); }
 .fo-p .avatar { margin-bottom: calc(var(--s, 300px) * -.04); }
 .fo-fila.dietro { margin-bottom: -150px; transform: scale(.8); }
+
+/* giochi senza punteggio (meta.senzaPunti: Bomba, Fuga, Caso Chiuso): restano le facce (per le emote), spariscono i numeri */
+#app.senza-punti .sb .s { display: none; }
+#app.senza-punti .sb .col { justify-content: center; }
