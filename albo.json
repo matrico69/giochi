@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797031458522,
+ "aggiornato": 1797031475305,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -37,11 +37,12 @@
     "f-matrix",
     "f-ologramma",
     "f-fenice",
-    "f-corona"
+    "f-corona",
+    "n-diamante"
    ],
    "indossa": {
     "cornice": "f-corona",
-    "nome": "n-oroliquido",
+    "nome": "n-diamante",
     "mossa": "m-trono",
     "podio": "p-creatore",
     "tema": "h-reale"
