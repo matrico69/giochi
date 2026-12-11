@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797008307260,
+ "aggiornato": 1797008486477,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -134,8 +134,8 @@
   "P3914flp7": {
    "nome": "MARCO",
    "avatar": {
-    "pg": "luca",
-    "skin": "vampirobollito"
+    "pg": "marco",
+    "skin": "maranza"
    },
    "partite": 0,
    "vittorie": 0,
@@ -143,16 +143,18 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 390,
+   "monete": 300,
    "possiede": [
     "t-cervello",
     "f-ghiaccio",
     "f-oro",
     "f-fuoco",
-    "f-arcobaleno"
+    "f-arcobaleno",
+    "t-maranza"
    ],
    "indossa": {
-    "cornice": "f-arcobaleno"
+    "cornice": "f-arcobaleno",
+    "titolo": "t-maranza"
    },
    "serie": 0,
    "serieMax": 0
@@ -419,14 +421,14 @@
   {
    "id": "2026-12-11-pjic",
    "inizio": 1797007653143,
-   "ultima": 1797008302259,
+   "ultima": 1797008347964,
    "partite": [],
    "emote": {
-    "P3914flp7": 63
+    "P3914flp7": 64
    },
    "emotePreferite": {
     "P3914flp7": {
-     "speciale": 17,
+     "speciale": 18,
      "ride": 2,
      "esulta": 3,
      "balla": 10,
