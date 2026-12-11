@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797028561056,
+ "aggiornato": 1797028568553,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -18,7 +18,7 @@
     "Re dei minigiochi": 1,
     "Panico totale": 1
    },
-   "monete": 150,
+   "monete": 0,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -28,12 +28,13 @@
     "f-olimpo",
     "n-oroliquido",
     "m-teletrasporto",
-    "p-creatore"
+    "p-creatore",
+    "m-disco"
    ],
    "indossa": {
     "cornice": "f-olimpo",
     "nome": "n-oroliquido",
-    "mossa": "m-trono",
+    "mossa": "m-disco",
     "podio": "p-creatore"
    },
    "serie": 0,
