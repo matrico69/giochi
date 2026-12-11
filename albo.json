@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797026804999,
+ "aggiornato": 1797026908443,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -18,7 +18,7 @@
     "Re dei minigiochi": 1,
     "Panico totale": 1
    },
-   "monete": 40,
+   "monete": 50,
    "possiede": [
     "f-oro",
     "f-creatore",
