@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797008242160,
+ "aggiornato": 1797008253964,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -135,7 +135,7 @@
    "nome": "MARCO",
    "avatar": {
     "pg": "marco",
-    "skin": "marinabeach"
+    "skin": "pilota"
    },
    "partite": 0,
    "vittorie": 0,
@@ -419,14 +419,14 @@
   {
    "id": "2026-12-11-pjic",
    "inizio": 1797007653143,
-   "ultima": 1797008237159,
+   "ultima": 1797008248963,
    "partite": [],
    "emote": {
-    "P3914flp7": 59
+    "P3914flp7": 60
    },
    "emotePreferite": {
     "P3914flp7": {
-     "speciale": 13,
+     "speciale": 14,
      "ride": 2,
      "esulta": 3,
      "balla": 10,
