@@ -11,7 +11,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, compra, portafoglio, scheda, salvaAlbo } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped } from './serata.js';
 
 const MAX_GIOCATORI = 12;
@@ -408,8 +408,8 @@ function renderPlayers(newId) {
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const lk = look(p.id);
-    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${lk.cornice ? 'cornice-' + lk.cornice : ''}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${lk.cappello ? `<i class="cap">${lk.cappello}</i>` : ''}
+    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
+      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
       <div class="nm">${esc(p.name)}</div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
@@ -875,9 +875,8 @@ function renderScorebar(marks = {}) {
     }
     e.querySelector('.n').textContent = p.name;
     const lk = look(p.id);
-    e.className = e.className.replace(/\bcornice-\S+/g, '').trim() + (lk.cornice ? ' cornice-' + lk.cornice : '');
-    const av = e.querySelector('.av'); let cap = av.querySelector('.cap');
-    if (lk.cappello) { if (!cap) { cap = document.createElement('i'); cap.className = 'cap'; av.appendChild(cap); } cap.textContent = lk.cappello; } else cap?.remove();
+    const cl = classiLook(lk);
+    e.className = (e.className.replace(/\b(cornice|nome|mossa)-\S+/g, '').trim() + ' ' + cl).trim();
     countTo(e.querySelector('.s'), p.score);
     e.classList.toggle('off', !p.connected);
     if (marks[p.id] !== undefined) e.classList.toggle('done', !!marks[p.id]);
@@ -1089,7 +1088,7 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
-  const step = (p, cls, n) => p ? `<div class="step ${cls}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${look(p.id).cappello ? `<i class="cap">${look(p.id).cappello}</i>` : ''}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 🪙</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 🪙</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';

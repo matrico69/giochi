@@ -30,6 +30,7 @@ export async function caricaAlbo() {
   const ok = x => x && typeof x === 'object' && x.giocatori;
   A = [loc, rem].filter(ok).sort((a, b) => (b.aggiornato || 0) - (a.aggiornato || 0))[0] || vuoto();
   A.giocatori ||= {}; A.serate ||= []; A.record ||= {};
+  rimborsaCappelli();
   return A;
 }
 export const albo = () => A;
@@ -137,28 +138,55 @@ export function classificaSempre() {
 }
 
 // ---------- negozio (solo cose estetiche) ----------
+// Negozio (dicembre 2026): niente più cappelli (Marco li ha tolti, chi li aveva riceve indietro le monete).
+// tipo: cornice (anello attorno al busto) · nome (colore del nome) · mossa (come si muove il busto in lobby) · titolo (scritta sotto il nome)
+// css = classe in theme.css (cornice-<css>, nome-<css>, mossa-<css>)
+const C = (id, e, nome, prezzo, css) => ({ id: 'f-' + id, tipo: 'cornice', e, nome, prezzo, css: css || id });
+const N = (id, e, nome, prezzo) => ({ id: 'n-' + id, tipo: 'nome', e, nome, prezzo, css: id });
+const M = (id, e, nome, prezzo) => ({ id: 'm-' + id, tipo: 'mossa', e, nome, prezzo, css: id });
+const T = (id, e, nome, prezzo) => ({ id: 't-' + id, tipo: 'titolo', e, nome, prezzo });
 export const NEGOZIO = [
-  { id: 'c-cappello', tipo: 'cappello', e: '🎩', nome: 'Cilindro', prezzo: 40 },
-  { id: 'c-cappellino', tipo: 'cappello', e: '🧢', nome: 'Cappellino', prezzo: 30 },
-  { id: 'c-laurea', tipo: 'cappello', e: '🎓', nome: 'Tocco del Cervellone', prezzo: 80 },
-  { id: 'c-elmetto', tipo: 'cappello', e: '🪖', nome: 'Elmetto', prezzo: 45 },
-  { id: 'c-cantiere', tipo: 'cappello', e: '⛑️', nome: 'Casco da cantiere', prezzo: 35 },
-  { id: 'c-fiocco', tipo: 'cappello', e: '🎀', nome: 'Fiocco', prezzo: 40 },
-  { id: 'c-albero', tipo: 'cappello', e: '🎄', nome: 'Alberello in testa', prezzo: 60 },
-  { id: 'c-pizza', tipo: 'cappello', e: '🍕', nome: 'Pizza in testa', prezzo: 90 },
-  { id: 'c-papera', tipo: 'cappello', e: '🦆', nome: 'Papera in testa', prezzo: 120 },
-  { id: 'c-razzo', tipo: 'cappello', e: '🚀', nome: 'Razzo in testa', prezzo: 160 },
-  { id: 'f-oro', tipo: 'cornice', e: '🟨', nome: 'Cornice d\'oro', prezzo: 100, css: 'oro' },
-  { id: 'f-fuoco', tipo: 'cornice', e: '🔥', nome: 'Cornice di fuoco', prezzo: 140, css: 'fuoco' },
-  { id: 'f-arcobaleno', tipo: 'cornice', e: '🌈', nome: 'Cornice arcobaleno', prezzo: 180, css: 'arcobaleno' },
-  { id: 'f-ghiaccio', tipo: 'cornice', e: '🧊', nome: 'Cornice di ghiaccio', prezzo: 120, css: 'ghiaccio' },
-  { id: 't-caos', tipo: 'titolo', e: '🌪️', nome: 'Re del Caos', prezzo: 70 },
-  { id: 't-cervello', tipo: 'titolo', e: '🧠', nome: 'Il Cervellone', prezzo: 70 },
-  { id: 't-sfiga', tipo: 'titolo', e: '🐈‍⬛', nome: 'Gatto Nero', prezzo: 50 },
-  { id: 't-leggenda', tipo: 'titolo', e: '🐐', nome: 'La Leggenda', prezzo: 250 },
-  { id: 't-maranza', tipo: 'titolo', e: '🛵', nome: 'Maranza Ufficiale', prezzo: 90 },
-  { id: 't-boomer', tipo: 'titolo', e: '👴', nome: 'Boomer', prezzo: 40 },
+  C('bronzo', '🥉', 'Bronzo', 40), C('argento', '🥈', 'Argento', 70), C('oro', '🥇', 'Oro', 100),
+  C('foresta', '🌲', 'Foresta', 60), C('oceano', '🌊', 'Oceano', 60), C('menta', '🍃', 'Menta', 50),
+  C('ghiaccio', '🧊', 'Ghiaccio', 120), C('fuoco', '🔥', 'Fuoco', 140), C('lava', '🌋', 'Lava', 160),
+  C('caramella', '🍬', 'Caramella', 110), C('zebra', '🦓', 'Zebra', 90), C('retro', '👾', 'Retrò 8-bit', 130),
+  C('neonrosa', '💗', 'Neon rosa', 150), C('tossico', '☢️', 'Tossico', 150), C('cuori', '💘', 'Batticuore', 170),
+  C('arcobaleno', '🌈', 'Arcobaleno', 180), C('galassia', '🌌', 'Galassia', 220), C('glitch', '📺', 'Glitch', 240),
+  C('diamante', '💎', 'Diamante', 300),
+  N('oro', '✨', 'Nome d\'oro', 80), N('argento', '🪩', 'Nome d\'argento', 60), N('fuoco', '🔥', 'Nome di fuoco', 100),
+  N('ghiaccio', '❄️', 'Nome di ghiaccio', 90), N('tramonto', '🌅', 'Tramonto', 90), N('menta', '🌿', 'Menta', 60),
+  N('neon', '💗', 'Neon', 120), N('tossico', '🧪', 'Tossico', 120), N('galassia', '🌌', 'Galassia', 150),
+  N('arcobaleno', '🌈', 'Arcobaleno che scorre', 200),
+  M('galleggia', '🎈', 'Galleggia', 60), M('dondola', '🎵', 'Dondola', 60), M('saltella', '🐰', 'Saltella', 80),
+  M('batticuore', '💓', 'Batticuore', 80), M('giravolta', '🌀', 'Giravolta', 120), M('trema', '🥶', 'Tremarella', 90),
+  M('ubriaco', '🥴', 'Ubriaco', 100), M('disco', '🕺', 'Disco', 140),
+  T('caos', '🌪️', 'Re del Caos', 70), T('cervello', '🧠', 'Il Cervellone', 70), T('sfiga', '🐈‍⬛', 'Gatto Nero', 50),
+  T('leggenda', '🐐', 'La Leggenda', 250), T('maranza', '🛵', 'Maranza Ufficiale', 90), T('boomer', '👴', 'Boomer', 40),
+  T('campione', '🏆', 'Campione in carica', 150), T('rosicone', '😤', 'Rosicone', 40), T('furbetto', '🦊', 'Il Furbetto', 60),
+  T('lento', '🐢', 'Sempre in ritardo', 30), T('pantofolaio', '🛋️', 'Pantofolaio', 40), T('drama', '🎭', 'Drama Queen', 60),
+  T('chef', '👨‍🍳', 'Chef stellato', 60), T('nerd', '🤓', 'Nerd di classe', 50), T('dj', '🎧', 'DJ della serata', 70),
+  T('bomber', '⚽', 'Bomber', 60), T('influencer', '📸', 'Influencer', 80), T('mistero', '🕵️', 'Uomo del mistero', 70),
+  T('pagliaccio', '🤡', 'Pagliaccio di corte', 40), T('principe', '👑', 'Sua Maestà', 200), T('fantasma', '👻', 'Il Fantasma', 50),
+  T('dormiglione', '😴', 'Dormiglione', 30), T('fortunato', '🍀', 'Baciato dalla fortuna', 90), T('stratega', '♟️', 'Lo Stratega', 80),
+  T('karaoke', '🎤', 'Re del karaoke', 70), T('bugiardo', '🤥', 'Bugiardo seriale', 60), T('detective', '🔎', 'Detective', 60),
+  T('pizza', '🍕', 'Pizza Lover', 40), T('vichingo', '🪓', 'Vichingo', 80), T('alieno', '👽', 'Venuto da Marte', 90),
+  T('saggio', '🧙', 'Il Saggio', 120), T('gattaro', '🐱', 'Gattaro/a', 40), T('palestrato', '💪', 'Palestrato', 60),
+  T('nonno', '🧓', 'Nonno saggio', 50), T('caciarone', '📣', 'Caciarone', 100), T('immortale', '🦄', 'Immortale', 300),
 ];
+// cappelli di prima: rimborsati una volta (prezzi di allora)
+const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };
+function rimborsaCappelli() {
+  let cambiato = false;
+  for (const g of Object.values(A.giocatori)) {
+    const vecchi = (g.possiede || []).filter(id => id in CAPPELLI_VECCHI);
+    if (!vecchi.length && !g.indossa?.cappello) continue;
+    g.monete = (g.monete || 0) + vecchi.reduce((t, id) => t + CAPPELLI_VECCHI[id], 0);
+    g.possiede = g.possiede.filter(id => !(id in CAPPELLI_VECCHI));
+    if (g.indossa) delete g.indossa.cappello;
+    cambiato = true;
+  }
+  if (cambiato) salvaAlbo();
+}
 export const oggetto = id => NEGOZIO.find(o => o.id === id);
 
 export function compra(p, id) {
@@ -177,15 +205,16 @@ export function indossa(p, id) {
   salvaAlbo();
   return { ok: true, msg: g.indossa[o.tipo] ? `${o.e} indossato` : `${o.e} tolto` };
 }
-// look da mostrare sulla TV: { cappello: '🎩', cornice: 'oro', titolo: '🌪️ Re del Caos' }
+// look da mostrare sulla TV: { cornice: 'oro', nome: 'fuoco', mossa: 'dondola', titolo: '🌪️ Re del Caos' }
 export function look(pid) {
   const g = A.giocatori[pid]; if (!g) return {};
   const i = g.indossa || {}, l = {};
-  if (i.cappello) l.cappello = oggetto(i.cappello)?.e;
-  if (i.cornice) l.cornice = oggetto(i.cornice)?.css;
+  for (const t of ['cornice', 'nome', 'mossa']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
   if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = `${o.e} ${o.nome}`; }
   return l;
 }
+// classi da mettere sulla riga del giocatore (lobby .pl, barra .sb)
+export const classiLook = l => ['cornice', 'nome', 'mossa'].filter(t => l[t]).map(t => `${t}-${l[t]}`).join(' ');
 export function portafoglio(pid) {
   const g = A.giocatori[pid] || { monete: 0, possiede: [], indossa: {} };
   return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: NEGOZIO };

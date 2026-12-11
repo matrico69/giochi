@@ -82,7 +82,7 @@ export async function mostraAlbo() {
   const reDi = s => { const v = {}; for (const p of s.partite) { const w = p.classifica.find(r => r.pos === 1 && r.punti > 0); if (w && p.classifica.length > 1) v[w.pid] = (v[w.pid] || 0) + 1; } const [pid, n] = Object.entries(v).sort((a, b) => b[1] - a[1])[0] || []; return pid ? { g: A.giocatori[pid], n } : null; };
   const riga = (g, i) => {
     const l = look(g.pid);
-    return `<div class="al-r ${i < 3 ? 'top' : ''}" style="animation-delay:${.1 + i * .07}s"><span class="al-pos">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="al-av">${busto(g.avatar, 52)}${l.cappello ? `<i class="cap">${l.cappello}</i>` : ''}</span>
+    return `<div class="al-r ${i < 3 ? 'top' : ''}" style="animation-delay:${.1 + i * .07}s"><span class="al-pos">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="al-av">${busto(g.avatar, 52)}</span>
       <span class="al-n"><b>${esc(g.nome)}</b>${l.titolo ? `<small>${esc(l.titolo)}</small>` : ''}</span>
       <span class="al-s" title="vittorie">🏆 ${g.vittorie}</span><span class="al-s" title="podi">🥉 ${g.podi}</span><span class="al-s" title="medaglie">🏅 ${g.nMedaglie}</span><span class="al-s dim" title="partite">🎮 ${g.partite}</span></div>`;
   };

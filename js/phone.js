@@ -197,7 +197,12 @@ function onMessage(m) {
 //  🪙 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
 // ------------------------------------------------------------
 let borsa = null;
-const TIPI = { cappello: '🎩 Cappelli', cornice: '🖼️ Cornici', titolo: '🏷️ Titoli' };
+const TIPI = { cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', titolo: '🏷️ Titoli sotto il nome' };
+// anteprima dell'oggetto (stesse classi della TV, da theme.css)
+const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
+  : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><b>${esc(me?.name || 'Nome')}</b></span>`
+  : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
+  : `<span class="e">${o.e}</span>`;
 function disegnaBorsa() {
   const n = borsa?.monete ?? 0;
   document.querySelectorAll('.borsa-n').forEach(x => x.textContent = `${n} 🪙`);
@@ -210,10 +215,10 @@ function disegnaNegozio() {
   const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [] };
   const box = $('#negozio .ng-box');
   box.innerHTML = `<div class="ng-top"><h2>🛍️ Negozio</h2><span class="ng-mon">${b.monete} 🪙</span><button class="btn round panna" id="ng-x">✕</button></div>
-    <p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV!</p>
+    <p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
     ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).map(o => {
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
-      return `<button class="ng-o ${mio ? 'mio' : ''} ${su ? 'su' : ''} ${!mio && !puoi ? 'caro' : ''}" data-o="${o.id}"><span class="e">${o.e}</span><b>${esc(o.nome)}</b><small>${su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.prezzo + ' 🪙'}</small></button>`;
+      return `<button class="ng-o ${mio ? 'mio' : ''} ${su ? 'su' : ''} ${!mio && !puoi ? 'caro' : ''}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.prezzo + ' 🪙'}</small></button>`;
     }).join('')}</div>`).join('')}`;
   $('#ng-x').onclick = () => $('#negozio').classList.add('hidden');
   box.querySelectorAll('[data-o]').forEach(x => x.onclick = () => {
@@ -260,11 +265,9 @@ async function render(m) {
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
       <button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>
-      <button class="btn giallo borsa-btn" id="b-negozio">🛍️ Negozio <span class="borsa-n"></span></button>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
-    $('#b-negozio').onclick = () => { sfx.pop(); apriNegozio(); };
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
@@ -352,6 +355,7 @@ $('#em-sp').onclick = () => {
   mandaEmote('speciale');
 };
 $('#b-em').onclick = () => { sfx.pop(); disegnaSpeciale(); $('#em-tray').classList.toggle('hidden'); };
+$('#b-ng').onclick = () => { sfx.pop(); $('#em-tray').classList.add('hidden'); apriNegozio(); };
 $('#em-x').onclick = () => $('#em-tray').classList.add('hidden');
 $('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').classList.add('hidden'); };
 
