@@ -106,7 +106,8 @@ function connect() {
       trovata = true; clearTimeout(giveUp);
       $('#cdot').classList.remove('off');
       passi.querySelectorAll('.cps.prova').forEach(el => el.className = 'cps ok');
-      if (joined || postoLab) return profile ? hello() : editProfile(true);   // ricollegamento o laboratorio: dritto
+      // ricollegamento, laboratorio o telefono che ha già il suo PIN: dritto, niente "Chi sei?" né PIN
+      if (joined || postoLab || (profile && store.getItem('caciara-ha-pin') === pid)) return profile ? hello() : editProfile(true);
       room.send({ t: 'chi', pid });   // 🔑 la TV mi conosce? se no, magari sono uno che ha già giocato da un altro telefono
     },
     onClose() {
@@ -153,8 +154,12 @@ function onMessage(m) {
       chiSei(m.profili);
       break;
     case 'pin-esito': esitoPin(m); break;
-    case 'pin-chiedi': if (!postoLab) scegliPin(m.azzerato); break;
-    case 'pin-salvato': toast('🔑 PIN salvato! Su un altro telefono tocca la tua faccia e mettilo', 3200); sfx.join?.(); break;
+    case 'pin-chiedi':
+      if (postoLab) break;
+      if (m.azzerato) store.setItem('caciara-ha-pin', '');
+      else if (store.getItem('caciara-ha-pin') === pid) break;   // questo telefono il PIN l'ha già messo: non si richiede
+      scegliPin(m.azzerato); break;
+    case 'pin-salvato': store.setItem('caciara-ha-pin', pid); toast('🔑 PIN salvato! Su un altro telefono tocca la tua faccia e mettilo', 3200); sfx.join?.(); break;
     case 'emote-stato':
       emoteOn = !!m.on; aggiornaPillola();
       $('#em-off').classList.toggle('hidden', emoteOn);
@@ -582,7 +587,7 @@ function esitoPin(m) {
     return pinPad.reset(m.bloccato ? `Troppi tentativi: riprova tra ${m.bloccato} s` : `PIN sbagliato${m.resto ? ` (ancora ${m.resto} tentativi)` : ''}`, true);
   }
   // sono io! prendo il mio vecchio pid e il mio profilo
-  pid = m.pid; store.setItem('caciara-pid', pid);
+  pid = m.pid; store.setItem('caciara-pid', pid); store.setItem('caciara-ha-pin', pid);   // da qui in poi questo telefono non lo richiede
   profile = { name: m.name, avatar: m.avatar && (!m.avatar.pg || PG.personaggi?.[m.avatar.pg]) ? m.avatar : (profile?.avatar || randomAvatar()) };
   store.setItem('caciara-profilo', JSON.stringify(profile));
   pinPad = null; vibrate([30, 30, 30]); sfx.join();
