@@ -1,0 +1,87 @@
+{
+  "intro": "La funivia si è bloccata, il telefono non prende e sta arrivando la bufera. Siete in una baita sperduta sulle Alpi. Resistete 7 giorni finché arrivano i soccorsi: cibo, fuoco, salute e morale non devono MAI finire.",
+  "eventi": [
+    { "emoji": "🦌", "titolo": "Un cervo davanti alla baita", "testo": "Un cervo enorme vi fissa dalla neve. Sembra che sappia qualcosa.", "scelte": [
+      { "e": "🏹", "t": "Proviamo a cacciarlo", "rischio": { "p": 0.5, "ok": { "eff": { "cibo": 4, "morale": 1 }, "t": "Cena da re! Il cervo non l'ha presa bene, ma voi sì." }, "ko": { "eff": { "salute": -2, "morale": -1 }, "t": "Il cervo vi ha caricato. Avete perso solo la dignità… e un po' di salute." } } },
+      { "e": "📸", "t": "Gli facciamo una foto e lo lasciamo stare", "eff": { "morale": 2 }, "t2": "Foto stupenda. Il cervo ha posato come un modello." },
+      { "e": "🥕", "t": "Gli diamo una carota", "eff": { "cibo": -1, "morale": 1 }, "t2": "Il cervo ringrazia e se ne va. Forse tornerà con gli amici." }
+    ]},
+    { "emoji": "🪵", "titolo": "Legna bagnata", "testo": "La legna nella rimessa è fradicia. Il fuoco fa più fumo che caldo.", "scelte": [
+      { "e": "🪑", "t": "Bruciamo le sedie", "eff": { "calore": 3, "morale": -1 }, "t2": "Calduccio! Ora però si mangia in piedi." },
+      { "e": "🌲", "t": "Andiamo a cercare legna nel bosco", "rischio": { "p": 0.6, "ok": { "eff": { "calore": 3 }, "t": "Trovato un tronco secco perfetto!" }, "ko": { "eff": { "salute": -2, "calore": 1 }, "t": "Bufera improvvisa: un po' di legna, ma tanti brividi." } } },
+      { "e": "🫂", "t": "Ci stringiamo tutti sotto le coperte", "eff": { "calore": 1, "morale": 1 }, "t2": "Imbarazzante ma efficace." }
+    ]},
+    { "emoji": "🥫", "titolo": "La dispensa nascosta", "testo": "Dietro un armadio c'è una porticina. Dentro: scatolette senza etichetta.", "scelte": [
+      { "e": "🍽️", "t": "Le apriamo e mangiamo", "rischio": { "p": 0.65, "ok": { "eff": { "cibo": 3 }, "t": "Fagioli! Tanti fagioli. Troppi fagioli." }, "ko": { "eff": { "salute": -2, "cibo": 1 }, "t": "Erano scadute nel 1998. Mal di pancia generale." } } },
+      { "e": "🧊", "t": "Le teniamo per l'emergenza", "eff": { "cibo": 1, "morale": 1 }, "t2": "Sapere di averle ci fa sentire al sicuro." }
+    ]},
+    { "emoji": "📻", "titolo": "La vecchia radio", "testo": "In soffitta c'è una radio a manovella. Gracchia, ma forse funziona.", "scelte": [
+      { "e": "🆘", "t": "Proviamo a chiamare i soccorsi", "rischio": { "p": 0.5, "ok": { "eff": { "morale": 3 }, "t": "\"Vi abbiamo sentiti, resistete!\" Morale alle stelle." }, "ko": { "eff": { "morale": -1, "calore": -1 }, "t": "Solo fruscio. E avete passato la notte al freddo in soffitta." } } },
+      { "e": "🎶", "t": "Cerchiamo una stazione con musica", "eff": { "morale": 2 }, "t2": "Radio Montagna trasmette solo liscio. Si balla!" },
+      { "e": "🔩", "t": "La smontiamo per i pezzi", "eff": { "calore": 1, "morale": -1 }, "t2": "Il filo di rame tiene meglio chiusa la stufa." }
+    ]},
+    { "emoji": "🤕", "titolo": "Caviglia slogata", "testo": "Qualcuno è scivolato sul ghiaccio davanti alla porta. Ahia.", "scelte": [
+      { "e": "🧣", "t": "Fasciatura con la sciarpa e riposo", "eff": { "salute": 1, "cibo": -1 }, "t2": "Un giorno sul divano e passa tutto." },
+      { "e": "🌿", "t": "Impacco di erbe misteriose trovate fuori", "rischio": { "p": 0.5, "ok": { "eff": { "salute": 3 }, "t": "Erbe miracolose! Guarito come nuovo." }, "ko": { "eff": { "salute": -1, "morale": -1 }, "t": "Era ortica. Ora anche il prurito." } } },
+      { "e": "💪", "t": "Stringi i denti e lavora", "eff": { "salute": -2, "calore": 2 }, "t2": "Che eroe. Zoppica, ma la legna è tagliata." }
+    ]},
+    { "emoji": "🐻", "titolo": "Rumori fuori dalla porta", "testo": "Qualcosa di GROSSO sta grattando la porta. Sentite un grugnito.", "scelte": [
+      { "e": "🍯", "t": "Gli lasciamo del cibo fuori", "eff": { "cibo": -2, "morale": 1 }, "t2": "L'orso mangia e se ne va. Forse."},
+      { "e": "🥁", "t": "Facciamo un casino infernale", "rischio": { "p": 0.6, "ok": { "eff": { "morale": 2 }, "t": "L'orso scappa terrorizzato dalle pentole!" }, "ko": { "eff": { "salute": -2, "cibo": -1 }, "t": "L'orso si arrabbia e sfonda la finestra della dispensa." } } },
+      { "e": "🤫", "t": "Spegniamo tutto e stiamo zitti", "eff": { "calore": -2, "morale": -1 }, "t2": "Notte al buio e al freddo, ma nessun morso." }
+    ]},
+    { "emoji": "🎲", "titolo": "Noia mortale", "testo": "Terzo giorno di neve. Qualcuno ha iniziato a parlare con una sedia.", "scelte": [
+      { "e": "🃏", "t": "Torneo di carte con la posta in biscotti", "eff": { "morale": 2, "cibo": -1 }, "t2": "Litigi epici. Biscotti spariti. Morale su." },
+      { "e": "⛄", "t": "Gara di pupazzi di neve", "eff": { "morale": 2, "calore": -1 }, "t2": "Vince un pupazzo che somiglia troppo a qualcuno." },
+      { "e": "🧹", "t": "Pulizie generali della baita", "eff": { "salute": 1, "morale": -1 }, "t2": "Baita splendente. Nessuno è felice." }
+    ]},
+    { "emoji": "🐟", "titolo": "Il lago ghiacciato", "testo": "A dieci minuti c'è un lago ghiacciato. Sotto il ghiaccio si vedono pesci.", "scelte": [
+      { "e": "🎣", "t": "Buco nel ghiaccio e si pesca", "rischio": { "p": 0.6, "ok": { "eff": { "cibo": 3 }, "t": "Trote a volontà!" }, "ko": { "eff": { "salute": -2, "calore": -1 }, "t": "Il ghiaccio ha ceduto. Bagno gelato per qualcuno." } } },
+      { "e": "⛸️", "t": "Pattiniamo per tirarci su", "eff": { "morale": 2, "salute": -1 }, "t2": "Divertentissimo. Lividi ovunque." },
+      { "e": "🏠", "t": "Troppo pericoloso, restiamo dentro", "eff": { "calore": 1 }, "t2": "Prudenza. Noiosa, ma calda." }
+    ]},
+    { "emoji": "📦", "titolo": "Pacco dal cielo", "testo": "Un elicottero è passato e ha lanciato una cassa! È caduta lontano, nella neve alta.", "scelte": [
+      { "e": "🏃", "t": "Andiamo a prenderla tutti", "rischio": { "p": 0.7, "ok": { "eff": { "cibo": 3, "salute": 2 }, "t": "Cibo e medicine! Grazie elicottero!" }, "ko": { "eff": { "calore": -2, "salute": -1 }, "t": "La cassa conteneva… volantini pubblicitari. E fuori si gelava." } } },
+      { "e": "🛷", "t": "Costruiamo una slitta e andiamo in due", "eff": { "cibo": 2, "calore": -1 }, "t2": "Lenti ma sicuri: metà cassa recuperata." }
+    ]},
+    { "emoji": "🧀", "titolo": "La forma di formaggio", "testo": "Avete trovato una forma di formaggio enorme. Puzza. Tanto.", "scelte": [
+      { "e": "😋", "t": "Festa del formaggio!", "eff": { "cibo": 2, "morale": 2, "salute": -1 }, "t2": "Serata memorabile. Digestione meno." },
+      { "e": "🔪", "t": "Razioniamo con giudizio", "eff": { "cibo": 3 }, "t2": "Formaggio per giorni. Puzza per sempre." },
+      { "e": "🪤", "t": "Lo usiamo come esca per cacciare", "rischio": { "p": 0.5, "ok": { "eff": { "cibo": 4 }, "t": "Una volpe golosa è caduta nella trappola!" }, "ko": { "eff": { "cibo": -1, "morale": -1 }, "t": "Il formaggio è sparito. E anche la trappola." } } }
+    ]},
+    { "emoji": "🌨️", "titolo": "Tormenta", "testo": "La tormenta peggiore di sempre. Il vento entra da tutte le fessure.", "scelte": [
+      { "e": "🧱", "t": "Tappiamo tutto con la neve e i cuscini", "eff": { "calore": 2, "morale": -1 }, "t2": "Baita sigillata. Aria un po' viziata." },
+      { "e": "🔥", "t": "Fuoco al massimo tutta la notte", "eff": { "calore": 3, "salute": -1 }, "t2": "Caldo tropicale, ma che fumo!" },
+      { "e": "🛏️", "t": "Tutti a dormire nello stesso letto", "eff": { "calore": 1, "morale": 2 }, "t2": "Qualcuno russa. Ma si sta bene." }
+    ]},
+    { "emoji": "👻", "titolo": "La baita è infestata?", "testo": "Di notte si sentono passi in soffitta e una voce che canta.", "scelte": [
+      { "e": "🔦", "t": "Saliamo a controllare", "rischio": { "p": 0.5, "ok": { "eff": { "morale": 2, "cibo": 1 }, "t": "Era uno scoiattolo canterino con una scorta di noci!" }, "ko": { "eff": { "morale": -2 }, "t": "Non c'era niente. E la voce continua. Brividi." } } },
+      { "e": "🎤", "t": "Cantiamo anche noi più forte", "eff": { "morale": 2 }, "t2": "Il fantasma ha smesso. Forse per vergogna." },
+      { "e": "🙈", "t": "Facciamo finta di niente", "eff": { "morale": -1, "salute": 1 }, "t2": "Dormito poco, ma riposati." }
+    ]},
+    { "emoji": "🍄", "titolo": "Funghi nel bosco", "testo": "Sotto un abete ci sono funghi bellissimi. Rossi a pallini bianchi.", "scelte": [
+      { "e": "🍳", "t": "Funghi trifolati!", "rischio": { "p": 0.3, "ok": { "eff": { "cibo": 3 }, "t": "Incredibilmente buoni e innocui. Che fortuna." }, "ko": { "eff": { "salute": -3, "morale": 1 }, "t": "Visioni colorate per tutta la notte. Ospedale sfiorato." } } },
+      { "e": "🚫", "t": "Neanche per idea", "eff": { "morale": -1 }, "t2": "Saggi. Affamati, ma saggi." }
+    ]},
+    { "emoji": "🔧", "titolo": "La stufa si rompe", "testo": "Un tubo della stufa si è staccato. Fumo ovunque!", "scelte": [
+      { "e": "🛠️", "t": "Ripariamo col nastro adesivo", "rischio": { "p": 0.6, "ok": { "eff": { "calore": 2, "morale": 1 }, "t": "Il nastro adesivo salva sempre il mondo." }, "ko": { "eff": { "calore": -2, "salute": -1 }, "t": "Il nastro si è sciolto. Fumo e freddo." } } },
+      { "e": "🏕️", "t": "Facciamo un falò fuori", "eff": { "calore": 1, "cibo": -1, "morale": 1 }, "t2": "Marshmallow intorno al fuoco. Romantico." }
+    ]},
+    { "emoji": "🐕", "titolo": "Un cane sperduto", "testo": "Un San Bernardo con la botticella al collo grattando alla porta. Ha fame.", "scelte": [
+      { "e": "🦴", "t": "Lo adottiamo e lo sfamiamo", "eff": { "cibo": -1, "morale": 2, "calore": 1 }, "t2": "Peloso, caldo, adorabile. Dorme con voi." },
+      { "e": "🗺️", "t": "Lo seguiamo: forse conosce la strada", "rischio": { "p": 0.5, "ok": { "eff": { "cibo": 2, "morale": 2 }, "t": "Vi porta a un rifugio con la dispensa piena!" }, "ko": { "eff": { "calore": -2, "salute": -1 }, "t": "Vi porta a fare un giro di 3 ore. Torna a casa contento solo lui." } } },
+      { "e": "🥃", "t": "Gli prendiamo solo la botticella", "eff": { "calore": 2, "morale": -1 }, "t2": "Grappa. Calda. Il cane vi giudica." }
+    ]},
+    { "emoji": "☀️", "titolo": "Una giornata di sole", "testo": "Finalmente il sole! La neve brilla, il cielo è limpido.", "scelte": [
+      { "e": "🆘", "t": "Scriviamo SOS gigante nella neve", "eff": { "morale": 2, "calore": -1 }, "t2": "Un aereo ha fatto ciao con le ali!" },
+      { "e": "🌞", "t": "Ci riposiamo al sole", "eff": { "salute": 2, "morale": 1, "cibo": -1 }, "t2": "Abbronzatura da sciatore e batterie ricaricate." },
+      { "e": "🪓", "t": "Scorta di legna per i giorni brutti", "eff": { "calore": 3, "salute": -1 }, "t2": "Rimessa piena. Schiene a pezzi." }
+    ]}
+  ],
+  "sabotaggi": [
+    { "id": "cibo", "e": "🍖", "t": "Ruba dalla dispensa", "eff": { "cibo": -2 }, "notizia": "Nella notte qualcuno ha rubato del cibo dalla dispensa! 🍖" },
+    { "id": "fuoco", "e": "🔥", "t": "Spegni il fuoco", "eff": { "calore": -2 }, "notizia": "Stamattina il fuoco era spento… e la legna bagnata. 🔥" },
+    { "id": "morale", "e": "😈", "t": "Nascondi le carte e i biscotti", "eff": { "morale": -2 }, "notizia": "Spariti biscotti e mazzo di carte. Qualcuno ride sotto i baffi. 😈" },
+    { "id": "niente", "e": "😇", "t": "Stanotte non fai niente (per non dare nell'occhio)", "eff": {}, "notizia": "Notte tranquilla. Troppo tranquilla? 🌙" }
+  ]
+}

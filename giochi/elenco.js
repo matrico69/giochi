@@ -19,4 +19,5 @@ export default [
   'caso-chiuso',
   'bomba',
   'fuga',
+  'montagna',
 ];
