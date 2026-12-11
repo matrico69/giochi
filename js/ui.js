@@ -72,6 +72,8 @@ export const audio = {
   get muted() { return muted; },
   toggle() { muted = !muted; localStorage.setItem('caciara-muto', muted ? '1' : '0'); return muted; },
   unlock() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); },
+  // lo Studio deve sentire SEMPRE i suoni: il muto della TV (salvato nello stesso browser) non vale lì
+  ignoraMuto() { muted = false; },
 };
 function tone(freq, { dur = .12, type = 'sine', vol = .18, when = 0, slide = 0 } = {}) {
   if (muted) return;

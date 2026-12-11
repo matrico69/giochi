@@ -62,6 +62,12 @@
     .pers.io { outline: 2px solid rgba(255,255,255,.35); }
     #ins-nome { width: 200px; }
     .riga.occupata { box-shadow: 0 0 0 3px var(--c) inset; position: relative; }
+    /* note per ogni suono: sempre visibili, si scrive direttamente */
+    .riga .nota { grid-column: 1 / -1; width: 100%; box-sizing: border-box; resize: none; overflow: hidden; min-height: 36px; padding: 8px 12px; border-radius: 12px;
+      border: 2px dashed rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: inherit; font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .riga .nota:focus { outline: none; border-style: solid; border-color: #FFD25C; background: rgba(255,255,255,.09); }
+    .riga .nota.piena { border-style: solid; border-color: rgba(255,210,92,.55); background: rgba(255,210,92,.1); }
+    .riga .nota::placeholder { color: rgba(255,255,255,.35); }
     .riga .chi { position: absolute; top: -10px; right: 14px; background: var(--c); color: #fff; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.3); white-space: nowrap; }
     .riga.custom { background: rgba(94,214,168,.1); }
     #filtri { justify-content: space-between; margin: 4px 0; }
@@ -139,6 +145,7 @@ import * as GH from './js/github.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+audio.ignoraMuto();   // il muto della TV non vale nello Studio (prima i suoni di fabbrica non si sentivano)
 addEventListener('pointerdown', () => audio.unlock(), { once: true });
 
 let regol = {};
@@ -147,6 +154,34 @@ let fusioni = Object.values(regol._fusioni || PG.fusioni || {}).map(f => ({ ...f
 let ghOk = false;
 const ricarica = () => caricaSuoniCustom(ghOk ? { repo: GH.REPO(), token: GH.token() } : {});
 await ricarica();
+
+// ---------- 📝 note per ogni suono (che canzone ci starebbe, idee da fare dopo) ----------
+// salvate su GitHub in studio-note.json (così le vedono tutti), copia anche in questo browser
+const FILE_NOTE = 'studio-note.json';
+let note = {};
+try { note = await (await fetch(FILE_NOTE, { cache: 'no-store' })).json() || {}; } catch (e) {}
+try { Object.assign(note, JSON.parse(localStorage.getItem('caciara-studio-note-da-salvare') || '{}')); } catch (e) {}
+const daSalvare = () => { try { return JSON.parse(localStorage.getItem('caciara-studio-note-da-salvare') || '{}'); } catch (e) { return {}; } };
+let tNote = null;
+function cambiaNota(k, v) {
+  note[k] = v;
+  const d = daSalvare(); d[k] = v;
+  try { localStorage.setItem('caciara-studio-note-da-salvare', JSON.stringify(d)); } catch (e) {}
+  ins.evento({ t: 'nota', k, v });
+  clearTimeout(tNote); tNote = setTimeout(salvaNote, 2500);
+}
+async function salvaNote() {
+  const d = daSalvare(); if (!Object.keys(d).length || !ghOk) return;
+  try {
+    // si rilegge il file per non cancellare le note scritte nel frattempo da altri
+    const su = (await GH.leggiJSON(FILE_NOTE)) || {};
+    for (const [k, v] of Object.entries(d)) { if (v.trim()) su[k] = v; else delete su[k]; }
+    await GH.scrivi(FILE_NOTE, su, 'Note dello studio');
+    localStorage.removeItem('caciara-studio-note-da-salvare');
+    note = { ...su, ...daSalvare() };
+  } catch (e) { console.warn('note non salvate', e); }
+}
+addEventListener('beforeunload', () => { if (Object.keys(daSalvare()).length) salvaNote(); });
 
 const skins = [];
 for (const [pg, p] of Object.entries(PG.personaggi || {})) for (const [sk, s] of Object.entries(p.skin || {})) skins.push({ k: `${pg}__${sk}`, pg, sk, nome: `${p.nome} · ${s.nome}`, av: { pg, skin: sk } });
@@ -200,6 +235,10 @@ try { const { insieme } = await import('./js/insieme.js?v=2'); ins = insieme({
     if (ev.t === 'salvato' || ev.t === 'tolto') {
       toast(`${ev.t === 'salvato' ? '🎵' : '↩️'} <b>${esc(ev.da)}</b> ha ${ev.t === 'salvato' ? 'cambiato' : 'tolto'} <b>${esc(etichetta(ev.k))}</b>`, 3500);
       await ricarica(); if (tab === 'suoni') disegna();
+    } else if (ev.t === 'nota') {
+      note[ev.k] = ev.v;
+      const t = document.querySelector(`#suoni .riga[data-k="${CSS.escape(ev.k)}"] .nota`);
+      if (t && document.activeElement !== t) { t.value = ev.v; t.classList.toggle('piena', !!ev.v.trim()); altezzaNota(t); }
     } else if (ev.t === 'regolazioni') toast(`⚠️ <b>${esc(ev.da)}</b> sta salvando nomi delle emote / fusioni: <b>ricarica la pagina</b> prima di modificarli tu`, 7000);
   },
 }); } catch (e) { console.warn('presenze non disponibili', e); $('#ins-lista').innerHTML = '<span class="sub" style="margin:0">Presenze non disponibili adesso (ricarica la pagina)</span>'; }
@@ -319,7 +358,10 @@ async function daYouTube(k) {
   } catch (e) { toast(`😕 Non riesco a mandare la richiesta (${esc(e.dettagli || e.message)})`, 6000); }
 }
 
+function altezzaNota(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; }
 function disegnaSuoni() {
+  // se stai scrivendo una nota e la pagina si ridisegna (robot, altri, ricarica ogni 90 s) non perdi il punto
+  const attiva = document.activeElement?.classList?.contains('nota') ? { k: document.activeElement.closest('.riga')?.dataset.k, a: document.activeElement.selectionStart, b: document.activeElement.selectionEnd } : null;
   const att = attese();
   const gruppi = righeSuoni();
   const tutte = gruppi.flatMap(g => g.righe), nCustom = tutte.filter(r => suoniCustom.has(r.k)).length;
@@ -344,10 +386,16 @@ function disegnaSuoni() {
         ${c?.fonte === 'mac' ? `<input type="range" min="0.1" max="2" step="0.05" value="${c.vol ?? 1}" data-a="vol" title="Volume">
           ${ghOk ? '' : '<button data-a="giu" title="Scarica il file">⬇️</button>'}` : ''}
         ${c ? '<button data-a="via" title="Togli e torna al suono di fabbrica">✕</button>' : ''}
-      </div></div>`;
+      </div>
+      <textarea class="nota ${(note[r.k] || '').trim() ? 'piena' : ''}" rows="1" maxlength="400" placeholder="📝 Note: che canzone ci starebbe bene? (es. Rocky – Gonna Fly Now dal minuto 1:02)">${esc(note[r.k] || '')}</textarea></div>`;
   }).join('')}</div></div>`).join('');
   $('#suoni').querySelectorAll('.riga').forEach(r => {
     const k = r.dataset.k, x = r.dataset.x;
+    const ta = r.querySelector('.nota');
+    altezzaNota(ta);
+    ta.oninput = () => { altezzaNota(ta); ta.classList.toggle('piena', !!ta.value.trim()); cambiaNota(k, ta.value); };
+    ta.onblur = () => { clearTimeout(tNote); salvaNote(); };
+    if (attiva?.k === k) { ta.focus(); try { ta.setSelectionRange(attiva.a, attiva.b); } catch (e) {} }
     const btn = a => r.querySelector(`[data-a="${a}"]`);
     btn('play').onclick = () => {
       audio.unlock();

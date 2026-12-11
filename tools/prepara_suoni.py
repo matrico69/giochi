@@ -56,7 +56,7 @@ def a_mp3(sorgente, dest, inizio=0.0, lung=None):
         if musica:   # niente dissolvenze (si sentirebbe il "buco" del loop), un po' più di qualità
             filtro2 = 'anull'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', filtro2, '-ac', '1', '-ar', '44100',
-                        '-codec:a', 'libmp3lame', '-b:a', '128k' if musica else '96k', dest], check=True)
+                        '-codec:a', 'libmp3lame', '-b:a', '192k', dest], check=True)
 
 
 def togli_altri(nome_base, tieni):

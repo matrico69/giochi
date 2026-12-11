@@ -285,7 +285,7 @@ export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
       info();
       try { player?.destroy(); } catch (e) {}
       const YT = await caricaYT();
-      player = new YT.Player('tg-ytp', { videoId: id, playerVars: { start: Math.floor(da), playsinline: 1, rel: 0, modestbranding: 1 } });
+      player = new YT.Player('tg-ytp', { videoId: id, playerVars: { start: Math.floor(da), playsinline: 1, rel: 0, modestbranding: 1, vq: 'hd1080' }, events: { onReady: e => { try { e.target.setPlaybackQuality?.('hd1080'); } catch (x) {} } } });
       corpo.querySelector('[data-a="qui"]').onclick = () => { if (!player?.getCurrentTime) return; da = Math.max(0, player.getCurrentTime() - .15); info(); pezzo(); };
       for (const [k, d] of [['m5', -.5], ['m1', -.1], ['p1', .1], ['p5', .5]]) corpo.querySelector(`[data-a="${k}"]`).onclick = () => { da = Math.max(0, da + d); info(); pezzo(); };
       const r = corpo.querySelector('input[type=range]');
@@ -297,12 +297,19 @@ export function apriYouTube({ max = 6, vecchio = null, robot = true } = {}) {
       if (rb) rb.onclick = async () => {
         if (reg) return reg.stop();
         if (!flusso || !flusso.getAudioTracks().some(t => t.readyState === 'live')) {
-          try { flusso = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); }
+          try { flusso = await navigator.mediaDevices.getDisplayMedia({ video: true,
+            // niente "pulizia" della voce (cancellazione dell'eco, riduzione del rumore, volume automatico):
+            // sono fatte per il microfono e sulla musica la rendono ovattata
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, sampleRate: 48000, suppressLocalAudioPlayback: false },
+            preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include' }); }
           catch (e) { return corpo.querySelector('.tg-regstato').innerHTML = '❌ Serve il permesso: scegli <b>questa scheda</b> e lascia acceso <b>"Condividi anche l\'audio"</b>.'; }
           if (!flusso.getAudioTracks().length) { flusso.getTracks().forEach(t => t.stop()); flusso = null; return corpo.querySelector('.tg-regstato').innerHTML = '❌ Manca l\'audio: nella finestra di Chrome accendi <b>"Condividi anche l\'audio della scheda"</b>.'; }
         }
         const pezzi = [], t0 = Date.now();
-        reg = new MediaRecorder(new MediaStream(flusso.getAudioTracks()));
+        // qualità alta: di base il registratore comprime molto (e si sente)
+        const tipoReg = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(t => window.MediaRecorder?.isTypeSupported?.(t));
+        try { flusso.getAudioTracks().forEach(t => t.applyConstraints?.({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }).catch(() => {})); } catch (e) {}
+        reg = new MediaRecorder(new MediaStream(flusso.getAudioTracks()), { ...(tipoReg ? { mimeType: tipoReg } : {}), audioBitsPerSecond: 256000 });
         reg.ondataavailable = e => e.data.size && pezzi.push(e.data);
         reg.onstop = async () => {
           clearInterval(regIv); reg = null;
