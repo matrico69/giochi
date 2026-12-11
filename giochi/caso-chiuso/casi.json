@@ -1,108 +1,2504 @@
 {
-  "casi": [
+ "casi": [
+  {
+   "id": "torta",
+   "titolo": "La Torta della Nonna",
+   "emoji": "🍰",
+   "livello": 1,
+   "intro": "Pranzo di Natale da Nonna Pina. Alle 15:00 si apre il frigo per il dolce… e il TIRAMISÙ non c'è più! Sei sospettati, una casa piena di parenti e nessuno che ammette niente. Attenti: in questa famiglia mentono tutti, anche quando sono innocenti.",
+   "domanda": "Chi ha fatto sparire il tiramisù?",
+   "domandaDove": "Dove l'ha nascosto?",
+   "sospettati": [
     {
-      "id": "torta",
-      "titolo": "La Torta della Nonna",
-      "emoji": "🍰",
-      "intro": "Pranzo di Natale da Nonna Pina. Alle 15:00 si apre il frigo per il dolce… e il TIRAMISÙ non c'è più! Cinque sospettati, una casa piena di parenti e un solo colpevole. Trovatelo prima che finisca il caffè.",
-      "domanda": "Chi ha rubato il tiramisù?",
-      "sospettati": [
-        { "id": "gino", "nome": "Zio Gino", "emoji": "🧔", "desc": "Goloso da competizione, dice di aver dormito sul divano" },
-        { "id": "sara", "nome": "Cugina Sara", "emoji": "💅", "desc": "A dieta da tre anni (dice lei)" },
-        { "id": "tito", "nome": "Nonno Tito", "emoji": "👴", "desc": "Giocava a carte in veranda" },
-        { "id": "fido", "nome": "Fido il cane", "emoji": "🐕", "desc": "Sospettato di professione" },
-        { "id": "rosa", "nome": "La vicina Rosa", "emoji": "👵", "desc": "Passata 'solo per un saluto'" }
-      ],
-      "come": [
-        { "id": "cucchiaio", "nome": "Col cucchiaio da portata", "emoji": "🥄" },
-        { "id": "mani", "nome": "A mani nude", "emoji": "🤲" },
-        { "id": "borsetta", "nome": "Nascosta nella borsetta", "emoji": "👜" },
-        { "id": "carrello", "nome": "Col carrello portavivande", "emoji": "🛒" }
-      ],
-      "perche": [
-        { "id": "fame", "nome": "Fame da lupi", "emoji": "🍽️" },
-        { "id": "ricetta", "nome": "Vendetta per una ricetta rubata", "emoji": "🧾" },
-        { "id": "scommessa", "nome": "Una scommessa persa", "emoji": "♠️" },
-        { "id": "dieta", "nome": "Rabbia per la dieta", "emoji": "🥗" }
-      ],
-      "stanze": [
-        { "id": "cucina", "nome": "Cucina", "emoji": "🍳" },
-        { "id": "salotto", "nome": "Salotto", "emoji": "🛋️" },
-        { "id": "veranda", "nome": "Veranda", "emoji": "🌿" },
-        { "id": "ingresso", "nome": "Ingresso", "emoji": "🚪" },
-        { "id": "giardino", "nome": "Giardino", "emoji": "🌳" }
-      ],
-      "indizi": [
-        { "stanza": "cucina", "emoji": "🧊", "testo": "Alle 14:45 Nonna Pina ha aperto il frigo per il limoncello: il tiramisù c'era ancora." },
-        { "stanza": "cucina", "emoji": "🟫", "testo": "Sul pavimento ci sono gocce di cacao che vanno verso l'INGRESSO, non verso il salotto." },
-        { "stanza": "cucina", "emoji": "🥄", "testo": "Nel lavandino c'è il cucchiaio da portata… sporco di BRODO: è quello del pranzo, nessuno l'ha più usato." },
-        { "stanza": "salotto", "emoji": "😴", "testo": "C'è un video di Sara con l'orario: Zio Gino russa sul divano dalle 14:30 alle 15:30, e Sara ride accanto a lui." },
-        { "stanza": "salotto", "emoji": "🍫", "testo": "Nel cestino del salotto ci sono 6 incarti di cioccolatini e una storia di Sara: 'pranzo leggero 🥗'. Ha sgarrato… ma non col tiramisù." },
-        { "stanza": "salotto", "emoji": "📰", "testo": "Giornale della sagra: 'Torta dell'anno a Nonna Pina. Seconda la signora Rosa, che protesta: RICETTA COPIATA!'" },
-        { "stanza": "veranda", "emoji": "🃏", "testo": "Il segnapunti della scopa: Nonno Tito ha giocato col signor Aldo dalle 14:30 alle 16:00, firmato da tutti e due." },
-        { "stanza": "veranda", "emoji": "☕", "testo": "Nonno Tito ha perso a carte, ma la scommessa era su chi offriva il caffè domenica. Niente torte di mezzo." },
-        { "stanza": "veranda", "emoji": "🦮", "testo": "Fido dorme in veranda legato alla cuccia: il guinzaglio è ancora annodato stretto, come stamattina." },
-        { "stanza": "ingresso", "emoji": "👜", "testo": "Sull'appendiabiti c'è una borsetta ENORME. Nella fodera: briciole di savoiardo e una macchia di mascarpone." },
-        { "stanza": "ingresso", "emoji": "🔔", "testo": "Il campanello ha suonato alle 14:55: 'Sono Rosa, passo solo per gli auguri! Due minuti e vado!'" },
-        { "stanza": "ingresso", "emoji": "🐾", "testo": "Sullo zerbino ci sono impronte di cacao: niente zampe, solo scarpe col tacco." },
-        { "stanza": "giardino", "emoji": "❄️", "testo": "Il carrello portavivande è in giardino coperto di neve: nessuno lo tocca da ore." },
-        { "stanza": "giardino", "emoji": "📝", "testo": "Dietro la siepe c'è un foglietto strappato: 'Ricetta del tiramisù — DI ROSA, NON DI PINA!!!'" },
-        { "stanza": "giardino", "emoji": "🗣️", "testo": "Zio Gino giura: 'Ho visto Fido col muso pieno di crema!' (Era yogurt della colazione: Gino dormiva e se l'è sognato.)", "depistaggio": true }
-      ],
-      "soluzione": { "chi": "rosa", "come": "borsetta", "perche": "ricetta" },
-      "epilogo": "Alle 14:55 la vicina Rosa suona per 'gli auguri', sgattaiola in cucina e infila il tiramisù nella sua borsetta gigante: vendetta per la ricetta che Nonna Pina le avrebbe copiato alla sagra. Esce dal giardino lasciando cacao sullo zerbino e il foglietto dietro la siepe. Fido, come sempre, era innocente."
+     "id": "gino",
+     "nome": "Zio Gino",
+     "emoji": "🧔",
+     "desc": "Goloso da competizione"
     },
     {
-      "id": "festa",
-      "titolo": "Il Furto alla Festa dei 18",
-      "emoji": "🎉",
-      "intro": "Festa dei 18 anni di Giulia in una villa. A mezzanotte si aprono i regali… ma la BUSTA DELLA COLLETTA, 300 euro, è sparita dal tavolo! Musica a palla, cento invitati e cinque sospettati. Chi l'ha presa?",
-      "domanda": "Chi ha rubato la busta della colletta?",
-      "sospettati": [
-        { "id": "max", "nome": "DJ Max", "emoji": "🎧", "desc": "Non si stacca mai dalla console (dice lui)" },
-        { "id": "bea", "nome": "Bea, la migliore amica", "emoji": "👯", "desc": "Ha appena comprato scarpe costosissime" },
-        { "id": "leo", "nome": "Leo, il fidanzato", "emoji": "💪", "desc": "Palestrato, un po' geloso" },
-        { "id": "ugo", "nome": "Ugo, il cameriere", "emoji": "🤵", "desc": "Gira coi vassoi dappertutto" },
-        { "id": "tommi", "nome": "Tommi, il fratellino", "emoji": "🧒", "desc": "Re degli scherzi" }
-      ],
-      "come": [
-        { "id": "finestra", "nome": "Dalla finestra del bagno", "emoji": "🪟" },
-        { "id": "cassa", "nome": "Nascosta nella cassa del DJ", "emoji": "🔊" },
-        { "id": "vassoio", "nome": "Sotto il vassoio delle tartine", "emoji": "🍢" },
-        { "id": "torta", "nome": "Sotto la torta", "emoji": "🎂" }
-      ],
-      "perche": [
-        { "id": "debito", "nome": "Un debito di gioco", "emoji": "🎰" },
-        { "id": "scarpe", "nome": "Pagarsi le scarpe nuove", "emoji": "👟" },
-        { "id": "scherzo", "nome": "Uno scherzo finito male", "emoji": "🤡" },
-        { "id": "paga", "nome": "Farsi pagare la serata", "emoji": "💸" }
-      ],
-      "stanze": [
-        { "id": "pista", "nome": "Pista da ballo", "emoji": "🪩" },
-        { "id": "cucina", "nome": "Cucina", "emoji": "🍳" },
-        { "id": "bagno", "nome": "Bagno", "emoji": "🚽" },
-        { "id": "terrazza", "nome": "Terrazza", "emoji": "🌙" },
-        { "id": "quinte", "nome": "Dietro il palco", "emoji": "🎛️" }
-      ],
-      "indizi": [
-        { "stanza": "pista", "emoji": "📱", "testo": "La diretta Instagram di DJ Max dura dalle 22 a mezzanotte: lui non lascia MAI la console." },
-        { "stanza": "pista", "emoji": "📸", "testo": "In una foto delle 23:00 la busta dorata è ancora sul tavolo dei regali, proprio accanto alla porta della cucina." },
-        { "stanza": "pista", "emoji": "💃", "testo": "Alle 23:15 Leo e Giulia ballano il lento in mezzo alla pista: lo stanno filmando in venti." },
-        { "stanza": "cucina", "emoji": "✨", "testo": "Un vassoio di tartine è tornato in cucina ancora pieno. Sotto il tovagliolo c'è del glitter DORATO, come quello della busta." },
-        { "stanza": "cucina", "emoji": "👨‍🍳", "testo": "Lo chef racconta: alle 23:20 Ugo è uscito con un vassoio ed è rientrato dopo due minuti. 'Strano, di solito ci mette mezz'ora.'" },
-        { "stanza": "cucina", "emoji": "💬", "testo": "Sul telefono di Ugo, dimenticato sul bancone, arriva un messaggio: 'Mi devi 300€ della scommessa entro stanotte 🎰'." },
-        { "stanza": "bagno", "emoji": "🔩", "testo": "La finestra del bagno ha una grata di ferro: da lì non passa nemmeno un gatto." },
-        { "stanza": "bagno", "emoji": "💄", "testo": "Bea è stata in bagno dalle 23:10 alle 23:40 a rifarsi il trucco con tre amiche, che lo confermano tutte." },
-        { "stanza": "bagno", "emoji": "🧾", "testo": "Nel cestino c'è lo scontrino delle scarpe di Bea: 200 euro… pagati con la carta la settimana scorsa.", "depistaggio": true },
-        { "stanza": "terrazza", "emoji": "🎈", "testo": "Tommi ha passato la serata in terrazza a lanciare gavettoni coi cugini: è fradicio da capo a piedi, e la busta è asciutta." },
-        { "stanza": "terrazza", "emoji": "🕯️", "testo": "Tommi confessa il suo scherzo: aveva nascosto le CANDELINE, non la busta. Le candeline erano nel vaso del ficus." },
-        { "stanza": "terrazza", "emoji": "🚗", "testo": "Dalla terrazza si vede il parcheggio: alle 23:22 una figura in camicia bianca e papillon apre il bagagliaio di una Panda." },
-        { "stanza": "quinte", "emoji": "🔌", "testo": "Il tecnico ha aperto la cassa del DJ alle 23:30 per un cavo: dentro solo un groviglio di fili." },
-        { "stanza": "quinte", "emoji": "🎂", "testo": "La torta è stata spostata qui alle 23:50: sotto c'era solo il vassoio di cartone, l'ha controllato il pasticcere." },
-        { "stanza": "quinte", "emoji": "🧾", "testo": "Nello zaino di DJ Max c'è la ricevuta: la serata gliel'hanno già pagata in anticipo." }
-      ],
-      "soluzione": { "chi": "ugo", "come": "vassoio", "perche": "debito" },
-      "epilogo": "Alle 23:20 Ugo il cameriere passa col vassoio di tartine accanto al tavolo dei regali, fa scivolare la busta sotto il tovagliolo e in due minuti la chiude nel bagagliaio della sua Panda: doveva 300 euro per una scommessa persa. Il glitter dorato sul vassoio l'ha tradito. Le candeline? Erano nel ficus, grazie Tommi."
+     "id": "sara",
+     "nome": "Cugina Sara",
+     "emoji": "💅",
+     "desc": "A dieta da tre anni (dice lei)"
+    },
+    {
+     "id": "tito",
+     "nome": "Nonno Tito",
+     "emoji": "👴",
+     "desc": "Giocava a carte in veranda"
+    },
+    {
+     "id": "fido",
+     "nome": "Fido il cane",
+     "emoji": "🐕",
+     "desc": "Sospettato di professione"
+    },
+    {
+     "id": "rosa",
+     "nome": "La vicina Rosa",
+     "emoji": "👵",
+     "desc": "Passata 'solo per gli auguri'"
+    },
+    {
+     "id": "pietro",
+     "nome": "Cugino Pietro",
+     "emoji": "🎸",
+     "desc": "Stasera ha una festa"
     }
-  ]
+   ],
+   "come": [
+    {
+     "id": "cucchiaio",
+     "nome": "Col cucchiaio da portata",
+     "emoji": "🥄"
+    },
+    {
+     "id": "mani",
+     "nome": "Mangiato con le mani",
+     "emoji": "🤲"
+    },
+    {
+     "id": "borsetta",
+     "nome": "Nella borsetta",
+     "emoji": "👜"
+    },
+    {
+     "id": "carrello",
+     "nome": "Col carrello portavivande",
+     "emoji": "🛒"
+    },
+    {
+     "id": "tupper",
+     "nome": "Nel contenitore della lasagna",
+     "emoji": "🥡"
+    }
+   ],
+   "perche": [
+    {
+     "id": "fame",
+     "nome": "Fame da lupi",
+     "emoji": "🍽️"
+    },
+    {
+     "id": "ricetta",
+     "nome": "Vendetta per una ricetta copiata",
+     "emoji": "🧾"
+    },
+    {
+     "id": "scommessa",
+     "nome": "Una scommessa persa",
+     "emoji": "♠️"
+    },
+    {
+     "id": "dieta",
+     "nome": "Rabbia per la dieta",
+     "emoji": "🥗"
+    },
+    {
+     "id": "festa",
+     "nome": "Portarlo alla festa",
+     "emoji": "🎉"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "cucina",
+     "nome": "Cucina",
+     "emoji": "🍳"
+    },
+    {
+     "id": "salotto",
+     "nome": "Salotto",
+     "emoji": "🛋️"
+    },
+    {
+     "id": "veranda",
+     "nome": "Veranda",
+     "emoji": "🌿"
+    },
+    {
+     "id": "ingresso",
+     "nome": "Ingresso",
+     "emoji": "🚪"
+    },
+    {
+     "id": "giardino",
+     "nome": "Giardino",
+     "emoji": "🌳"
+    },
+    {
+     "id": "cantina",
+     "nome": "Cantina",
+     "emoji": "🍷",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "cucina",
+     "emoji": "🧊",
+     "testo": "Alle 14:45 la nonna ha aperto il frigo per il limoncello: il tiramisù c'era ancora, intero."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🟫",
+     "testo": "Sul bancone c'è un rettangolo di cacao, preciso come una cornice: il tiramisù è stato messo DENTRO qualcosa, non mangiato lì."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🥄",
+     "testo": "Il cucchiaio da portata è nel lavandino sporco di BRODO: è quello del pranzo, nessuno l'ha più usato."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🗄️",
+     "testo": "Dal mobile manca il contenitore grande della lasagna, quello col coperchio rosso. Stamattina c'era."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🔑",
+     "testo": "Appeso dietro la porta della cucina: il mazzo di chiavi della CANTINA. Chi l'avrà rimesso lì?",
+     "apre": "cantina"
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "📱",
+     "testo": "Video girato da Pietro dalle 14:40 alle 15:10: Zio Gino russa sul divano a bocca aperta, si sente Pietro ridere per tutto il tempo."
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "🍫",
+     "testo": "Nel cestino: 6 incarti di cioccolatini e una storia di Sara 'pranzo leggerissimo 🥗'. Ha sgarrato… ma col cioccolato.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "📝",
+     "testo": "Sul tavolino, la lista della spesa di Nonno Tito, con la sua calligrafia tremolante e tutta in stampatello."
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "🎉",
+     "testo": "Pietro ha chiesto alla nonna 'un dolcino da portare alla festa di stasera'. Lei gli ha detto di no.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "veranda",
+     "emoji": "🃏",
+     "testo": "Segnapunti della scopa: Nonno Tito contro il signor Aldo dalle 14:30 alle 16:00. Alle 14:50 c'è scritto 'pausa: Tito va in bagno – 10 minuti'."
+    },
+    {
+     "stanza": "veranda",
+     "emoji": "♠️",
+     "testo": "In fondo al segnapunti, a margine: 'chi perde porta il DOLCE DELLA PINA'. La partita di ieri l'ha persa Tito."
+    },
+    {
+     "stanza": "veranda",
+     "emoji": "🦮",
+     "testo": "Fido dorme in veranda legato alla cuccia: il nodo del guinzaglio è stretto come stamattina, nessuno l'ha sciolto."
+    },
+    {
+     "stanza": "ingresso",
+     "emoji": "🚽",
+     "testo": "Sulla porta del bagno di sotto c'è un cartello: 'GUASTO – USATE QUELLO DI SOPRA'. Da stamattina."
+    },
+    {
+     "stanza": "ingresso",
+     "emoji": "🔔",
+     "testo": "Alle 14:55 ha suonato la vicina Rosa: la nonna l'ha tenuta sulla porta a chiacchierare per cinque minuti, poi l'ha accompagnata al cancello."
+    },
+    {
+     "stanza": "ingresso",
+     "emoji": "👜",
+     "testo": "La borsetta enorme di Rosa, appoggiata all'appendiabiti: dentro un panettone confezionato e un biglietto di auguri. Niente mascarpone."
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "❄️",
+     "testo": "Il carrello portavivande è in giardino sotto la neve: la neve sopra è liscia e intatta."
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "🧾",
+     "testo": "Dietro la siepe, un foglietto strappato: 'Il tiramisù della sagra era la MIA ricetta! — Rosa'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "📞",
+     "testo": "Sara in videochiamata con il fidanzato in giardino dalle 14:35 alle 15:15: dietro di lei si vede la neve che cade, lei non entra mai."
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "🗣️",
+     "testo": "Zio Gino giura: 'Ho visto Fido col muso sporco di crema!'. Gino in quell'ora dormiva…",
+     "depistaggio": true
+    },
+    {
+     "stanza": "cantina",
+     "emoji": "🥡",
+     "testo": "Nel vecchio frigo della cantina: il contenitore della lasagna col coperchio rosso… pieno di tiramisù, intero!"
+    },
+    {
+     "stanza": "cantina",
+     "emoji": "✉️",
+     "testo": "Sul contenitore, un biglietto in stampatello tremolante: 'PER ALDO — DEBITO PAGATO. NON DIRLO ALLA PINA'."
+    }
+   ],
+   "soluzione": {
+    "chi": "tito",
+    "come": "tupper",
+    "perche": "scommessa",
+    "dove": "cantina"
+   },
+   "epilogo": "Nonno Tito aveva perso a scopa una scommessa folle: il dolce della Pina al signor Aldo. Alle 14:50 si inventa la pausa bagno (che era guasto!), infila il tiramisù intero nel contenitore della lasagna e lo nasconde nel frigo della cantina, pronto da regalare ad Aldo. Fido, come sempre, era innocente."
+  },
+  {
+   "id": "fanta",
+   "titolo": "La Coppa del Fantacalcio",
+   "emoji": "🏆",
+   "livello": 1,
+   "intro": "Notte dell'asta della lega 'I Bidoni' a casa di Dario. Durante la pausa pizza la COPPA della lega, il trofeo più brutto e più amato d'Italia, sparisce dalla mensola. Nessuno esce di casa finché non salta fuori!",
+   "domanda": "Chi ha preso la coppa?",
+   "domandaDove": "Dove l'ha nascosta?",
+   "sospettati": [
+    {
+     "id": "dario",
+     "nome": "Dario",
+     "emoji": "🏠",
+     "desc": "Il padrone di casa, campione in carica"
+    },
+    {
+     "id": "mimmo",
+     "nome": "Mimmo",
+     "emoji": "🍕",
+     "desc": "Ultimo in classifica da 3 anni"
+    },
+    {
+     "id": "ste",
+     "nome": "Ste",
+     "emoji": "🎮",
+     "desc": "Scommette su tutto"
+    },
+    {
+     "id": "giorgia",
+     "nome": "Giorgia",
+     "emoji": "🧮",
+     "desc": "Presidente di lega"
+    },
+    {
+     "id": "luca",
+     "nome": "Luca",
+     "emoji": "🛹",
+     "desc": "Il fratello di Dario"
+    },
+    {
+     "id": "abdul",
+     "nome": "Abdul",
+     "emoji": "🛵",
+     "desc": "Il fattorino della pizza"
+    }
+   ],
+   "come": [
+    {
+     "id": "cartone",
+     "nome": "Nel cartone della pizza",
+     "emoji": "🍕"
+    },
+    {
+     "id": "zaino",
+     "nome": "Nello zaino da calcetto",
+     "emoji": "🎒"
+    },
+    {
+     "id": "felpa",
+     "nome": "Sotto la felpa",
+     "emoji": "👕"
+    },
+    {
+     "id": "cesto",
+     "nome": "Nel cesto dei panni",
+     "emoji": "🧺"
+    },
+    {
+     "id": "custodia",
+     "nome": "Nella custodia della PlayStation",
+     "emoji": "🎮"
+    }
+   ],
+   "perche": [
+    {
+     "id": "rabbia",
+     "nome": "Rabbia per l'ultimo posto",
+     "emoji": "😡"
+    },
+    {
+     "id": "scommessa",
+     "nome": "Una scommessa persa",
+     "emoji": "🎲"
+    },
+    {
+     "id": "soldi",
+     "nome": "Rivenderla",
+     "emoji": "💰"
+    },
+    {
+     "id": "scherzo",
+     "nome": "Uno scherzo a Dario",
+     "emoji": "🤡"
+    },
+    {
+     "id": "mia",
+     "nome": "La rivoleva: 'era mia!'",
+     "emoji": "🏆"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "salotto",
+     "nome": "Salotto",
+     "emoji": "🛋️"
+    },
+    {
+     "id": "cucina",
+     "nome": "Cucina",
+     "emoji": "🍕"
+    },
+    {
+     "id": "balcone",
+     "nome": "Balcone",
+     "emoji": "🌃"
+    },
+    {
+     "id": "camera",
+     "nome": "Camera di Luca",
+     "emoji": "🛹"
+    },
+    {
+     "id": "bagno",
+     "nome": "Bagno",
+     "emoji": "🚿"
+    },
+    {
+     "id": "garage",
+     "nome": "Garage",
+     "emoji": "🚗",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "salotto",
+     "emoji": "📸",
+     "testo": "Foto di inizio asta, ore 21:00: la coppa è sulla mensola, dietro Dario che fa il gesto delle corna."
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "📜",
+     "testo": "Albo d'oro attaccato al muro: 2024 Giorgia, 2025 Dario. Accanto, scritto a penna: 'tornerà a casa sua — G.'"
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "👟",
+     "testo": "Il calcetto del giovedì: Giorgia porta il 37, tutti gli altri della lega dal 42 in su."
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "🌡️",
+     "testo": "Termosifoni a palla: nelle foto della serata sono tutti in maglietta, le felpe sono ammucchiate sul letto di Luca."
+    },
+    {
+     "stanza": "salotto",
+     "emoji": "🎀",
+     "testo": "Giorgia stasera ha i capelli raccolti con un elastico viola."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🛵",
+     "testo": "App delle consegne: Abdul arriva alle 21:28 e riparte alle 21:31, il GPS lo segue fino alla pizzeria."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "📦",
+     "testo": "I 6 cartoni della pizza sono tutti in cucina, vuoti e unti. Nessuno è uscito dalla stanza."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🔴",
+     "testo": "Dario dalle 21:30 alle 21:50 ha fatto una diretta Instagram dalla cucina: 'la pizza dell'asta'. Non si è mai spostato."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "😴",
+     "testo": "Mimmo si è addormentato in cucina dopo la terza pizza: foto delle 21:40 con i baffi disegnati col pennarello."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🗝️",
+     "testo": "Accanto al frigo, il gancio con le chiavi del GARAGE.",
+     "apre": "garage"
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "😡",
+     "testo": "Mimmo, ultimo da tre anni: 'quella coppa la butterei nel fiume!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "balcone",
+     "emoji": "🚬",
+     "testo": "Ste e Luca sul balcone a fumare dalle 21:35 alle 21:47: il vicino li ha sgridati per il fumo, ricorda bene l'ora."
+    },
+    {
+     "stanza": "balcone",
+     "emoji": "🎲",
+     "testo": "Ste ha scommesso 50 euro con Dario che quest'anno vince lui… e dopo l'asta è già sicuro di perdere.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "camera",
+     "emoji": "🤡",
+     "testo": "Sulla scrivania di Luca: 'PIANO SCHERZO: nascondere la coppa' — con data 12 maggio, il compleanno di Dario.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "camera",
+     "emoji": "🔒",
+     "testo": "La custodia della PlayStation è chiusa con un lucchetto. Luca la apre: dentro solo giochi e un joystick rotto."
+    },
+    {
+     "stanza": "bagno",
+     "emoji": "🧺",
+     "testo": "Il cesto dei panni è vuoto: lavatrice fatta stamattina, i panni sono stesi sul balcone."
+    },
+    {
+     "stanza": "bagno",
+     "emoji": "🎀",
+     "testo": "Sul lavandino: un elastico per capelli viola."
+    },
+    {
+     "stanza": "bagno",
+     "emoji": "🚪",
+     "testo": "Il bagno ha una seconda porta che dà sulle scale del garage. Giorgia alle 21:36 ha detto 'vado in bagno' ed è tornata alle 21:46."
+    },
+    {
+     "stanza": "garage",
+     "emoji": "🎒",
+     "testo": "Dietro la bici, lo zaino da calcetto di Ste (era rimasto in garage). Dentro, avvolta in un asciugamano: la coppa!"
+    },
+    {
+     "stanza": "garage",
+     "emoji": "👣",
+     "testo": "Sulla polvere delle scale del garage: impronte di scarpe da ginnastica piccole, numero 37."
+    },
+    {
+     "stanza": "garage",
+     "emoji": "💰",
+     "testo": "Etichetta sotto la coppa: 'plastica dorata, 9,90€'. Rivenderla? Non la vorrebbe nessuno."
+    }
+   ],
+   "soluzione": {
+    "chi": "giorgia",
+    "come": "zaino",
+    "perche": "mia",
+    "dove": "garage"
+   },
+   "epilogo": "Giorgia non aveva mai digerito di aver perso la coppa. Durante la pausa pizza dice 'vado in bagno', esce dalla seconda porta, scende in garage e nasconde la coppa nello zaino di Ste, così la colpa sarebbe stata sua. Peccato per l'elastico viola e per quel 37 nella polvere."
+  },
+  {
+   "id": "festa",
+   "titolo": "Il Furto alla Festa",
+   "emoji": "🎉",
+   "livello": 2,
+   "intro": "Festa dei 18 anni di Giulia in una villa. A mezzanotte si aprono i regali… ma la BUSTA DELLA COLLETTA, 300 euro, è sparita dal tavolo! Musica a palla, cento invitati e sei sospettati. Ognuno ha qualcosa da nascondere.",
+   "domanda": "Chi ha preso la busta?",
+   "domandaDove": "Dove l'ha nascosta?",
+   "sospettati": [
+    {
+     "id": "max",
+     "nome": "DJ Max",
+     "emoji": "🎧",
+     "desc": "Ha suonato tutta la sera"
+    },
+    {
+     "id": "bea",
+     "nome": "Bea",
+     "emoji": "👯",
+     "desc": "La migliore amica"
+    },
+    {
+     "id": "leo",
+     "nome": "Leo",
+     "emoji": "💘",
+     "desc": "Il fidanzato"
+    },
+    {
+     "id": "ugo",
+     "nome": "Ugo",
+     "emoji": "🤵",
+     "desc": "Il cameriere"
+    },
+    {
+     "id": "franco",
+     "nome": "Zio Franco",
+     "emoji": "🍷",
+     "desc": "Lo zio un po' brillo"
+    },
+    {
+     "id": "vale",
+     "nome": "Vale",
+     "emoji": "📸",
+     "desc": "La fotografa"
+    }
+   ],
+   "come": [
+    {
+     "id": "cassa",
+     "nome": "Nella cassa del DJ",
+     "emoji": "🔊"
+    },
+    {
+     "id": "vassoio",
+     "nome": "Sotto il vassoio delle tartine",
+     "emoji": "🍢"
+    },
+    {
+     "id": "custodia",
+     "nome": "Nella custodia della macchina fotografica",
+     "emoji": "📷"
+    },
+    {
+     "id": "finestra",
+     "nome": "Dalla finestra del bagno",
+     "emoji": "🪟"
+    },
+    {
+     "id": "giubbotto",
+     "nome": "Nel giubbotto",
+     "emoji": "🧥"
+    }
+   ],
+   "perche": [
+    {
+     "id": "debito",
+     "nome": "Un debito di gioco",
+     "emoji": "🎲"
+    },
+    {
+     "id": "scarpe",
+     "nome": "Pagarsi le scarpe nuove",
+     "emoji": "👟"
+    },
+    {
+     "id": "scherzo",
+     "nome": "Uno scherzo finito male",
+     "emoji": "🤡"
+    },
+    {
+     "id": "paga",
+     "nome": "Farsi pagare la serata",
+     "emoji": "💸"
+    },
+    {
+     "id": "gelosia",
+     "nome": "Gelosia",
+     "emoji": "💔"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "pista",
+     "nome": "Pista da ballo",
+     "emoji": "🪩"
+    },
+    {
+     "id": "cucina",
+     "nome": "Cucina",
+     "emoji": "🍽️"
+    },
+    {
+     "id": "bagno",
+     "nome": "Bagno",
+     "emoji": "🚽"
+    },
+    {
+     "id": "terrazza",
+     "nome": "Terrazza",
+     "emoji": "🌙"
+    },
+    {
+     "id": "palco",
+     "nome": "Dietro il palco",
+     "emoji": "🎛️"
+    },
+    {
+     "id": "guardaroba",
+     "nome": "Guardaroba",
+     "emoji": "🧥",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "pista",
+     "emoji": "📸",
+     "testo": "Foto di gruppo delle 23:40: la busta è sul tavolo dei regali, ben in vista."
+    },
+    {
+     "stanza": "pista",
+     "emoji": "🌑",
+     "testo": "Alle 23:45 il DJ ha messo il 'lento': luci spente per quattro minuti. Alle 23:50 la busta non c'era più."
+    },
+    {
+     "stanza": "pista",
+     "emoji": "💃",
+     "testo": "Video del lento: DJ Max balla in mezzo alla pista con Bea dall'inizio alla fine. Il computer suonava da solo."
+    },
+    {
+     "stanza": "pista",
+     "emoji": "🎟️",
+     "testo": "Per terra, vicino al tavolo dei regali: un gettone del guardaroba, numero 12.",
+     "apre": "guardaroba"
+    },
+    {
+     "stanza": "pista",
+     "emoji": "⚡",
+     "testo": "In tutte le foto della festa c'è il flash, tranne in quelle delle 23:44-23:50. La fotografa dice: 'batteria scarica'."
+    },
+    {
+     "stanza": "palco",
+     "emoji": "🔊",
+     "testo": "Nella cassa del DJ: solo cavi e una ciabatta elettrica. Niente busta, la polvere dentro è intatta."
+    },
+    {
+     "stanza": "palco",
+     "emoji": "🧾",
+     "testo": "Ricevuta firmata dai genitori di Giulia: DJ Max pagato in anticipo, tutto saldato."
+    },
+    {
+     "stanza": "palco",
+     "emoji": "📋",
+     "testo": "Elenco del guardaroba: n.11 Zio Franco, n.12 'la fotografa', n.13 DJ Max, n.14 Bea."
+    },
+    {
+     "stanza": "palco",
+     "emoji": "🔋",
+     "testo": "La macchina fotografica di Vale, appoggiata sul mixer: la batteria segna 70%."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🍽️",
+     "testo": "Il vassoio delle tartine è tornato in cucina alle 23:30: Ugo l'ha messo subito in lavastoviglie davanti allo chef."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "👨‍🍳",
+     "testo": "Lo chef: 'Ugo è stato qui con me a impiattare la torta dalle 23:35 a mezzanotte, non si è mosso un secondo'."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🎲",
+     "testo": "Ugo deve 200 euro allo chef per le scommesse sul calcio. 'Me li ridà a fine mese', dice lo chef.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🐱",
+     "testo": "Lo scherzo di Leo per Giulia? Una torta a forma del suo gatto: lo chef l'ha preparata di nascosto."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "💸",
+     "testo": "I genitori di Giulia alla fotografa, ieri: 'ti paghiamo dopo la festa, se le foto ci piacciono'. Lei si era arrabbiata moltissimo."
+    },
+    {
+     "stanza": "bagno",
+     "emoji": "🪟",
+     "testo": "La finestra del bagno ha le sbarre: non ci passa nemmeno una busta da lettera piegata in quattro… anzi, è anche sigillata."
+    },
+    {
+     "stanza": "bagno",
+     "emoji": "👟",
+     "testo": "Nel cestino del bagno: lo scontrino di un paio di scarpe da 290 euro di Bea, già pagate con la sua carta ieri.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "terrazza",
+     "emoji": "🗯️",
+     "testo": "Alle 23:44 Leo e Zio Franco litigano in terrazza: 'Lascia stare mia nipote!'. I fumatori li hanno guardati per dieci minuti."
+    },
+    {
+     "stanza": "terrazza",
+     "emoji": "🧥",
+     "testo": "Il giubbotto di Leo è rimasto sulla sedia in terrazza tutta la sera: in tasca solo sigarette e le chiavi del motorino."
+    },
+    {
+     "stanza": "terrazza",
+     "emoji": "💔",
+     "testo": "Zio Franco non sopporta Leo: 'non è alla sua altezza'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "guardaroba",
+     "emoji": "👜",
+     "testo": "Al gancio 12: una borsa nera. Dentro, nella custodia della macchina fotografica di riserva… la busta della colletta, con tutti i 300 euro."
+    }
+   ],
+   "soluzione": {
+    "chi": "vale",
+    "come": "custodia",
+    "perche": "paga",
+    "dove": "guardaroba"
+   },
+   "epilogo": "Vale, la fotografa, era furiosa: 'ti paghiamo dopo, se ci piacciono le foto'. Durante il lento spegne il flash, prende la busta nel buio e la infila nella custodia della macchina di riserva, al guardaroba. Ma il gettone numero 12 le è caduto proprio lì, vicino al tavolo dei regali."
+  },
+  {
+   "id": "quadro",
+   "titolo": "Il Quadro Sparito",
+   "emoji": "🖼️",
+   "livello": 2,
+   "intro": "Museo civico di Borgo San Fermo, sera dell'inaugurazione. Alle 18:40 salta la luce per sei minuti. Quando torna, la cornice della 'Gallina d'Oro', il quadro più famoso del paese, è VUOTA. Il portone è sorvegliato: il quadro non è uscito.",
+   "domanda": "Chi ha rubato la Gallina d'Oro?",
+   "domandaDove": "Dove l'ha nascosta?",
+   "sospettati": [
+    {
+     "id": "bianchi",
+     "nome": "Direttrice Bianchi",
+     "emoji": "👩‍💼",
+     "desc": "Dirige il museo da vent'anni"
+    },
+    {
+     "id": "bruno",
+     "nome": "Guardiano Bruno",
+     "emoji": "💂",
+     "desc": "Sorveglia il portone"
+    },
+    {
+     "id": "ivo",
+     "nome": "Restauratore Ivo",
+     "emoji": "🎨",
+     "desc": "Licenziato la settimana scorsa"
+    },
+    {
+     "id": "lola",
+     "nome": "Critica Lola",
+     "emoji": "🧐",
+     "desc": "Esperta arrivata da Milano"
+    },
+    {
+     "id": "sindaco",
+     "nome": "Sindaco Fiorini",
+     "emoji": "🎗️",
+     "desc": "Ama le telecamere"
+    },
+    {
+     "id": "kim",
+     "nome": "Studentessa Kim",
+     "emoji": "🎒",
+     "desc": "Ha fatto la tesi sul quadro"
+    }
+   ],
+   "come": [
+    {
+     "id": "tubo",
+     "nome": "Arrotolato in un tubo",
+     "emoji": "📜"
+    },
+    {
+     "id": "carrello",
+     "nome": "Nel carrello delle pulizie",
+     "emoji": "🧹"
+    },
+    {
+     "id": "corda",
+     "nome": "Calato dalla finestra",
+     "emoji": "🪢"
+    },
+    {
+     "id": "cappotto",
+     "nome": "Sotto il cappotto",
+     "emoji": "🧥"
+    },
+    {
+     "id": "cassa",
+     "nome": "Nella cassa degli attrezzi",
+     "emoji": "🧰"
+    }
+   ],
+   "perche": [
+    {
+     "id": "soldi",
+     "nome": "Venderlo a un collezionista",
+     "emoji": "💰"
+    },
+    {
+     "id": "vendetta",
+     "nome": "Vendetta per il licenziamento",
+     "emoji": "😤"
+    },
+    {
+     "id": "pubblicita",
+     "nome": "Far parlare del museo",
+     "emoji": "📰"
+    },
+    {
+     "id": "falso",
+     "nome": "Nascondere che era un falso",
+     "emoji": "🤫"
+    },
+    {
+     "id": "amore",
+     "nome": "Amore per il quadro",
+     "emoji": "💘"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "sala",
+     "nome": "Sala grande",
+     "emoji": "🏛️"
+    },
+    {
+     "id": "lab",
+     "nome": "Laboratorio",
+     "emoji": "🧪"
+    },
+    {
+     "id": "ufficio",
+     "nome": "Ufficio direttrice",
+     "emoji": "🗂️"
+    },
+    {
+     "id": "guardiola",
+     "nome": "Guardiola",
+     "emoji": "📹"
+    },
+    {
+     "id": "cortile",
+     "nome": "Cortile",
+     "emoji": "🌳"
+    },
+    {
+     "id": "magazzino",
+     "nome": "Magazzino",
+     "emoji": "📦",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "sala",
+     "emoji": "📸",
+     "testo": "Foto dell'inaugurazione delle 18:30: la Gallina d'Oro è al suo posto."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "📱",
+     "testo": "Lola durante il buio ha acceso la torcia del telefono e ha filmato: alle 18:44 passa un carrello delle pulizie spinto da qualcuno… si vedono solo due scarpe col tacco ROSSE."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "🔍",
+     "testo": "Nella borsa di Lola, il catalogo con un appunto a matita: 'Gallina d'Oro: pennellate strane, domani perizia!'."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "🪵",
+     "testo": "Targhetta del quadro: 'olio su TAVOLA di legno, 100×80 cm'. Non si può piegare né arrotolare."
+    },
+    {
+     "stanza": "guardiola",
+     "emoji": "📻",
+     "testo": "Registrazione radio: Bruno chiama i colleghi alle 18:41, 18:43 e 18:45 dalla guardiola: 'Tutto buio, nessuno esce dal portone'."
+    },
+    {
+     "stanza": "guardiola",
+     "emoji": "🔌",
+     "testo": "La luce non è saltata da sola: qualcuno ha abbassato l'interruttore generale, che sta nel corridoio tra l'ufficio della direttrice e il magazzino."
+    },
+    {
+     "stanza": "guardiola",
+     "emoji": "🗝️",
+     "testo": "Bruno ha il passe-partout del magazzino e lo presta ai detective.",
+     "apre": "magazzino"
+    },
+    {
+     "stanza": "cortile",
+     "emoji": "❄️",
+     "testo": "Sotto la finestra della sala grande, la neve del cortile è intatta: nessuna corda, nessuna impronta."
+    },
+    {
+     "stanza": "cortile",
+     "emoji": "📺",
+     "testo": "Il sindaco era nel cortile in diretta con la TV locale dalle 18:35 alle 18:55: lo si vede in video tutto il tempo."
+    },
+    {
+     "stanza": "cortile",
+     "emoji": "📰",
+     "testo": "Il sindaco in diretta: 'Questo furto metterà Borgo San Fermo sulla mappa!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "lab",
+     "emoji": "😤",
+     "testo": "Post-it di Ivo sul banco: 'Mi hanno licenziato. ME LA PAGHERANNO'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "lab",
+     "emoji": "🚪",
+     "testo": "La porta del laboratorio si blocca senza corrente: Ivo è rimasto chiuso dentro finché i pompieri non l'hanno liberato alle 18:50."
+    },
+    {
+     "stanza": "lab",
+     "emoji": "🧰",
+     "testo": "La cassa degli attrezzi di Ivo è lunga 40 centimetri."
+    },
+    {
+     "stanza": "ufficio",
+     "emoji": "✉️",
+     "testo": "Lettera dell'assicurazione: 'Perizia della Gallina d'Oro con la dott.ssa Lola: DOMANI ore 9'."
+    },
+    {
+     "stanza": "ufficio",
+     "emoji": "🏦",
+     "testo": "Vecchio estratto conto della direttrice, 2019: bonifico di 80.000 euro da 'Galleria privata di Zurigo'."
+    },
+    {
+     "stanza": "ufficio",
+     "emoji": "👠",
+     "testo": "Sull'attaccapanni dell'ufficio, foto dell'inaugurazione: la direttrice in tailleur nero e décolleté rosse."
+    },
+    {
+     "stanza": "ufficio",
+     "emoji": "💰",
+     "testo": "Un collezionista ha mandato un'email al SINDACO: 'compro la Gallina a qualsiasi prezzo'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "sala",
+     "emoji": "👟",
+     "testo": "Kim ha sempre le stesse scarpe da ginnastica gialle; Lola porta stivali neri."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "🗣️",
+     "testo": "Durante il buio Kim urlava 'aiuto!' chiusa in bagno: l'hanno sentita tutti, anche Bruno alla radio."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "💘",
+     "testo": "Kim alla presentazione: 'la Gallina è il mio quadro preferito al mondo'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "magazzino",
+     "emoji": "🖼️",
+     "testo": "Dietro le casse, avvolta in un telo: la Gallina d'Oro! Sul retro, un'etichetta: 'COPIA – laboratorio Rossi, 2019'."
+    },
+    {
+     "stanza": "magazzino",
+     "emoji": "🛞",
+     "testo": "Sulla polvere del magazzino: segni di ruote di carrello e impronte di tacchi a spillo."
+    }
+   ],
+   "soluzione": {
+    "chi": "bianchi",
+    "come": "carrello",
+    "perche": "falso",
+    "dove": "magazzino"
+   },
+   "epilogo": "Nel 2019 la direttrice Bianchi aveva venduto l'originale a una galleria di Zurigo e appeso una copia. Con la perizia di Lola fissata per il mattino dopo, abbassa l'interruttore, carica la copia sul carrello delle pulizie e la nasconde in magazzino, sperando di far passare tutto per un furto. Ma i tacchi rossi si vedevano anche al buio."
+  },
+  {
+   "id": "festival",
+   "titolo": "Sabotaggio al Festival",
+   "emoji": "🎤",
+   "livello": 2,
+   "intro": "Finale del Festival di San Ruffino. Gigi Stella, il favorito, sale sul palco… e dopo venti secondi il suo microfono si spegne in diretta nazionale. Disastro, fischi, lacrime. Non è un guasto: qualcuno l'ha sabotato.",
+   "domanda": "Chi ha sabotato il microfono?",
+   "domandaDove": "Dove l'ha fatto?",
+   "sospettati": [
+    {
+     "id": "mirka",
+     "nome": "Mirka",
+     "emoji": "💃",
+     "desc": "La cantante rivale"
+    },
+    {
+     "id": "tony",
+     "nome": "Tony",
+     "emoji": "🕶️",
+     "desc": "Il manager di Gigi"
+    },
+    {
+     "id": "sergio",
+     "nome": "Sergio",
+     "emoji": "🎚️",
+     "desc": "Il tecnico audio"
+    },
+    {
+     "id": "carlo",
+     "nome": "Carlo Lucci",
+     "emoji": "🎙️",
+     "desc": "Il presentatore"
+    },
+    {
+     "id": "nina",
+     "nome": "Nina",
+     "emoji": "💄",
+     "desc": "La truccatrice"
+    },
+    {
+     "id": "ricky",
+     "nome": "Ricky",
+     "emoji": "🥁",
+     "desc": "Il batterista"
+    }
+   ],
+   "come": [
+    {
+     "id": "cavo",
+     "nome": "Tagliando il cavo",
+     "emoji": "✂️"
+    },
+    {
+     "id": "mixer",
+     "nome": "Spegnendo il mixer",
+     "emoji": "🎛️"
+    },
+    {
+     "id": "batteria",
+     "nome": "Mettendo una batteria scarica",
+     "emoji": "🔋"
+    },
+    {
+     "id": "acqua",
+     "nome": "Versandoci dell'acqua",
+     "emoji": "💧"
+    },
+    {
+     "id": "disturbo",
+     "nome": "Disturbando il segnale",
+     "emoji": "📡"
+    }
+   ],
+   "perche": [
+    {
+     "id": "vincere",
+     "nome": "Vincere al suo posto",
+     "emoji": "🏆"
+    },
+    {
+     "id": "contratto",
+     "nome": "Vendetta per il contratto",
+     "emoji": "📝"
+    },
+    {
+     "id": "gelosia",
+     "nome": "Gelosia per una ex",
+     "emoji": "💔"
+    },
+    {
+     "id": "scommessa",
+     "nome": "Una scommessa clandestina",
+     "emoji": "🎰"
+    },
+    {
+     "id": "scandalo",
+     "nome": "Lo scandalo fa ascolti",
+     "emoji": "📰"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "palco",
+     "nome": "Palco",
+     "emoji": "🎤"
+    },
+    {
+     "id": "regia",
+     "nome": "Regia audio",
+     "emoji": "🎛️"
+    },
+    {
+     "id": "camerino",
+     "nome": "Camerino di Gigi",
+     "emoji": "🚪"
+    },
+    {
+     "id": "trucco",
+     "nome": "Sala trucco",
+     "emoji": "💄"
+    },
+    {
+     "id": "backstage",
+     "nome": "Backstage",
+     "emoji": "📦"
+    },
+    {
+     "id": "stampa",
+     "nome": "Sala stampa",
+     "emoji": "📰",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "palco",
+     "emoji": "🎙️",
+     "testo": "Il microfono di Gigi è un microfono SENZA FILI: non c'è nessun cavo da tagliare."
+    },
+    {
+     "stanza": "palco",
+     "emoji": "🎤",
+     "testo": "Carlo Lucci è rimasto sul palco a presentare dalle 21:00 alle 21:30, in diretta TV."
+    },
+    {
+     "stanza": "palco",
+     "emoji": "📡",
+     "testo": "Gli altri tre microfoni senza fili, sulla stessa frequenza, hanno funzionato perfettamente per tutta la sera."
+    },
+    {
+     "stanza": "regia",
+     "emoji": "🎛️",
+     "testo": "Il registro del mixer: mai spento, tutti gli altri canali sono rimasti attivi."
+    },
+    {
+     "stanza": "regia",
+     "emoji": "👥",
+     "testo": "Sergio è stato in regia tutta la serata con altri due tecnici: non si è mai alzato."
+    },
+    {
+     "stanza": "regia",
+     "emoji": "✅",
+     "testo": "Controllo delle 21:00 firmato da Sergio: microfono di Gigi carico al 100%, asciutto e funzionante."
+    },
+    {
+     "stanza": "regia",
+     "emoji": "💧",
+     "testo": "Dopo il disastro Sergio ha aperto il microfono: dentro è perfettamente asciutto."
+    },
+    {
+     "stanza": "camerino",
+     "emoji": "⏰",
+     "testo": "Gigi ha lasciato il microfono nel suo camerino dalle 21:10 alle 21:30, poi è salito sul palco."
+    },
+    {
+     "stanza": "camerino",
+     "emoji": "🗑️",
+     "testo": "Nel cestino del camerino di Gigi: una batteria usata, quasi a zero, di marca 'VoltMax'. In regia usano solo 'Durapil'."
+    },
+    {
+     "stanza": "camerino",
+     "emoji": "💼",
+     "testo": "Nella valigetta del manager, lasciata nel camerino: un pacco di batterie VoltMax da quattro. Ne manca una."
+    },
+    {
+     "stanza": "camerino",
+     "emoji": "📝",
+     "testo": "Il contratto tra Tony e Gigi scadeva a marzo: Gigi l'ha rinnovato la settimana scorsa 'con entusiasmo'."
+    },
+    {
+     "stanza": "trucco",
+     "emoji": "💄",
+     "testo": "Video del backstage: Nina trucca Mirka dalle 21:05 alle 21:35. Mirka non si alza mai dalla sedia."
+    },
+    {
+     "stanza": "trucco",
+     "emoji": "🏆",
+     "testo": "Mirka alla conferenza stampa: 'Quest'anno vinco io, a ogni costo'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "backstage",
+     "emoji": "🥁",
+     "testo": "Ricky ha provato con la band dalle 21:10 alle 21:30: la batteria si sente in tutte le registrazioni delle prove."
+    },
+    {
+     "stanza": "backstage",
+     "emoji": "💔",
+     "testo": "Ricky ha scritto all'ex di Gigi: 'quello non ti merita'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "backstage",
+     "emoji": "📰",
+     "testo": "Carlo Lucci ai giornalisti: 'uno scandalo fa sempre bene agli ascolti'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "backstage",
+     "emoji": "🍸",
+     "testo": "Tony dice che dalle 21:10 alle 21:30 era 'al bar del teatro'. Il barista non l'ha visto per tutta la sera."
+    },
+    {
+     "stanza": "backstage",
+     "emoji": "🪪",
+     "testo": "Appeso a un chiodo: il pass della sala stampa.",
+     "apre": "stampa"
+    },
+    {
+     "stanza": "stampa",
+     "emoji": "💻",
+     "testo": "Sul computer della sala stampa è rimasto aperto un sito di scommesse: 'Gigi Stella NON vince — quota 8,00 — puntata 5.000 euro'."
+    },
+    {
+     "stanza": "stampa",
+     "emoji": "👤",
+     "testo": "L'account del sito di scommesse è intestato ad 'A. Ferri'. Sull'accredito stampa: 'Antonio Ferri detto Tony, manager'."
+    }
+   ],
+   "soluzione": {
+    "chi": "tony",
+    "come": "batteria",
+    "perche": "scommessa",
+    "dove": "camerino"
+   },
+   "epilogo": "Tony aveva puntato 5.000 euro sulla sconfitta del suo stesso cantante. Mentre Gigi si preparava, nel camerino sostituisce la batteria del microfono con una VoltMax quasi scarica, presa dal suo pacco. Venti secondi di canzone, poi il silenzio. Peccato per il cestino… e per il computer della sala stampa."
+  },
+  {
+   "id": "fantasma",
+   "titolo": "Il Fantasma del Castello",
+   "emoji": "👻",
+   "livello": 2,
+   "intro": "Weekend al castello di Roccanera, appena messo in vendita. Da tre notti un FANTASMA con lenzuolo e catene terrorizza gli ospiti. Stanotte, a mezzanotte e dieci, è apparso nel salone ed è sparito nel nulla. I fantasmi non esistono. Le persone sì.",
+   "domanda": "Chi si nasconde sotto il lenzuolo?",
+   "domandaDove": "Dove ha nascosto il costume?",
+   "sospettati": [
+    {
+     "id": "ottavio",
+     "nome": "Marchese Ottavio",
+     "emoji": "🎩",
+     "desc": "Vuole vendere il castello"
+    },
+    {
+     "id": "agata",
+     "nome": "Governante Agata",
+     "emoji": "🧹",
+     "desc": "Vive qui da 40 anni"
+    },
+    {
+     "id": "gianni",
+     "nome": "Gianni Brivido",
+     "emoji": "📹",
+     "desc": "Youtuber di misteri"
+    },
+    {
+     "id": "marisa",
+     "nome": "Cuoca Marisa",
+     "emoji": "👩‍🍳",
+     "desc": "Non la pagano da mesi"
+    },
+    {
+     "id": "pino",
+     "nome": "Giardiniere Pino",
+     "emoji": "🌹",
+     "desc": "Sa tutto del castello"
+    },
+    {
+     "id": "ines",
+     "nome": "Nipote Ines",
+     "emoji": "🎻",
+     "desc": "Ama gli scherzi"
+    }
+   ],
+   "come": [
+    {
+     "id": "passaggio",
+     "nome": "Dal passaggio segreto",
+     "emoji": "📚"
+    },
+    {
+     "id": "scala",
+     "nome": "Dalla finestra con una scala",
+     "emoji": "🪜"
+    },
+    {
+     "id": "armatura",
+     "nome": "Nascondendosi nell'armatura",
+     "emoji": "🛡️"
+    },
+    {
+     "id": "camino",
+     "nome": "Dal camino",
+     "emoji": "🔥"
+    },
+    {
+     "id": "montacarichi",
+     "nome": "Col montacarichi",
+     "emoji": "🛗"
+    }
+   ],
+   "perche": [
+    {
+     "id": "compratori",
+     "nome": "Far scappare i compratori",
+     "emoji": "🏚️"
+    },
+    {
+     "id": "video",
+     "nome": "Un video virale",
+     "emoji": "📈"
+    },
+    {
+     "id": "vini",
+     "nome": "Coprire un furto di vini",
+     "emoji": "🍷"
+    },
+    {
+     "id": "vendetta",
+     "nome": "Vendetta contro il marchese",
+     "emoji": "😠"
+    },
+    {
+     "id": "scherzo",
+     "nome": "Scherzo di famiglia",
+     "emoji": "🤡"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "salone",
+     "nome": "Salone",
+     "emoji": "🕯️"
+    },
+    {
+     "id": "biblioteca",
+     "nome": "Biblioteca",
+     "emoji": "📚"
+    },
+    {
+     "id": "cucina",
+     "nome": "Cucina",
+     "emoji": "🍲"
+    },
+    {
+     "id": "torre",
+     "nome": "Torre",
+     "emoji": "🗼"
+    },
+    {
+     "id": "giardino",
+     "nome": "Giardino",
+     "emoji": "🌹"
+    },
+    {
+     "id": "cantina",
+     "nome": "Cantina dei vini",
+     "emoji": "🍷",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "salone",
+     "emoji": "👻",
+     "testo": "Il fantasma è apparso alle 00:10 nel salone ed è sparito verso la biblioteca, la cui porta era chiusa a chiave da dentro."
+    },
+    {
+     "stanza": "salone",
+     "emoji": "🏚️",
+     "testo": "I compratori milanesi: 'castello infestato, domattina ce ne andiamo e non lo compriamo più'."
+    },
+    {
+     "stanza": "salone",
+     "emoji": "🎥",
+     "testo": "Gianni ha ripreso tutto in diretta dal salone: è dietro la telecamera, si sente la sua voce che urla di paura."
+    },
+    {
+     "stanza": "salone",
+     "emoji": "📈",
+     "testo": "Gianni il giorno prima: 'Con un fantasma vero faccio un milione di visualizzazioni!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "salone",
+     "emoji": "💐",
+     "testo": "Agata mette mazzetti di lavanda in tutti gli armadi, nei cuscini, nei grembiuli: 'è la mia fissa'."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "📖",
+     "testo": "Dietro la libreria, un pannello che gira su se stesso: porta a una scala stretta che scende… verso la cantina."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "🔥",
+     "testo": "Il camino della biblioteca è murato: targa 'chiuso per sicurezza, 1950'."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "🪟",
+     "testo": "La finestra della biblioteca è a quindici metri d'altezza, con le sbarre."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "🗝️",
+     "testo": "In un cassetto della scrivania: una chiave antica con l'etichetta 'CANTINA'.",
+     "apre": "cantina"
+    },
+    {
+     "stanza": "torre",
+     "emoji": "🛡️",
+     "testo": "L'armatura della torre è arrugginita: le giunture non si muovono da secoli, dentro ci sono le ragnatele."
+    },
+    {
+     "stanza": "torre",
+     "emoji": "📞",
+     "testo": "Il marchese era nella torre in videochiamata col notaio per la vendita, dalle 23:55 alle 00:30: c'è la registrazione."
+    },
+    {
+     "stanza": "torre",
+     "emoji": "✉️",
+     "testo": "Nel grembiule di Agata, una lettera dei compratori: 'con i nuovi proprietari il personale verrà sostituito'."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🛗",
+     "testo": "Il montacarichi è rotto da una settimana: cartello del tecnico, 'NON USARE'."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🍞",
+     "testo": "Alle 00:10 Marisa impastava il pane per domani con l'aiuto di Pino: tutti e due infarinati fino ai gomiti, li ha visti il cameriere."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "😠",
+     "testo": "Marisa: 'il marchese non mi paga da tre mesi, me la pagherà!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🛏️",
+     "testo": "Agata dice di essere andata a letto alle 23:00 'come ogni sera'. Nessuno l'ha vista salire."
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "🍷",
+     "testo": "Nella serra di Pino, una cassa di vini pregiati… con lo scontrino dell'enoteca del paese.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "🎻",
+     "testo": "Ines ha suonato il violino in giardino dalle 23:50 alle 00:30: gli ospiti erano tutti affacciati ad ascoltarla."
+    },
+    {
+     "stanza": "giardino",
+     "emoji": "🤡",
+     "testo": "Ines ai parenti: 'il miglior scherzo dell'anno lo faccio io!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "cantina",
+     "emoji": "👻",
+     "testo": "In fondo alla scala segreta: un lenzuolo con due buchi per gli occhi e delle catene di latta. Il lenzuolo profuma di LAVANDA."
+    }
+   ],
+   "soluzione": {
+    "chi": "agata",
+    "come": "passaggio",
+    "perche": "compratori",
+    "dove": "cantina"
+   },
+   "epilogo": "Agata vive a Roccanera da quarant'anni e i nuovi padroni l'avrebbero mandata via. Così ogni notte diventa il fantasma, sparisce nel passaggio segreto dietro la libreria e nasconde il lenzuolo in cantina. I compratori sono scappati… ma il lenzuolo profumava della sua lavanda."
+  },
+  {
+   "id": "matrimonio",
+   "titolo": "Le Fedi Scomparse",
+   "emoji": "💍",
+   "livello": 2,
+   "intro": "Matrimonio di Sandra e Gigi, chiesetta di campagna. Alle 10:40 l'organo si inceppa, tutti si girano… e quando il prete prende il cuscino, le FEDI non ci sono più. La sposa piange, lo sposo suda, la suocera sorride.",
+   "domanda": "Chi ha preso le fedi?",
+   "domandaDove": "Dove le ha nascoste?",
+   "sospettati": [
+    {
+     "id": "bobo",
+     "nome": "Bobo",
+     "emoji": "🤵",
+     "desc": "Il testimone burlone"
+    },
+    {
+     "id": "cinzia",
+     "nome": "Cinzia",
+     "emoji": "👗",
+     "desc": "La damigella"
+    },
+    {
+     "id": "mafalda",
+     "nome": "Mafalda",
+     "emoji": "👒",
+     "desc": "La mamma dello sposo"
+    },
+    {
+     "id": "ciro",
+     "nome": "Ciro",
+     "emoji": "📷",
+     "desc": "Il fotografo"
+    },
+    {
+     "id": "lino",
+     "nome": "Don Lino",
+     "emoji": "⛪",
+     "desc": "Il parroco"
+    },
+    {
+     "id": "elio",
+     "nome": "Elio",
+     "emoji": "🎹",
+     "desc": "L'organista"
+    }
+   ],
+   "come": [
+    {
+     "id": "bouquet",
+     "nome": "Nel bouquet",
+     "emoji": "💐"
+    },
+    {
+     "id": "tasca",
+     "nome": "Nel taschino della giacca",
+     "emoji": "🧥"
+    },
+    {
+     "id": "torta",
+     "nome": "Dentro la torta",
+     "emoji": "🎂"
+    },
+    {
+     "id": "cuscino",
+     "nome": "Scambiando il cuscino",
+     "emoji": "🛏️"
+    },
+    {
+     "id": "cappello",
+     "nome": "Nel cappello",
+     "emoji": "👒"
+    }
+   ],
+   "perche": [
+    {
+     "id": "matrimonio",
+     "nome": "Non voleva il matrimonio",
+     "emoji": "💔"
+    },
+    {
+     "id": "soldi",
+     "nome": "Rivenderle",
+     "emoji": "💰"
+    },
+    {
+     "id": "gelosia",
+     "nome": "Era innamorata dello sposo",
+     "emoji": "😍"
+    },
+    {
+     "id": "scherzo",
+     "nome": "Scherzo da testimone",
+     "emoji": "🤡"
+    },
+    {
+     "id": "paga",
+     "nome": "Non era stato pagato",
+     "emoji": "💸"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "chiesa",
+     "nome": "Chiesa",
+     "emoji": "⛪"
+    },
+    {
+     "id": "sacrestia",
+     "nome": "Sacrestia",
+     "emoji": "📿"
+    },
+    {
+     "id": "sagrato",
+     "nome": "Sagrato",
+     "emoji": "🌸"
+    },
+    {
+     "id": "ricevimento",
+     "nome": "Villa del ricevimento",
+     "emoji": "🥂"
+    },
+    {
+     "id": "canonica",
+     "nome": "Canonica",
+     "emoji": "🏡"
+    },
+    {
+     "id": "parcheggio",
+     "nome": "Parcheggio",
+     "emoji": "🚗",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "chiesa",
+     "emoji": "📸",
+     "testo": "Foto delle 10:30: le fedi brillano sul cuscino, sull'altare."
+    },
+    {
+     "stanza": "chiesa",
+     "emoji": "🎹",
+     "testo": "Alle 10:40 l'organo si inceppa: per tre minuti tutti guardano Elio che prende a pugni la tastiera."
+    },
+    {
+     "stanza": "chiesa",
+     "emoji": "💄",
+     "testo": "Il cuscino portafedi è quello di stamattina: c'è ancora la macchia di rossetto della sposa."
+    },
+    {
+     "stanza": "chiesa",
+     "emoji": "📷",
+     "testo": "Le foto di Ciro dalle 10:40 alle 10:43, scattate dal fondo della chiesa: Bobo e Cinzia in prima fila, immobili, che guardano l'organo."
+    },
+    {
+     "stanza": "chiesa",
+     "emoji": "👒",
+     "testo": "In una foto delle 10:41 si vede un enorme cappello LILLA che si sporge verso l'altare."
+    },
+    {
+     "stanza": "sacrestia",
+     "emoji": "📿",
+     "testo": "Don Lino era in sacrestia a cambiarsi con il chierichetto dalle 10:35 alle 10:45: l'organo l'ha fatto uscire di corsa."
+    },
+    {
+     "stanza": "sacrestia",
+     "emoji": "🧾",
+     "testo": "Ricevuta appesa in sacrestia: il fotografo Ciro è stato pagato in anticipo, bonifico di lunedì."
+    },
+    {
+     "stanza": "sagrato",
+     "emoji": "💐",
+     "testo": "Il fiorista: 'il bouquet della sposa l'ho consegnato alle 11:00, dopo il casino'."
+    },
+    {
+     "stanza": "sagrato",
+     "emoji": "😍",
+     "testo": "Cinzia, al sagrato: 'al liceo doveva sposare me, non lei'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "sagrato",
+     "emoji": "🤡",
+     "testo": "Bobo aveva preparato lo scherzo: fedi finte di gomma nel taschino. Nel taschino ci sono solo quelle di gomma."
+    },
+    {
+     "stanza": "sagrato",
+     "emoji": "🗣️",
+     "testo": "Mafalda alla parrucchiera, ieri: 'questo matrimonio non s'ha da fare'."
+    },
+    {
+     "stanza": "ricevimento",
+     "emoji": "🎂",
+     "testo": "La torta nuziale è nella cella frigorifera della villa, a venti chilometri dalla chiesa."
+    },
+    {
+     "stanza": "ricevimento",
+     "emoji": "💰",
+     "testo": "Le fedi sono d'acciaio con incisione 'S&G': il gioielliere dice che valgono 40 euro in tutto."
+    },
+    {
+     "stanza": "canonica",
+     "emoji": "👒",
+     "testo": "La perpetua: 'il cappello di Mafalda? Lilla, enorme, con una tasca interna. L'ha cucito lei'."
+    },
+    {
+     "stanza": "canonica",
+     "emoji": "🗝️",
+     "testo": "Il parcheggiatore lascia le chiavi delle auto degli invitati in canonica. Ve le presta.",
+     "apre": "parcheggio"
+    },
+    {
+     "stanza": "canonica",
+     "emoji": "🛏️",
+     "testo": "Il cuscino di riserva è ancora nella sua scatola, chiusa col nastro adesivo."
+    },
+    {
+     "stanza": "parcheggio",
+     "emoji": "🚗",
+     "testo": "Nel cruscotto della Panda lilla di Mafalda: due fedi con l'incisione 'S&G'."
+    }
+   ],
+   "soluzione": {
+    "chi": "mafalda",
+    "come": "cappello",
+    "perche": "matrimonio",
+    "dove": "parcheggio"
+   },
+   "epilogo": "Mafalda non voleva che il suo Gigi sposasse Sandra. Quando l'organo si inceppa, si sporge col suo cappellone lilla, fa scivolare le fedi nella tasca interna e durante la confusione le porta nella sua Panda. Il matrimonio si è fatto lo stesso: con le fedi di gomma di Bobo."
+  },
+  {
+   "id": "crociera",
+   "titolo": "Giallo in Crociera",
+   "emoji": "🚢",
+   "livello": 3,
+   "intro": "Nave 'Bella Ondina', serata di gala. La Contessa Ludovica rimette la collana 'Lacrima Blu' nella cassaforte della cabina e scende alla cena del capitano. Alle 21:40 torna in cabina: la cassaforte è aperta e la collana sparita. Siamo in mezzo al mare: il ladro è ancora a bordo.",
+   "domanda": "Chi ha rubato la Lacrima Blu?",
+   "domandaDove": "Dove l'ha nascosta?",
+   "sospettati": [
+    {
+     "id": "remo",
+     "nome": "Capitano Remo",
+     "emoji": "⚓",
+     "desc": "Padrone di casa a cena"
+    },
+    {
+     "id": "alfred",
+     "nome": "Alfred",
+     "emoji": "🎩",
+     "desc": "Il maggiordomo della contessa"
+    },
+    {
+     "id": "filippo",
+     "nome": "Filippo",
+     "emoji": "🕺",
+     "desc": "Il nipote della contessa"
+    },
+    {
+     "id": "stella",
+     "nome": "Stella",
+     "emoji": "🎤",
+     "desc": "La cantante di bordo"
+    },
+    {
+     "id": "zarkan",
+     "nome": "Mago Zarkan",
+     "emoji": "🪄",
+     "desc": "Lo show delle 21"
+    },
+    {
+     "id": "elsa",
+     "nome": "Dott.ssa Elsa",
+     "emoji": "🩺",
+     "desc": "Il medico di bordo"
+    }
+   ],
+   "come": [
+    {
+     "id": "combinazione",
+     "nome": "Con la combinazione",
+     "emoji": "🔢"
+    },
+    {
+     "id": "tessera",
+     "nome": "Con una tessera del personale",
+     "emoji": "💳"
+    },
+    {
+     "id": "balcone",
+     "nome": "Dal balcone",
+     "emoji": "🪜"
+    },
+    {
+     "id": "trucco",
+     "nome": "Con un trucco di prestigio",
+     "emoji": "🃏"
+    },
+    {
+     "id": "trapano",
+     "nome": "Forzando la cassaforte",
+     "emoji": "🔩"
+    }
+   ],
+   "perche": [
+    {
+     "id": "casino",
+     "nome": "Debiti al casinò",
+     "emoji": "🎰"
+    },
+    {
+     "id": "eredita",
+     "nome": "Un'eredità anticipata",
+     "emoji": "💰"
+    },
+    {
+     "id": "vendetta",
+     "nome": "Vendetta per un licenziamento",
+     "emoji": "😤"
+    },
+    {
+     "id": "amore",
+     "nome": "Un regalo d'amore",
+     "emoji": "💍"
+    },
+    {
+     "id": "spettacolo",
+     "nome": "Pubblicità per lo spettacolo",
+     "emoji": "✨"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "sala",
+     "nome": "Sala da pranzo",
+     "emoji": "🍽️"
+    },
+    {
+     "id": "cabina",
+     "nome": "Cabina della contessa",
+     "emoji": "🛏️",
+     "chiusa": true
+    },
+    {
+     "id": "ponte",
+     "nome": "Ponte",
+     "emoji": "🌊"
+    },
+    {
+     "id": "casino",
+     "nome": "Casinò",
+     "emoji": "🎰"
+    },
+    {
+     "id": "teatro",
+     "nome": "Teatro",
+     "emoji": "🎭"
+    },
+    {
+     "id": "alloggi",
+     "nome": "Alloggi del personale",
+     "emoji": "🧺"
+    },
+    {
+     "id": "infermeria",
+     "nome": "Infermeria",
+     "emoji": "🩺",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "sala",
+     "emoji": "⏰",
+     "testo": "Cena del capitano dalle 20:00 alle 21:30. La contessa ha chiuso la collana in cassaforte alle 19:50, davanti ad Alfred."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "🚪",
+     "testo": "A cena ci sono state solo due assenze: Filippo dalle 20:30 alle 20:45 e la dottoressa dalle 20:50 alle 21:05, 'chiamata per un passeggero col mal di mare'."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "⚓",
+     "testo": "Il capitano non si è mai alzato da tavola: alle 21:00 ha fatto anche il brindisi."
+    },
+    {
+     "stanza": "sala",
+     "emoji": "💳",
+     "testo": "La contessa presta ai detective la tessera della sua cabina.",
+     "apre": "cabina"
+    },
+    {
+     "stanza": "cabina",
+     "emoji": "🔩",
+     "testo": "La cassaforte è aperta ma intatta: nessun graffio, nessun segno di trapano."
+    },
+    {
+     "stanza": "cabina",
+     "emoji": "🔢",
+     "testo": "Sulla cassaforte un adesivo: 'Modello senza combinazione: si apre SOLO con la tessera della cabina o con una tessera del personale'."
+    },
+    {
+     "stanza": "cabina",
+     "emoji": "🪟",
+     "testo": "La porta del balcone è bloccata dall'interno con il fermo di sicurezza."
+    },
+    {
+     "stanza": "cabina",
+     "emoji": "📟",
+     "testo": "Registro elettronico della porta: aperta alle 20:56 con la tessera del personale 'MED-2'."
+    },
+    {
+     "stanza": "ponte",
+     "emoji": "🌊",
+     "testo": "Il marinaio di guardia: 'Filippo è stato qui fuori dalle 20:30 alle 20:45 in videochiamata con la fidanzata, l'ho visto tutto il tempo'."
+    },
+    {
+     "stanza": "ponte",
+     "emoji": "💰",
+     "testo": "Filippo a un amico: 'quando la zia non ci sarà più, sarò ricco'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "ponte",
+     "emoji": "🗝️",
+     "testo": "Il marinaio ha il passe-partout dell'infermeria per le emergenze. Ve lo presta.",
+     "apre": "infermeria"
+    },
+    {
+     "stanza": "teatro",
+     "emoji": "🪄",
+     "testo": "Lo show di Zarkan 'Il diamante che scompare': dalle 20:45 alle 21:30, davanti a duecento persone. Stella gli faceva da assistente sul palco."
+    },
+    {
+     "stanza": "teatro",
+     "emoji": "💎",
+     "testo": "Nel camerino di Zarkan c'è una Lacrima Blu finta: è il suo oggetto di scena da dieci anni.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "teatro",
+     "emoji": "💍",
+     "testo": "Stella: 'il capitano mi ha promesso un gioiello, prima o poi'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "alloggi",
+     "emoji": "😤",
+     "testo": "Alfred è stato licenziato ieri con una lettera: 'questa è la sua ultima crociera'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "alloggi",
+     "emoji": "🍷",
+     "testo": "I camerieri: 'Alfred ha servito il vino al tavolo del capitano per tutta la cena, non è mai uscito'."
+    },
+    {
+     "stanza": "casino",
+     "emoji": "🎰",
+     "testo": "Il croupier: 'la dottoressa ha perso 12.000 euro questa settimana. Deve pagare prima dello sbarco'."
+    },
+    {
+     "stanza": "casino",
+     "emoji": "🥼",
+     "testo": "Alle 21:15 qualcuno ha chiesto al cassiere quanto vale 'un diamante blu grande così'. Il cassiere ricorda solo un camice bianco sotto il cappotto."
+    },
+    {
+     "stanza": "infermeria",
+     "emoji": "📒",
+     "testo": "Registro dell'infermeria: stasera nessun passeggero con il mal di mare. Nessuna visita."
+    },
+    {
+     "stanza": "infermeria",
+     "emoji": "🪪",
+     "testo": "Le tessere dell'infermeria: MED-1 della dottoressa, MED-2 dell'infermiere, in ferie da una settimana. La MED-2 dovrebbe essere nel cassetto… che è vuoto."
+    },
+    {
+     "stanza": "infermeria",
+     "emoji": "💊",
+     "testo": "In un barattolo di vitamine nell'armadietto dei farmaci: qualcosa di pesante che tintinna. È la Lacrima Blu!"
+    }
+   ],
+   "soluzione": {
+    "chi": "elsa",
+    "come": "tessera",
+    "perche": "casino",
+    "dove": "infermeria"
+   },
+   "epilogo": "La dottoressa Elsa doveva 12.000 euro al casinò di bordo. A cena si inventa un passeggero col mal di mare, prende la tessera MED-2 dell'infermiere in ferie, apre la cabina e la cassaforte, e nasconde la Lacrima Blu in un barattolo di vitamine. Ma un medico che chiede quanto vale un diamante, col camice addosso, non passa inosservato."
+  },
+  {
+   "id": "cena",
+   "titolo": "Cena con Delitto",
+   "emoji": "🕯️",
+   "livello": 3,
+   "intro": "Villa Torrebianca, una cena di famiglia. Alle 22:30 il vecchio Conte Ugo viene trovato addormentato in biblioteca, impossibile svegliarlo: SONNIFERO. Dalla scrivania è sparito il nuovo testamento, che domattina il notaio avrebbe letto a tutti. Il Conte sta bene. Il testamento, chissà.",
+   "domanda": "Chi ha addormentato il Conte?",
+   "domandaDove": "Dove ha nascosto il testamento?",
+   "sospettati": [
+    {
+     "id": "livia",
+     "nome": "Contessa Livia",
+     "emoji": "👸",
+     "desc": "La moglie del Conte"
+    },
+    {
+     "id": "lapo",
+     "nome": "Lapo",
+     "emoji": "🏌️",
+     "desc": "Il figlio, pieno di debiti"
+    },
+    {
+     "id": "beatrice",
+     "nome": "Beatrice",
+     "emoji": "📚",
+     "desc": "La figlia ribelle"
+    },
+    {
+     "id": "ernesto",
+     "nome": "Ernesto",
+     "emoji": "📋",
+     "desc": "Il segretario"
+    },
+    {
+     "id": "ricci",
+     "nome": "Dottor Ricci",
+     "emoji": "🩺",
+     "desc": "Il medico di famiglia"
+    },
+    {
+     "id": "gaston",
+     "nome": "Chef Gaston",
+     "emoji": "👨‍🍳",
+     "desc": "Il cuoco permaloso"
+    }
+   ],
+   "come": [
+    {
+     "id": "caffe",
+     "nome": "Nel caffè",
+     "emoji": "☕"
+    },
+    {
+     "id": "vino",
+     "nome": "Nel vino rosso",
+     "emoji": "🍷"
+    },
+    {
+     "id": "zuppa",
+     "nome": "Nella zuppa",
+     "emoji": "🥣"
+    },
+    {
+     "id": "cioccolatino",
+     "nome": "Nel cioccolatino",
+     "emoji": "🍫"
+    },
+    {
+     "id": "te",
+     "nome": "Nel tè",
+     "emoji": "🫖"
+    }
+   ],
+   "perche": [
+    {
+     "id": "testamento",
+     "nome": "Era stato tolto dal testamento",
+     "emoji": "📜"
+    },
+    {
+     "id": "debiti",
+     "nome": "Debiti di gioco",
+     "emoji": "🎲"
+    },
+    {
+     "id": "amore",
+     "nome": "Un amore proibito",
+     "emoji": "💌"
+    },
+    {
+     "id": "vendetta",
+     "nome": "Vendetta per un vecchio torto",
+     "emoji": "😤"
+    },
+    {
+     "id": "segreto",
+     "nome": "Proteggere un segreto di famiglia",
+     "emoji": "🤐"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "pranzo",
+     "nome": "Sala da pranzo",
+     "emoji": "🍽️"
+    },
+    {
+     "id": "biblioteca",
+     "nome": "Biblioteca",
+     "emoji": "📚"
+    },
+    {
+     "id": "cucina",
+     "nome": "Cucina",
+     "emoji": "👨‍🍳"
+    },
+    {
+     "id": "serra",
+     "nome": "Serra delle orchidee",
+     "emoji": "🌿"
+    },
+    {
+     "id": "studio",
+     "nome": "Studio del segretario",
+     "emoji": "📋"
+    },
+    {
+     "id": "camera",
+     "nome": "Camera del Conte",
+     "emoji": "🛏️",
+     "chiusa": true
+    },
+    {
+     "id": "biliardo",
+     "nome": "Sala biliardo",
+     "emoji": "🎱"
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "pranzo",
+     "emoji": "🥣",
+     "testo": "Zuppa e vino rosso erano gli stessi per tutti gli otto commensali: nessuno, a parte il Conte, ha avuto sonno."
+    },
+    {
+     "stanza": "pranzo",
+     "emoji": "☕",
+     "testo": "Lo chef: 'il Conte non beve MAI caffè dopo le sei di sera, gli fa venire le palpitazioni'."
+    },
+    {
+     "stanza": "pranzo",
+     "emoji": "🤕",
+     "testo": "La Contessa Livia ha lasciato la tavola alle 21:30: 'vado a letto, ho l'emicrania'."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "🍫",
+     "testo": "Il Conte dormiva sulla poltrona; sul tavolino, la carta argentata di un cioccolatino ripiegata con cura."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "✉️",
+     "testo": "Il cassetto della scrivania è aperto: c'è solo la busta vuota, 'NUOVO TESTAMENTO – da leggere domani davanti al notaio'."
+    },
+    {
+     "stanza": "biblioteca",
+     "emoji": "🌱",
+     "testo": "Sul tappeto della biblioteca, briciole di terriccio scuro, umido."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🫖",
+     "testo": "Stasera nessuno ha preparato il tè: la teiera è pulita e asciutta nella credenza."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "🍽️",
+     "testo": "Dalle 21:30 alle 22:30 Gaston lavava i piatti con due aiutanti: non è uscito dalla cucina."
+    },
+    {
+     "stanza": "cucina",
+     "emoji": "😤",
+     "testo": "Gaston è stato licenziato e riassunto tre volte: 'un giorno gliela faccio pagare, al Conte'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "studio",
+     "emoji": "📞",
+     "testo": "Ernesto dalle 21:30 alle 22:30 era al telefono col notaio per sistemare l'appuntamento di domani: il notaio lo conferma."
+    },
+    {
+     "stanza": "studio",
+     "emoji": "📄",
+     "testo": "Nel cestino di Ernesto, una bozza strappata del testamento: '…e voglio che si sappia la verità: Lapo non è mio figlio di sangue…'."
+    },
+    {
+     "stanza": "studio",
+     "emoji": "🗝️",
+     "testo": "Ernesto custodisce la chiave della camera del Conte. Ve la presta.",
+     "apre": "camera"
+    },
+    {
+     "stanza": "biliardo",
+     "emoji": "🎱",
+     "testo": "Segnapunti del biliardo: Lapo contro il Dottor Ricci, partita dalle 21:40 alle 22:30, con gli orari di ogni buca."
+    },
+    {
+     "stanza": "biliardo",
+     "emoji": "🎲",
+     "testo": "Nella giacca di Lapo, una lettera minacciosa: 'O paghi i 30.000 euro entro venerdì…'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "biliardo",
+     "emoji": "💊",
+     "testo": "Nella borsa del dottore c'è il sonnifero, ovviamente. Ne manca una pastiglia: 'l'ho data ieri alla Contessa, diceva di non dormire'."
+    },
+    {
+     "stanza": "serra",
+     "emoji": "🌸",
+     "testo": "Le orchidee sono la passione della Contessa: nessuno, nemmeno il giardiniere, può toccarle."
+    },
+    {
+     "stanza": "serra",
+     "emoji": "🪴",
+     "testo": "Nel vaso della grande orchidea bianca, la terra è stata smossa di fresco."
+    },
+    {
+     "stanza": "serra",
+     "emoji": "💌",
+     "testo": "Beatrice scrive lettere d'amore al giardiniere: il Conte ha minacciato di diseredarla.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "serra",
+     "emoji": "🎹",
+     "testo": "La governante ha sentito Beatrice suonare il pianoforte in camera sua, senza interruzioni, dalle 21:30 alle 22:30. Era la sonata che studia da mesi, con gli stessi errori di sempre."
+    },
+    {
+     "stanza": "camera",
+     "emoji": "🍬",
+     "testo": "Sul comodino del Conte, la scatola dei suoi cioccolatini: 'ogni sera alle 21:45 la Contessa me ne porta uno', dice la dedica. Un cioccolatino è stato aperto e richiuso."
+    },
+    {
+     "stanza": "camera",
+     "emoji": "👣",
+     "testo": "Sulla moquette della camera, impronte di pantofole sporche di terriccio."
+    }
+   ],
+   "soluzione": {
+    "chi": "livia",
+    "come": "cioccolatino",
+    "perche": "segreto",
+    "dove": "serra"
+   },
+   "epilogo": "Il nuovo testamento avrebbe rivelato a tutti che Lapo non era figlio del Conte. Per proteggere il segreto, la Contessa Livia finge l'emicrania, mette nel cioccolatino della sera la pastiglia presa dal dottore, aspetta che il Conte si addormenti e seppellisce il testamento nel vaso della sua orchidea preferita. Il terriccio sulle pantofole l'ha tradita."
+  },
+  {
+   "id": "startup",
+   "titolo": "Blackout alla Startup",
+   "emoji": "🚀",
+   "livello": 3,
+   "intro": "PizzaChain, la startup che 'rivoluzionerà la pizza'. Ore 11:00, demo davanti agli investitori: il CEO preme INVIO e sullo schermo compare 'FILE NON TROVATO'. Il server è vuoto. Qualcuno ha sabotato la demo da dentro l'ufficio.",
+   "domanda": "Chi ha sabotato la demo?",
+   "domandaDove": "Dove ha agito?",
+   "sospettati": [
+    {
+     "id": "matteo",
+     "nome": "Matteo",
+     "emoji": "🚀",
+     "desc": "Il CEO"
+    },
+    {
+     "id": "silvia",
+     "nome": "Silvia",
+     "emoji": "💻",
+     "desc": "La CTO"
+    },
+    {
+     "id": "enea",
+     "nome": "Enea",
+     "emoji": "☕",
+     "desc": "Lo stagista"
+    },
+    {
+     "id": "frida",
+     "nome": "Frida",
+     "emoji": "🎨",
+     "desc": "La designer"
+    },
+    {
+     "id": "ferraris",
+     "nome": "Ferraris",
+     "emoji": "💼",
+     "desc": "L'investitore rivale"
+    },
+    {
+     "id": "oreste",
+     "nome": "Oreste",
+     "emoji": "🧽",
+     "desc": "Addetto alle pulizie"
+    }
+   ],
+   "come": [
+    {
+     "id": "spina",
+     "nome": "Staccando la spina",
+     "emoji": "🔌"
+    },
+    {
+     "id": "chiavetta",
+     "nome": "Cancellando i file con una chiavetta",
+     "emoji": "💾"
+    },
+    {
+     "id": "caffe",
+     "nome": "Rovesciando caffè sul portatile",
+     "emoji": "☕"
+    },
+    {
+     "id": "wifi",
+     "nome": "Cambiando la password del wifi",
+     "emoji": "📶"
+    },
+    {
+     "id": "virus",
+     "nome": "Con un virus via email",
+     "emoji": "📧"
+    }
+   ],
+   "perche": [
+    {
+     "id": "concorrenza",
+     "nome": "Farsi assumere dalla concorrenza",
+     "emoji": "🏢"
+    },
+    {
+     "id": "prezzo",
+     "nome": "Comprarla a poco",
+     "emoji": "📉"
+    },
+    {
+     "id": "idea",
+     "nome": "Vendetta per un'idea rubata",
+     "emoji": "💡"
+    },
+    {
+     "id": "bug",
+     "nome": "Nascondere un bug enorme",
+     "emoji": "🐛"
+    },
+    {
+     "id": "ringraziata",
+     "nome": "Nessuno la ringrazia mai",
+     "emoji": "😤"
+    }
+   ],
+   "stanze": [
+    {
+     "id": "open",
+     "nome": "Open space",
+     "emoji": "🖥️"
+    },
+    {
+     "id": "riunioni",
+     "nome": "Sala riunioni",
+     "emoji": "📊"
+    },
+    {
+     "id": "cucinetta",
+     "nome": "Cucinetta",
+     "emoji": "☕"
+    },
+    {
+     "id": "terrazzo",
+     "nome": "Terrazzo",
+     "emoji": "🌆"
+    },
+    {
+     "id": "sgabuzzino",
+     "nome": "Sgabuzzino",
+     "emoji": "🧹"
+    },
+    {
+     "id": "server",
+     "nome": "Sala server",
+     "emoji": "🗄️",
+     "chiusa": true
+    }
+   ],
+   "indizi": [
+    {
+     "stanza": "riunioni",
+     "emoji": "💡",
+     "testo": "La corrente non è mai andata via: il proiettore, le luci e la macchinetta del caffè hanno funzionato per tutta la mattina."
+    },
+    {
+     "stanza": "riunioni",
+     "emoji": "💻",
+     "testo": "Il portatile della demo è asciutto e funziona benissimo: è il server che è vuoto."
+    },
+    {
+     "stanza": "riunioni",
+     "emoji": "🎥",
+     "testo": "Registrazione della call: dalle 10:30 alle 11:00 Frida e il CEO sistemano le slide in sala riunioni, senza mai uscire."
+    },
+    {
+     "stanza": "riunioni",
+     "emoji": "📉",
+     "testo": "Ferraris agli altri investitori: 'se la demo va male, questa startup me la compro per due soldi'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "open",
+     "emoji": "📶",
+     "testo": "Il wifi non è mai saltato: gli investitori hanno twittato in diretta il disastro."
+    },
+    {
+     "stanza": "open",
+     "emoji": "📧",
+     "testo": "L'antivirus: nessuna email sospetta in arrivo, nessun virus trovato."
+    },
+    {
+     "stanza": "open",
+     "emoji": "🐱",
+     "testo": "Frida ha adesivi di gattini dappertutto: tutti ROSA, sono il suo marchio."
+    },
+    {
+     "stanza": "open",
+     "emoji": "🟣",
+     "testo": "Sul portatile della CTO, un adesivo di gattino VIOLA. Accanto, il segno di un altro adesivo staccato."
+    },
+    {
+     "stanza": "open",
+     "emoji": "😤",
+     "testo": "Frida, giorni fa: 'nessuno mi ringrazia mai per il logo!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "cucinetta",
+     "emoji": "☕",
+     "testo": "Lo scontrino del bar sotto l'ufficio: 12 cappuccini alle 10:41. 'Li ho presi io', dice Enea, e il barista lo conferma."
+    },
+    {
+     "stanza": "cucinetta",
+     "emoji": "🏢",
+     "testo": "Sul frigo, un'email stampata: Enea ha un colloquio domani con la concorrenza.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "cucinetta",
+     "emoji": "🪪",
+     "testo": "Sulla macchinetta del caffè, dimenticato: il badge dello stagista. Apre la sala server.",
+     "apre": "server"
+    },
+    {
+     "stanza": "sgabuzzino",
+     "emoji": "🧽",
+     "testo": "Il cartellino di Oreste: entrata 6:00, uscita 9:00. Poi è andato via."
+    },
+    {
+     "stanza": "sgabuzzino",
+     "emoji": "💡",
+     "testo": "Oreste brontola: 'l'idea della pizza col blockchain era mia, me l'hanno rubata a una cena!'.",
+     "depistaggio": true
+    },
+    {
+     "stanza": "sgabuzzino",
+     "emoji": "📋",
+     "testo": "Elenco dei badge: 01 CEO, 03 stagista, 05 designer, 07 CTO, 09 pulizie."
+    },
+    {
+     "stanza": "terrazzo",
+     "emoji": "🗑️",
+     "testo": "Nel cestino del terrazzo, un foglio stampato: 'BUG CRITICO: l'app crasha dopo 30 secondi. NON DIRE NIENTE AGLI INVESTITORI'."
+    },
+    {
+     "stanza": "terrazzo",
+     "emoji": "🗣️",
+     "testo": "La CTO dice che dalle 10:30 alle 11:00 era in terrazzo a ripassare il discorso. Nessuno l'ha vista."
+    },
+    {
+     "stanza": "terrazzo",
+     "emoji": "💼",
+     "testo": "Reception: Ferraris è arrivato alle 10:55. Gli ospiti non hanno badge per la sala server."
+    },
+    {
+     "stanza": "server",
+     "emoji": "📟",
+     "testo": "Registro accessi della sala server: badge 09 alle 8:00, badge 07 alle 10:42."
+    },
+    {
+     "stanza": "server",
+     "emoji": "💾",
+     "testo": "Infilata nel server: una chiavetta USB vuota, con un adesivo a forma di gattino VIOLA."
+    }
+   ],
+   "soluzione": {
+    "chi": "silvia",
+    "come": "chiavetta",
+    "perche": "bug",
+    "dove": "server"
+   },
+   "epilogo": "Silvia, la CTO, sapeva che l'app crashava dopo trenta secondi: davanti agli investitori sarebbe stato un disastro, e tutta colpa sua. Alle 10:42 entra in sala server col suo badge e cancella la demo con una chiavetta, così la colpa sarebbe stata di un 'sabotaggio misterioso'. Ma il gattino viola veniva dal suo portatile."
+  }
+ ]
 }

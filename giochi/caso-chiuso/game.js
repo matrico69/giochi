@@ -1,12 +1,14 @@
 // ============================================================
 //  CASO CHIUSO 🕵️  — investigazione COOPERATIVA
-//  Sulla TV: il caso, le stanze, i sospettati e il diario.
-//  Sui telefoni: gli indizi, ognuno vede SOLO i suoi → bisogna
-//  raccontarli a voce. A turno si perquisisce una stanza: 2 indizi,
-//  uno a chi cerca e uno a un compagno. Si scartano i sospettati
-//  insieme, poi l'accusa: CHI, COME e PERCHÉ (voto dai telefoni).
-//  Si vince o si perde tutti insieme: 1-3 ⭐ (serve il colpevole).
-//  Casi in casi.json (stanze, indizi, soluzione, epilogo).
+//  Sulla TV: il caso, le stanze, la lavagna (chi/come/perché/dove)
+//  e il diario. Sui telefoni: gli indizi, ognuno vede SOLO i suoi →
+//  bisogna raccontarli a voce e incastrarli. A turno si perquisisce
+//  una stanza: 2 indizi, uno a chi cerca e uno a un compagno. Alcune
+//  stanze sono CHIUSE: si aprono trovando l'indizio con la chiave.
+//  Taccuino condiviso: si barrano sospettati, modi, moventi e luoghi.
+//  Accusa: CHI, COME, PERCHÉ e DOVE (voto dai telefoni), 1-4 ⭐
+//  (serve il colpevole giusto). Casi in casi.json; i casi risolti
+//  restano nell'archivio (localStorage del Mac 'caciara-casi').
 // ============================================================
 
 function css() {
@@ -15,6 +17,11 @@ function css() {
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+const CAMPI = [['chi', 'sospettati', '🕵️', 'Chi'], ['come', 'come', '🔧', 'Come'], ['perche', 'perche', '💭', 'Perché'], ['dove', 'luoghi', '📍', 'Dove']];
+const CHIAVE_ARCHIVIO = 'caciara-casi';
+const archivio = () => { try { return JSON.parse(localStorage.getItem(CHIAVE_ARCHIVIO) || '{}'); } catch (e) { return {}; } };
+const salvaArchivio = a => { try { localStorage.setItem(CHIAVE_ARCHIVIO, JSON.stringify(a)); } catch (e) {} };
+const lente = n => '🔍'.repeat(n || 1);
 
 let ERA_TURNO = false;   // telefono: il riquadro 'Tocca a te' entra animato solo la prima volta
 
@@ -22,7 +29,7 @@ export default {
   nome: 'Caso Chiuso',
   icona: '🔍',
   colore: '#7C8CFF',
-  descrizione: 'Un mistero da risolvere TUTTI INSIEME: ognuno ha indizi diversi sul telefono. Parlate, scartate i sospettati e accusate il colpevole!',
+  descrizione: 'Un mistero da risolvere TUTTI INSIEME: ognuno ha indizi diversi sul telefono. Incastrateli, aprite le stanze chiuse e accusate: chi, come, perché e dove!',
   collegamento: true,
   minGiocatori: 2,
   timerProprio: true,
@@ -34,25 +41,34 @@ export default {
     css();
     const { esc, sfx, renderBust } = ctx;
     const CASI = (await ctx.loadJSON('casi.json')).casi;
+    for (const c of CASI) c.luoghi = c.stanze.filter(s => !s.noDove).map(s => ({ id: s.id, nome: s.nome, emoji: s.emoji }));
     const conTel = p => p && !p.local && p.connected !== false;
+    const haDove = c => !!c.soluzione.dove;
+    const campi = c => CAMPI.filter(([k]) => k !== 'dove' || haDove(c));
 
     // impostazioni
-    let casoId = CASI[0].id, minuti = 20;
+    const arch0 = archivio();
+    let casoId = (CASI.find(c => !arch0[c.id]) || CASI[0]).id, minuti = 25;
     // partita
     let fase = 'impostazioni', C = null;
     let giocanti = [], turno = 0, resto = 0, inPausa = false, tInt = null;
     let mazzi = {};                     // stanza → [indizi non ancora trovati]
+    let aperte = new Set();             // stanze aperte (quelle chiuse si aprono con la chiave)
     let mani = new Map();               // pid → [indizi]
-    let scartati = new Set(), pronti = new Set();
+    let via = new Set(), pronti = new Set();   // taccuino: 'chi:gino', 'come:tupper'…
     let diario = [], trovati = 0;
     let voti = new Map(), tVoto = null, restoVoto = 0;
-    const stat = new Map();             // pid → { trovati }
+    let archIdx = 0;
+    const stat = new Map();             // pid → indizi trovati
 
     const caso = () => CASI.find(c => c.id === casoId) || CASI[0];
     const ilTurno = () => giocanti[turno % Math.max(1, giocanti.length)];
     const totIndizi = () => C.indizi.length;
     const rimasti = id => (mazzi[id] || []).length;
+    const chiusa = s => s.chiusa && !aperte.has(s.id);
+    const cercabili = () => C.stanze.filter(s => !chiusa(s) && rimasti(s.id));
     const pulisci = () => { clearInterval(tInt); clearInterval(tVoto); };
+    const nomeDi = (lista, id) => { const x = C[lista].find(y => y.id === id); return x ? `${x.emoji} ${x.nome}` : '?'; };
 
     // ======================================================
     //  IMPOSTAZIONI
@@ -61,26 +77,72 @@ export default {
       pulisci(); fase = 'impostazioni';
       ctx.setQuestion(null); ctx.markPlayers({});
       const n = ctx.players().filter(conTel).length;
+      const A = archivio();
+      const risolti = CASI.filter(c => A[c.id]).length;
       ctx.stage.innerHTML = `<div class="cc"><div class="cc-setup">
         <h1 class="cc-logo">🔍 Caso Chiuso</h1>
-        <p class="cc-sub">Un mistero, tutti contro il colpevole. Ognuno ha indizi diversi: <b>raccontateli a voce!</b></p>
-        <div class="cc-casi">${CASI.map(c => `<button class="cc-caso ${c.id === casoId ? 'on' : ''}" data-c="${c.id}"><span class="e">${c.emoji}</span><b>${esc(c.titolo)}</b><small>${c.sospettati.length} sospettati · ${c.stanze.length} stanze</small></button>`).join('')}</div>
-        <div class="cc-box"><h3>⏱️ Tempo per indagare</h3><div class="cc-seg">${[15, 20, 25, 30].map(m => `<button class="${minuti === m ? 'on' : ''}" data-m="${m}">${m} min</button>`).join('')}</div></div>
+        <p class="cc-sub">Ognuno ha indizi diversi: <b>raccontateli e incastrateli</b>. Alla fine: chi, come, perché e dove.</p>
+        <div class="cc-casi">${CASI.map(c => { const a = A[c.id]; return `<button class="cc-caso ${c.id === casoId ? 'on' : ''} ${a ? 'fatto' : ''}" data-c="${c.id}">
+          ${a ? `<i class="cc-fatto">✅ ${'⭐'.repeat(a.stelle || 0)}</i>` : ''}
+          <span class="e">${c.emoji}</span><b>${esc(c.titolo)}</b><small>${lente(c.livello)}</small></button>`; }).join('')}</div>
+        <div class="cc-riga">
+          <div class="cc-box"><h3>⏱️ Tempo</h3><div class="cc-seg">${[15, 20, 25, 30, 40].map(m => `<button class="${minuti === m ? 'on' : ''}" data-m="${m}">${m}'</button>`).join('')}</div></div>
+          <button class="btn panna" data-a="nuovo">🎲 Un caso mai fatto</button>
+          <button class="btn panna" data-a="archivio" ${risolti ? '' : 'disabled'}>📂 Archivio (${risolti}/${CASI.length})</button>
+          <button class="btn big menta" data-a="via">🕵️ Apri il caso</button>
+        </div>
         ${n < 2 ? `<p class="cc-warn">Servono almeno 2 detective col telefono (ora ${n})</p>` : ''}
-        <button class="btn big menta" data-a="via">🕵️ Apri il caso</button>
       </div></div>`;
       const S = ctx.stage;
       S.querySelectorAll('[data-c]').forEach(b => b.onclick = () => azione('c:' + b.dataset.c));
       S.querySelectorAll('[data-m]').forEach(b => b.onclick = () => azione('m:' + b.dataset.m));
-      S.querySelector('[data-a="via"]').onclick = () => azione('via');
-      ctx.setInfo('Caso Chiuso · scegli il caso');
+      S.querySelectorAll('[data-a]').forEach(b => b.onclick = () => azione(b.dataset.a));
+      ctx.setInfo(`Caso Chiuso · ${caso().titolo}`);
       ctx.setControls([
         { id: 'via', label: 'Apri il caso', icon: '🕵️', style: 'lilla' },
-        ...CASI.map(c => ({ id: 'c:' + c.id, label: c.titolo, icon: c.id === casoId ? '✅' : c.emoji, style: 'panna' })),
-        { id: 'm:' + ({ 15: 20, 20: 25, 25: 30, 30: 15 }[minuti]), label: `Tempo: ${minuti} minuti`, icon: '⏱️', style: 'panna' },
+        { id: 'nuovo', label: 'Un caso mai fatto', icon: '🎲', style: 'panna' },
+        ...(risolti ? [{ id: 'archivio', label: `Archivio (${risolti})`, icon: '📂', style: 'panna' }] : []),
+        ...CASI.map(c => ({ id: 'c:' + c.id, label: `${c.titolo} ${lente(c.livello)}${A[c.id] ? ' ✅' : ''}`, icon: c.id === casoId ? '👉' : c.emoji, style: 'panna' })),
+        { id: 'm:' + ({ 15: 20, 20: 25, 25: 30, 30: 40, 40: 15 }[minuti]), label: `Tempo: ${minuti} minuti`, icon: '⏱️', style: 'panna' },
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
       ]);
       for (const p of ctx.players().filter(conTel)) ctx.phoneWait(p.id, { title: 'Caso Chiuso 🔍', text: 'Si sta scegliendo il caso…', emoji: '🕵️' });
+    }
+
+    // ======================================================
+    //  ARCHIVIO dei casi risolti
+    // ======================================================
+    function mostraArchivio(d = 0) {
+      const A = archivio();
+      const lista = CASI.filter(c => A[c.id]);
+      if (!lista.length) return impostazioni();
+      fase = 'archivio';
+      archIdx = (archIdx + d + lista.length) % lista.length;
+      const c = lista[archIdx], a = A[c.id];
+      C = c;
+      const max = haDove(c) ? 4 : 3;
+      ctx.stage.innerHTML = `<div class="cc cc-arch">
+        <h1 class="cc-logo">📂 Archivio dei casi chiusi</h1>
+        <div class="cc-arch-riga">
+          <button class="cc-fr" data-d="-1">‹</button>
+          <div class="cc-fascicolo">
+            <div class="cc-timbro">RISOLTO</div>
+            <div class="cc-fa-top"><span class="e">${c.emoji}</span><div><h2>${esc(c.titolo)}</h2>
+              <p>${lente(c.livello)} · ${'⭐'.repeat(a.stelle || 0)}${'☆'.repeat(Math.max(0, max - (a.stelle || 0)))} · ${a.volte || 1} ${a.volte > 1 ? 'volte' : 'volta'} · ${new Date(a.data || Date.now()).toLocaleDateString('it-IT')}</p></div></div>
+            <div class="cc-fa-sol">${campi(c).map(([k, lista, e, t]) => `<div><small>${e} ${t}</small><b>${nomeDi(lista, c.soluzione[k])}</b></div>`).join('')}</div>
+            <p class="cc-fa-epi">${esc(c.epilogo)}</p>
+          </div>
+          <button class="cc-fr" data-d="1">›</button>
+        </div>
+        <p class="cc-arch-n">${archIdx + 1} / ${lista.length}</p>
+      </div>`;
+      ctx.stage.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sfx.click(); mostraArchivio(Number(b.dataset.d)); });
+      ctx.setInfo(`Archivio · ${c.titolo}`);
+      ctx.setControls([
+        { id: 'arch-prec', label: 'Caso precedente', icon: '◀️', style: 'panna' },
+        { id: 'arch-succ', label: 'Caso successivo', icon: '▶️', style: 'panna' },
+        { id: 'impostazioni', label: 'Torna ai casi', icon: '↩️', style: 'lilla' },
+      ]);
     }
 
     // ======================================================
@@ -91,8 +153,9 @@ export default {
       if (giocanti.length < 2) { sfx.wrong(); return impostazioni(); }
       C = caso();
       mazzi = {}; for (const s of C.stanze) mazzi[s.id] = shuffle(C.indizi.filter(i => i.stanza === s.id));
+      aperte = new Set(C.stanze.filter(s => !s.chiusa).map(s => s.id));
       mani = new Map(giocanti.map(p => [p.id, []]));
-      scartati = new Set(); pronti = new Set(); diario = []; trovati = 0; turno = 0; voti = new Map();
+      via = new Set(); pronti = new Set(); diario = []; trovati = 0; turno = 0; voti = new Map(); stat.clear();
       resto = minuti * 60; inPausa = false;
       fase = 'intro';
       sfx.whoosh();
@@ -100,19 +163,17 @@ export default {
         <div class="cc-dossier">
           <div class="cc-timbro">TOP SECRET</div>
           <span class="cc-ie">${C.emoji}</span>
-          <h1>${esc(C.titolo)}</h1>
+          <h1>${esc(C.titolo)} <small>${lente(C.livello)}</small></h1>
           <p>${esc(C.intro)}</p>
-          <h3>I sospettati</h3>
-          <div class="cc-cast">${C.sospettati.map((s, i) => `<div class="cc-s" style="animation-delay:${.4 + i * .15}s"><span>${s.emoji}</span><b>${esc(s.nome)}</b></div>`).join('')}</div>
-          <p class="cc-reg">Ognuno riceverà indizi <b>segreti</b> sul telefono: non mostrateli, <b>raccontateli</b>. A turno si perquisisce una stanza. Alla fine: <b>CHI, COME e PERCHÉ</b>.</p>
+          <div class="cc-cast">${C.sospettati.map((s, i) => `<div class="cc-s" style="animation-delay:${.4 + i * .12}s"><span>${s.emoji}</span><b>${esc(s.nome)}</b><small>${esc(s.desc)}</small></div>`).join('')}</div>
+          <p class="cc-reg">Indizi <b>segreti</b> sul telefono: non mostrateli, <b>raccontateli</b>. Da soli non bastano: vanno <b>incastrati</b>. Alcune stanze sono 🔒 chiuse finché non trovate la chiave.<br>Alla fine: <b>CHI, COME, PERCHÉ${haDove(C) ? ' e DOVE' : ''}</b>.</p>
         </div>
       </div>`;
       ctx.setInfo(`${C.titolo} · intro`);
       ctx.setControls([{ id: 'next', label: 'Inizia l\'indagine', icon: '▶️', style: 'lilla' }, { id: 'impostazioni', label: 'Cambia caso', icon: '⚙️', style: 'panna' }]);
       for (const p of giocanti) ctx.phoneWait(p.id, { title: C.titolo, text: 'Leggete il caso sulla TV 📺', emoji: C.emoji });
-      ctx.setQuestion({ titolo: `🔒 Soluzione (solo per te)`, testo: `${nomeDi('sospettati', C.soluzione.chi)} · ${nomeDi('come', C.soluzione.come)} · ${nomeDi('perche', C.soluzione.perche)}` });
+      ctx.setQuestion({ titolo: `🔒 Soluzione (solo per te)`, testo: campi(C).map(([k, lista]) => nomeDi(lista, C.soluzione[k])).join(' · ') });
     }
-    const nomeDi = (lista, id) => { const x = C[lista].find(y => y.id === id); return x ? `${x.emoji} ${x.nome}` : '?'; };
 
     // ======================================================
     //  INDAGINE
@@ -135,12 +196,13 @@ export default {
     }
 
     function log(e, testo) {
-      diario.unshift({ e, testo }); diario = diario.slice(0, 5);
+      diario.unshift({ e, testo }); diario = diario.slice(0, 3);
       const d = ctx.stage.querySelector('.cc-diario');
       if (d) d.innerHTML = righeDiario();
     }
-    const righeDiario = () => diario.map((x, i) => `<div class="cc-dr ${i === 0 ? 'nuovo' : ''}"><span>${x.e}</span>${x.testo}</div>`).join('') || '<div class="cc-dr vuoto">Il diario dell\'indagine è vuoto… per ora.</div>';
+    const righeDiario = () => diario.slice(0, 2).map((x, i) => `<div class="cc-dr ${i === 0 ? 'nuovo' : ''}"><span>${x.e}</span><p>${x.testo}</p></div>`).join('') || '<div class="cc-dr vuoto"><span>📓</span><p>Il diario dell\'indagine è vuoto… per ora.</p></div>';
 
+    const chip = (k, x) => `<span class="cc-ch ${via.has(k + ':' + x.id) ? 'via' : ''}" data-k="${k}:${x.id}">${x.emoji} ${esc(x.nome)}</span>`;
     function disegna() {
       const chi = ilTurno();
       ctx.stage.innerHTML = `<div class="cc cc-gioco">
@@ -150,10 +212,16 @@ export default {
           <div class="cc-tempo ${resto <= 60 ? 'poco' : ''}">⏱️ <b>${mmss(resto)}</b></div>
         </div>
         <div class="cc-main">
-          <div class="cc-stanze">${C.stanze.map(s => `<div class="cc-st ${rimasti(s.id) ? '' : 'vuota'}" data-s="${s.id}"><span class="e">${s.emoji}</span><b>${esc(s.nome)}</b><small>${rimasti(s.id) ? `${rimasti(s.id)} ${rimasti(s.id) === 1 ? 'indizio' : 'indizi'}` : 'perquisita ✓'}</small></div>`).join('')}</div>
+          <div class="cc-stanze">${C.stanze.map(s => { const n = rimasti(s.id), ch = chiusa(s);
+            return `<div class="cc-st ${ch ? 'chiusa' : n ? '' : 'vuota'}" data-s="${s.id}"><span class="e">${ch ? '🔒' : s.emoji}</span><b>${esc(s.nome)}</b><small>${ch ? 'chiusa a chiave' : n ? `${n} ${n === 1 ? 'indizio' : 'indizi'}` : 'perquisita ✓'}</small></div>`; }).join('')}</div>
           <div class="cc-centro">
             <h2>${esc(C.domanda)}</h2>
-            <div class="cc-sosp">${C.sospettati.map(s => `<div class="cc-so ${scartati.has(s.id) ? 'via' : ''}" data-id="${s.id}"><span class="e">${s.emoji}</span><b>${esc(s.nome)}</b><small>${esc(s.desc)}</small><i class="x">✕</i></div>`).join('')}</div>
+            <div class="cc-sosp" style="--n:${C.sospettati.length}">${C.sospettati.map(s => `<div class="cc-so ${via.has('chi:' + s.id) ? 'via' : ''}" data-k="chi:${s.id}"><span class="e">${s.emoji}</span><b>${esc(s.nome)}</b><small>${esc(s.desc)}</small><i class="x">✕</i></div>`).join('')}</div>
+            <div class="cc-lavagna">
+              <div class="cc-lr"><h4>🔧 Come</h4><div>${C.come.map(x => chip('come', x)).join('')}</div></div>
+              <div class="cc-lr"><h4>💭 Perché</h4><div>${C.perche.map(x => chip('perche', x)).join('')}</div></div>
+              ${haDove(C) ? `<div class="cc-lr"><h4>📍 Dove</h4><div>${C.luoghi.map(x => chip('dove', x)).join('')}</div></div>` : ''}
+            </div>
             <div class="cc-diario">${righeDiario()}</div>
           </div>
           <div class="cc-squadra">
@@ -164,6 +232,7 @@ export default {
           </div>
         </div>
       </div>`;
+      ctx.stage.querySelectorAll('[data-k]').forEach(e => e.onclick = () => scarta(e.dataset.k));   // si barra anche cliccando sulla TV
       ctx.setInfo(`${C.titolo} · ${trovati}/${totIndizi()} indizi · ${mmss(resto)}`);
     }
 
@@ -173,9 +242,9 @@ export default {
       return {
         titolo: C.titolo, emoji: C.emoji,
         turno: chi?.id === p.id, chi: chi?.name || '',
-        stanze: C.stanze.map(s => ({ id: s.id, nome: s.nome, emoji: s.emoji, n: rimasti(s.id) })),
+        stanze: C.stanze.map(s => ({ id: s.id, nome: s.nome, emoji: s.emoji, n: rimasti(s.id), chiusa: chiusa(s) })),
         indizi: (mani.get(p.id) || []).map(i => ({ e: i.emoji, t: i.testo, s: C.stanze.find(s => s.id === i.stanza)?.nome || '', nuovo: nuovi.includes(i) })),
-        sospettati: C.sospettati.map(s => ({ id: s.id, nome: s.nome, emoji: s.emoji, via: scartati.has(s.id) })),
+        taccuino: campi(C).map(([k, lista, e, t]) => ({ k, e, t, voci: C[lista].map(x => ({ id: x.id, nome: x.nome, emoji: x.emoji, via: via.has(k + ':' + x.id) })) })),
         pronto: pronti.has(p.id), pronti: pronti.size, tot: giocanti.length,
       };
     }
@@ -184,38 +253,45 @@ export default {
     }
 
     function perquisisci(p, sid) {
-      if (fase !== 'indagine' || ilTurno()?.id !== p.id || !rimasti(sid)) return;
       const st = C.stanze.find(s => s.id === sid);
+      if (fase !== 'indagine' || ilTurno()?.id !== p.id || !st || chiusa(st) || !rimasti(sid)) return;
       const presi = mazzi[sid].splice(0, 2);
       // il primo a chi cerca, il secondo a un compagno (quello con meno indizi)
       const altri = giocanti.filter(x => x.id !== p.id).sort((a, b) => (mani.get(a.id).length - mani.get(b.id).length) || Math.random() - .5);
       const dest = [p, altri[0] || p];
       const nuoviPer = new Map();
+      const sbloccate = [];
       presi.forEach((ind, k) => {
         const q = dest[k];
         mani.get(q.id).push(ind);
         nuoviPer.set(q.id, [...(nuoviPer.get(q.id) || []), ind]);
         stat.set(q.id, (stat.get(q.id) || 0) + 1);
+        if (ind.apre && !aperte.has(ind.apre)) { aperte.add(ind.apre); sbloccate.push(C.stanze.find(s => s.id === ind.apre)); }
       });
       trovati += presi.length;
       sfx.pop();
       const a = dest[1] && presi.length > 1 && dest[1].id !== p.id ? ` (uno a ${esc(dest[1].name)})` : '';
       log(st.emoji, `<b>${esc(p.name)}</b> ha perquisito ${esc(st.nome)}: ${presi.length} ${presi.length === 1 ? 'indizio' : 'indizi'}${a}`);
+      for (const s of sbloccate) if (s) { log('🔓', `Trovata la chiave: <b>${esc(s.nome)}</b> ora è aperta!`); sfx.correct?.(); }
       turno++;
       // salta chi non è più collegato
       for (let i = 0; i < giocanti.length && !conTel(ctx.player(ilTurno()?.id)); i++) turno++;
       disegna();
       mandaTutti(nuoviPer);
       ctx.stage.querySelector(`.cc-st[data-s="${sid}"]`)?.classList.add('flash');
-      if (!C.stanze.some(s => rimasti(s.id))) log('📂', 'Tutte le stanze perquisite: quando siete pronti, <b>accusate!</b>');
+      for (const s of sbloccate) if (s) ctx.stage.querySelector(`.cc-st[data-s="${s.id}"]`)?.classList.add('aperta');
+      if (!cercabili().length) log('📂', C.stanze.some(s => chiusa(s)) ? 'Niente più da perquisire… e una stanza è ancora chiusa: accusate!' : 'Tutte le stanze perquisite: quando siete pronti, <b>accusate!</b>');
       aggiornaGM();
     }
 
-    function scarta(id) {
-      if (fase !== 'indagine' || !C.sospettati.some(s => s.id === id)) return;
-      scartati.has(id) ? scartati.delete(id) : scartati.add(id);
+    function scarta(k) {
+      if (fase !== 'indagine') return;
+      const [campo, id] = String(k).split(':');
+      const def = campi(C).find(([c]) => c === campo);
+      if (!def || !C[def[1]].some(x => x.id === id)) return;
+      via.has(k) ? via.delete(k) : via.add(k);
       sfx.click();
-      ctx.stage.querySelector(`.cc-so[data-id="${id}"]`)?.classList.toggle('via', scartati.has(id));
+      ctx.stage.querySelectorAll(`[data-k="${k}"]`).forEach(e => e.classList.toggle('via', via.has(k)));
       mandaTutti();
     }
     function pronto(p) {
@@ -229,22 +305,24 @@ export default {
     // ======================================================
     //  ACCUSA
     // ======================================================
+    function datiAccusa() {
+      return { domandaDove: C.domandaDove || 'Dove?', campi: campi(C).map(([k, lista, e, t]) => ({ k, e, t: k === 'dove' ? (C.domandaDove || 'Dove?') : t, voci: C[lista].map(x => ({ id: x.id, nome: x.nome, emoji: x.emoji, via: via.has(k + ':' + x.id) })) })) };
+    }
     function accusa() {
       if (fase !== 'indagine') return;
-      pulisci(); fase = 'accusa'; voti = new Map(); restoVoto = 60;
+      pulisci(); fase = 'accusa'; voti = new Map(); restoVoto = 90;
       sfx.whoosh();
+      const cc = campi(C);
       ctx.stage.innerHTML = `<div class="cc cc-acc">
         <h1 class="cc-logo">⚖️ L'accusa</h1>
-        <p class="cc-sub">Decidete insieme, poi votate dal telefono: <b>CHI</b>, <b>COME</b> e <b>PERCHÉ</b></p>
-        <div class="cc-tre">
-          <div><h3>🕵️ Chi</h3>${C.sospettati.map(s => `<span class="${scartati.has(s.id) ? 'via' : ''}">${s.emoji} ${esc(s.nome)}</span>`).join('')}</div>
-          <div><h3>🔧 Come</h3>${C.come.map(s => `<span>${s.emoji} ${esc(s.nome)}</span>`).join('')}</div>
-          <div><h3>💭 Perché</h3>${C.perche.map(s => `<span>${s.emoji} ${esc(s.nome)}</span>`).join('')}</div>
+        <p class="cc-sub">Mettetevi d'accordo, poi votate dal telefono: ${cc.map(([, , , t]) => `<b>${t.toUpperCase()}</b>`).join(', ')}</p>
+        <div class="cc-tre" style="--n:${cc.length}">
+          ${cc.map(([k, lista, e, t]) => `<div><h3>${e} ${k === 'dove' ? esc(C.domandaDove || t) : t}</h3>${C[lista].map(s => `<span class="${via.has(k + ':' + s.id) ? 'via' : ''}">${s.emoji} ${esc(s.nome)}</span>`).join('')}</div>`).join('')}
         </div>
-        <div class="cc-voti">${giocanti.map(p => `<div class="cc-v" data-id="${p.id}">${renderBust(p.avatar, { size: 64 })}<b>${esc(p.name)}</b><i>✅</i></div>`).join('')}</div>
+        <div class="cc-voti">${giocanti.map(p => `<div class="cc-v" data-id="${p.id}">${renderBust(p.avatar, { size: 80 })}<b>${esc(p.name)}</b><i>✅</i></div>`).join('')}</div>
         <div class="cc-tempo cc-tv">⏱️ <b>${restoVoto}</b></div>
       </div>`;
-      const dati = { sospettati: C.sospettati.map(s => ({ ...s, via: scartati.has(s.id) })), come: C.come, perche: C.perche };
+      const dati = datiAccusa();
       for (const p of giocanti) ctx.sendTo(p.id, 'accusa', dati);
       tVoto = setInterval(() => {
         if (inPausa) return;
@@ -257,9 +335,9 @@ export default {
     }
     function vota(p, d) {
       if (fase !== 'accusa' || !giocanti.some(x => x.id === p.id)) return;
-      const ok = (lista, id) => C[lista].some(x => x.id === id);
-      if (!ok('sospettati', d.chi) || !ok('come', d.come) || !ok('perche', d.perche)) return;
-      voti.set(p.id, { chi: d.chi, come: d.come, perche: d.perche });
+      const v = {};
+      for (const [k, lista] of campi(C)) { if (!C[lista].some(x => x.id === d[k])) return; v[k] = d[k]; }
+      voti.set(p.id, v);
       sfx.pop();
       ctx.stage.querySelector(`.cc-v[data-id="${p.id}"]`)?.classList.add('ok');
       ctx.phoneWait(p.id, { title: 'Accusa mandata! ⚖️', text: 'Aspettiamo gli altri detective…', emoji: '🕵️' });
@@ -277,31 +355,34 @@ export default {
     async function verdetto() {
       if (fase !== 'accusa') return;
       pulisci(); fase = 'verdetto';
-      const scelta = { chi: piuVotato('chi'), come: piuVotato('come'), perche: piuVotato('perche') };
-      const S = C.soluzione;
-      const giusto = { chi: scelta.chi === S.chi, come: scelta.come === S.come, perche: scelta.perche === S.perche };
-      const stelle = giusto.chi ? 1 + giusto.come + giusto.perche : 0;
-      const voce = (lista, id, ok) => `<div class="cc-ver ${ok ? 'ok' : 'ko'}"><span class="e">${C[lista].find(x => x.id === id)?.emoji || '❓'}</span><b>${esc(C[lista].find(x => x.id === id)?.nome || 'nessuno')}</b><i>${ok ? '✅' : '❌'}</i></div>`;
+      const cc = campi(C), S = C.soluzione;
+      const scelta = {}, giusto = {};
+      for (const [k] of cc) { scelta[k] = piuVotato(k); giusto[k] = scelta[k] === S[k]; }
+      const max = cc.length;
+      const stelle = giusto.chi ? cc.filter(([k]) => giusto[k]).length : 0;
+      const voce = (k, lista) => { const x = C[lista].find(y => y.id === scelta[k]); return `<div class="cc-ver ${giusto[k] ? 'ok' : 'ko'}"><span class="e">${x?.emoji || '❓'}</span><b>${esc(x?.nome || 'nessuno')}</b><i>${giusto[k] ? '✅' : '❌'}</i></div>`; };
       ctx.stage.innerHTML = `<div class="cc cc-fine">
         <h1 class="cc-logo">${stelle ? '🎉 CASO CHIUSO!' : '💨 Il colpevole l\'ha fatta franca…'}</h1>
-        <div class="cc-tre cc-tre-ver">
-          <div><h3>🕵️ Chi</h3>${voce('sospettati', scelta.chi, giusto.chi)}</div>
-          <div><h3>🔧 Come</h3>${voce('come', scelta.come, giusto.come)}</div>
-          <div><h3>💭 Perché</h3>${voce('perche', scelta.perche, giusto.perche)}</div>
+        <div class="cc-tre cc-tre-ver" style="--n:${max}">
+          ${cc.map(([k, lista, e, t]) => `<div><h3>${e} ${t}</h3>${voce(k, lista)}</div>`).join('')}
         </div>
-        <div class="cc-stelle">${[1, 2, 3].map(i => `<span class="${i <= stelle ? 'su' : ''}" style="animation-delay:${1.2 + i * .35}s">⭐</span>`).join('')}</div>
+        <div class="cc-stelle">${cc.map((_, i) => `<span class="${i < stelle ? 'su' : ''}" style="animation-delay:${1.2 + i * .35}s">⭐</span>`).join('')}</div>
         <div class="cc-epi"><h3>📜 Com'è andata davvero</h3><p>${esc(C.epilogo)}</p>
-          ${!giusto.chi || !giusto.come || !giusto.perche ? `<p class="cc-sol">Soluzione: <b>${nomeDi('sospettati', S.chi)}</b> · ${nomeDi('come', S.come)} · ${nomeDi('perche', S.perche)}</p>` : ''}</div>
+          ${cc.some(([k]) => !giusto[k]) ? `<p class="cc-sol">Soluzione: ${cc.map(([k, lista]) => `<b>${nomeDi(lista, S[k])}</b>`).join(' · ')}</p>` : ''}</div>
       </div>`;
       stelle ? (sfx.fanfare?.(), ctx.confetti?.()) : sfx.wrong?.();
+      // archivio: il caso risolto resta (anche con 0 ⭐ si può rileggere, ma conta come 'fatto' solo col colpevole giusto)
+      const A = archivio(), vecchio = A[C.id];
+      if (stelle || vecchio) A[C.id] = { stelle: Math.max(stelle, vecchio?.stelle || 0), volte: (vecchio?.volte || 0) + 1, data: Date.now() };
+      salvaArchivio(A);
       // punti: coop, uguali per tutti (⭐)
       for (const p of giocanti) if (stelle) ctx.addPoints(p.id, stelle);
       // medaglie
-      for (const [pid, v] of voti) if (v.chi === S.chi && v.come === S.come && v.perche === S.perche) ctx.medaglia(pid, { emoji: '🔎', nome: 'Sherlock', desc: 'Accusa perfetta' });
+      for (const [pid, v] of voti) if (cc.every(([k]) => v[k] === S[k])) ctx.medaglia(pid, { emoji: '🔎', nome: 'Sherlock', desc: 'Accusa perfetta' });
       const best = Math.max(0, ...stat.values());
       if (best) for (const [pid, n] of stat) if (n === best) ctx.medaglia(pid, { emoji: '📂', nome: 'Archivista', desc: `${n} indizi trovati` });
       for (const p of giocanti) ctx.phoneWait(p.id, { title: stelle ? `Caso chiuso! ${'⭐'.repeat(stelle)}` : 'Fatta franca… 💨', text: `Era ${C.sospettati.find(x => x.id === S.chi)?.nome}`, emoji: stelle ? '🎉' : '🕵️', mood: stelle ? 'felice' : 'triste' });
-      ctx.setInfo(`Verdetto: ${stelle} ⭐`);
+      ctx.setInfo(`Verdetto: ${stelle}/${max} ⭐`);
       ctx.setControls([{ id: 'next', label: 'Fine partita', icon: '🏁', style: 'lilla' }, { id: 'altro', label: 'Un altro caso', icon: '🔄', style: 'panna' }]);
       await ctx.waitNext();
       if (fase === 'verdetto') fine();
@@ -325,7 +406,13 @@ export default {
     function azione(id) {
       if (fase === 'impostazioni') {
         if (id.startsWith('c:')) { casoId = id.slice(2); sfx.click(); return impostazioni(); }
-        if (id.startsWith('m:')) { minuti = Number(id.slice(2)) || 20; sfx.click(); return impostazioni(); }
+        if (id.startsWith('m:')) { minuti = Number(id.slice(2)) || 25; sfx.click(); return impostazioni(); }
+        if (id === 'nuovo') { const A = archivio(); const mai = CASI.filter(c => !A[c.id] && c.id !== casoId); const l = mai.length ? mai : CASI.filter(c => c.id !== casoId); casoId = l[Math.floor(Math.random() * l.length)].id; sfx.pop(); return impostazioni(); }
+        if (id === 'archivio') { archIdx = 0; sfx.click(); return mostraArchivio(); }
+      }
+      if (fase === 'archivio') {
+        if (id === 'arch-prec') { sfx.click(); return mostraArchivio(-1); }
+        if (id === 'arch-succ' || id === 'next') { sfx.click(); return mostraArchivio(1); }
       }
       switch (id) {
         case 'via': if (fase === 'impostazioni') apri(); break;
@@ -336,7 +423,7 @@ export default {
         case 'salta': if (fase === 'indagine') { turno++; disegna(); mandaTutti(); } break;
         case 'altro': if (fase === 'verdetto') { fase = 'impostazioni'; impostazioni(); } break;
         case 'impostazioni': if (fase !== 'impostazioni') impostazioni(); break;
-        case 'end': if (fase === 'impostazioni') ctx.end({ podio: false }); else fine(); break;
+        case 'end': if (fase === 'impostazioni' || fase === 'archivio') ctx.end({ podio: false }); else fine(); break;
         case 'next':
           if (fase === 'impostazioni') apri();
           else if (fase === 'intro') indagine();
@@ -352,7 +439,7 @@ export default {
       onInput(p, d) {
         if (!d) return;
         if (d.a === 'stanza') perquisisci(p, String(d.id));
-        else if (d.a === 'scarta') scarta(String(d.id));
+        else if (d.a === 'scarta') scarta(d.k || 'chi:' + d.id);
         else if (d.a === 'pronto') pronto(p);
         else if (d.a === 'accusa') vota(p, d);
       },
@@ -362,7 +449,7 @@ export default {
           return ctx.phoneWait(p.id, { title: 'Indagine in corso 🔍', text: 'Entri nel prossimo caso', emoji: '🕵️' });
         }
         if (fase === 'indagine') ctx.sendTo(p.id, 'indagine', vista(p));
-        else if (fase === 'accusa' && !voti.has(p.id)) ctx.sendTo(p.id, 'accusa', { sospettati: C.sospettati.map(s => ({ ...s, via: scartati.has(s.id) })), come: C.come, perche: C.perche });
+        else if (fase === 'accusa' && !voti.has(p.id)) ctx.sendTo(p.id, 'accusa', datiAccusa());
       },
       onPause(on) { inPausa = !!on; },
       destroy() { pulisci(); },
@@ -373,8 +460,8 @@ export default {
   //  TELEFONO
   // ----------------------------------------------------------
   phone(view, d, api) {
-    if (view !== 'indagine') ERA_TURNO = false;
     css();
+    if (view !== 'indagine') ERA_TURNO = false;
     const root = api.root, esc = api.esc;
     if (view === 'indagine') {
       const nuovi = d.indizi.filter(i => i.nuovo).length;
@@ -383,30 +470,30 @@ export default {
       if (turnoNuovo) api.vibrate([150, 60, 150]);
       root.innerHTML = `<div class="ccp">
         ${d.turno ? `<div class="ccp-turno ${turnoNuovo ? 'entra' : ''}"><h2>🔎 Tocca a te!</h2><p>Scegli una stanza da perquisire</p>
-          <div class="ccp-stanze">${d.stanze.map(s => `<button data-s="${s.id}" ${s.n ? '' : 'disabled'}><span>${s.emoji}</span><b>${esc(s.nome)}</b><small>${s.n ? s.n + ' indizi' : 'vuota ✓'}</small></button>`).join('')}</div></div>`
+          <div class="ccp-stanze">${d.stanze.map(s => `<button data-s="${s.id}" class="${s.chiusa ? 'chiusa' : ''}" ${s.n && !s.chiusa ? '' : 'disabled'}><span>${s.chiusa ? '🔒' : s.emoji}</span><b>${esc(s.nome)}</b><small>${s.chiusa ? 'chiusa' : s.n ? s.n + (s.n === 1 ? ' indizio' : ' indizi') : 'vuota ✓'}</small></button>`).join('')}</div></div>`
           : `<p class="ccp-st">🔎 Tocca a <b>${esc(d.chi)}</b></p>`}
         <h3>🤫 I tuoi indizi <small>(non mostrarli: raccontali!)</small></h3>
         <div class="ccp-indizi">${d.indizi.length ? d.indizi.slice().reverse().map(i => `<div class="ccp-i ${i.nuovo ? 'nuovo' : ''}"><span>${i.e}</span><p>${esc(i.t)}<small>${esc(i.s)}</small></p></div>`).join('') : '<p class="ccp-vuoto">Ancora nessun indizio. Aspetta il tuo turno o quello dei compagni!</p>'}</div>
-        <h3>🧑‍🤝‍🧑 Sospettati <small>(tocca per scartare)</small></h3>
-        <div class="ccp-sosp">${d.sospettati.map(s => `<button class="${s.via ? 'via' : ''}" data-x="${s.id}"><span>${s.emoji}</span>${esc(s.nome)}</button>`).join('')}</div>
+        <h3>📒 Taccuino di squadra <small>(tocca per barrare: lo vedono tutti)</small></h3>
+        ${d.taccuino.map(g => `<div class="ccp-tac"><h4>${g.e} ${g.t}</h4><div class="ccp-sosp">${g.voci.map(s => `<button class="${s.via ? 'via' : ''}" data-x="${g.k}:${s.id}"><span>${s.emoji}</span>${esc(s.nome)}</button>`).join('')}</div></div>`).join('')}
         <button class="btn ${d.pronto ? 'panna' : 'giallo'} ccp-pronto">${d.pronto ? '↩️ Non ancora' : '⚖️ Sono pronto ad accusare'} <small>${d.pronti}/${d.tot}</small></button>
       </div>`;
       root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-s]').forEach(x => x.disabled = true); api.sfx.pop(); api.send({ a: 'stanza', id: b.dataset.s }); });
-      root.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { b.classList.toggle('via'); api.vibrate(15); api.send({ a: 'scarta', id: b.dataset.x }); });
+      root.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { b.classList.toggle('via'); api.vibrate(15); api.send({ a: 'scarta', k: b.dataset.x }); });
       root.querySelector('.ccp-pronto').onclick = () => { api.sfx.pop(); api.send({ a: 'pronto' }); };
     } else if (view === 'accusa') {
       const sc = {};
-      const gruppo = (k, titolo, lista) => `<h3>${titolo}</h3><div class="ccp-scelte" data-k="${k}">${lista.map(x => `<button data-v="${x.id}" class="${x.via ? 'via' : ''}"><span>${x.emoji}</span>${esc(x.nome)}</button>`).join('')}</div>`;
+      const gruppo = g => `<h3>${g.e} ${esc(g.t)}</h3><div class="ccp-scelte" data-k="${g.k}">${g.voci.map(x => `<button data-v="${x.id}" class="${x.via ? 'via' : ''}"><span>${x.emoji}</span>${esc(x.nome)}</button>`).join('')}</div>`;
       root.innerHTML = `<div class="ccp ccp-acc"><h2>⚖️ L'accusa</h2><p class="ccp-st">Mettetevi d'accordo e votate</p>
-        ${gruppo('chi', '🕵️ Chi è stato?', d.sospettati)}${gruppo('come', '🔧 Come?', d.come)}${gruppo('perche', '💭 Perché?', d.perche)}
-        <button class="btn big menta ccp-manda" disabled>Scegli tutte e tre</button></div>`;
+        ${d.campi.map(gruppo).join('')}
+        <button class="btn big menta ccp-manda" disabled>Scegli tutte le risposte</button></div>`;
       const btn = root.querySelector('.ccp-manda');
       root.querySelectorAll('.ccp-scelte').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
         sc[g.dataset.k] = b.dataset.v;
         g.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
         api.vibrate(15);
-        const ok = sc.chi && sc.come && sc.perche;
-        btn.disabled = !ok; btn.textContent = ok ? '⚖️ Accuso!' : 'Scegli tutte e tre';
+        const ok = d.campi.every(c => sc[c.k]);
+        btn.disabled = !ok; btn.textContent = ok ? '⚖️ Accuso!' : 'Scegli tutte le risposte';
       }));
       btn.onclick = () => { btn.disabled = true; api.sfx.pop(); api.send({ a: 'accusa', ...sc }); };
     }
