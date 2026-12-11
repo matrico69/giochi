@@ -18,4 +18,5 @@ export default [
   'dj-guerra',
   'caso-chiuso',
   'bomba',
+  'fuga',
 ];

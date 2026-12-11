@@ -1,0 +1,67 @@
+/* ============ FUGA DAL PIANETA — TV (.fu-) ============ */
+.fu { position: absolute; inset: 0; padding: 30px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; overflow: hidden; }
+.fu-stelle { position: absolute; inset: -50%; background-image: radial-gradient(2px 2px at 20% 30%, #fff, transparent), radial-gradient(2px 2px at 70% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #cfe6ff, transparent), radial-gradient(1.5px 1.5px at 85% 15%, #fff, transparent), radial-gradient(2px 2px at 10% 70%, #ffe9b0, transparent); background-size: 260px 260px; opacity: .55; animation: fu-stelle 30s linear infinite; pointer-events: none; z-index: -1; }
+.fu-stelle.veloci { animation-duration: 6s; }
+@keyframes fu-stelle { to { transform: translateX(-260px); } }
+.fu-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.fu-razzo-big { font-size: 130px; line-height: 1.2; animation: fu-vibra .15s linear infinite alternate; }
+@keyframes fu-vibra { to { transform: translate(2px, -2px) rotate(1deg); } }
+.fu-logo { font-family: var(--font-title); font-size: 76px; margin: 0; line-height: 1.1; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.fu-sub { font-size: 24px; opacity: .85; margin: 0; text-align: center; }
+.fu-settori { display: flex; gap: 16px; }
+.fu-settori div { display: flex; flex-direction: column; align-items: center; padding: 14px 22px; border-radius: 22px; background: rgba(255,255,255,.08); }
+.fu-settori span { font-size: 54px; line-height: 1.3; }
+.fu-settori b { font-size: 20px; }
+.fu-settori small { opacity: .7; font-weight: 700; }
+.fu-warn { color: #FFB3B3; font-weight: 800; font-size: 20px; }
+.fu-gioco { gap: 26px; }
+.fu-hud { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.fu-sett { font-size: 30px; }
+.fu-scafo { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 800; }
+.fu-barra { width: 380px; height: 30px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; box-shadow: inset 0 0 0 3px rgba(0,0,0,.3); }
+.fu-barra div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #3DDC97, #8FF0C4); transition: width .4s; }
+.fu-barra div.poco { background: linear-gradient(90deg, #FF4D4D, #FF9B6B); animation: fu-lampo .6s steps(2) infinite; }
+@keyframes fu-lampo { 50% { opacity: .5; } }
+.fu-rotta { width: 100%; display: flex; align-items: center; gap: 20px; margin-top: 20px; }
+.fu-da, .fu-a { font-size: 90px; line-height: 1.3; }
+.fu-linea { flex: 1; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 18px, transparent 18px 36px); position: relative; }
+.fu-nave { position: absolute; top: 50%; left: -40px; transform: translateY(-50%) rotate(45deg); font-size: 80px; line-height: 1.3; transition: left .6s cubic-bezier(.3,1.4,.5,1); filter: drop-shadow(-20px 10px 14px rgba(255,160,60,.6)); }
+.fu-nave.colpita { animation: fu-colpo .5s; }
+@keyframes fu-colpo { 25% { transform: translateY(-50%) rotate(20deg); filter: drop-shadow(0 0 30px #FF4D4D); } 60% { transform: translateY(-50%) rotate(70deg); } }
+.fu-nave.salto { transition: left 1.5s cubic-bezier(.6,0,.4,1), opacity 1.5s; left: 110% !important; opacity: 0; }
+.fu-equip { display: flex; gap: 22px; }
+.fu-p { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 18px; }
+.fu-diario { width: 900px; display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.fu-diario div { display: flex; align-items: center; gap: 12px; padding: 8px 18px; border-radius: 14px; background: rgba(255,255,255,.07); font-size: 20px; }
+.fu-diario div.nuovo { background: rgba(79,195,255,.2); animation: fade-in .4s; }
+.fu-diario span { font-size: 26px; line-height: 1.3; }
+.fu-fine { justify-content: center; gap: 10px; text-align: center; }
+.fu-big { font-size: 180px; line-height: 1.2; animation: pop-in .7s both; }
+.fu-fine h1 { font-family: var(--font-title); font-size: 96px; margin: 0; color: #8FF0C4; }
+.fu-crash h1 { color: #FF6B4D; }
+.fu-fine p { font-size: 28px; margin: 0; }
+
+/* ============ TELEFONO (.fup-) ============ */
+.fup { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 4px calc(env(safe-area-inset-bottom) + 20px); }
+.fup > * { flex-shrink: 0; }
+.fup-ordine { background: #12203A; color: #fff; border-radius: 22px; padding: 12px 14px 14px; box-shadow: 0 0 0 3px #4FC3FF; animation: pop-in .35s both; }
+.fup-ordine.vuoto { box-shadow: none; opacity: .5; }
+.fup-ordine small { font-weight: 900; letter-spacing: .1em; color: #4FC3FF; }
+.fup-ordine h2 { margin: 4px 0 10px; font-size: 1.45em; line-height: 1.2; }
+.fup-tempo { height: 10px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+.fup-tempo div { height: 100%; background: linear-gradient(90deg, #FF4D4D, #FFD23C, #3DDC97); background-size: 300% 100%; border-radius: 99px; animation: fup-cala linear forwards; }
+@keyframes fup-cala { to { width: 0 !important; background-position: 0 0; } }
+.fup-st { margin: 0; text-align: center; font-weight: 700; color: var(--ink-soft); }
+.fup-pannello { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fup-c { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border: 0; border-radius: 20px; background: #2B3245; color: #fff; font: inherit; box-shadow: 0 5px 0 #161B27; }
+.fup-c b { font-size: .92em; line-height: 1.15; text-align: center; min-height: 2.3em; display: flex; align-items: center; }
+.fup-c.leva { grid-column: span 2; }
+.fup-tondo { width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FF8A8A, #E5394F); box-shadow: 0 6px 0 #8C1B2B; }
+.fup-c.bot.premuto .fup-tondo { transform: translateY(5px); box-shadow: 0 1px 0 #8C1B2B; }
+.fup-sw { width: 74px; height: 38px; border-radius: 19px; background: #111; position: relative; box-shadow: inset 0 0 0 3px #000; }
+.fup-sw i { position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; border-radius: 50%; background: #888; transition: left .15s, background .15s; }
+.fup-c.int.on .fup-sw i { left: 40px; background: #3DDC97; box-shadow: 0 0 10px #3DDC97; }
+.fup-c.int small { font-weight: 900; font-size: .75em; opacity: .7; }
+.fup-seg { display: flex; gap: 6px; width: 100%; }
+.fup-seg button { flex: 1; height: 48px; border: 0; border-radius: 14px; background: #111827; color: #fff; font: 900 1.2em var(--font); box-shadow: inset 0 0 0 2px #000; }
+.fup-seg button.on { background: #FFD23C; color: #111; box-shadow: 0 0 12px #FFD23C; }

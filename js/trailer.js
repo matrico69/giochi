@@ -17,6 +17,7 @@ const COPIONI = {
   impostore: { e: ['🕵️', '🤫', '🃏', '🗳️', '😇', '😈'], w: ['CHI BLUFFA?', 'UNA PAROLA', 'VOTA!', 'SMASCHERATO'] },
   'caso-chiuso': { e: ['🔍', '🕵️', '📂', '🧩', '⚖️', '👣'], w: ['CHI È STATO?', 'INDIZI SEGRETI', 'TUTTI INSIEME', 'CASO CHIUSO'] },
   bomba: { e: ['💣', '✂️', '⏱️', '📖', '💥', '😰'], w: ['TAGLIA IL FILO', 'QUALE?!', '3 ERRORI = BOOM', 'DISINNESCATA'] },
+  fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'NON È MIO!', 'IN SALVO'] },
   'indovina-chi': { e: ['🤔', '❓', '🙈', '📱', '🦁', '🍕'], w: ['CHI SONO?', 'SÌ O NO?', 'IN FRONTE', 'INDOVINA!'] },
   buzzer: { e: ['🔔', '⚡', '👆', '🎤', '🥇', '⏱️'], w: ['PREMI!', 'PRIMO!', 'TROPPO TARDI', 'INVENTA TU'] },
   meme: { e: ['🖼️', '😂', '🃏', '🏆', '🤣', '📸'], w: ['CHE MEME?', 'LA DIDASCALIA GIUSTA', 'VOTA!', 'RIDI'] },
