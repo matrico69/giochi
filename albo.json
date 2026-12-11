@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797008015210,
+ "aggiornato": 1797008127002,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -135,7 +135,7 @@
    "nome": "MARCO",
    "avatar": {
     "pg": "giulia",
-    "skin": "bobbymalen"
+    "skin": "bobbemalle"
    },
    "partite": 0,
    "vittorie": 0,
@@ -419,14 +419,14 @@
   {
    "id": "2026-12-11-pjic",
    "inizio": 1797007653143,
-   "ultima": 1797007909402,
+   "ultima": 1797008130808,
    "partite": [],
    "emote": {
-    "P3914flp7": 10
+    "P3914flp7": 13
    },
    "emotePreferite": {
     "P3914flp7": {
-     "speciale": 2,
+     "speciale": 5,
      "ride": 1,
      "esulta": 1,
      "balla": 1,
