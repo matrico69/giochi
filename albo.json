@@ -1,7 +1,154 @@
 {
  "v": 1,
- "aggiornato": 0,
- "giocatori": {},
- "serate": [],
+ "aggiornato": 1796997430311,
+ "giocatori": {
+  "Pfupvd29m": {
+   "nome": "Robottino",
+   "avatar": {
+    "pg": "giulia",
+    "skin": "loki"
+   },
+   "partite": 1,
+   "vittorie": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 25,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
+  },
+  "Pihd73vd6": {
+   "nome": "MARCO",
+   "avatar": {
+    "pg": "marco",
+    "skin": "maranza"
+   },
+   "partite": 1,
+   "vittorie": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 25,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
+  },
+  "Pybi6lctk": {
+   "nome": "Bip",
+   "avatar": {
+    "pg": "antoniomispiego",
+    "skin": "manduriacalcio"
+   },
+   "partite": 1,
+   "vittorie": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {
+    "Orecchio bionico": 1
+   },
+   "monete": 30,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
+  },
+  "P5q8mzifq": {
+   "nome": "Tostapane",
+   "avatar": {
+    "pg": "chiara",
+    "skin": "spidey"
+   },
+   "partite": 1,
+   "vittorie": 0,
+   "podi": 1,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 25,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
+  }
+ },
+ "serate": [
+  {
+   "id": "2026-12-11-sln6",
+   "inizio": 1796997430311,
+   "ultima": 1796997430311,
+   "partite": [
+    {
+     "id": "sarabanda",
+     "nome": "Sarabanda",
+     "icona": "🎵",
+     "quando": 1796997430311,
+     "classifica": [
+      {
+       "pid": "Pfupvd29m",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "loki"
+       },
+       "punti": 0,
+       "pos": 1
+      },
+      {
+       "pid": "Pihd73vd6",
+       "nome": "MARCO",
+       "avatar": {
+        "pg": "marco",
+        "skin": "maranza"
+       },
+       "punti": 0,
+       "pos": 1
+      },
+      {
+       "pid": "Pybi6lctk",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "antoniomispiego",
+        "skin": "manduriacalcio"
+       },
+       "punti": 0,
+       "pos": 1
+      },
+      {
+       "pid": "P5q8mzifq",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "spidey"
+       },
+       "punti": 0,
+       "pos": 1
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pybi6lctk",
+       "emoji": "⚡",
+       "nome": "Orecchio bionico"
+      }
+     ],
+     "monete": {
+      "Pfupvd29m": 25,
+      "Pihd73vd6": 25,
+      "Pybi6lctk": 30,
+      "P5q8mzifq": 25
+     }
+    }
+   ],
+   "emote": {},
+   "emotePreferite": {},
+   "fusioni": []
+  }
+ ],
  "record": {}
 }
