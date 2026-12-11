@@ -702,3 +702,61 @@ input { font: inherit; }
 .podio-fortuna { --pod: linear-gradient(#D9001B,#8B0012); --pod-fx: radial-gradient(circle,#FFD23C 0 3px,transparent 4px) 0 0 / 20px 20px; --pod-anim: pod-brilla 1.8s ease-in-out infinite; --pod-glow: rgba(255,210,60,.8); }
 .podio-infinito { --pod: linear-gradient(90deg,#FFE58A,#FF8FD8,#8FE3FF,#B5FF8F,#FFE58A); --pod-fx: conic-gradient(from 0deg at 50% 50%,transparent,rgba(255,255,255,.9) 8%,transparent 16%,transparent 50%,rgba(255,255,255,.9) 58%,transparent 66%); --pod-anim: pod-brilla .9s ease-in-out infinite; --pod-glow: rgba(255,240,200,1); }
 .podio-trono2 { --pod: linear-gradient(#FFF6C8,#FFD23C 40%,#B37A00); --pod-fx: linear-gradient(90deg,#8B0F2E 0 8px,transparent 8px calc(100% - 8px),#8B0F2E calc(100% - 8px)),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%); --pod-size: 100% 100%, 250% 100%; --pod-anim: pod-scorri 1.6s linear infinite; --pod-glow: rgba(255,210,60,1); }
+
+/* 🏆 premi delle collezioni nuove (dicembre 2026) */
+.cornice-macedonia { --cor: conic-gradient(#FFD23C, #FF3D5A, #6C7BFF, #2E9E4F, #FF8F6B, #FFD23C); --cor-glow: rgba(255,143,107,.8); --cor-anim: cor-gira 2.5s linear infinite; }
+.nome-gioielliere { --nome: linear-gradient(90deg, #FF2E55, #FFFFFF, #00C46A, #FFFFFF, #2E6BFF, #FFFFFF, #FF2E55); --nome-anim: nome-scorri 2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+.mossa-giungla { --mossa: mo-giungla 2.2s ease-in-out infinite; }
+@keyframes mo-giungla { 0%, 100% { transform: none; } 20% { transform: translateY(-6px) rotate(-6deg); } 30% { transform: scale(1.12) rotate(4deg); } 40% { transform: scale(1.12) rotate(-4deg); } 50% { transform: scale(1.12) rotate(4deg); } 60% { transform: none; } }
+.podio-pasticceria { --pod: linear-gradient(#FFF0F5 0 30%, #FFB3C8 30% 34%, #FFF6E0 34% 64%, #8B5A33 64%); --pod-fx: radial-gradient(circle, #FF3D5A 0 3px, transparent 4px) 0 0 / 24px 22px, linear-gradient(115deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%); --pod-size: 24px 22px, 250% 100%; --pod-anim: pod-scorri 3s linear infinite; --pod-glow: rgba(255,179,200,.8); }
+
+/* 🛍️ quinta ondata (dicembre 2026, generata) */
+.cornice-bubble { --cor: conic-gradient(#FFD1F0, #B8E8FF, #FFFFFF, #D9FFC8, #FFD1F0); --cor-glow: rgba(184,232,255,.8); --cor-anim: cor-aurora 4s ease-in-out infinite; }
+.cornice-cuoricini { --cor: conic-gradient(#FF6F91, #FFC2D1, #FF6F91, #FFFFFF, #FF6F91); --cor-glow: rgba(255,111,145,.7); --cor-anim: cor-battito 1.2s ease-in-out infinite; }
+.cornice-ninja { --cor: conic-gradient(#111, #333, #E5396F, #111, #333); --cor-glow: rgba(229,57,111,.5); --cor-anim: cor-scatti 1.8s steps(12) infinite; }
+.cornice-mais { --cor: conic-gradient(#FFF6C8, #FFD23C, #FFFFFF, #FF5E5E, #FFF6C8); --cor-glow: rgba(255,210,60,.6); --cor-anim: cor-gira 5s linear infinite; }
+.cornice-pinguino { --cor: conic-gradient(#0B1440, #FFFFFF, #FFB300, #FFFFFF, #0B1440); --cor-glow: rgba(191,230,255,.7); --cor-anim: cor-gira 6s linear infinite; }
+.cornice-cactus { --cor: conic-gradient(#2E9E4F, #E8C07D, #FF8F6B, #2E9E4F); --cor-glow: rgba(232,192,125,.6); --cor-anim: cor-gira 7s linear infinite; }
+.cornice-carbone { --cor: conic-gradient(#222, #555, #888, #222); --cor-glow: rgba(120,120,120,.5); --cor-anim: cor-gira 8s linear infinite; }
+.cornice-elettrico { --cor: conic-gradient(#FFE600, #2BD9FF, #FFFFFF, #FFE600); --cor-glow: rgba(255,230,0,.9); --cor-anim: cor-scatti 0.8s steps(12) infinite; }
+.cornice-bosco2 { --cor: conic-gradient(#2E9E4F, #FF3D3D, #FFFFFF, #9BE36D, #2E9E4F); --cor-glow: rgba(155,227,109,.6); --cor-anim: cor-pulsa 3s ease-in-out infinite; }
+.cornice-mare2 { --cor: conic-gradient(#1F6FD9, #FFFFFF, #FF3D3D, #FFFFFF, #1F6FD9); --cor-glow: rgba(31,111,217,.6); --cor-anim: cor-gira 4s linear infinite; }
+.cornice-cristallo { --cor: conic-gradient(#E6DBFF, #FFFFFF, #B9A0FF, #C8FFF4, #E6DBFF); --cor-glow: rgba(200,180,255,1); --cor-anim: cor-aurora 3s ease-in-out infinite; }
+.cornice-re-sole { --cor: conic-gradient(#FFF6C8, #FFB300, #FF6B3D, #FFB300, #FFF6C8); --cor-glow: rgba(255,179,0,1); --cor-anim: cor-gira 3s linear infinite; }
+.cornice-mondo { --cor: conic-gradient(#1F6FD9, #2E9E4F, #FFFFFF, #1F6FD9, #E8C07D, #1F6FD9); --cor-glow: rgba(31,111,217,1); --cor-anim: cor-gira 5s linear infinite; }
+.nome-bolle { --nome: linear-gradient(90deg, #FFD1F0, #B8E8FF, #D9FFC8, #FFD1F0); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-ciliegia { --nome: linear-gradient(90deg, #FF3D5A, #B3001B, #FF3D5A); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-mare { --nome: linear-gradient(90deg, #1F6FD9, #8FD1FF, #FFFFFF, #1F6FD9); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-elettrico { --nome: linear-gradient(90deg, #FFE600, #FFFFFF, #2BD9FF, #FFE600); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,230,0,.9)); }
+.nome-bosco { --nome: linear-gradient(90deg, #9BE36D, #FF3D3D, #9BE36D); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-deserto { --nome: linear-gradient(90deg, #E8C07D, #FF8F6B, #E8C07D); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-pinguino { --nome: linear-gradient(90deg, #FFFFFF, #BFE6FF, #FFB300, #FFFFFF); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-fumo { --nome: linear-gradient(90deg, #FFFFFF, #9AA5B8, #FFFFFF, #9AA5B8); --nome-anim: nome-scorri 3s linear infinite; }
+.nome-cristallo { --nome: linear-gradient(90deg, #E6DBFF, #FFFFFF, #C8FFF4, #B9A0FF, #E6DBFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(200,180,255,1)); }
+.nome-re-sole { --nome: linear-gradient(90deg, #FFF6C8, #FFB300, #FF6B3D, #FFB300, #FFF6C8); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,179,0,1)); }
+.nome-mondo { --nome: linear-gradient(90deg, #1F6FD9, #2E9E4F, #FFFFFF, #1F6FD9); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(31,111,217,1)); }
+.mossa-pollo { --mossa: mo-pollo .7s ease-in-out infinite; }
+@keyframes mo-pollo { 0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-8deg) scaleX(1.08)}50%{transform:translateY(0)}75%{transform:translateY(-3px) rotate(8deg) scaleX(1.08)} }
+.mossa-pugile { --mossa: mo-pugile 1s ease-in-out infinite; }
+@keyframes mo-pugile { 0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-4deg)}40%{transform:translateX(6px) scale(1.06)}60%{transform:translateX(-3px)}80%{transform:translateX(4px) rotate(4deg)} }
+.mossa-surf { --mossa: mo-surf 2.4s ease-in-out infinite; }
+@keyframes mo-surf { 0%,100%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(4px,-6px) rotate(4deg)}50%{transform:translate(0,-2px) rotate(-2deg)}75%{transform:translate(-4px,-6px) rotate(6deg)} }
+.mossa-gatto { --mossa: mo-gatto 4s ease-in-out infinite; }
+@keyframes mo-gatto { 0%,60%,100%{transform:none}70%{transform:scale(1.15,.85) translateY(4px)}80%{transform:scale(.9,1.12) translateY(-3px)}90%{transform:none} }
+.mossa-lampo { --mossa: mo-lampo 3s ease-in-out infinite; }
+@keyframes mo-lampo { 0%,70%,100%{transform:none}75%{transform:translateY(-8px) scale(1.1)}80%{transform:translateY(-8px) scale(1.1) rotate(-5deg)}85%{transform:translateY(-8px) scale(1.1) rotate(5deg)} }
+.mossa-altalena2 { --mossa: mo-altalena2 4s ease-in-out infinite; }
+@keyframes mo-altalena2 { 0%,100%{transform:translate(0,0) rotate(-8deg)}33%{transform:translate(6px,-10px) rotate(6deg)}66%{transform:translate(-6px,-6px) rotate(-4deg)} }
+.mossa-stella { --mossa: mo-stella 3.6s ease-in-out infinite; }
+@keyframes mo-stella { 0%,60%,100%{transform:none;opacity:1}70%{transform:translate(-20px,-20px) rotate(-30deg) scale(.6);opacity:0}71%{transform:translate(20px,-24px) scale(.6);opacity:0}90%{transform:translateY(3px) scale(1.1,.92);opacity:1} }
+.mossa-imperatore { --mossa: mo-imperatore 2s ease-in-out infinite; }
+@keyframes mo-imperatore { 0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-4px) rotate(-3deg) scale(1.05)}50%{transform:translateY(0) scale(1.08)}75%{transform:translateY(-4px) rotate(3deg) scale(1.05)} }
+.mossa-cometa { --mossa: mo-cometa 3s ease-in-out infinite; }
+@keyframes mo-cometa { 0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(8px,-10px) rotate(15deg)}50%{transform:translate(0,-16px) rotate(0)}75%{transform:translate(-8px,-10px) rotate(-15deg)} }
+.podio-bolle { --pod: linear-gradient(#D6F0FF,#FFD6F0); --pod-fx: radial-gradient(circle,rgba(255,255,255,.9) 0 5px,transparent 6px) 0 0 / 30px 30px; --pod-anim: pod-sale 4s linear infinite; --pod-glow: rgba(214,240,255,.8); }
+.podio-deserto { --pod: linear-gradient(#FFB38A 0 35%,#E8C07D 35%); --pod-fx: radial-gradient(circle at 80% 15%,#FFF6C8 0 9px,transparent 10px); --pod-anim: pod-brilla 3s ease-in-out infinite; --pod-glow: rgba(232,192,125,.6); }
+.podio-polo { --pod: linear-gradient(#E8FBFF,#BFE6FF); --pod-fx: radial-gradient(circle,#FFF 0 2px,transparent 3px) 0 0 / 18px 18px; --pod-anim: pod-cade 5s linear infinite; --pod-glow: rgba(191,230,255,.8); }
+.podio-elettrico { --pod: linear-gradient(#1B0B3A,#3A1C71); --pod-fx: linear-gradient(170deg,transparent 45%,#FFE600 47%,#FFFFFF 48%,transparent 50%),linear-gradient(190deg,transparent 60%,#2BD9FF 62%,transparent 64%); --pod-anim: pod-flash 1.4s steps(1) infinite; --pod-glow: rgba(255,230,0,.8); }
+.podio-bosco { --pod: linear-gradient(#9BE36D,#2E7D32); --pod-fx: radial-gradient(circle,#FF3D3D 0 5px,transparent 6px) 0 0 / 34px 30px; --pod-glow: rgba(46,125,50,.6); }
+.podio-cristallo { --pod: linear-gradient(#FFFFFF,#E6DBFF 50%,#C8FFF4); --pod-fx: conic-gradient(from 45deg at 50% 50%,transparent,rgba(255,255,255,.8),transparent 30%),radial-gradient(circle,#FFF 0 2px,transparent 3px) 0 0 / 16px 16px; --pod-anim: pod-brilla 1.2s ease-in-out infinite; --pod-glow: rgba(200,180,255,1); }
+.podio-mondo { --pod: radial-gradient(circle at 40% 40%,#8FD1FF,#1F6FD9 60%,#0B1440); --pod-fx: radial-gradient(ellipse 14px 8px,#2E9E4F 60%,transparent 70%) 0 0 / 40px 30px,linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%); --pod-size: 40px 30px, 250% 100%; --pod-anim: pod-scorri 3s linear infinite; --pod-glow: rgba(31,111,217,1); }
