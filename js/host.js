@@ -98,6 +98,14 @@ function onMessage(peerId, msg) {
     case 'input': {
       const p = who && S.players.get(who.pid);
       if (!p || S.paused || !S.current?.handlers?.onInput) return;
+      // tempi "veri" sull'orologio della TV (performance.now): _t = quando ha toccato, _v = quando gli è comparsa la schermata.
+      // Stimati dal telefono coi ping; tenuti in limiti ragionevoli (mai nel futuro, al massimo 3 s prima dell'arrivo)
+      if (msg.data && typeof msg.data === 'object') {
+        const ora = performance.now();
+        const t = typeof msg.h === 'number' ? Math.min(ora, Math.max(ora - 3000, msg.h)) : ora;
+        msg.data._t = t;
+        if (typeof msg.v === 'number') msg.data._v = Math.min(t, msg.v);
+      }
       try { S.current.handlers.onInput(p, msg.data); } catch (e) { console.error(e); }
       return;
     }
@@ -164,7 +172,7 @@ function playerHello(peerId, msg) {
 
   // rimanda la schermata giusta
   const last = S.phoneScreens.get(p.id);
-  if (S.screen === 'game' && last) net.send(peerId, last);
+  if (S.screen === 'game' && last) net.send(peerId, { ...last, ripresa: true });
   else if (S.screen === 'game') sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: 'Si gioca!', text: 'Guarda la TV 📺', emoji: '👀' } });
   else sendScreen(p.id, { t: 'screen', view: 'lobby' });
 
@@ -1202,6 +1210,15 @@ function makeCtx(meta) {
     get paused() { return S.paused; },
     // c'è un game master collegato? (senza: decide il capo lobby o il gioco da solo)
     get gm() { return gmCollegato(); },
+    // tempi giusti anche con la rete lenta: ctx.ora() = orologio della TV; ctx.quando(d) = quando il giocatore ha toccato;
+    // ctx.reazione(d, t0) = ms tra la comparsa della domanda SUL SUO TELEFONO (o t0, se dopo) e il tocco
+    ora: () => performance.now(),
+    quando: d => (d && typeof d._t === 'number') ? d._t : performance.now(),
+    reazione: (d, t0) => {
+      const t = (d && typeof d._t === 'number') ? d._t : performance.now();
+      const v = (d && typeof d._v === 'number') ? Math.max(t0, d._v) : t0;
+      return Math.max(0, t - v);
+    },
   };
 }
 

@@ -150,11 +150,23 @@ export default {
       sfx.whoosh();
       tutto();
     }
-    function buzz(p) {
+    // conta il tempo di reazione misurato sul telefono (da quando gli si è aperto il pulsante al tocco),
+    // non l'ordine di arrivo: chi ha la rete lenta non è più svantaggiato. Chi arriva entro FINESTRA ms dal primo
+    // può ancora "scavalcarlo" se è stato davvero più veloce; dopo, il primo resta primo.
+    const FINESTRA = 400;
+    function buzz(p, d) {
       if (!aperto || fuori.has(p.id) || fila.some(f => f.id === p.id)) return;
-      if (modo === 'primo' && attivo()) return;
-      const t = performance.now();
-      fila.push({ id: p.id, t });
+      const arr = ctx.ora ? ctx.ora() : performance.now();
+      const t = ctx.reazione ? t0 + ctx.reazione(d, t0) : arr;
+      const inFinestra = fila.length && arr - fila[0].arr < FINESTRA;
+      if (modo === 'primo' && attivo() && !(inFinestra && t < fila[0].t)) return;
+      fila.push({ id: p.id, t, arr });
+      if (inFinestra) fila.sort((a, b) => a.t - b.t);
+      else if (fila.length > 1) fila = [fila[0], ...fila.slice(1).sort((a, b) => a.t - b.t)];
+      if (modo === 'primo' && fila.length > 1) {
+        // scavalcato: il vecchio primo diventa "troppo tardi" (tutto() aggiorna i telefoni)
+        fila = [fila[0]];
+      }
       premuti.set(p.id, (premuti.get(p.id) || 0) + 1);
       const i = fila.length - 1;
       // ogni giocatore ha la sua nota: il primo sente il buzzer pieno
@@ -207,7 +219,7 @@ export default {
 
     return {
       onAction: azione,
-      onInput(p, d) { if (d?.a === 'buzz') buzz(p); },
+      onInput(p, d) { if (d?.a === 'buzz') buzz(p, d); },
       onKey(e) {
         const k = e.key.toLowerCase();
         if (k === 'g') giusto();

@@ -76,7 +76,7 @@ export default {
       ctx.setQuestion({ numero: `${n + 1}/${domande.length}`, testo: q.domanda, risposte: q.risposte, corretta: q.corretta, nota: q.nota, prossima: domande[n + 1]?.domanda });
       ctx.sendAll('answer', { n, risposte: q.risposte, domanda: q.domanda }, p => !p.local);
       ctx.players().filter(p => p.local).forEach(p => ctx.phoneWait(p.id, { title: 'Guarda la TV', emoji: '📺' }));
-      t0 = Date.now();
+      t0 = ctx.ora ? ctx.ora() : performance.now();
       ctx.timer.start(tempo, { onEnd: reveal });
       await new Promise(r => revealDone = r);
     }
@@ -156,7 +156,8 @@ export default {
         if (phase !== 'question' || !d || d.n !== n || answers.has(p.id)) return;
         const a = Number(d.a);
         if (!(a >= 0 && a < domande[n].risposte.length)) return;
-        answers.set(p.id, { a, t: Date.now() - t0 });
+        // tempo di reazione da quando la domanda è comparsa SUL SUO telefono: la rete lenta non toglie punti
+        answers.set(p.id, { a, t: ctx.reazione ? ctx.reazione(d, t0) : performance.now() - t0 });
         ctx.sendTo(p.id, 'locked', { a });
         sfx.pop();
         updateCount();

@@ -74,8 +74,9 @@ function connect() {
   let trovata = false, nonTrovo = false;
   const passi = $('#conn-passi');
   passi.innerHTML = isLocal ? '' : `
-    <div class="cps" data-l="0"><span>⚡</span>Server veloci</div>
-    <div class="cps" data-l="1"><span>🛰️</span>Server di riserva</div>`;
+    <div class="cps" data-l="0"><span>⚡</span>Collegamento diretto</div>
+    <div class="cps" data-l="1"><span>🛰️</span>Ponti di riserva</div>
+    <div class="cps" data-l="2"><span>🔁</span>Ultimo tentativo</div>`;
   passi.classList.toggle('hidden', isLocal);
   const scrivi = t => { if (!nonTrovo) $('#conn-msg').innerHTML = t; };
   scrivi(`Cerco la stanza <b>${esc(code)}</b>…`);
@@ -90,15 +91,16 @@ function connect() {
   };
   const giveUp = setTimeout(nonLaTrovo, isLocal ? 12000 : 45000);
   room = joinRoom(code, {
-    onTentativo({ livello = 0, n, nonEsiste }) {
+    onTentativo({ n = 1, nonEsiste }) {
       if (trovata || joined) return;
       if (nonEsiste) return nonLaTrovo();   // il server dice che quella stanza non esiste (TV spenta o codice sbagliato)
+      if (n > 3) return nonLaTrovo();       // provato tutto
+      const passo = n - 1;
       passi.querySelectorAll('.cps').forEach(el => {
         const l = +el.dataset.l;
-        el.className = 'cps ' + (l < livello ? 'ko' : l === livello ? 'prova' : '');
+        el.className = 'cps ' + (l < passo ? 'ko' : l === passo ? 'prova' : '');
       });
-      if (livello >= 1 && n >= 3) return nonLaTrovo();   // provati anche quelli di riserva un paio di volte
-      scrivi(livello ? `I server veloci non rispondono.<br>Provo i <b>server di riserva</b>…` : `Provo i <b>server veloci</b>…`);
+      scrivi([`Mi collego alla TV…`, `Rete difficile: provo i <b>ponti di riserva</b>…`, `Ancora un tentativo…`][passo]);
     },
     onOpen() {
       trovata = true; clearTimeout(giveUp);
@@ -155,6 +157,11 @@ function onMessage(m) {
       if (!joined) { joined = true; screen('p-main'); }
       break;
     case 'screen':
+      if (m.ripresa) {
+        delete m.ripresa;
+        // dopo un buco di rete la TV rimanda la schermata: se è la stessa, si lascia com'è (non si perde quello che stavi scrivendo)
+        if (lastScreen && JSON.stringify(lastScreen) === JSON.stringify(m) && $('#p-profile').classList.contains('hidden')) { screen('p-main'); return; }
+      }
       lastScreen = m;
       if (!$('#p-profile').classList.contains('hidden') && joined) return; // sta modificando l'avatar
       screen('p-main');
@@ -191,6 +198,7 @@ function drawHeader() {
   if (s.textContent !== String(me.score)) { s.textContent = me.score; s.classList.remove('pop-in'); void s.offsetWidth; s.classList.add('pop-in'); }
 }
 
+let ultimaVista = { k: null, h: null };
 async function render(m) {
   const view = $('#view');
   view.className = 'v-' + m.view;
@@ -218,10 +226,16 @@ async function render(m) {
       if (!mod) { mod = (await import(`../giochi/${m.game}/game.js`)).default; gameModules.set(m.game, mod); }
       if (lastScreen !== m) return; // nel frattempo è arrivata un'altra schermata
       view.innerHTML = '';
+      // ora (sull'orologio della TV) in cui questa schermata è comparsa qui: con l'ora del tocco la TV calcola
+      // il tempo di reazione VERO, senza contare i ritardi della rete (coi dati non si è più penalizzati)
+      // (se la TV rimanda la STESSA schermata, es. quando un altro preme il buzzer, l'ora resta quella di prima)
+      const chiaveVista = m.game + '|' + m.sub + '|' + JSON.stringify(m.data || {});
+      if (ultimaVista.k !== chiaveVista) ultimaVista = { k: chiaveVista, h: room?.oraTV?.() ?? null };
+      const vistaH = ultimaVista.h;
       mod.phone(m.sub, m.data || {}, {
         root: view,
         me,
-        send: data => room.send({ t: 'input', data }),
+        send: data => room.send({ t: 'input', data, h: room?.oraTV?.() ?? undefined, v: vistaH ?? undefined }),
         emote: mandaEmote, EMOTE, get emoteOn() { return emoteOn; },
         esc, el, renderAvatar, sfx, vibrate,
       });

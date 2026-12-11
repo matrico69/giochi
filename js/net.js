@@ -37,8 +37,7 @@ async function openRelay() {
     return [{ urls: [`turn:${h}:80`, `turn:${h}:443`, `turn:${h}:443?transport=tcp`, `turns:${h}:443?transport=tcp`], username, credential }];
   } catch (e) { return []; }
 }
-// Metered a pagamento-gratis (500 MB/mese): si usa SOLO come riserva, quando il primo tentativo
-// (Open Relay senza account + server pubblici) non riesce a collegare. Così i 500 MB durano.
+// Metered piano gratis (500 MB/mese): ponte TURN affidabile. WebRTC lo usa solo se il collegamento diretto non va.
 let meteredPromise = null;
 function metered() {
   if (meteredPromise) return meteredPromise;
@@ -64,12 +63,20 @@ function metered() {
   })();
   return meteredPromise;
 }
-// livello 0 = Open Relay + pubblici; livello 1 = in più Metered (500 MB)
+// Tutti i server insieme fin dal primo tentativo: WebRTC prova DA SOLO prima il collegamento diretto
+// (stessa rete / hotspot) e usa un ponte TURN solo se il diretto non va, quindi i 500 MB di Metered
+// si consumano solo quando servono davvero (e i messaggi del gioco sono piccolissimi).
+// livello 0 = normale; livello 1 = SOLO ponti su TCP/TLS 443 (reti che bloccano l'UDP: certi hotspot, Wi-Fi di hotel/uffici)
 export async function iceServers(livello = 0) {
-  const base = [...(await openRelay()), ...ICE_BASE];
-  return livello >= 1 ? [...(await metered()), ...base] : base;
+  // Metered non deve rallentare il collegamento: se la chiave non arriva in 1,5 s si parte senza (sarà pronta al tentativo dopo)
+  const met = await Promise.race([metered(), new Promise(r => setTimeout(() => r([]), 1500))]);
+  const tutti = [...met, ...(await openRelay()), ...ICE_BASE];
+  if (livello < 1) return tutti;
+  const tcp = tutti.map(x => ({ ...x, urls: [].concat(x.urls).filter(u => /^turns?:/.test(u) && (/transport=tcp/.test(u) || /^turns:/.test(u) || /:443\b/.test(u))) }))
+    .filter(x => x.urls.length);
+  return tcp.length ? tcp : tutti;
 }
-const configPeer = async (livello = 0) => ({ debug: 0, config: { iceServers: await iceServers(livello) } });
+const configPeer = async (livello = 0) => ({ debug: 0, config: { iceServers: await iceServers(livello), ...(livello >= 1 ? { iceTransportPolicy: 'relay' } : {}) } });
 
 export function randomCode(len = 4) {
   let s = '';
@@ -114,7 +121,7 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
   const handle = (id, msg) => {
     touch(id);
     // il telefono manda ping ogni 2 s con il ritardo che ha misurato (rtt): la TV lo usa per il pallino
-    if (msg && msg.t === 'ping') { const c = conns.get(id); if (c && typeof msg.rtt === 'number') c.rtt = c.rtt == null ? msg.rtt : c.rtt * .6 + msg.rtt * .4; return host.send(id, { t: 'pong', n: msg.n }); }
+    if (msg && msg.t === 'ping') { const c = conns.get(id); if (c && typeof msg.rtt === 'number') c.rtt = c.rtt == null ? msg.rtt : c.rtt * .6 + msg.rtt * .4; return host.send(id, { t: 'pong', n: msg.n, h: performance.now() }); }
     onMessage && onMessage(id, msg);
   };
   const drop = id => {
@@ -123,10 +130,11 @@ export async function createHost({ code, onMessage, onConnect, onDisconnect, onS
     onDisconnect && onDisconnect(id);
   };
 
-  // controllo "battito": se un dispositivo tace per 15s lo consideriamo disconnesso
+  // controllo "battito": se un dispositivo tace per 20 s lo consideriamo disconnesso
+  // (coi dati capita un buco di qualche secondo: meglio non buttare fuori subito)
   setInterval(() => {
     const now = Date.now();
-    for (const [id, c] of conns) if (now - c.lastSeen > 15000) { try { c.close && c.close(); } catch (e) {} drop(id); }
+    for (const [id, c] of conns) if (now - c.lastSeen > 20000) { try { c.close && c.close(); } catch (e) {} drop(id); }
   }, 3000);
 
   // canale interno del browser: sempre acceso (anche online), così i telefoni/iPad aperti nello STESSO browser
@@ -203,37 +211,64 @@ export function joinRoom(code, { onMessage, onOpen, onClose, onQualita, onTentat
   let myId = sessionStorage.getItem('caciara-peer') || randomId();
   sessionStorage.setItem('caciara-peer', myId);
 
+  // messaggi mandati mentre il collegamento è giù (es. una risposta durante un buco della rete):
+  // restano in coda e partono appena si ricollega, invece di perdersi (max 40, scadono dopo 25 s)
+  const coda = [];
+  const spedisci = msg => { try { sendFn(msg); return true; } catch (e) { return false; } };
   const api = {
     get connected() { return connected; },
-    send(msg) { if (connected && sendFn) try { sendFn(msg); } catch (e) {} },
+    send(msg) {
+      if (connected && sendFn && spedisci(msg)) return;
+      if (msg && msg.t !== 'ping' && msg.t !== 'hello') { coda.push({ msg, t: Date.now() }); if (coda.length > 40) coda.shift(); }
+    },
     close() { alive = false; cleanup && cleanup(); },
+    // ora della TV (stesso orologio di performance.now() sulla TV), stimata coi ping; null finché non si sa
+    oraTV() { return offset == null ? null : performance.now() + offset; },
   };
   let cleanup = null;
-  const opened = () => { connected = true; onOpen && onOpen(); };
+  const svuotaCoda = () => {
+    while (coda.length && connected) {
+      const { msg, t } = coda.shift();
+      if (Date.now() - t < 25000) spedisci(msg);
+    }
+  };
+  // prima il saluto (onOpen manda hello), poi quello rimasto in coda
+  const opened = () => { connected = true; onOpen && onOpen(); setTimeout(svuotaCoda, 150); };
   const closed = () => { if (!connected) return; connected = false; onClose && onClose(); };
 
   // ping ogni 2 s: tiene vivo il collegamento e misura il ritardo (rtt) che poi la TV mostra col pallino
   let nPing = 0, inviati = new Map(), rtt = null;
+  // differenza tra l'orologio del telefono e quello della TV: si tiene il campione col ritardo più basso
+  // tra gli ultimi 10 (è il più preciso). Serve per misurare i tempi di risposta senza penalizzare chi ha la rete lenta.
+  let offset = null; const campioni = [];
   api.qualita = () => ({ rtt, silenzio: Date.now() - lastPong });
   const riceviPong = m => {
     lastPong = Date.now();
     const t0 = inviati.get(m.n); if (t0 == null) return;
     inviati.delete(m.n);
-    const r = performance.now() - t0; rtt = rtt == null ? r : rtt * .6 + r * .4;
+    const t1 = performance.now(), r = t1 - t0; rtt = rtt == null ? r : rtt * .6 + r * .4;
+    if (typeof m.h === 'number') {
+      campioni.push({ r, off: m.h - (t0 + r / 2) }); if (campioni.length > 10) campioni.shift();
+      offset = campioni.reduce((a, b) => b.r < a.r ? b : a).off;
+    }
     onQualita && onQualita(api.qualita());
+  };
+  const pingSubito = () => {
+    if (!connected) return;
+    const n = ++nPing; inviati.set(n, performance.now());
+    api.send({ t: 'ping', n, rtt: rtt == null ? undefined : Math.round(rtt) });
   };
   setInterval(() => {
     if (!connected) return;
-    const n = ++nPing; inviati.set(n, performance.now());
     if (inviati.size > 10) inviati.delete(inviati.keys().next().value);
-    api.send({ t: 'ping', n, rtt: rtt == null ? undefined : Math.round(rtt) });
+    pingSubito();
   }, 2000);
 
   if (isLocal) {
     const bc = new BroadcastChannel(PREFIX + code);
     const id = myId + '-' + randomId().slice(0, 3);
     const ricevi = conLag(data => {
-      if (data.kind === 'welcome') opened();
+      if (data.kind === 'welcome') { opened(); setTimeout(pingSubito, 50); setTimeout(pingSubito, 400); }
       else if (data.kind === 'msg') { if (data.data?.t === 'pong') riceviPong(data.data); else onMessage && onMessage(data.data); }
     });
     bc.onmessage = ({ data }) => { if (!data || data.to !== id) return; ricevi(data); };
@@ -262,27 +297,42 @@ export function joinRoom(code, { onMessage, onOpen, onClose, onQualita, onTentat
       await new Promise(r => peer.open ? r() : peer.once('open', r));
     }
     const conn = peer.connect(PREFIX + code, { reliable: true });
-    conn.on('open', () => { sendFn = m => conn.send(m); lastPong = Date.now(); opened(); });
+    conn.on('open', () => { sendFn = m => conn.send(m); lastPong = Date.now(); campioni.length = 0; opened(); pingSubito(); setTimeout(pingSubito, 400); });
     conn.on('data', m => { if (m && m.t === 'pong') return riceviPong(m); onMessage && onMessage(m); });
     conn.on('close', () => { closed(); });
     conn.on('error', () => closed());
     cleanup = () => { try { conn.close(); peer.destroy(); } catch (e) {} };
   };
 
-  // se non arrivano "pong" per 12s, ricollega
+  const ricollega = () => {
+    closed();
+    try { peer && peer.destroy(); } catch (e) {}
+    peer = null;
+    connect();
+  };
+  // se non arrivano "pong" per 12 s, ricollega
+  let falliti = 0;
   setInterval(() => {
     if (!alive) return;
-    if (!connected && Date.now() - connectStarted < 16000) return; // sta ancora collegandosi (coi dati può volerci di più)
-    if (!connected || Date.now() - lastPong > 14000) {
-      // non è riuscito a collegarsi: al prossimo giro si prova anche con Metered (e lo si ricorda per questa sessione)
-      if (!connected) sessionStorage.setItem('caciara-livello', '1');
-      closed();
-      try { peer && peer.destroy(); } catch (e) {}
-      peer = null;
-      connect();
-    }
-  }, 4000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) api.send({ t: 'ping' }); });
+    if (!connected && Date.now() - connectStarted < 14000) return; // sta ancora collegandosi (coi dati può volerci di più)
+    if (!connected || Date.now() - lastPong > 12000) {
+      // non è riuscito a collegarsi: si alterna normale / solo ponti TCP 443 (per reti che bloccano l'UDP)
+      if (!connected) { falliti++; sessionStorage.setItem('caciara-livello', String(falliti % 2)); }
+      ricollega();
+    } else if (connected) falliti = 0;
+  }, 3000);
+  // tornando sull'app (dopo WhatsApp, schermo spento…) o quando torna la rete: si controlla SUBITO
+  // invece di aspettare 12 s; se in 2,5 s la TV non risponde, si ricollega
+  const controllaOra = () => {
+    if (!alive || !connected) return;
+    if (Date.now() - lastPong < 2500) return;
+    const prima = lastPong;
+    pingSubito();
+    setTimeout(() => { if (alive && lastPong === prima) ricollega(); }, 2500);
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) controllaOra(); });
+  addEventListener('online', () => { if (!connected) { if (Date.now() - connectStarted > 3000) ricollega(); } else controllaOra(); });
+  addEventListener('pageshow', e => { if (e.persisted) controllaOra(); });
 
   connect();
   return api;
