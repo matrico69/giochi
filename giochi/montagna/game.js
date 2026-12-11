@@ -239,7 +239,7 @@ export default {
       preso ? sfx.correct?.() : sfx.buzzer?.();
       // punti: sopravvissuti onesti +3, chi ha votato giusto +1; traditore non preso +4 (+2 se il gruppo è morto), preso 0
       for (const p of giocanti) {
-        if (p.id === traditore.id) { ctx.addPoints(p.id, preso ? 0 : 4 + (salvi ? 0 : 2)); continue;   // preso = 0 punti, anche se il gruppo è morto }
+        if (p.id === traditore.id) { ctx.addPoints(p.id, preso ? 0 : 4 + (salvi ? 0 : 2)); continue; }   // preso = 0 punti, anche se il gruppo è morto
         if (salvi) ctx.addPoints(p.id, 3);
         if (voti.get(p.id) === traditore.id) { ctx.addPoints(p.id, 1); ctx.medaglia(p.id, { emoji: '🔎', nome: 'Fiuto', desc: 'Ha scoperto il traditore' }); }
       }
