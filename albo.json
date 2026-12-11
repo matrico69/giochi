@@ -1,6 +1,6 @@
 {
  "v": 1,
- "aggiornato": 1797000535721,
+ "aggiornato": 1797000565082,
  "giocatori": {
   "Pfupvd29m": {
    "nome": "Robottino",
@@ -86,9 +86,9 @@
     "pg": "marco",
     "skin": "marinabeach"
    },
-   "partite": 3,
+   "partite": 4,
    "vittorie": 1,
-   "podi": 3,
+   "podi": 4,
    "ultimi": 0,
    "punti": 40,
    "medaglie": {
@@ -96,7 +96,7 @@
     "Re dei minigiochi": 1,
     "Panico totale": 1
    },
-   "monete": 90,
+   "monete": 115,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -108,16 +108,16 @@
     "pg": "giulia",
     "skin": "loki"
    },
-   "partite": 3,
+   "partite": 4,
    "vittorie": 0,
-   "podi": 3,
+   "podi": 4,
    "ultimi": 0,
    "punti": 39,
    "medaglie": {
     "Orecchio bionico": 1,
-    "Panico totale": 1
+    "Panico totale": 2
    },
-   "monete": 77,
+   "monete": 107,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -200,7 +200,7 @@
   {
    "id": "2026-12-11-tq80",
    "inizio": 1797000365039,
-   "ultima": 1797000535721,
+   "ultima": 1797000565082,
    "partite": [
     {
      "id": "party",
@@ -326,6 +326,45 @@
      ],
      "monete": {
       "Pf3v4oed8": 30,
+      "P8w9njxts": 30
+     }
+    },
+    {
+     "id": "cinque-secondi",
+     "nome": "5 Secondi",
+     "icona": "⏱️",
+     "quando": 1797000565082,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "marinabeach"
+       },
+       "punti": 0,
+       "pos": 1
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "loki"
+       },
+       "punti": 0,
+       "pos": 1
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P8w9njxts",
+       "emoji": "🫠",
+       "nome": "Panico totale"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 25,
       "P8w9njxts": 30
      }
     }
