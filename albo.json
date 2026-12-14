@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797247403028,
+ "aggiornato": 1797247437263,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -83,7 +83,7 @@
     "nome": "n-infinito",
     "mossa": "m-trono",
     "podio": "p-arcobalenoreale",
-    "tema": "h-olimpo",
+    "tema": "h-aurorareale",
     "titolo": "t-goat"
    },
    "serie": 0,
