@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797257960914,
+ "aggiornato": 1797258046114,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 27,
+   "partite": 28,
    "vittorie": 11,
-   "podi": 25,
+   "podi": 26,
    "ultimi": 3,
    "punti": 265,
    "medaglie": {
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 275,
+   "monete": 300,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -2483,7 +2483,7 @@
   {
    "id": "2026-12-14-88oo",
    "inizio": 1797244589286,
-   "ultima": 1797249469410,
+   "ultima": 1797258046114,
    "partite": [
     {
      "id": "party",
@@ -2613,6 +2613,65 @@
       "P1g37ze5s": 17,
       "P7i96y6lr": 13,
       "Pf3v4oed8": 5
+     }
+    },
+    {
+     "id": "sarabanda",
+     "nome": "Sarabanda",
+     "icona": "🎵",
+     "quando": 1797258046114,
+     "classifica": [
+      {
+       "pid": "Pcgkqma00",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "wanda"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P7i96y6lr",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P1g37ze5s",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "fuma",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pcgkqma00": 25,
+      "P7i96y6lr": 25,
+      "P1g37ze5s": 25,
+      "Pf3v4oed8": 25
      }
     }
    ],
