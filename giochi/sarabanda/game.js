@@ -28,13 +28,14 @@ function caricaYT() {
 }
 
 // "LUCIO BATTISTI - IL MIO CANTO LIBERO (KARAOKE STRUMENTALE) [base karaoke italiano]🎤" → { artista, titolo }
-const PAROLE_VIA = /(karaoke|instrumental|strumental|base|testo|lyrics|version|versione|cori|\bhd\b|4k|fair use|official|ufficiale|audio|devocalizzat|sing king|ultrahd)/i;
+const PAROLE_VIA = /(karaoke|instrumental|strumental|base|testo|lyric|version|versione|cori|\bhd\b|4k|fair use|official|ufficiale|audio|video|clip|visualizer|remaster|live|explicit|prod\.|devocalizzat|sing king|ultrahd)/i;
 export function pulisciTitolo(raw = '') {
   let t = raw.replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, ' ');
   t = t.replace(/[(\[{][^)\]}]*[)\]}]/g, m => (PAROLE_VIA.test(m) ? ' ' : m));
   t = t.split(/\s[|│]\s/)[0];
   t = t.replace(/\s[-–—]\s*(karaoke|base|instrumental|strumentale|versione|sing king)\b.*$/i, '');
   t = t.replace(/\b(karaoke( version| strumentale| italiano| instrumental)?|instrumental|strumentale|base musicale|base karaoke|con testo|ultrahd|sanremo \d{4}|base \+ testo|base|testo)\b/gi, ' ');
+  t = t.replace(/[(\[{]\s*[)\]}]/g, ' ');   // parentesi rimaste vuote ('[Sanremo 2021]' → '[ ]')
   t = t.replace(/\s\+\s/g, ' ').replace(/\s{2,}/g, ' ').replace(/\s*[-–—|:+]\s*$/, '').trim();
   // le parti TUTTE MAIUSCOLE diventano "Con Le Iniziali"
   t = t.replace(/[^\s][^-–—]*[^\s]/g, seg => (/\p{Lu}{2}/u.test(seg) && seg === seg.toUpperCase().replace(/FEAT\./, 'FEAT.') || /^[\p{Lu}\s.,'&!?0-9]+ feat\. [\p{Lu}\s.,'&!?0-9]+$/u.test(seg))
@@ -43,20 +44,89 @@ export function pulisciTitolo(raw = '') {
   return r.length ? { artista: a.trim(), titolo: r.join(' - ').trim(), completo: t } : { artista: '', titolo: t, completo: t };
 }
 
-// Titolo del video SENZA dipendere dal player: getVideoData() a volte torna vuoto (o la canzone non parte),
-// e allora uscivano tutti "???". oEmbed di YouTube, riserva noembed (entrambi permettono la lettura dal browser).
+// ---------- titolo e artista GIUSTI (segnalazione di Marco 14/12: 'l'artista dato come titolo, il titolo con dentro
+// altro, l'artista che manca') ----------
+// 1) oEmbed di YouTube: titolo del video + nome del canale (riserva noembed)
+// 2) indovina(): 'A - B' guardando il canale (se il canale è l'artista, l'altra metà è il titolo; canali '- Topic'/VEVO = artista)
+// 3) iTunes (JSONP, niente CORS): cerca la canzone e la accetta SOLO se titolo e artista di iTunes si ritrovano nel
+//    titolo del video → titolo e artista puliti, senza feat./remaster/live. Risultati sicuri salvati sulla TV.
+function jsonp(url) {
+  return new Promise((ok, ko) => {
+    const nome = '__sb' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const fine = () => { delete window[nome]; s.remove(); clearTimeout(t); };
+    const t = setTimeout(() => { fine(); ko(new Error('tempo scaduto')); }, 7000);
+    window[nome] = d => { fine(); ok(d); };
+    s.onerror = () => { fine(); ko(new Error('rete')); };
+    s.src = url + '&callback=' + nome;
+    document.head.appendChild(s);
+  });
+}
+const pulisciNome = a => String(a || '').replace(/\s*[-–]\s*topic$/i, '').replace(/vevo$/i, '').replace(/\b(official|ufficiale|channel|canale)\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+const ARTISTA_CANALE = a => /\s[-–]\s*topic$|vevo$/i.test(a || '');
+export function pulisciTraccia(t = '') {
+  return String(t).replace(/\s*[(\[](feat|ft|with|con|from|dal film|remaster|remastered|live|radio edit|single|versione|version|mono|stereo|explicit|deluxe)[^)\]]*[)\]]/gi, '')
+    .replace(/\s[-–]\s.*(remaster|live|version|versione|edit|mix|mono|stereo).*$/i, '')
+    .replace(/\s(feat|ft)\.?\s.*$/i, '').replace(/\s{2,}/g, ' ').trim();
+}
+export function indovina(raw, autore) {
+  const p = pulisciTitolo(raw), au = pulisciNome(autore);
+  const n = x => normale(x).replace(/\s/g, '');
+  if (p.artista) {
+    // "Titolo - Artista" (al contrario): il canale dice chi è l'artista
+    if (au && simile(n(p.titolo), n(au)) > .75 && simile(n(p.artista), n(au)) < .6) return { artista: p.titolo, titolo: pulisciTraccia(p.artista), completo: p.completo };
+    return { ...p, titolo: pulisciTraccia(p.titolo) };
+  }
+  if (ARTISTA_CANALE(autore) && au) return { ...p, artista: au, titolo: pulisciTraccia(p.titolo) };
+  return { ...p, titolo: pulisciTraccia(p.titolo) };
+}
+const CACHE_INFO = 'caciara-sb-info';
+const cacheInfo = (() => { try { return JSON.parse(localStorage.getItem(CACHE_INFO) || '{}'); } catch (e) { return {}; } })();
+function salvaInfo(id, i) {
+  cacheInfo[id] = { titolo: i.titolo, artista: i.artista };
+  const k = Object.keys(cacheInfo); if (k.length > 3000) for (const x of k.slice(0, k.length - 3000)) delete cacheInfo[x];
+  try { localStorage.setItem(CACHE_INFO, JSON.stringify(cacheInfo)); } catch (e) {}
+}
+// la canzone di iTunes che si ritrova davvero nel titolo del video (e nel canale)
+async function confermaItunes(base, raw, autore) {
+  const dentro = parole(raw + ' ' + pulisciNome(autore));
+  const trovata = ws => ws.length ? ws.filter(w => dentro.some(x => x === w || (w.length >= 4 && simile(x, w) >= .8))).length / ws.length : 0;
+  let meglio = null;
+  for (const q of [[base.artista, base.titolo].filter(Boolean).join(' '), base.completo].filter((x, k, a) => x && a.indexOf(x) === k)) {
+    let d; try { d = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q.slice(0, 120))}&media=music&entity=song&limit=15&country=IT`); } catch (e) { continue; }
+    for (const r of d?.results || []) {
+      const tit = pulisciTraccia(r.trackName), art = String(r.artistName || '').split(/\s*(,|&| e | x | feat\.? )\s*/i)[0];
+      const st = trovata(parole(tit)), sa = trovata(parole(art));
+      if (st < .8 || sa < .5) continue;
+      const punti = st * .6 + sa * .4 + (parole(tit).length > 1 ? .05 : 0);
+      if (!meglio || punti > meglio.punti) meglio = { punti, titolo: tit, artista: r.artistName };
+    }
+    if (meglio) break;
+  }
+  return meglio;
+}
 const titoli = new Map();
-export function titoloDi(id) {
+// → Promise<{titolo, artista, raw, sicuro}|null>; `riserva` = {title, author} dal player se oEmbed non risponde
+export function infoDi(id, riserva) {
+  if (cacheInfo[id]) return Promise.resolve({ ...cacheInfo[id], raw: '', sicuro: true });
   if (titoli.has(id)) return titoli.get(id);
   const url = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
   const prova = async u => {
     const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
-    try { const r = await fetch(u, { signal: ctrl.signal }); if (!r.ok) return ''; return (await r.json())?.title || ''; }
-    catch (e) { return ''; } finally { clearTimeout(t); }
+    try { const r = await fetch(u, { signal: ctrl.signal }); if (!r.ok) return null; const j = await r.json(); return j?.title ? j : null; }
+    catch (e) { return null; } finally { clearTimeout(t); }
   };
-  const p = (async () => (await prova(`https://www.youtube.com/oembed?url=${url}&format=json`)) || (await prova(`https://noembed.com/embed?url=${url}`)))();
+  const p = (async () => {
+    const o = (await prova(`https://www.youtube.com/oembed?url=${url}&format=json`)) || (await prova(`https://noembed.com/embed?url=${url}`))
+      || (riserva?.title ? { title: riserva.title, author_name: riserva.author } : null);
+    if (!o) return null;
+    const base = indovina(o.title, o.author_name);
+    const it = await confermaItunes(base, o.title, o.author_name).catch(() => null);
+    if (it) { const i = { titolo: it.titolo, artista: it.artista, raw: o.title, sicuro: true }; salvaInfo(id, i); return i; }
+    return { titolo: base.titolo, artista: base.artista, raw: o.title, sicuro: false };
+  })();
   titoli.set(id, p);
-  p.then(t => { if (!t) titoli.delete(id); });
+  p.then(i => { if (!i) titoli.delete(id); });
   return p;
 }
 
@@ -241,7 +311,7 @@ export default {
       const id = libere[Math.floor(Math.random() * libere.length)];
       usati.add(id);
       const c = { cat, id, info: null };
-      titoloDi(id).then(t => { if (t && !c.info?.titolo) { c.info = { ...pulisciTitolo(t), raw: t }; if (canzone === c) infoGM(); } });
+      infoDi(id).then(i => { if (i && (i.sicuro || !c.info?.titolo)) { c.info = i; if (canzone === c) infoGM(); } });
       return c;
     }
 
@@ -281,7 +351,7 @@ export default {
         if (s !== YT.PlayerState.PLAYING || !primo) return;
         primo = false; statoCb.delete(cb);
         const d = player.getVideoData?.() || {};
-        if (d.title) canzone.info = { ...pulisciTitolo(d.title), raw: d.title };
+        if (d.title && !canzone.info?.titolo) { const c = canzone; c.info = { ...indovina(d.title, d.author), raw: d.title }; infoDi(c.id, d).then(i => { if (i?.sicuro && canzone === c) { c.info = i; infoGM(); } }); }
         if (modo === 'caso') { const dur = player.getDuration() || 180; player.seekTo(Math.round(dur * (.2 + Math.random() * .4)), true); }
         infoGM();
       };
@@ -310,7 +380,7 @@ export default {
         if (s !== YT.PlayerState.PLAYING || !primo) return;
         primo = false; statoCb.delete(cb);
         const d = player.getVideoData?.() || {};
-        if (d.title) canzone.info = { ...pulisciTitolo(d.title), raw: d.title };
+        if (d.title && !canzone.info?.titolo) { const c = canzone; c.info = { ...indovina(d.title, d.author), raw: d.title }; infoDi(c.id, d).then(i => { if (i?.sicuro && canzone === c) { c.info = i; infoGM(); } }); }
         if (modo === 'caso') { const dur = player.getDuration() || 180; player.seekTo(Math.round(dur * (.2 + Math.random() * .4)), true); }
         infoGM();
       };
@@ -503,9 +573,9 @@ export default {
       // titolo non ancora arrivato: si aggiorna appena c'è
       if (!i.titolo) {
         const c = canzone;
-        titoloDi(c.id).then(t => {
+        infoDi(c.id).then(t => {
           if (!t || canzone !== c || fase !== 'rivela') return;
-          c.info = { ...pulisciTitolo(t), raw: t };
+          c.info = t;
           const box = ctx.stage.querySelector('.sb-riv'); if (!box) return;
           box.querySelector('h1').textContent = c.info.titolo;
           if (c.info.artista && !box.querySelector('h2')) box.querySelector('h1').insertAdjacentHTML('afterend', `<h2>${esc(c.info.artista)}</h2>`);

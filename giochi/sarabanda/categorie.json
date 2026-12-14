@@ -1,5 +1,5 @@
 {
-  "_istruzioni": "Ogni categoria è una playlist di YouTube con le CANZONI ORIGINALI (dicembre 2026: tolte le basi karaoke, Marco le voleva più funzionali). Per aggiungerne una: copia l'id dopo 'list=' nel link della playlist. durata = secondi massimi di ascolto per canzone, punti = punti per risposta giusta.",
+  "_istruzioni": "Ogni categoria è una playlist di YouTube con le CANZONI ORIGINALI (dicembre 2026: tolte le basi karaoke, Marco le voleva più funzionali). Per aggiungerne una: copia l'id dopo 'list=' nel link della playlist. durata = secondi massimi di ascolto per canzone, punti = punti per risposta giusta. Pensate per un gruppo di ~21 anni (14/12/2026): niente roba vecchissima, solo canzoni molto famose.",
   "durata": 30,
   "punti": 1,
   "categorie": [
@@ -10,40 +10,16 @@
       "playlist": "PLp9GwM4fcskakCcu0zvpneb2NpDqkvmkT"
     },
     {
-      "id": "sempre",
-      "nome": "Hit italiane di sempre",
-      "emoji": "🇮🇹",
-      "playlist": "PLa0y-T2s-G3ydAvt08TSG-mE6-OQsuxr6"
+      "id": "piuviste",
+      "nome": "Le più viste su YouTube",
+      "emoji": "👀",
+      "playlist": "PLgzTt0k8mXzHRPYaIaUHpEhb0nfsKqRKu"
     },
     {
-      "id": "classici",
-      "nome": "Classici '50-'70",
-      "emoji": "🎺",
-      "playlist": "PLSbf3pin84eydxhMEJb_2TTlZOBzqaN29"
-    },
-    {
-      "id": "60",
-      "nome": "Anni '60",
-      "emoji": "🕺",
-      "playlist": "PL23gX3gkDcZpdq3bB2Ntb25XF0J12Hff7"
-    },
-    {
-      "id": "80",
-      "nome": "Anni '80",
-      "emoji": "📼",
-      "playlist": "PL23gX3gkDcZq7u60kh-Y9VLSYj0dkVQls"
-    },
-    {
-      "id": "90",
-      "nome": "Anni '90",
-      "emoji": "💿",
-      "playlist": "PLWC-zY3lz1nfMFaqrLZnm3Nqt5FF2Y25C"
-    },
-    {
-      "id": "2000",
-      "nome": "Anni 2000",
-      "emoji": "📱",
-      "playlist": "PLvuMfxvpAQrnlVjvGnr3U9q2QJHkd8Ocj"
+      "id": "momento",
+      "nome": "Hit del momento",
+      "emoji": "🆕",
+      "playlist": "PL8vf3mzp0GGjitKdEJXu8dC1uVVVRd7Zm"
     },
     {
       "id": "oggi",
@@ -52,10 +28,40 @@
       "playlist": "PLPIKuqXuYfszYEEkHVw6_twabXRg9CZNF"
     },
     {
+      "id": "2010",
+      "nome": "Italiane anni 2010",
+      "emoji": "📱",
+      "playlist": "PLWC-zY3lz1nf3X6QbRcg8K7hGCFnxZHMA"
+    },
+    {
+      "id": "2010-24",
+      "nome": "Italiane 2010-2024",
+      "emoji": "🎧",
+      "playlist": "PLahqdeG3zzPB5J6hVHA-dGovbpR_Mn3AL"
+    },
+    {
+      "id": "2000",
+      "nome": "Italiane anni 2000",
+      "emoji": "💿",
+      "playlist": "PLvuMfxvpAQrnlVjvGnr3U9q2QJHkd8Ocj"
+    },
+    {
+      "id": "90",
+      "nome": "Italiane anni '90",
+      "emoji": "📼",
+      "playlist": "PLWC-zY3lz1nfMFaqrLZnm3Nqt5FF2Y25C"
+    },
+    {
       "id": "estate",
       "nome": "Tormentoni estivi",
       "emoji": "🏖️",
       "playlist": "PLjZc_4iMOowxAbhoUPUBAXRNqFsG1lMLB"
+    },
+    {
+      "id": "estate24",
+      "nome": "Tormentoni 2024",
+      "emoji": "🌞",
+      "playlist": "PLjlnE-pDtJkOY2hnbHZHIzs4lvGSQ_VED"
     },
     {
       "id": "rap",
@@ -76,16 +82,16 @@
       "playlist": "PL6762CABD01F1DC52"
     },
     {
-      "id": "cartoni",
-      "nome": "Sigle dei cartoni",
-      "emoji": "📺",
-      "playlist": "PL96FC94C7B5CA81B7"
+      "id": "hit2010",
+      "nome": "Hit straniere anni 2010",
+      "emoji": "🌍",
+      "playlist": "PL6vc4PXosXVuS8kDa-cjfvqNcJPBLtPM1"
     },
     {
-      "id": "cartoni2",
-      "nome": "Sigle cartoni anni 70-90",
-      "emoji": "🦸",
-      "playlist": "PLGkNmSXhsUFVnmnJ0g231WOGMjJ18jV5k"
+      "id": "inter",
+      "nome": "Hit internazionali",
+      "emoji": "🌐",
+      "playlist": "PLJtpjlkBVF4yGRGvsO1lnAyZSbXlTuSFg"
     },
     {
       "id": "disney",
@@ -94,16 +100,10 @@
       "playlist": "PLe0MWf2YvkH7lrVPDlny49h6uW473gyv7"
     },
     {
-      "id": "inter",
-      "nome": "Hit internazionali",
-      "emoji": "🌍",
-      "playlist": "PLJtpjlkBVF4yGRGvsO1lnAyZSbXlTuSFg"
-    },
-    {
-      "id": "inter90",
-      "nome": "Straniere anni 90",
-      "emoji": "🎧",
-      "playlist": "PLBGN7IuxEgoBTr81uNm6wfPDoSobmvTq7"
+      "id": "cartoni",
+      "nome": "Sigle dei cartoni",
+      "emoji": "📺",
+      "playlist": "PL96FC94C7B5CA81B7"
     }
   ]
 }
