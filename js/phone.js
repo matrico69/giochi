@@ -354,6 +354,17 @@ function drawHeader() {
 
 let ultimaVistaGioco = '';
 let ultimaVista = { k: null, h: null };
+// 📱 tempi morti: posizione, punti, monete e pronostico 🔮 sotto il "guarda la TV"
+function infoAttesa(info) {
+  if (!info) return '';
+  const p = info.pron, sc = p?.gioc.find(g => g.id === p.scelta);
+  let pr = '';
+  if (p?.esito) pr = `<div class="pron esito ${p.esito.ok ? 'ok' : ''}">🔮 ${p.scelta ? (p.esito.ok ? `Pronostico azzeccato! +${p.premio} 💰` : `Pronostico sbagliato: hai detto ${esc(sc?.name || '?')}`) : 'Niente pronostico stavolta'}</div>`;
+  else if (p?.aperto) pr = `<div class="pron"><b>🔮 Chi vince questa partita?</b><small>Indovina e prendi +${p.premio} 💰 · si chiude tra ${Math.max(1, Math.ceil(p.resta / 60000))} min</small>
+      <div class="pron-g">${p.gioc.map(g => `<button data-pron="${esc(g.id)}" class="${g.id === p.scelta ? 'sel' : ''}">${renderBust(g.avatar, { size: 44, animato: false })}<span>${esc(g.name)}</span></button>`).join('')}</div></div>`;
+  else if (p?.scelta) pr = `<div class="pron chiuso">🔮 Il tuo pronostico: <b>${esc(sc?.name || '?')}</b></div>`;
+  return `<div class="attesa-info"><div class="ai-chip"><span>🏅 ${info.pos}° di ${info.tot}</span><span>⭐ ${info.punti} punti</span><span class="borsa-n">${borsa?.monete ?? 0} 💰</span></div>${pr}</div>`;
+}
 async function render(m) {
   const view = $('#view');
   view.className = 'v-' + m.view;
@@ -374,10 +385,12 @@ async function render(m) {
     const d = m.data || {};
     view.innerHTML = `<div class="wait-p">
       ${d.emoji ? `<div class="emo">${d.emoji}</div>` : ''}
-      <div class="big-av">${renderAvatar(me?.avatar, { size: 170, emote: d.mood === 'felice' ? 'esulta' : d.mood === 'triste' ? 'triste' : undefined })}</div>
+      <div class="big-av">${renderAvatar(me?.avatar, { size: m.info ? 120 : 170, emote: d.mood === 'felice' ? 'esulta' : d.mood === 'triste' ? 'triste' : undefined })}</div>
       ${d.title ? `<h1>${esc(d.title)}</h1>` : ''}
       ${d.text ? `<p>${esc(d.text)}</p>` : ''}
+      ${infoAttesa(m.info)}
     </div>`;
+    view.querySelectorAll('[data-pron]').forEach(b => b.onclick = () => { vibrate(20); sfx.pop(); room?.send({ t: 'pronostico', id: b.dataset.pron }); });
   } else if (m.view === 'game') {
     try {
       let mod = gameModules.get(m.game);

@@ -422,3 +422,20 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .sc-premio.liv-raro .sc-liv { background: #3E8EF7; color: #fff; }
 .sc-premio.liv-epico .sc-liv { background: #A35CFF; color: #fff; animation: pulse 1s ease-in-out infinite; }
 .sc-premio.liv-leggendario .sc-liv { background: linear-gradient(90deg, #F5B800, #FF8A3D); color: #fff; animation: pulse .8s ease-in-out infinite; box-shadow: 0 0 18px rgba(245,184,0,.8); }
+
+/* 📱 tempi morti: posizione, punti, monete e pronostico 🔮 */
+.wait-p:has(.attesa-info) { justify-content: flex-start; padding-top: 14px; overflow-y: auto; }
+.wait-p:has(.attesa-info) h1 { font-size: 1.8em; margin: 0; }
+.wait-p:has(.attesa-info) p { margin: 0 0 6px; }
+.attesa-info { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.ai-chip { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.ai-chip span { padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: 0 3px 0 #EADCF9; font-weight: 900; font-size: .95em; }
+.pron { padding: 12px; border-radius: 22px; background: #fff; box-shadow: 0 4px 0 #EADCF9; display: flex; flex-direction: column; gap: 4px; }
+.pron b { font: 900 1.1em var(--font-title); }
+.pron small { color: var(--ink-soft); font-weight: 700; }
+.pron-g { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.pron-g button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: #F6F0FF; padding: 6px 8px; border-radius: 16px; min-width: 70px; font: 800 .8em var(--font); color: var(--ink); touch-action: manipulation; }
+.pron-g button span { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pron-g button.sel { background: #FFE38A; box-shadow: 0 0 0 3px #F5B800; }
+.pron.chiuso, .pron.esito { font-weight: 800; }
+.pron.esito.ok { background: #E6FAF0; box-shadow: 0 4px 0 #9BE3BF; color: #157A4A; }

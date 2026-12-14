@@ -149,6 +149,7 @@ function onMessage(peerId, msg) {
       return;
     }
     case 'capo-vota': if (who?.pid) votaCapo(who.pid, msg.id); return;
+    case 'pronostico': if (who?.pid && typeof msg.id === 'string') pronostico(who.pid, msg.id); return;
     // 🛍️ negozio delle monete: compra o (se già suo) indossa/togli
     case 'negozio': {
       const p = who && S.players.get(who.pid);
@@ -275,7 +276,38 @@ function aggiornaPallini() {
 }
 setInterval(aggiornaPallini, 2000);
 
+// ------------------------------------------------------------
+//  📱 tempi morti: sotto ogni "guarda la TV" il telefono mostra posizione, punti e il pronostico 🔮
+// ------------------------------------------------------------
+const PRON_MS = 150000, PRON_PREMIO = 10;
+function infoTel(pid) {
+  const g = S.current; if (!g || g.meta.senzaPunti || S.screen !== 'game') return null;
+  const list = playersList(), me = S.players.get(pid); if (!me || list.length < 2) return null;
+  const ord = [...list].sort((a, b) => b.score - a.score), pos = ord.findIndex(p => p.score === me.score) + 1;
+  const pr = g.pron, aperto = !pr.esito && Date.now() < pr.fine;
+  return { pos, punti: me.score, tot: list.length,
+    pron: { aperto, scelta: pr.scelte.get(pid) || null, resta: Math.max(0, pr.fine - Date.now()), premio: PRON_PREMIO,
+      gioc: list.map(p => ({ id: p.id, name: p.name, avatar: p.avatar })), esito: pr.esito ? { vince: pr.esito.vince, ok: pr.esito.ok.includes(pid) } : null } };
+}
+function pronostico(pid, id) {
+  const g = S.current, pr = g?.pron;
+  if (!pr || pr.esito || Date.now() >= pr.fine || g.meta.senzaPunti || !S.players.has(id) || !S.players.has(pid)) return;
+  pr.scelte.set(pid, id);
+  const ult = S.phoneScreens.get(pid);
+  if (ult?.view === 'wait') sendScreen(pid, { ...ult, info: undefined });
+}
+// a fine partita: chi ha indovinato il vincitore prende le monete (sommate a quelle della partita)
+function chiudiPronostici(monete) {
+  const g = S.current, pr = g?.pron; if (!pr || g.meta.senzaPunti) return;
+  const list = playersList(); if (list.length < 2) return;
+  const max = Math.max(...list.map(p => p.score)), vinc = list.filter(p => p.score === max && max > 0).map(p => p.id);
+  const ok = [...pr.scelte].filter(([, v]) => vinc.includes(v)).map(([k]) => k);
+  pr.esito = { vince: vinc.map(id => S.players.get(id)?.name).join(' e '), ok };
+  for (const pid of ok) { const p = S.players.get(pid); if (!p || p.local) continue; const sc = scheda(p); sc.monete = (sc.monete || 0) + PRON_PREMIO; if (monete instanceof Map) monete.set(pid, (monete.get(pid) || 0) + PRON_PREMIO); }
+  if (ok.length) salvaAlbo();
+}
 function sendScreen(pid, msg) {
+  if (msg?.view === 'wait') { const info = infoTel(pid); msg = info ? { ...msg, info } : msg; }
   S.phoneScreens.set(pid, msg);
   const p = S.players.get(pid);
   if (p?.peer) net?.send(p.peer, msg);
@@ -1295,7 +1327,9 @@ async function startGame(id, { rivincita = false } = {}) {
   const stage = $('#stage');
   stage.innerHTML = '';
   $('#scorebar').innerHTML = '';
-  S.current = { meta, handlers: {}, controls: [], info: '', question: null };
+  S.current = { meta, handlers: {}, controls: [], info: '', question: null,
+    // 🔮 pronostico "chi vince?" (sui telefoni nei tempi morti): si sceglie nei primi PRON_MS
+    pron: { scelte: new Map(), fine: Date.now() + PRON_MS, esito: null } };
   // giochi senza punteggio (cooperativi): niente numeri nella barra e niente podio "Vince X"
   $('#app').classList.toggle('senza-punti', !!meta.senzaPunti);
   S.medaglie = new Map();
@@ -1379,6 +1413,7 @@ function makeCtx(meta, { rivincita = false } = {}) {
       try {
         const cl = playersList().map(p => ({ p, punti: p.score })).sort((a, b) => b.punti - a.punti);
         if (cl.length) monete = registraPartita(meta, cl, S.medaglie || new Map());
+        chiudiPronostici(monete);
         for (const [pid, lista] of monete?.imprese || []) avvisaImpresa(S.players.get(pid), lista);
       } catch (e) { console.error('albo', e); }
       S.rivincita = meta.id; S.vogliaRivincita = false;
