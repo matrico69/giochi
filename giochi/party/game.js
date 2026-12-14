@@ -42,6 +42,11 @@ const MINIGIOCHI = {
   numero: { nome: 'Numero unico', e: '🎰', regole: 'Scegli un numero da 1 a 10: vince il più ALTO che nessun altro ha scelto. 3 giri!', durata: 0 },
   fune: { nome: 'Tiro alla fune', e: '🪢', regole: 'Due squadre: scuotete il telefono (o toccate a raffica) per tirare la corda dalla vostra parte!', durata: 15 },
   gara: { nome: 'Corsa delle scommesse', e: '🏇', regole: 'Punta i tuoi 10 💰 su chi vincerà la corsa! Durante la gara usa i gettoni rimasti: 🚀 boost al tuo corridore (2 💰) o 🍌 buccia di banana al primo (3 💰). Chi vince paga ×3: conta chi finisce con più gettoni!', durata: 0 },
+  memoria: { nome: 'Memoria lampo', e: '🧠', regole: 'Sulla TV compare una griglia di 9 cose per pochi secondi: ricordati dove sono! Poi tocca sul telefono la casella giusta. 3 giri, conta anche la velocità.', durata: 0 },
+  intruso: { nome: "Trova l'intruso", e: '🔍', regole: 'Sul telefono c\'è una griglia di faccine tutte uguali… tranne una! Toccala più veloce che puoi. 5 griglie: se sbagli resti bloccato un secondo.', durata: 30 },
+  calcolo: { nome: 'Calcolo lampo', e: '➕', regole: 'Conti facili facili sul telefono: tocca il risultato giusto! 20 secondi, ogni errore toglie un punto.', durata: 20 },
+  gregge: { nome: 'Pensa come il gregge', e: '🐑', regole: 'Una domanda, tante risposte: NON c\'è quella giusta! Fai punto se scegli quello che sceglie la maggioranza. 3 domande.', durata: 0 },
+  incassa: { nome: 'Incassa o boom', e: '💰', regole: 'Il bottino sale sempre più in fretta… ma prima o poi la cassaforte esplode! Tocca INCASSA per tenerti quello che c\'è. Chi aspetta troppo prende zero. 3 giri.', durata: 0 },
   simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
 };
 const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata'];
@@ -173,7 +178,7 @@ export default {
         <svg class="pt-strada" viewBox="0 0 1600 770"><path d="${strada}"/></svg>
         ${caselle.map((t, i) => { const [x, y] = XY[i], c = CASELLE[t];
           return `<div class="pt-c ${t} ${i === 0 ? 'start' : i === n ? 'fine' : ''}" style="left:${x}px;top:${y}px;${c.col ? `--c:${c.col}` : ''}">${i === 0 ? '🏠' : i === n ? '🏆' : c.e || `<small>${i}</small>`}</div>`; }).join('')}
-        ${giocanti.map(p => `<div class="pt-pedina" data-id="${p.id}"><div class="intero">${renderAvatar(p.avatar, { size: 128 })}</div><div class="busto">${renderBust(p.avatar, { size: 50 })}</div></div>`).join('')}
+        ${giocanti.map(p => `<div class="pt-pedina" data-id="${p.id}"><div class="intero">${renderAvatar(p.avatar, { size: 128 })}</div><div class="busto">${renderBust(p.avatar, { size: 46 })}</div></div>`).join('')}
       </div>`;
       piazzaPedine(false);
     }
@@ -195,18 +200,17 @@ export default {
           el.style.zIndex = 10 + Math.round(y / 10);
           return;
         }
-        // 3 o più: busti in una griglia ordinata centrata sulla casella, SENZA sovrapporsi
-        // (4 → 2×2, altrimenti 3 per fila: più alta che larga, così non copre le caselle vicine). La fila incompleta va dietro, centrata.
-        const perFila = m === 4 ? 2 : 3, file = Math.ceil(m / perFila);
-        const DX = 60, DY = 56;
+        // 3 o più: busti in file ordinate SOPRA la casella (come i personaggi interi), così la casella resta visibile
+        // e non si coprono le caselle vicine. Fino a 4 per fila; le file piene in basso, l'ultima (incompleta) in cima e centrata.
+        const perFila = m <= 4 ? m : m <= 8 ? Math.ceil(m / 2) : 4;
+        const DX = 52, DY = 50;
         const fila = Math.floor(j / perFila), posto = j % perFila;
-        const inFila = fila === file - 1 ? m - fila * perFila : perFila;
-        const larg = (perFila - 1) * DX / 2 + 30;
+        const inFila = Math.min(perFila, m - fila * perFila);
+        const larg = (perFila - 1) * DX / 2 + 28;
         const cx = Math.max(larg, Math.min(1600 - larg, x));
         el.style.left = `${cx + (posto - (inFila - 1) / 2) * DX}px`;
-        // la fila davanti copre la casella, quelle dietro salgono
-        el.style.top = `${y + 26 + (file > 1 ? DY / 2 : 0) - fila * DY}px`;
-        el.style.zIndex = 10 + Math.round(y / 10) + (file - fila);
+        el.style.top = `${y - 26 - fila * DY}px`;
+        el.style.zIndex = 10 + Math.round(y / 10) + (9 - fila);
       });
     }
     const classifica = () => [...giocanti].sort((a, b) => (pos.get(b.id) || 0) - (pos.get(a.id) || 0));
@@ -464,6 +468,11 @@ export default {
       else if (k === 'numero') risultati = await mgNumero();
       else if (k === 'fune') risultati = await mgFune();
       else if (k === 'gara') risultati = await mgGara();
+      else if (k === 'memoria') risultati = await mgMemoria();
+      else if (k === 'intruso') risultati = await mgIntruso();
+      else if (k === 'calcolo') risultati = await mgCalcolo();
+      else if (k === 'gregge') risultati = await mgGregge();
+      else if (k === 'incassa') risultati = await mgIncassa();
       else risultati = await mgSimon();
       } catch (e) {
         // un errore in un minigioco non deve bloccare tutta la partita: si salta e si va avanti
@@ -942,6 +951,153 @@ export default {
     // ======================================================
     //  iPad
     // ======================================================
+    // ---------- 🧠 memoria lampo ----------
+    async function mgMemoria() {
+      const POOL = ['🍕', '🐸', '🚗', '🎸', '🌵', '🍩', '👑', '🦄', '⚽', '🎁', '🍉', '🐙', '🚀', '🎩', '🌈', '🦊', '🍔', '🎈', '🐝', '🍄'];
+      const punti = new Map(giocanti.map(p => [p.id, { ok: 0, ms: 0 }]));
+      for (let g = 1; g <= 3; g++) {
+        const griglia = shuffle(POOL).slice(0, 9), k = caso(0, 8), cosa = griglia[k];
+        vistaMg(`🧠 Memoria · giro ${g}/3`, `<p class="pt-sotto">Guardate bene dove sono!</p><div class="pt-mem">${griglia.map(e => `<span>${e}</span>`).join('')}</div>`);
+        for (const p of giocanti) ctx.sendTo(p.id, 'mg-attesa', { e: '👀', t: 'Memorizza la griglia sulla TV!' });
+        await attendi(g === 1 ? 6000 : 4500 - g * 300);
+        mgDati = new Map();
+        vistaMg(`🧠 Dov'era <span class="pt-giusto">${cosa}</span>?`, `${tempoBar()}<div class="pt-mem coperta">${griglia.map((e, i) => `<span><small>${i + 1}</small></span>`).join('')}</div>${righePunti('🤔')}`);
+        sfx.whoosh();
+        const t0 = orologio();
+        for (const p of giocanti) ctx.sendTo(p.id, 'mg-memoria', { e: cosa, giro: g });
+        mgDati.agg = (id, i) => { if (!mgDati.has(id) && i >= 0 && i < 9) { mgDati.set(id, { i, ms: orologio() - t0, fine: true }); scrivi(id, '✅'); sfx.pop(); } };
+        await aspettaTutti(mgDati, 10);
+        ctx.stage.querySelectorAll('.pt-mem span').forEach((c, i) => { c.textContent = griglia[i]; c.classList.toggle('giusta', i === k); });
+        ctx.stage.querySelector('.pt-mem').classList.replace('coperta', 'svela');
+        let qualcuno = false;
+        for (const p of giocanti) {
+          const d = mgDati.get(p.id), ok = d?.i === k;
+          if (ok) { const s = punti.get(p.id); s.ok++; s.ms += d.ms; qualcuno = true; ctx.emote(p.id, 'esulta', 1500); }
+          scrivi(p.id, d ? (ok ? '✅' : '❌') : '—', ok);
+          ctx.sendTo(p.id, 'mg-attesa', ok ? { e: '🎉', t: 'Giusto!' } : { e: '😵', t: d ? `No! Era nella casella ${k + 1}` : 'Troppo tardi!' });
+        }
+        qualcuno ? sfx.correct() : sfx.wrong();
+        await attendi(3200);
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      return [...punti].sort((a, b) => (b[1].ok - a[1].ok) || (a[1].ms - b[1].ms))
+        .map(([id, s]) => ({ id, v: -s.ok * 1e7 + s.ms, testo: `${s.ok}/3 giuste${s.ok ? ` · ${(s.ms / 1000 / s.ok).toFixed(1).replace('.', ',')} s` : ''}`, zero: !s.ok }));
+    }
+    // ---------- 🔍 trova l'intruso ----------
+    async function mgIntruso() {
+      mgDati = new Map();
+      vistaMg("🔍 Trova l'intruso sul telefono!", `${tempoBar()}<p class="pt-sotto">Tutte uguali… tranne una!</p>${righePunti('0/5')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-intruso', { n: 5, sec: MINIGIOCHI.intruso.durata });
+      mgDati.agg = (id, d) => { const v = mgDati.get(id); if (v?.fine) return; mgDati.set(id, d); scrivi(id, d.n >= 5 ? `✅ ${(d.ms / 1000).toFixed(1).replace('.', ',')} s` : `${d.n}/5`, d.n >= 5); if (d.n >= 5) sfx.correct(); };
+      await aspettaTutti(mgDati, MINIGIOCHI.intruso.durata + 2, x => x?.fine || x?.n >= 5);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) || { n: 0, ms: 0 } })).sort((a, b) => (b.d.n - a.d.n) || (a.d.ms - b.d.ms))
+        .map(r => ({ id: r.id, v: -r.d.n * 1e7 + (r.d.n >= 5 ? r.d.ms : 0), testo: r.d.n >= 5 ? `trovati tutti in ${(r.d.ms / 1000).toFixed(1).replace('.', ',')} s` : `${r.d.n}/5 trovati`, zero: !r.d.n }));
+    }
+    // ---------- ➕ calcolo lampo ----------
+    async function mgCalcolo() {
+      mgDati = new Map();
+      vistaMg('➕ Calcolo lampo!', `${tempoBar()}<div class="pt-stroop pt-calc"><span>7+5</span><span>3×4</span><span>15−8</span></div>${righePunti('0')}`);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-calcolo', { sec: MINIGIOCHI.calcolo.durata });
+      mgDati.agg = (id, d) => { mgDati.set(id, d); scrivi(id, `✅ ${d.ok}  ❌ ${d.ko}`); };
+      await aspettaTutti(mgDati, MINIGIOCHI.calcolo.durata + 2);
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      await attendi(600);
+      return giocanti.map(p => ({ id: p.id, d: mgDati.get(p.id) || { ok: 0, ko: 0 } })).sort((a, b) => (b.d.ok - b.d.ko) - (a.d.ok - a.d.ko))
+        .map(r => ({ id: r.id, v: -(r.d.ok - r.d.ko), testo: `${r.d.ok} giusti, ${r.d.ko} sbagliati`, zero: r.d.ok - r.d.ko <= 0 }));
+    }
+    // ---------- 🐑 pensa come il gregge ----------
+    const GREGGE = [
+      ['Pizza o sushi?', ['🍕 Pizza', '🍣 Sushi']],
+      ['Mare o montagna?', ['🏖️ Mare', '🏔️ Montagna']],
+      ['Meglio i cani o i gatti?', ['🐶 Cani', '🐱 Gatti']],
+      ['Quale superpotere?', ['🕊️ Volare', '👻 Invisibile', '⏸️ Fermare il tempo', '🧠 Leggere i pensieri']],
+      ['Il miglior momento della giornata?', ['🌅 Mattina', '☀️ Pomeriggio', '🌆 Sera', '🌙 Notte fonda']],
+      ['Cosa porti su un\'isola deserta?', ['🔪 Un coltello', '📱 Il telefono', '🍫 Cioccolata', '🛶 Una canoa']],
+      ['Il dolce migliore?', ['🍰 Tiramisù', '🍨 Gelato', '🍩 Ciambella', '🥐 Cornetto']],
+      ['Vacanza da sogno?', ['🗽 New York', '🏝️ Maldive', '🗼 Parigi', '🗾 Giappone']],
+      ['Pandoro o panettone?', ['⭐ Pandoro', '🍞 Panettone']],
+      ['Il peggior lavoro di casa?', ['🍽️ Piatti', '👕 Stirare', '🚽 Bagno', '🗑️ Spazzatura']],
+      ['Quale animale saresti?', ['🦁 Leone', '🐬 Delfino', '🦥 Bradipo', '🦅 Aquila']],
+      ['Colazione dolce o salata?', ['🥞 Dolce', '🍳 Salata']],
+      ['Il miglior mezzo di trasporto?', ['🚗 Auto', '🚲 Bici', '🚆 Treno', '✈️ Aereo']],
+      ['Film stasera?', ['😂 Commedia', '😱 Horror', '💘 Romantico', '💥 Azione']],
+      ['Cosa compri con mille euro?', ['📺 Una TV', '✈️ Un viaggio', '👟 Vestiti', '💰 Li risparmio']],
+      ['Estate o inverno?', ['☀️ Estate', '❄️ Inverno']],
+      ['La stagione migliore per una festa?', ['🌸 Primavera', '☀️ Estate', '🍂 Autunno', '❄️ Inverno']],
+      ['Quale frutto?', ['🍓 Fragola', '🍉 Anguria', '🍌 Banana', '🥭 Mango']],
+      ['Al karaoke canti…', ['🎤 Subito io!', '🙈 Mai e poi mai', '🍻 Solo dopo due birre', '👯 Solo in coppia']],
+      ['Il condimento della pasta?', ['🍅 Pomodoro', '🧀 Cacio e pepe', '🥓 Carbonara', '🌿 Pesto']],
+      ['Se vinci alla lotteria…', ['🏝️ Smetto di lavorare', '🏠 Compro casa', '🎉 Festa per tutti', '🤫 Non lo dico a nessuno']],
+      ['Il gioco da tavolo migliore?', ['🎲 Monopoli', '🃏 Carte', '♟️ Scacchi', '🔤 Scarabeo']],
+    ];
+    async function mgGregge() {
+      const domande = shuffle(GREGGE).slice(0, 3);
+      const punti = new Map(giocanti.map(p => [p.id, 0]));
+      for (let g = 0; g < 3; g++) {
+        const [dom, opz] = domande[g];
+        mgDati = new Map();
+        const disegna = (rivela = null) => vistaMg(`🐑 ${esc(dom)}`, `${rivela ? '' : tempoBar()}<div class="pt-greg n${opz.length}">${opz.map((o, k) => `<div class="pt-go ${rivela ? (rivela.includes(k) ? 'magg' : 'meno') : ''}"><b>${esc(o)}</b>
+          <div class="pt-gv">${rivela ? [...mgDati].filter(([, v]) => v === k).map(([id]) => P(id) ? renderBust(P(id).avatar, { size: 74, emote: rivela.includes(k) ? 'esulta' : undefined }) : '').join('') : ''}</div>${rivela ? `<i>${[...mgDati.values()].filter(v => v === k).length}</i>` : ''}</div>`).join('')}</div>
+          ${rivela ? '' : righePunti('🤔')}`);
+        disegna();
+        sfx.whoosh();
+        for (const p of giocanti) ctx.sendTo(p.id, 'mg-gregge', { dom, opz, giro: g + 1 });
+        mgDati.agg = (id, k) => { if (!mgDati.has(id) && k >= 0 && k < opz.length) { mgDati.set(id, k); scrivi(id, '✅', true); sfx.pop(); } };
+        await aspettaTutti(mgDati, 12, x => x !== undefined);
+        const conta = opz.map((_, k) => [...mgDati.values()].filter(v => v === k).length);
+        const max = Math.max(...conta), magg = max ? conta.map((c, k) => c === max ? k : -1).filter(k => k >= 0) : [];
+        disegna(magg);
+        for (const p of giocanti) {
+          const k = mgDati.get(p.id), ok = magg.includes(k) && max > 1;
+          if (ok) punti.set(p.id, punti.get(p.id) + 1);
+          ctx.sendTo(p.id, 'mg-attesa', k === undefined ? { e: '😴', t: 'Non hai risposto!' } : ok ? { e: '🐑', t: 'Sei col gregge! +1' } : { e: '🐺', t: max > 1 ? 'Pecora nera! Gli altri la pensano diversamente' : 'Tutti diversi: niente gregge!' });
+        }
+        max > 1 ? sfx.correct() : sfx.wrong();
+        await attendi(4500);
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      return [...punti].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, v: -n, testo: `${n}/3 col gregge`, zero: !n }));
+    }
+    // ---------- 💰 incassa o boom ----------
+    async function mgIncassa() {
+      const tot = new Map(giocanti.map(p => [p.id, 0]));
+      const valore = ms => Math.round(10 * (ms / 1000) ** 1.5);
+      for (let g = 1; g <= 3; g++) {
+        mgDati = new Map();
+        const boom = caso(3500, 12500);
+        vistaMg(`💰 Incassa o boom · giro ${g}/3`, `<div class="pt-cassa"><div class="pt-forz">🔐</div><b class="pt-bott">0</b></div>${righePunti('💰?')}`);
+        for (const p of giocanti) ctx.sendTo(p.id, 'mg-incassa', { giro: g });
+        const t0 = orologio();
+        mgDati.agg = id => {
+          if (mgDati.has(id) || !giocanti.some(p => p.id === id)) return;
+          const v = valore(orologio() - t0); mgDati.set(id, v); scrivi(id, `💰 ${v}`, true); sfx.pop();
+          ctx.sendTo(id, 'mg-attesa', { e: '💰', t: `Hai incassato ${v}!` });
+        };
+        while (orologio() - t0 < boom && giocanti.some(p => !mgDati.has(p.id))) {
+          const el = ctx.stage.querySelector('.pt-bott'), f = ctx.stage.querySelector('.pt-forz'), t = orologio() - t0;
+          if (el) el.textContent = valore(t);
+          if (f) f.style.setProperty('--tr', `${Math.min(10, t / 1000)}px`);
+          await attendi(80);
+        }
+        // anche se hanno incassato tutti, la cassaforte esplode lo stesso (si vede quanto si poteva aspettare)
+        const fatti = mgDati.size === giocanti.length;
+        if (fatti) { while (orologio() - t0 < boom) { const el = ctx.stage.querySelector('.pt-bott'); if (el) el.textContent = valore(orologio() - t0); await attendi(80); } }
+        const cassa = ctx.stage.querySelector('.pt-cassa'); cassa?.classList.add('boom');
+        const f = ctx.stage.querySelector('.pt-forz'); if (f) f.textContent = '💥';
+        sfx.wrong();
+        for (const p of giocanti) {
+          if (mgDati.has(p.id)) { tot.set(p.id, tot.get(p.id) + mgDati.get(p.id)); continue; }
+          scrivi(p.id, '💥 0', false); ctx.emote(p.id, 'triste', 1500);
+          ctx.sendTo(p.id, 'mg-attesa', { e: '💥', t: 'BOOM! Troppo tardi: zero per questo giro' });
+        }
+        await attendi(3200);
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+      return [...tot].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, v: -n, testo: `💰 ${n} in tutto`, zero: !n }));
+    }
+
     function aggiornaGM() {
       if (modo === 'minigiochi' && fase !== 'impostazioni') {
         ctx.setQuestion({ titolo: `🎮 Minigioco ${giro}${nRound ? `/${nRound}` : ''}`, elenco: perPunti().map(p => ({ t: `${p.name}: ${P(p.id)?.score || 0} punti`, ok: false })) });
@@ -1008,6 +1164,11 @@ export default {
         else if (d.a === 'punta' && mgAttuale === 'gara') mgDati?.punta?.(p.id, Number(d.r), Number(d.n));
         else if (d.a === 'boost' && mgAttuale === 'gara') mgDati?.boost?.(p.id);
         else if (d.a === 'buccia' && mgAttuale === 'gara') mgDati?.buccia?.(p.id);
+        else if (d.a === 'memoria' && mgAttuale === 'memoria') mgDati?.agg?.(p.id, Math.round(Number(d.i)));
+        else if (d.a === 'intruso' && mgAttuale === 'intruso') mgDati?.agg?.(p.id, { n: Math.max(0, Math.min(5, Number(d.n) || 0)), ms: Number(d.ms) || 0, fine: !!d.fine });
+        else if (d.a === 'calcolo' && mgAttuale === 'calcolo') mgDati?.agg?.(p.id, { ok: Number(d.ok) || 0, ko: Number(d.ko) || 0, fine: !!d.fine });
+        else if (d.a === 'gregge' && mgAttuale === 'gregge') mgDati?.agg?.(p.id, Math.round(Number(d.k)));
+        else if (d.a === 'incassa' && mgAttuale === 'incassa') mgDati?.agg?.(p.id);
         else if (d.a === 'simon' && mgAttuale === 'simon') mgDati?.agg?.(p.id, { ok: !!d.ok, ms: Number(d.ms) || 0 });
       },
       onPlayerJoin(p) { if (fase === 'impostazioni') schermataImpostazioni(); },
@@ -1301,6 +1462,66 @@ export default {
     } else if (view === 'mg-numero') {
       root.innerHTML = `<div class="ptp ptp-numero"><p class="ptp-t">🎰 Giro ${d.giro}/3</p><h1>Il numero più alto<br>che nessun altro sceglie!</h1><div class="ptp-dieci">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div></div>`;
       root.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-n]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'num', n: Number(b.dataset.n) }); });
+    } else if (view === 'mg-memoria') {
+      root.innerHTML = `<div class="ptp ptp-mem"><p class="ptp-t">🧠 Giro ${d.giro}/3</p><h1>Dov'era <span class="ptp-em">${d.e}</span>?</h1>
+        <div class="ptp-nove">${[...Array(9)].map((_, i) => `<button data-i="${i}">${i + 1}</button>`).join('')}</div></div>`;
+      root.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-i]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'memoria', i: Number(b.dataset.i) }); });
+    } else if (view === 'mg-intruso') {
+      const COPPIE = [['😀', '😃'], ['🙂', '🙃'], ['😺', '😸'], ['🌕', '🌝'], ['🍎', '🍅'], ['⚽', '🏐'], ['🐻', '🐨'], ['⭐', '🌟'], ['🍊', '🍑'], ['🐢', '🐸'], ['😐', '😑'], ['🐮', '🐷'], ['🌲', '🌳'], ['🍋', '🍌'], ['🎃', '🍊'], ['😴', '😪'], ['🐧', '🐦'], ['🍪', '🍩']];
+      let n = 0, fine = false, blocco = 0, giusta = -1; const t0 = performance.now();
+      root.innerHTML = `<div class="ptp ptp-intr"><p class="ptp-t">🔍 <span class="k">1</span>/${d.n} · <span class="tm">${d.sec}</span> s</p><div class="ptp-sedici"></div></div>`;
+      const g = root.querySelector('.ptp-sedici');
+      const nuova = () => {
+        const [a, b] = COPPIE[Math.floor(Math.random() * COPPIE.length)], inv = Math.random() < .5;
+        const base = inv ? b : a, diversa = inv ? a : b; giusta = Math.floor(Math.random() * 16);
+        g.innerHTML = [...Array(16)].map((_, i) => `<button data-i="${i}">${i === giusta ? diversa : base}</button>`).join('');
+        g.querySelectorAll('button').forEach(x => x.addEventListener('pointerdown', e => {
+          e.preventDefault(); if (fine || performance.now() < blocco) return;
+          if (Number(x.dataset.i) === giusta) {
+            n++; api.vibrate(15); api.sfx.pop?.();
+            const ms = Math.round(performance.now() - t0);
+            if (n >= d.n) { fine = true; api.send({ a: 'intruso', n, ms, fine: true }); g.innerHTML = `<div class="ptp-big">🏆</div>`; root.querySelector('.ptp-t').textContent = `Fatto in ${(ms / 1000).toFixed(1).replace('.', ',')} s!`; return; }
+            api.send({ a: 'intruso', n, ms }); root.querySelector('.k').textContent = n + 1; nuova();
+          } else { blocco = performance.now() + 1000; api.vibrate([120]); g.classList.remove('no'); void g.offsetWidth; g.classList.add('no'); }
+        }));
+      };
+      nuova();
+      const iv = setInterval(() => { const r = Math.max(0, d.sec - (performance.now() - t0) / 1000); const tm = root.querySelector('.tm'); if (tm) tm.textContent = Math.ceil(r); if (r <= 0 && !fine) { fine = true; clearInterval(iv); api.send({ a: 'intruso', n, ms: 0, fine: true }); g.innerHTML = `<div class="ptp-big">⏰</div>`; } }, 200);
+      pulizia.push(() => clearInterval(iv));
+    } else if (view === 'mg-calcolo') {
+      let ok = 0, ko = 0, fine = false, giusto = 0;
+      root.innerHTML = `<div class="ptp ptp-calc"><p class="ptp-t">✅ <span class="ok">0</span> · ❌ <span class="ko">0</span> · <span class="tm">${d.sec}</span> s</p><div class="ptp-parola"></div><div class="ptp-bott"></div></div>`;
+      const par = root.querySelector('.ptp-parola'), bt = root.querySelector('.ptp-bott');
+      const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const nuova = () => {
+        const t = r(0, 3); let a, b, txt;
+        if (t === 0) { a = r(2, 20); b = r(2, 20); giusto = a + b; txt = `${a} + ${b}`; }
+        else if (t === 1) { a = r(10, 30); b = r(1, a - 1); giusto = a - b; txt = `${a} − ${b}`; }
+        else if (t === 2) { a = r(2, 9); b = r(2, 9); giusto = a * b; txt = `${a} × ${b}`; }
+        else { b = r(2, 9); giusto = r(2, 9); a = b * giusto; txt = `${a} : ${b}`; }
+        const opz = new Set([giusto]); while (opz.size < 4) { const v = giusto + r(-5, 5); if (v >= 0) opz.add(v); }
+        par.textContent = txt;
+        const C = ['#FF5A5F', '#2DBE6C', '#3E7BF7', '#F5B800'];
+        bt.innerHTML = [...opz].sort(() => Math.random() - .5).map((v, i) => `<button data-v="${v}" style="--c:${C[i]}">${v}</button>`).join('');
+        bt.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => {
+          e.preventDefault(); if (fine) return;
+          if (Number(b.dataset.v) === giusto) { ok++; api.vibrate(10); } else { ko++; api.vibrate([60]); par.classList.remove('no'); void par.offsetWidth; par.classList.add('no'); }
+          root.querySelector('.ok').textContent = ok; root.querySelector('.ko').textContent = ko;
+          api.send({ a: 'calcolo', ok, ko }); nuova();
+        }));
+      };
+      nuova();
+      const t0 = performance.now();
+      const iv = setInterval(() => { const rr = Math.max(0, d.sec - (performance.now() - t0) / 1000); root.querySelector('.tm').textContent = Math.ceil(rr); if (rr <= 0 && !fine) { fine = true; clearInterval(iv); api.send({ a: 'calcolo', ok, ko, fine: true }); par.textContent = `${ok - ko} punti!`; bt.innerHTML = ''; } }, 200);
+      pulizia.push(() => clearInterval(iv));
+    } else if (view === 'mg-gregge') {
+      root.innerHTML = `<div class="ptp ptp-greg"><p class="ptp-t">🐑 Domanda ${d.giro}/3</p><h1>${esc(d.dom)}</h1><p>Scegli quello che sceglieranno gli altri!</p>
+        <div class="ptp-gopz">${d.opz.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}</div></div>`;
+      root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; x.classList.toggle('sel', x === b); }); api.vibrate(30); api.send({ a: 'gregge', k: Number(b.dataset.k) }); });
+    } else if (view === 'mg-incassa') {
+      root.innerHTML = `<div class="ptp ptp-inc"><p class="ptp-t">💰 Giro ${d.giro}/3</p><p>Il bottino sale sulla TV… ma può esplodere!</p><button class="ptp-incb">💰<b>INCASSA!</b></button></div>`;
+      const b = root.querySelector('.ptp-incb');
+      b.addEventListener('pointerdown', e => { e.preventDefault(); if (b.disabled) return; b.disabled = true; api.vibrate([40, 30, 40]); api.send({ a: 'incassa' }); b.innerHTML = '⏳<b>…</b>'; });
     } else if (view === 'mg-simon') {
       const COL = ['#FF5A5F', '#3BC47E', '#3E8EF7', '#FFC83D'];
       let i = 0, fine = false; const t0 = performance.now(); T.seq = d.seq;
