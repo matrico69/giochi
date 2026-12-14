@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797278041886,
+ "aggiornato": 1797278404068,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,11 +8,11 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 31,
+   "partite": 32,
    "vittorie": 13,
-   "podi": 29,
+   "podi": 30,
    "ultimi": 3,
-   "punti": 270,
+   "punti": 280,
    "medaglie": {
     "Primo al traguardo": 3,
     "Re dei minigiochi": 3,
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 405,
+   "monete": 422,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -2895,6 +2895,75 @@
    },
    "fusioni": [],
    "chiusa": true
+  },
+  {
+   "id": "2026-12-14-gnnj",
+   "inizio": 1797278404067,
+   "ultima": 1797278404067,
+   "partite": [
+    {
+     "id": "party",
+     "nome": "Caciara Party",
+     "icona": "🎲",
+     "quando": 1797278404067,
+     "classifica": [
+      {
+       "pid": "P8e2yxkcw",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 12,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P9p0f5uim",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "marco",
+        "skin": "tonystark"
+       },
+       "punti": 10,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 10,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Py90m2z78",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "anna",
+        "skin": "tennents"
+       },
+       "punti": 4,
+       "pos": 4,
+       "lab": true
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "P8e2yxkcw": 25,
+      "P9p0f5uim": 17,
+      "Pf3v4oed8": 17,
+      "Py90m2z78": 5
+     }
+    }
+   ],
+   "emote": {},
+   "emotePreferite": {},
+   "fusioni": []
   }
  ],
  "record": {
