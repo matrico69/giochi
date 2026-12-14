@@ -7,6 +7,9 @@ import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, confetti, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
+import { ascoltaErrori } from './errori.js';
+// 🐞 gli errori del telefono vanno alla TV, che li scrive nelle segnalazioni automatiche (non nel laboratorio)
+ascoltaErrori(e => { if (!postoLab) room?.send({ t: 'errore', ...e, vista: lastScreen ? [lastScreen.game, lastScreen.sub || lastScreen.view].filter(Boolean).join('/') : '', ua: navigator.userAgent.slice(0, 200) }); });
 
 const params = new URLSearchParams(location.search);
 let code = (params.get('c') || '').toUpperCase();

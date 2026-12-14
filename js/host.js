@@ -13,6 +13,8 @@ import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
 import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped, fotoRicordo } from './serata.js';
+import { ascoltaErrori } from './errori.js';
+import * as GH from './github.js';
 
 const MAX_GIOCATORI = 12;
 
@@ -125,6 +127,13 @@ function onMessage(peerId, msg) {
         if (typeof msg.v === 'number') msg.data._v = Math.min(t, msg.v);
       }
       try { S.current.handlers.onInput(p, msg.data); } catch (e) { console.error(e); }
+      return;
+    }
+    // 🐞 errore successo su un telefono → finisce nelle segnalazioni automatiche
+    case 'errore': {
+      const p = who && S.players.get(who.pid);
+      if (typeof msg.msg !== 'string') return;
+      notaErrore({ msg: msg.msg.slice(0, 400), stack: String(msg.stack || '').slice(0, 900) }, `📱 ${p?.name || 'telefono'}${msg.vista ? ' · vista ' + String(msg.vista).slice(0, 60) : ''}${msg.ua ? ' · ' + uaCorto(String(msg.ua)) : ''}`);
       return;
     }
     case 'emote': {
@@ -1527,6 +1536,36 @@ function gmSync(now) {
 // ------------------------------------------------------------
 //  Tastiera
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  🐞 Segnalazioni automatiche: gli errori di TV e telefoni finiscono in segnalazioni/<data>-auto.md
+//  (solo sulla TV vera, con la chiave GitHub dello Studio; non nel laboratorio né in ?local=1)
+// ------------------------------------------------------------
+const ERR = { lista: [], scritti: 0, timer: null };
+const labTV = new URLSearchParams(location.search).has('lab');
+const uaCorto = ua => /iPhone|iPad/.test(ua) ? (ua.match(/(iPhone|iPad)[^;)]*/)?.[0] || 'iPhone') + (ua.match(/OS (\d+_\d+)/)?.[1] ? ' iOS ' + ua.match(/OS (\d+_\d+)/)[1].replace('_', '.') : '')
+  : /Android/.test(ua) ? 'Android ' + (ua.match(/Android ([\d.]+)/)?.[1] || '') : /Mac OS/.test(ua) ? 'Mac' : 'altro';
+function notaErrore(e, chi) {
+  if (ERR.lista.length >= 40 || ERR.lista.some(x => x.msg === e.msg)) return;
+  ERR.lista.push({ ...e, chi, quando: new Date().toLocaleTimeString('it-IT'), gioco: S.current?.meta?.nome || '—', schermo: S.screen, overlay: S.overlay || '', info: S.current?.info || '' });
+  clearTimeout(ERR.timer); ERR.timer = setTimeout(scriviErrori, 20000);
+}
+async function scriviErrori() {
+  if (!ERR.lista.length || labTV || isLocal || ERR.scritti >= 5 || !GH.token()) return;
+  const lista = ERR.lista.splice(0), d = new Date(), z = n => String(n).padStart(2, '0');
+  const nome = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}-auto`;
+  const giochi = [...new Set(lista.map(x => x.gioco))].join(', ');
+  const md = `---\nstato: aperta\ntipo: auto\ndove: ${[...new Set(lista.map(x => x.chi.startsWith('📱') ? 'telefono' : 'TV'))].join(' + ')}\ngioco: ${giochi}\nquando: ${d.toLocaleString('it-IT')}\n---\n\n`
+    + `Errori raccolti da soli durante la serata (${lista.length}).\n\n`
+    + lista.map((x, i) => `## ${i + 1}. ${x.msg.replace(/\n/g, ' ')}\n- chi: ${x.chi}\n- quando: ${x.quando}\n- gioco: ${x.gioco} · schermata \`${x.schermo}\`${x.overlay ? ' · overlay ' + x.overlay : ''}${x.info ? ' · ' + x.info : ''}\n${x.stack ? '\n```\n' + x.stack + '\n```\n' : ''}`).join('\n')
+    + `\n## Contesto\n- giocatori: ${playersList().map(p => p.name + (p.local ? ' 📺' : '')).join(', ')}\n- TV: ${uaCorto(navigator.userAgent)} · ${innerWidth}×${innerHeight}\n`;
+  ERR.scritti++;
+  try { await GH.scrivi(`segnalazioni/${nome}.md`, md, `🐞 Segnalazione automatica: ${lista.length} errori`); }
+  catch (e) { ERR.scritti--; ERR.lista.unshift(...lista); }
+}
+ascoltaErrori(e => notaErrore(e, '📺 TV'));
+window.__errori = ERR;
+addEventListener('pagehide', () => { clearTimeout(ERR.timer); scriviErrori(); });
+
 addEventListener('keydown', e => {
   if (e.target.matches('input, textarea')) return;
   const k = e.key.toLowerCase();
