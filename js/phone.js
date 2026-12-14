@@ -173,7 +173,9 @@ function onMessage(m) {
       break;
     case 'you':
       me = m.player; if (m.sp) spTv = m.sp; drawHeader(); disegnaSpeciale();
+      if (spettDopo === undefined) spett = !!me?.spett;
       if (!joined) { joined = true; screen('p-main'); }
+      disegnaCapo();
       break;
     case 'screen':
       if (m.ripresa) {
@@ -187,6 +189,7 @@ function onMessage(m) {
       render(m);
       break;
     case 'capo': capo = m; disegnaCapo(); break;
+    case 'spett-stato': spett = !!m.on; spettDopo = m.dopo; aggiornaPillola(); break;
     case 'portafoglio': borsa = m; disegnaBorsa(); applicaTemaTel(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
     case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
     case 'impresa': vibrate([60, 40, 60, 40, 160]); conferma({ e: '🎯', titolo: 'Impresa completata!', testo: m.lista.map(o => `${o.e} ${o.nome}`).join(', ') + ' è nel tuo armadio: aprilo dal 🛍️ e indossalo!', si: 'Evvai!', no: 'Dopo' }).then(ok => ok && apriNegozio('negozio')); break;
@@ -368,7 +371,7 @@ function infoAttesa(info) {
   else if (p?.scelta) pr = `<div class="pron chiuso">🔮 Il tuo pronostico: <b>${esc(sc?.name || '?')}</b></div>`;
   // sul podio posto e monete li dice già la schermata (e qui sarebbero vecchi): solo l'esito del pronostico
   if (p?.esito) return `<div class="attesa-info">${pr}</div>`;
-  return `<div class="attesa-info"><div class="ai-chip"><span>🏅 ${info.pos}° di ${info.tot}</span><span>⭐ ${info.punti} ${info.punti === 1 ? 'punto' : 'punti'}</span><span class="borsa-n">${borsa?.monete ?? 0} 💰</span></div>${pr}</div>`;
+  return `<div class="attesa-info"><div class="ai-chip">${info.spett ? '<span>👀 Spettatore</span>' : `<span>🏅 ${info.pos}° di ${info.tot}</span><span>⭐ ${info.punti} ${info.punti === 1 ? 'punto' : 'punti'}</span>`}<span class="borsa-n">${borsa?.monete ?? 0} 💰</span></div>${pr}</div>`;
 }
 async function render(m) {
   const view = $('#view');
@@ -503,10 +506,13 @@ function disegnaVeloPausa(nuova = false) {
   const r = $('#vp-riprendi'); if (r) r.onclick = () => capoCmd({ cmd: 'pause' });
 }
 const sonoCapo = () => capo?.attivo && capo.id === pid;
+// 👀 spettatore: la ⚙️ c'è per TUTTI (gialla solo per il capo); nella pillola la voce 👀/🙋
+let spett = false, spettDopo;
 function disegnaCapo() {
-  $('#b-capo').classList.toggle('hidden', !sonoCapo());
-  if (!sonoCapo()) { $('#capo-tray').classList.add('hidden'); chiudiPillola(); }
-  else aggiornaPillola();
+  $('#b-capo').classList.toggle('hidden', !joined);
+  $('#b-capo').classList.toggle('capobtn', sonoCapo());
+  if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
+  aggiornaPillola();
   disegnaVeloPausa();
   const box = $('#capo-lobby');
   if (box) {
@@ -582,7 +588,10 @@ function chiudiPillola(subito = false) {
 // ridisegna le icone (pausa/audio cambiano) senza chiuderla e senza uscire dallo slider
 function vociPillola() {
   const st = capo?.stato || {};
-  return [
+  const vuole = spettDopo ?? spett;
+  const occhi = [vuole ? ['spett', '🙋', 'Torna a giocare'] : ['spett', '👀', 'Modalità spettatore']];
+  if (!sonoCapo()) return occhi;
+  return [...occhi,
     ['comandi', '🎮', 'Comandi da capo'],
     st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Pausa'] : null,
     ['muto', emoteOn ? '🔔' : '🔕', emoteOn ? 'Spegni audio emote' : 'Riaccendi audio emote'],
@@ -620,6 +629,15 @@ function apriPillola() {
   t.onclick = ev => {
     const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return;
     if (m === 'musica') { t.classList.toggle('slider'); vibrate(10); return; }
+    if (m === 'spett') {
+      const vuole = !(spettDopo ?? spett);
+      chiudiPillola();
+      conferma(vuole
+        ? { e: '👀', titolo: 'Modalità spettatore?', testo: 'Non giochi e non prendi punti, ma vedi tutto, mandi emote e fai il pronostico. Puoi tornare quando vuoi.', si: '👀 Guardo e basta', no: 'No, gioco' }
+        : { e: '🙋', titolo: 'Torni a giocare?', testo: 'Rientri nei giochi (se una partita è già partita, dalla prossima).', si: '🙋 Sì, gioco!', no: 'Resto a guardare' })
+        .then(ok => { if (ok) { vibrate(20); room?.send({ t: 'spettatore', on: vuole }); } });
+      return;
+    }
     vibrate(10);
     // comandi e pausa chiudono la pillola da soli; campanella e volume la lasciano aperta
     if (m === 'comandi') { chiudiPillola(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }

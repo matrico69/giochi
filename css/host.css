@@ -576,3 +576,10 @@ html:not(.tv-touch) #s-title .fs-titolo { display: none; }
 .sb.sq-0 + .sb.sq-1 { margin-left: 26px; }
 .sb { position: relative; }
 .sb .sq-tag { position: absolute; top: -10px; left: -6px; width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-style: normal; font-size: 16px; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.3); z-index: 3; }
+/* 👀 spettatori: in lobby e nella barra punti si vedono, ma "da fuori": più piccoli, tratteggiati, con 👀 */
+.pl.spett .bub { opacity: .75; outline: 3px dashed rgba(255,255,255,.55); outline-offset: 3px; }
+.pl.spett .nm { opacity: .75; }
+.pl .spett-tag { background: #fff; color: #333; right: auto; left: 2px; }
+.sb.spett { opacity: .72; scale: .86; background: rgba(255,255,255,.07) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); outline: 2px dashed rgba(255,255,255,.4); outline-offset: -6px; }
+.sb.spett .s { font-size: 15px !important; letter-spacing: 0; }
+.sb.spett:not(.spett + .spett) { margin-left: 22px; }

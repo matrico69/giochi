@@ -53,7 +53,7 @@ addEventListener('resize', fit); fit();
 //  Salvataggio giocatori (se ricarichi la pagina non perdi i punti)
 // ------------------------------------------------------------
 function save() {
-  const arr = [...S.players.values()].map(({ id, name, avatar, score, local }) => ({ id, name, avatar, score, local }));
+  const arr = [...S.players.values()].map(({ id, name, avatar, score, local, spett }) => ({ id, name, avatar, score, local, spett: !!spett }));
   sessionStorage.setItem('caciara-players', JSON.stringify(arr));
   sessionStorage.setItem('caciara-torneo', JSON.stringify(S.torneo));
 }
@@ -117,7 +117,7 @@ function onMessage(peerId, msg) {
     }
     case 'input': {
       const p = who && S.players.get(who.pid);
-      if (!p || S.paused || !S.current?.handlers?.onInput) return;
+      if (!p || p.spett || S.paused || !S.current?.handlers?.onInput) return;
       // tempi "veri" sull'orologio della TV (performance.now): _t = quando ha toccato, _v = quando gli è comparsa la schermata.
       // Stimati dal telefono coi ping; tenuti in limiti ragionevoli (mai nel futuro, al massimo 3 s prima dell'arrivo)
       if (msg.data && typeof msg.data === 'object') {
@@ -134,6 +134,11 @@ function onMessage(peerId, msg) {
       const p = who && S.players.get(who.pid);
       if (typeof msg.msg !== 'string') return;
       notaErrore({ msg: msg.msg.slice(0, 400), stack: String(msg.stack || '').slice(0, 900) }, `📱 ${p?.name || 'telefono'}${msg.vista ? ' · vista ' + String(msg.vista).slice(0, 60) : ''}${msg.ua ? ' · ' + uaCorto(String(msg.ua)) : ''}`);
+      return;
+    }
+    case 'spettatore': {
+      const p = who && S.players.get(who.pid);
+      if (p) cambiaSpettatore(p, msg.on);
       return;
     }
     case 'emote': {
@@ -258,7 +263,7 @@ function onDisconnect(peerId) {
   }
 }
 
-const pub = p => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, local: !!p.local, connected: !!p.connected, rete: statoRete(p) });
+const pub = p => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, spett: !!p.spett, local: !!p.local, connected: !!p.connected, rete: statoRete(p) });
 
 // ------------------------------------------------------------
 //  Pallino del collegamento: 🟢 ok · 🟡 lento (si gioca, ma con ritardo) · 🔴 scollegato
@@ -288,25 +293,25 @@ setInterval(aggiornaPallini, 2000);
 // ------------------------------------------------------------
 //  📱 tempi morti: sotto ogni "guarda la TV" il telefono mostra posizione, punti e il pronostico 🔮
 // ------------------------------------------------------------
-const PRON_MS = 150000, PRON_PREMIO = 10;
+const PRON_MS = 150000, PRON_PREMIO = 100;
 function infoTel(pid) {
   const g = S.current; if (!g || g.meta.senzaPunti || S.screen !== 'game') return null;
-  const list = playersList(), me = S.players.get(pid); if (!me || list.length < 2) return null;
-  const ord = [...list].sort((a, b) => b.score - a.score), pos = ord.findIndex(p => p.score === me.score) + 1;
+  const list = giocatori(), me = S.players.get(pid); if (!me || list.length < 2) return null;
+  const ord = [...list].sort((a, b) => b.score - a.score), pos = me.spett ? null : ord.findIndex(p => p.score === me.score) + 1;
   const pr = g.pron, aperto = !pr.esito && Date.now() < pr.fine;
-  return { pos, punti: me.score, tot: list.length,
+  return { pos, spett: !!me.spett, punti: me.score, tot: list.length,
     pron: { aperto, scelta: pr.scelte.get(pid) || null, resta: Math.max(0, pr.fine - Date.now()), premio: PRON_PREMIO,
       gioc: list.map(p => ({ id: p.id, name: p.name, avatar: p.avatar })), esito: pr.esito ? { vince: pr.esito.vince, ok: pr.esito.ok.includes(pid) } : null } };
 }
 function pronostico(pid, id) {
   const g = S.current, pr = g?.pron;
-  if (!pr || pr.esito || Date.now() >= pr.fine || g.meta.senzaPunti || !S.players.has(id) || !S.players.has(pid)) return;
+  if (!pr || pr.esito || Date.now() >= pr.fine || g.meta.senzaPunti || !S.players.has(id) || S.players.get(id).spett || !S.players.has(pid)) return;
   pr.scelte.set(pid, id);   // il telefono segna da solo la scelta: niente schermata rimandata
 }
 // a fine partita: chi ha indovinato il vincitore prende le monete (sommate a quelle della partita)
 function chiudiPronostici(monete) {
   const g = S.current, pr = g?.pron; if (!pr || g.meta.senzaPunti) return;
-  const list = playersList(); if (list.length < 2) return;
+  const list = giocatori(); if (list.length < 2) return;
   const max = Math.max(...list.map(p => p.score)), vinc = list.filter(p => p.score === max && max > 0).map(p => p.id);
   const ok = [...pr.scelte].filter(([, v]) => vinc.includes(v)).map(([k]) => k);
   pr.esito = { vince: vinc.map(id => S.players.get(id)?.name).join(' e '), ok };
@@ -475,8 +480,10 @@ function disegnaRivincita() {
   const testa = $('.games-panel .panel-head'); testa?.insertBefore(b, $('#gnav'));
 }
 
+const ATTESA_SPETT = { title: '👀 Sei spettatore', text: 'Goditi lo spettacolo: emote e pronostico sono tuoi! 🍿', emoji: '🍿' };
 async function lobby() {
   stopGame();
+  applicaSpettatori();
   $('#app').classList.remove('senza-punti');
   chiudiVetrina(true);
   musica.suona('lobby');
@@ -573,6 +580,26 @@ function renderGames(dir = 0) {
 }
 
 function playersList() { return [...S.players.values()]; }
+// 👀 SPETTATORI (14/12, idea di Marco): restano nella stanza, mandano emote e fanno il pronostico, ma i giochi non li
+// vedono (ctx.players, punti, podio, albo, torneo). Si cambia dal telefono (pillola ⚙️ → 👀); in partita vale dalla prossima.
+function giocatori() { return playersList().filter(p => !p.spett); }
+function applicaSpettatori() {
+  let cambio = false;
+  for (const p of S.players.values()) if (p.spettDopo !== undefined) { if (!!p.spett !== p.spettDopo) cambio = true; p.spett = p.spettDopo; delete p.spettDopo; mandaSpett(p); }
+  if (cambio) save();
+}
+function mandaSpett(p) { if (p?.peer) net?.send(p.peer, { t: 'spett-stato', on: !!p.spett, dopo: p.spettDopo }); }
+function cambiaSpettatore(p, on) {
+  on = !!on;
+  if (S.screen === 'game' && S.current) {
+    p.spettDopo = on; if (p.spettDopo === !!p.spett) delete p.spettDopo;
+    toast(on ? `👀 ${esc(p.name)} guarderà dalla prossima partita` : `🙋 ${esc(p.name)} gioca dalla prossima partita`);
+  } else {
+    delete p.spettDopo; p.spett = on;
+    toast(on ? `👀 ${esc(p.name)} si mette a guardare` : `🙋 ${esc(p.name)} torna a giocare!`);
+  }
+  mandaSpett(p); save(); renderPlayers(); renderScorebar(); gmSync();
+}
 
 function renderPlayers(newId) {
   setTimeout(inviaFusioni, 0); setTimeout(mandaAdmin, 0);
@@ -584,11 +611,11 @@ function renderPlayers(newId) {
   list.forEach(p => {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const lk = look(p.id);
-    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
+    const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${p.spett ? 'spett' : ''} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
       <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${lk.animale ? `<i class="pet pet-${lk.animale.anim}" title="animale da compagnia">${lk.animale.e}</i>` : ''}
       <div class="nm">${esc(p.name)}</div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
-      ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
+      ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}${p.spett ? '<div class="tag spett-tag" title="spettatore">👀</div>' : ''}
       ${p.id === S.capo && !gmCollegato() ? '<div class="corona" title="capo lobby">👑</div>' : ''}
     </div>`);
     d.onclick = e => playerMenu(p, d);
@@ -627,7 +654,7 @@ function removePlayer(pid) {
 function canStart(id = S.selected) {
   const g = S.games.find(x => x.id === id);
   if (!g) return false;
-  const n = playersList().filter(p => g.collegamento ? !p.local : true).length;
+  const n = giocatori().filter(p => g.collegamento ? !p.local : true).length;
   return n >= (g.minGiocatori || 1);
 }
 function updateStart() {
@@ -653,11 +680,11 @@ function iniziaTorneo() {
 }
 function classificaTorneo() {
   const t = S.torneo; if (!t) return [];
-  return playersList().map(p => ({ p, punti: t.totali[p.id] || 0, vinte: t.partite.filter(g => g.vince?.includes(p.id)).length })).sort((a, b) => b.punti - a.punti || b.vinte - a.vinte);
+  return giocatori().map(p => ({ p, punti: t.totali[p.id] || 0, vinte: t.partite.filter(g => g.vince?.includes(p.id)).length })).sort((a, b) => b.punti - a.punti || b.vinte - a.vinte);
 }
 async function torneoDopoPartita(meta) {
   const t = S.torneo;
-  const lista = playersList().filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+  const lista = giocatori().filter(p => p.score > 0).sort((a, b) => b.score - a.score);
   const punti = {};
   let pos = 0;
   lista.forEach((p, i) => { if (i === 0 || p.score < lista[i - 1].score) pos = i; punti[p.id] = PUNTI_POSIZIONE[pos] ?? 1; });
@@ -1047,7 +1074,8 @@ function renderScorebar(marks = {}) {
   if (!bar || S.screen !== 'game') return;
   // giochi a squadre (ctx.squadre): pillole colorate per squadra e raggruppate (segnalazione 14/12: 'non si capisce chi è di che squadra')
   const SQB = S.current?.squadre || null;
-  const list = SQB ? [...playersList()].sort((a, b) => (SQB[a.id]?.i ?? 9) - (SQB[b.id]?.i ?? 9)) : playersList();
+  const gioc = giocatori();
+  const list = [...(SQB ? [...gioc].sort((a, b) => (SQB[a.id]?.i ?? 9) - (SQB[b.id]?.i ?? 9)) : gioc), ...playersList().filter(p => p.spett)];
   const existing = new Map($$('.sb', bar).map(e => [e.dataset.id, e]));
   bar.querySelectorAll('.sb').forEach(e => { if (!S.players.has(e.dataset.id)) e.remove(); });
   for (const p of list) {
@@ -1063,7 +1091,8 @@ function renderScorebar(marks = {}) {
     // 🐾 animale da compagnia accanto al busto
     const petHtml = lk.animale ? `<i class="pet pet-${lk.animale.anim}">${lk.animale.e}</i>` : '';
     if ((e.querySelector('.pet')?.outerHTML || '') !== petHtml) { e.querySelector('.pet')?.remove(); if (petHtml) e.querySelector('.av').insertAdjacentHTML('afterend', petHtml); }
-    countTo(e.querySelector('.s'), p.score);
+    e.classList.toggle('spett', !!p.spett);
+    if (p.spett) e.querySelector('.s').textContent = '👀 guarda'; else countTo(e.querySelector('.s'), p.score);
     e.classList.toggle('off', !p.connected);
     const sq = SQB?.[p.id];
     e.classList.toggle('sq-0', sq?.i === 0); e.classList.toggle('sq-1', sq?.i === 1);
@@ -1258,7 +1287,7 @@ function intermezzo(tipo = 'round', o = {}) {
 
 // ---------- classifica ----------
 function showScores({ title = 'Classifica', wait = true } = {}) {
-  const list = playersList().sort((a, b) => b.score - a.score);
+  const list = giocatori().sort((a, b) => b.score - a.score);
   const max = Math.max(1, ...list.map(p => p.score));
   const box = openOverlay('scores', `<div class="board card">
     <h2>🏆 ${esc(title)}</h2>
@@ -1276,7 +1305,7 @@ function showScores({ title = 'Classifica', wait = true } = {}) {
 
 async function podium({ righe = null, titolo = null, unita = 'punti', monete = null } = {}) {
   // righe: [{ p, punti }] già in ordine (torneo); se manca, la partita appena finita
-  const pt = new Map((righe || playersList().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
+  const pt = new Map((righe || giocatori().map(p => ({ p, punti: p.score }))).map(r => [r.p, r.punti]));
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
   const podioDi = p => { const c = look(p.id).podio; return c ? 'podio-' + c : ''; };
@@ -1336,6 +1365,7 @@ async function startGame(id, { rivincita = false } = {}) {
   // rivincita dal podio: la partita vecchia va chiusa davvero (segnalazione 14/12: Sarabanda lasciava il suo
   // lettore YouTube col solito id e quello nuovo non partiva più → TV vuota)
   if (S.current) stopGame();
+  applicaSpettatori();
   S.selected = id; S.ultimoGioco = id;
   chiudiVetrina(true);
   musica.suona(suonaInGioco(id) ? id : null);   // Sarabanda e DJ Guerra hanno già la loro musica
@@ -1356,7 +1386,7 @@ async function startGame(id, { rivincita = false } = {}) {
   S.paused = false; net?.broadcast({ t: 'pausa', on: false }); musica.attenua(1);
   renderScorebar();
 
-  for (const p of playersList()) sendScreen(p.id, { t: 'screen', view: 'wait', data: { title: meta.nome, text: 'Si parte! Guarda la TV 📺', emoji: meta.icona } });
+  for (const p of playersList()) sendScreen(p.id, { t: 'screen', view: 'wait', data: p.spett ? ATTESA_SPETT : { title: meta.nome, text: 'Si parte! Guarda la TV 📺', emoji: meta.icona } });
 
   // intro
   stage.innerHTML = `<div class="intro"><div class="card"><div class="ic">${meta.icona}</div><h1>${esc(meta.nome)}</h1><p>${esc(meta.descrizione || '')}</p></div></div>`;
@@ -1393,14 +1423,14 @@ function makeCtx(meta, { rivincita = false } = {}) {
     stage: $('#stage'),
     base: meta.base,
     // giocatori
-    players: (opts = {}) => playersList().filter(p => opts.conTelefono ? !p.local : true),
+    players: (opts = {}) => giocatori().filter(p => opts.conTelefono ? !p.local : true),
     player: pid => S.players.get(pid),
     addPoints,
     // telefoni
     sendTo: (pid, view, data) => alive() && sendScreen(pid, { t: 'screen', view: 'game', game: meta.id, sub: view, data }),
-    sendAll: (view, data, filter) => alive() && playersList().forEach(p => (!filter || filter(p)) && sendScreen(p.id, { t: 'screen', view: 'game', game: meta.id, sub: view, data })),
+    sendAll: (view, data, filter) => alive() && giocatori().forEach(p => (!filter || filter(p)) && sendScreen(p.id, { t: 'screen', view: 'game', game: meta.id, sub: view, data })),
     phoneWait: (pid, data) => {
-      const targets = pid ? [S.players.get(pid)].filter(Boolean) : playersList();
+      const targets = pid ? [S.players.get(pid)].filter(Boolean) : giocatori();
       targets.forEach(p => sendScreen(p.id, { t: 'screen', view: 'wait', data }));
     },
     // tempo e ritmo
@@ -1432,7 +1462,7 @@ function makeCtx(meta, { rivincita = false } = {}) {
       // albo d'oro + monete: la partita finita si scrive nella memoria della serata
       let monete = null;
       try {
-        const cl = playersList().map(p => ({ p, punti: p.score })).sort((a, b) => b.punti - a.punti);
+        const cl = giocatori().map(p => ({ p, punti: p.score })).sort((a, b) => b.punti - a.punti);
         if (cl.length) monete = registraPartita(meta, cl, S.medaglie || new Map());
         chiudiPronostici(monete);
         for (const [pid, lista] of monete?.imprese || []) avvisaImpresa(S.players.get(pid), lista);
