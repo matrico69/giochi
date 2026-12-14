@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797249411935,
+ "aggiornato": 1797249474411,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -96,7 +96,7 @@
     "Pf3v4oed8"
    ],
    "pid": "Pf3v4oed8",
-   "emoteTot": 309,
+   "emoteTot": 310,
    "vintePer": {
     "party": 2,
     "bomba": 1,
@@ -2483,7 +2483,7 @@
   {
    "id": "2026-12-14-88oo",
    "inizio": 1797244589286,
-   "ultima": 1797247403028,
+   "ultima": 1797249469410,
    "partite": [
     {
      "id": "party",
@@ -2616,8 +2616,14 @@
      }
     }
    ],
-   "emote": {},
-   "emotePreferite": {},
+   "emote": {
+    "Pf3v4oed8": 1
+   },
+   "emotePreferite": {
+    "Pf3v4oed8": {
+     "speciale": 1
+    }
+   },
    "fusioni": []
   }
  ],
