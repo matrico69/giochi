@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797249362899,
+ "aggiornato": 1797249400177,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -76,7 +76,8 @@
     "m-chiacchierone",
     "h-trofei",
     "n-campione",
-    "h-festaiolo"
+    "h-festaiolo",
+    "a-draghetto"
    ],
    "indossa": {
     "cornice": "f-infinito",
@@ -84,7 +85,8 @@
     "mossa": "m-trono",
     "podio": "p-arcobalenoreale",
     "tema": "h-aurorareale",
-    "titolo": "t-goat"
+    "titolo": "t-goat",
+    "animale": "a-draghetto"
    },
    "serie": 0,
    "serieMax": 4,
