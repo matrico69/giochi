@@ -2,6 +2,188 @@
  "_nota": "Ogni voce: r = risposta (MAIUSCOLO), w = titolo di Wikipedia inglese (la foto è quella della voce), f = codice bandiera flagcdn, alt = altre risposte accettate. Le voci senza foto vengono saltate da sole.",
  "categorie": [
   {
+   "id": "alberi",
+   "nome": "Alberi",
+   "emoji": "🌳",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "QUERCIA",
+     "w": "Oak"
+    },
+    {
+     "r": "ABETE",
+     "w": "Fir"
+    },
+    {
+     "r": "PINO",
+     "w": "Pine"
+    },
+    {
+     "r": "BETULLA",
+     "w": "Birch"
+    },
+    {
+     "r": "OLIVO",
+     "w": "Olive",
+     "alt": [
+      "ULIVO"
+     ]
+    },
+    {
+     "r": "CIPRESSO",
+     "w": "Cupressus sempervirens"
+    },
+    {
+     "r": "FAGGIO",
+     "w": "Fagus sylvatica"
+    },
+    {
+     "r": "CASTAGNO",
+     "w": "Castanea sativa"
+    },
+    {
+     "r": "ACERO",
+     "w": "Maple"
+    },
+    {
+     "r": "SALICE PIANGENTE",
+     "w": "Salix babylonica",
+     "alt": [
+      "SALICE"
+     ]
+    },
+    {
+     "r": "PALMA",
+     "w": "Arecaceae"
+    },
+    {
+     "r": "BAOBAB",
+     "w": "Adansonia"
+    },
+    {
+     "r": "SEQUOIA",
+     "w": "Sequoioideae"
+    },
+    {
+     "r": "CILIEGIO",
+     "w": "Prunus avium"
+    },
+    {
+     "r": "MAGNOLIA",
+     "w": "Magnolia"
+    },
+    {
+     "r": "PIOPPO",
+     "w": "Populus"
+    },
+    {
+     "r": "TIGLIO",
+     "w": "Tilia"
+    },
+    {
+     "r": "PLATANO",
+     "w": "Platanus"
+    },
+    {
+     "r": "LARICE",
+     "w": "Larch"
+    },
+    {
+     "r": "CEDRO DEL LIBANO",
+     "w": "Cedrus libani",
+     "alt": [
+      "CEDRO"
+     ]
+    },
+    {
+     "r": "ABETE ROSSO",
+     "w": "Picea abies"
+    },
+    {
+     "r": "IPPOCASTANO",
+     "w": "Aesculus hippocastanum"
+    },
+    {
+     "r": "EUCALIPTO",
+     "w": "Eucalyptus"
+    },
+    {
+     "r": "GINKGO",
+     "w": "Ginkgo biloba"
+    },
+    {
+     "r": "GELSO",
+     "w": "Morus (plant)"
+    },
+    {
+     "r": "NOCE",
+     "w": "Juglans regia"
+    },
+    {
+     "r": "FRASSINO",
+     "w": "Fraxinus"
+    },
+    {
+     "r": "OLMO",
+     "w": "Ulmus"
+    },
+    {
+     "r": "BAMBÙ",
+     "w": "Bamboo"
+    },
+    {
+     "r": "MANGROVIA",
+     "w": "Mangrove"
+    },
+    {
+     "r": "PINO MARITTIMO",
+     "w": "Pinus pinaster"
+    },
+    {
+     "r": "PINO DOMESTICO",
+     "w": "Stone pine",
+     "alt": [
+      "PINO DA PINOLI"
+     ]
+    },
+    {
+     "r": "ALBERO DI GIUDA",
+     "w": "Cercis siliquastrum"
+    },
+    {
+     "r": "JACARANDA",
+     "w": "Jacaranda mimosifolia"
+    },
+    {
+     "r": "BANANO",
+     "w": "Banana",
+     "alt": [
+      "BANANO"
+     ]
+    },
+    {
+     "r": "ALBERO DEL DRAGO",
+     "w": "Dracaena draco"
+    },
+    {
+     "r": "BONSAI",
+     "w": "Bonsai"
+    },
+    {
+     "r": "LECCIO",
+     "w": "Quercus ilex"
+    },
+    {
+     "r": "SUGHERA",
+     "w": "Quercus suber",
+     "alt": [
+      "SUGHERO"
+     ]
+    }
+   ]
+  },
+  {
    "id": "animali",
    "nome": "Animali",
    "emoji": "🦁",
@@ -1091,6 +1273,155 @@
     {
      "r": "TUK-TUK",
      "w": "Auto rickshaw"
+    }
+   ]
+  },
+  {
+   "id": "balli",
+   "nome": "Balli e danze",
+   "emoji": "💃",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "TANGO",
+     "w": "Tango"
+    },
+    {
+     "r": "VALZER",
+     "w": "Waltz"
+    },
+    {
+     "r": "SALSA",
+     "w": "Salsa (dance)"
+    },
+    {
+     "r": "FLAMENCO",
+     "w": "Flamenco"
+    },
+    {
+     "r": "DANZA CLASSICA",
+     "w": "Ballet",
+     "alt": [
+      "BALLETTO"
+     ]
+    },
+    {
+     "r": "HIP HOP",
+     "w": "Hip-hop dance"
+    },
+    {
+     "r": "BREAKDANCE",
+     "w": "Breakdancing"
+    },
+    {
+     "r": "TIP TAP",
+     "w": "Tap dance"
+    },
+    {
+     "r": "SAMBA",
+     "w": "Samba (Brazilian dance)"
+    },
+    {
+     "r": "BACHATA",
+     "w": "Bachata (dance)"
+    },
+    {
+     "r": "CHA CHA CHA",
+     "w": "Cha-cha-cha (dance)"
+    },
+    {
+     "r": "RUMBA",
+     "w": "Rumba"
+    },
+    {
+     "r": "CHARLESTON",
+     "w": "Charleston (dance)"
+    },
+    {
+     "r": "ROCK AND ROLL",
+     "w": "Rock and roll (dance)"
+    },
+    {
+     "r": "TWIST",
+     "w": "Twist (dance)"
+    },
+    {
+     "r": "TARANTELLA",
+     "w": "Tarantella"
+    },
+    {
+     "r": "PIZZICA",
+     "w": "Pizzica"
+    },
+    {
+     "r": "HAKA",
+     "w": "Haka"
+    },
+    {
+     "r": "HULA",
+     "w": "Hula"
+    },
+    {
+     "r": "DANZA DEL VENTRE",
+     "w": "Belly dance"
+    },
+    {
+     "r": "CAN CAN",
+     "w": "Can-can",
+     "alt": [
+      "CANCAN"
+     ]
+    },
+    {
+     "r": "POLKA",
+     "w": "Polka"
+    },
+    {
+     "r": "LISCIO",
+     "w": "Ballo liscio"
+    },
+    {
+     "r": "MERENGUE",
+     "w": "Merengue (dance)"
+    },
+    {
+     "r": "KIZOMBA",
+     "w": "Kizomba"
+    },
+    {
+     "r": "LAMBADA",
+     "w": "Lambada"
+    },
+    {
+     "r": "MOONWALK",
+     "w": "Moonwalk (dance)"
+    },
+    {
+     "r": "POLE DANCE",
+     "w": "Pole dance"
+    },
+    {
+     "r": "ZUMBA",
+     "w": "Zumba"
+    },
+    {
+     "r": "DANZA IRLANDESE",
+     "w": "Irish dance"
+    },
+    {
+     "r": "SIRTAKI",
+     "w": "Sirtaki"
+    },
+    {
+     "r": "CAPOEIRA",
+     "w": "Capoeira"
+    },
+    {
+     "r": "MACARENA",
+     "w": "Macarena",
+     "alt": [
+      "BALLO DI GRUPPO"
+     ]
     }
    ]
   },
@@ -3667,6 +3998,354 @@
    ]
   },
   {
+   "id": "formaggi",
+   "nome": "Formaggi",
+   "emoji": "🧀",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "PARMIGIANO",
+     "w": "Parmigiano Reggiano",
+     "alt": [
+      "PARMIGIANO REGGIANO"
+     ]
+    },
+    {
+     "r": "MOZZARELLA",
+     "w": "Mozzarella"
+    },
+    {
+     "r": "GORGONZOLA",
+     "w": "Gorgonzola"
+    },
+    {
+     "r": "PECORINO",
+     "w": "Pecorino romano",
+     "alt": [
+      "PECORINO ROMANO"
+     ]
+    },
+    {
+     "r": "MASCARPONE",
+     "w": "Mascarpone"
+    },
+    {
+     "r": "RICOTTA",
+     "w": "Ricotta"
+    },
+    {
+     "r": "BURRATA",
+     "w": "Burrata"
+    },
+    {
+     "r": "TALEGGIO",
+     "w": "Taleggio cheese"
+    },
+    {
+     "r": "FONTINA",
+     "w": "Fontina"
+    },
+    {
+     "r": "PROVOLONE",
+     "w": "Provolone"
+    },
+    {
+     "r": "SCAMORZA",
+     "w": "Scamorza"
+    },
+    {
+     "r": "ASIAGO",
+     "w": "Asiago cheese"
+    },
+    {
+     "r": "GRANA PADANO",
+     "w": "Grana Padano",
+     "alt": [
+      "GRANA"
+     ]
+    },
+    {
+     "r": "STRACCHINO",
+     "w": "Stracchino"
+    },
+    {
+     "r": "CACIOCAVALLO",
+     "w": "Caciocavallo"
+    },
+    {
+     "r": "BRIE",
+     "w": "Brie"
+    },
+    {
+     "r": "CAMEMBERT",
+     "w": "Camembert"
+    },
+    {
+     "r": "ROQUEFORT",
+     "w": "Roquefort"
+    },
+    {
+     "r": "EMMENTAL",
+     "w": "Emmental cheese",
+     "alt": [
+      "EMMENTHAL"
+     ]
+    },
+    {
+     "r": "GRUYÈRE",
+     "w": "Gruyère cheese",
+     "alt": [
+      "GROVIERA"
+     ]
+    },
+    {
+     "r": "CHEDDAR",
+     "w": "Cheddar cheese"
+    },
+    {
+     "r": "FETA",
+     "w": "Feta"
+    },
+    {
+     "r": "GOUDA",
+     "w": "Gouda cheese"
+    },
+    {
+     "r": "EDAM",
+     "w": "Edam cheese"
+    },
+    {
+     "r": "HALLOUMI",
+     "w": "Halloumi"
+    },
+    {
+     "r": "FIOCCHI DI LATTE",
+     "w": "Cottage cheese",
+     "alt": [
+      "COTTAGE CHEESE"
+     ]
+    },
+    {
+     "r": "RACLETTE",
+     "w": "Raclette"
+    },
+    {
+     "r": "MANCHEGO",
+     "w": "Manchego"
+    },
+    {
+     "r": "STILTON",
+     "w": "Stilton cheese"
+    },
+    {
+     "r": "PHILADELPHIA",
+     "w": "Cream cheese",
+     "alt": [
+      "FORMAGGIO SPALMABILE"
+     ]
+    },
+    {
+     "r": "MONTASIO",
+     "w": "Montasio"
+    },
+    {
+     "r": "ROBIOLA",
+     "w": "Robiola"
+    },
+    {
+     "r": "BITTO",
+     "w": "Bitto"
+    },
+    {
+     "r": "CASTELMAGNO",
+     "w": "Castelmagno cheese"
+    },
+    {
+     "r": "PANEER",
+     "w": "Paneer"
+    },
+    {
+     "r": "FONDUTA",
+     "w": "Fondue",
+     "alt": [
+      "FONDUE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "nome": "Formati di pasta",
+   "emoji": "🍝",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "SPAGHETTI",
+     "w": "Spaghetti"
+    },
+    {
+     "r": "PENNE",
+     "w": "Penne"
+    },
+    {
+     "r": "FUSILLI",
+     "w": "Fusilli"
+    },
+    {
+     "r": "RIGATONI",
+     "w": "Rigatoni"
+    },
+    {
+     "r": "FARFALLE",
+     "w": "Farfalle"
+    },
+    {
+     "r": "LINGUINE",
+     "w": "Linguine"
+    },
+    {
+     "r": "TAGLIATELLE",
+     "w": "Tagliatelle"
+    },
+    {
+     "r": "FETTUCCINE",
+     "w": "Fettuccine"
+    },
+    {
+     "r": "PAPPARDELLE",
+     "w": "Pappardelle"
+    },
+    {
+     "r": "LASAGNE",
+     "w": "Lasagna",
+     "alt": [
+      "LASAGNA"
+     ]
+    },
+    {
+     "r": "TORTELLINI",
+     "w": "Tortellini"
+    },
+    {
+     "r": "RAVIOLI",
+     "w": "Ravioli"
+    },
+    {
+     "r": "ORECCHIETTE",
+     "w": "Orecchiette"
+    },
+    {
+     "r": "BUCATINI",
+     "w": "Bucatini"
+    },
+    {
+     "r": "PACCHERI",
+     "w": "Paccheri"
+    },
+    {
+     "r": "CONCHIGLIE",
+     "w": "Conchiglie"
+    },
+    {
+     "r": "DITALINI",
+     "w": "Ditalini"
+    },
+    {
+     "r": "ORZO",
+     "w": "Orzo",
+     "alt": [
+      "RISONI"
+     ]
+    },
+    {
+     "r": "GNOCCHI",
+     "w": "Gnocchi"
+    },
+    {
+     "r": "CANNELLONI",
+     "w": "Cannelloni"
+    },
+    {
+     "r": "CAPPELLETTI",
+     "w": "Cappelletti"
+    },
+    {
+     "r": "AGNOLOTTI",
+     "w": "Agnolotti"
+    },
+    {
+     "r": "TROFIE",
+     "w": "Trofie"
+    },
+    {
+     "r": "STROZZAPRETI",
+     "w": "Strozzapreti"
+    },
+    {
+     "r": "MACCHERONI",
+     "w": "Macaroni"
+    },
+    {
+     "r": "TORTELLONI",
+     "w": "Tortelloni"
+    },
+    {
+     "r": "PICI",
+     "w": "Pici"
+    },
+    {
+     "r": "GARGANELLI",
+     "w": "Garganelli"
+    },
+    {
+     "r": "FREGOLA",
+     "w": "Fregula",
+     "alt": [
+      "FREGULA"
+     ]
+    },
+    {
+     "r": "MEZZE MANICHE",
+     "w": "Mezze maniche"
+    },
+    {
+     "r": "CAVATELLI",
+     "w": "Cavatelli"
+    },
+    {
+     "r": "ZITI",
+     "w": "Ziti"
+    },
+    {
+     "r": "VERMICELLI",
+     "w": "Vermicelli"
+    },
+    {
+     "r": "MALLOREDDUS",
+     "w": "Malloreddus"
+    },
+    {
+     "r": "SPÄTZLE",
+     "w": "Spätzle"
+    },
+    {
+     "r": "BIGOLI",
+     "w": "Bigoli"
+    },
+    {
+     "r": "TAGLIOLINI",
+     "w": "Tagliolini"
+    },
+    {
+     "r": "STELLINE",
+     "w": "Pastina",
+     "alt": [
+      "PASTINA"
+     ]
+    }
+   ]
+  },
+  {
    "id": "frutta",
    "nome": "Frutta e verdura",
    "emoji": "🍎",
@@ -4027,6 +4706,145 @@
     {
      "r": "COCOMERO GIALLO",
      "w": "Canary melon"
+    }
+   ]
+  },
+  {
+   "id": "funghi",
+   "nome": "Funghi",
+   "emoji": "🍄",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "PORCINO",
+     "w": "Boletus edulis",
+     "alt": [
+      "PORCINI"
+     ]
+    },
+    {
+     "r": "OVOLO",
+     "w": "Amanita caesarea"
+    },
+    {
+     "r": "OVOLO MALEFICO",
+     "w": "Amanita muscaria",
+     "alt": [
+      "AMANITA MUSCARIA"
+     ]
+    },
+    {
+     "r": "CHAMPIGNON",
+     "w": "Agaricus bisporus"
+    },
+    {
+     "r": "CHIODINO",
+     "w": "Armillaria mellea",
+     "alt": [
+      "CHIODINI"
+     ]
+    },
+    {
+     "r": "FINFERLO",
+     "w": "Chanterelle",
+     "alt": [
+      "GALLINACCIO",
+      "CANTARELLO"
+     ]
+    },
+    {
+     "r": "SPUGNOLA",
+     "w": "Morchella",
+     "alt": [
+      "MORCHELLA"
+     ]
+    },
+    {
+     "r": "TARTUFO NERO",
+     "w": "Black truffle",
+     "alt": [
+      "TARTUFO"
+     ]
+    },
+    {
+     "r": "TARTUFO BIANCO",
+     "w": "Tuber magnatum"
+    },
+    {
+     "r": "SHIITAKE",
+     "w": "Shiitake"
+    },
+    {
+     "r": "PLEUROTUS",
+     "w": "Oyster mushroom",
+     "alt": [
+      "FUNGO OSTRICA"
+     ]
+    },
+    {
+     "r": "MAZZA DI TAMBURO",
+     "w": "Macrolepiota procera"
+    },
+    {
+     "r": "AMANITA FALLOIDE",
+     "w": "Amanita phalloides",
+     "alt": [
+      "TIGNOSA VERDE"
+     ]
+    },
+    {
+     "r": "PRATAIOLO",
+     "w": "Agaricus campestris"
+    },
+    {
+     "r": "VESCIA",
+     "w": "Puffball"
+    },
+    {
+     "r": "TROMBETTA DEI MORTI",
+     "w": "Craterellus cornucopioides"
+    },
+    {
+     "r": "ENOKI",
+     "w": "Enokitake"
+    },
+    {
+     "r": "FUNGO CARDONCELLO",
+     "w": "Pleurotus eryngii",
+     "alt": [
+      "CARDONCELLO"
+     ]
+    },
+    {
+     "r": "RUSSOLA",
+     "w": "Russula"
+    },
+    {
+     "r": "LATTARIO",
+     "w": "Lactarius deliciosus"
+    },
+    {
+     "r": "COPRINO",
+     "w": "Coprinus comatus"
+    },
+    {
+     "r": "FUNGO DI GIUDA",
+     "w": "Auricularia auricula-judae",
+     "alt": [
+      "ORECCHIO DI GIUDA"
+     ]
+    },
+    {
+     "r": "PIOPPINO",
+     "w": "Cyclocybe aegerita"
+    },
+    {
+     "r": "CRINIERA DI LEONE",
+     "w": "Hericium erinaceus"
+    },
+    {
+     "r": "REISHI",
+     "w": "Lingzhi (mushroom)"
     }
    ]
   },
@@ -4754,6 +5572,166 @@
     {
      "r": "OASI",
      "w": "Oasis"
+    }
+   ]
+  },
+  {
+   "id": "meteo",
+   "nome": "Meteo e fenomeni",
+   "emoji": "🌦️",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "ARCOBALENO",
+     "w": "Rainbow"
+    },
+    {
+     "r": "FULMINE",
+     "w": "Lightning",
+     "alt": [
+      "SAETTA"
+     ]
+    },
+    {
+     "r": "TORNADO",
+     "w": "Tornado",
+     "alt": [
+      "TROMBA D'ARIA"
+     ]
+    },
+    {
+     "r": "URAGANO",
+     "w": "Tropical cyclone",
+     "alt": [
+      "CICLONE"
+     ]
+    },
+    {
+     "r": "NEVE",
+     "w": "Snow"
+    },
+    {
+     "r": "GRANDINE",
+     "w": "Hail"
+    },
+    {
+     "r": "NEBBIA",
+     "w": "Fog"
+    },
+    {
+     "r": "AURORA BOREALE",
+     "w": "Aurora",
+     "alt": [
+      "AURORA"
+     ]
+    },
+    {
+     "r": "ECLISSI DI SOLE",
+     "w": "Solar eclipse",
+     "alt": [
+      "ECLISSI"
+     ]
+    },
+    {
+     "r": "ECLISSI DI LUNA",
+     "w": "Lunar eclipse"
+    },
+    {
+     "r": "BRINA",
+     "w": "Frost"
+    },
+    {
+     "r": "RUGIADA",
+     "w": "Dew"
+    },
+    {
+     "r": "VALANGA",
+     "w": "Avalanche"
+    },
+    {
+     "r": "TEMPESTA DI SABBIA",
+     "w": "Dust storm"
+    },
+    {
+     "r": "TROMBA MARINA",
+     "w": "Waterspout"
+    },
+    {
+     "r": "CUMULONEMBO",
+     "w": "Cumulonimbus cloud"
+    },
+    {
+     "r": "CIRRO",
+     "w": "Cirrus cloud"
+    },
+    {
+     "r": "ALONE SOLARE",
+     "w": "Halo (optical phenomenon)"
+    },
+    {
+     "r": "GHIACCIOLO",
+     "w": "Icicle"
+    },
+    {
+     "r": "FIOCCO DI NEVE",
+     "w": "Snowflake"
+    },
+    {
+     "r": "ERUZIONE VULCANICA",
+     "w": "Types of volcanic eruptions",
+     "alt": [
+      "ERUZIONE"
+     ]
+    },
+    {
+     "r": "TERREMOTO",
+     "w": "Earthquake"
+    },
+    {
+     "r": "TSUNAMI",
+     "w": "Tsunami",
+     "alt": [
+      "MAREMOTO"
+     ]
+    },
+    {
+     "r": "GEYSER",
+     "w": "Geyser"
+    },
+    {
+     "r": "MIRAGGIO",
+     "w": "Mirage"
+    },
+    {
+     "r": "STELLA CADENTE",
+     "w": "Meteoroid",
+     "alt": [
+      "METEORA"
+     ]
+    },
+    {
+     "r": "COMETA",
+     "w": "Comet"
+    },
+    {
+     "r": "BUFERA DI NEVE",
+     "w": "Blizzard"
+    },
+    {
+     "r": "ALLUVIONE",
+     "w": "Flood"
+    },
+    {
+     "r": "SICCITÀ",
+     "w": "Drought"
+    },
+    {
+     "r": "POZZANGHERA",
+     "w": "Puddle"
+    },
+    {
+     "r": "MAREGGIATA",
+     "w": "Storm surge"
     }
    ]
   },
@@ -5982,6 +6960,423 @@
    ]
   },
   {
+   "id": "pane",
+   "nome": "Pane e lievitati",
+   "emoji": "🥖",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "BAGUETTE",
+     "w": "Baguette"
+    },
+    {
+     "r": "CROISSANT",
+     "w": "Croissant",
+     "alt": [
+      "CORNETTO",
+      "BRIOCHE"
+     ]
+    },
+    {
+     "r": "FOCACCIA",
+     "w": "Focaccia"
+    },
+    {
+     "r": "CIABATTA",
+     "w": "Ciabatta"
+    },
+    {
+     "r": "GRISSINI",
+     "w": "Grissini"
+    },
+    {
+     "r": "PIADINA",
+     "w": "Piadina"
+    },
+    {
+     "r": "PRETZEL",
+     "w": "Pretzel",
+     "alt": [
+      "BREZEL"
+     ]
+    },
+    {
+     "r": "BAGEL",
+     "w": "Bagel"
+    },
+    {
+     "r": "PANETTONE",
+     "w": "Panettone"
+    },
+    {
+     "r": "PANDORO",
+     "w": "Pandoro"
+    },
+    {
+     "r": "COLOMBA",
+     "w": "Colomba di Pasqua"
+    },
+    {
+     "r": "PANE CARASAU",
+     "w": "Pane carasau",
+     "alt": [
+      "CARASAU"
+     ]
+    },
+    {
+     "r": "MICHETTA",
+     "w": "Michetta",
+     "alt": [
+      "ROSETTA"
+     ]
+    },
+    {
+     "r": "PITA",
+     "w": "Pita"
+    },
+    {
+     "r": "NAAN",
+     "w": "Naan"
+    },
+    {
+     "r": "TORTILLA",
+     "w": "Tortilla"
+    },
+    {
+     "r": "PANE IN CASSETTA",
+     "w": "Sliced bread",
+     "alt": [
+      "PANCARRÈ"
+     ]
+    },
+    {
+     "r": "MUFFIN",
+     "w": "Muffin"
+    },
+    {
+     "r": "BRIOCHE",
+     "w": "Brioche"
+    },
+    {
+     "r": "PANE DI SEGALE",
+     "w": "Rye bread"
+    },
+    {
+     "r": "TARALLI",
+     "w": "Taralli"
+    },
+    {
+     "r": "CRACKERS",
+     "w": "Cracker (food)",
+     "alt": [
+      "CRACKER"
+     ]
+    },
+    {
+     "r": "FRISELLE",
+     "w": "Frisella"
+    },
+    {
+     "r": "PAN DI SPAGNA",
+     "w": "Sponge cake"
+    },
+    {
+     "r": "KRAPFEN",
+     "w": "Berliner (doughnut)",
+     "alt": [
+      "BOMBOLONE"
+     ]
+    },
+    {
+     "r": "CIAMBELLA",
+     "w": "Doughnut",
+     "alt": [
+      "DONUT"
+     ]
+    },
+    {
+     "r": "PANE PUGLIESE",
+     "w": "Pane di Altamura",
+     "alt": [
+      "PANE DI ALTAMURA"
+     ]
+    },
+    {
+     "r": "CHAPATI",
+     "w": "Chapati"
+    },
+    {
+     "r": "PANE AZZIMO",
+     "w": "Matzo"
+    },
+    {
+     "r": "CORNBREAD",
+     "w": "Cornbread"
+    },
+    {
+     "r": "BABKA",
+     "w": "Babka"
+    },
+    {
+     "r": "PAIN AU CHOCOLAT",
+     "w": "Pain au chocolat",
+     "alt": [
+      "SAINT-HONORÉ"
+     ]
+    },
+    {
+     "r": "SFOGLIATELLA",
+     "w": "Sfogliatella"
+    },
+    {
+     "r": "CALZONE",
+     "w": "Calzone"
+    }
+   ]
+  },
+  {
+   "id": "storia",
+   "nome": "Personaggi storici",
+   "emoji": "👑",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "GIULIO CESARE",
+     "w": "Julius Caesar",
+     "alt": [
+      "CESARE"
+     ]
+    },
+    {
+     "r": "NAPOLEONE",
+     "w": "Napoleon",
+     "alt": [
+      "NAPOLEONE BONAPARTE"
+     ]
+    },
+    {
+     "r": "CLEOPATRA",
+     "w": "Cleopatra"
+    },
+    {
+     "r": "CRISTOFORO COLOMBO",
+     "w": "Christopher Columbus",
+     "alt": [
+      "COLOMBO"
+     ]
+    },
+    {
+     "r": "GIUSEPPE GARIBALDI",
+     "w": "Giuseppe Garibaldi",
+     "alt": [
+      "GARIBALDI"
+     ]
+    },
+    {
+     "r": "ABRAHAM LINCOLN",
+     "w": "Abraham Lincoln",
+     "alt": [
+      "LINCOLN"
+     ]
+    },
+    {
+     "r": "GEORGE WASHINGTON",
+     "w": "George Washington",
+     "alt": [
+      "WASHINGTON"
+     ]
+    },
+    {
+     "r": "REGINA VITTORIA",
+     "w": "Queen Victoria"
+    },
+    {
+     "r": "ELISABETTA II",
+     "w": "Elizabeth II",
+     "alt": [
+      "REGINA ELISABETTA"
+     ]
+    },
+    {
+     "r": "ELISABETTA I",
+     "w": "Elizabeth I"
+    },
+    {
+     "r": "ENRICO VIII",
+     "w": "Henry VIII"
+    },
+    {
+     "r": "LUIGI XIV",
+     "w": "Louis XIV",
+     "alt": [
+      "RE SOLE"
+     ]
+    },
+    {
+     "r": "MARIA ANTONIETTA",
+     "w": "Marie Antoinette"
+    },
+    {
+     "r": "CARLO MAGNO",
+     "w": "Charlemagne"
+    },
+    {
+     "r": "ALESSANDRO MAGNO",
+     "w": "Alexander the Great"
+    },
+    {
+     "r": "GENGIS KHAN",
+     "w": "Genghis Khan"
+    },
+    {
+     "r": "MARCO POLO",
+     "w": "Marco Polo"
+    },
+    {
+     "r": "DANTE ALIGHIERI",
+     "w": "Dante Alighieri",
+     "alt": [
+      "DANTE"
+     ]
+    },
+    {
+     "r": "MICHELANGELO",
+     "w": "Michelangelo"
+    },
+    {
+     "r": "MAHATMA GANDHI",
+     "w": "Mahatma Gandhi",
+     "alt": [
+      "GANDHI"
+     ]
+    },
+    {
+     "r": "MARTIN LUTHER KING",
+     "w": "Martin Luther King Jr."
+    },
+    {
+     "r": "NELSON MANDELA",
+     "w": "Nelson Mandela",
+     "alt": [
+      "MANDELA"
+     ]
+    },
+    {
+     "r": "WINSTON CHURCHILL",
+     "w": "Winston Churchill",
+     "alt": [
+      "CHURCHILL"
+     ]
+    },
+    {
+     "r": "GIOVANNA D'ARCO",
+     "w": "Joan of Arc"
+    },
+    {
+     "r": "AUGUSTO",
+     "w": "Augustus",
+     "alt": [
+      "OTTAVIANO"
+     ]
+    },
+    {
+     "r": "NERONE",
+     "w": "Nero"
+    },
+    {
+     "r": "LORENZO IL MAGNIFICO",
+     "w": "Lorenzo de' Medici",
+     "alt": [
+      "LORENZO DE MEDICI"
+     ]
+    },
+    {
+     "r": "CATERINA LA GRANDE",
+     "w": "Catherine the Great"
+    },
+    {
+     "r": "PIETRO IL GRANDE",
+     "w": "Peter the Great"
+    },
+    {
+     "r": "TUTANKHAMON",
+     "w": "Tutankhamun"
+    },
+    {
+     "r": "RAMSES II",
+     "w": "Ramesses II"
+    },
+    {
+     "r": "FRIDA KAHLO",
+     "w": "Frida Kahlo",
+     "alt": [
+      "FRIDA"
+     ]
+    },
+    {
+     "r": "MOZART",
+     "w": "Wolfgang Amadeus Mozart"
+    },
+    {
+     "r": "BEETHOVEN",
+     "w": "Ludwig van Beethoven"
+    },
+    {
+     "r": "GIUSEPPE VERDI",
+     "w": "Giuseppe Verdi",
+     "alt": [
+      "VERDI"
+     ]
+    },
+    {
+     "r": "WILLIAM SHAKESPEARE",
+     "w": "William Shakespeare",
+     "alt": [
+      "SHAKESPEARE"
+     ]
+    },
+    {
+     "r": "AMERIGO VESPUCCI",
+     "w": "Amerigo Vespucci",
+     "alt": [
+      "VESPUCCI"
+     ]
+    },
+    {
+     "r": "NEIL ARMSTRONG",
+     "w": "Neil Armstrong",
+     "alt": [
+      "ARMSTRONG"
+     ]
+    },
+    {
+     "r": "JURIJ GAGARIN",
+     "w": "Yuri Gagarin",
+     "alt": [
+      "GAGARIN"
+     ]
+    },
+    {
+     "r": "MADRE TERESA",
+     "w": "Mother Teresa"
+    },
+    {
+     "r": "PAPA GIOVANNI PAOLO II",
+     "w": "Pope John Paul II",
+     "alt": [
+      "WOJTYLA"
+     ]
+    },
+    {
+     "r": "JOHN F. KENNEDY",
+     "w": "John F. Kennedy",
+     "alt": [
+      "KENNEDY"
+     ]
+    }
+   ]
+  },
+  {
    "id": "mare",
    "nome": "Pesci e mare",
    "emoji": "🐠",
@@ -6665,6 +8060,427 @@
    ]
   },
   {
+   "id": "gemme",
+   "nome": "Pietre e minerali",
+   "emoji": "💎",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "DIAMANTE",
+     "w": "Diamond"
+    },
+    {
+     "r": "RUBINO",
+     "w": "Ruby"
+    },
+    {
+     "r": "SMERALDO",
+     "w": "Emerald"
+    },
+    {
+     "r": "ZAFFIRO",
+     "w": "Sapphire"
+    },
+    {
+     "r": "AMETISTA",
+     "w": "Amethyst"
+    },
+    {
+     "r": "TOPAZIO",
+     "w": "Topaz"
+    },
+    {
+     "r": "OPALE",
+     "w": "Opal"
+    },
+    {
+     "r": "PERLA",
+     "w": "Pearl"
+    },
+    {
+     "r": "TURCHESE",
+     "w": "Turquoise"
+    },
+    {
+     "r": "GIADA",
+     "w": "Jade"
+    },
+    {
+     "r": "AMBRA",
+     "w": "Amber"
+    },
+    {
+     "r": "CORALLO",
+     "w": "Precious coral"
+    },
+    {
+     "r": "GRANATO",
+     "w": "Garnet"
+    },
+    {
+     "r": "ACQUAMARINA",
+     "w": "Aquamarine"
+    },
+    {
+     "r": "QUARZO",
+     "w": "Quartz"
+    },
+    {
+     "r": "QUARZO ROSA",
+     "w": "Rose quartz"
+    },
+    {
+     "r": "ONICE",
+     "w": "Onyx"
+    },
+    {
+     "r": "LAPISLAZZULI",
+     "w": "Lapis lazuli"
+    },
+    {
+     "r": "MALACHITE",
+     "w": "Malachite"
+    },
+    {
+     "r": "PIRITE",
+     "w": "Pyrite",
+     "alt": [
+      "ORO DEGLI SCIOCCHI"
+     ]
+    },
+    {
+     "r": "OSSIDIANA",
+     "w": "Obsidian"
+    },
+    {
+     "r": "MARMO",
+     "w": "Marble"
+    },
+    {
+     "r": "GRANITO",
+     "w": "Granite"
+    },
+    {
+     "r": "TORMALINA",
+     "w": "Tourmaline"
+    },
+    {
+     "r": "AGATA",
+     "w": "Agate"
+    },
+    {
+     "r": "GIAIETTO",
+     "w": "Jet (gemstone)",
+     "alt": [
+      "GIAVAZZO"
+     ]
+    },
+    {
+     "r": "EMATITE",
+     "w": "Hematite"
+    },
+    {
+     "r": "FLUORITE",
+     "w": "Fluorite"
+    },
+    {
+     "r": "PEPITA D'ORO",
+     "w": "Gold nugget",
+     "alt": [
+      "ORO"
+     ]
+    },
+    {
+     "r": "ARGENTO",
+     "w": "Silver"
+    },
+    {
+     "r": "GEODE",
+     "w": "Geode"
+    },
+    {
+     "r": "SALGEMMA",
+     "w": "Halite",
+     "alt": [
+      "SALE"
+     ]
+    },
+    {
+     "r": "ZOLFO",
+     "w": "Sulfur"
+    },
+    {
+     "r": "MICA",
+     "w": "Mica"
+    },
+    {
+     "r": "POMICE",
+     "w": "Pumice"
+    },
+    {
+     "r": "LABRADORITE",
+     "w": "Labradorite"
+    },
+    {
+     "r": "OCCHIO DI TIGRE",
+     "w": "Tiger's eye"
+    }
+   ]
+  },
+  {
+   "id": "pittori",
+   "nome": "Pittori e artisti",
+   "emoji": "🎨",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "VINCENT VAN GOGH",
+     "w": "Vincent van Gogh",
+     "alt": [
+      "VAN GOGH"
+     ]
+    },
+    {
+     "r": "PABLO PICASSO",
+     "w": "Pablo Picasso",
+     "alt": [
+      "PICASSO"
+     ]
+    },
+    {
+     "r": "CLAUDE MONET",
+     "w": "Claude Monet",
+     "alt": [
+      "MONET"
+     ]
+    },
+    {
+     "r": "SALVADOR DALÍ",
+     "w": "Salvador Dalí",
+     "alt": [
+      "DALÌ"
+     ]
+    },
+    {
+     "r": "RAFFAELLO",
+     "w": "Raphael",
+     "alt": [
+      "RAFFAELLO SANZIO"
+     ]
+    },
+    {
+     "r": "CARAVAGGIO",
+     "w": "Caravaggio"
+    },
+    {
+     "r": "BOTTICELLI",
+     "w": "Sandro Botticelli"
+    },
+    {
+     "r": "GIOTTO",
+     "w": "Giotto"
+    },
+    {
+     "r": "TIZIANO",
+     "w": "Titian"
+    },
+    {
+     "r": "REMBRANDT",
+     "w": "Rembrandt"
+    },
+    {
+     "r": "JOHANNES VERMEER",
+     "w": "Johannes Vermeer",
+     "alt": [
+      "VERMEER"
+     ]
+    },
+    {
+     "r": "EDVARD MUNCH",
+     "w": "Edvard Munch",
+     "alt": [
+      "MUNCH"
+     ]
+    },
+    {
+     "r": "GUSTAV KLIMT",
+     "w": "Gustav Klimt",
+     "alt": [
+      "KLIMT"
+     ]
+    },
+    {
+     "r": "ANDY WARHOL",
+     "w": "Andy Warhol",
+     "alt": [
+      "WARHOL"
+     ]
+    },
+    {
+     "r": "HENRI MATISSE",
+     "w": "Henri Matisse",
+     "alt": [
+      "MATISSE"
+     ]
+    },
+    {
+     "r": "PAUL CÉZANNE",
+     "w": "Paul Cézanne",
+     "alt": [
+      "CÉZANNE"
+     ]
+    },
+    {
+     "r": "PIERRE-AUGUSTE RENOIR",
+     "w": "Pierre-Auguste Renoir",
+     "alt": [
+      "RENOIR"
+     ]
+    },
+    {
+     "r": "EDGAR DEGAS",
+     "w": "Edgar Degas",
+     "alt": [
+      "DEGAS"
+     ]
+    },
+    {
+     "r": "PAUL GAUGUIN",
+     "w": "Paul Gauguin",
+     "alt": [
+      "GAUGUIN"
+     ]
+    },
+    {
+     "r": "FRANCISCO GOYA",
+     "w": "Francisco Goya",
+     "alt": [
+      "GOYA"
+     ]
+    },
+    {
+     "r": "DIEGO VELÁZQUEZ",
+     "w": "Diego Velázquez",
+     "alt": [
+      "VELÁZQUEZ"
+     ]
+    },
+    {
+     "r": "AMEDEO MODIGLIANI",
+     "w": "Amedeo Modigliani",
+     "alt": [
+      "MODIGLIANI"
+     ]
+    },
+    {
+     "r": "GIAN LORENZO BERNINI",
+     "w": "Gian Lorenzo Bernini",
+     "alt": [
+      "BERNINI"
+     ]
+    },
+    {
+     "r": "DONATELLO",
+     "w": "Donatello"
+    },
+    {
+     "r": "ANTONIO CANOVA",
+     "w": "Antonio Canova",
+     "alt": [
+      "CANOVA"
+     ]
+    },
+    {
+     "r": "AUGUSTE RODIN",
+     "w": "Auguste Rodin",
+     "alt": [
+      "RODIN"
+     ]
+    },
+    {
+     "r": "JACKSON POLLOCK",
+     "w": "Jackson Pollock",
+     "alt": [
+      "POLLOCK"
+     ]
+    },
+    {
+     "r": "JOAN MIRÓ",
+     "w": "Joan Miró",
+     "alt": [
+      "MIRÒ"
+     ]
+    },
+    {
+     "r": "WASSILY KANDINSKY",
+     "w": "Wassily Kandinsky",
+     "alt": [
+      "KANDINSKY"
+     ]
+    },
+    {
+     "r": "RENÉ MAGRITTE",
+     "w": "René Magritte",
+     "alt": [
+      "MAGRITTE"
+     ]
+    },
+    {
+     "r": "ALBRECHT DÜRER",
+     "w": "Albrecht Dürer",
+     "alt": [
+      "DÜRER"
+     ]
+    },
+    {
+     "r": "HIERONYMUS BOSCH",
+     "w": "Hieronymus Bosch",
+     "alt": [
+      "BOSCH"
+     ]
+    },
+    {
+     "r": "GIORGIO DE CHIRICO",
+     "w": "Giorgio de Chirico",
+     "alt": [
+      "DE CHIRICO"
+     ]
+    },
+    {
+     "r": "UMBERTO BOCCIONI",
+     "w": "Umberto Boccioni",
+     "alt": [
+      "BOCCIONI"
+     ]
+    },
+    {
+     "r": "TINTORETTO",
+     "w": "Tintoretto"
+    },
+    {
+     "r": "ARTEMISIA GENTILESCHI",
+     "w": "Artemisia Gentileschi",
+     "alt": [
+      "GENTILESCHI"
+     ]
+    },
+    {
+     "r": "PIET MONDRIAN",
+     "w": "Piet Mondrian",
+     "alt": [
+      "MONDRIAN"
+     ]
+    },
+    {
+     "r": "MARC CHAGALL",
+     "w": "Marc Chagall",
+     "alt": [
+      "CHAGALL"
+     ]
+    }
+   ]
+  },
+  {
    "id": "quadri",
    "nome": "Quadri famosi",
    "emoji": "🖼️",
@@ -7198,6 +9014,152 @@
    ]
   },
   {
+   "id": "gatti",
+   "nome": "Razze di gatti",
+   "emoji": "🐈",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "PERSIANO",
+     "w": "Persian cat"
+    },
+    {
+     "r": "SIAMESE",
+     "w": "Siamese cat"
+    },
+    {
+     "r": "MAINE COON",
+     "w": "Maine Coon"
+    },
+    {
+     "r": "SPHYNX",
+     "w": "Sphynx cat",
+     "alt": [
+      "GATTO NUDO"
+     ]
+    },
+    {
+     "r": "RAGDOLL",
+     "w": "Ragdoll"
+    },
+    {
+     "r": "BENGALA",
+     "w": "Bengal cat",
+     "alt": [
+      "BENGAL"
+     ]
+    },
+    {
+     "r": "BRITISH SHORTHAIR",
+     "w": "British Shorthair"
+    },
+    {
+     "r": "SCOTTISH FOLD",
+     "w": "Scottish Fold"
+    },
+    {
+     "r": "CERTOSINO",
+     "w": "Chartreux"
+    },
+    {
+     "r": "ABISSINO",
+     "w": "Abyssinian cat"
+    },
+    {
+     "r": "NORVEGESE DELLE FORESTE",
+     "w": "Norwegian Forest cat",
+     "alt": [
+      "NORVEGESE"
+     ]
+    },
+    {
+     "r": "BLU DI RUSSIA",
+     "w": "Russian Blue"
+    },
+    {
+     "r": "BIRMANO",
+     "w": "Birman",
+     "alt": [
+      "SACRO DI BIRMANIA"
+     ]
+    },
+    {
+     "r": "DEVON REX",
+     "w": "Devon Rex"
+    },
+    {
+     "r": "CORNISH REX",
+     "w": "Cornish Rex"
+    },
+    {
+     "r": "SAVANNAH",
+     "w": "Savannah cat"
+    },
+    {
+     "r": "SIBERIANO",
+     "w": "Siberian cat"
+    },
+    {
+     "r": "EXOTIC SHORTHAIR",
+     "w": "Exotic Shorthair"
+    },
+    {
+     "r": "TURCO VAN",
+     "w": "Turkish Van"
+    },
+    {
+     "r": "ANGORA TURCO",
+     "w": "Turkish Angora",
+     "alt": [
+      "ANGORA"
+     ]
+    },
+    {
+     "r": "MANX",
+     "w": "Manx cat"
+    },
+    {
+     "r": "BURMESE",
+     "w": "Burmese cat"
+    },
+    {
+     "r": "BOMBAY",
+     "w": "Bombay cat"
+    },
+    {
+     "r": "TONKINESE",
+     "w": "Tonkinese cat"
+    },
+    {
+     "r": "GATTO EUROPEO",
+     "w": "European Shorthair",
+     "alt": [
+      "EUROPEO"
+     ]
+    },
+    {
+     "r": "ORIENTAL",
+     "w": "Oriental Shorthair"
+    },
+    {
+     "r": "SELKIRK REX",
+     "w": "Selkirk Rex"
+    },
+    {
+     "r": "MUNCHKIN",
+     "w": "Munchkin cat"
+    },
+    {
+     "r": "LINCE",
+     "w": "Eurasian lynx"
+    },
+    {
+     "r": "GATTO SELVATICO",
+     "w": "European wildcat"
+    }
+   ]
+  },
+  {
    "id": "rettili",
    "nome": "Rettili e anfibi",
    "emoji": "🦎",
@@ -7363,6 +9325,265 @@
     {
      "r": "GIRINO",
      "w": "Tadpole"
+    }
+   ]
+  },
+  {
+   "id": "scienziati",
+   "nome": "Scienziati e inventori",
+   "emoji": "🔬",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "ALBERT EINSTEIN",
+     "w": "Albert Einstein",
+     "alt": [
+      "EINSTEIN"
+     ]
+    },
+    {
+     "r": "GALILEO GALILEI",
+     "w": "Galileo Galilei",
+     "alt": [
+      "GALILEO"
+     ]
+    },
+    {
+     "r": "ISAAC NEWTON",
+     "w": "Isaac Newton",
+     "alt": [
+      "NEWTON"
+     ]
+    },
+    {
+     "r": "MARIE CURIE",
+     "w": "Marie Curie",
+     "alt": [
+      "CURIE"
+     ]
+    },
+    {
+     "r": "LEONARDO DA VINCI",
+     "w": "Leonardo da Vinci",
+     "alt": [
+      "LEONARDO"
+     ]
+    },
+    {
+     "r": "CHARLES DARWIN",
+     "w": "Charles Darwin",
+     "alt": [
+      "DARWIN"
+     ]
+    },
+    {
+     "r": "NIKOLA TESLA",
+     "w": "Nikola Tesla",
+     "alt": [
+      "TESLA"
+     ]
+    },
+    {
+     "r": "THOMAS EDISON",
+     "w": "Thomas Edison",
+     "alt": [
+      "EDISON"
+     ]
+    },
+    {
+     "r": "GUGLIELMO MARCONI",
+     "w": "Guglielmo Marconi",
+     "alt": [
+      "MARCONI"
+     ]
+    },
+    {
+     "r": "ALESSANDRO VOLTA",
+     "w": "Alessandro Volta",
+     "alt": [
+      "VOLTA"
+     ]
+    },
+    {
+     "r": "ENRICO FERMI",
+     "w": "Enrico Fermi",
+     "alt": [
+      "FERMI"
+     ]
+    },
+    {
+     "r": "RITA LEVI-MONTALCINI",
+     "w": "Rita Levi-Montalcini",
+     "alt": [
+      "LEVI MONTALCINI"
+     ]
+    },
+    {
+     "r": "STEPHEN HAWKING",
+     "w": "Stephen Hawking",
+     "alt": [
+      "HAWKING"
+     ]
+    },
+    {
+     "r": "LOUIS PASTEUR",
+     "w": "Louis Pasteur",
+     "alt": [
+      "PASTEUR"
+     ]
+    },
+    {
+     "r": "ALEXANDER FLEMING",
+     "w": "Alexander Fleming",
+     "alt": [
+      "FLEMING"
+     ]
+    },
+    {
+     "r": "ARCHIMEDE",
+     "w": "Archimedes"
+    },
+    {
+     "r": "PITAGORA",
+     "w": "Pythagoras"
+    },
+    {
+     "r": "ARISTOTELE",
+     "w": "Aristotle"
+    },
+    {
+     "r": "COPERNICO",
+     "w": "Nicolaus Copernicus",
+     "alt": [
+      "NICCOLÒ COPERNICO"
+     ]
+    },
+    {
+     "r": "KEPLERO",
+     "w": "Johannes Kepler",
+     "alt": [
+      "KEPLER"
+     ]
+    },
+    {
+     "r": "ADA LOVELACE",
+     "w": "Ada Lovelace",
+     "alt": [
+      "LOVELACE"
+     ]
+    },
+    {
+     "r": "ALAN TURING",
+     "w": "Alan Turing",
+     "alt": [
+      "TURING"
+     ]
+    },
+    {
+     "r": "ALEXANDER GRAHAM BELL",
+     "w": "Alexander Graham Bell",
+     "alt": [
+      "BELL"
+     ]
+    },
+    {
+     "r": "FRATELLI WRIGHT",
+     "w": "Wright brothers",
+     "alt": [
+      "WRIGHT"
+     ]
+    },
+    {
+     "r": "BENJAMIN FRANKLIN",
+     "w": "Benjamin Franklin",
+     "alt": [
+      "FRANKLIN"
+     ]
+    },
+    {
+     "r": "GREGOR MENDEL",
+     "w": "Gregor Mendel",
+     "alt": [
+      "MENDEL"
+     ]
+    },
+    {
+     "r": "DMITRIJ MENDELEEV",
+     "w": "Dmitri Mendeleev",
+     "alt": [
+      "MENDELEEV"
+     ]
+    },
+    {
+     "r": "NIELS BOHR",
+     "w": "Niels Bohr",
+     "alt": [
+      "BOHR"
+     ]
+    },
+    {
+     "r": "MAX PLANCK",
+     "w": "Max Planck",
+     "alt": [
+      "PLANCK"
+     ]
+    },
+    {
+     "r": "MICHAEL FARADAY",
+     "w": "Michael Faraday",
+     "alt": [
+      "FARADAY"
+     ]
+    },
+    {
+     "r": "ANTONIO MEUCCI",
+     "w": "Antonio Meucci",
+     "alt": [
+      "MEUCCI"
+     ]
+    },
+    {
+     "r": "MARGHERITA HACK",
+     "w": "Margherita Hack",
+     "alt": [
+      "HACK"
+     ]
+    },
+    {
+     "r": "ROSALIND FRANKLIN",
+     "w": "Rosalind Franklin"
+    },
+    {
+     "r": "STEVE JOBS",
+     "w": "Steve Jobs",
+     "alt": [
+      "JOBS"
+     ]
+    },
+    {
+     "r": "BILL GATES",
+     "w": "Bill Gates",
+     "alt": [
+      "GATES"
+     ]
+    },
+    {
+     "r": "IPPOCRATE",
+     "w": "Hippocrates"
+    },
+    {
+     "r": "SIGMUND FREUD",
+     "w": "Sigmund Freud",
+     "alt": [
+      "FREUD"
+     ]
+    },
+    {
+     "r": "JAMES WATT",
+     "w": "James Watt",
+     "alt": [
+      "WATT"
+     ]
     }
    ]
   },
@@ -7687,6 +9908,208 @@
     {
      "r": "VIA LATTEA DALLA TERRA",
      "w": "Zodiacal light"
+    }
+   ]
+  },
+  {
+   "id": "discipline",
+   "nome": "Sport",
+   "emoji": "🏅",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "CALCIO",
+     "w": "Association football"
+    },
+    {
+     "r": "PALLAVOLO",
+     "w": "Volleyball"
+    },
+    {
+     "r": "PALLACANESTRO",
+     "w": "Basketball",
+     "alt": [
+      "BASKET"
+     ]
+    },
+    {
+     "r": "TENNIS",
+     "w": "Tennis"
+    },
+    {
+     "r": "RUGBY",
+     "w": "Rugby union"
+    },
+    {
+     "r": "NUOTO",
+     "w": "Swimming (sport)"
+    },
+    {
+     "r": "CICLISMO",
+     "w": "Cycle sport"
+    },
+    {
+     "r": "FORMULA 1",
+     "w": "Formula One",
+     "alt": [
+      "F1"
+     ]
+    },
+    {
+     "r": "MOTOGP",
+     "w": "Grand Prix motorcycle racing"
+    },
+    {
+     "r": "SCI",
+     "w": "Alpine skiing"
+    },
+    {
+     "r": "SNOWBOARD",
+     "w": "Snowboarding"
+    },
+    {
+     "r": "PATTINAGGIO ARTISTICO",
+     "w": "Figure skating"
+    },
+    {
+     "r": "HOCKEY SU GHIACCIO",
+     "w": "Ice hockey",
+     "alt": [
+      "HOCKEY"
+     ]
+    },
+    {
+     "r": "GOLF",
+     "w": "Golf"
+    },
+    {
+     "r": "BOXE",
+     "w": "Boxing",
+     "alt": [
+      "PUGILATO"
+     ]
+    },
+    {
+     "r": "SCHERMA",
+     "w": "Fencing"
+    },
+    {
+     "r": "JUDO",
+     "w": "Judo"
+    },
+    {
+     "r": "KARATE",
+     "w": "Karate"
+    },
+    {
+     "r": "EQUITAZIONE",
+     "w": "Equestrianism"
+    },
+    {
+     "r": "SURF",
+     "w": "Surfing"
+    },
+    {
+     "r": "VELA",
+     "w": "Sailing"
+    },
+    {
+     "r": "CANOTTAGGIO",
+     "w": "Rowing (sport)"
+    },
+    {
+     "r": "GINNASTICA ARTISTICA",
+     "w": "Artistic gymnastics",
+     "alt": [
+      "GINNASTICA"
+     ]
+    },
+    {
+     "r": "TIRO CON L'ARCO",
+     "w": "Archery"
+    },
+    {
+     "r": "ATLETICA",
+     "w": "Track and field"
+    },
+    {
+     "r": "SALTO CON L'ASTA",
+     "w": "Pole vault"
+    },
+    {
+     "r": "BASEBALL",
+     "w": "Baseball"
+    },
+    {
+     "r": "FOOTBALL AMERICANO",
+     "w": "American football"
+    },
+    {
+     "r": "CRICKET",
+     "w": "Cricket"
+    },
+    {
+     "r": "PALLANUOTO",
+     "w": "Water polo"
+    },
+    {
+     "r": "PADEL",
+     "w": "Padel (sport)"
+    },
+    {
+     "r": "PING PONG",
+     "w": "Table tennis",
+     "alt": [
+      "TENNIS TAVOLO"
+     ]
+    },
+    {
+     "r": "BADMINTON",
+     "w": "Badminton"
+    },
+    {
+     "r": "ARRAMPICATA",
+     "w": "Climbing"
+    },
+    {
+     "r": "BOCCE",
+     "w": "Bocce"
+    },
+    {
+     "r": "BILIARDO",
+     "w": "Cue sports"
+    },
+    {
+     "r": "FRECCETTE",
+     "w": "Darts"
+    },
+    {
+     "r": "CURLING",
+     "w": "Curling"
+    },
+    {
+     "r": "SUMO",
+     "w": "Sumo"
+    },
+    {
+     "r": "PARACADUTISMO",
+     "w": "Parachuting"
+    },
+    {
+     "r": "SKATEBOARD",
+     "w": "Skateboarding"
+    },
+    {
+     "r": "KITESURF",
+     "w": "Kitesurfing"
+    },
+    {
+     "r": "BOB",
+     "w": "Bobsleigh"
+    },
+    {
+     "r": "POLO",
+     "w": "Polo"
     }
    ]
   },
