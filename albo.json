@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797258354439,
+ "aggiornato": 1797258657709,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,11 +8,11 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 29,
-   "vittorie": 12,
-   "podi": 27,
+   "partite": 30,
+   "vittorie": 13,
+   "podi": 28,
    "ultimi": 3,
-   "punti": 266,
+   "punti": 270,
    "medaglie": {
     "Primo al traguardo": 3,
     "Re dei minigiochi": 3,
@@ -22,12 +22,12 @@
     "Orecchio bionico": 2,
     "Juke-box umano": 3,
     "Stonato": 3,
-    "Re del Pavimento": 1,
+    "Re del Pavimento": 2,
     "Spadaccino": 1,
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 340,
+   "monete": 380,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -89,7 +89,7 @@
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
-   "serie": 1,
+   "serie": 2,
    "serieMax": 4,
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "telefoni": [
@@ -102,7 +102,7 @@
     "bomba": 1,
     "fuga": 3,
     "sarabanda": 3,
-    "pavimento": 1,
+    "pavimento": 2,
     "caso-chiuso": 1
    }
   },
@@ -2483,7 +2483,7 @@
   {
    "id": "2026-12-14-88oo",
    "inizio": 1797244589286,
-   "ultima": 1797258354436,
+   "ultima": 1797258657708,
    "partite": [
     {
      "id": "party",
@@ -2752,6 +2752,76 @@
       "Pcgkqma00": 22,
       "P7i96y6lr": 22,
       "P1g37ze5s": 22
+     }
+    },
+    {
+     "id": "pavimento",
+     "nome": "Il Pavimento",
+     "icona": "🟦",
+     "quando": 1797258657708,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 4,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pcgkqma00",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "wanda"
+       },
+       "punti": 2,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "P7i96y6lr",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 0,
+       "pos": 3,
+       "lab": true
+      },
+      {
+       "pid": "P1g37ze5s",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "fuma",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 3,
+       "lab": true
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🟦",
+       "nome": "Re del Pavimento"
+      },
+      {
+       "pid": "Pcgkqma00",
+       "emoji": "⚔️",
+       "nome": "Spadaccino"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 30,
+      "Pcgkqma00": 22,
+      "P7i96y6lr": 13,
+      "P1g37ze5s": 13
      }
     }
    ],
