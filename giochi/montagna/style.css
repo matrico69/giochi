@@ -94,3 +94,5 @@
 .mop-cand button { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; border-radius: 20px; padding: 12px 6px; background: #fff; box-shadow: 0 4px 0 #EADBC6; font: 800 1em var(--font); color: var(--ink); }
 .mop-cand button.sel { background: #FFE7A3; box-shadow: 0 0 0 3px #F5B800; }
 .mop-cand button:disabled:not(.sel) { opacity: .45; }
+.mo-crisi { background: #FFD0D0 !important; color: #A3182A; box-shadow: 0 0 0 3px #E8364A; animation: pop-in .5s both, mo-allarme 1s ease-in-out infinite alternate !important; }
+@keyframes mo-allarme { to { box-shadow: 0 0 0 6px rgba(232,54,74,.35); } }

@@ -45,6 +45,7 @@ export default {
     let fase = 'impostazioni', giocanti = [], traditore = null, giorno = 0;
     let ris = {}, mazzo = [], evento = null, voti = new Map(), tVoto = null, resto = 0, sab = null, inPausa = false;
     let sventato = false;
+    let crisi = new Set(), ultimoSab = null;   // ⚠️ risorse a zero (al secondo controllo a zero si perde) · il traditore non ripete lo stesso sabotaggio
     let attivo = true;
 
     const pulisci = () => clearInterval(tVoto);
@@ -87,12 +88,22 @@ export default {
     const barre = () => `<div class="mo-ris">${RIS.map(([k, e, n]) => `<div class="mo-r ${ris[k] <= 2 ? 'poco' : ''}" data-k="${k}"><span class="e">${e}</span><div><small>${n}</small><div class="mo-pip">${Array.from({ length: MAX }, (_, i) => `<i class="${i < ris[k] ? 'su' : ''}"></i>`).join('')}</div></div><b>${ris[k]}</b></div>`).join('')}</div>`;
     const deltaHtml = d => Object.entries(d).filter(([, v]) => v).map(([k, v]) => `<span class="${v > 0 ? 'piu' : 'meno'}">${RIS.find(r => r[0] === k)[1]} ${v > 0 ? '+' : ''}${v}</span>`).join('') || '<span>niente cambia</span>';
     const morto = () => RIS.find(([k]) => ris[k] <= 0);
+    // BILANCIAMENTO (14/12, 'un po' rotto'): una risorsa a zero NON uccide subito: è in CRISI. Se al controllo dopo
+    // (fine giornata → mattino → fine giornata…) è ancora a zero, è finita. Simulazione: senza traditore ~60-90 % salvi,
+    // col traditore ~20-45 % (prima: 0 %).
+    function controlla() {
+      const zero = RIS.filter(([k]) => ris[k] <= 0);
+      const finita = zero.find(([k]) => crisi.has(k));
+      crisi = new Set(zero.map(([k]) => k));
+      return { finita, zero };
+    }
+    const avvisoCrisi = zero => zero.length ? `<div class="mo-esito ko mo-crisi">⚠️ ${zero.map(r => `${r[1]} ${r[2]}`).join(' e ')} A ZERO! Rimediate subito o è finita</div>` : '';
 
     // ---------------- partita ----------------
     async function inizia() {
       giocanti = ctx.players().filter(conTel);
       if (giocanti.length < 2) { sfx.wrong(); return impostazioni(); }
-      ris = { cibo: 6, calore: 6, salute: 7, morale: 6 };
+      ris = { cibo: 7, calore: 7, salute: 6, morale: 6 }; crisi = new Set(); ultimoSab = null;
       mazzo = shuffle(DATI.eventi); giorno = 0; sventato = false;
       traditore = traditoreOn && giocanti.length >= 3 ? giocanti[Math.floor(Math.random() * giocanti.length)] : null;
       fase = 'ruoli';
@@ -159,7 +170,9 @@ export default {
       ctx.stage.querySelector('.mo-evento').insertAdjacentHTML('beforeend', `<div class="mo-esito ${fort === false ? 'ko' : 'ok'}">${fort === null ? '' : fort ? '🍀 ' : '💀 '}${esc(testo)}<div class="mo-delta">${deltaHtml(delta)}</div></div>`);
       ctx.stage.querySelector('.mo-top').innerHTML = `<div class="mo-gg">☀️ Giorno <b>${giorno}</b> di ${GIORNI}</div>${barre()}`;
       for (const p of giocanti) ctx.phoneWait(p.id, { title: `${s.e} ${s.t}`, text: testo, emoji: fort === false ? '💀' : '🏔️' });
-      if (morto()) { await attendi(3500); return finale(false); }
+      const c1 = controlla();
+      if (c1.finita) { await attendi(3500); return finale(false, c1.finita); }
+      if (c1.zero.length) { ctx.stage.querySelector('.mo-evento').insertAdjacentHTML('beforeend', avvisoCrisi(c1.zero)); sfx.wrong?.(); }
       ctx.setControls([{ id: 'next', label: 'Arriva la notte', icon: '🌙', style: 'lilla' }]);
       await ctx.waitNext();
       if (fase !== 'esito') return;
@@ -170,7 +183,7 @@ export default {
       fase = 'notte'; sab = null;
       ctx.stage.innerHTML = `<div class="mo mo-notte"><div class="mo-stelle"></div><div class="mo-big">🌙</div><h1>Notte ${giorno}</h1><p>Tutti dormono… ${traditore ? 'o quasi. 🕵️' : '💤'}</p></div>`;
       for (const p of giocanti) {
-        if (traditore?.id === p.id) ctx.sendTo(p.id, 'notte', { azioni: DATI.sabotaggi.map(x => ({ id: x.id, e: x.e, t: x.t })), giorno });
+        if (traditore?.id === p.id) ctx.sendTo(p.id, 'notte', { azioni: DATI.sabotaggi.filter(x => x.id === 'niente' || x.id !== ultimoSab).map(x => ({ id: x.id, e: x.e, t: x.t })), giorno });
         else ctx.phoneWait(p.id, { title: 'Buonanotte 😴', text: 'Copritevi bene. Il traditore è sveglio?', emoji: '🌙' });
       }
       ctx.setControls([]);
@@ -180,31 +193,36 @@ export default {
       if (fase !== 'notte') return;
       await attendi(traditore ? 800 + Math.random() * 1500 : 0);   // nessuno capisce dal tempo chi ha toccato
       // consumo della notte
-      const consumo = applica({ cibo: -1, calore: -1 });
+      // freddo e fame pesano anche su salute e morale (così contano tutte e 4 le risorse)
+      const consumo = applica({ cibo: -1, calore: -1, salute: ris.calore <= 2 ? -1 : 0, morale: ris.cibo <= 2 ? -1 : 0 });
+      if (sab === ultimoSab && sab !== 'niente') sab = null;
       const sb = DATI.sabotaggi.find(x => x.id === (sab || 'niente'));
+      if (traditore && sb.id !== 'niente') ultimoSab = sb.id;
+      const c2 = controlla();
       const dSab = traditore ? applica(sb.eff) : {};
       fase = 'mattino';
       ctx.stage.innerHTML = `<div class="mo mo-mattino"><div class="mo-monti"></div>
         <div class="mo-top"><div class="mo-gg">🌅 Mattino del giorno ${giorno + 1}</div>${barre()}</div>
         <div class="mo-evento"><span class="e">🌅</span><h2>La notte è passata</h2>
-          <div class="mo-esito ok">🍽️ Avete mangiato e tenuto acceso il fuoco<div class="mo-delta">${deltaHtml(consumo)}</div></div>
+          <div class="mo-esito ok">🍽️ Avete mangiato e tenuto acceso il fuoco${consumo.salute ? ' · 🥶 il freddo vi indebolisce' : ''}${consumo.morale ? ' · 😩 la fame vi butta giù' : ''}<div class="mo-delta">${deltaHtml(consumo)}</div></div>
           ${traditore ? `<div class="mo-esito ${sb.id === 'niente' ? 'ok' : 'ko'}">${esc(sb.notizia)}<div class="mo-delta">${deltaHtml(dSab)}</div></div>` : ''}
+          ${c2.finita ? '' : avvisoCrisi(c2.zero)}
         </div></div>`;
       sfx.pop();
       for (const p of giocanti) ctx.phoneWait(p.id, { title: '🌅 Buongiorno', text: traditore && sb.id !== 'niente' ? sb.notizia : 'Notte tranquilla', emoji: '☕' });
-      if (morto()) { await attendi(3500); return finale(false); }
+      if (c2.finita) { await attendi(3500); return finale(false, c2.finita); }
       ctx.setControls([{ id: 'next', label: giorno >= GIORNI ? 'Arrivano i soccorsi?' : `Giorno ${giorno + 1}`, icon: '☀️', style: 'menta' }]);
       await ctx.waitNext();
       if (fase !== 'mattino') return;
       prossimoGiorno();
     }
 
-    async function finale(salvi) {
+    async function finale(salvi, m = null) {
       pulisci(); fase = 'finale';
-      const m = morto();
+      m = m || morto();
       ctx.stage.innerHTML = salvi
         ? `<div class="mo mo-fine"><div class="mo-monti"></div><div class="mo-big">🚁</div><h1>I SOCCORSI SONO ARRIVATI!</h1><p>Siete sopravvissuti 7 giorni. ${barre()}</p></div>`
-        : `<div class="mo mo-fine ko"><div class="mo-stelle"></div><div class="mo-big">🥶</div><h1>Non ce l'avete fatta…</h1><p>${m ? `${m[1]} ${m[2]} finito al giorno ${giorno}.` : ''}</p></div>`;
+        : `<div class="mo mo-fine ko"><div class="mo-stelle"></div><div class="mo-big">🥶</div><h1>Non ce l'avete fatta…</h1><p>${m ? `${m[1]} ${m[2]} a zero per troppo tempo (giorno ${giorno}).` : ''}</p></div>`;
       salvi ? (sfx.fanfare?.(), ctx.confetti?.()) : sfx.buzzer?.();
       for (const p of giocanti) ctx.phoneWait(p.id, { title: salvi ? 'Salvi! 🚁' : 'Congelati 🥶', text: traditore ? 'Ora: chi era il traditore?' : '', emoji: salvi ? '🎉' : '🥶', mood: salvi ? 'felice' : 'triste' });
       await attendi(3500);
