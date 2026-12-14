@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797246977865,
+ "aggiornato": 1797247403028,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,11 +8,11 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 26,
+   "partite": 27,
    "vittorie": 11,
    "podi": 25,
-   "ultimi": 2,
-   "punti": 260,
+   "ultimi": 3,
+   "punti": 265,
    "medaglie": {
     "Primo al traguardo": 3,
     "Re dei minigiochi": 3,
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 530,
+   "monete": 535,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -2480,7 +2480,7 @@
   {
    "id": "2026-12-14-88oo",
    "inizio": 1797244589286,
-   "ultima": 1797244589286,
+   "ultima": 1797247403028,
    "partite": [
     {
      "id": "party",
@@ -2545,6 +2545,71 @@
       "P5jf57p5t": 25,
       "P0lejmm02": 25,
       "Pf3v4oed8": 25
+     }
+    },
+    {
+     "id": "party",
+     "nome": "Caciara Party",
+     "icona": "🎲",
+     "quando": 1797247403028,
+     "classifica": [
+      {
+       "pid": "Pcgkqma00",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "wanda"
+       },
+       "punti": 23,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P1g37ze5s",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "fuma",
+        "skin": "base"
+       },
+       "punti": 14,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "P7i96y6lr",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 13,
+       "pos": 3,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 5,
+       "pos": 4,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pcgkqma00",
+       "emoji": "🗺️",
+       "nome": "Più avanti di tutti"
+      }
+     ],
+     "monete": {
+      "Pcgkqma00": 30,
+      "P1g37ze5s": 17,
+      "P7i96y6lr": 13,
+      "Pf3v4oed8": 5
      }
     }
    ],
