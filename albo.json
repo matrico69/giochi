@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797269367359,
+ "aggiornato": 1797269729025,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -2893,7 +2893,8 @@
      "speciale": 3
     }
    },
-   "fusioni": []
+   "fusioni": [],
+   "chiusa": true
   }
  ],
  "record": {
