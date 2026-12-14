@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797258657709,
+ "aggiornato": 1797258691493,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 30,
+   "partite": 31,
    "vittorie": 13,
-   "podi": 28,
+   "podi": 29,
    "ultimi": 3,
    "punti": 270,
    "medaglie": {
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 380,
+   "monete": 405,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -89,7 +89,7 @@
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
-   "serie": 2,
+   "serie": 0,
    "serieMax": 4,
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "telefoni": [
@@ -2483,7 +2483,7 @@
   {
    "id": "2026-12-14-88oo",
    "inizio": 1797244589286,
-   "ultima": 1797258657708,
+   "ultima": 1797258691493,
    "partite": [
     {
      "id": "party",
@@ -2822,6 +2822,65 @@
       "Pcgkqma00": 22,
       "P7i96y6lr": 13,
       "P1g37ze5s": 13
+     }
+    },
+    {
+     "id": "pavimento",
+     "nome": "Il Pavimento",
+     "icona": "🟦",
+     "quando": 1797258691493,
+     "classifica": [
+      {
+       "pid": "Pcgkqma00",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "wanda"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P7i96y6lr",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P1g37ze5s",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "fuma",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pcgkqma00": 25,
+      "P7i96y6lr": 25,
+      "P1g37ze5s": 25,
+      "Pf3v4oed8": 25
      }
     }
    ],
