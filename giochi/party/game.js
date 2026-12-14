@@ -44,7 +44,7 @@ const OGGETTI = {
   truccato: { e: '🎯', nome: 'Dado truccato', desc: 'Scegli tu il numero: 1, 2 o 3', col: '#5ED6A8' },
 };
 const SQUADRE = [['🔴', 'Rossi', '#FF5A5F'], ['🔵', 'Blu', '#3E8EF7'], ['🟢', 'Verdi', '#2DBE6C'], ['🟡', 'Gialli', '#F5B800']];
-const DUELLI = ['palloncino', 'calcolo', 'intruso', 'colori', 'riflessi', 'crono', 'memoria'];
+const DUELLI = ['palloncino', 'calcolo', 'intruso', 'colori', 'riflessi', 'crono', 'memoria', 'scontri', 'tiro'];
 const EVENTI = [
   { id: 'terremoto', e: '🌋', t: 'Terremoto! Tutti indietro di 2' },
   { id: 'vento', e: '⛵', t: 'Vento in poppa! Tutti avanti di 1' },
@@ -78,8 +78,13 @@ const MINIGIOCHI = {
   gregge: { nome: 'Pensa come il gregge', e: '🐑', regole: 'Una domanda, tante risposte: NON c\'è quella giusta! Fai punto se scegli quello che sceglie la maggioranza. 3 domande.', durata: 0 },
   incassa: { nome: 'Incassa o boom', e: '💰', regole: 'Il bottino sale sempre più in fretta… ma prima o poi la cassaforte esplode! Tocca INCASSA per tenerti quello che c\'è. Chi aspetta troppo prende zero. 3 giri.', durata: 0 },
   simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
+  // 🎮 il telefono è il controller (inclinazione o dito)
+  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Il telefono è il volante: inclinalo a destra e a sinistra per sterzare (o usa il dito). 3 giri di pista: se finisci sull\'erba rallenti!', durata: 45 },
+  tiro: { nome: 'Tiro alle papere', e: '🦆', regole: 'Inclina il telefono per muovere il tuo mirino sulla TV e tocca SPARA! 🦆 +1 · 🎯 +3 · 💣 −2. 30 secondi.', durata: 30 },
+  labirinto: { nome: 'Labirinto', e: '🌀', regole: 'Inclina il telefono per far rotolare la tua pallina nel labirinto sulla TV. Il primo che arriva alla 🏁 vince!', durata: 50 },
+  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Inclina il telefono per muoverti nell\'arena, TURBO per la spallata. Butta fuori gli altri: l\'arena si restringe! Vince l\'ultimo in piedi.', durata: 45 },
 };
-const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata'];
+const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'auto', 'tiro', 'labirinto', 'scontri'];
 const BONUS = [3, 2, 1];
 
 export default {
@@ -108,8 +113,14 @@ export default {
     let attivi = new Set(Object.keys(MINIGIOCHI));
     // 🔁 impostazioni ricordate per la rivincita
     ({ lunghezza = lunghezza, mappa = mappa, nSquadre = nSquadre, controPrimo = controPrimo, modo = modo, nRound = nRound } = ctx.ricordo || {});
-    if (Array.isArray(ctx.ricordo?.attivi)) attivi = new Set(ctx.ricordo.attivi);
-    ctx.ricorda(() => ({ lunghezza, mappa, nSquadre, controPrimo, modo, nRound, attivi: [...attivi] }));
+    if (Array.isArray(ctx.ricordo?.attivi)) {
+      attivi = new Set(ctx.ricordo.attivi.filter(k => MINIGIOCHI[k]));
+      // i minigiochi NUOVI (che quella volta non esistevano) partono accesi
+      const noti = new Set(ctx.ricordo.conosciuti || ['palloncino', 'riflessi', 'corsa', 'crono', 'patata', 'buca', 'frittata', 'pesca', 'fermo', 'conta', 'colori', 'porte', 'numero', 'fune', 'gara', 'memoria', 'intruso', 'calcolo', 'gregge', 'incassa', 'simon']);
+      for (const k of Object.keys(MINIGIOCHI)) if (!noti.has(k)) attivi.add(k);
+      if (!attivi.size) attivi = new Set(Object.keys(MINIGIOCHI));
+    }
+    ctx.ricorda(() => ({ lunghezza, mappa, nSquadre, controPrimo, modo, nRound, attivi: [...attivi], conosciuti: Object.keys(MINIGIOCHI) }));
     let fase = 'impostazioni';
     let caselle = [], pos = new Map(), giocanti = [], giro = 0, bonus = new Map();
     let mgCoda = [], mgAttuale = null, mgDati = null;
@@ -833,12 +844,12 @@ export default {
     //  MINIGIOCHI
     // ======================================================
     async function eseguiMg(k) {
-      const F = { palloncino: mgPalloncino, riflessi: mgRiflessi, corsa: mgCorsa, crono: mgCrono, patata: mgPatata, buca: mgBuca, frittata: mgFrittata, pesca: mgPesca, fermo: mgFermo, conta: mgConta, colori: mgColori, porte: mgPorte, numero: mgNumero, fune: mgFune, gara: mgGara, memoria: mgMemoria, intruso: mgIntruso, calcolo: mgCalcolo, gregge: mgGregge, incassa: mgIncassa, simon: mgSimon };
+      const F = { palloncino: mgPalloncino, riflessi: mgRiflessi, corsa: mgCorsa, crono: mgCrono, patata: mgPatata, buca: mgBuca, frittata: mgFrittata, pesca: mgPesca, fermo: mgFermo, conta: mgConta, colori: mgColori, porte: mgPorte, numero: mgNumero, fune: mgFune, gara: mgGara, memoria: mgMemoria, intruso: mgIntruso, calcolo: mgCalcolo, gregge: mgGregge, incassa: mgIncassa, simon: mgSimon, auto: mgAuto, tiro: mgTiro, labirinto: mgLabirinto, scontri: mgScontri };
       return (F[k] || mgSimon)();
     }
     async function minigioco() {
       if (!mgCoda.length) mgCoda = shuffle([...attivi]);
-      const k = mgCoda.pop(); mgAttuale = k;
+      const k = (window.__ptMg && MINIGIOCHI[window.__ptMg]) ? window.__ptMg : mgCoda.pop(); mgAttuale = k;   // prove: window.__ptMg = 'auto'
       const m = MINIGIOCHI[k];
       // 👑 tutti contro il primo: ogni 3 giri, se uno è davanti da solo
       sfida = null;
@@ -1376,6 +1387,267 @@ export default {
         .map(({ id, b, tot }) => ({ id, v: -tot, zero: !tot, testo: `💰 ${tot}${b.r == null ? ' · nessuna puntata' : b.r === vince.i ? ` · ✅ ${b.n}×${PAGA} su ${R[b.r].nome}` : ` · ❌ ${R[b.r].nome}`}` }));
     }
 
+    // ======================================================
+    //  🎮 IL TELEFONO È IL CONTROLLER (14/12): inclinazione (o dito nel cerchio) + tasto.
+    //  Il telefono manda {a:'joy', x, y (−1..1), t (quante volte ha premuto il tasto)} ~15 volte al secondo;
+    //  la fisica gira qui sulla TV (con orologio(): la pausa ferma tutto).
+    // ======================================================
+    const JOY_INFO = {
+      auto: { e: '🏎️', t: 'Inclina a destra e sinistra per sterzare' },
+      tiro: { e: '🦆', t: 'Inclina per muovere il mirino', tasto: '🔫 SPARA' },
+      labirinto: { e: '🌀', t: 'Inclina per far rotolare la pallina' },
+      scontri: { e: '💥', t: 'Inclina per muoverti', tasto: '🚀 TURBO' },
+    };
+    function joyAvvia(k) {
+      const joy = new Map(giocanti.map(p => [p.id, { x: 0, y: 0, t: 0, fatti: 0 }]));
+      mgDati = { joy };
+      const inf = JOY_INFO[k];
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-joy', { k, e: inf.e, testo: inf.t, tasto: inf.tasto || null, col: colore(p), soloX: k === 'auto' });
+      return joy;
+    }
+    // ciclo di gioco: passo(dt in secondi, secondi passati); finisce col tempo o quando finito() è vero
+    async function ciclo(sec, passo, finito) {
+      const t0 = orologio(); let prima = t0;
+      while (true) {
+        await attendi(20);
+        const ora = orologio(), dt = Math.min(.05, (ora - prima) / 1000); prima = ora;
+        const tr = (ora - t0) / 1000;
+        const b = ctx.stage.querySelector('.pt-tempo i'); if (b) b.style.width = Math.max(0, 100 - tr / sec * 100) + '%';
+        if (dt > 0) passo(dt, tr);
+        if (tr >= sec || finito?.()) break;
+      }
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-stop', {});
+    }
+    const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+    const sec1 = ms => (ms / 1000).toFixed(1).replace('.', ',');
+    const hud = righe => `<div class="pt-jhud">${righe}</div>`;
+    const chip = (p, txt) => `<span class="pt-jc" data-id="${p.id}" style="--c:${colore(p)}">${renderBust(p.avatar, { size: 34 })}<b>${esc(p.name)}</b><i>${txt}</i></span>`;
+    const aggChip = (id, txt) => { const c = ctx.stage.querySelector(`.pt-jc[data-id="${id}"] i`); if (c && c.textContent !== txt) c.textContent = txt; };
+
+    // ---------- 🏎️ Gran Premio ----------
+    async function mgAuto() {
+      const joy = joyAvvia('auto');
+      const W = 1480, H = 580, CX = 740, L = 430, R = 210, TOP = 80, LARGA = 120, GIRI = 3;
+      // linea centrale della pista (stadio): punti fitti, si parte a metà del rettilineo in alto verso destra
+      const pts = [];
+      const seg = (n, f) => { for (let i = 0; i < n; i++) pts.push(f(i / n)); };
+      seg(90, s => [CX + s * L, TOP]);
+      seg(140, s => { const a = -Math.PI / 2 + s * Math.PI; return [CX + L + R * Math.cos(a), TOP + R + R * Math.sin(a)]; });
+      seg(180, s => [CX + L - s * 2 * L, TOP + 2 * R]);
+      seg(140, s => { const a = Math.PI / 2 + s * Math.PI; return [CX - L + R * Math.cos(a), TOP + R + R * Math.sin(a)]; });
+      seg(90, s => [CX - L + s * L, TOP]);
+      const N = pts.length;
+      const vicino = (x, y, da) => { let best = da, bd = Infinity; for (let o = -45; o <= 45; o++) { const i = (da + o + N) % N, d = (pts[i][0] - x) ** 2 + (pts[i][1] - y) ** 2; if (d < bd) { bd = d; best = i; } } return [best, Math.sqrt(bd)]; };
+      const d = `M${pts.map(p => p.map(Math.round).join(' ')).join(' L')} Z`;
+      vistaMg('🏎️ Gran Premio · 3 giri', `${tempoBar()}${hud(giocanti.map(p => chip(p, `giro 1/${GIRI}`)).join(''))}
+        <div class="pt-jar pt-auto" style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+          <path d="${d}" class="bordo" stroke-width="${LARGA + 16}"/><path d="${d}" class="asfalto" stroke-width="${LARGA}"/><path d="${d}" class="riga"/>
+          <line x1="${CX}" y1="${TOP - LARGA / 2}" x2="${CX}" y2="${TOP + LARGA / 2}" class="via"/></svg>
+          ${giocanti.map(p => `<div class="pt-car" data-id="${p.id}"><i class="corpo" style="--c:${colore(p)}"></i>${renderBust(p.avatar, { size: 34 })}</div>`).join('')}</div>`);
+      const car = new Map(giocanti.map((p, i) => {
+        const x = CX - 50 - Math.floor(i / 4) * 60, y = TOP - 42 + (i % 4) * 28;
+        const [idx] = vicino(x, y, 0);
+        return [p.id, { x, y, a: 0, v: 0, idx, prog: idx > N / 2 ? idx - N : idx, fine: null }];
+      }));
+      const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-car[data-id="${p.id}"]`)]));
+      let hudT = 0;
+      await ciclo(MINIGIOCHI.auto.durata, (dt, tr) => {
+        for (const p of giocanti) {
+          const c = car.get(p.id), j = joy.get(p.id); if (!c) continue;
+          const [idx, dist] = vicino(c.x, c.y, c.idx);
+          const fuori = dist > LARGA / 2;
+          if (c.fine == null) {
+            const vmax = fuori ? 150 : 390;
+            c.v += lim(vmax - c.v, -500 * dt, 320 * dt);
+            c.a += j.x * 2.7 * dt * lim(c.v / 390, .35, 1);
+          } else c.v *= Math.pow(.2, dt);
+          c.x = lim(c.x + Math.cos(c.a) * c.v * dt, 10, W - 10); c.y = lim(c.y + Math.sin(c.a) * c.v * dt, 10, H - 10);
+          let dd = idx - c.idx; if (dd > N / 2) dd -= N; if (dd < -N / 2) dd += N;
+          if (Math.abs(dd) < 40) c.prog += dd;
+          c.idx = idx;
+          if (c.fine == null && c.prog >= GIRI * N) { c.fine = tr * 1000; sfx.correct(); ctx.emote(p.id, 'esulta', 2000); }
+          const e = elOf.get(p.id);
+          if (e) { e.style.transform = `translate(${c.x}px, ${c.y}px)`; e.firstElementChild.style.transform = `translate(-50%, -50%) rotate(${c.a}rad)`; e.classList.toggle('erba', fuori); }
+        }
+        if (tr - hudT > .25) { hudT = tr; for (const [id, c] of car) aggChip(id, c.fine != null ? `🏁 ${sec1(c.fine)} s` : `giro ${lim(Math.floor(c.prog / N) + 1, 1, GIRI)}/${GIRI}`); }
+      }, () => [...car.values()].every(c => c.fine != null));
+      await attendi(900);
+      return [...car].sort((a, b) => (a[1].fine ?? Infinity) - (b[1].fine ?? Infinity) || b[1].prog - a[1].prog)
+        .map(([id, c]) => ({ id, v: c.fine != null ? -c.fine : c.prog - 1e6, zero: c.fine == null && c.prog <= 0,
+          testo: c.fine != null ? `🏁 ${sec1(c.fine)} s` : `${Math.max(0, Math.round(c.prog / (GIRI * N) * 100))}% della gara` }));
+    }
+
+    // ---------- 🦆 Tiro alle papere ----------
+    async function mgTiro() {
+      const joy = joyAvvia('tiro');
+      const W = 1480, H = 560, RIGHE = [120, 270, 420];
+      vistaMg('🦆 Tiro alle papere!', `${tempoBar()}${hud(giocanti.map(p => chip(p, '0')).join(''))}<div class="pt-jar pt-tiro" style="width:${W}px;height:${H}px"><div class="onde o1"></div><div class="onde o2"></div>
+        ${giocanti.map(p => `<div class="pt-mira" data-id="${p.id}" style="--c:${colore(p)}"><i></i>${renderBust(p.avatar, { size: 30 })}</div>`).join('')}</div>`);
+      const ar = ctx.stage.querySelector('.pt-tiro');
+      const mira = new Map(giocanti.map((p, i) => [p.id, { x: W * (i + 1) / (giocanti.length + 1), y: H / 2, punti: 0, colpi: 0, ultimo: 0 }]));
+      const elOf = new Map(giocanti.map(p => [p.id, ar.querySelector(`.pt-mira[data-id="${p.id}"]`)]));
+      let bersagli = [], prossimo = 0, nb = 0;
+      const nuovo = tr => {
+        const r = Math.random(), tipo = r < .1 ? 'oro' : r < .25 ? 'bomba' : 'papera';
+        const dir = Math.random() < .5 ? 1 : -1, y = RIGHE[Math.floor(Math.random() * 3)] + (Math.random() - .5) * 40;
+        const v = (tipo === 'oro' ? 420 : 160 + Math.random() * 140) * dir;
+        const e = document.createElement('div');
+        e.className = `pt-bers ${tipo} ${dir > 0 ? 'destra' : ''}`; e.textContent = tipo === 'oro' ? '🎯' : tipo === 'bomba' ? '💣' : '🦆';
+        ar.appendChild(e);
+        bersagli.push({ id: nb++, tipo, x: dir > 0 ? -40 : W + 40, y, v, e, onda: Math.random() * 6 });
+      };
+      const scritta = (x, y, t, cl) => { const s = document.createElement('b'); s.className = 'pt-colpo ' + cl; s.textContent = t; s.style.left = x + 'px'; s.style.top = y + 'px'; ar.appendChild(s); setTimeout(() => s.remove(), 900); };
+      let hudT = 0;
+      await ciclo(MINIGIOCHI.tiro.durata, (dt, tr) => {
+        if (tr >= prossimo && bersagli.length < 9) { nuovo(tr); prossimo = tr + .35 + Math.random() * .5; }
+        for (const b of bersagli) { b.x += b.v * dt; b.onda += dt * 5; b.e.style.transform = `translate(${b.x}px, ${b.y + Math.sin(b.onda) * 8}px)`; }
+        bersagli = bersagli.filter(b => { const via = b.x < -80 || b.x > W + 80; if (via) b.e.remove(); return !via; });
+        for (const p of giocanti) {
+          const m = mira.get(p.id), j = joy.get(p.id); if (!m) continue;
+          m.x = lim(m.x + j.x * 950 * dt, 0, W); m.y = lim(m.y + j.y * 750 * dt, 0, H);
+          const e = elOf.get(p.id); if (e) e.style.transform = `translate(${m.x}px, ${m.y}px)`;
+          if (j.t > j.fatti) {
+            j.fatti = j.t;
+            if (tr - m.ultimo < .28) continue;
+            m.ultimo = tr; m.colpi++;
+            e?.classList.remove('spara'); void e?.offsetWidth; e?.classList.add('spara');
+            let best = null, bd = 52;
+            for (const b of bersagli) { const dd = Math.hypot(b.x - m.x, b.y + Math.sin(b.onda) * 8 - m.y); if (dd < bd) { bd = dd; best = b; } }
+            if (best) {
+              const pt = best.tipo === 'oro' ? 3 : best.tipo === 'bomba' ? -2 : 1;
+              m.punti += pt; best.e.classList.add('preso'); const be = best.e; setTimeout(() => be.remove(), 400);
+              bersagli = bersagli.filter(b => b !== best);
+              scritta(m.x, m.y - 30, (pt > 0 ? '+' : '') + pt, pt > 0 ? 'piu' : 'meno');
+              pt > 0 ? sfx.pop() : sfx.wrong?.();
+            } else scritta(m.x, m.y - 20, '·', 'manca');
+          }
+        }
+        if (tr - hudT > .2) { hudT = tr; for (const [id, m] of mira) aggChip(id, String(m.punti)); }
+      });
+      await attendi(800);
+      return [...mira].sort((a, b) => b[1].punti - a[1].punti)
+        .map(([id, m]) => ({ id, v: m.punti, zero: m.punti <= 0, testo: `${m.punti} ${Math.abs(m.punti) === 1 ? 'punto' : 'punti'} · ${m.colpi} colpi` }));
+    }
+
+    // ---------- 🌀 Labirinto ----------
+    async function mgLabirinto() {
+      const joy = joyAvvia('labirinto');
+      const CW = 15, CH = 6, TW = CW * 2 + 1, TH = CH * 2 + 1, S = 44, W = TW * S, H = TH * S, RB = 13;
+      // labirinto a caso (backtracking) + qualche muro in meno, così ci sono più strade
+      const muro = Array.from({ length: TH }, () => Array(TW).fill(true));
+      const visto = Array.from({ length: CH }, () => Array(CW).fill(false));
+      const pila = [[0, 0]]; visto[0][0] = true; muro[1][1] = false;
+      while (pila.length) {
+        const [cx, cy] = pila[pila.length - 1];
+        const vic = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [cx + a, cy + b, a, b]).filter(([x, y]) => x >= 0 && y >= 0 && x < CW && y < CH && !visto[y][x]);
+        if (!vic.length) { pila.pop(); continue; }
+        const [nx, ny, a, b] = vic[Math.floor(Math.random() * vic.length)];
+        visto[ny][nx] = true; muro[cy * 2 + 1 + b][cx * 2 + 1 + a] = false; muro[ny * 2 + 1][nx * 2 + 1] = false; pila.push([nx, ny]);
+      }
+      for (let k = 0, tent = 0; k < 14 && tent < 400; tent++) {
+        const x = 1 + Math.floor(Math.random() * (TW - 2)), y = 1 + Math.floor(Math.random() * (TH - 2));
+        if (muro[y][x] && ((x % 2 === 0 && y % 2 === 1) || (x % 2 === 1 && y % 2 === 0))) { muro[y][x] = false; k++; }
+      }
+      const EX = TW - 2, EY = TH - 2;
+      // distanza dall'uscita (per la classifica di chi non arriva)
+      const dist = Array.from({ length: TH }, () => Array(TW).fill(Infinity));
+      const coda = [[EX, EY]]; dist[EY][EX] = 0;
+      while (coda.length) { const [x, y] = coda.shift(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + a, ny = y + b; if (!muro[ny]?.[nx] && dist[ny][nx] === Infinity) { dist[ny][nx] = dist[y][x] + 1; coda.push([nx, ny]); } } }
+      const D0 = dist[1][1];
+      const rects = []; for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) if (muro[y][x]) rects.push(`<rect x="${x * S}" y="${y * S}" width="${S}" height="${S}" rx="6"/>`);
+      vistaMg('🌀 Labirinto: arriva alla 🏁!', `${tempoBar()}<div class="pt-jar pt-lab" style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rects.join('')}</svg>
+        <span class="pt-lab-fine" style="left:${EX * S + S / 2}px;top:${EY * S + S / 2}px">🏁</span>
+        ${giocanti.map(p => `<div class="pt-pall" data-id="${p.id}" style="--c:${colore(p)}">${renderBust(p.avatar, { size: 30 })}</div>`).join('')}</div>`);
+      const palla = new Map(giocanti.map((p, i) => [p.id, { x: S * 1.5 + (i % 3 - 1) * 8, y: S * 1.5 + (Math.floor(i / 3) - 1) * 8, vx: 0, vy: 0, fine: null }]));
+      const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-pall[data-id="${p.id}"]`)]));
+      const pieno = (x, y) => muro[y]?.[x] !== false;
+      const urta = (b, asse) => {
+        const x0 = Math.floor((b.x - RB) / S), x1 = Math.floor((b.x + RB) / S), y0 = Math.floor((b.y - RB) / S), y1 = Math.floor((b.y + RB) / S);
+        for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+          if (!pieno(tx, ty)) continue;
+          const cx = lim(b.x, tx * S, tx * S + S), cy = lim(b.y, ty * S, ty * S + S);
+          if ((b.x - cx) ** 2 + (b.y - cy) ** 2 >= RB * RB) continue;
+          if (asse === 'x') { b.x = b.vx > 0 ? tx * S - RB - .01 : tx * S + S + RB + .01; b.vx *= -.25; }
+          else { b.y = b.vy > 0 ? ty * S - RB - .01 : ty * S + S + RB + .01; b.vy *= -.25; }
+          return;
+        }
+      };
+      await ciclo(MINIGIOCHI.labirinto.durata, (dt, tr) => {
+        for (const p of giocanti) {
+          const b = palla.get(p.id), j = joy.get(p.id); if (!b || b.fine != null) continue;
+          b.vx = (b.vx + j.x * 1500 * dt) * (1 - 2.6 * dt); b.vy = (b.vy + j.y * 1500 * dt) * (1 - 2.6 * dt);
+          const v = Math.hypot(b.vx, b.vy); if (v > 430) { b.vx *= 430 / v; b.vy *= 430 / v; }
+          const passi = Math.max(1, Math.ceil(Math.max(Math.abs(b.vx), Math.abs(b.vy)) * dt / (RB * .5)));
+          for (let k = 0; k < passi; k++) { b.x += b.vx * dt / passi; urta(b, 'x'); b.y += b.vy * dt / passi; urta(b, 'y'); }
+          if (Math.hypot(b.x - (EX * S + S / 2), b.y - (EY * S + S / 2)) < 22) { b.fine = tr * 1000; sfx.correct(); ctx.emote(p.id, 'esulta', 2000); elOf.get(p.id)?.classList.add('arrivata'); }
+          const e = elOf.get(p.id); if (e) e.style.transform = `translate(${b.x}px, ${b.y}px)`;
+        }
+      }, () => [...palla.values()].every(b => b.fine != null));
+      await attendi(900);
+      const quanto = b => b.fine != null ? 0 : (dist[Math.floor(b.y / S)]?.[Math.floor(b.x / S)] ?? D0);
+      return [...palla].sort((a, b) => (a[1].fine ?? Infinity) - (b[1].fine ?? Infinity) || quanto(a[1]) - quanto(b[1]))
+        .map(([id, b]) => ({ id, v: b.fine != null ? -b.fine : -1e6 - quanto(b), zero: b.fine == null && quanto(b) >= D0,
+          testo: b.fine != null ? `🏁 ${sec1(b.fine)} s` : `${Math.round((1 - quanto(b) / D0) * 100)}% della strada` }));
+    }
+
+    // ---------- 💥 Autoscontri ----------
+    async function mgScontri() {
+      const joy = joyAvvia('scontri');
+      const W = 1480, H = 580, CX = W / 2, CY = H / 2, R0 = 275, RMIN = 140, RP = 30;
+      vistaMg('💥 Autoscontri: buttali fuori!', `${tempoBar()}<div class="pt-jar pt-sco" style="width:${W}px;height:${H}px"><div class="pt-ring"></div>
+        ${giocanti.map(p => `<div class="pt-disco" data-id="${p.id}" style="--c:${colore(p)}">${renderBust(p.avatar, { size: 54 })}</div>`).join('')}</div>`);
+      const ring = ctx.stage.querySelector('.pt-ring');
+      const dis = new Map(giocanti.map((p, i) => { const a = i / giocanti.length * Math.PI * 2 - Math.PI / 2; return [p.id, { x: CX + Math.cos(a) * 120, y: CY + Math.sin(a) * 120, vx: 0, vy: 0, fuori: null, turbo: -9, bordo: 0 }]; }));
+      const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-disco[data-id="${p.id}"]`)]));
+      let Rr = R0;
+      const vivi = () => [...dis.values()].filter(d => d.fuori == null);
+      await ciclo(MINIGIOCHI.scontri.durata, (dt, tr) => {
+        Rr = tr < 12 ? R0 : Math.max(RMIN, R0 - (tr - 12) * 5);
+        ring.style.width = ring.style.height = Rr * 2 + 'px';
+        for (const p of giocanti) {
+          const d = dis.get(p.id), j = joy.get(p.id); if (!d || d.fuori != null) continue;
+          d.vx = (d.vx + j.x * 700 * dt) * (1 - 1.8 * dt); d.vy = (d.vy + j.y * 700 * dt) * (1 - 1.8 * dt);
+          const v = Math.hypot(d.vx, d.vy); if (v > 380 && tr - d.turbo > .4) { d.vx *= 380 / v; d.vy *= 380 / v; }
+          if (j.t > j.fatti) {
+            j.fatti = j.t;
+            if (tr > 1.5 && tr - d.turbo > 1.6) {
+              d.turbo = tr;
+              let ux = j.x, uy = j.y, n = Math.hypot(ux, uy);
+              if (n < .2) { ux = d.vx; uy = d.vy; n = Math.hypot(ux, uy) || 1; }
+              d.vx += ux / n * 340; d.vy += uy / n * 340;
+              const e = elOf.get(p.id); e?.classList.remove('turbo'); void e?.offsetWidth; e?.classList.add('turbo'); sfx.whoosh();
+            }
+          }
+          d.x += d.vx * dt; d.y += d.vy * dt;
+        }
+        // urti (stessa massa, un po' "molleggiati")
+        const v = vivi();
+        for (let a = 0; a < v.length; a++) for (let b = a + 1; b < v.length; b++) {
+          const A = v[a], B = v[b], dx = B.x - A.x, dy = B.y - A.y, dd = Math.hypot(dx, dy);
+          if (dd >= RP * 2 || dd === 0) continue;
+          const nx = dx / dd, ny = dy / dd, sov = RP * 2 - dd;
+          A.x -= nx * sov / 2; A.y -= ny * sov / 2; B.x += nx * sov / 2; B.y += ny * sov / 2;
+          const rel = (A.vx - B.vx) * nx + (A.vy - B.vy) * ny;
+          if (rel > 0) { const j = rel * 1.15; A.vx -= j * nx; A.vy -= j * ny; B.vx += j * nx; B.vy += j * ny; if (rel > 120) sfx.pop(); }
+        }
+        for (const p of giocanti) {
+          const d = dis.get(p.id), e = elOf.get(p.id); if (!d || !e) continue;
+          // sul bordo si "traballa" un attimo (si può ancora rientrare): si cade dopo 0,35 s fuori
+          const fuoriOra = Math.hypot(d.x - CX, d.y - CY) > Rr + RP * .3;
+          d.bordo = fuoriOra ? d.bordo + dt : 0;
+          e.classList.toggle('bilico', fuoriOra && d.fuori == null);
+          if (d.fuori == null && d.bordo > .35) {
+            d.fuori = tr * 1000; e.classList.add('cade'); sfx.buzzer?.(); ctx.emote(p.id, 'triste', 2000);
+          }
+          if (d.fuori == null) e.style.transform = `translate(${d.x}px, ${d.y}px)`;
+          else e.style.transform = `translate(${d.x}px, ${d.y}px) scale(.2)`;
+        }
+      }, () => vivi().length <= 1);
+      await attendi(1000);
+      return [...dis].sort((a, b) => (b[1].fuori ?? Infinity) - (a[1].fuori ?? Infinity))
+        .map(([id, d]) => ({ id, v: d.fuori ?? Infinity, zero: false, testo: d.fuori == null ? '🏆 rimasto in piedi' : `fuori dopo ${sec1(d.fuori)} s` }));
+    }
+
     const PALETTE = ['#FF7A6B', '#5ED6A8', '#63B8FF', '#B98BFF', '#FFD25C', '#FF8FB8', '#FFA45C', '#7FD3E8'];
     const colore = p => PALETTE[giocanti.indexOf(p) % PALETTE.length];
 
@@ -1609,6 +1881,11 @@ export default {
         else if (d.a === 'calcolo' && mgAttuale === 'calcolo') mgDati?.agg?.(p.id, { ok: Number(d.ok) || 0, ko: Number(d.ko) || 0, fine: !!d.fine });
         else if (d.a === 'gregge' && mgAttuale === 'gregge') mgDati?.agg?.(p.id, Math.round(Number(d.k)));
         else if (d.a === 'incassa' && mgAttuale === 'incassa') mgDati?.agg?.(p.id);
+        else if (d.a === 'joy' && mgDati?.joy?.has(p.id)) {
+          const j = mgDati.joy.get(p.id), num = (v, a) => Math.max(-a, Math.min(a, Number(v) || 0));
+          j.x = num(d.x, 1); j.y = num(d.y, 1);
+          const t = Math.round(Number(d.t) || 0); if (t > j.t) j.t = Math.min(t, j.t + 3);
+        }
         else if (d.a === 'simon' && mgAttuale === 'simon') mgDati?.agg?.(p.id, { ok: !!d.ok, ms: Number(d.ms) || 0 });
       },
       onPlayerJoin(p) { if (fase === 'impostazioni') schermataImpostazioni(); },
@@ -1821,6 +2098,30 @@ export default {
         raf = requestAnimationFrame(passo);
       };
       raf = requestAnimationFrame(passo); pulizia.push(() => cancelAnimationFrame(raf));
+    } else if (view === 'mg-joy') {
+      // 🎮 telefono = controller: inclinazione (riferimento = come lo tieni all'inizio) oppure dito nel cerchio
+      root.innerHTML = `<div class="ptp ptp-joy ${d.soloX ? 'solox' : ''}" style="--c:${d.col}"><p class="ptp-t">${d.e} ${esc(d.testo)}</p>
+        <div class="ptp-jpad"><i class="ptp-knob"></i></div><p class="ptp-jsub">o trascina il dito nel cerchio · <button class="ptp-jcentra">🎯 Ricentra</button></p>
+        ${d.tasto ? `<button class="ptp-joyb">${esc(d.tasto)}</button>` : ''}</div>`;
+      const pad = root.querySelector('.ptp-jpad'), knob = pad.querySelector('.ptp-knob'), bt = root.querySelector('.ptp-joyb');
+      let tx = 0, ty = 0, b0 = null, g0 = 0, dito = null, colpi = 0, inviato = '', raf;
+      const cl = v => Math.max(-1, Math.min(1, v));
+      const ori = e => { if (e.gamma == null) return; if (b0 == null) { b0 = e.beta; g0 = d.soloX ? 0 : e.gamma; } tx = cl((e.gamma - g0) / 24); ty = cl((e.beta - b0) / 24); };
+      addEventListener('deviceorientation', ori); pulizia.push(() => removeEventListener('deviceorientation', ori));
+      root.querySelector('.ptp-jcentra').onclick = () => { b0 = null; api.vibrate(15); };
+      const dalDito = e => { const r = pad.getBoundingClientRect(), rr = r.width / 2; let x = (e.clientX - r.left - rr) / rr, y = (e.clientY - r.top - rr) / rr; const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; } dito = [x, d.soloX ? 0 : y]; };
+      pad.addEventListener('pointerdown', e => { e.preventDefault(); dalDito(e); try { pad.setPointerCapture(e.pointerId); } catch (x) {} });
+      pad.addEventListener('pointermove', e => { if (dito) dalDito(e); });
+      const lascia = () => { dito = null; }; pad.addEventListener('pointerup', lascia); pad.addEventListener('pointercancel', lascia);
+      if (bt) bt.addEventListener('pointerdown', e => { e.preventDefault(); colpi++; api.vibrate(25); bt.classList.remove('hit'); void bt.offsetWidth; bt.classList.add('hit'); manda(true); });
+      const valori = () => dito || [tx, d.soloX ? 0 : ty];
+      const manda = forza => { const [x, y] = valori(), m = `${x.toFixed(2)},${y.toFixed(2)},${colpi}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: +y.toFixed(2), t: colpi }); } };
+      const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, t: colpi }); });
+      const disegna = () => { const [x, y] = valori(), mx = (pad.clientWidth - knob.offsetWidth) / 2, my = (pad.clientHeight - knob.offsetHeight) / 2; knob.style.transform = `translate(${x * mx}px, ${y * my}px)`; pad.classList.toggle('tocco', !!dito); raf = requestAnimationFrame(disegna); };
+      raf = requestAnimationFrame(disegna); pulizia.push(() => cancelAnimationFrame(raf));
+      tastoMovimento(root.querySelector('.ptp-joy'));
+      T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; };   // per i robot del collaudo
+      pulizia.push(() => { T.joyDito = null; });
     } else if (view === 'mg-frittata') {
       // 🍳 lancetta avanti e indietro: tocca nel verde
       root.innerHTML = `<div class="ptp ptp-fritt"><p class="ptp-t">🍳 Lancio <span class="nl">1</span>/${d.lanci}</p><div class="ptp-padella"><span>🍳</span></div>

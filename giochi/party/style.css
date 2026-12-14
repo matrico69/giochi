@@ -518,3 +518,77 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 
 .pt-sfida.ok, .pt-sfida.ko { display: flex; align-items: center; gap: 12px; }
 .pt-sfida .e { font-size: 38px; line-height: 1.3; padding: 0 .1em; flex: none; }
+
+/* ===================== 🎮 telefono = controller (14/12) ===================== */
+.pt-jhud { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 1480px; }
+.pt-jc { display: flex; align-items: center; gap: 6px; padding: 3px 12px 3px 4px; border-radius: 999px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 3px var(--c); font-size: 18px; }
+.pt-jc b { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-jc i { font-style: normal; font-weight: 900; color: #FFE27A; min-width: 54px; }
+.pt-jar { position: relative; border-radius: 28px; overflow: hidden; flex: none; box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 4px rgba(255,255,255,.12); }
+/* 🏎️ pista */
+.pt-auto { background: radial-gradient(circle at 30% 30%, #6CCB6A, #3E9A48); }
+.pt-auto svg { position: absolute; inset: 0; }
+.pt-auto path { fill: none; stroke-linejoin: round; }
+.pt-auto .bordo { stroke: #F6F1E4; stroke-dasharray: 26 26; }
+.pt-auto .asfalto { stroke: #4B4F5C; }
+.pt-auto .riga { stroke: rgba(255,255,255,.55); stroke-width: 4; stroke-dasharray: 18 18; }
+.pt-auto .via { stroke: #fff; stroke-width: 14; stroke-dasharray: 10 10; }
+.pt-car { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; will-change: transform; }
+.pt-car .corpo { position: absolute; left: 0; top: 0; width: 56px; height: 30px; border-radius: 12px 16px 16px 12px; background: var(--c); box-shadow: 0 4px 0 rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.5); }
+.pt-car .corpo::after { content: ''; position: absolute; right: 9px; top: 5px; width: 12px; height: 20px; border-radius: 4px; background: rgba(30,40,60,.75); }
+.pt-car .corpo::before { content: ''; position: absolute; left: -4px; top: -4px; right: -4px; bottom: -4px; border-radius: 14px; border-left: 8px solid #222; border-right: 8px solid #222; opacity: .8; }
+.pt-car > .avatar { position: absolute; left: -17px; top: -62px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4)); }
+.pt-car.erba .corpo { animation: pt-trema .15s infinite; }
+@keyframes pt-trema { 50% { margin-top: 2px; } }
+/* 🦆 tiro */
+.pt-tiro { background: linear-gradient(#7FD3FF, #BDEBFF 70%, #4FA3D8 70.5%, #2F79B5); }
+.pt-tiro .onde { position: absolute; left: -40px; right: -40px; height: 40px; background: radial-gradient(circle at 20px 0, transparent 18px, #3A8CCB 19px) 0 0 / 40px 40px repeat-x; animation: pt-onde 3s linear infinite; }
+.pt-tiro .o1 { top: 68%; opacity: .7; } .pt-tiro .o2 { top: 84%; animation-duration: 2s; }
+@keyframes pt-onde { to { translate: 40px 0; } }
+.pt-bers { position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -36px 0 0 -36px; font-size: 62px; line-height: 72px; text-align: center; z-index: 1; will-change: transform; filter: drop-shadow(0 4px 2px rgba(0,0,0,.25)); }
+.pt-bers.destra { scale: -1 1; }
+.pt-bers.oro { font-size: 52px; }
+.pt-bers.preso { transition: opacity .35s, rotate .35s; opacity: 0; rotate: 160deg; }
+.pt-mira { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; will-change: transform; }
+.pt-mira > i { position: absolute; width: 70px; height: 70px; left: -35px; top: -35px; border-radius: 50%; border: 5px solid var(--c); box-shadow: 0 0 0 2px rgba(255,255,255,.8), inset 0 0 0 2px rgba(255,255,255,.8); }
+.pt-mira > i::before, .pt-mira > i::after { content: ''; position: absolute; background: var(--c); left: 50%; top: 50%; translate: -50% -50%; }
+.pt-mira > i::before { width: 4px; height: 26px; } .pt-mira > i::after { width: 26px; height: 4px; }
+.pt-mira > .avatar { position: absolute; left: 22px; top: 18px; box-shadow: 0 0 0 3px var(--c); border-radius: 50%; }
+.pt-mira.spara > i { animation: pt-spara .25s; }
+@keyframes pt-spara { 40% { scale: .75; background: rgba(255,255,255,.6); } }
+.pt-colpo { position: absolute; z-index: 4; translate: -50% -50%; font-size: 38px; font-weight: 900; pointer-events: none; animation: pt-sale .9s ease-out forwards; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
+.pt-colpo.piu { color: #FFE27A; } .pt-colpo.meno { color: #FF6B6B; } .pt-colpo.manca { color: rgba(255,255,255,.7); font-size: 30px; }
+@keyframes pt-sale { to { margin-top: -50px; opacity: 0; } }
+/* 🌀 labirinto */
+.pt-lab { background: #FFF4DE; }
+.pt-lab svg { position: absolute; inset: 0; }
+.pt-lab rect { fill: #8C6CF0; stroke: #6A4BD0; stroke-width: 2; }
+.pt-lab-fine { position: absolute; translate: -50% -50%; font-size: 34px; animation: pt-batte 1s infinite; }
+@keyframes pt-batte { 50% { scale: 1.2; } }
+.pt-pall { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; z-index: 2; will-change: transform; }
+.pt-pall > .avatar { box-shadow: 0 0 0 3px var(--c), 0 3px 6px rgba(0,0,0,.35); border-radius: 50%; }
+.pt-pall.arrivata > .avatar { box-shadow: 0 0 0 4px #FFD25C, 0 0 18px #FFD25C; }
+/* 💥 autoscontri */
+.pt-sco { background: radial-gradient(circle at 50% 50%, #3B2F6B, #1A1433); }
+.pt-ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 550px; height: 550px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #FFD25C 0 10deg, #FF7A6B 10deg 20deg); padding: 10px; box-shadow: 0 0 40px rgba(255,210,92,.4); }
+.pt-ring::after { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: radial-gradient(circle, #6E8BFF, #3D56C9); box-shadow: inset 0 0 30px rgba(0,0,0,.4); }
+.pt-disco { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; z-index: 2; will-change: transform; }
+.pt-disco > .avatar { border-radius: 50%; box-shadow: 0 0 0 6px var(--c), 0 6px 10px rgba(0,0,0,.45); margin: 3px; }
+.pt-disco.turbo > .avatar { animation: pt-turbo .5s; }
+@keyframes pt-turbo { 30% { box-shadow: 0 0 0 10px #fff, 0 0 30px #FFD25C; } }
+.pt-disco.cade { transition: transform .7s ease-in, opacity .7s; opacity: 0; }
+
+/* telefono: joystick */
+.ptp-joy { justify-content: flex-start; padding-top: 8px; gap: 12px; }
+.ptp-jpad { position: relative; width: min(70vw, 270px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, #EFE8DA 31%); box-shadow: inset 0 0 0 6px var(--c), 0 8px 0 rgba(0,0,0,.08); touch-action: none; display: grid; place-items: center; }
+.ptp-joy.solox .ptp-jpad { aspect-ratio: 2.2; border-radius: 999px; width: min(86vw, 330px); }
+.ptp-jpad.tocco { box-shadow: inset 0 0 0 8px var(--c), 0 0 0 6px rgba(0,0,0,.06); }
+.ptp-knob { width: 36%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--c) 60%); box-shadow: 0 6px 12px rgba(0,0,0,.25); pointer-events: none; }
+.ptp-joy.solox .ptp-knob { width: auto; height: 70%; }
+.ptp-jsub { font-size: 14px; opacity: .75; margin: 0; }
+.ptp-jcentra { border: 0; background: #fff; border-radius: 999px; padding: 4px 10px; font: inherit; font-weight: 800; box-shadow: 0 2px 0 rgba(0,0,0,.1); }
+.ptp-joyb { width: min(52vw, 200px); aspect-ratio: 1; border-radius: 50%; border: 0; background: radial-gradient(circle at 35% 30%, #fff, var(--c) 55%); color: #2A2140; font: inherit; font-size: 24px; font-weight: 900; box-shadow: 0 10px 0 rgba(0,0,0,.22); touch-action: none; }
+.ptp-joyb.hit { animation: ptp-hit .18s; }
+@keyframes ptp-hit { 50% { translate: 0 6px; box-shadow: 0 3px 0 rgba(0,0,0,.22); } }
+.pt-disco.bilico > .avatar { animation: pt-bilico .12s infinite; box-shadow: 0 0 0 6px #FF4D4D, 0 0 20px #FF4D4D; }
+@keyframes pt-bilico { 50% { rotate: 12deg; } }

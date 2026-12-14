@@ -49,6 +49,13 @@ export function robot(frame, { velocita = 1 } = {}) {
     if (patata) { if (prob(.07)) premi(win, patata); return; }
     const rif = q(view, '.ptp-rif');
     if (rif) { if (rif.classList.contains('verde') && !st.viste.has(rif)) { st.viste.add(rif); setTimeout(() => { try { evento(win, rif, 'pointerdown'); } catch (e) {} }, 220 + Math.random() * 380); } return; }
+    // 🎮 joystick del Party: il robot "muove il dito" girando a caso e preme il tasto ogni tanto
+    if (q(view, '.ptp-joy')) {
+      const T = win.__pt;
+      if (T?.joyDito) { st.ang = (st.ang ?? Math.random() * 6) + (Math.random() - .5) * .9; T.joyDito(Math.cos(st.ang) * .55, Math.sin(st.ang) * .55); }
+      const b = q(view, '.ptp-joyb'); if (b && prob(.2)) evento(win, b, 'pointerdown');
+      return;
+    }
     const arena = q(view, '.ptp-arena');
     if (arena) {
       const b = q(arena, '.buca')?.getBoundingClientRect(); if (!b) return;
