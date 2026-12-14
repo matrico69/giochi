@@ -301,9 +301,7 @@ function infoTel(pid) {
 function pronostico(pid, id) {
   const g = S.current, pr = g?.pron;
   if (!pr || pr.esito || Date.now() >= pr.fine || g.meta.senzaPunti || !S.players.has(id) || !S.players.has(pid)) return;
-  pr.scelte.set(pid, id);
-  const ult = S.phoneScreens.get(pid);
-  if (ult?.view === 'wait') sendScreen(pid, { ...ult, info: undefined });
+  pr.scelte.set(pid, id);   // il telefono segna da solo la scelta: niente schermata rimandata
 }
 // a fine partita: chi ha indovinato il vincitore prende le monete (sommate a quelle della partita)
 function chiudiPronostici(monete) {
@@ -1285,7 +1283,7 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   if ($('#b-riv-pod')) $('#b-riv-pod').onclick = () => chiediRivincita();
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
   const myMed = p => [(S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  '), monete?.get(p.id) ? `+${monete.get(p.id)} 💰` : ''].filter(Boolean).join('  ');
-  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${pt.get(p)} ${unita} · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${pt.get(p)} ${unita}`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${pt.get(p)} ${unita}`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
+  for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita} · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
   await waitNext();
   closeOverlay();
 }
@@ -1428,6 +1426,8 @@ function makeCtx(meta, { rivincita = false } = {}) {
       S.rivincita = meta.id; S.vogliaRivincita = false;
       // le impostazioni scelte (se il gioco le ricorda) restano per la rivincita
       try { const f = S.current?.ricorda; if (f) { S.ricordi[meta.id] = f(); sessionStorage.setItem('caciara-ricordi', JSON.stringify(S.ricordi)); } } catch (e) { console.error('ricordi', e); }
+      // sull'iPad niente più frasi vecchie del gioco ('tocca a Marco') né controlli del gioco
+      if (S.current) { S.current.info = '🏆 Partita finita'; S.current.controls = []; S.current.question = null; gmSync(); }
       if (podio && !meta.senzaPunti) await podium({ monete });
       for (const p of playersList()) mandaPortafoglio(p);
       if (S.torneo && alive()) await torneoDopoPartita(meta);

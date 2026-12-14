@@ -196,7 +196,7 @@ export default {
         if (chiusa(s)) { if (s.lucchetto) m.push({ id: 'l:' + s.id, e: '🔒', t: `Lucchetto: ${s.nome}`, sub: 'codice a 4 cifre' }); }
         else if (rimasti(s.id)) m.push({ id: 's:' + s.id, e: s.emoji, t: `Perquisisci: ${s.nome}`, sub: `${rimasti(s.id)} ${rimasti(s.id) === 1 ? 'indizio' : 'indizi'}` });
       }
-      (C.domande || []).forEach((d, k) => { if (!risolte.has(k)) m.push({ id: 'q:' + k, e: '❓', t: d.apre ? `Domanda: aprire ${C.stanze.find(s => s.id === d.apre)?.nome}` : 'Domanda bonus', sub: d.apre ? 'risposta giusta = stanza aperta' : 'premio: un indizio' }); });
+      (C.domande || []).forEach((d, k) => { if (!risolte.has(k)) m.push({ id: 'q:' + k, e: '❓', t: d.apre ? `Domanda: ${C.stanze.find(s => s.id === d.apre)?.nome}` : 'Domanda bonus', sub: d.apre ? 'giusta = si apre la stanza' : 'premio: un indizio' }); });
       for (const so of C.sospettati) { const n = parlato.get(so.id) || 0, tot = (C.interrogatori?.[so.id] || []).length; if (n < tot) m.push({ id: 'i:' + so.id, e: '🗣️', t: `Interroga ${so.nome}`, sub: `${tot - n} ${tot - n === 1 ? 'domanda rimasta' : 'domande rimaste'}` }); }
       m.push({ id: 'accusa', e: '⚖️', t: 'Accusiamo!', sub: 'si passa all\'accusa' });
       return m;

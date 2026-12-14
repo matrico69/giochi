@@ -226,7 +226,7 @@ export default {
       ctx.stage.innerHTML = `<div class="ich ich-gioco">
         <div class="ich-testa"><h2>📱 Telefono sulla fronte! Fate domande sì/no</h2><span class="ich-tempo">⏱️ 0:00</span></div>
         ${chi ? `<div class="ich-turno">${renderBust(chi.avatar, { size: 70, emote: 'saluta' })}<div><small>fa una domanda</small><b>${esc(chi.name)}</b></div></div>` : ''}
-        <div class="ich-carte">${giocanti.map(p => {
+        <div class="ich-carte ${giocanti.length <= 4 ? 'grandi' : giocanti.length <= 6 ? 'medie' : ''}">${giocanti.map(p => {
           const ok = fatto.has(p.id), img = ass.get(p.id);
           return `<div class="ich-c ${ok ? 'ok' : ''} ${chi?.id === p.id ? 'ora' : ''}">
             <div class="ich-cimg">${ok ? immagine(img, esc, true) : '<span class="q">?</span>'}</div>

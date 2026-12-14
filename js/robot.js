@@ -85,6 +85,28 @@ export function robot(frame, { velocita = 1 } = {}) {
       if (!q(view, '.ptp-corr button.sel') && prob(.1)) { caso(corr).click(); for (let i = 0; i < Math.random() * 5; i++) q(view, '[data-d="1"]')?.click(); setTimeout(() => q(view, '.ptp-ok')?.click(), 300); pausa(1500, 3000); }
       return;
     }
+    // Party: duello, bivio, oggetti, minigiochi nuovi (dicembre 2026)
+    const rivali = qa(view, '.ptp-rivali button');
+    if (rivali.length) { if (prob(.1)) { caso(rivali).click(); pausa(1000, 2000); } return; }
+    const biv = qa(view, '.ptp-biv button');
+    if (biv.length) { if (prob(.1)) { caso(biv).click(); pausa(1000, 2000); } return; }
+    const ogg = qa(view, '.ptp-ogg > button');
+    if (ogg.length && prob(.03)) { caso(ogg).click(); pausa(600, 1200); return; }
+    const trucco = qa(view, '.ptp-trucco button');
+    if (trucco.length) { caso(trucco).click(); pausa(600, 1200); return; }
+    const scarta = qa(view, '.ptp-scarta button');
+    if (scarta.length && prob(.1)) { caso(scarta).click(); return; }
+    const nove = qa(view, '.ptp-nove button:not([disabled])');
+    if (nove.length) { if (prob(.1)) { caso(nove).click(); pausa(800, 1500); } return; }
+    const sedici = qa(view, '.ptp-sedici button');
+    if (sedici.length) {
+      if (prob(.3)) { const c = {}; sedici.forEach(b => c[b.textContent] = (c[b.textContent] || 0) + 1); const giusta = sedici.find(b => c[b.textContent] === 1); evento(win, prob(.85) && giusta ? giusta : caso(sedici), 'pointerdown'); pausa(400, 1100); }
+      return;
+    }
+    const gregge = qa(view, '.ptp-gopz button:not([disabled])');
+    if (gregge.length) { if (prob(.1)) { caso(gregge).click(); pausa(800, 1500); } return; }
+    const inc = q(view, '.ptp-incb:not([disabled])');
+    if (inc) { if (prob(.03)) evento(win, inc, 'pointerdown'); return; }
     const sab = qa(view, '.ptp-sb:not([disabled])');
     if (q(view, '.ptp-sab')) { if (sab.length && prob(.04)) evento(win, caso(sab), 'pointerdown'); return; }
 
@@ -103,9 +125,19 @@ export function robot(frame, { velocita = 1 } = {}) {
     const tieniEl = qa(view, '*').find(e => e.children.length < 6 && /tieni premuto/i.test(e.textContent || '') && e.offsetParent !== null);
     if (tieniEl && !st.viste.has(tieniEl)) { st.viste.add(tieniEl); const c = tieniEl.closest('[class]') || tieniEl; tieni(win, c, 1600 + Math.random() * 800); return; }
 
+    // ================= campi di testo (didascalie del Meme, Sarabanda senza GM…): scrive qualcosa =================
+    const campo = qa(view, 'textarea, input[type="text"], input:not([type])').find(e => visibile(e) && !e.value && !e.closest('header'));
+    if (campo && ora >= st.prossimo && prob(.5)) {
+      const FRASI = ['QUANDO IL WIFI SALTA', 'io il lunedì mattina', 'quando la nonna dice mangia ancora', 'POV: hai finito il caffè', 'il mio conto in banca', 'Quando arriva la pizza'];
+      const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(campo), 'value')?.set;
+      setter ? setter.call(campo, caso(FRASI)) : (campo.value = caso(FRASI));
+      campo.dispatchEvent(new win.Event('input', { bubbles: true }));
+      pausa(800, 2000); return;
+    }
+
     // ================= tutto il resto: un bottone a caso, con calma =================
     if (ora < st.prossimo) return;
-    const cand = qa(view, 'button, [role="button"], .card[data-k], [data-r], [data-id].cliccabile').filter(e => visibile(e) && !/cambia|esci|nuova votazione|votate il capo|foto|carica|annulla|schermo|scatta|permesso|attiva/i.test(e.textContent || '') && !e.closest('header'));
+    const cand = qa(view, 'button, [role="button"], .card[data-k], [data-r], [data-id].cliccabile').filter(e => visibile(e) && !/cambia|esci|⛶|🗗|nuova votazione|votate il capo|foto|carica|annulla|schermo|scatta|permesso|attiva/i.test(e.textContent || '') && !e.closest('header'));
     if (!cand.length) return;
     // il BIP del Tabù e il PRENOTA si premono di rado, sennò è il caos
     const pesati = cand.flatMap(e => /\bbip\b|prenota/i.test(e.textContent || '') ? (prob(.08) ? [e] : []) : [e, e, e]);

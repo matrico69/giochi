@@ -321,8 +321,7 @@ export default {
           ${unita.map(pedinaHTML).join('')}
         </div>
         <div class="pt-testa">${testa}</div>
-        <div class="pt-mano"></div>
-      </div>`;
+      </div><div class="pt-mano"></div>`;   // fuori dal tabellone (che taglia): sta nella riga della barra punti
       segnaBucce(); aggiornaMano();
       piazzaPedine(false);
     }

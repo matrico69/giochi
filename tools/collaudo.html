@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>🔬 Collaudo CACIARA</title>
+<style>
+  /* pagina usata da tools/collaudo.py (Claude): TV, iPad e telefoni robot affiancati, a misura vera */
+  body { margin: 0; background: #222; }
+  iframe { position: absolute; border: 0; background: #fff; }
+</style></head>
+<body>
+<script type="module">
+import { robot } from '../js/robot.js';
+const q = new URLSearchParams(location.search);
+const TEL = (q.get('tel') || '360x640,390x844,430x932,375x667').split(',').map(s => s.split('x').map(Number));
+const NOMI = ['Marco', 'Giulia', 'Bartolomeo', 'Gaia', 'Fabio', 'Anna'];
+const tv = Object.assign(document.createElement('iframe'), { id: 'tv', name: 'tv', src: '../index.html?local=1' });
+Object.assign(tv.style, { left: '0px', top: '0px', width: (q.get('tvw') || 1600) + 'px', height: (q.get('tvh') || 900) + 'px' });
+document.body.appendChild(tv);
+window.robots = [];
+// i telefoni entrano quando la TV ha il codice
+window.avvia = (codice, pin) => {
+  let x = 0;
+  TEL.forEach(([w, h], i) => {
+    const f = Object.assign(document.createElement('iframe'), { id: 'tel' + i, name: 'tel' + i, src: `../play.html?c=${codice}&local=1&lab=${i}&nome=${encodeURIComponent(NOMI[i])}` });
+    Object.assign(f.style, { left: x + 'px', top: '920px', width: w + 'px', height: h + 'px' });
+    x += w + 20;
+    document.body.appendChild(f);
+    f.addEventListener('load', () => { const r = robot(f, { velocita: 1.3 }); window.robots[i] = r; });
+  });
+  if (q.get('gm') !== '0') {
+    const g = Object.assign(document.createElement('iframe'), { id: 'gm', name: 'gm', src: `../gm.html?c=${codice}&pin=${pin}&local=1` });
+    Object.assign(g.style, { left: '1620px', top: '0px', width: '1180px', height: '820px' });
+    document.body.appendChild(g);
+  }
+};
+// scosse finte per tutti (dado, corsa, fune…)
+window.scuotiTutti = () => window.robots.forEach(r => r?.scuoti(900));
+</script>
+</body></html>

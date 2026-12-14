@@ -434,8 +434,14 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .pron b { font: 900 1.1em var(--font-title); }
 .pron small { color: var(--ink-soft); font-weight: 700; }
 .pron-g { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
-.pron-g button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: #F6F0FF; padding: 6px 8px; border-radius: 16px; min-width: 70px; font: 800 .8em var(--font); color: var(--ink); touch-action: manipulation; }
-.pron-g button span { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pron-g button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: #F6F0FF; padding: 6px 4px; border-radius: 16px; min-width: 0; flex: 0 1 calc(25% - 6px); font: 800 .8em var(--font); color: var(--ink); touch-action: manipulation; }
+.pron-g button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pron-g button.sel { background: #FFE38A; box-shadow: 0 0 0 3px #F5B800; }
 .pron.chiuso, .pron.esito { font-weight: 800; }
 .pron.esito.ok { background: #E6FAF0; box-shadow: 0 4px 0 #9BE3BF; color: #157A4A; }
+
+/* intestazione: il nome non deve mai diventare 'M..' (collaudo 14/12). Lo schermo intero sta nella lobby (#b-fs2), non più qui */
+.phead #b-fs { display: none; }
+.phead .me { min-width: 84px; }
+.phead { gap: 8px; }
+@media (max-width: 400px) { .phead { gap: 6px; padding-right: 8px; } .phead .fsbtn { width: 34px; height: 34px; font-size: 18px; } .phead .score { font-size: 1em; padding: .12em .55em; } }

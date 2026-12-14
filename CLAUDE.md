@@ -138,7 +138,13 @@ Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometr
 - Touch (`html.tv-touch`, pointer coarse o maxTouchPoints > 1): tocco sul titolo = entra; bottone fisso `#b-avanti` 'Avanti ▶' in basso a destra in gioco e quando la TV aspetta (fa `next()`, come lo spazio); `touch-action: manipulation`, niente selezione. Premi start → `keepAwake()` (schermo sempre acceso).
 
 ## Schermo intero
-`bottoneSchermoIntero(btn)` in ui.js (telefono header, GM header): Fullscreen API (anche webkit per iPad); su iPhone, dove non esiste, spiega "Aggiungi alla schermata Home" (meta apple-mobile-web-app-capable, icona.png, manifest.webmanifest).
+`bottoneSchermoIntero(btn)` in ui.js (telefono: bottone '⛶ Schermo intero' `#b-fs2` nella LOBBY, quello nell'header `#b-fs` è nascosto perché schiacciava il nome; GM header): Fullscreen API (anche webkit per iPad); su iPhone, dove non esiste, spiega "Aggiungi alla schermata Home" (meta apple-mobile-web-app-capable, icona.png, manifest.webmanifest).
+
+## 🤖 Collaudo automatico (dicembre 2026)
+- `python3 tools/collaudo.py [tutti|id1,id2] [secondi per gioco] [cartella]` (serve `python3 -m http.server 8765` nella root e Playwright). Apre `tools/collaudo.html` (TV 1600×900 + iPad GM + 4 telefoni 360/390/430/375 con `robot()` di js/robot.js, tutto `?local=1`), per ogni gioco: Invio sulla TV, `caciara.startGame(id)`, robot che giocano, GM che preme Avanti o controlli a caso, ogni 5 s una foto composta (TV + iPad + telefoni, doppioni saltati), alla fine `action('end')` e foto del podio. `report.json`: errori JS + problemi di grafica trovati da `CONTROLLA` (testo 'tagliato' senza …, 'fuori' dallo schermo, 'sovrapposti' visibili entrambi; ignora em-vola, pioggia, coriandoli, dock dell'iPad). Molti 'sovrapposti' sono falsi (veli, podio sopra il gioco, carte che si girano): guardare sempre le foto. Le foto sono scattate una dopo l'altra: TV e telefoni possono essere di momenti un po' diversi.
+- Senza internet nel workspace: Sarabanda, DJ Guerra e Pavimento non caricano musica/foto (normale).
+- I robot NON devono premere ⛶ (bottoneSchermoIntero cancella il testo del bottone: escluso anche per ⛶/🗗): un iframe a schermo intero rovinava tutte le foto. Scrivono nei campi di testo (didascalie del Meme).
+- Primo giro completo (14/12): 0 errori JS; sistemati intestazione del telefono ('M..'), ⛶ spostato nella lobby (`#b-fs2`), pronostico che sfarfallava, chip vecchie sul podio, 'Giro 2/2' rimasto sull'iPad a partita finita, '1 punti', oggetti del Party sopra la 🏆, dado che gira sopra 'TOCCA A TE', carte di Indovina Chi piccole, mosse di Caso Chiuso a capo.
 
 ## Test
 `python3 -m http.server` nella root, poi `index.html?local=1`, `play.html?c=CODICE&local=1`, `gm.html?c=CODICE&pin=PIN&local=1` in schede dello stesso browser.

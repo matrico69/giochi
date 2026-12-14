@@ -48,6 +48,12 @@ body.ich-on #timer { display: none !important; }
 .ich-cn b { display: block; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ich-cn small { display: block; font-size: 13px; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ich-carte.fine .ich-c { width: 210px; }
+/* pochi giocatori: carte grandi, se no la TV restava mezza vuota (collaudo 14/12) */
+.ich-gioco { height: 100%; box-sizing: border-box; }
+.ich-carte.grandi, .ich-carte.medie { flex: 1; align-content: center; gap: 24px; }
+.ich-carte.grandi .ich-c { width: 300px; } .ich-carte.grandi .ich-cimg { height: 330px; } .ich-carte.grandi .ich-cimg .q { font-size: 170px; }
+.ich-carte.medie .ich-c { width: 240px; } .ich-carte.medie .ich-cimg { height: 250px; } .ich-carte.medie .ich-cimg .q { font-size: 130px; }
+.ich-carte.grandi .ich-cn b { font-size: 24px; } .ich-carte.grandi .ich-cn small { font-size: 16px; }
 
 /* ============ telefono ============ */
 .icp { height: 100%; display: flex; flex-direction: column; animation: fade-in .3s both; }

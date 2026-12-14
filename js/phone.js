@@ -366,7 +366,9 @@ function infoAttesa(info) {
   else if (p?.aperto) pr = `<div class="pron"><b>🔮 Chi vince questa partita?</b><small>Indovina e prendi +${p.premio} 💰 · si chiude tra ${Math.max(1, Math.ceil(p.resta / 60000))} min</small>
       <div class="pron-g">${p.gioc.map(g => `<button data-pron="${esc(g.id)}" class="${g.id === p.scelta ? 'sel' : ''}">${renderBust(g.avatar, { size: 44, animato: false })}<span>${esc(g.name)}</span></button>`).join('')}</div></div>`;
   else if (p?.scelta) pr = `<div class="pron chiuso">🔮 Il tuo pronostico: <b>${esc(sc?.name || '?')}</b></div>`;
-  return `<div class="attesa-info"><div class="ai-chip"><span>🏅 ${info.pos}° di ${info.tot}</span><span>⭐ ${info.punti} punti</span><span class="borsa-n">${borsa?.monete ?? 0} 💰</span></div>${pr}</div>`;
+  // sul podio posto e monete li dice già la schermata (e qui sarebbero vecchi): solo l'esito del pronostico
+  if (p?.esito) return `<div class="attesa-info">${pr}</div>`;
+  return `<div class="attesa-info"><div class="ai-chip"><span>🏅 ${info.pos}° di ${info.tot}</span><span>⭐ ${info.punti} ${info.punti === 1 ? 'punto' : 'punti'}</span><span class="borsa-n">${borsa?.monete ?? 0} 💰</span></div>${pr}</div>`;
 }
 async function render(m) {
   const view = $('#view');
@@ -376,11 +378,12 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}</div>
+      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}<button class="btn panna" id="b-fs2">⛶ Schermo intero</button></div>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
     if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriNegozio('stats'); };
+    bottoneSchermoIntero($('#b-fs2'), { testo: 'Schermo intero' });
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
@@ -393,7 +396,9 @@ async function render(m) {
       ${d.text ? `<p>${esc(d.text)}</p>` : ''}
       ${infoAttesa(m.info)}
     </div>`;
-    view.querySelectorAll('[data-pron]').forEach(b => b.onclick = () => { vibrate(20); sfx.pop(); room?.send({ t: 'pronostico', id: b.dataset.pron }); });
+    view.querySelectorAll('[data-pron]').forEach(b => b.onclick = () => { vibrate(20); sfx.pop(); room?.send({ t: 'pronostico', id: b.dataset.pron });
+      // subito qui, senza ridisegnare la schermata (prima ogni tocco la rifaceva con la dissolvenza: sfarfallava)
+      view.querySelectorAll('[data-pron]').forEach(x => x.classList.toggle('sel', x === b)); });
   } else if (m.view === 'game') {
     try {
       let mod = gameModules.get(m.game);

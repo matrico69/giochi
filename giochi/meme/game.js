@@ -347,7 +347,7 @@ export default {
       if (fase === 'risposte') {
         const chi = giocatoriRisposta();
         ctx.setInfo(`Round ${round} · didascalie ${inviate.size}/${chi.length}`);
-        ctx.setQuestion({ titolo: `🖼️ Round ${round}${giudice ? ` · giudice ${giudice.name}` : ''}`, testo: 'Aspettiamo le didascalie', elenco: chi.map(p => ({ t: `${p.name}: ${inviate.has(p.id) ? '“' + inviate.get(p.id) + '”' : 'sta scegliendo…'}`, ok: inviate.has(p.id) })) });
+        ctx.setQuestion({ titolo: `🖼️ Round ${round}${giudice ? ` · giudice ${giudice.name}` : ''}`, testo: 'Aspettiamo le didascalie', elenco: chi.map(p => ({ t: `${p.name}: ${inviate.has(p.id) ? '“' + inviate.get(p.id) + '”' : (frasi === 'carte' ? 'sta scegliendo…' : 'sta scrivendo…')}`, ok: inviate.has(p.id) })) });
         ctx.setControls([
           { id: 'rivela', label: `Mostra le didascalie (${inviate.size})`, icon: '👀', style: 'lilla' },
           { id: 'cambia', label: 'Cambia immagine', icon: '🔄', style: 'panna' },
