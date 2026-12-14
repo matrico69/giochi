@@ -82,6 +82,7 @@ export default {
     function schermataSquadre() {
       fase = 'squadre'; desc = null;
       ctx.players().forEach(assicura);
+      ctx.squadre?.(Object.fromEntries(ctx.players().map(p => [p.id, { i: squadra.get(p.id), emoji: SQ[squadra.get(p.id)]?.emoji }])));
       ctx.setQuestion(null); ctx.markPlayers({});
       const ok = pronteSquadre();
       ctx.stage.innerHTML = `<div class="tb"><div class="tb-setup">

@@ -1045,7 +1045,9 @@ function addPoints(pid, n, { silent } = {}) {
 function renderScorebar(marks = {}) {
   const bar = $('#scorebar');
   if (!bar || S.screen !== 'game') return;
-  const list = playersList();
+  // giochi a squadre (ctx.squadre): pillole colorate per squadra e raggruppate (segnalazione 14/12: 'non si capisce chi è di che squadra')
+  const SQB = S.current?.squadre || null;
+  const list = SQB ? [...playersList()].sort((a, b) => (SQB[a.id]?.i ?? 9) - (SQB[b.id]?.i ?? 9)) : playersList();
   const existing = new Map($$('.sb', bar).map(e => [e.dataset.id, e]));
   bar.querySelectorAll('.sb').forEach(e => { if (!S.players.has(e.dataset.id)) e.remove(); });
   for (const p of list) {
@@ -1063,6 +1065,11 @@ function renderScorebar(marks = {}) {
     if ((e.querySelector('.pet')?.outerHTML || '') !== petHtml) { e.querySelector('.pet')?.remove(); if (petHtml) e.querySelector('.av').insertAdjacentHTML('afterend', petHtml); }
     countTo(e.querySelector('.s'), p.score);
     e.classList.toggle('off', !p.connected);
+    const sq = SQB?.[p.id];
+    e.classList.toggle('sq-0', sq?.i === 0); e.classList.toggle('sq-1', sq?.i === 1);
+    const tagHtml = sq ? `<i class="sq-tag">${sq.emoji || ''}</i>` : '';
+    if ((e.querySelector('.sq-tag')?.outerHTML || '') !== tagHtml) { e.querySelector('.sq-tag')?.remove(); if (tagHtml) e.insertAdjacentHTML('afterbegin', tagHtml); }
+    bar.appendChild(e);   // ordine (per squadra)
     if (marks[p.id] !== undefined) e.classList.toggle('done', !!marks[p.id]);
   }
 }
@@ -1414,6 +1421,8 @@ function makeCtx(meta, { rivincita = false } = {}) {
     // intermezzo animato a tutto schermo: 'via' | 'round' | 'classifica'
     intermezzo: (tipo, o) => alive() ? intermezzo(tipo, o) : Promise.resolve(),
     markPlayers: marks => renderScorebar(marks),
+    // squadre(map) — {pid: {i: 0|1, emoji}} oppure null: colora e raggruppa la barra punti
+    squadre: map => { if (S.current && alive()) { S.current.squadre = map || null; renderScorebar(); } },
     // dati
     loadJSON: async file => (await fetch(new URL(file, meta.base), { cache: 'no-store' })).json(),
     // fine

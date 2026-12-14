@@ -59,6 +59,7 @@ export default {
       fase = 'squadre';
       ctx.players().forEach(assicura);
       const ok = membri(0).length && membri(1).length;
+      ctx.squadre?.(Object.fromEntries(ctx.players().map(p => [p.id, { i: squadra.get(p.id), emoji: SQ[squadra.get(p.id)]?.emoji }])));
       ctx.setQuestion(null);
       ctx.stage.innerHTML = `<div class="ff"><div class="ff-setup">
         <h1 class="ff-title">👨‍👩‍👧‍👦 Family Feud</h1>
@@ -162,7 +163,9 @@ export default {
       fase = 'faccia'; fo = { pid: [a.id, b.id], primo: null, turno: null, ris: [null, null], vince: -1 };
       togliBanner(); aggiorna();
       const g = ctx.stage.querySelector('.ff-gioco');
-      g?.insertAdjacentHTML('beforeend', `<div class="ff-fo"><div class="fo-p t0">${renderBust(a.avatar, { size: 70 })}<b>${esc(a.name)}</b></div><div class="fo-vs">⚡<span>FACCIA A FACCIA</span></div><div class="fo-p t1">${renderBust(b.avatar, { size: 70 })}<b>${esc(b.name)}</b></div><p class="fo-msg">🔔 Chi preme per primo?</p></div>`);
+      g?.insertAdjacentHTML('beforeend', `<div class="ff-fo"><div class="fo-tit">⚡ Faccia a faccia</div>
+        <div class="fo-riga">${[a, b].map((x, k) => `<div class="fo-gio t${k}">${renderBust(x.avatar, { size: 66 })}<div><b>${esc(x.name)}</b><small>${SQ[k].emoji} ${esc(SQ[k].nome)}</small></div></div>`).join('<div class="fo-vs">VS</div>')}</div>
+        <p class="fo-msg">🔔 Chi preme per primo?</p></div>`);
       sfx.bip ? sfx.bip() : sfx.whoosh();
       ctx.setInfo(`⚡ Faccia a faccia: ${a.name} contro ${b.name}`);
       infoGM(`Faccia a faccia: ${a.name} (${SQ[0].nome}) contro ${b.name} (${SQ[1].nome}). Chi preme per primo risponde.`);
@@ -173,8 +176,8 @@ export default {
       ]);
       for (const p of ctx.players()) if (!p.local) {
         const k = fo.pid.indexOf(p.id);
-        if (k >= 0) ctx.sendTo(p.id, 'buzz', { emoji: SQ[k].emoji, sq: k, contro: (k ? a : b).name });
-        else ctx.phoneWait(p.id, { title: 'Faccia a faccia! ⚡', text: `${a.name} contro ${b.name}`, emoji: '🔔' });
+        if (k >= 0) ctx.sendTo(p.id, 'buzz', { emoji: SQ[k].emoji, sq: k, contro: (k ? a : b).name, domanda: q.domanda });
+        else ctx.phoneWait(p.id, { title: 'Faccia a faccia! ⚡', text: `${a.name} contro ${b.name} · «${q.domanda}»`, emoji: '🔔' });
       }
     }
     const foMsg = t => { const m = ctx.stage.querySelector('.ff-fo .fo-msg'); if (m) m.innerHTML = t; };
@@ -182,13 +185,13 @@ export default {
       if (fase !== 'faccia' || fo.primo !== null) return;
       fo.primo = fo.turno = t;
       sfx.buzzer ? sfx.buzzer() : sfx.pop();
-      ctx.stage.querySelector(`.ff-fo .fo-p.t${t}`)?.classList.add('primo');
+      ctx.stage.querySelector(`.ff-fo .fo-gio.t${t}`)?.classList.add('primo');
       turnoFaccia();
     }
     function turnoFaccia() {
       const p = ctx.player(fo.pid[fo.turno]);
       foMsg(`🎤 Risponde <b>${esc(p?.name || SQ[fo.turno].nome)}</b>`);
-      ctx.stage.querySelectorAll('.ff-fo .fo-p').forEach((x, k) => x.classList.toggle('on', k === fo.turno));
+      ctx.stage.querySelectorAll('.ff-fo .fo-gio').forEach((x, k) => x.classList.toggle('on', k === fo.turno));
       ctx.setInfo(`⚡ Risponde ${p?.name || SQ[fo.turno].nome}`);
       infoGM(`Faccia a faccia: risponde ${p?.name} (${SQ[fo.turno].nome}). La 1ª risposta vince subito, se no tocca all'altro.`);
       ctx.setControls([...bottoniRisposte(), { id: 'errore', label: 'Non è sul tabellone', icon: '❌', style: 'corallo' }]);
@@ -206,7 +209,7 @@ export default {
     function vinceFaccia(t) {
       fase = 'scelta'; fo.vince = t;
       const p = ctx.player(fo.pid[t]);
-      ctx.stage.querySelectorAll('.ff-fo .fo-p').forEach((x, k) => { x.classList.toggle('on', k === t); x.classList.toggle('vinto', k === t); });
+      ctx.stage.querySelectorAll('.ff-fo .fo-gio').forEach((x, k) => { x.classList.toggle('on', k === t); x.classList.toggle('vinto', k === t); });
       foMsg(`${SQ[t].emoji} <b>${esc(SQ[t].nome)}</b> vince il faccia a faccia! Gioca o passa?`);
       sfx.correct();
       ctx.setInfo(`${SQ[t].nome}: gioca o passa?`);
@@ -216,7 +219,7 @@ export default {
         { id: 'gioca:' + (1 - t), label: `Passa a ${SQ[1 - t].nome}`, icon: '🔁', style: 'panna' },
       ]);
       for (const x of ctx.players()) if (!x.local) {
-        if (x.id === fo.pid[t]) ctx.sendTo(x.id, 'scelta', { emoji: SQ[t].emoji, altri: SQ[1 - t].nome });
+        if (x.id === fo.pid[t]) ctx.sendTo(x.id, 'scelta', { emoji: SQ[t].emoji, sq: t, altri: SQ[1 - t].nome, domanda: q.domanda });
         else ctx.phoneWait(x.id, { title: `${SQ[t].nome} vince il faccia a faccia`, text: 'Gioca o passa?', emoji: '⚡' });
       }
     }
@@ -418,15 +421,18 @@ export default {
   phone(view, data, api) {
     css();
     if (view === 'buzz') {
-      api.root.innerHTML = `<div class="ffp buzz sq${data.sq}"><h1>⚡ Faccia a faccia</h1><p>contro <b>${api.esc(data.contro)}</b></p>
-        <button class="ffp-buzz" id="ffp-b">🔔<span>PREMI!</span></button></div>`;
+      api.root.innerHTML = `<div class="ffp buzz sq${data.sq}"><div class="ffp-tit">⚡ Faccia a faccia · contro <b>${api.esc(data.contro)}</b></div>
+        ${data.domanda ? `<div class="ffp-q">${api.esc(data.domanda)}</div>` : ''}
+        <button class="ffp-buzz" id="ffp-b">🔔<span>PREMI!</span></button><p class="ffp-nota">Chi preme prima risponde a voce</p></div>`;
       const b = api.root.querySelector('#ffp-b');
       b.addEventListener('pointerdown', () => { if (b.disabled) return; b.disabled = true; api.vibrate(60); api.sfx?.pop?.(); api.send({ a: 'buzz' }); }, { once: true });
       return;
     }
     if (view === 'scelta') {
-      api.root.innerHTML = `<div class="ffp"><div class="big">${data.emoji}</div><h1>Avete vinto il faccia a faccia!</h1><p>Giocate voi o passate a ${api.esc(data.altri)}?</p>
-        <div class="ffp-gp"><button class="btn big menta" data-v="gioca">▶️ Gioca</button><button class="btn big panna" data-v="passa">🔁 Passa</button></div></div>`;
+      api.root.innerHTML = `<div class="ffp scelta sq${data.sq ?? 0}"><div class="ffp-tit">${data.emoji} Faccia a faccia vinto!</div>
+        ${data.domanda ? `<div class="ffp-q">${api.esc(data.domanda)}</div>` : ''}
+        <p class="ffp-nota">Giocate voi questo tabellone o lo passate a ${api.esc(data.altri)}?</p>
+        <div class="ffp-gp"><button class="ffp-sc gioca" data-v="gioca">▶️<b>Gioca</b></button><button class="ffp-sc passa" data-v="passa">🔁<b>Passa</b></button></div></div>`;
       api.root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { api.vibrate(30); api.send({ a: 'gp', v: b.dataset.v }); });
       return;
     }
