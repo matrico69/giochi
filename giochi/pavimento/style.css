@@ -1,9 +1,9 @@
 /* ============ IL PAVIMENTO — TV (.pv-) ============ */
 #stage > .pv { position: absolute; inset: 0; padding: 26px 44px 130px; display: flex; flex-direction: column; align-items: center; color: #fff; }
-.pv-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.pv-big { font-size: 110px; line-height: 1.2; animation: pv-gira 3s ease-in-out infinite; }
+.pv-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.pv-big { font-size: 64px; line-height: 1.2; animation: pv-gira 3s ease-in-out infinite; }
 @keyframes pv-gira { 50% { transform: rotate(-6deg) scale(1.08); } }
-.pv-logo { font-family: var(--font-title); font-size: 80px; margin: 0; line-height: 1.1; color: #8FD1FF; text-shadow: 0 6px 0 #1F5FAF; }
+.pv-logo { font-family: var(--font-title); font-size: 68px; margin: 0; line-height: 1.1; color: #8FD1FF; text-shadow: 0 6px 0 #1F5FAF; }
 .pv-sub { font-size: 24px; margin: 0; opacity: .9; max-width: 1100px; }
 .pv-row { display: flex; gap: 16px; }
 .pv-box { background: rgba(255,255,255,.08); border-radius: 24px; padding: 14px 20px; }
@@ -12,7 +12,12 @@
 .pv-seg { display: flex; gap: 8px; }
 .pv-seg button { border: 0; border-radius: 16px; padding: 12px 18px; font: 800 19px var(--font, Nunito); background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
 .pv-seg button.on { background: #4FA8FF; color: #fff; box-shadow: 0 4px 0 #1F5FAF; }
-.pv-cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 1250px; }
+.pv-cats-tit { font-family: var(--font-title); font-size: 22px; opacity: .8; }
+/* con 52 categorie la lista finiva sopra la barra punti (segnalazione 14/12): riquadro basso che scorre da solo */
+.pv-cats { width: 1250px; height: 200px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.pv-scorri { animation: pv-scorri 70s linear infinite; }
+.pv-scorri > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-bottom: 8px; }
+@keyframes pv-scorri { to { transform: translateY(-50%); } }
 .pv-cats span { font-size: 17px; font-weight: 800; padding: 6px 12px; border-radius: 99px; background: rgba(79,168,255,.18); }
 .pv-nota { font-size: 17px; opacity: .7; margin: 0; }
 

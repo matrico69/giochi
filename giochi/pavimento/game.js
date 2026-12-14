@@ -113,7 +113,8 @@ export default {
           <div class="pv-box"><h3>Tempo a testa</h3><div class="pv-seg">${[30, 45, 60].map(k => `<button class="${secondi === k ? 'on' : ''}" data-s="${k}">${k} s</button>`).join('')}</div></div>
           <div class="pv-box"><h3>Giocatori</h3><p class="pv-n">${chi.length} ${chi.length === 1 ? 'telefono' : 'telefoni'}</p></div>
         </div>
-        <div class="pv-cats">${DATI.categorie.map(c => `<span>${c.emoji} ${esc(c.nome)}</span>`).join('')}</div>
+        <div class="pv-cats-tit">🗂️ ${DATI.categorie.length} categorie</div>
+        <div class="pv-cats"><div class="pv-scorri">${(() => { const l = DATI.categorie.map(c => `<span>${c.emoji} ${esc(c.nome)}</span>`).join(''); return `<div>${l}</div><div aria-hidden="true">${l}</div>`; })()}</div></div>
         <p class="pv-nota">Giudica il game master (o il tasto G sulla TV). Senza game master giudicano i telefoni di chi guarda.</p>
         <button class="btn big giallo" data-a="via" ${chi.length < 2 ? 'disabled' : ''}>🟦 Si gioca</button>
       </div></div>`;

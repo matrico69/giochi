@@ -1326,6 +1326,9 @@ function setPaused(v) {
 async function startGame(id, { rivincita = false } = {}) {
   const meta = S.games.find(g => g.id === id && !g.presto);
   if (!meta) return;
+  // rivincita dal podio: la partita vecchia va chiusa davvero (segnalazione 14/12: Sarabanda lasciava il suo
+  // lettore YouTube col solito id e quello nuovo non partiva più → TV vuota)
+  if (S.current) stopGame();
   S.selected = id; S.ultimoGioco = id;
   chiudiVetrina(true);
   musica.suona(suonaInGioco(id) ? id : null);   // Sarabanda e DJ Guerra hanno già la loro musica
@@ -1351,8 +1354,9 @@ async function startGame(id, { rivincita = false } = {}) {
   // intro
   stage.innerHTML = `<div class="intro"><div class="card"><div class="ic">${meta.icona}</div><h1>${esc(meta.nome)}</h1><p>${esc(meta.descrizione || '')}</p></div></div>`;
   sfx.fanfare();
+  const questa = S.current;
   await sleep(2800);
-  if (S.current?.meta !== meta) return;
+  if (S.current !== questa) return;
   stage.innerHTML = '';
 
   const ctx = makeCtx(meta, { rivincita });
@@ -1375,7 +1379,8 @@ function stopGame() {
 }
 
 function makeCtx(meta, { rivincita = false } = {}) {
-  const alive = () => S.current?.meta === meta;
+  const mio = S.current;   // la partita di QUESTO ctx (con la rivincita il meta è lo stesso, la partita no)
+  const alive = () => !!mio && S.current === mio;
   return {
     meta,
     stage: $('#stage'),
