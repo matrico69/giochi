@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797244535793,
+ "aggiornato": 1797244589287,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 25,
+   "partite": 26,
    "vittorie": 11,
-   "podi": 24,
+   "podi": 25,
    "ultimi": 2,
    "punti": 260,
    "medaglie": {
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 505,
+   "monete": 530,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -2475,6 +2475,81 @@
      "sorpreso": 2
     }
    },
+   "fusioni": []
+  },
+  {
+   "id": "2026-12-14-88oo",
+   "inizio": 1797244589286,
+   "ultima": 1797244589286,
+   "partite": [
+    {
+     "id": "party",
+     "nome": "Caciara Party",
+     "icona": "🎲",
+     "quando": 1797244589286,
+     "classifica": [
+      {
+       "pid": "P5h19uktu",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "franci",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P5jf57p5t",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P0lejmm02",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "fuma",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P5h19uktu",
+       "emoji": "🗺️",
+       "nome": "Più avanti di tutti"
+      }
+     ],
+     "monete": {
+      "P5h19uktu": 30,
+      "P5jf57p5t": 25,
+      "P0lejmm02": 25,
+      "Pf3v4oed8": 25
+     }
+    }
+   ],
+   "emote": {},
+   "emotePreferite": {},
    "fusioni": []
   }
  ],
