@@ -513,6 +513,7 @@ function pannelloCapo() {
   const bt = (cmd, label, cls = 'panna', extra = '') => `<button class="btn ${cls}" data-cmd="${cmd}" ${extra}>${label}</button>`;
   let h = '';
   if (st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium') h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
+  if (st.rivincita) h += bt('rivincita', `🔁 Rivincita · ${st.rivincita.icona} ${esc(st.rivincita.nome)}`, 'big giallo');
   if (st.screen === 'lobby') {
     h += `<p class="capo-t">Scegli il gioco</p><div class="capo-giochi">${st.games.map(g => `<button class="capo-g ${g.id === st.selected ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore || '#B98BFF'}"><span>${g.icona}</span><small>${esc(g.nome)}</small></button>`).join('')}</div>`;
     h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');

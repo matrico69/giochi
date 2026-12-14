@@ -45,6 +45,9 @@ export default {
 
     let versione = 'normale';
     let votazione = true;                 // true: votano i telefoni · false: decide il GM
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ versione = versione, votazione = votazione } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ versione, votazione }));
     let fase = 'impostazioni';            // impostazioni | scelta | tempo | giudizio | esito
     let mazzo = [], im = 0, domanda = null;
     let chi = null, prossimo = null;

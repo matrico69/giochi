@@ -39,6 +39,9 @@ export default {
     const attendi = ms => new Promise(r => setTimeout(r, ms));
 
     let traditoreOn = true, durataVoto = 25;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ traditoreOn = traditoreOn, durataVoto = durataVoto } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ traditoreOn, durataVoto }));
     let fase = 'impostazioni', giocanti = [], traditore = null, giorno = 0;
     let ris = {}, mazzo = [], evento = null, voti = new Map(), tVoto = null, resto = 0, sab = null, inPausa = false;
     let sventato = false;

@@ -26,7 +26,9 @@ const S = {
   current: null,        // { meta, handlers, controls, info }
   paused: false,
   overlay: null,        // tipo di overlay aperto
-  nextWaiters: [],      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
+  nextWaiters: [],
+  rivincita: null, vogliaRivincita: false,   // 🔁 ultimo gioco finito
+  ricordi: (() => { try { return JSON.parse(sessionStorage.getItem('caciara-ricordi')) || {}; } catch (e) { return {}; } })(),      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
   emoteMute: false,
   torneo: null,         // modalità torneo: { totali: {pid: punti}, partite: [{ nome, icona, punti: {pid: n}, vince }] }     // il game master ha silenziato le emote
   capo: sessionStorage.getItem('caciara-capo') || null,   // capo lobby (votato dai telefoni) quando non c'è il game master
@@ -407,6 +409,33 @@ function titleScreen() {
   $('#s-title').onclick = e => { if (!e.target.closest('button')) go(); };   // su iPad basta toccare il titolo
 }
 
+// ------------------------------------------------------------
+//  🔁 Rivincita: stesso gioco, stessi giocatori, impostazioni ricordate
+// ------------------------------------------------------------
+function infoRivincita() {
+  const g = S.rivincita && S.games.find(x => x.id === S.rivincita);
+  if (!g) return null;
+  if (S.overlay === 'podium' && S.nextWaiters.length) return { id: g.id, nome: g.nome, icona: g.icona };
+  if (S.screen === 'lobby' && !S.overlay) return { id: g.id, nome: g.nome, icona: g.icona };
+  return null;
+}
+function chiediRivincita() {
+  const r = infoRivincita(); if (!r) return;
+  if (S.overlay === 'podium' && S.nextWaiters.length) { S.vogliaRivincita = true; sfx.whoosh(); next(); return; }
+  if (S.screen === 'lobby' && canStart(r.id)) { sfx.whoosh(); startGame(r.id, { rivincita: true }); }
+  else { sfx.wrong?.(); toast('Servono più giocatori per la rivincita'); }
+}
+function disegnaRivincita() {
+  $('#b-rivincita')?.remove();
+  const g = S.rivincita && S.games.find(x => x.id === S.rivincita);
+  if (!g || S.screen !== 'lobby') return;
+  const b = document.createElement('button');
+  b.id = 'b-rivincita'; b.className = 'btn giallo rivincita-pill';
+  b.innerHTML = `🔁 Rivincita · ${g.icona} ${esc(g.nome)} <small>R</small>`;
+  b.onclick = chiediRivincita;
+  const testa = $('.games-panel .panel-head'); testa?.insertBefore(b, $('#gnav'));
+}
+
 async function lobby() {
   stopGame();
   $('#app').classList.remove('senza-punti');
@@ -415,6 +444,7 @@ async function lobby() {
   show('lobby');
   for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' });
   renderPlayers();
+  disegnaRivincita(); gmSync();
 }
 
 // ------------------------------------------------------------
@@ -555,8 +585,8 @@ function removePlayer(pid) {
   sfx.leave(); renderPlayers(); renderScorebar(); save(); gmSync();
 }
 
-function canStart() {
-  const g = S.games.find(x => x.id === S.selected);
+function canStart(id = S.selected) {
+  const g = S.games.find(x => x.id === id);
   if (!g) return false;
   const n = playersList().filter(p => g.collegamento ? !p.local : true).length;
   return n >= (g.minGiocatori || 1);
@@ -810,6 +840,7 @@ function capoSync(now) {
       games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore })),
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
+      rivincita: infoRivincita(),
       emoteMute: !!S.emoteMute,
       musicaVol: musica.vol,
     } : null;
@@ -823,7 +854,7 @@ function comandoCapo(pid, m) {
   const ok = {
     next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
     slot: S.screen === 'lobby' && !S.overlay, 'foto-ricordo': S.screen === 'lobby' && !S.overlay, albo: S.screen === 'lobby', wrapped: S.screen === 'lobby' && !S.overlay,
-    lobby: S.screen === 'game', select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
+    lobby: S.screen === 'game', rivincita: !!S.rivincita, select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
   if (!ok[m.cmd]) return;
@@ -1204,7 +1235,10 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
-  openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">${esc(titolo || `Vince ${a?.name || '…'}!`)}</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}</div>`);
+  const riv = !righe && S.rivincita ? S.games.find(g => g.id === S.rivincita) : null;
+  openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">${esc(titolo || `Vince ${a?.name || '…'}!`)}</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}
+    ${riv ? `<div class="pod-azioni"><button class="btn giallo" id="b-riv-pod">🔁 Rivincita <small>(R)</small></button><span>Avanti = torna alla lobby</span></div>` : ''}</div>`);
+  if ($('#b-riv-pod')) $('#b-riv-pod').onclick = () => chiediRivincita();
   setTimeout(() => { sfx.fanfare(); confetti({ count: 220 }); }, 1900);
   const myMed = p => [(S.medaglie?.get(p.id) || []).map(m => m.emoji + ' ' + m.nome).join('  '), monete?.get(p.id) ? `+${monete.get(p.id)} 💰` : ''].filter(Boolean).join('  ');
   for (const p of list) sendScreen(p.id, { t: 'screen', view: 'wait', data: myMed(p) ? { ...(p === a ? { title: 'HAI VINTO! 🏆', mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, emoji: '🏅' }), text: `${pt.get(p)} ${unita} · ${myMed(p)}` } : p === a ? { title: 'HAI VINTO! 🏆', text: `${pt.get(p)} ${unita}`, mood: 'felice', emoji: '🥇' } : { title: `${list.indexOf(p) + 1}° posto`, text: `${pt.get(p)} ${unita}`, emoji: ['🥈', '🥉'][list.indexOf(p) - 1] || '👏' } });
@@ -1247,7 +1281,7 @@ function setPaused(v) {
 // ------------------------------------------------------------
 //  Avvio e fine di un gioco
 // ------------------------------------------------------------
-async function startGame(id) {
+async function startGame(id, { rivincita = false } = {}) {
   const meta = S.games.find(g => g.id === id && !g.presto);
   if (!meta) return;
   S.selected = id; S.ultimoGioco = id;
@@ -1277,7 +1311,7 @@ async function startGame(id) {
   if (S.current?.meta !== meta) return;
   stage.innerHTML = '';
 
-  const ctx = makeCtx(meta);
+  const ctx = makeCtx(meta, { rivincita });
   try {
     S.current.handlers = (await meta.host(ctx)) || {};
   } catch (e) {
@@ -1296,7 +1330,7 @@ function stopGame() {
   closeOverlay();
 }
 
-function makeCtx(meta) {
+function makeCtx(meta, { rivincita = false } = {}) {
   const alive = () => S.current?.meta === meta;
   return {
     meta,
@@ -1344,12 +1378,20 @@ function makeCtx(meta) {
         if (cl.length) monete = registraPartita(meta, cl, S.medaglie || new Map());
         for (const [pid, lista] of monete?.imprese || []) avvisaImpresa(S.players.get(pid), lista);
       } catch (e) { console.error('albo', e); }
+      S.rivincita = meta.id; S.vogliaRivincita = false;
+      // le impostazioni scelte (se il gioco le ricorda) restano per la rivincita
+      try { const f = S.current?.ricorda; if (f) { S.ricordi[meta.id] = f(); sessionStorage.setItem('caciara-ricordi', JSON.stringify(S.ricordi)); } } catch (e) { console.error('ricordi', e); }
       if (podio && !meta.senzaPunti) await podium({ monete });
       for (const p of playersList()) mandaPortafoglio(p);
       if (S.torneo && alive()) await torneoDopoPartita(meta);
-      lobby();
+      if (S.vogliaRivincita) { S.vogliaRivincita = false; startGame(meta.id, { rivincita: true }); }
+      else lobby();
     },
     get alive() { return alive(); },
+    // 🔁 impostazioni ricordate: il gioco legge ctx.ricordo (null la prima volta) e registra ctx.ricorda(() => ({…}))
+    ricordo: S.ricordi[meta.id] || null,
+    ricorda: f => { if (S.current) S.current.ricorda = f; },
+    rivincita,
     get paused() { return S.paused; },
     // c'è un game master collegato? (senza: decide il capo lobby o il gioco da solo)
     get gm() { return gmCollegato(); },
@@ -1405,6 +1447,7 @@ function handleGM(m) {
     case 'foto-ricordo': if (S.screen === 'lobby' && !S.overlay) fotoRicordo(); break;
     case 'tema': if (m.tema) setTema(m.tema, true); else nextTema(); break;
     case 'start': if (S.screen !== 'game') startGame(m.id || S.selected); break;
+    case 'rivincita': chiediRivincita(); break;
     case 'kick': removePlayer(m.pid); break;
     case 'title': if (S.screen === 'title') { audio.unlock(); lobby(); } break;
     case 'aggiorna': aggiornaTutti(); return;
@@ -1433,6 +1476,7 @@ function gmSync(now) {
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
       emoteMute: S.emoteMute,
       musicaVol: musica.vol,
+      rivincita: infoRivincita(),
       torneo: S.torneo ? { partite: S.torneo.partite.map(g => g.icona + ' ' + g.nome), classifica: classificaTorneo().map(r => ({ id: r.p.id, name: r.p.name, punti: r.punti })) } : null,
     };
     for (const [peerId, w] of S.peers) if (w.kind === 'gm') net.send(peerId, { t: 'gm-state', state });
@@ -1452,6 +1496,7 @@ addEventListener('keydown', e => {
   if (k === 'f') toggleFullscreen();
   else if (k === 'm') { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; musica.aggiorna(); }
   else if (k === 't' && !S.overlay) nextTema();
+  else if (k === 'r' && infoRivincita()) chiediRivincita();
   else if (S.screen === 'lobby' && !S.overlay && ['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(k)) {
     e.preventDefault();
     moveSelection(k === 'arrowleft' ? -1 : k === 'arrowright' ? 1 : 0, k === 'arrowup' ? -1 : k === 'arrowdown' ? 1 : 0);

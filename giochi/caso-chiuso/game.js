@@ -50,6 +50,9 @@ export default {
     // impostazioni
     const arch0 = archivio();
     let casoId = (CASI.find(c => !arch0[c.id]) || CASI[0]).id, minuti = 25;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ minuti = minuti } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ minuti }));
     // partita
     let fase = 'impostazioni', C = null;
     let giocanti = [], turno = 0, resto = 0, inPausa = false, tInt = null;

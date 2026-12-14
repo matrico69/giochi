@@ -38,6 +38,9 @@ export default {
     const attendi = ms => new Promise(r => setTimeout(r, ms));
 
     let nRound = 8, secondi = 25, soloMiei = false;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ nRound = nRound, secondi = secondi, soloMiei = soloMiei } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ nRound, secondi, soloMiei }));
     let fase = 'impostazioni', round = 0, mazzo = [], prod = null, stime = new Map(), resto = 0, tInt = null, inPausa = false, vivo = true;
     const esatti = new Map();
     const pulisci = () => clearInterval(tInt);

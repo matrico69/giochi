@@ -113,9 +113,10 @@ function drawGame() {
   if (st.screen === 'game' && st.game) {
     const g = st.game;
     const ctl = (g.controls || []).filter(x => x.id !== 'next');
-    c.innerHTML = `<h3>${g.icona} ${esc(g.nome)}</h3>
+    c.innerHTML = `${st.rivincita ? `<button class="btn big giallo" id="b-riv" style="width:100%;margin-bottom:10px">🔁 Rivincita · ${st.rivincita.icona} ${esc(st.rivincita.nome)}</button>` : ''}<h3>${g.icona} ${esc(g.nome)}</h3>
       ${g.info ? `<p class="info">${esc(g.info)}</p>` : ''}
       <div class="ctl-grid">${ctl.map(x => `<button class="btn ${x.style || 'panna'} ${x.img ? 'con-img' : ''}" data-a="${esc(x.id)}">${x.img ? `<img class="ctl-img" src="${esc(x.img)}" alt="">` : (x.icon || '')} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
+    if ($('#b-riv')) $('#b-riv').onclick = () => cmd('rivincita');
     c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
       const x = ctl.find(k => k.id === b.dataset.a);
@@ -144,6 +145,7 @@ function drawGame() {
       ${st.vetrina ? '<button class="btn panna" id="b-griglia" style="width:100%;margin-top:12px">▦ Tutti i giochi sulla TV</button>' : ''}
       <div class="tr-row" style="margin-top:12px"><button class="btn giallo" id="b-slot">🎰 Gioco a caso</button><button class="btn panna" id="b-fotor">📸 Foto</button><button class="btn panna" id="b-wrapped">🎁 Wrapped</button></div>
       <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>
+      ${st.rivincita ? `<button class="btn big giallo" id="b-riv" style="width:100%;margin-top:10px">🔁 Rivincita · ${st.rivincita.icona} ${esc(st.rivincita.nome)}</button>` : ''}
       <div class="torneo-box ${st.torneo ? 'on' : ''}">${st.torneo ? `
         <div class="tr-h"><b>🏆 Torneo in corso</b><span>${st.torneo.partite.length} ${st.torneo.partite.length === 1 ? 'partita' : 'partite'}</span></div>
         ${st.torneo.partite.length ? `<p class="tr-p">${st.torneo.partite.map(esc).join(' · ')}</p>` : '<p class="tr-p">Le partite che giocate ora si sommano</p>'}
@@ -156,6 +158,7 @@ function drawGame() {
     });
     c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => cmd('select', { id: b.dataset.g }));
     $('#b-gstart').onclick = () => cmd('start', { id: st.selected });
+    if ($('#b-riv')) $('#b-riv').onclick = () => cmd('rivincita');
     if ($('#b-griglia')) $('#b-griglia').onclick = () => cmd('griglia');
     $('#b-slot').onclick = () => cmd('slot');
     $('#b-fotor').onclick = () => cmd('foto-ricordo');

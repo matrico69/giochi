@@ -73,6 +73,9 @@ export default {
     let fonti = { scene: true, github: true, caricate: true };
     let obiettivo = 5;                // punti per vincere (0 = senza fine)
     let frasi = 'scrivi';             // scrivi (le scrivete voi, di base) | carte (quelle pronte) | misto
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ modo = modo, fonti = fonti, obiettivo = obiettivo, frasi = frasi } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ modo, fonti, obiettivo, frasi }));
 
     // partita
     let fase = 'impostazioni';

@@ -319,6 +319,9 @@ export default {
     const conTel = p => p && !p.local && p.connected !== false;
 
     let nRound = 3, minuti = 5, livello = 2, tvVisibile = false;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ nRound = nRound, minuti = minuti, livello = livello, tvVisibile = tvVisibile } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ nRound, minuti, livello, tvVisibile }));
     const LIVELLI = { 1: ['Facile', 3], 2: ['Media', 4], 3: ['Difficile', 5], 4: ['Pazza', 6] };
     let fase = 'impostazioni', round = 0, giocanti = [], artIdx = -1, art = null;
     let B = null, moduli = [], resto = 0, inPausa = false, tInt = null, tieniDa = null, pagine = new Map();

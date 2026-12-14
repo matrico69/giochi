@@ -74,6 +74,9 @@ export default {
     const conTel = p => p && !p.local && p.connected !== false;
 
     let durata = 'media';
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ durata = durata } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ durata }));
     let fase = 'impostazioni', giocanti = [], rotta = [], settore = 0;
     let controlli = new Map();          // id → { id, tipo, nome, art, v, pid, ordine (posizione sul pannello) }
     let ordini = new Map();             // pid → { id, cid, voluto, testo, visto, scade, dur }

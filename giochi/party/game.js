@@ -106,6 +106,10 @@ export default {
     let modo = 'tabellone';   // 'tabellone' | 'minigiochi' (solo minigiochi, punti in classifica)
     let nRound = 8;           // quanti minigiochi in modalità 'minigiochi' (0 = senza fine)
     let attivi = new Set(Object.keys(MINIGIOCHI));
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ lunghezza = lunghezza, mappa = mappa, nSquadre = nSquadre, controPrimo = controPrimo, modo = modo, nRound = nRound } = ctx.ricordo || {});
+    if (Array.isArray(ctx.ricordo?.attivi)) attivi = new Set(ctx.ricordo.attivi);
+    ctx.ricorda(() => ({ lunghezza, mappa, nSquadre, controPrimo, modo, nRound, attivi: [...attivi] }));
     let fase = 'impostazioni';
     let caselle = [], pos = new Map(), giocanti = [], giro = 0, bonus = new Map();
     let mgCoda = [], mgAttuale = null, mgDati = null;
@@ -1570,6 +1574,8 @@ export default {
     }
 
     schermataImpostazioni();
+    // 🔁 rivincita: si riparte da soli con le stesse impostazioni (si vedono 3 s)
+    if (ctx.rivincita && ctx.ricordo) setTimeout(() => { if (fase === 'impostazioni' && ctx.alive) azione('via'); }, 3000);
 
     return {
       onAction: azione,

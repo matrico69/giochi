@@ -87,6 +87,9 @@ export default {
     const attendi = ms => new Promise(r => setTimeout(r, ms));
 
     let secondi = 45, fase = 'impostazioni', vivo = true, inPausa = false;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ secondi = secondi } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ secondi }));
     let gioc = [], celle = [], catDi = new Map(), colDi = new Map(), cols = 1, righe = 1;
     let sfidante = null, duello = null, tLoop = null, vinteDi = new Map(), ultimoSfidante = null;
 

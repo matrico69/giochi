@@ -69,6 +69,9 @@ export default {
 
     // impostazioni
     let nRound = 5, secCerca = 90, secAscolto = 20;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ nRound = nRound, secCerca = secCerca, secAscolto = secAscolto } = ctx.ricordo || {});
+    ctx.ricorda(() => ({ nRound, secCerca, secAscolto }));
     // partita
     let fase = 'impostazioni', round = 0, cat = null;
     let giocanti = [], scelte = new Map(), brani = [], idx = 0, votiDi = new Map();

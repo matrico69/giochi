@@ -46,6 +46,10 @@ export default {
     // impostazioni
     let scelte = new Set(Object.keys(CAT));
     let nImp = 1, indizio = true, giri = 1, tempoDisc = cfg.tempoDiscussione || 90;
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ nImp = nImp, indizio = indizio, giri = giri, tempoDisc = tempoDisc } = ctx.ricordo || {});
+    if (Array.isArray(ctx.ricordo?.scelte)) scelte = new Set(ctx.ricordo.scelte);
+    ctx.ricorda(() => ({ nImp, indizio, giri, tempoDisc, scelte: [...scelte] }));
 
     // stato del round
     let fase = 'impostazioni';

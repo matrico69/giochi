@@ -114,6 +114,10 @@ export default {
     let scelte = new Set(CAT.slice(0, 1).map(c => c.id));
     let modo = 'inizio';                 // inizio | caso
     let gioco = 'tutti';                 // tutti (prenota dal telefono) | sfida (1 contro 1)
+    // 🔁 impostazioni ricordate per la rivincita
+    ({ modo = modo, gioco = gioco } = ctx.ricordo || {});
+    if (Array.isArray(ctx.ricordo?.scelte)) scelte = new Set(ctx.ricordo.scelte);
+    ctx.ricorda(() => ({ modo, gioco, scelte: [...scelte] }));
     let sfidanti = [];
     let fase = 'impostazioni';           // impostazioni | carico | pronto | ascolto | prenotato | rivela
     let player = null, ytPlayer = null;
