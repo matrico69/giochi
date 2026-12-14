@@ -1,28 +1,109 @@
 {
- "_istruzioni": "Ogni categoria è una playlist di YouTube con basi karaoke (senza voce). Per aggiungerne una: copia l'id dopo 'list=' nel link della playlist. durata = secondi massimi di ascolto per canzone, punti = punti per risposta giusta.",
- "durata": 30,
- "punti": 1,
- "categorie": [
-  { "id": "hit", "nome": "Hit italiane", "emoji": "🇮🇹", "playlist": "PL2Qx2RHoSvx_-qeWBZTiocCkFm8wocFYe" },
-  { "id": "60", "nome": "Anni '60", "emoji": "🕺", "playlist": "PL2Qx2RHoSvx_nEG0oheGNv_KvkQ_NaSa7" },
-  { "id": "70", "nome": "Anni '70", "emoji": "🌼", "playlist": "PL2Qx2RHoSvx9Jj5FEhx8lpatNrPfKX-DD" },
-  { "id": "80", "nome": "Anni '80", "emoji": "📼", "playlist": "PL2Qx2RHoSvx87RqFIsHcSepb2fpSPLn8n" },
-  { "id": "90", "nome": "Anni '90", "emoji": "💿", "playlist": "PL2Qx2RHoSvx9C9fz2J2JlXcX4tndiplAX" },
-  { "id": "2000", "nome": "Anni 2000-2010", "emoji": "📱", "playlist": "PL2Qx2RHoSvx_zXl3jBoRHPgnY3Bj7UF1i" },
-  { "id": "2020", "nome": "Dal 2020 a oggi", "emoji": "🔥", "playlist": "PL2Qx2RHoSvx-I6rMNtR9phgiPGPC_XnL-" },
-  { "id": "sanremo", "nome": "Sanremo", "emoji": "🌹", "playlist": "PL2Qx2RHoSvx81xYkkBxrcbAmyX27lcmpE" },
-  { "id": "rap", "nome": "Rap italiano", "emoji": "🎤", "playlist": "PL2Qx2RHoSvx-txlUM-IoYd6LUxk0IRbJ3" },
-  { "id": "trap", "nome": "Trap italiana", "emoji": "💎", "playlist": "PL2Qx2RHoSvx93Krm2ZRYP8cvOfi_4b_fQ" },
-  { "id": "rock", "nome": "Rock italiano", "emoji": "🎸", "playlist": "PL2Qx2RHoSvx8JiYkrllvMqvbG1HNnOiob" },
-  { "id": "indie", "nome": "Indie pop", "emoji": "🌈", "playlist": "PL2Qx2RHoSvx_cDV4I4NJcBsYY7Jmm2cW3" },
-  { "id": "cantautori", "nome": "Cantautori", "emoji": "🎼", "playlist": "PL2Qx2RHoSvx-VnUbAAi-IvrIkHKG1qEVd" },
-  { "id": "napoli", "nome": "Canzoni napoletane", "emoji": "🍕", "playlist": "PL2Qx2RHoSvx-vgecYBy3VvtH6uEBWsAfG" },
-  { "id": "divertenti", "nome": "Canzoni divertenti", "emoji": "🤪", "playlist": "PL2Qx2RHoSvx8KoTNQml1OzqXwCB8ntX3Z" },
-  { "id": "disney", "nome": "Disney", "emoji": "🏰", "playlist": "PLMQKEWsO_AxRfiaBXdaFcHw2lOaKARlA-" },
-  { "id": "inter", "nome": "Internazionali", "emoji": "🌍", "playlist": "PL2Qx2RHoSvx-GT--eIMV9YIeqCZAvG9pY" },
-  { "id": "pop", "nome": "Pop internazionale", "emoji": "✨", "playlist": "PL8D4Iby0Bmm82811c1gtl65U1b5VxF9EN" },
-  { "id": "disco", "nome": "Disco", "emoji": "🪩", "playlist": "PL8D4Iby0Bmm82thC1HNCTFWJtPoz0fKl2" },
-  { "id": "squarciagola", "nome": "A squarciagola", "emoji": "📣", "playlist": "PLp9GwM4fcskakCcu0zvpneb2NpDqkvmkT" },
-  { "id": "academy", "nome": "Karaoke Italia", "emoji": "🎙️", "playlist": "PLT6kNxqud5iK-f5ouLVrMHpQHsoKEZ_94" }
- ]
+  "_istruzioni": "Ogni categoria è una playlist di YouTube con le CANZONI ORIGINALI (dicembre 2026: tolte le basi karaoke, Marco le voleva più funzionali). Per aggiungerne una: copia l'id dopo 'list=' nel link della playlist. durata = secondi massimi di ascolto per canzone, punti = punti per risposta giusta.",
+  "durata": 30,
+  "punti": 1,
+  "categorie": [
+    {
+      "id": "squarciagola",
+      "nome": "A squarciagola",
+      "emoji": "📣",
+      "playlist": "PLp9GwM4fcskakCcu0zvpneb2NpDqkvmkT"
+    },
+    {
+      "id": "sempre",
+      "nome": "Hit italiane di sempre",
+      "emoji": "🇮🇹",
+      "playlist": "PLa0y-T2s-G3ydAvt08TSG-mE6-OQsuxr6"
+    },
+    {
+      "id": "classici",
+      "nome": "Classici '50-'70",
+      "emoji": "🎺",
+      "playlist": "PLSbf3pin84eydxhMEJb_2TTlZOBzqaN29"
+    },
+    {
+      "id": "60",
+      "nome": "Anni '60",
+      "emoji": "🕺",
+      "playlist": "PL23gX3gkDcZpdq3bB2Ntb25XF0J12Hff7"
+    },
+    {
+      "id": "80",
+      "nome": "Anni '80",
+      "emoji": "📼",
+      "playlist": "PL23gX3gkDcZq7u60kh-Y9VLSYj0dkVQls"
+    },
+    {
+      "id": "90",
+      "nome": "Anni '90",
+      "emoji": "💿",
+      "playlist": "PLWC-zY3lz1nfMFaqrLZnm3Nqt5FF2Y25C"
+    },
+    {
+      "id": "2000",
+      "nome": "Anni 2000",
+      "emoji": "📱",
+      "playlist": "PLvuMfxvpAQrnlVjvGnr3U9q2QJHkd8Ocj"
+    },
+    {
+      "id": "oggi",
+      "nome": "Dal 2000 a oggi",
+      "emoji": "🔥",
+      "playlist": "PLPIKuqXuYfszYEEkHVw6_twabXRg9CZNF"
+    },
+    {
+      "id": "estate",
+      "nome": "Tormentoni estivi",
+      "emoji": "🏖️",
+      "playlist": "PLjZc_4iMOowxAbhoUPUBAXRNqFsG1lMLB"
+    },
+    {
+      "id": "rap",
+      "nome": "Rap e trap",
+      "emoji": "🎤",
+      "playlist": "PL3Yek6nlMeQJl3JkqTARMivzJ_LeWpYXo"
+    },
+    {
+      "id": "rapnuovo",
+      "nome": "Rap del momento",
+      "emoji": "💎",
+      "playlist": "PLabJQI0gItOiIL919iBYlzelPuVHVJqaC"
+    },
+    {
+      "id": "dance",
+      "nome": "Dance anni 90-2000",
+      "emoji": "🪩",
+      "playlist": "PL6762CABD01F1DC52"
+    },
+    {
+      "id": "cartoni",
+      "nome": "Sigle dei cartoni",
+      "emoji": "📺",
+      "playlist": "PL96FC94C7B5CA81B7"
+    },
+    {
+      "id": "cartoni2",
+      "nome": "Sigle cartoni anni 70-90",
+      "emoji": "🦸",
+      "playlist": "PLGkNmSXhsUFVnmnJ0g231WOGMjJ18jV5k"
+    },
+    {
+      "id": "disney",
+      "nome": "Disney",
+      "emoji": "🏰",
+      "playlist": "PLe0MWf2YvkH7lrVPDlny49h6uW473gyv7"
+    },
+    {
+      "id": "inter",
+      "nome": "Hit internazionali",
+      "emoji": "🌍",
+      "playlist": "PLJtpjlkBVF4yGRGvsO1lnAyZSbXlTuSFg"
+    },
+    {
+      "id": "inter90",
+      "nome": "Straniere anni 90",
+      "emoji": "🎧",
+      "playlist": "PLBGN7IuxEgoBTr81uNm6wfPDoSobmvTq7"
+    }
+  ]
 }

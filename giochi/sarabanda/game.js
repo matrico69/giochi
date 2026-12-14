@@ -1,5 +1,5 @@
 // ============================================================
-//  SARABANDA 🎵 — indovina la canzone (basi karaoke, senza voce)
+//  SARABANDA 🎵 — indovina la canzone (canzoni originali da playlist YouTube)
 //  La musica parte dal Mac (player YouTube nascosto) e il titolo
 //  arriva da solo sull'iPad del game master.
 //  - Il GM sceglie le categorie (playlist YouTube in categorie.json).
@@ -94,7 +94,7 @@ export default {
   nome: 'Sarabanda',
   icona: '🎵',
   colore: '#B98BFF',
-  descrizione: 'Parte la base: chi la riconosce per primo prenota dal telefono!',
+  descrizione: 'Parte la canzone: chi la riconosce per primo prenota dal telefono!',
   collegamento: true,
   minGiocatori: 1,
   timerProprio: true,
@@ -116,7 +116,8 @@ export default {
     let gioco = 'tutti';                 // tutti (prenota dal telefono) | sfida (1 contro 1)
     // 🔁 impostazioni ricordate per la rivincita
     ({ modo = modo, gioco = gioco } = ctx.ricordo || {});
-    if (Array.isArray(ctx.ricordo?.scelte)) scelte = new Set(ctx.ricordo.scelte);
+    if (Array.isArray(ctx.ricordo?.scelte)) scelte = new Set(ctx.ricordo.scelte.filter(id => CAT.some(c => c.id === id)));
+    if (!scelte.size) scelte = new Set([CAT[0].id]);   // categorie tolte (es. le vecchie basi karaoke)
     ctx.ricorda(() => ({ modo, gioco, scelte: [...scelte] }));
     let sfidanti = [];
     let fase = 'impostazioni';           // impostazioni | carico | pronto | ascolto | prenotato | rivela
