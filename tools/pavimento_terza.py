@@ -581,6 +581,332 @@ Piet Mondrian|Piet Mondrian|MONDRIAN
 Marc Chagall|Marc Chagall|CHAGALL
 ''')
 
+# ---------------- quarta ondata (14/12/2026, Marco: 'aggiungine altre')
+nuova('cavalli', 'Razze di cavalli', '🐎', '''
+Purosangue arabo|Arabian horse|ARABO
+Purosangue inglese|Thoroughbred
+Frisone|Friesian horse
+Andaluso|Andalusian horse
+Appaloosa|Appaloosa
+Mustang|Mustang (horse)
+Shetland|Shetland pony|PONY
+Clydesdale|Clydesdale horse
+Shire|Shire horse
+Lipizzano|Lipizzan
+Haflinger|Haflinger
+Quarter Horse|American Quarter Horse
+Paint Horse|American Paint Horse
+Akhal-Teke|Akhal-Teke
+Maremmano|Maremmano
+Murgese|Murgese
+Percheron|Percheron
+Islandese|Icelandic horse
+Fjord|Fjord horse
+Falabella|Falabella
+Trottatore|Standardbred
+Lusitano|Lusitano
+Hannover|Hanoverian horse
+Zebra|Zebra
+Asino|Donkey
+Mulo|Mule
+Cavallo di Przewalski|Przewalski's horse
+Palomino|Palomino horse
+Pezzato|Pinto horse
+Tinker|Gypsy horse
+''')
+
+nuova('barche', 'Barche e navi', '⛵', '''
+Barca a vela|Sailboat|VELIERO
+Gondola|Gondola
+Canoa|Canoe
+Kayak|Kayak
+Gommone|Inflatable boat
+Yacht|Yacht
+Catamarano|Catamaran
+Transatlantico|Ocean liner
+Nave da crociera|Cruise ship
+Portaerei|Aircraft carrier
+Sottomarino|Submarine
+Rimorchiatore|Tugboat
+Petroliera|Oil tanker
+Nave portacontainer|Container ship
+Traghetto|Ferry
+Rompighiaccio|Icebreaker
+Galeone|Galleon
+Trireme|Trireme
+Drakkar|Longship|NAVE VICHINGA
+Giunca|Junk (ship)
+Zattera|Raft
+Pedalò|Pedalo
+Moto d'acqua|Personal watercraft
+Hovercraft|Hovercraft
+Peschereccio|Fishing vessel
+Vaporetto|Vaporetto
+Battello a ruota|Paddle steamer
+Titanic|Titanic
+Amerigo Vespucci|Italian training ship Amerigo Vespucci
+Arca di Noè|Noah's Ark
+Motoscafo|Motorboat
+Windsurf|Windsurfing
+Sup|Standup paddleboarding|PADDLE
+''')
+
+nuova('aerei', 'Aerei e cose che volano', '✈️', '''
+Aereo di linea|Airliner
+Boeing 747|Boeing 747|JUMBO
+Concorde|Concorde
+Elicottero|Helicopter
+Mongolfiera|Hot air balloon
+Dirigibile|Airship|ZEPPELIN
+Aliante|Glider (sailplane)
+Deltaplano|Hang gliding
+Parapendio|Paragliding
+Drone|Unmanned aerial vehicle
+Caccia|Fighter aircraft
+Idrovolante|Seaplane
+Biplano|Biplane
+Space Shuttle|Space Shuttle
+Razzo|Rocket
+Aquilone|Kite
+Frecce Tricolori|Frecce Tricolori
+Airbus A380|Airbus A380
+Bombardiere|Bomber
+Flyer dei Wright|Wright Flyer
+Mig|Mikoyan-Gurevich MiG-21|MIG
+Spitfire|Supermarine Spitfire
+Jetpack|Jet pack
+Paracadute|Parachute
+Convertiplano|Tiltrotor
+Ultraleggero|Ultralight aviation
+Air Force One|Air Force One
+Satellite|Satellite
+''')
+
+nuova('cocktail', 'Cocktail e aperitivi', '🍸', '''
+Spritz|Spritz (drink)|APEROL SPRITZ
+Negroni|Negroni
+Mojito|Mojito
+Margarita|Margarita
+Piña colada|Piña colada
+Martini|Martini (cocktail)
+Cosmopolitan|Cosmopolitan (cocktail)
+Daiquiri|Daiquiri
+Cuba libre|Rum and Coke
+Bellini|Bellini (cocktail)
+Americano|Americano (cocktail)
+Moscow mule|Moscow mule
+Caipirinha|Caipirinha
+Sex on the beach|Sex on the beach
+Long Island|Long Island iced tea
+Bloody Mary|Bloody Mary (cocktail)
+Tequila sunrise|Tequila sunrise
+Gin tonic|Gin and tonic
+Old fashioned|Old fashioned (cocktail)
+Manhattan|Manhattan (cocktail)
+Mai tai|Mai Tai
+Sangria|Sangria
+Hugo|Hugo (cocktail)
+Irish coffee|Irish coffee
+White Russian|White Russian (cocktail)
+Paloma|Paloma (cocktail)
+Whisky sour|Whiskey sour
+Mimosa|Mimosa (cocktail)
+Rossini|Rossini (cocktail)
+Garibaldi|Garibaldi (cocktail)
+Limoncello|Limoncello
+Grappa|Grappa
+Amaro|Amaro (liqueur)
+''')
+
+nuova('spezie', 'Spezie ed erbe', '🌿', '''
+Basilico|Basil
+Rosmarino|Rosemary
+Prezzemolo|Parsley
+Origano|Oregano
+Salvia|Salvia officinalis
+Menta|Mentha
+Timo|Thyme
+Alloro|Bay leaf
+Cannella|Cinnamon
+Pepe nero|Black pepper|PEPE
+Peperoncino|Chili pepper
+Zafferano|Saffron
+Curcuma|Turmeric
+Zenzero|Ginger
+Noce moscata|Nutmeg
+Chiodi di garofano|Clove
+Vaniglia|Vanilla
+Anice stellato|Illicium verum
+Cumino|Cumin
+Cardamomo|Cardamom
+Paprika|Paprika
+Curry|Curry powder|CURRY
+Erba cipollina|Chives
+Aneto|Dill
+Coriandolo|Coriander
+Finocchietto|Fennel
+Dragoncello|Tarragon
+Maggiorana|Marjoram
+Senape|Mustard seed
+Wasabi|Wasabi
+Aglio|Garlic
+Cipolla|Onion
+Capperi|Caper
+Sesamo|Sesame
+Lavanda|Lavandula
+''')
+
+nuova('cucina', 'Attrezzi da cucina', '🍳', '''
+Padella|Frying pan
+Pentola|Cooking pot
+Mestolo|Ladle (spoon)
+Frusta|Whisk
+Mattarello|Rolling pin
+Grattugia|Grater
+Colino|Colander|SCOLAPASTA
+Tagliere|Cutting board
+Coltello da cucina|Kitchen knife|COLTELLO
+Pelapatate|Peeler
+Apribottiglie|Bottle opener
+Cavatappi|Corkscrew
+Apriscatole|Can opener
+Spremiagrumi|Juicer|SPREMIAGRUMI
+Moka|Moka pot|CAFFETTIERA
+Teiera|Teapot
+Bollitore|Kettle
+Frullatore|Blender
+Tostapane|Toaster
+Forno a microonde|Microwave oven|MICROONDE
+Pentola a pressione|Pressure cooking
+Wok|Wok
+Spatola|Spatula
+Mortaio|Mortar and pestle
+Imbuto|Funnel
+Bilancia da cucina|Kitchen scale|BILANCIA
+Clessidra|Hourglass
+Guanto da forno|Oven glove|PRESINA
+Schiaccianoci|Nutcracker
+Schiacciapatate|Potato masher
+Macchina per la pasta|Pasta machine|SFOGLIATRICE
+Rotella per pizza|Pizza cutter
+Pinze da cucina|Tongs|PINZE
+Planetaria|Stand mixer
+Friggitrice ad aria|Air fryer
+''')
+
+nuova('isole', 'Isole', '🏝️', '''
+Sicilia|Sicily
+Sardegna|Sardinia
+Capri|Capri
+Ischia|Ischia
+Elba|Elba
+Lampedusa|Lampedusa
+Stromboli|Stromboli
+Procida|Procida
+Murano|Murano
+Burano|Burano
+Santorini|Santorini
+Mykonos|Mykonos
+Creta|Crete
+Corsica|Corsica
+Maiorca|Majorca
+Ibiza|Ibiza
+Tenerife|Tenerife
+Malta|Malta
+Islanda|Iceland
+Groenlandia|Greenland
+Madagascar|Madagascar
+Maldive|Maldives
+Bora Bora|Bora Bora
+Hawaii|Hawaii
+Bali|Bali
+Isola di Pasqua|Easter Island
+Galápagos|Galápagos Islands|GALAPAGOS
+Zanzibar|Zanzibar
+Cuba|Cuba
+Giamaica|Jamaica
+Tasmania|Tasmania
+Mauritius|Mauritius
+Seychelles|Seychelles
+Phuket|Phuket province
+Manhattan|Manhattan
+Isola d'Elba|Elba|ELBA
+''')
+
+nuova('invenzioni', 'Invenzioni', '💡', '''
+Ruota|Wheel
+Lampadina|Incandescent light bulb
+Telefono|Telephone
+Radio|Radio
+Televisione|Television|TV
+Stampa a caratteri mobili|Printing press|STAMPA
+Bussola|Compass
+Orologio|Clock
+Telescopio|Telescope
+Microscopio|Microscope
+Macchina a vapore|Steam engine
+Pila|Battery (electricity)|BATTERIA
+Fotografia|Camera|MACCHINA FOTOGRAFICA
+Grammofono|Phonograph
+Macchina da scrivere|Typewriter
+Penicillina|Penicillin
+Vaccino|Vaccine
+Termometro|Thermometer
+Occhiali|Glasses
+Frigorifero|Refrigerator|FRIGO
+Lavatrice|Washing machine
+Aspirapolvere|Vacuum cleaner
+Internet|Internet
+Computer|Computer
+Calcolatrice|Calculator
+Laser|Laser
+GPS|Global Positioning System
+Velcro|Hook-and-loop fastener|STRAPPO
+Cerniera lampo|Zipper|ZIP
+Post-it|Post-it note
+Polvere da sparo|Gunpowder
+Carta|Paper
+Aratro|Plough
+Ascensore|Elevator
+Semaforo|Traffic light
+Codice a barre|Barcode
+Fiammifero|Match
+Paracadute|Parachute
+''')
+
+nuova('grattacieli', 'Grattacieli e palazzi', '🏙️', '''
+Burj Khalifa|Burj Khalifa
+Empire State Building|Empire State Building
+Chrysler Building|Chrysler Building
+One World Trade Center|One World Trade Center|FREEDOM TOWER
+Torri Petronas|Petronas Towers
+Taipei 101|Taipei 101
+Shanghai Tower|Shanghai Tower
+The Shard|The Shard
+Burj Al Arab|Burj Al Arab
+Marina Bay Sands|Marina Bay Sands
+Bosco Verticale|Bosco Verticale
+Pirellone|Pirelli Tower|GRATTACIELO PIRELLI
+Torre Velasca|Torre Velasca
+Gherkin|30 St Mary Axe|CETRIOLO
+Flatiron Building|Flatiron Building
+Willis Tower|Willis Tower|SEARS TOWER
+CN Tower|CN Tower
+Space Needle|Space Needle
+Atomium|Atomium
+Torre di Pisa|Leaning Tower of Pisa|TORRE PENDENTE
+Casa Batlló|Casa Batlló
+Sagrada Família|Sagrada Família
+Opera di Sydney|Sydney Opera House
+Guggenheim di Bilbao|Guggenheim Museum Bilbao|GUGGENHEIM
+Casa Danzante|Dancing House
+Turning Torso|Turning Torso
+Lotte World Tower|Lotte World Tower
+Tokyo Skytree|Tokyo Skytree
+Torre Unicredit|UniCredit Tower
+Palazzo Lombardia|Palazzo Lombardia
+''')
+
 D['categorie'] = sorted(D['categorie'], key=lambda c: c['nome'])
 json.dump(D, open(P, 'w'), ensure_ascii=False, indent=1)
 print(len(D['categorie']), 'categorie:', {c['id']: len(c['voci']) for c in D['categorie']})

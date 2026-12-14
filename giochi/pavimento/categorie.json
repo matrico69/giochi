@@ -2,6 +2,135 @@
  "_nota": "Ogni voce: r = risposta (MAIUSCOLO), w = titolo di Wikipedia inglese (la foto è quella della voce), f = codice bandiera flagcdn, alt = altre risposte accettate. Le voci senza foto vengono saltate da sole.",
  "categorie": [
   {
+   "id": "aerei",
+   "nome": "Aerei e cose che volano",
+   "emoji": "✈️",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "AEREO DI LINEA",
+     "w": "Airliner"
+    },
+    {
+     "r": "BOEING 747",
+     "w": "Boeing 747",
+     "alt": [
+      "JUMBO"
+     ]
+    },
+    {
+     "r": "CONCORDE",
+     "w": "Concorde"
+    },
+    {
+     "r": "ELICOTTERO",
+     "w": "Helicopter"
+    },
+    {
+     "r": "MONGOLFIERA",
+     "w": "Hot air balloon"
+    },
+    {
+     "r": "DIRIGIBILE",
+     "w": "Airship",
+     "alt": [
+      "ZEPPELIN"
+     ]
+    },
+    {
+     "r": "ALIANTE",
+     "w": "Glider (sailplane)"
+    },
+    {
+     "r": "DELTAPLANO",
+     "w": "Hang gliding"
+    },
+    {
+     "r": "PARAPENDIO",
+     "w": "Paragliding"
+    },
+    {
+     "r": "DRONE",
+     "w": "Unmanned aerial vehicle"
+    },
+    {
+     "r": "CACCIA",
+     "w": "Fighter aircraft"
+    },
+    {
+     "r": "IDROVOLANTE",
+     "w": "Seaplane"
+    },
+    {
+     "r": "BIPLANO",
+     "w": "Biplane"
+    },
+    {
+     "r": "SPACE SHUTTLE",
+     "w": "Space Shuttle"
+    },
+    {
+     "r": "RAZZO",
+     "w": "Rocket"
+    },
+    {
+     "r": "AQUILONE",
+     "w": "Kite"
+    },
+    {
+     "r": "FRECCE TRICOLORI",
+     "w": "Frecce Tricolori"
+    },
+    {
+     "r": "AIRBUS A380",
+     "w": "Airbus A380"
+    },
+    {
+     "r": "BOMBARDIERE",
+     "w": "Bomber"
+    },
+    {
+     "r": "FLYER DEI WRIGHT",
+     "w": "Wright Flyer"
+    },
+    {
+     "r": "MIG",
+     "w": "Mikoyan-Gurevich MiG-21",
+     "alt": [
+      "MIG"
+     ]
+    },
+    {
+     "r": "SPITFIRE",
+     "w": "Supermarine Spitfire"
+    },
+    {
+     "r": "JETPACK",
+     "w": "Jet pack"
+    },
+    {
+     "r": "PARACADUTE",
+     "w": "Parachute"
+    },
+    {
+     "r": "CONVERTIPLANO",
+     "w": "Tiltrotor"
+    },
+    {
+     "r": "ULTRALEGGERO",
+     "w": "Ultralight aviation"
+    },
+    {
+     "r": "AIR FORCE ONE",
+     "w": "Air Force One"
+    },
+    {
+     "r": "SATELLITE",
+     "w": "Satellite"
+    }
+   ]
+  },
+  {
    "id": "alberi",
    "nome": "Alberi",
    "emoji": "🌳",
@@ -542,6 +671,181 @@
     {
      "r": "CAPIBARA",
      "w": "Capybara"
+    }
+   ]
+  },
+  {
+   "id": "cucina",
+   "nome": "Attrezzi da cucina",
+   "emoji": "🍳",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "PADELLA",
+     "w": "Frying pan"
+    },
+    {
+     "r": "PENTOLA",
+     "w": "Cooking pot"
+    },
+    {
+     "r": "MESTOLO",
+     "w": "Ladle (spoon)"
+    },
+    {
+     "r": "FRUSTA",
+     "w": "Whisk"
+    },
+    {
+     "r": "MATTARELLO",
+     "w": "Rolling pin"
+    },
+    {
+     "r": "GRATTUGIA",
+     "w": "Grater"
+    },
+    {
+     "r": "COLINO",
+     "w": "Colander",
+     "alt": [
+      "SCOLAPASTA"
+     ]
+    },
+    {
+     "r": "TAGLIERE",
+     "w": "Cutting board"
+    },
+    {
+     "r": "COLTELLO DA CUCINA",
+     "w": "Kitchen knife",
+     "alt": [
+      "COLTELLO"
+     ]
+    },
+    {
+     "r": "PELAPATATE",
+     "w": "Peeler"
+    },
+    {
+     "r": "APRIBOTTIGLIE",
+     "w": "Bottle opener"
+    },
+    {
+     "r": "CAVATAPPI",
+     "w": "Corkscrew"
+    },
+    {
+     "r": "APRISCATOLE",
+     "w": "Can opener"
+    },
+    {
+     "r": "SPREMIAGRUMI",
+     "w": "Juicer",
+     "alt": [
+      "SPREMIAGRUMI"
+     ]
+    },
+    {
+     "r": "MOKA",
+     "w": "Moka pot",
+     "alt": [
+      "CAFFETTIERA"
+     ]
+    },
+    {
+     "r": "TEIERA",
+     "w": "Teapot"
+    },
+    {
+     "r": "BOLLITORE",
+     "w": "Kettle"
+    },
+    {
+     "r": "FRULLATORE",
+     "w": "Blender"
+    },
+    {
+     "r": "TOSTAPANE",
+     "w": "Toaster"
+    },
+    {
+     "r": "FORNO A MICROONDE",
+     "w": "Microwave oven",
+     "alt": [
+      "MICROONDE"
+     ]
+    },
+    {
+     "r": "PENTOLA A PRESSIONE",
+     "w": "Pressure cooking"
+    },
+    {
+     "r": "WOK",
+     "w": "Wok"
+    },
+    {
+     "r": "SPATOLA",
+     "w": "Spatula"
+    },
+    {
+     "r": "MORTAIO",
+     "w": "Mortar and pestle"
+    },
+    {
+     "r": "IMBUTO",
+     "w": "Funnel"
+    },
+    {
+     "r": "BILANCIA DA CUCINA",
+     "w": "Kitchen scale",
+     "alt": [
+      "BILANCIA"
+     ]
+    },
+    {
+     "r": "CLESSIDRA",
+     "w": "Hourglass"
+    },
+    {
+     "r": "GUANTO DA FORNO",
+     "w": "Oven glove",
+     "alt": [
+      "PRESINA"
+     ]
+    },
+    {
+     "r": "SCHIACCIANOCI",
+     "w": "Nutcracker"
+    },
+    {
+     "r": "SCHIACCIAPATATE",
+     "w": "Potato masher"
+    },
+    {
+     "r": "MACCHINA PER LA PASTA",
+     "w": "Pasta machine",
+     "alt": [
+      "SFOGLIATRICE"
+     ]
+    },
+    {
+     "r": "ROTELLA PER PIZZA",
+     "w": "Pizza cutter"
+    },
+    {
+     "r": "PINZE DA CUCINA",
+     "w": "Tongs",
+     "alt": [
+      "PINZE"
+     ]
+    },
+    {
+     "r": "PLANETARIA",
+     "w": "Stand mixer"
+    },
+    {
+     "r": "FRIGGITRICE AD ARIA",
+     "w": "Air fryer"
     }
    ]
   },
@@ -2193,6 +2497,155 @@
    ]
   },
   {
+   "id": "barche",
+   "nome": "Barche e navi",
+   "emoji": "⛵",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "BARCA A VELA",
+     "w": "Sailboat",
+     "alt": [
+      "VELIERO"
+     ]
+    },
+    {
+     "r": "GONDOLA",
+     "w": "Gondola"
+    },
+    {
+     "r": "CANOA",
+     "w": "Canoe"
+    },
+    {
+     "r": "KAYAK",
+     "w": "Kayak"
+    },
+    {
+     "r": "GOMMONE",
+     "w": "Inflatable boat"
+    },
+    {
+     "r": "YACHT",
+     "w": "Yacht"
+    },
+    {
+     "r": "CATAMARANO",
+     "w": "Catamaran"
+    },
+    {
+     "r": "TRANSATLANTICO",
+     "w": "Ocean liner"
+    },
+    {
+     "r": "NAVE DA CROCIERA",
+     "w": "Cruise ship"
+    },
+    {
+     "r": "PORTAEREI",
+     "w": "Aircraft carrier"
+    },
+    {
+     "r": "SOTTOMARINO",
+     "w": "Submarine"
+    },
+    {
+     "r": "RIMORCHIATORE",
+     "w": "Tugboat"
+    },
+    {
+     "r": "PETROLIERA",
+     "w": "Oil tanker"
+    },
+    {
+     "r": "NAVE PORTACONTAINER",
+     "w": "Container ship"
+    },
+    {
+     "r": "TRAGHETTO",
+     "w": "Ferry"
+    },
+    {
+     "r": "ROMPIGHIACCIO",
+     "w": "Icebreaker"
+    },
+    {
+     "r": "GALEONE",
+     "w": "Galleon"
+    },
+    {
+     "r": "TRIREME",
+     "w": "Trireme"
+    },
+    {
+     "r": "DRAKKAR",
+     "w": "Longship",
+     "alt": [
+      "NAVE VICHINGA"
+     ]
+    },
+    {
+     "r": "GIUNCA",
+     "w": "Junk (ship)"
+    },
+    {
+     "r": "ZATTERA",
+     "w": "Raft"
+    },
+    {
+     "r": "PEDALÒ",
+     "w": "Pedalo"
+    },
+    {
+     "r": "MOTO D'ACQUA",
+     "w": "Personal watercraft"
+    },
+    {
+     "r": "HOVERCRAFT",
+     "w": "Hovercraft"
+    },
+    {
+     "r": "PESCHERECCIO",
+     "w": "Fishing vessel"
+    },
+    {
+     "r": "VAPORETTO",
+     "w": "Vaporetto"
+    },
+    {
+     "r": "BATTELLO A RUOTA",
+     "w": "Paddle steamer"
+    },
+    {
+     "r": "TITANIC",
+     "w": "Titanic"
+    },
+    {
+     "r": "AMERIGO VESPUCCI",
+     "w": "Italian training ship Amerigo Vespucci"
+    },
+    {
+     "r": "ARCA DI NOÈ",
+     "w": "Noah's Ark"
+    },
+    {
+     "r": "MOTOSCAFO",
+     "w": "Motorboat"
+    },
+    {
+     "r": "WINDSURF",
+     "w": "Windsurfing"
+    },
+    {
+     "r": "SUP",
+     "w": "Standup paddleboarding",
+     "alt": [
+      "PADDLE"
+     ]
+    }
+   ]
+  },
+  {
    "id": "bevande",
    "nome": "Bevande",
    "emoji": "🍹",
@@ -3175,6 +3628,149 @@
     {
      "r": "CIVITA DI BAGNOREGIO",
      "w": "Civita di Bagnoregio"
+    }
+   ]
+  },
+  {
+   "id": "cocktail",
+   "nome": "Cocktail e aperitivi",
+   "emoji": "🍸",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "SPRITZ",
+     "w": "Spritz (drink)",
+     "alt": [
+      "APEROL SPRITZ"
+     ]
+    },
+    {
+     "r": "NEGRONI",
+     "w": "Negroni"
+    },
+    {
+     "r": "MOJITO",
+     "w": "Mojito"
+    },
+    {
+     "r": "MARGARITA",
+     "w": "Margarita"
+    },
+    {
+     "r": "PIÑA COLADA",
+     "w": "Piña colada"
+    },
+    {
+     "r": "MARTINI",
+     "w": "Martini (cocktail)"
+    },
+    {
+     "r": "COSMOPOLITAN",
+     "w": "Cosmopolitan (cocktail)"
+    },
+    {
+     "r": "DAIQUIRI",
+     "w": "Daiquiri"
+    },
+    {
+     "r": "CUBA LIBRE",
+     "w": "Rum and Coke"
+    },
+    {
+     "r": "BELLINI",
+     "w": "Bellini (cocktail)"
+    },
+    {
+     "r": "AMERICANO",
+     "w": "Americano (cocktail)"
+    },
+    {
+     "r": "MOSCOW MULE",
+     "w": "Moscow mule"
+    },
+    {
+     "r": "CAIPIRINHA",
+     "w": "Caipirinha"
+    },
+    {
+     "r": "SEX ON THE BEACH",
+     "w": "Sex on the beach"
+    },
+    {
+     "r": "LONG ISLAND",
+     "w": "Long Island iced tea"
+    },
+    {
+     "r": "BLOODY MARY",
+     "w": "Bloody Mary (cocktail)"
+    },
+    {
+     "r": "TEQUILA SUNRISE",
+     "w": "Tequila sunrise"
+    },
+    {
+     "r": "GIN TONIC",
+     "w": "Gin and tonic"
+    },
+    {
+     "r": "OLD FASHIONED",
+     "w": "Old fashioned (cocktail)"
+    },
+    {
+     "r": "MANHATTAN",
+     "w": "Manhattan (cocktail)"
+    },
+    {
+     "r": "MAI TAI",
+     "w": "Mai Tai"
+    },
+    {
+     "r": "SANGRIA",
+     "w": "Sangria"
+    },
+    {
+     "r": "HUGO",
+     "w": "Hugo (cocktail)"
+    },
+    {
+     "r": "IRISH COFFEE",
+     "w": "Irish coffee"
+    },
+    {
+     "r": "WHITE RUSSIAN",
+     "w": "White Russian (cocktail)"
+    },
+    {
+     "r": "PALOMA",
+     "w": "Paloma (cocktail)"
+    },
+    {
+     "r": "WHISKY SOUR",
+     "w": "Whiskey sour"
+    },
+    {
+     "r": "MIMOSA",
+     "w": "Mimosa (cocktail)"
+    },
+    {
+     "r": "ROSSINI",
+     "w": "Rossini (cocktail)"
+    },
+    {
+     "r": "GARIBALDI",
+     "w": "Garibaldi (cocktail)"
+    },
+    {
+     "r": "LIMONCELLO",
+     "w": "Limoncello"
+    },
+    {
+     "r": "GRAPPA",
+     "w": "Grappa"
+    },
+    {
+     "r": "AMARO",
+     "w": "Amaro (liqueur)"
     }
    ]
   },
@@ -5309,6 +5905,152 @@
    ]
   },
   {
+   "id": "grattacieli",
+   "nome": "Grattacieli e palazzi",
+   "emoji": "🏙️",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "BURJ KHALIFA",
+     "w": "Burj Khalifa"
+    },
+    {
+     "r": "EMPIRE STATE BUILDING",
+     "w": "Empire State Building"
+    },
+    {
+     "r": "CHRYSLER BUILDING",
+     "w": "Chrysler Building"
+    },
+    {
+     "r": "ONE WORLD TRADE CENTER",
+     "w": "One World Trade Center",
+     "alt": [
+      "FREEDOM TOWER"
+     ]
+    },
+    {
+     "r": "TORRI PETRONAS",
+     "w": "Petronas Towers"
+    },
+    {
+     "r": "TAIPEI 101",
+     "w": "Taipei 101"
+    },
+    {
+     "r": "SHANGHAI TOWER",
+     "w": "Shanghai Tower"
+    },
+    {
+     "r": "THE SHARD",
+     "w": "The Shard"
+    },
+    {
+     "r": "BURJ AL ARAB",
+     "w": "Burj Al Arab"
+    },
+    {
+     "r": "MARINA BAY SANDS",
+     "w": "Marina Bay Sands"
+    },
+    {
+     "r": "BOSCO VERTICALE",
+     "w": "Bosco Verticale"
+    },
+    {
+     "r": "PIRELLONE",
+     "w": "Pirelli Tower",
+     "alt": [
+      "GRATTACIELO PIRELLI"
+     ]
+    },
+    {
+     "r": "TORRE VELASCA",
+     "w": "Torre Velasca"
+    },
+    {
+     "r": "GHERKIN",
+     "w": "30 St Mary Axe",
+     "alt": [
+      "CETRIOLO"
+     ]
+    },
+    {
+     "r": "FLATIRON BUILDING",
+     "w": "Flatiron Building"
+    },
+    {
+     "r": "WILLIS TOWER",
+     "w": "Willis Tower",
+     "alt": [
+      "SEARS TOWER"
+     ]
+    },
+    {
+     "r": "CN TOWER",
+     "w": "CN Tower"
+    },
+    {
+     "r": "SPACE NEEDLE",
+     "w": "Space Needle"
+    },
+    {
+     "r": "ATOMIUM",
+     "w": "Atomium"
+    },
+    {
+     "r": "TORRE DI PISA",
+     "w": "Leaning Tower of Pisa",
+     "alt": [
+      "TORRE PENDENTE"
+     ]
+    },
+    {
+     "r": "CASA BATLLÓ",
+     "w": "Casa Batlló"
+    },
+    {
+     "r": "SAGRADA FAMÍLIA",
+     "w": "Sagrada Família"
+    },
+    {
+     "r": "OPERA DI SYDNEY",
+     "w": "Sydney Opera House"
+    },
+    {
+     "r": "GUGGENHEIM DI BILBAO",
+     "w": "Guggenheim Museum Bilbao",
+     "alt": [
+      "GUGGENHEIM"
+     ]
+    },
+    {
+     "r": "CASA DANZANTE",
+     "w": "Dancing House"
+    },
+    {
+     "r": "TURNING TORSO",
+     "w": "Turning Torso"
+    },
+    {
+     "r": "LOTTE WORLD TOWER",
+     "w": "Lotte World Tower"
+    },
+    {
+     "r": "TOKYO SKYTREE",
+     "w": "Tokyo Skytree"
+    },
+    {
+     "r": "TORRE UNICREDIT",
+     "w": "UniCredit Tower"
+    },
+    {
+     "r": "PALAZZO LOMBARDIA",
+     "w": "Palazzo Lombardia"
+    }
+   ]
+  },
+  {
    "id": "insetti",
    "nome": "Insetti e animaletti",
    "emoji": "🐞",
@@ -5578,6 +6320,338 @@
     {
      "r": "SCOIATTOLO VOLANTE",
      "w": "Flying squirrel"
+    }
+   ]
+  },
+  {
+   "id": "invenzioni",
+   "nome": "Invenzioni",
+   "emoji": "💡",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "RUOTA",
+     "w": "Wheel"
+    },
+    {
+     "r": "LAMPADINA",
+     "w": "Incandescent light bulb"
+    },
+    {
+     "r": "TELEFONO",
+     "w": "Telephone"
+    },
+    {
+     "r": "RADIO",
+     "w": "Radio"
+    },
+    {
+     "r": "TELEVISIONE",
+     "w": "Television",
+     "alt": [
+      "TV"
+     ]
+    },
+    {
+     "r": "STAMPA A CARATTERI MOBILI",
+     "w": "Printing press",
+     "alt": [
+      "STAMPA"
+     ]
+    },
+    {
+     "r": "BUSSOLA",
+     "w": "Compass"
+    },
+    {
+     "r": "OROLOGIO",
+     "w": "Clock"
+    },
+    {
+     "r": "TELESCOPIO",
+     "w": "Telescope"
+    },
+    {
+     "r": "MICROSCOPIO",
+     "w": "Microscope"
+    },
+    {
+     "r": "MACCHINA A VAPORE",
+     "w": "Steam engine"
+    },
+    {
+     "r": "PILA",
+     "w": "Battery (electricity)",
+     "alt": [
+      "BATTERIA"
+     ]
+    },
+    {
+     "r": "FOTOGRAFIA",
+     "w": "Camera",
+     "alt": [
+      "MACCHINA FOTOGRAFICA"
+     ]
+    },
+    {
+     "r": "GRAMMOFONO",
+     "w": "Phonograph"
+    },
+    {
+     "r": "MACCHINA DA SCRIVERE",
+     "w": "Typewriter"
+    },
+    {
+     "r": "PENICILLINA",
+     "w": "Penicillin"
+    },
+    {
+     "r": "VACCINO",
+     "w": "Vaccine"
+    },
+    {
+     "r": "TERMOMETRO",
+     "w": "Thermometer"
+    },
+    {
+     "r": "OCCHIALI",
+     "w": "Glasses"
+    },
+    {
+     "r": "FRIGORIFERO",
+     "w": "Refrigerator",
+     "alt": [
+      "FRIGO"
+     ]
+    },
+    {
+     "r": "LAVATRICE",
+     "w": "Washing machine"
+    },
+    {
+     "r": "ASPIRAPOLVERE",
+     "w": "Vacuum cleaner"
+    },
+    {
+     "r": "INTERNET",
+     "w": "Internet"
+    },
+    {
+     "r": "COMPUTER",
+     "w": "Computer"
+    },
+    {
+     "r": "CALCOLATRICE",
+     "w": "Calculator"
+    },
+    {
+     "r": "LASER",
+     "w": "Laser"
+    },
+    {
+     "r": "GPS",
+     "w": "Global Positioning System"
+    },
+    {
+     "r": "VELCRO",
+     "w": "Hook-and-loop fastener",
+     "alt": [
+      "STRAPPO"
+     ]
+    },
+    {
+     "r": "CERNIERA LAMPO",
+     "w": "Zipper",
+     "alt": [
+      "ZIP"
+     ]
+    },
+    {
+     "r": "POST-IT",
+     "w": "Post-it note"
+    },
+    {
+     "r": "POLVERE DA SPARO",
+     "w": "Gunpowder"
+    },
+    {
+     "r": "CARTA",
+     "w": "Paper"
+    },
+    {
+     "r": "ARATRO",
+     "w": "Plough"
+    },
+    {
+     "r": "ASCENSORE",
+     "w": "Elevator"
+    },
+    {
+     "r": "SEMAFORO",
+     "w": "Traffic light"
+    },
+    {
+     "r": "CODICE A BARRE",
+     "w": "Barcode"
+    },
+    {
+     "r": "FIAMMIFERO",
+     "w": "Match"
+    },
+    {
+     "r": "PARACADUTE",
+     "w": "Parachute"
+    }
+   ]
+  },
+  {
+   "id": "isole",
+   "nome": "Isole",
+   "emoji": "🏝️",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "SICILIA",
+     "w": "Sicily"
+    },
+    {
+     "r": "SARDEGNA",
+     "w": "Sardinia"
+    },
+    {
+     "r": "CAPRI",
+     "w": "Capri"
+    },
+    {
+     "r": "ISCHIA",
+     "w": "Ischia"
+    },
+    {
+     "r": "ELBA",
+     "w": "Elba"
+    },
+    {
+     "r": "LAMPEDUSA",
+     "w": "Lampedusa"
+    },
+    {
+     "r": "STROMBOLI",
+     "w": "Stromboli"
+    },
+    {
+     "r": "PROCIDA",
+     "w": "Procida"
+    },
+    {
+     "r": "MURANO",
+     "w": "Murano"
+    },
+    {
+     "r": "BURANO",
+     "w": "Burano"
+    },
+    {
+     "r": "SANTORINI",
+     "w": "Santorini"
+    },
+    {
+     "r": "MYKONOS",
+     "w": "Mykonos"
+    },
+    {
+     "r": "CRETA",
+     "w": "Crete"
+    },
+    {
+     "r": "CORSICA",
+     "w": "Corsica"
+    },
+    {
+     "r": "MAIORCA",
+     "w": "Majorca"
+    },
+    {
+     "r": "IBIZA",
+     "w": "Ibiza"
+    },
+    {
+     "r": "TENERIFE",
+     "w": "Tenerife"
+    },
+    {
+     "r": "MALTA",
+     "w": "Malta"
+    },
+    {
+     "r": "ISLANDA",
+     "w": "Iceland"
+    },
+    {
+     "r": "GROENLANDIA",
+     "w": "Greenland"
+    },
+    {
+     "r": "MADAGASCAR",
+     "w": "Madagascar"
+    },
+    {
+     "r": "MALDIVE",
+     "w": "Maldives"
+    },
+    {
+     "r": "BORA BORA",
+     "w": "Bora Bora"
+    },
+    {
+     "r": "HAWAII",
+     "w": "Hawaii"
+    },
+    {
+     "r": "BALI",
+     "w": "Bali"
+    },
+    {
+     "r": "ISOLA DI PASQUA",
+     "w": "Easter Island"
+    },
+    {
+     "r": "GALÁPAGOS",
+     "w": "Galápagos Islands",
+     "alt": [
+      "GALAPAGOS"
+     ]
+    },
+    {
+     "r": "ZANZIBAR",
+     "w": "Zanzibar"
+    },
+    {
+     "r": "CUBA",
+     "w": "Cuba"
+    },
+    {
+     "r": "GIAMAICA",
+     "w": "Jamaica"
+    },
+    {
+     "r": "TASMANIA",
+     "w": "Tasmania"
+    },
+    {
+     "r": "MAURITIUS",
+     "w": "Mauritius"
+    },
+    {
+     "r": "SEYCHELLES",
+     "w": "Seychelles"
+    },
+    {
+     "r": "PHUKET",
+     "w": "Phuket province"
+    },
+    {
+     "r": "MANHATTAN",
+     "w": "Manhattan"
     }
    ]
   },
@@ -9258,6 +10332,140 @@
    ]
   },
   {
+   "id": "cavalli",
+   "nome": "Razze di cavalli",
+   "emoji": "🐎",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "PUROSANGUE ARABO",
+     "w": "Arabian horse",
+     "alt": [
+      "ARABO"
+     ]
+    },
+    {
+     "r": "PUROSANGUE INGLESE",
+     "w": "Thoroughbred"
+    },
+    {
+     "r": "FRISONE",
+     "w": "Friesian horse"
+    },
+    {
+     "r": "ANDALUSO",
+     "w": "Andalusian horse"
+    },
+    {
+     "r": "APPALOOSA",
+     "w": "Appaloosa"
+    },
+    {
+     "r": "MUSTANG",
+     "w": "Mustang (horse)"
+    },
+    {
+     "r": "SHETLAND",
+     "w": "Shetland pony",
+     "alt": [
+      "PONY"
+     ]
+    },
+    {
+     "r": "CLYDESDALE",
+     "w": "Clydesdale horse"
+    },
+    {
+     "r": "SHIRE",
+     "w": "Shire horse"
+    },
+    {
+     "r": "LIPIZZANO",
+     "w": "Lipizzan"
+    },
+    {
+     "r": "HAFLINGER",
+     "w": "Haflinger"
+    },
+    {
+     "r": "QUARTER HORSE",
+     "w": "American Quarter Horse"
+    },
+    {
+     "r": "PAINT HORSE",
+     "w": "American Paint Horse"
+    },
+    {
+     "r": "AKHAL-TEKE",
+     "w": "Akhal-Teke"
+    },
+    {
+     "r": "MAREMMANO",
+     "w": "Maremmano"
+    },
+    {
+     "r": "MURGESE",
+     "w": "Murgese"
+    },
+    {
+     "r": "PERCHERON",
+     "w": "Percheron"
+    },
+    {
+     "r": "ISLANDESE",
+     "w": "Icelandic horse"
+    },
+    {
+     "r": "FJORD",
+     "w": "Fjord horse"
+    },
+    {
+     "r": "FALABELLA",
+     "w": "Falabella"
+    },
+    {
+     "r": "TROTTATORE",
+     "w": "Standardbred"
+    },
+    {
+     "r": "LUSITANO",
+     "w": "Lusitano"
+    },
+    {
+     "r": "HANNOVER",
+     "w": "Hanoverian horse"
+    },
+    {
+     "r": "ZEBRA",
+     "w": "Zebra"
+    },
+    {
+     "r": "ASINO",
+     "w": "Donkey"
+    },
+    {
+     "r": "MULO",
+     "w": "Mule"
+    },
+    {
+     "r": "CAVALLO DI PRZEWALSKI",
+     "w": "Przewalski's horse"
+    },
+    {
+     "r": "PALOMINO",
+     "w": "Palomino horse"
+    },
+    {
+     "r": "PEZZATO",
+     "w": "Pinto horse"
+    },
+    {
+     "r": "TINKER",
+     "w": "Gypsy horse"
+    }
+   ]
+  },
+  {
    "id": "gatti",
    "nome": "Razze di gatti",
    "emoji": "🐈",
@@ -10152,6 +11360,160 @@
     {
      "r": "VIA LATTEA DALLA TERRA",
      "w": "Zodiacal light"
+    }
+   ]
+  },
+  {
+   "id": "spezie",
+   "nome": "Spezie ed erbe",
+   "emoji": "🌿",
+   "tipo": "wiki",
+   "voci": [
+    {
+     "r": "BASILICO",
+     "w": "Basil"
+    },
+    {
+     "r": "ROSMARINO",
+     "w": "Rosemary"
+    },
+    {
+     "r": "PREZZEMOLO",
+     "w": "Parsley"
+    },
+    {
+     "r": "ORIGANO",
+     "w": "Oregano"
+    },
+    {
+     "r": "SALVIA",
+     "w": "Salvia officinalis"
+    },
+    {
+     "r": "MENTA",
+     "w": "Mentha"
+    },
+    {
+     "r": "TIMO",
+     "w": "Thyme"
+    },
+    {
+     "r": "ALLORO",
+     "w": "Bay leaf"
+    },
+    {
+     "r": "CANNELLA",
+     "w": "Cinnamon"
+    },
+    {
+     "r": "PEPE NERO",
+     "w": "Black pepper",
+     "alt": [
+      "PEPE"
+     ]
+    },
+    {
+     "r": "PEPERONCINO",
+     "w": "Chili pepper"
+    },
+    {
+     "r": "ZAFFERANO",
+     "w": "Saffron"
+    },
+    {
+     "r": "CURCUMA",
+     "w": "Turmeric"
+    },
+    {
+     "r": "ZENZERO",
+     "w": "Ginger"
+    },
+    {
+     "r": "NOCE MOSCATA",
+     "w": "Nutmeg"
+    },
+    {
+     "r": "CHIODI DI GAROFANO",
+     "w": "Clove"
+    },
+    {
+     "r": "VANIGLIA",
+     "w": "Vanilla"
+    },
+    {
+     "r": "ANICE STELLATO",
+     "w": "Illicium verum"
+    },
+    {
+     "r": "CUMINO",
+     "w": "Cumin"
+    },
+    {
+     "r": "CARDAMOMO",
+     "w": "Cardamom"
+    },
+    {
+     "r": "PAPRIKA",
+     "w": "Paprika"
+    },
+    {
+     "r": "CURRY",
+     "w": "Curry powder",
+     "alt": [
+      "CURRY"
+     ]
+    },
+    {
+     "r": "ERBA CIPOLLINA",
+     "w": "Chives"
+    },
+    {
+     "r": "ANETO",
+     "w": "Dill"
+    },
+    {
+     "r": "CORIANDOLO",
+     "w": "Coriander"
+    },
+    {
+     "r": "FINOCCHIETTO",
+     "w": "Fennel"
+    },
+    {
+     "r": "DRAGONCELLO",
+     "w": "Tarragon"
+    },
+    {
+     "r": "MAGGIORANA",
+     "w": "Marjoram"
+    },
+    {
+     "r": "SENAPE",
+     "w": "Mustard seed"
+    },
+    {
+     "r": "WASABI",
+     "w": "Wasabi"
+    },
+    {
+     "r": "AGLIO",
+     "w": "Garlic"
+    },
+    {
+     "r": "CIPOLLA",
+     "w": "Onion"
+    },
+    {
+     "r": "CAPPERI",
+     "w": "Caper"
+    },
+    {
+     "r": "SESAMO",
+     "w": "Sesame"
+    },
+    {
+     "r": "LAVANDA",
+     "w": "Lavandula"
     }
    ]
   },
