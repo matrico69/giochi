@@ -1,6 +1,10 @@
 // ============================================================
 //  FAMILY FEUD 👨‍👩‍👧‍👦 — due squadre, un tabellone da 10 risposte
-//  - Il game master sceglie quale squadra gioca il round.
+//  REGOLE DEL PROGRAMMA VERO (14/12/2026, richiesta di Marco): numeri VERI dei sondaggi
+//  (100 persone, dataset ProtoQA del Family Feud americano, tradotto); ogni risposta vale
+//  quante persone l'hanno data; FACCIA A FACCIA al buzzer (uno per squadra, a turno):
+//  la risposta più alta vince e quella squadra sceglie GIOCA o PASSA; round doppi e
+//  tripli (`moltiplicatori`), vince chi arriva a `obiettivo` (300).
 //  - La squadra dice le risposte a voce: il GM le scopre dall'iPad
 //    (i punti vanno nel "piatto" del round) oppure segna ❌.
 //  - Al terzo errore scatta lo STEAL: l'altra squadra ha UNA risposta
@@ -29,7 +33,7 @@ export default {
   async host(ctx) {
     css();
     const cfg = await ctx.loadJSON('domande.json');
-    const ROUND = cfg.round || 5, MAXERR = cfg.errori || 3;
+    const ROUND = cfg.round || 15, MAXERR = cfg.errori || 3, OBIETTIVO = cfg.obiettivo || 300, MOLT = cfg.moltiplicatori || [1];
     const SQ = nomiSquadre(cfg.squadre);   // 🔴/🔵 con i nomi scelti dal GM (o Rossi/Blu)
     const { esc, sfx, renderBust, renderAvatar } = ctx;
 
@@ -39,7 +43,9 @@ export default {
     let mazzo = shuffle(cfg.domande), im = 0;
     let fase = 'squadre';           // squadre | intro | gioco | steal | esito | fine
     let r = 0, q = null, rivelate = new Set(), attiva = 0, errori = 0, stealErr = false, piatto = 0, chiPrende = -1;
-    let tOut = null;
+    let tOut = null, mult = 1, fo = null;   // fo = faccia a faccia {pid:[a,b], primo, turno, ris:[i|-1|null, …], vince}
+    const multDi = r => MOLT[Math.min(r - 1, MOLT.length - 1)] || 1;
+    const NOME_MULT = { 2: 'PUNTI DOPPI', 3: 'PUNTI TRIPLI' };
 
     const membri = s => ctx.players().filter(p => squadra.get(p.id) === s);
     const ptsDi = (q, i) => (q.punti?.[i] ?? (10 - i));
@@ -59,7 +65,7 @@ export default {
         <p class="ff-sub">Formate le squadre! Tocca un giocatore per cambiarlo</p>
         <div class="ff-teams">${[0, 1].map(s => `<div class="ff-team t${s}"><h2>${SQ[s].emoji} ${esc(SQ[s].nome)}</h2>
           <div class="ff-mem">${membri(s).map(p => `<button class="ff-pl" data-id="${p.id}">${renderBust(p.avatar, { size: 80 })}<span>${esc(p.name)}</span></button>`).join('') || '<p class="ff-empty">Nessuno…</p>'}</div></div>`).join('<div class="ff-vs">VS</div>')}</div>
-        <p class="ff-sub small">${ROUND} round · ${MAXERR} errori e poi STEAL</p>
+        <p class="ff-sub small">Faccia a faccia · gioca o passa · ${MAXERR} errori e poi STEAL · round doppi e tripli · si vince a ${OBIETTIVO}</p>
         <div class="ff-row"><button class="btn panna" data-a="mischia">🔀 Mischia</button><button class="btn big menta" data-a="inizia" ${ok ? '' : 'disabled'}>▶ Inizia</button></div>
       </div></div>`;
       ctx.stage.querySelectorAll('.ff-pl').forEach(b => b.onclick = () => azione('p:' + b.dataset.id));
@@ -82,11 +88,11 @@ export default {
     function disegna() {
       const n = q.risposte.length;
       ctx.stage.innerHTML = `<div class="ff ff-gioco">
-        <div class="ff-head"><span class="ff-pill">Round ${r} / ${ROUND}</span></div>
+        <div class="ff-head"><span class="ff-pill">Round ${r}${mult > 1 ? ` · <b class="ff-mult">×${mult}</b>` : ''}</span><span class="ff-pill ob">🎯 ${OBIETTIVO}</span></div>
         ${[0, 1].map(s => `<div class="ff-score t${s}"><span class="e">${SQ[s].emoji}</span><b>${esc(SQ[s].nome)}</b><span class="n">${punti[s]}</span><div class="ff-x"></div></div>`).join('')}
-        <div class="ff-piatto">Punti in palio <b>0</b></div>
+        <div class="ff-piatto">Punti in palio <b>0</b>${mult > 1 ? ` <i>×${mult}</i>` : ''}</div>
         <div class="ff-cat"></div>
-        <div class="ff-board">${q.risposte.map((t, i) => `<div class="ff-c" data-i="${i}"><div class="in">
+        <div class="ff-board" style="grid-template-rows: repeat(${Math.ceil(n / 2)}, 84px)">${q.risposte.map((t, i) => `<div class="ff-c" data-i="${i}"><div class="in">
             <div class="fr"><span class="num">${i + 1}</span></div>
             <div class="bk"><span class="num">${i + 1}</span><span class="tx">${esc(t)}</span><span class="pt">${ptsDi(q, i)}</span></div>
           </div></div>`).join('')}${n % 2 ? '<div class="ff-c vuota"></div>' : ''}</div>
@@ -110,10 +116,10 @@ export default {
 
     function infoGM(extra) {
       ctx.setQuestion({
-        titolo: `Round ${r}/${ROUND} · ${fase === 'steal' ? `🦹 STEAL di ${SQ[1 - attiva].nome}` : `tocca a ${SQ[attiva].nome}`} · errori ${errori}/${MAXERR}`,
+        titolo: `Round ${r}${mult > 1 ? ' ×' + mult : ''} · ${fase === 'faccia' ? '⚡ Faccia a faccia' : fase === 'steal' ? `🦹 STEAL di ${SQ[1 - attiva].nome}` : `tocca a ${SQ[attiva].nome}`} · errori ${errori}/${MAXERR}`,
         testo: q.domanda,
         elenco: q.risposte.map((t, i) => ({ t: `${t} · ${ptsDi(q, i)}`, ok: rivelate.has(i) })),
-        nota: extra || `In palio: ${piatto} · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`,
+        nota: extra || `In palio: ${piatto}${mult > 1 ? ' ×' + mult : ''} · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`,
       });
     }
     const bottoniRisposte = () => q.risposte.map((t, i) => rivelate.has(i) ? null : { id: 'r:' + i, label: `${i + 1}. ${t} (${ptsDi(q, i)})`, icon: '✅', style: 'menta' }).filter(Boolean);
@@ -121,17 +127,18 @@ export default {
     // ---------- inizio round ----------
     function nuovoRound() {
       clearTimeout(tOut);
-      r++; q = pesca(); rivelate = new Set(); errori = 0; stealErr = false; piatto = 0; chiPrende = -1;
-      attiva = (r - 1) % 2;
+      r++; q = pesca(); rivelate = new Set(); errori = 0; stealErr = false; piatto = 0; chiPrende = -1; fo = null;
+      attiva = (r - 1) % 2; mult = multDi(r);
       fase = 'intro';
       disegna();
-      banner(`Round ${r}`, `${mostraCat ? esc(q.domanda) : 'Categoria nascosta… 🤫'}`, 'intro');
+      banner(`Round ${r}${mult > 1 ? ` · ${NOME_MULT[mult] || '×' + mult}` : ''}`, mult > 1 ? 'Ogni risposta vale ×' + mult + '! 🔥' : 'Tra poco il faccia a faccia ⚡', 'intro');
       sfx.whoosh();
-      ctx.setInfo(`Round ${r}: chi gioca?`);
-      infoGM('Scegli quale squadra gioca questo round');
+      ctx.setInfo(`Round ${r}${mult > 1 ? ' ×' + mult : ''}: faccia a faccia`);
+      infoGM('Avanti = faccia a faccia (uno per squadra al buzzer)');
       ctx.setControls([
-        { id: 'gioca:0', label: `Gioca ${SQ[0].nome}`, icon: SQ[0].emoji, style: attiva === 0 ? 'menta' : 'panna' },
-        { id: 'gioca:1', label: `Gioca ${SQ[1].nome}`, icon: SQ[1].emoji, style: attiva === 1 ? 'menta' : 'panna' },
+        { id: 'faccia', label: 'Faccia a faccia', icon: '⚡', style: 'menta' },
+        { id: 'gioca:0', label: `Salta: gioca ${SQ[0].nome}`, icon: SQ[0].emoji, style: 'panna' },
+        { id: 'gioca:1', label: `Salta: gioca ${SQ[1].nome}`, icon: SQ[1].emoji, style: 'panna' },
         { id: 'cambia', label: 'Cambia domanda', icon: '🔄', style: 'panna' },
         { id: 'cat', label: `Categoria sulla TV: ${mostraCat ? 'sì' : 'no'}`, icon: '👁️', style: 'panna' },
         { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
@@ -147,8 +154,76 @@ export default {
     }
     const togliBanner = () => { const b = ctx.stage.querySelector('.ff-banner'); if (b) b.className = 'ff-banner'; };
 
-    function gioca(s) {
+    // ---------- ⚡ FACCIA A FACCIA ----------
+    const sfidante = s => { const m = membri(s); return m.length ? m[(r - 1) % m.length] : null; };
+    function faccia() {
       if (fase !== 'intro') return;
+      const a = sfidante(0), b = sfidante(1); if (!a || !b) return gioca(attiva);
+      fase = 'faccia'; fo = { pid: [a.id, b.id], primo: null, turno: null, ris: [null, null], vince: -1 };
+      togliBanner(); aggiorna();
+      const g = ctx.stage.querySelector('.ff-gioco');
+      g?.insertAdjacentHTML('beforeend', `<div class="ff-fo"><div class="fo-p t0">${renderBust(a.avatar, { size: 70 })}<b>${esc(a.name)}</b></div><div class="fo-vs">⚡<span>FACCIA A FACCIA</span></div><div class="fo-p t1">${renderBust(b.avatar, { size: 70 })}<b>${esc(b.name)}</b></div><p class="fo-msg">🔔 Chi preme per primo?</p></div>`);
+      sfx.bip ? sfx.bip() : sfx.whoosh();
+      ctx.setInfo(`⚡ Faccia a faccia: ${a.name} contro ${b.name}`);
+      infoGM(`Faccia a faccia: ${a.name} (${SQ[0].nome}) contro ${b.name} (${SQ[1].nome}). Chi preme per primo risponde.`);
+      ctx.setControls([
+        { id: 'buzz:0', label: `Prima ${a.name}`, icon: SQ[0].emoji, style: 'rosa' },
+        { id: 'buzz:1', label: `Prima ${b.name}`, icon: SQ[1].emoji, style: 'cielo' },
+        { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' },
+      ]);
+      for (const p of ctx.players()) if (!p.local) {
+        const k = fo.pid.indexOf(p.id);
+        if (k >= 0) ctx.sendTo(p.id, 'buzz', { emoji: SQ[k].emoji, sq: k, contro: (k ? a : b).name });
+        else ctx.phoneWait(p.id, { title: 'Faccia a faccia! ⚡', text: `${a.name} contro ${b.name}`, emoji: '🔔' });
+      }
+    }
+    const foMsg = t => { const m = ctx.stage.querySelector('.ff-fo .fo-msg'); if (m) m.innerHTML = t; };
+    function buzz(t) {
+      if (fase !== 'faccia' || fo.primo !== null) return;
+      fo.primo = fo.turno = t;
+      sfx.buzzer ? sfx.buzzer() : sfx.pop();
+      ctx.stage.querySelector(`.ff-fo .fo-p.t${t}`)?.classList.add('primo');
+      turnoFaccia();
+    }
+    function turnoFaccia() {
+      const p = ctx.player(fo.pid[fo.turno]);
+      foMsg(`🎤 Risponde <b>${esc(p?.name || SQ[fo.turno].nome)}</b>`);
+      ctx.stage.querySelectorAll('.ff-fo .fo-p').forEach((x, k) => x.classList.toggle('on', k === fo.turno));
+      ctx.setInfo(`⚡ Risponde ${p?.name || SQ[fo.turno].nome}`);
+      infoGM(`Faccia a faccia: risponde ${p?.name} (${SQ[fo.turno].nome}). La 1ª risposta vince subito, se no tocca all'altro.`);
+      ctx.setControls([...bottoniRisposte(), { id: 'errore', label: 'Non è sul tabellone', icon: '❌', style: 'corallo' }]);
+      for (const x of ctx.players()) if (!x.local) ctx.phoneWait(x.id, x.id === fo.pid[fo.turno] ? { title: 'Rispondi! 🎤', text: 'Di\' la risposta più popolare', emoji: '🗣️' } : { title: 'Faccia a faccia', text: `Risponde ${p?.name}`, emoji: '👀' });
+    }
+    function rispostaFaccia(v) {
+      const t = fo.turno, o = 1 - t;
+      fo.ris[t] = v;
+      if (v === 0) return vinceFaccia(t);   // la risposta n°1: vince subito
+      if (fo.ris[o] === null) { fo.turno = o; return turnoFaccia(); }
+      const a = fo.ris[t], b = fo.ris[o];
+      if (a < 0 && b < 0) { fo.ris = [null, null]; fo.turno = fo.primo; foMsg('Nessuno dei due! Si riprova…'); return setTimeout(() => fase === 'faccia' && turnoFaccia(), 1400); }
+      vinceFaccia(a < 0 ? o : b < 0 ? t : (a < b ? t : o));
+    }
+    function vinceFaccia(t) {
+      fase = 'scelta'; fo.vince = t;
+      const p = ctx.player(fo.pid[t]);
+      ctx.stage.querySelectorAll('.ff-fo .fo-p').forEach((x, k) => { x.classList.toggle('on', k === t); x.classList.toggle('vinto', k === t); });
+      foMsg(`${SQ[t].emoji} <b>${esc(SQ[t].nome)}</b> vince il faccia a faccia! Gioca o passa?`);
+      sfx.correct();
+      ctx.setInfo(`${SQ[t].nome}: gioca o passa?`);
+      infoGM(`${SQ[t].nome} ha vinto il faccia a faccia: gioca o passa? (lo può scegliere ${p?.name} dal telefono)`);
+      ctx.setControls([
+        { id: 'gioca:' + t, label: `Gioca ${SQ[t].nome}`, icon: '▶️', style: 'menta' },
+        { id: 'gioca:' + (1 - t), label: `Passa a ${SQ[1 - t].nome}`, icon: '🔁', style: 'panna' },
+      ]);
+      for (const x of ctx.players()) if (!x.local) {
+        if (x.id === fo.pid[t]) ctx.sendTo(x.id, 'scelta', { emoji: SQ[t].emoji, altri: SQ[1 - t].nome });
+        else ctx.phoneWait(x.id, { title: `${SQ[t].nome} vince il faccia a faccia`, text: 'Gioca o passa?', emoji: '⚡' });
+      }
+    }
+
+    function gioca(s) {
+      if (!['intro', 'scelta', 'faccia'].includes(fase)) return;
+      ctx.stage.querySelector('.ff-fo')?.remove();
       attiva = s; fase = 'gioco';
       togliBanner(); aggiorna();
       sfx.pop();
@@ -171,6 +246,12 @@ export default {
 
     function scopri(i) {
       if (rivelate.has(i) || !q.risposte[i]) return;
+      if (fase === 'faccia') {
+        if (fo.turno === null) return;
+        rivelate.add(i); piatto += ptsDi(q, i);
+        sfx.correct(); flip(i); aggiorna();
+        return rispostaFaccia(i);
+      }
       if (fase === 'gioco') {
         rivelate.add(i); piatto += ptsDi(q, i);
         sfx.correct(); flip(i); aggiorna();
@@ -192,6 +273,7 @@ export default {
       c.classList.add('su');
     }
     function errore() {
+      if (fase === 'faccia') { if (fo.turno === null) return; bigX(1); return rispostaFaccia(-1); }
       if (fase === 'gioco') {
         errori++;
         bigX(errori); aggiorna();
@@ -232,12 +314,13 @@ export default {
     function chiudi(s, testo) {
       clearTimeout(tOut);
       fase = 'esito'; chiPrende = s;
+      piatto *= mult;   // round doppi/tripli: si moltiplica alla fine, come in TV
       punti[s] += piatto;
       membri(s).forEach(p => { if (piatto) ctx.addPoints(p.id, piatto, { silent: true }); ctx.emote(p.id, 'esulta', 3000); });
       aggiorna();
       banner(testo, `+${piatto} a ${esc(SQ[s].nome)}`, s ? 'b' : 'a');
       if (piatto) { sfx.fanfare(); ctx.confetti({ count: 90 }); }
-      const ultimo = r >= ROUND;
+      const ultimo = r >= ROUND || Math.max(...punti) >= OBIETTIVO;
       ctx.setInfo(`Round ${r} a ${SQ[s].nome} (+${piatto}) · ${SQ[0].nome} ${punti[0]} – ${punti[1]} ${SQ[1].nome}`);
       infoGM('Puoi scoprire le risposte rimaste (in grigio, senza punti)');
       ctx.setControls([
@@ -276,6 +359,7 @@ export default {
     // ======================================================
     //  AZIONI
     // ======================================================
+    const fineGara = () => r >= ROUND || Math.max(...punti) >= OBIETTIVO;
     function rinomina(i, v) {
       salvaNomeSquadra(i, v || '');
       Object.assign(SQ[i], nomiSquadre(cfg.squadre)[i]);
@@ -287,6 +371,7 @@ export default {
       if (id.startsWith('p:') && fase === 'squadre') { const pid = id.slice(2); if (squadra.has(pid)) { squadra.set(pid, 1 - squadra.get(pid)); sfx.click(); schermataSquadre(); } return; }
       if (id.startsWith('gioca:')) return gioca(+id.slice(6));
       if (id.startsWith('r:')) return scopri(+id.slice(2));
+      if (id.startsWith('buzz:')) return buzz(+id.slice(5));
       switch (id) {
         case 'mischia': if (fase === 'squadre') { shuffle(ctx.players()).forEach((p, i) => squadra.set(p.id, i % 2)); sfx.whoosh(); schermataSquadre(); } break;
         case 'inizia': if (fase === 'squadre' && membri(0).length && membri(1).length) nuovoRound(); break;
@@ -295,14 +380,16 @@ export default {
         case 'errore': errore(); break;
         case 'scambia': if (fase === 'gioco') { attiva = 1 - attiva; errori = 0; aggiorna(); controlliGioco(); sfx.whoosh(); } break;
         case 'tutte': if (fase === 'esito') { q.risposte.forEach((_, i) => { if (!rivelate.has(i)) setTimeout(() => scopri(i), 150 * i); }); setTimeout(() => ctx.setControls(ctx.alive ? [
-          { id: 'prossimo', label: r >= ROUND ? 'Risultato finale' : 'Prossimo round', icon: r >= ROUND ? '🏆' : '▶️', style: 'menta' }, { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' }] : []), 1600); } break;
-        case 'prossimo': if (fase === 'esito') { if (r >= ROUND) finale(); else nuovoRound(); } break;
+          { id: 'prossimo', label: fineGara() ? 'Risultato finale' : 'Prossimo round', icon: fineGara() ? '🏆' : '▶️', style: 'menta' }, { id: 'end', label: 'Fine partita', icon: '🏁', style: 'corallo' }] : []), 1600); } break;
+        case 'prossimo': if (fase === 'esito') { if (fineGara()) finale(); else nuovoRound(); } break;
+        case 'faccia': faccia(); break;
         case 'altro': if (fase === 'esito') nuovoRound(); break;
         case 'chiudi': if (fase === 'fine') ctx.end(); break;
         case 'end': if (fase === 'squadre') ctx.end({ podio: false }); else if (fase === 'fine') ctx.end(); else finale(); break;
         case 'next':
           if (fase === 'squadre') azione('inizia');
-          else if (fase === 'intro') gioca(attiva);
+          else if (fase === 'intro') faccia();
+          else if (fase === 'scelta') gioca(fo.vince);
           else if (fase === 'esito') azione('prossimo');
           else if (fase === 'fine') ctx.end();
           break;
@@ -313,10 +400,14 @@ export default {
 
     return {
       onAction: (id, valore) => azione(id, valore),
-      onInput(p, d) { if (d?.a === 'cambia' && fase === 'squadre') azione('p:' + p.id); },
+      onInput(p, d) {
+        if (d?.a === 'cambia' && fase === 'squadre') azione('p:' + p.id);
+        else if (d?.a === 'buzz' && fase === 'faccia' && fo.pid.includes(p.id)) buzz(fo.pid.indexOf(p.id));
+        else if (d?.a === 'gp' && fase === 'scelta' && p.id === fo.pid[fo.vince]) gioca(d.v === 'passa' ? 1 - fo.vince : fo.vince);
+      },
       onKey(e) {
         const k = e.key.toLowerCase();
-        if (/^[0-9]$/.test(k) && ['gioco', 'steal', 'esito'].includes(fase)) scopri(k === '0' ? 9 : +k - 1);
+        if (/^[0-9]$/.test(k) && ['faccia', 'gioco', 'steal', 'esito'].includes(fase)) scopri(k === '0' ? 9 : +k - 1);
         else if (k === 'x') errore();
       },
       onPlayerJoin(p) { assicura(p); if (fase === 'squadre') schermataSquadre(); },
@@ -326,6 +417,19 @@ export default {
 
   phone(view, data, api) {
     css();
+    if (view === 'buzz') {
+      api.root.innerHTML = `<div class="ffp buzz sq${data.sq}"><h1>⚡ Faccia a faccia</h1><p>contro <b>${api.esc(data.contro)}</b></p>
+        <button class="ffp-buzz" id="ffp-b">🔔<span>PREMI!</span></button></div>`;
+      const b = api.root.querySelector('#ffp-b');
+      b.addEventListener('pointerdown', () => { if (b.disabled) return; b.disabled = true; api.vibrate(60); api.sfx?.pop?.(); api.send({ a: 'buzz' }); }, { once: true });
+      return;
+    }
+    if (view === 'scelta') {
+      api.root.innerHTML = `<div class="ffp"><div class="big">${data.emoji}</div><h1>Avete vinto il faccia a faccia!</h1><p>Giocate voi o passate a ${api.esc(data.altri)}?</p>
+        <div class="ffp-gp"><button class="btn big menta" data-v="gioca">▶️ Gioca</button><button class="btn big panna" data-v="passa">🔁 Passa</button></div></div>`;
+      api.root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { api.vibrate(30); api.send({ a: 'gp', v: b.dataset.v }); });
+      return;
+    }
     if (view !== 'squadra') return;
     api.root.innerHTML = `<div class="ffp sq${data.sq}">
       <div class="big">${data.emoji}</div><h1>Sei in ${api.esc(data.nome)}</h1>

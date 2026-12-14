@@ -1,8 +1,8 @@
 {
- "_istruzioni": "Ogni round: 'domanda' (la categoria) e fino a 10 'risposte' in ordine dalla più popolare. Punti: la 1ª vale 10, la 2ª 9… la 10ª 1. Se vuoi punti tuoi aggiungi \"punti\": [35, 20, ...] della stessa lunghezza. errori = quanti errori prima dello STEAL, round = round per partita.",
- "round": 5,
+ "_istruzioni": "Domande e numeri VERI dei sondaggi del Family Feud americano (100 persone intervistate; dataset ProtoQA, CC BY 4.0, github.com/iesl/protoqa-data), tradotte in italiano: tenute solo quelle che funzionano anche qui. 'punti' = quante persone su 100 hanno dato quella risposta. Regole come nel programma: faccia a faccia al buzzer, gioca o passa, 3 errori e furto, round doppi e tripli, vince chi arriva a 'obiettivo'.",
+ "round": 15,
  "errori": 3,
- "mostraCategoria": false,
+ "mostraCategoria": true,
  "squadre": [
   {
    "nome": "Rossi",
@@ -15,679 +15,2730 @@
  ],
  "domande": [
   {
-   "domanda": "Rapper italiani più ascoltati",
+   "domanda": "Nomina qualcosa che potresti vedere fluttuare nel cielo",
    "risposte": [
-    "Sfera Ebbasta",
-    "ANNA",
-    "Shiva",
-    "Geolier",
-    "Lazza",
-    "Tedua",
-    "Marracash",
-    "Guè",
-    "Tony Effe",
-    "Artie 5ive"
+    "Palloncino",
+    "Dirigibile",
+    "Aereo",
+    "Nuvole",
+    "Aquilone"
+   ],
+   "punti": [
+    39,
+    20,
+    14,
+    14,
+    13
    ]
   },
   {
-   "domanda": "Città italiane più popolose",
+   "domanda": "Nomina un motivo per cui la gente chiede un prestito",
    "risposte": [
-    "Roma",
-    "Milano",
-    "Napoli",
-    "Torino",
-    "Palermo",
-    "Genova",
-    "Bologna",
-    "Firenze",
-    "Bari",
-    "Catania"
+    "Comprare casa",
+    "Comprare l'auto",
+    "Università",
+    "Aprire un'attività",
+    "Matrimonio"
+   ],
+   "punti": [
+    57,
+    24,
+    8,
+    3,
+    2
    ]
   },
   {
-   "domanda": "Regioni italiane più popolose",
+   "domanda": "Nomina qualcosa che la gente si fa togliere dal corpo",
    "risposte": [
-    "Lombardia",
-    "Lazio",
-    "Campania",
-    "Sicilia",
-    "Veneto",
-    "Emilia-Romagna",
-    "Piemonte",
-    "Puglia",
-    "Toscana",
-    "Calabria"
+    "Neo",
+    "Tatuaggio",
+    "Denti",
+    "Tonsille",
+    "Verruche",
+    "Peli",
+    "Appendice"
+   ],
+   "punti": [
+    37,
+    21,
+    9,
+    9,
+    8,
+    6,
+    5
    ]
   },
   {
-   "domanda": "Squadre con più scudetti in Serie A",
+   "domanda": "Nomina qualcosa con cui un cane ama giocare",
    "risposte": [
-    "Juventus",
-    "Inter",
-    "Milan",
-    "Genoa",
-    "Torino",
-    "Bologna",
-    "Pro Vercelli",
-    "Napoli",
-    "Roma",
-    "Lazio"
+    "Palla",
+    "Osso",
+    "Giocattoli",
+    "Frisbee",
+    "Scarpe"
+   ],
+   "punti": [
+    50,
+    32,
+    7,
+    6,
+    5
    ]
   },
   {
-   "domanda": "Le pizze più ordinate in Italia",
+   "domanda": "Nomina i fiori più usati a un matrimonio",
    "risposte": [
-    "Margherita",
-    "Diavola",
-    "Capricciosa",
-    "Quattro formaggi",
-    "Marinara",
-    "Prosciutto e funghi",
-    "Quattro stagioni",
-    "Napoletana",
-    "Wurstel e patatine",
-    "Ortolana"
+    "Rose",
+    "Tulipani",
+    "Gigli",
+    "Garofani",
+    "Margherite"
+   ],
+   "punti": [
+    44,
+    23,
+    18,
+    11,
+    3
    ]
   },
   {
-   "domanda": "I gusti di gelato preferiti dagli italiani",
+   "domanda": "Nomina qualcosa che fai per addormentarti in una notte d'estate torrida",
    "risposte": [
-    "Cioccolato",
-    "Pistacchio",
-    "Nocciola",
-    "Stracciatella",
-    "Fiordilatte",
-    "Limone",
-    "Fragola",
-    "Crema",
-    "Caffè",
-    "Cocco"
+    "Condizionatore/Ventilatore",
+    "Doccia o bagno",
+    "Bevanda fresca",
+    "Musica",
+    "Aprire la finestra",
+    "Guardare la TV"
+   ],
+   "punti": [
+    55,
+    23,
+    5,
+    4,
+    4,
+    3
    ]
   },
   {
-   "domanda": "Le cose che si portano in spiaggia",
+   "domanda": "Nomina qualcosa di cui il corpo umano è pieno",
    "risposte": [
-    "Asciugamano",
-    "Crema solare",
-    "Ombrellone",
-    "Costume",
-    "Occhiali da sole",
+    "Peli",
+    "Sangue",
+    "Ossa",
+    "Cellule",
+    "Acqua"
+   ],
+   "punti": [
+    25,
+    20,
+    20,
+    18,
+    17
+   ]
+  },
+  {
+   "domanda": "Nomina una cosa che hanno i televisori di oggi e non quelli di 50 anni fa",
+   "risposte": [
+    "Telecomando",
+    "Colori",
+    "Videoregistratore",
+    "Prese video",
+    "Cavo/Satellite"
+   ],
+   "punti": [
+    58,
+    30,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che serve per giocare a basket",
+   "risposte": [
+    "Pallone",
+    "Canestro",
+    "Giocatori",
+    "Campo",
+    "Scarpe"
+   ],
+   "punti": [
+    54,
+    31,
+    6,
+    5,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che trovi in un hamburger del fast food",
+   "risposte": [
+    "Carne",
+    "Ketchup",
+    "Senape",
+    "Insalata",
+    "Unto",
+    "Cetriolini",
+    "Cipolla"
+   ],
+   "punti": [
+    27,
+    24,
+    16,
+    15,
+    7,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina una parte del corpo di cui il medico ti dice di avere più cura",
+   "risposte": [
+    "Cuore",
+    "Schiena",
+    "Piedi",
+    "Occhi",
+    "Reni"
+   ],
+   "punti": [
+    51,
+    24,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un posto dove odieresti atterrare col paracadute",
+   "risposte": [
     "Acqua",
+    "Letame",
+    "Fango",
+    "Cactus",
+    "Albero",
+    "Rocce",
+    "Sabbia"
+   ],
+   "punti": [
+    35,
+    24,
+    10,
+    9,
+    8,
+    8,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa di cui il computer può fare a meno, ma che peccato non averlo",
+   "risposte": [
+    "Internet",
+    "Mouse",
+    "Stampante",
+    "Casse",
+    "Tastiera"
+   ],
+   "punti": [
+    31,
+    30,
+    16,
+    12,
+    8
+   ]
+  },
+  {
+   "domanda": "Nomina un motivo per cambiare posto in aereo",
+   "risposte": [
+    "Volere finestrino o corridoio",
+    "Vicino fastidioso",
+    "Bambino che piange",
+    "Troppo stretto",
+    "Vicino che puzza",
+    "Turbolenze"
+   ],
+   "punti": [
+    34,
+    32,
+    11,
+    9,
+    8,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che potresti dimenticare acceso",
+   "risposte": [
+    "Luci",
+    "Forno",
+    "Ferro da stiro",
+    "TV",
+    "Stufetta"
+   ],
+   "punti": [
+    37,
+    25,
+    21,
+    11,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina uno sport acquatico pericoloso",
+   "risposte": [
+    "Sci nautico",
+    "Surf",
+    "Barca",
+    "Moto d'acqua",
+    "Immersioni",
+    "Pallanuoto",
+    "Rafting"
+   ],
+   "punti": [
+    45,
+    16,
+    12,
+    8,
+    7,
+    6,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che un regista urla sul set",
+   "risposte": [
+    "Stop",
+    "Azione",
+    "Cinque minuti di pausa",
+    "Silenzio"
+   ],
+   "punti": [
+    55,
+    36,
+    6,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un tuo oggetto con cui non ti seppellirebbero mai",
+   "risposte": [
+    "Gioielli",
+    "Auto",
+    "Soldi",
+    "Animale",
+    "TV",
+    "Computer"
+   ],
+   "punti": [
+    29,
+    24,
+    20,
+    7,
+    5,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina l'età in cui un ragazzo non vuole più essere chiamato \"bambino\"",
+   "risposte": [
+    "13",
+    "18",
+    "16",
+    "14",
+    "21",
+    "15",
+    "12"
+   ],
+   "punti": [
+    24,
+    22,
+    20,
+    10,
+    8,
+    6,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che un ragazzino rimanda fino alla fine dell'estate",
+   "risposte": [
+    "Libri da leggere",
+    "Compiti",
+    "Pulire camera",
+    "Tagliarsi i capelli",
+    "Shopping per la scuola",
+    "Studiare"
+   ],
+   "punti": [
+    46,
+    27,
+    9,
+    7,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che gli uomini adulti chiedono ancora alla mamma",
+   "risposte": [
+    "Cucinare",
+    "Lavare/stirare",
+    "Prestare soldi",
+    "Fare la spesa",
+    "Cantare",
+    "Dare un passaggio"
+   ],
+   "punti": [
+    47,
+    39,
+    7,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ti spruzzi addosso e brucia se va negli occhi",
+   "risposte": [
+    "Profumo",
+    "Antizanzare",
+    "Lacca",
+    "Crema solare",
+    "Deodorante"
+   ],
+   "punti": [
+    34,
+    26,
+    19,
+    15,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un film ambientato nello spazio",
+   "risposte": [
+    "Star Wars",
+    "Star Trek",
+    "2001 Odissea nello spazio",
+    "Lost in Space",
+    "Apollo 13",
+    "Alien"
+   ],
+   "punti": [
+    39,
+    27,
+    11,
+    6,
+    5,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che i bambini fanno con la neve e i genitori no",
+   "risposte": [
+    "Mangiarla",
+    "Palle di neve",
+    "Angeli nella neve",
+    "Pupazzo di neve",
+    "Slittino"
+   ],
+   "punti": [
+    34,
+    21,
+    16,
+    15,
+    9
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che odieresti del vivere in una fattoria",
+   "risposte": [
+    "Puzza",
+    "Lavori",
+    "Svegliarsi presto",
+    "Isolamento",
+    "Animali",
+    "Insetti"
+   ],
+   "punti": [
+    35,
+    30,
+    13,
+    6,
+    5,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che potresti trovare sul parabrezza dell'auto",
+   "risposte": [
+    "Multa",
+    "Volantini",
+    "Cacca di uccello",
+    "Tergicristalli",
+    "Adesivi",
+    "Insetti"
+   ],
+   "punti": [
+    28,
+    22,
+    16,
+    15,
+    8,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che porti con te ovunque vai",
+   "risposte": [
+    "Chiavi",
+    "Computer",
     "Telefono",
-    "Libro",
-    "Panini",
-    "Cappello"
+    "Portafoglio",
+    "Carta di credito"
+   ],
+   "punti": [
+    47,
+    25,
+    13,
+    10,
+    5
    ]
   },
   {
-   "domanda": "Le cose che fai appena sveglio",
+   "domanda": "Quando ti lasci con qualcuno, nomina una sua cosa che butti via",
    "risposte": [
-    "Guardo il telefono",
-    "Vado in bagno",
-    "Caffè",
-    "Spengo la sveglia",
-    "Mi lavo la faccia",
-    "Colazione",
-    "Mi stiracchio",
-    "Bevo acqua",
-    "Mi vesto",
-    "Torno a dormire"
+    "Foto",
+    "Vestiti",
+    "Lettere/biglietti",
+    "Anello/gioielli",
+    "Numero di telefono"
+   ],
+   "punti": [
+    59,
+    19,
+    9,
+    8,
+    3
    ]
   },
   {
-   "domanda": "Scuse per arrivare in ritardo",
+   "domanda": "Nomina chi meno ti aspetteresti che ti truffi",
    "risposte": [
-    "Traffico",
-    "Treno in ritardo",
-    "Sveglia non suonata",
-    "Non trovavo parcheggio",
-    "Il cane",
-    "Ho perso le chiavi",
-    "Sciopero",
-    "Mi sono sentito male",
-    "Pioggia",
-    "Ho sbagliato strada"
+    "Mamma",
+    "Fidanzato/a",
+    "Papà",
+    "Migliore amico",
+    "Sorella",
+    "Nonna"
+   ],
+   "punti": [
+    59,
+    20,
+    7,
+    5,
+    5,
+    3
    ]
   },
   {
-   "domanda": "Animali domestici più diffusi",
+   "domanda": "Nomina un motivo per cui un ristorante non ti fa pagare il pranzo",
+   "risposte": [
+    "Insetti nel piatto",
+    "Servizio pessimo",
+    "Cibo orribile",
+    "Capello nel piatto",
+    "Attesa lunga",
+    "Compleanno",
+    "Promozione"
+   ],
+   "punti": [
+    38,
+    19,
+    16,
+    12,
+    4,
+    2,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina un animale domestico",
    "risposte": [
     "Cane",
     "Gatto",
-    "Pesci",
-    "Uccellini",
-    "Coniglio",
     "Criceto",
-    "Tartaruga",
     "Porcellino d'India",
-    "Furetto",
-    "Serpente"
+    "Pesce rosso"
+   ],
+   "punti": [
+    36,
+    26,
+    21,
+    10,
+    7
    ]
   },
   {
-   "domanda": "I lavori che i bambini sognano di fare",
+   "domanda": "Anche in una casa ordinata, nomina un posto dove si nasconde il disordine",
    "risposte": [
-    "Calciatore",
-    "Medico",
-    "Youtuber",
-    "Veterinario",
-    "Astronauta",
-    "Poliziotto",
-    "Insegnante",
-    "Cantante",
-    "Pompiere",
-    "Cuoco"
+    "Armadio",
+    "Sotto il letto",
+    "Soffitta",
+    "Garage",
+    "Cassetto della cucina",
+    "Cantina"
+   ],
+   "punti": [
+    33,
+    21,
+    18,
+    15,
+    4,
+    4
    ]
   },
   {
-   "domanda": "Le app più usate sul telefono",
+   "domanda": "Nomina qualcosa a cui i genitori danno la colpa se il figlio si comporta male",
    "risposte": [
-    "WhatsApp",
-    "Instagram",
-    "TikTok",
-    "YouTube",
-    "Google",
-    "Facebook",
-    "Spotify",
-    "Gmail",
-    "Telegram",
-    "Netflix"
+    "TV/film/videogiochi",
+    "Amici",
+    "Scuola",
+    "Altri genitori",
+    "Non sta bene",
+    "Musica"
+   ],
+   "punti": [
+    35,
+    30,
+    8,
+    8,
+    7,
+    4
    ]
   },
   {
-   "domanda": "Cose che si trovano in una borsa da donna",
+   "domanda": "Nomina qualcosa su cui una persona può essere schizzinosa",
    "risposte": [
-    "Portafoglio",
-    "Chiavi",
-    "Telefono",
-    "Fazzoletti",
-    "Rossetto",
-    "Occhiali",
-    "Assorbenti",
-    "Caricabatterie",
-    "Gomme da masticare",
-    "Specchietto"
-   ]
-  },
-  {
-   "domanda": "Le cose che rendono una festa bella",
-   "risposte": [
-    "Musica",
-    "Alcol",
     "Cibo",
-    "Amici",
-    "Ballare",
-    "Giochi",
-    "Luci",
-    "Gente nuova",
-    "Karaoke",
-    "Torta"
-   ]
-  },
-  {
-   "domanda": "Le materie scolastiche più odiate",
-   "risposte": [
-    "Matematica",
-    "Latino",
-    "Fisica",
-    "Chimica",
-    "Storia",
-    "Filosofia",
-    "Greco",
-    "Inglese",
-    "Educazione fisica",
-    "Religione"
-   ]
-  },
-  {
-   "domanda": "Le cose che si regalano a Natale",
-   "risposte": [
-    "Profumo",
     "Vestiti",
-    "Libri",
-    "Giochi",
-    "Gioielli",
-    "Panettone",
-    "Calzini",
-    "Videogiochi",
-    "Buoni regalo",
-    "Tecnologia"
+    "Capelli",
+    "Partner",
+    "Auto"
+   ],
+   "punti": [
+    58,
+    19,
+    9,
+    5,
+    3
    ]
   },
   {
-   "domanda": "Gli sport più seguiti in Italia",
+   "domanda": "Nomina un motivo per cui due amici litigano",
    "risposte": [
-    "Calcio",
-    "Tennis",
-    "Formula 1",
-    "Pallavolo",
-    "Basket",
-    "MotoGP",
-    "Ciclismo",
-    "Sci",
-    "Nuoto",
-    "Atletica"
-   ]
-  },
-  {
-   "domanda": "Marche di auto più vendute in Italia",
-   "risposte": [
-    "Fiat",
-    "Volkswagen",
-    "Toyota",
-    "Dacia",
-    "Peugeot",
-    "Renault",
-    "Jeep",
-    "Ford",
-    "Audi",
-    "BMW"
-   ]
-  },
-  {
-   "domanda": "Cose che si fanno in vacanza",
-   "risposte": [
-    "Mare",
-    "Dormire",
-    "Mangiare",
-    "Visitare musei",
-    "Foto",
-    "Shopping",
-    "Leggere",
-    "Discoteca",
-    "Escursioni",
-    "Prendere il sole"
-   ]
-  },
-  {
-   "domanda": "I cibi più amati della cucina italiana",
-   "risposte": [
-    "Pizza",
-    "Pasta",
-    "Lasagne",
-    "Carbonara",
-    "Tiramisù",
-    "Risotto",
-    "Parmigiana",
-    "Gelato",
-    "Arancini",
-    "Mozzarella"
-   ]
-  },
-  {
-   "domanda": "Le cose più fastidiose in treno",
-   "risposte": [
-    "Ritardi",
-    "Gente che urla al telefono",
-    "Mancanza di posto",
-    "Caldo",
-    "Puzza",
-    "Bambini che piangono",
-    "Musica alta",
-    "Bagni sporchi",
-    "Wifi che non va",
-    "Piedi sui sedili"
-   ]
-  },
-  {
-   "domanda": "Motivi per litigare con il partner",
-   "risposte": [
-    "Gelosia",
     "Soldi",
-    "Faccende di casa",
-    "Telefono",
-    "Ritardi",
-    "Suoceri",
-    "Amici",
-    "Vacanze",
-    "Cosa guardare in TV",
-    "Dove mangiare"
+    "Figli",
+    "Fidanzati/matrimonio",
+    "Trasferimento",
+    "Discussioni"
+   ],
+   "punti": [
+    33,
+    27,
+    22,
+    11,
+    7
    ]
   },
   {
-   "domanda": "I cartoni animati anni '90 più amati",
+   "domanda": "Nomina un motivo per mettersi un cappello",
    "risposte": [
-    "Dragon Ball",
-    "Pokémon",
-    "Sailor Moon",
-    "Holly e Benji",
-    "Simpson",
-    "Lupin",
-    "Doraemon",
-    "Detective Conan",
-    "Digimon",
-    "Tartarughe Ninja"
+    "Sole",
+    "Capelli in disordine",
+    "Pioggia",
+    "Calvizie",
+    "Taglio sbagliato",
+    "Freddo"
+   ],
+   "punti": [
+    32,
+    30,
+    16,
+    8,
+    5,
+    3
    ]
   },
   {
-   "domanda": "Le cose che si dicono quando si è ubriachi",
+   "domanda": "Nomina un posto dove nascondi la chiave di riserva",
    "risposte": [
-    "Ti voglio bene",
-    "Non sono ubriaco",
-    "Un ultimo giro",
-    "Scrivo al mio ex",
-    "Sei il mio migliore amico",
-    "Andiamo a mangiare",
-    "Domani non bevo più",
-    "Voglio ballare",
-    "Cantiamo",
-    "Chiamiamo un taxi"
+    "Sotto lo zerbino",
+    "Sotto un sasso",
+    "Vaso di fiori",
+    "Dal vicino",
+    "Cassetto"
+   ],
+   "punti": [
+    45,
+    20,
+    15,
+    12,
+    7
    ]
   },
   {
-   "domanda": "Cose che si comprano al supermercato",
+   "domanda": "Nomina un attrezzo che trovi in garage",
    "risposte": [
-    "Pane",
-    "Latte",
+    "Martello",
+    "Chiave inglese",
+    "Cacciavite",
+    "Tosaerba",
+    "Rastrello",
+    "Sega",
+    "Pala"
+   ],
+   "punti": [
+    38,
+    16,
+    14,
+    10,
+    9,
+    7,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa di tuo che un ficcanaso proverebbe a spiare",
+   "risposte": [
+    "Diario",
+    "Conto in banca",
+    "Computer",
+    "Password",
+    "Posta"
+   ],
+   "punti": [
+    54,
+    20,
+    9,
+    8,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un cibo da sciacquare subito dal piatto o diventa duro come un sasso",
+   "risposte": [
+    "Uovo",
+    "Formaggio fuso",
     "Pasta",
-    "Frutta",
-    "Verdura",
-    "Acqua",
-    "Uova",
-    "Carne",
-    "Biscotti",
-    "Carta igienica"
+    "Purè",
+    "Cereali/porridge"
+   ],
+   "punti": [
+    31,
+    29,
+    18,
+    12,
+    8
    ]
   },
   {
-   "domanda": "Cose che fanno paura",
+   "domanda": "Nomina qualcosa che non metteresti mai in palestra",
    "risposte": [
-    "Ragni",
-    "Buio",
-    "Morte",
-    "Altezza",
-    "Serpenti",
-    "Fantasmi",
-    "Solitudine",
-    "Clown",
-    "Aerei",
-    "Dentista"
+    "Tacchi alti",
+    "Jeans",
+    "Vestito/gonna",
+    "Costume da bagno",
+    "Giacca e cravatta",
+    "Stivali"
+   ],
+   "punti": [
+    24,
+    23,
+    21,
+    12,
+    11,
+    5
    ]
   },
   {
-   "domanda": "I personaggi Disney più famosi",
+   "domanda": "Nomina una faccenda di casa che ti sembra di fare in continuazione",
    "risposte": [
-    "Topolino",
-    "Paperino",
-    "Pippo",
-    "Minnie",
-    "Paperina",
-    "Pluto",
-    "Paperon de' Paperoni",
-    "Cenerentola",
-    "Biancaneve",
-    "Simba"
-   ]
-  },
-  {
-   "domanda": "I cantanti italiani più famosi nel mondo",
-   "risposte": [
-    "Andrea Bocelli",
-    "Laura Pausini",
-    "Eros Ramazzotti",
-    "Måneskin",
-    "Luciano Pavarotti",
-    "Zucchero",
-    "Domenico Modugno",
-    "Adriano Celentano",
-    "Il Volo",
-    "Raffaella Carrà"
-   ]
-  },
-  {
-   "domanda": "Le cose che si trovano in una cucina",
-   "risposte": [
-    "Frigorifero",
-    "Forno",
-    "Pentole",
     "Piatti",
-    "Bicchieri",
-    "Posate",
-    "Lavandino",
-    "Microonde",
-    "Tavolo",
-    "Caffettiera"
+    "Bucato",
+    "Spolverare",
+    "Spazzare",
+    "Aspirapolvere",
+    "Cucinare"
+   ],
+   "punti": [
+    39,
+    34,
+    10,
+    6,
+    6,
+    5
    ]
   },
   {
-   "domanda": "Le capitali europee più visitate",
+   "domanda": "Nomina un frutto usato per descrivere il corpo di una donna",
    "risposte": [
-    "Parigi",
-    "Londra",
-    "Roma",
-    "Barcellona",
-    "Amsterdam",
-    "Berlino",
-    "Praga",
-    "Vienna",
-    "Madrid",
-    "Lisbona"
+    "Pera",
+    "Melone",
+    "Mela",
+    "Pesca",
+    "Ciliegia"
+   ],
+   "punti": [
+    38,
+    37,
+    6,
+    5,
+    4
    ]
   },
   {
-   "domanda": "Cose che si fanno sotto la doccia",
+   "domanda": "A parte nuotare, nomina qualcosa che la gente fa per rinfrescarsi d'estate",
+   "risposte": [
+    "Bibite fresche",
+    "Gelato",
+    "Ventilatore",
+    "Doccia fredda",
+    "Condizionatore",
+    "Stare all'ombra"
+   ],
+   "punti": [
+    26,
+    18,
+    17,
+    14,
+    14,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un talento che fa male vedere fare a un dilettante",
    "risposte": [
     "Cantare",
-    "Lavarsi i capelli",
-    "Pensare",
-    "Fare pipì",
-    "Radersi",
-    "Piangere",
-    "Sapone",
-    "Balsamo",
-    "Ascoltare musica",
-    "Prove di discorsi"
-   ]
-  },
-  {
-   "domanda": "Le serie TV più famose di sempre",
-   "risposte": [
-    "Friends",
-    "Breaking Bad",
-    "Il Trono di Spade",
-    "La casa di carta",
-    "Stranger Things",
-    "I Simpson",
-    "The Office",
-    "Squid Game",
-    "Lost",
-    "Gomorra"
-   ]
-  },
-  {
-   "domanda": "Cose che si portano in campeggio",
-   "risposte": [
-    "Tenda",
-    "Sacco a pelo",
-    "Torcia",
-    "Fornelletto",
-    "Acqua",
-    "Zanzariera",
-    "Coltellino",
-    "Cibo in scatola",
-    "Materassino",
-    "Carta igienica"
-   ]
-  },
-  {
-   "domanda": "Le cose che gli italiani fanno a Ferragosto",
-   "risposte": [
-    "Mare",
-    "Grigliata",
-    "Gita fuori porta",
-    "Montagna",
-    "Pranzo in famiglia",
-    "Gavettoni",
-    "Fuochi d'artificio",
-    "Falò in spiaggia",
-    "Riposo",
-    "Lavoro"
-   ]
-  },
-  {
-   "domanda": "I piatti tipici di Natale",
-   "risposte": [
-    "Panettone",
-    "Pandoro",
-    "Tortellini in brodo",
-    "Capitone",
-    "Cotechino e lenticchie",
-    "Baccalà",
-    "Struffoli",
-    "Lasagne",
-    "Torrone",
-    "Agnolotti"
-   ]
-  },
-  {
-   "domanda": "Cose che si fanno al primo appuntamento",
-   "risposte": [
-    "Cena",
-    "Aperitivo",
-    "Cinema",
-    "Passeggiata",
-    "Bacio",
-    "Gelato",
-    "Parlare",
-    "Caffè",
+    "Boxe/lotta",
+    "Magia/circo",
     "Ballare",
-    "Concerto"
+    "Fare il comico",
+    "Suonare"
+   ],
+   "punti": [
+    33,
+    21,
+    19,
+    15,
+    7,
+    3
    ]
   },
   {
-   "domanda": "Cose che puzzano",
+   "domanda": "Nomina qualcosa che fai appena sceso da delle montagne russe",
    "risposte": [
-    "Calzini",
-    "Piedi",
-    "Spazzatura",
-    "Uova marce",
-    "Fogna",
+    "Vomitare",
+    "Girare la testa",
+    "Sedersi",
+    "Ridere",
+    "Rifare la fila",
+    "Fare un respiro profondo",
+    "Andare in bagno"
+   ],
+   "punti": [
+    40,
+    12,
+    11,
+    9,
+    7,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina una parte del corpo che si raggrinzisce",
+   "risposte": [
+    "Dita",
+    "Occhi",
+    "Fronte",
+    "Naso",
+    "Collo"
+   ],
+   "punti": [
+    36,
+    24,
+    19,
+    12,
+    9
+   ]
+  },
+  {
+   "domanda": "Nomina una decisione che cambia tutta la vita",
+   "risposte": [
+    "Sposarsi",
+    "Avere figli",
+    "Lavoro/carriera",
+    "Studi",
+    "Comprare casa",
+    "Andare in pensione"
+   ],
+   "punti": [
+    46,
+    15,
+    14,
+    10,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina un regalo che un ospite porta a cena",
+   "risposte": [
+    "Bottiglia di vino",
+    "Fiori",
+    "Torta",
+    "Crostata",
+    "Pane"
+   ],
+   "punti": [
+    46,
+    30,
+    11,
+    8,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che si compra \"in stick\"",
+   "risposte": [
+    "Gomme da masticare",
+    "Deodorante",
+    "Burro",
+    "Rossetto",
+    "Colla"
+   ],
+   "punti": [
+    40,
+    31,
+    16,
+    6,
+    2
+   ]
+  },
+  {
+   "domanda": "Se fossi una forma geometrica, quale saresti?",
+   "risposte": [
+    "Triangolo",
+    "Cerchio",
+    "Quadrato",
+    "Ovale",
+    "Rettangolo",
+    "Rombo",
+    "Stella"
+   ],
+   "punti": [
+    33,
+    22,
+    14,
+    9,
+    9,
+    4,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina un dolce fatto con la frutta",
+   "risposte": [
+    "Crostata",
+    "Macedonia",
+    "Gelatina",
+    "Torta alle fragole",
+    "Banana split",
+    "Plumcake alla frutta",
+    "Sorbetto"
+   ],
+   "punti": [
+    46,
+    13,
+    9,
+    9,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un modo per far piacere il pesce a chi è schizzinoso",
+   "risposte": [
+    "Friggerlo",
+    "Condirlo",
+    "Impanarlo",
+    "Nasconderlo",
+    "Salsa"
+   ],
+   "punti": [
+    51,
+    31,
+    7,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che metti sulle ascelle se hai finito il deodorante",
+   "risposte": [
+    "Profumo",
+    "Borotalco",
+    "Bicarbonato",
+    "Sapone",
+    "Crema",
+    "Limone"
+   ],
+   "punti": [
+    37,
+    25,
+    15,
+    12,
+    3,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che fai bloccato nel traffico",
+   "risposte": [
+    "Ascoltare la radio",
+    "Cantare",
+    "Telefonare",
+    "Messaggiare",
+    "Leggere"
+   ],
+   "punti": [
+    43,
+    20,
+    17,
+    11,
+    9
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ti faceva fare la mamma e che faresti anche nell'esercito",
+   "risposte": [
+    "Rifare il letto",
+    "Mettere in ordine",
+    "Lavare i piatti",
+    "Pulire il bagno",
+    "Bucato",
+    "Obbedire",
+    "Piegare i vestiti"
+   ],
+   "punti": [
+    55,
+    13,
+    10,
+    5,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa senza cui un supereroe sarebbe inutile",
+   "risposte": [
+    "Volare",
+    "Costume",
+    "Superforza",
+    "Spalla",
+    "Vista a raggi X"
+   ],
+   "punti": [
+    53,
+    25,
+    6,
+    5,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che fa puzzare la macchina",
+   "risposte": [
+    "Sigarette",
+    "Frutta marcia",
+    "Latte andato a male",
     "Pesce",
-    "Peti",
-    "Formaggio",
+    "Cane bagnato",
     "Sudore",
-    "Bagno pubblico"
+    "Cipolla"
+   ],
+   "punti": [
+    56,
+    8,
+    8,
+    7,
+    6,
+    5,
+    3
    ]
   },
   {
-   "domanda": "Strumenti musicali più suonati",
+   "domanda": "Nomina qualcosa che va col vento",
    "risposte": [
-    "Chitarra",
-    "Pianoforte",
-    "Batteria",
-    "Violino",
-    "Basso",
-    "Flauto",
-    "Sassofono",
-    "Tromba",
-    "Ukulele",
-    "Fisarmonica"
+    "Mulino a vento",
+    "Barca a vela",
+    "Aquilone",
+    "Foglie",
+    "Mongolfiera",
+    "Ventilatore"
+   ],
+   "punti": [
+    32,
+    29,
+    17,
+    6,
+    4,
+    3
    ]
   },
   {
-   "domanda": "Le cose che si perdono più spesso",
+   "domanda": "Nomina un frutto che trovi sempre nella macedonia",
+   "risposte": [
+    "Uva",
+    "Mela",
+    "Fragole",
+    "Ananas",
+    "Arancia",
+    "Banana"
+   ],
+   "punti": [
+    26,
+    23,
+    19,
+    9,
+    7,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un modo per capire che il prof ha la giornata storta",
+   "risposte": [
+    "Urla tanto",
+    "È scontroso",
+    "Compiti in più",
+    "Dà punizioni",
+    "Faccia scura"
+   ],
+   "punti": [
+    36,
+    22,
+    19,
+    16,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ogni sposa vuole al suo matrimonio",
+   "risposte": [
+    "Fiori",
+    "Torta",
+    "Lo sposo",
+    "Anello",
+    "Abito bianco",
+    "Famiglia",
+    "Regali"
+   ],
+   "punti": [
+    29,
+    26,
+    16,
+    10,
+    8,
+    5,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che si vede che è finto in un film trash",
+   "risposte": [
+    "Sangue",
+    "Scene d'amore",
+    "Scenografia",
+    "Recitazione",
+    "Mostri",
+    "Scene di lotta"
+   ],
+   "punti": [
+    50,
+    13,
+    12,
+    10,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che salti quando stai male",
+   "risposte": [
+    "Pasti",
+    "Lavoro",
+    "Scuola",
+    "Faccende",
+    "Medicine",
+    "Pranzi di famiglia"
+   ],
+   "punti": [
+    56,
+    23,
+    4,
+    4,
+    4,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina uno snack da tenere sulla scrivania al lavoro",
+   "risposte": [
+    "Popcorn",
+    "Biscotti",
+    "Salatini",
+    "Cioccolato",
+    "Arachidi"
+   ],
+   "punti": [
+    42,
+    29,
+    17,
+    8,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che una ricetta ti dice di fare e che suona violento",
+   "risposte": [
+    "Sbattere",
+    "Frustare",
+    "Battere",
+    "Tritare",
+    "Schiacciare",
+    "Macinare"
+   ],
+   "punti": [
+    43,
+    31,
+    14,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ti serve per essere felice",
+   "risposte": [
+    "Soldi",
+    "Amore",
+    "Famiglia",
+    "Amici",
+    "Salute",
+    "Cibo"
+   ],
+   "punti": [
+    47,
+    34,
+    7,
+    5,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che è più buono al naturale che alla frutta",
+   "risposte": [
+    "Acqua",
+    "Yogurt",
+    "Gomma da masticare",
+    "Latte",
+    "Tè",
+    "Medicine",
+    "Bibita"
+   ],
+   "punti": [
+    43,
+    25,
+    11,
+    10,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che il corpo ti dice di fare",
+   "risposte": [
+    "Dormire",
+    "Mangiare",
+    "Andare in bagno",
+    "Respirare",
+    "Muoverti"
+   ],
+   "punti": [
+    40,
+    31,
+    16,
+    8,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che si trova all'aperto e che la gente colleziona",
+   "risposte": [
+    "Sassi",
+    "Conchiglie",
+    "Farfalle",
+    "Foglie",
+    "Fiori"
+   ],
+   "punti": [
+    48,
+    24,
+    11,
+    10,
+    7
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa a cui pensi se dico Cina",
+   "risposte": [
+    "Cibo cinese",
+    "Muraglia cinese",
+    "Made in China",
+    "Tanta gente",
+    "Bacchette",
+    "Panda"
+   ],
+   "punti": [
+    40,
+    17,
+    14,
+    13,
+    10,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un punto del corpo dove ci si strappa un muscolo",
+   "risposte": [
+    "Gamba",
+    "Coscia",
+    "Schiena",
+    "Collo",
+    "Inguine"
+   ],
+   "punti": [
+    55,
+    21,
+    10,
+    5,
+    5
+   ]
+  },
+  {
+   "domanda": "Oltre a bere il caffè, cosa fa la gente al bar?",
+   "risposte": [
+    "Chiacchierare",
+    "Leggere",
+    "Mangiare",
+    "Usare il computer",
+    "Fumare"
+   ],
+   "punti": [
+    33,
+    21,
+    20,
+    18,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che si fa in ginocchio",
+   "risposte": [
+    "Pulire/strofinare",
+    "Pregare",
+    "Gattonare",
+    "Esercizi",
+    "Cercare qualcosa",
+    "Giocare"
+   ],
+   "punti": [
+    47,
+    30,
+    9,
+    5,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che porti sotto la doccia",
+   "risposte": [
+    "Sapone",
+    "Shampoo",
+    "Spugna",
+    "Asciugamano",
+    "Rasoio"
+   ],
+   "punti": [
+    47,
+    23,
+    16,
+    9,
+    5
+   ]
+  },
+  {
+   "domanda": "Quanti giorni dura un raffreddore?",
+   "risposte": [
+    "7",
+    "3",
+    "5",
+    "4",
+    "6"
+   ],
+   "punti": [
+    36,
+    25,
+    17,
+    10,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un motivo per non lasciare la mancia al cameriere",
+   "risposte": [
+    "Servizio pessimo",
+    "Maleducato",
+    "Lento",
+    "Cibo cattivo",
+    "Ordine sbagliato"
+   ],
+   "punti": [
+    51,
+    23,
+    6,
+    5,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa da non lasciare fuori quando fa caldo",
+   "risposte": [
+    "Cibo",
+    "Animale",
+    "Ghiaccio",
+    "Bibita",
+    "Crema solare",
+    "Elettronica"
+   ],
+   "punti": [
+    58,
+    11,
+    11,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina una lingua straniera che di solito non insegnano a scuola",
+   "risposte": [
+    "Giapponese",
+    "Cinese",
+    "Latino",
+    "Russo",
+    "Tedesco"
+   ],
+   "punti": [
+    29,
+    23,
+    21,
+    18,
+    9
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che fai a un colloquio e che ti garantisce di non essere preso",
+   "risposte": [
+    "Masticare la gomma",
+    "Mentire",
+    "Fare una puzzetta",
+    "Dire parolacce",
+    "Fumare",
+    "Addormentarti",
+    "Arrivare tardi"
+   ],
+   "punti": [
+    28,
+    20,
+    20,
+    11,
+    9,
+    5,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che vola",
+   "risposte": [
+    "Uccelli",
+    "Aerei",
+    "Farfalla",
+    "Mosca",
+    "Api",
+    "Aquilone"
+   ],
+   "punti": [
+    38,
+    22,
+    12,
+    10,
+    7,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che andrebbe fatto con due mani ma la gente fa con una",
+   "risposte": [
+    "Guidare",
+    "Mangiare",
+    "Scrivere al computer",
+    "Applaudire",
+    "Andare in bici"
+   ],
+   "punti": [
+    49,
+    24,
+    17,
+    5,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che trovi in una cassetta degli attrezzi",
+   "risposte": [
+    "Martello",
+    "Cacciavite",
+    "Chiave inglese",
+    "Pinze",
+    "Chiodi"
+   ],
+   "punti": [
+    36,
+    29,
+    21,
+    9,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina un'attività extrascolastica che i genitori dicono faccia bene ai figli",
+   "risposte": [
+    "Sport di squadra",
+    "Musica",
+    "Danza",
+    "Teatro",
+    "Arti marziali"
+   ],
+   "punti": [
+    36,
+    22,
+    21,
+    12,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che gli adolescenti fanno per ore e ore",
+   "risposte": [
+    "Computer/videogiochi",
+    "Stare al telefono",
+    "TV/film",
+    "Ballare",
+    "Ascoltare musica",
+    "Shopping"
+   ],
+   "punti": [
+    38,
+    32,
+    12,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina una parte del corpo dove gli uomini mettono il profumo",
+   "risposte": [
+    "Collo",
+    "Viso/guance",
+    "Petto",
+    "Dietro le orecchie",
+    "Ascelle",
+    "Spalle"
+   ],
+   "punti": [
+    48,
+    30,
+    14,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina un animale che vive nell'oceano ma non in uno stagno",
+   "risposte": [
+    "Squalo",
+    "Balena",
+    "Delfino",
+    "Polpo",
+    "Foca"
+   ],
+   "punti": [
+    44,
+    24,
+    16,
+    7,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che odi che ti interrompano mentre la fai",
+   "risposte": [
+    "Mangiare",
+    "Parlare",
+    "Dormire",
+    "Leggere",
+    "Fare il bagno"
+   ],
+   "punti": [
+    25,
+    24,
+    19,
+    16,
+    15
+   ]
+  },
+  {
+   "domanda": "Senza parlare, nomina un modo per dire grazie",
+   "risposte": [
+    "Fare sì con la testa",
+    "Abbraccio",
+    "Stretta di mano",
+    "Sorriso",
+    "Fiori"
+   ],
+   "punti": [
+    32,
+    22,
+    20,
+    15,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che una donna non vuole mai vedere sul viso allo specchio",
+   "risposte": [
+    "Brufolo",
+    "Rughe",
+    "Peli",
+    "Cibo",
+    "Trucco sbavato"
+   ],
+   "punti": [
+    44,
+    39,
+    7,
+    2,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina un rumore che senti in casa solo quando tutti dormono",
+   "risposte": [
+    "Russare",
+    "Ticchettio dell'orologio",
+    "Caldaia/condizionatore",
+    "Grilli/topi",
+    "Scricchiolii",
+    "Rubinetto che gocciola",
+    "Frigorifero"
+   ],
+   "punti": [
+    32,
+    28,
+    14,
+    8,
+    7,
+    4,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un animale con la coda soffice",
+   "risposte": [
+    "Coniglio",
+    "Gatto",
+    "Scoiattolo",
+    "Cane/husky",
+    "Volpe",
+    "Puzzola"
+   ],
+   "punti": [
+    41,
+    19,
+    14,
+    12,
+    7,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un oggetto comune che puoi usare per difenderti",
    "risposte": [
     "Chiavi",
-    "Telefono",
-    "Occhiali",
-    "Calzini",
-    "Ombrello",
-    "Portafoglio",
-    "Penne",
-    "Telecomando",
-    "Auricolari",
-    "Pazienza"
+    "Spray al peperoncino",
+    "Penna",
+    "Coltellino",
+    "Lima per unghie",
+    "Borsa"
+   ],
+   "punti": [
+    53,
+    13,
+    10,
+    7,
+    4,
+    2
    ]
   },
   {
-   "domanda": "Le bevande più bevute dagli italiani",
+   "domanda": "Nomina qualcosa che cambia colore",
    "risposte": [
-    "Acqua",
+    "Camaleonte",
+    "Foglie",
+    "Cielo",
+    "Occhi",
+    "Capelli"
+   ],
+   "punti": [
+    37,
+    24,
+    24,
+    8,
+    7
+   ]
+  },
+  {
+   "domanda": "Nomina cosa rimandi sempre all'ultimo minuto prima delle feste",
+   "risposte": [
+    "Regali",
+    "Cucinare",
+    "Pulire casa",
+    "Incartare i regali",
+    "Addobbare"
+   ],
+   "punti": [
+    42,
+    22,
+    19,
+    8,
+    8
+   ]
+  },
+  {
+   "domanda": "Nomina un motivo per non dare il telefono a un figlio adolescente",
+   "risposte": [
+    "Brutti voti",
+    "Bolletta",
+    "Costa troppo",
+    "Troppo piccolo",
+    "Ragazzi",
+    "Irresponsabile"
+   ],
+   "punti": [
+    34,
+    31,
+    16,
+    12,
+    4,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina un pezzo dell'auto che la gente cambia da sola",
+   "risposte": [
+    "Gomma",
+    "Lampadina",
+    "Tergicristalli",
+    "Candele",
+    "Batteria",
+    "Filtro dell'aria"
+   ],
+   "punti": [
+    23,
+    19,
+    18,
+    11,
+    11,
+    11
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che non impari a scuola",
+   "risposte": [
+    "Buone maniere",
+    "Buon senso",
+    "Lavori di casa",
+    "Religione",
+    "Fare il genitore",
+    "Camminare"
+   ],
+   "punti": [
+    35,
+    29,
+    15,
+    8,
+    8,
+    5
+   ]
+  },
+  {
+   "domanda": "Con l'età, nomina una parte del corpo di un uomo dove crescono più peli",
+   "risposte": [
+    "Orecchie",
+    "Schiena",
+    "Petto",
+    "Faccia",
+    "Naso",
+    "Sedere"
+   ],
+   "punti": [
+    49,
+    18,
+    12,
+    6,
+    4,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che i bambini fanno coi nonni più che coi genitori",
+   "risposte": [
+    "Comprare giocattoli",
+    "Cucinare dolci",
+    "Zoo",
+    "Giochi da tavolo",
+    "Pescare"
+   ],
+   "punti": [
+    35,
+    26,
+    18,
+    13,
+    8
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa di una donna che è più bello quando è lungo",
+   "risposte": [
+    "Capelli",
+    "Gambe",
+    "Unghie",
+    "Ciglia",
+    "Collo"
+   ],
+   "punti": [
+    55,
+    25,
+    9,
+    6,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina il mese col tempo più bello",
+   "risposte": [
+    "Maggio",
+    "Giugno",
+    "Aprile",
+    "Luglio",
+    "Ottobre",
+    "Settembre",
+    "Marzo"
+   ],
+   "punti": [
+    21,
+    19,
+    18,
+    12,
+    12,
+    10,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa da non mangiare prima dell'esame della patente",
+   "risposte": [
+    "Alcol",
+    "Fagioli",
+    "Cipolla",
+    "Aglio"
+   ],
+   "punti": [
+    41,
+    33,
+    12,
+    11
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa su cui metti lo zucchero",
+   "risposte": [
+    "Cereali",
     "Caffè",
-    "Vino",
-    "Birra",
-    "Coca-Cola",
-    "Tè",
-    "Latte",
-    "Succo di frutta",
-    "Spritz",
-    "Aranciata"
+    "Biscotti",
+    "Fragole",
+    "Pompelmo"
+   ],
+   "punti": [
+    54,
+    18,
+    11,
+    10,
+    7
    ]
   },
   {
-   "domanda": "Parole che si urlano allo stadio",
+   "domanda": "Nomina una parte del corpo che non ti preoccupi mai che ingrassi",
    "risposte": [
-    "Gol",
-    "Arbitro venduto",
-    "Forza",
-    "Rigore",
-    "Fuorigioco",
-    "Vai",
-    "Tira",
-    "Scemo",
-    "Campioni",
-    "Olé"
+    "Piedi",
+    "Mani",
+    "Naso",
+    "Orecchie",
+    "Bocca",
+    "Sedere",
+    "Collo"
+   ],
+   "punti": [
+    41,
+    22,
+    11,
+    10,
+    7,
+    3,
+    3
    ]
   },
   {
-   "domanda": "Le peggiori cose da sentire dal medico",
+   "domanda": "Nomina qualcosa che non puoi controllare ma vorresti",
    "risposte": [
-    "Dobbiamo operare",
-    "Ops",
-    "Niente alcol",
-    "Dieta",
-    "È contagioso",
-    "Le serve un'iniezione",
-    "Ripassi domani",
-    "Siediti",
-    "Analisi del sangue",
-    "Mai visto prima"
+    "Il meteo",
+    "Gli altri",
+    "La vita",
+    "Il tempo",
+    "I soldi",
+    "Il governo"
+   ],
+   "punti": [
+    42,
+    16,
+    15,
+    10,
+    9,
+    8
    ]
   },
   {
-   "domanda": "Cose che si fanno con il telefono oltre a chiamare",
+   "domanda": "Nomina la prima cosa che fai quando sali in macchina",
    "risposte": [
-    "Messaggi",
-    "Social",
-    "Foto",
-    "Video",
-    "Musica",
-    "Giochi",
-    "Navigare",
-    "Mappe",
-    "Sveglia",
-    "Pagare"
+    "Allacciare la cintura",
+    "Accendere il motore",
+    "Chiudere la portiera",
+    "Mettere le chiavi",
+    "Chiudere le sicure",
+    "Sistemare gli specchietti",
+    "Sedersi"
+   ],
+   "punti": [
+    54,
+    17,
+    8,
+    5,
+    4,
+    3,
+    2
    ]
   },
   {
-   "domanda": "I supereroi più famosi",
+   "domanda": "Nomina come passa l'estate un ragazzino secchione",
    "risposte": [
-    "Superman",
-    "Batman",
-    "Spider-Man",
-    "Iron Man",
-    "Wonder Woman",
-    "Hulk",
-    "Capitan America",
-    "Thor",
-    "Flash",
-    "Wolverine"
+    "Leggendo",
+    "Studiando",
+    "Corsi estivi",
+    "Lavorando",
+    "Campo estivo",
+    "Al computer"
+   ],
+   "punti": [
+    50,
+    17,
+    15,
+    5,
+    5,
+    2
    ]
   },
   {
-   "domanda": "Le cose che si fanno di nascosto al lavoro",
+   "domanda": "Nomina un animale di solito innocuo che molti hanno paura a toccare",
+   "risposte": [
+    "Cane",
+    "Serpente",
+    "Puzzola",
+    "Rana",
+    "Topo"
+   ],
+   "punti": [
+    45,
+    36,
+    6,
+    5,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ti aspetti di vedere a Parigi",
+   "risposte": [
+    "Torre Eiffel",
+    "Notre-Dame",
+    "Louvre",
+    "Croissant",
+    "Francesi"
+   ],
+   "punti": [
+    57,
+    14,
+    8,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che la gente dimentica in taxi",
    "risposte": [
     "Telefono",
-    "Social",
-    "Pausa caffè lunga",
-    "Shopping online",
-    "Dormire",
-    "Chattare",
+    "Portafoglio",
+    "Borsa",
+    "Borsetta",
+    "Giacca",
+    "Ombrello"
+   ],
+   "punti": [
+    32,
+    27,
+    16,
+    7,
+    5,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che i bambini si tirano addosso",
+   "risposte": [
+    "Palle di neve",
+    "Gavettoni",
+    "Sassi",
+    "Cuscini",
+    "Fango"
+   ],
+   "punti": [
+    36,
+    29,
+    20,
+    11,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina la stanza dove metteresti una trappola per topi",
+   "risposte": [
+    "Cucina",
+    "Cantina",
+    "Garage",
+    "Sala da pranzo",
+    "Camera da letto",
+    "Bagno"
+   ],
+   "punti": [
+    48,
+    25,
+    11,
+    7,
+    5,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un giocattolo telecomandato",
+   "risposte": [
+    "Macchinina",
+    "Aeroplano",
+    "Barca",
+    "Trattore",
+    "Moto",
+    "Cane robot"
+   ],
+   "punti": [
+    52,
+    28,
+    11,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina una parte del corpo che con l'età potresti dover sostituire",
+   "risposte": [
+    "Anca",
+    "Ginocchio",
+    "Denti",
+    "Rene",
+    "Cuore"
+   ],
+   "punti": [
+    43,
+    29,
+    12,
+    10,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un posto che viene spesso imbrattato di graffiti",
+   "risposte": [
+    "Metropolitana",
+    "Cavalcavia",
+    "Treni",
+    "Palazzi",
+    "Cartelloni",
+    "Bagni",
+    "Parchi"
+   ],
+   "punti": [
+    26,
+    23,
+    22,
+    18,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina un animale che non vede l'ora di sbranarti",
+   "risposte": [
+    "Tigre",
+    "Leone",
+    "Orso",
+    "Cane",
+    "Alligatore",
+    "Squalo"
+   ],
+   "punti": [
+    26,
+    24,
+    23,
+    6,
+    5,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa dei neonati che ti fa pensarci due volte prima di diventare genitore",
+   "risposte": [
+    "Piangono",
+    "Pannolini",
+    "Costano",
+    "Notti in bianco",
+    "L'università da pagare",
+    "Crescono"
+   ],
+   "punti": [
+    43,
+    22,
+    11,
+    9,
+    4,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina uno strumento che odi sentire suonare da tuo figlio",
+   "risposte": [
+    "Batteria",
+    "Violino",
+    "Tuba",
+    "Flauto",
+    "Tromba"
+   ],
+   "punti": [
+    56,
+    16,
+    12,
+    10,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina un legno usato per i mobili",
+   "risposte": [
+    "Quercia",
+    "Pino",
+    "Ciliegio",
+    "Acero",
+    "Cedro",
+    "Mogano"
+   ],
+   "punti": [
+    38,
+    17,
+    13,
+    11,
+    9,
+    7
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa di cui si può avere la fobia",
+   "risposte": [
+    "Insetti",
+    "Altezze",
+    "Spazi chiusi",
+    "Buio",
+    "Serpenti",
+    "Acqua"
+   ],
+   "punti": [
+    40,
+    25,
+    13,
+    6,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Senza segnalibro, cosa usi per tenere il segno nel libro?",
+   "risposte": [
+    "Pezzo di carta",
+    "Piegare la pagina",
+    "Penna",
+    "Biglietto",
+    "Tovagliolo"
+   ],
+   "punti": [
+    55,
+    18,
+    13,
+    8,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina un animale intelligente",
+   "risposte": [
+    "Cane",
+    "Delfino",
+    "Scimmia",
+    "Elefante",
+    "Maiale"
+   ],
+   "punti": [
+    55,
+    16,
+    13,
+    10,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un fiore che esiste di tanti colori",
+   "risposte": [
+    "Rosa",
+    "Orchidea",
+    "Tulipano",
+    "Iris",
+    "Garofano",
+    "Giglio"
+   ],
+   "punti": [
+    58,
+    12,
+    9,
+    8,
+    7,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che i cani odiano che gli si faccia",
+   "risposte": [
+    "Il bagno",
+    "Tagliare il pelo",
+    "Tagliare le unghie",
+    "Spazzolarli",
+    "Punture"
+   ],
+   "punti": [
+    54,
+    22,
+    9,
+    6,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina un posto dove i bambini non riescono a stare fermi",
+   "risposte": [
+    "Chiesa",
+    "Scuola",
+    "Cinema",
+    "In macchina",
+    "Ristorante",
+    "Sala d'attesa"
+   ],
+   "punti": [
+    54,
+    19,
+    11,
+    8,
+    4,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che un ristoratore odierebbe dire di aver finito",
+   "risposte": [
+    "Cibo",
+    "Caffè",
+    "Posti",
+    "Alcolici",
+    "Il piatto del giorno"
+   ],
+   "punti": [
+    50,
+    24,
+    12,
+    7,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa con cui un bambino dorme",
+   "risposte": [
+    "Orsacchiotto",
+    "Copertina",
+    "Cuscino",
+    "Genitori",
+    "Bambola",
+    "Lucina",
+    "Ciuccio"
+   ],
+   "punti": [
+    39,
+    31,
+    10,
+    7,
+    5,
+    4,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina un cibo che si brucia spesso",
+   "risposte": [
+    "Pane tostato",
+    "Riso",
+    "Uova",
+    "Pollo",
+    "Bistecca",
+    "Pancetta"
+   ],
+   "punti": [
+    26,
+    21,
+    18,
+    13,
+    8,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina un animale che puoi lasciare da solo per un paio di giorni",
+   "risposte": [
+    "Gatto",
+    "Pesce",
+    "Uccellino",
+    "Cane",
+    "Serpente"
+   ],
+   "punti": [
+    44,
+    34,
+    10,
+    7,
+    2
+   ]
+  },
+  {
+   "domanda": "Nomina la tua cosa preferita da fare alle feste",
+   "risposte": [
+    "Ballare",
+    "Chiacchierare",
+    "Bere",
     "Mangiare",
-    "Cercare un altro lavoro",
-    "Guardare video",
-    "Spettegolare"
+    "Cantare"
+   ],
+   "punti": [
+    45,
+    21,
+    18,
+    8,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa in cui non vorresti ficcare il naso",
+   "risposte": [
+    "Affari degli altri",
+    "Cacca",
+    "Spazzatura",
+    "Una rissa",
+    "Alveare"
+   ],
+   "punti": [
+    46,
+    27,
+    11,
+    10,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che esce da una bomboletta spray",
+   "risposte": [
+    "Lacca",
+    "Deodorante per ambienti",
+    "Vernice",
+    "Deodorante",
+    "Panna montata"
+   ],
+   "punti": [
+    40,
+    23,
+    16,
+    12,
+    9
+   ]
+  },
+  {
+   "domanda": "Se tornassi indietro di 10.000 anni, nomina una comodità che ti mancherebbe",
+   "risposte": [
+    "Auto",
+    "TV",
+    "Condizionatore",
+    "Telefono",
+    "Carta igienica",
+    "Computer"
+   ],
+   "punti": [
+    39,
+    23,
+    11,
+    8,
+    6,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che avresti paura a fare da solo",
+   "risposte": [
+    "Viaggiare",
+    "Paracadutismo",
+    "Dormire",
+    "Nuotare",
+    "Camminare di notte",
+    "Guardare un horror",
+    "Campeggiare"
+   ],
+   "punti": [
+    43,
+    16,
+    12,
+    10,
+    6,
+    6,
+    4
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che metti sulla pizza",
+   "risposte": [
+    "Formaggio",
+    "Salame piccante",
+    "Funghi",
+    "Salsiccia",
+    "Pomodoro",
+    "Aglio"
+   ],
+   "punti": [
+    41,
+    28,
+    11,
+    9,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che i bambini portano a casa da scuola",
+   "risposte": [
+    "Compiti",
+    "Pranzo avanzato",
+    "Disegni",
+    "Libri",
+    "Zaino",
+    "Pidocchi",
+    "Un amico"
+   ],
+   "punti": [
+    43,
+    19,
+    10,
+    8,
+    5,
+    4,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina cosa odi di più dal dentista",
+   "risposte": [
+    "Il trapano",
+    "L'attesa",
+    "Il conto",
+    "Le punture",
+    "La bocca addormentata"
+   ],
+   "punti": [
+    59,
+    13,
+    8,
+    8,
+    7
+   ]
+  },
+  {
+   "domanda": "Nomina un motivo per fermarsi durante un viaggio in macchina",
+   "risposte": [
+    "Fare pipì",
+    "Benzina",
+    "Mangiare",
+    "Fare foto",
+    "Visitare qualcosa"
+   ],
+   "punti": [
+    55,
+    18,
+    12,
+    8,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina un posto dove ti fanno spesso la ramanzina",
+   "risposte": [
+    "Lavoro",
+    "Scuola/preside",
+    "Casa",
+    "Dal medico",
+    "Militare",
+    "Tribunale"
+   ],
+   "punti": [
+    56,
+    16,
+    16,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina uno strumento che si suona con la bocca",
+   "risposte": [
+    "Flauto",
+    "Armonica",
+    "Tromba",
+    "Clarinetto",
+    "Sassofono"
+   ],
+   "punti": [
+    39,
+    37,
+    13,
+    3,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che fai per trattenerti dal ridere",
+   "risposte": [
+    "Trattenere il fiato",
+    "Coprire la bocca",
+    "Mordersi il labbro",
+    "Pensare a qualcosa di triste",
+    "Guardare altrove",
+    "Pizzicarsi"
+   ],
+   "punti": [
+    34,
+    24,
+    21,
+    7,
+    6,
+    6
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ricresce",
+   "risposte": [
+    "Capelli",
+    "Erba",
+    "Unghie",
+    "Fiori",
+    "Erbacce"
+   ],
+   "punti": [
+    59,
+    13,
+    8,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che la gente prende a pugni quando non funziona",
+   "risposte": [
+    "TV/telecomando",
+    "Computer",
+    "Auto",
+    "Distributore automatico",
+    "Radio"
+   ],
+   "punti": [
+    33,
+    20,
+    15,
+    12,
+    12
+   ]
+  },
+  {
+   "domanda": "Da dove credono che arrivino i bambini, i bambini?",
+   "risposte": [
+    "La cicogna",
+    "Il cielo",
+    "Sotto un cavolo",
+    "La pancia della mamma",
+    "L'ospedale",
+    "Babbo Natale"
+   ],
+   "punti": [
+    56,
+    16,
+    7,
+    7,
+    6,
+    3
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che ti piace del tuo lavoro",
+   "risposte": [
+    "Lo stipendio",
+    "I colleghi",
+    "Gli orari",
+    "Le ferie",
+    "I benefit"
+   ],
+   "punti": [
+    49,
+    25,
+    15,
+    6,
+    5
+   ]
+  },
+  {
+   "domanda": "Nomina qualcosa che usa una famiglia ma non servirebbe a una famiglia di robot",
+   "risposte": [
+    "Cibo",
+    "Televisione",
+    "Bagno",
+    "Lavastoviglie",
+    "Microonde",
+    "Bevande",
+    "Letto"
+   ],
+   "punti": [
+    30,
+    28,
+    8,
+    8,
+    8,
+    8,
+    6
+   ]
+  },
+  {
+   "domanda": "Cosa metteresti in giardino se avessi vicini ficcanaso?",
+   "risposte": [
+    "Recinzione",
+    "Cane",
+    "Telecamera",
+    "Alberi",
+    "Cartello di divieto",
+    "Siepe",
+    "Irrigatore"
+   ],
+   "punti": [
+    51,
+    27,
+    5,
+    4,
+    4,
+    3,
+    3
    ]
   }
+ ],
+ "obiettivo": 300,
+ "moltiplicatori": [
+  1,
+  1,
+  1,
+  2,
+  3
  ]
 }

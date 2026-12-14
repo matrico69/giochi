@@ -79,3 +79,28 @@
 .ffp p { color: var(--ink-soft); margin: 0 0 12px; }
 /* risposte = parole importanti: in maiuscolo */
 .ff-c .bk .tx { text-transform: uppercase; }
+
+/* ⚡ faccia a faccia (14/12/2026) */
+.ff-head .ff-pill.ob { margin-left: 10px; opacity: .85; }
+.ff-mult { color: #FFD43B; }
+.ff-piatto i { font-style: normal; color: #FFD43B; font-weight: 900; margin-left: 4px; }
+.ff-fo { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "a v b" "m m m"; align-items: center; gap: 2px 30px;
+  background: rgba(20, 14, 40, .92); padding: 10px 34px; border-radius: 26px; box-shadow: 0 14px 40px rgba(0,0,0,.4); min-width: 760px; }
+/* (sotto il tabellone, che ora ha solo le righe che servono: prima copriva le risposte 3-5) */
+.ff-fo .fo-p { flex-direction: row !important; gap: 12px !important; }
+.ff-fo .fo-p.t0 { grid-area: a; justify-self: end; } .ff-fo .fo-p.t1 { grid-area: b; justify-self: start; flex-direction: row-reverse !important; }
+.ff-fo .fo-vs { grid-area: v; } .ff-fo .fo-msg { grid-area: m; font-size: 26px !important; }
+.ff-fo .fo-p { display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .65; transition: .3s; }
+.ff-fo .fo-p b { font-size: 26px; }
+.ff-fo .fo-p.primo, .ff-fo .fo-p.on { opacity: 1; scale: 1.08; }
+.ff-fo .fo-p.vinto b { color: #7CF2B0; }
+.ff-fo .fo-vs { display: flex; flex-direction: column; align-items: center; font-size: 40px; line-height: 1.1; }
+.ff-fo .fo-vs span { font-family: var(--font-title); font-size: 22px; letter-spacing: 1px; }
+.ff-fo .fo-msg { grid-column: 1 / -1; text-align: center; font-size: 30px; margin: 4px 0 0; }
+.ffp.buzz { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ffp-buzz { width: min(72vw, 300px); aspect-ratio: 1; border-radius: 50%; border: 0; background: radial-gradient(circle at 35% 30%, #FF8A8A, #E8364A); color: #fff; font-size: 90px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 12px 0 #A3182A, 0 18px 30px rgba(0,0,0,.25); margin-top: 20px; }
+.ffp.buzz.sq1 .ffp-buzz { background: radial-gradient(circle at 35% 30%, #8AC4FF, #2F7BE8); box-shadow: 0 12px 0 #1A4FA3, 0 18px 30px rgba(0,0,0,.25); }
+.ffp-buzz span { font-size: 30px; font-weight: 900; }
+.ffp-buzz:active, .ffp-buzz:disabled { translate: 0 8px; box-shadow: 0 4px 0 #A3182A; }
+.ffp-gp { display: flex; gap: 12px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
