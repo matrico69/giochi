@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797258109400,
+ "aggiornato": 1797258354439,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,11 +8,11 @@
     "pg": "ottini",
     "skin": "ludopatico"
    },
-   "partite": 28,
-   "vittorie": 11,
-   "podi": 26,
+   "partite": 29,
+   "vittorie": 12,
+   "podi": 27,
    "ultimi": 3,
-   "punti": 265,
+   "punti": 266,
    "medaglie": {
     "Primo al traguardo": 3,
     "Re dei minigiochi": 3,
@@ -20,14 +20,14 @@
     "Capitano": 1,
     "Fiuto": 1,
     "Orecchio bionico": 2,
-    "Juke-box umano": 2,
+    "Juke-box umano": 3,
     "Stonato": 3,
     "Re del Pavimento": 1,
     "Spadaccino": 1,
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 300,
+   "monete": 340,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -89,7 +89,7 @@
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 4,
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "telefoni": [
@@ -101,7 +101,7 @@
     "party": 2,
     "bomba": 1,
     "fuga": 3,
-    "sarabanda": 2,
+    "sarabanda": 3,
     "pavimento": 1,
     "caso-chiuso": 1
    }
@@ -2483,7 +2483,7 @@
   {
    "id": "2026-12-14-88oo",
    "inizio": 1797244589286,
-   "ultima": 1797258046114,
+   "ultima": 1797258354436,
    "partite": [
     {
      "id": "party",
@@ -2672,6 +2672,86 @@
       "P7i96y6lr": 25,
       "P1g37ze5s": 25,
       "Pf3v4oed8": 25
+     }
+    },
+    {
+     "id": "sarabanda",
+     "nome": "Sarabanda",
+     "icona": "🎵",
+     "quando": 1797258354436,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 1,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pcgkqma00",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "wanda"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "P7i96y6lr",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "P1g37ze5s",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "fuma",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P7i96y6lr",
+       "emoji": "⚡",
+       "nome": "Orecchio bionico"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🎧",
+       "nome": "Juke-box umano"
+      },
+      {
+       "pid": "Pcgkqma00",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      },
+      {
+       "pid": "P1g37ze5s",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 30,
+      "Pcgkqma00": 22,
+      "P7i96y6lr": 22,
+      "P1g37ze5s": 22
      }
     }
    ],
