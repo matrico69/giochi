@@ -305,6 +305,9 @@ export default {
         const cx = Math.max(40, Math.min(1560, mx - dy / l * 110)), cy = Math.max(140, Math.min(740, my + dx / l * 110));
         return `<path class="sc" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"/><text class="sct" x="${(mx + cx) / 2}" y="${(my + cy) / 2}">⚡</text>`;
       }).join('');
+      let sf = document.getElementById('pt-sfondo');
+      if (!sf) { sf = document.createElement('div'); sf.id = 'pt-sfondo'; document.body.insertBefore(sf, document.getElementById('app')); }
+      sf.className = 'm-' + mappa;
       ctx.stage.innerHTML = `<div class="pt pt-board m-${mappa}">
         <div class="pt-mondo">
           <div class="pt-deco">${DECO.map(([x, y, e, s, r]) => `<span style="left:${x}px;top:${y}px;font-size:${s}px;rotate:${r}deg">${e}</span>`).join('')}</div>
@@ -901,11 +904,11 @@ export default {
         bonus = new Map();
         if (meglio(lead) < meglio(resto)) {
           const r = lead.find(x => x.rango === meglio(lead)); bonus.set(r.id, 4);
-          esitoSfida = `<div class="pt-sfida ok">👑 ${esc(su.name)} ${su.sq ? 'resistono' : 'resiste'} a tutti: +4 passi!</div>`;
+          esitoSfida = `<div class="pt-sfida ok"><span class="e">👑</span><span>${esc(su.name)} ${su.sq ? 'resistono' : 'resiste'} a tutti: +4 passi!</span></div>`;
         } else {
           penalita = su.id;
           let rg = 0; resto.forEach((r, i) => { if (i > 0 && r.v !== resto[i - 1].v) rg = i; if (rg < BONUS.length && !r.zero) bonus.set(r.id, BONUS[rg]); });
-          esitoSfida = `<div class="pt-sfida ko">👑 ${esc(su.name)} ${su.sq ? 'battuti' : 'battuto'}: indietro di 3!</div>`;
+          esitoSfida = `<div class="pt-sfida ko"><span class="e">👑</span><span>${esc(su.name)} ${su.sq ? 'battuti' : 'battuto'}: indietro di 3!</span></div>`;
         }
       }
       if (modo === 'minigiochi') for (const [id, b] of bonus) ctx.addPoints(id, b);
@@ -1604,7 +1607,7 @@ export default {
         else if (d.a === 'simon' && mgAttuale === 'simon') mgDati?.agg?.(p.id, { ok: !!d.ok, ms: Number(d.ms) || 0 });
       },
       onPlayerJoin(p) { if (fase === 'impostazioni') schermataImpostazioni(); },
-      destroy() { fermo = true; svegliaNext?.(); pulisci(); document.body.classList.remove('pt-on'); },
+      destroy() { fermo = true; svegliaNext?.(); pulisci(); document.body.classList.remove('pt-on'); document.getElementById('pt-sfondo')?.remove(); },
     };
   },
 
