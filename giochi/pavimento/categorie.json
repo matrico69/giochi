@@ -1422,6 +1422,140 @@
      "alt": [
       "BALLO DI GRUPPO"
      ]
+    },
+    {
+     "r": "FOX TROT",
+     "w": "Foxtrot"
+    },
+    {
+     "r": "QUICKSTEP",
+     "w": "Quickstep"
+    },
+    {
+     "r": "PASO DOBLE",
+     "w": "Paso doble"
+    },
+    {
+     "r": "JIVE",
+     "w": "Jive (dance)"
+    },
+    {
+     "r": "SWING",
+     "w": "Swing (dance)"
+    },
+    {
+     "r": "LINDY HOP",
+     "w": "Lindy hop"
+    },
+    {
+     "r": "MAMBO",
+     "w": "Mambo (dance)"
+    },
+    {
+     "r": "REGGAETON",
+     "w": "Reggaeton"
+    },
+    {
+     "r": "TWERK",
+     "w": "Twerking"
+    },
+    {
+     "r": "VOGUE",
+     "w": "Voguing"
+    },
+    {
+     "r": "DANZA MODERNA",
+     "w": "Modern dance"
+    },
+    {
+     "r": "DANZA CONTEMPORANEA",
+     "w": "Contemporary dance"
+    },
+    {
+     "r": "JAZZ DANCE",
+     "w": "Jazz dance"
+    },
+    {
+     "r": "DANZA DEL BHARATANATYAM",
+     "w": "Bharatanatyam"
+    },
+    {
+     "r": "BOLLYWOOD",
+     "w": "Bollywood dance"
+    },
+    {
+     "r": "DANZA SCOZZESE",
+     "w": "Highland dance"
+    },
+    {
+     "r": "SALTARELLO",
+     "w": "Saltarello"
+    },
+    {
+     "r": "QUADRIGLIA",
+     "w": "Quadrille"
+    },
+    {
+     "r": "MINUETTO",
+     "w": "Minuet"
+    },
+    {
+     "r": "MAZURCA",
+     "w": "Mazurka"
+    },
+    {
+     "r": "BOLERO",
+     "w": "Bolero"
+    },
+    {
+     "r": "KATHAK",
+     "w": "Kathak"
+    },
+    {
+     "r": "DANZA DEL DRAGO",
+     "w": "Dragon dance"
+    },
+    {
+     "r": "DANZA DEL LEONE",
+     "w": "Lion dance"
+    },
+    {
+     "r": "CUMBIA",
+     "w": "Cumbia"
+    },
+    {
+     "r": "ELECTRO DANCE",
+     "w": "Electro dance",
+     "alt": [
+      "ELECTRO"
+     ]
+    },
+    {
+     "r": "SHUFFLE",
+     "w": "Melbourne Shuffle"
+    },
+    {
+     "r": "KRUMP",
+     "w": "Krumping"
+    },
+    {
+     "r": "HUSTLE",
+     "w": "Hustle (dance)"
+    },
+    {
+     "r": "LIMBO",
+     "w": "Limbo (dance)"
+    },
+    {
+     "r": "CONGA",
+     "w": "Conga line"
+    },
+    {
+     "r": "DANZA DEI DERVISCI",
+     "w": "Sufi whirling",
+     "alt": [
+      "DERVISCI"
+     ]
     }
    ]
   },
@@ -4845,6 +4979,116 @@
     {
      "r": "REISHI",
      "w": "Lingzhi (mushroom)"
+    },
+    {
+     "r": "LINGUA DI BUE",
+     "w": "Fistulina hepatica"
+    },
+    {
+     "r": "BOLETO DI SATANA",
+     "w": "Rubroboletus satanas",
+     "alt": [
+      "BOLETO SATANA"
+     ]
+    },
+    {
+     "r": "PORCINELLO ROSSO",
+     "w": "Leccinum aurantiacum"
+    },
+    {
+     "r": "GALLINACCIO VIOLA",
+     "w": "Laccaria amethystina"
+    },
+    {
+     "r": "AMANITA PANTHERINA",
+     "w": "Amanita pantherina",
+     "alt": [
+      "TIGNOSA BRUNA"
+     ]
+    },
+    {
+     "r": "FUNGO DELL'OLIVO",
+     "w": "Omphalotus olearius"
+    },
+    {
+     "r": "FUNGO CORALLOIDE",
+     "w": "Ramaria"
+    },
+    {
+     "r": "STECCHERINO",
+     "w": "Hydnum repandum"
+    },
+    {
+     "r": "MAZZA D'ORO",
+     "w": "Hypholoma fasciculare"
+    },
+    {
+     "r": "POLYPORUS",
+     "w": "Polyporus"
+    },
+    {
+     "r": "FUNGO ESCA",
+     "w": "Fomes fomentarius"
+    },
+    {
+     "r": "CLITOCYBE",
+     "w": "Clitocybe nebularis",
+     "alt": [
+      "CIMBALLO"
+     ]
+    },
+    {
+     "r": "PSILOCYBE",
+     "w": "Psilocybe"
+    },
+    {
+     "r": "FUNGO A OMBRELLO",
+     "w": "Lepiota"
+    },
+    {
+     "r": "CORDYCEPS",
+     "w": "Cordyceps"
+    },
+    {
+     "r": "GAMBESECCHE",
+     "w": "Marasmius oreades"
+    },
+    {
+     "r": "VOLVARIELLA",
+     "w": "Volvariella volvacea",
+     "alt": [
+      "FUNGO DELLA PAGLIA"
+     ]
+    },
+    {
+     "r": "MAITAKE",
+     "w": "Grifola frondosa"
+    },
+    {
+     "r": "SPARASSIS",
+     "w": "Sparassis crispa",
+     "alt": [
+      "SPUGNA"
+     ]
+    },
+    {
+     "r": "STINKHORN",
+     "w": "Phallus impudicus",
+     "alt": [
+      "SATIRO"
+     ]
+    },
+    {
+     "r": "FUNGO DELL'ALBERO",
+     "w": "Bracket fungus"
+    },
+    {
+     "r": "MUFFA",
+     "w": "Mold"
+    },
+    {
+     "r": "LIEVITO",
+     "w": "Yeast"
     }
    ]
   },

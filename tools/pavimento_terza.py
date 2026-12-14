@@ -161,6 +161,31 @@ Fungo di Giuda|Auricularia auricula-judae|ORECCHIO DI GIUDA
 Pioppino|Cyclocybe aegerita
 Criniera di leone|Hericium erinaceus
 Reishi|Lingzhi (mushroom)
+Lingua di bue|Fistulina hepatica
+Boleto di Satana|Rubroboletus satanas|BOLETO SATANA
+Porcinello rosso|Leccinum aurantiacum
+Fungo del pino|Lactarius deliciosus|LAPACENDRO
+Gallinaccio viola|Laccaria amethystina
+Amanita pantherina|Amanita pantherina|TIGNOSA BRUNA
+Fungo dell'olivo|Omphalotus olearius
+Fungo coralloide|Ramaria
+Steccherino|Hydnum repandum
+Mazza d'oro|Hypholoma fasciculare
+Polyporus|Polyporus
+Fungo esca|Fomes fomentarius
+Clitocybe|Clitocybe nebularis|CIMBALLO
+Agarico ametista|Laccaria amethystina
+Psilocybe|Psilocybe
+Fungo a ombrello|Lepiota
+Cordyceps|Cordyceps
+Gambesecche|Marasmius oreades
+Volvariella|Volvariella volvacea|FUNGO DELLA PAGLIA
+Maitake|Grifola frondosa
+Sparassis|Sparassis crispa|SPUGNA
+Stinkhorn|Phallus impudicus|SATIRO
+Fungo dell'albero|Bracket fungus
+Muffa|Mold
+Lievito|Yeast
 ''')
 
 nuova('alberi', 'Alberi', '🌳', '''
@@ -347,6 +372,39 @@ Danza irlandese|Irish dance
 Sirtaki|Sirtaki
 Capoeira|Capoeira
 Macarena|Macarena|BALLO DI GRUPPO
+Fox trot|Foxtrot
+Quickstep|Quickstep
+Paso doble|Paso doble
+Jive|Jive (dance)
+Swing|Swing (dance)
+Lindy hop|Lindy hop
+Mambo|Mambo (dance)
+Reggaeton|Reggaeton
+Twerk|Twerking
+Vogue|Voguing
+Danza moderna|Modern dance
+Danza contemporanea|Contemporary dance
+Jazz dance|Jazz dance
+Danza del Bharatanatyam|Bharatanatyam
+Bollywood|Bollywood dance
+Danza scozzese|Highland dance
+Saltarello|Saltarello
+Quadriglia|Quadrille
+Minuetto|Minuet
+Mazurca|Mazurka
+Bolero|Bolero
+Kathak|Kathak
+Danza del drago|Dragon dance
+Danza del leone|Lion dance
+Cumbia|Cumbia
+Electro dance|Electro dance|ELECTRO
+Shuffle|Melbourne Shuffle
+Krump|Krumping
+Hustle|Hustle (dance)
+Limbo|Limbo (dance)
+Conga|Conga line
+Trenino|Conga line|CONGA
+Danza dei dervisci|Sufi whirling|DERVISCI
 ''')
 
 nuova('discipline', 'Sport', '🏅', '''
