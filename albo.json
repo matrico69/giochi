@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797258853147,
+ "aggiornato": 1797258869074,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -78,14 +78,15 @@
     "n-campione",
     "h-festaiolo",
     "a-draghetto",
-    "a-squalo"
+    "a-squalo",
+    "h-gelato"
    ],
    "indossa": {
     "cornice": "f-infinito",
     "nome": "n-infinito",
     "mossa": "m-trono",
     "podio": "p-arcobalenoreale",
-    "tema": "h-aurorareale",
+    "tema": "h-gelato",
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
