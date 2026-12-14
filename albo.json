@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797249400177,
+ "aggiornato": 1797249411935,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 535,
+   "monete": 275,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -77,7 +77,8 @@
     "h-trofei",
     "n-campione",
     "h-festaiolo",
-    "a-draghetto"
+    "a-draghetto",
+    "a-squalo"
    ],
    "indossa": {
     "cornice": "f-infinito",
@@ -86,7 +87,7 @@
     "podio": "p-arcobalenoreale",
     "tema": "h-aurorareale",
     "titolo": "t-goat",
-    "animale": "a-draghetto"
+    "animale": "a-squalo"
    },
    "serie": 0,
    "serieMax": 4,
