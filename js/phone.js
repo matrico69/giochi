@@ -397,7 +397,7 @@ async function render(m) {
         me,
         send: data => room.send({ t: 'input', data, h: room?.oraTV?.() ?? undefined, v: vistaH ?? undefined }),
         emote: mandaEmote, EMOTE, get emoteOn() { return emoteOn; },
-        esc, el, renderAvatar, sfx, vibrate,
+        esc, el, renderAvatar, renderBust, sfx, vibrate,
       });
       for (const { sel, top } of scrollPrima) { try { const e = view.querySelector(sel); if (e && !e.scrollTop) e.scrollTop = top; } catch (er) {} }
     } catch (e) {
