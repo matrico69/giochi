@@ -49,6 +49,12 @@ export function robot(frame, { velocita = 1 } = {}) {
     if (patata) { if (prob(.07)) premi(win, patata); return; }
     const rif = q(view, '.ptp-rif');
     if (rif) { if (rif.classList.contains('verde') && !st.viste.has(rif)) { st.viste.add(rif); setTimeout(() => { try { evento(win, rif, 'pointerdown'); } catch (e) {} }, 220 + Math.random() * 380); } return; }
+    // 🏎️ volante del Party: gas quasi sempre, sterzo a caso
+    if (q(view, '.ptp-vol')) {
+      const T = win.__pt;
+      if (T?.volFinto) { st.ang = (st.ang ?? 0) + (Math.random() - .5) * .5; T.volFinto(Math.sin(st.ang) * .8, Math.random() < .85, Math.random() < .05); }
+      return;
+    }
     // 🎮 joystick del Party: il robot "muove il dito" girando a caso e preme il tasto ogni tanto
     if (q(view, '.ptp-joy')) {
       const T = win.__pt;

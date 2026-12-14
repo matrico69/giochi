@@ -79,10 +79,10 @@ const MINIGIOCHI = {
   incassa: { nome: 'Incassa o boom', e: '💰', regole: 'Il bottino sale sempre più in fretta… ma prima o poi la cassaforte esplode! Tocca INCASSA per tenerti quello che c\'è. Chi aspetta troppo prende zero. 3 giri.', durata: 0 },
   simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
   // 🎮 il telefono è il controller (inclinazione o dito)
-  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Il telefono è il volante: inclinalo a destra e a sinistra per sterzare (o usa il dito). 3 giri di pista: se finisci sull\'erba rallenti!', durata: 45 },
+  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Gira il telefono in orizzontale: è il tuo volante! Ruotalo come un volante per sterzare, GAS a destra e FRENO a sinistra. 3 giri: sull\'erba si rallenta!', durata: 50 },
   tiro: { nome: 'Tiro alle papere', e: '🦆', regole: 'Inclina il telefono per muovere il tuo mirino sulla TV e tocca SPARA! 🦆 +1 · 🎯 +3 · 💣 −2. 30 secondi.', durata: 30 },
   labirinto: { nome: 'Labirinto', e: '🌀', regole: 'Inclina il telefono per far rotolare la tua pallina nel labirinto sulla TV. Il primo che arriva alla 🏁 vince!', durata: 50 },
-  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Inclina il telefono per muoverti nell\'arena, TURBO per la spallata. Butta fuori gli altri: l\'arena si restringe! Vince l\'ultimo in piedi.', durata: 45 },
+  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Telefono in orizzontale come un volante, GAS e FRENO (anche retromarcia). Spingi gli altri fuori dall\'arena, che si restringe! Vince l\'ultimo in pista.', durata: 50 },
 };
 const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'auto', 'tiro', 'labirinto', 'scontri'];
 const BONUS = [3, 2, 1];
@@ -1393,10 +1393,8 @@ export default {
     //  la fisica gira qui sulla TV (con orologio(): la pausa ferma tutto).
     // ======================================================
     const JOY_INFO = {
-      auto: { e: '🏎️', t: 'Inclina a destra e sinistra per sterzare' },
       tiro: { e: '🦆', t: 'Inclina per muovere il mirino', tasto: '🔫 SPARA' },
       labirinto: { e: '🌀', t: 'Inclina per far rotolare la pallina' },
-      scontri: { e: '💥', t: 'Inclina per muoverti', tasto: '🚀 TURBO' },
     };
     function joyAvvia(k) {
       const joy = new Map(giocanti.map(p => [p.id, { x: 0, y: 0, t: 0, fatti: 0 }]));
@@ -1425,10 +1423,29 @@ export default {
     const aggChip = (id, txt) => { const c = ctx.stage.querySelector(`.pt-jc[data-id="${id}"] i`); if (c && c.textContent !== txt) c.textContent = txt; };
 
     // ---------- 🏎️ Gran Premio ----------
+    // (14/12, Marco) telefono in ORIZZONTALE come un volante + pedali GAS / FRENO; prima del via la
+    // griglia di partenza dice a ognuno il colore della sua auto (anche sul telefono)
+    const NOMI_COL = { '#FF7A6B': 'ROSSA', '#5ED6A8': 'VERDE', '#63B8FF': 'AZZURRA', '#B98BFF': 'VIOLA', '#FFD25C': 'GIALLA', '#FF8FB8': 'ROSA', '#FFA45C': 'ARANCIONE', '#7FD3E8': 'CELESTE' };
+    function volanteAvvia(k) {
+      const joy = new Map(giocanti.map(p => [p.id, { x: 0, y: 0, g: 0, f: 0, t: 0, fatti: 0 }]));
+      mgDati = { joy };
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-volante', { k, col: colore(p), nomeCol: NOMI_COL[colore(p)] || '', e: k === 'auto' ? '🏎️' : '💥' });
+      return joy;
+    }
+    const chipAuto = (p, txt) => `<span class="pt-jc auto" data-id="${p.id}" style="--c:${colore(p)}"><em class="pt-minicar"></em>${renderBust(p.avatar, { size: 34 })}<b>${esc(p.name)}</b><i>${txt}</i></span>`;
+    // semaforo da F1: 5 luci che si accendono, poi si spengono = VIA (intanto ognuno guarda il suo colore)
+    async function semaforo(box) {
+      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><p>🎨 Guarda il colore della tua auto sul telefono e giralo in orizzontale!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
+      const f1 = box.querySelector('.pt-f1');
+      await attendi(2600);
+      for (const l of f1.querySelectorAll('.luci i')) { l.classList.add('on'); sfx.tick(); await attendi(650); }
+      await attendi(500 + Math.random() * 700);
+      f1.classList.add('via'); f1.querySelector('p').textContent = 'VIA!'; sfx.tock();
+      setTimeout(() => f1.remove(), 900);
+    }
     async function mgAuto() {
-      const joy = joyAvvia('auto');
+      const joy = volanteAvvia('auto');
       const W = 1480, H = 580, CX = 740, L = 430, R = 210, TOP = 80, LARGA = 120, GIRI = 3;
-      // linea centrale della pista (stadio): punti fitti, si parte a metà del rettilineo in alto verso destra
       const pts = [];
       const seg = (n, f) => { for (let i = 0; i < n; i++) pts.push(f(i / n)); };
       seg(90, s => [CX + s * L, TOP]);
@@ -1439,17 +1456,20 @@ export default {
       const N = pts.length;
       const vicino = (x, y, da) => { let best = da, bd = Infinity; for (let o = -45; o <= 45; o++) { const i = (da + o + N) % N, d = (pts[i][0] - x) ** 2 + (pts[i][1] - y) ** 2; if (d < bd) { bd = d; best = i; } } return [best, Math.sqrt(bd)]; };
       const d = `M${pts.map(p => p.map(Math.round).join(' ')).join(' L')} Z`;
-      vistaMg('🏎️ Gran Premio · 3 giri', `${tempoBar()}${hud(giocanti.map(p => chip(p, `giro 1/${GIRI}`)).join(''))}
+      vistaMg('🏎️ Gran Premio · 3 giri', `${tempoBar()}${hud(giocanti.map(p => chipAuto(p, `giro 1/${GIRI}`)).join(''))}
         <div class="pt-jar pt-auto" style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
           <path d="${d}" class="bordo" stroke-width="${LARGA + 16}"/><path d="${d}" class="asfalto" stroke-width="${LARGA}"/><path d="${d}" class="riga"/>
           <line x1="${CX}" y1="${TOP - LARGA / 2}" x2="${CX}" y2="${TOP + LARGA / 2}" class="via"/></svg>
           ${giocanti.map(p => `<div class="pt-car" data-id="${p.id}"><i class="corpo" style="--c:${colore(p)}"></i>${renderBust(p.avatar, { size: 34 })}</div>`).join('')}</div>`);
       const car = new Map(giocanti.map((p, i) => {
-        const x = CX - 50 - Math.floor(i / 4) * 60, y = TOP - 42 + (i % 4) * 28;
+        const x = CX - 50 - Math.floor(i / 4) * 64, y = TOP - 42 + (i % 4) * 28;
         const [idx] = vicino(x, y, 0);
         return [p.id, { x, y, a: 0, v: 0, idx, prog: idx > N / 2 ? idx - N : idx, fine: null }];
       }));
       const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-car[data-id="${p.id}"]`)]));
+      const disegna = () => { for (const [id, c] of car) { const e = elOf.get(id); if (e) { e.style.transform = `translate(${c.x}px, ${c.y}px)`; e.firstElementChild.style.transform = `translate(-50%, -50%) rotate(${c.a}rad)`; } } };
+      disegna();
+      await semaforo(ctx.stage.querySelector('.pt-auto'));
       let hudT = 0;
       await ciclo(MINIGIOCHI.auto.durata, (dt, tr) => {
         for (const p of giocanti) {
@@ -1457,18 +1477,28 @@ export default {
           const [idx, dist] = vicino(c.x, c.y, c.idx);
           const fuori = dist > LARGA / 2;
           if (c.fine == null) {
-            const vmax = fuori ? 150 : 390;
-            c.v += lim(vmax - c.v, -500 * dt, 320 * dt);
-            c.a += j.x * 2.7 * dt * lim(c.v / 390, .35, 1);
+            const vmax = fuori ? 150 : 400;
+            if (j.f) c.v -= (c.v > 0 ? 650 : 260) * dt;            // freno, poi retromarcia
+            else if (j.g) c.v += (c.v < 0 ? 650 : 330) * dt;       // gas
+            else c.v -= Math.sign(c.v) * Math.min(Math.abs(c.v), 130 * dt);
+            if (c.v > vmax) c.v = Math.max(vmax, c.v - 520 * dt);
+            c.v = Math.max(-140, c.v);
+            c.a += j.x * 2.7 * dt * lim(Math.abs(c.v) / 220, 0, 1) * Math.sign(c.v);
           } else c.v *= Math.pow(.2, dt);
           c.x = lim(c.x + Math.cos(c.a) * c.v * dt, 10, W - 10); c.y = lim(c.y + Math.sin(c.a) * c.v * dt, 10, H - 10);
           let dd = idx - c.idx; if (dd > N / 2) dd -= N; if (dd < -N / 2) dd += N;
           if (Math.abs(dd) < 40) c.prog += dd;
           c.idx = idx;
           if (c.fine == null && c.prog >= GIRI * N) { c.fine = tr * 1000; sfx.correct(); ctx.emote(p.id, 'esulta', 2000); }
-          const e = elOf.get(p.id);
-          if (e) { e.style.transform = `translate(${c.x}px, ${c.y}px)`; e.firstElementChild.style.transform = `translate(-50%, -50%) rotate(${c.a}rad)`; e.classList.toggle('erba', fuori); }
+          elOf.get(p.id)?.classList.toggle('erba', fuori && Math.abs(c.v) > 40);
         }
+        // le auto non si passano attraverso: si spingono un po'
+        const tutte = [...car.values()];
+        for (let a = 0; a < tutte.length; a++) for (let b = a + 1; b < tutte.length; b++) {
+          const A = tutte[a], B = tutte[b], dx = B.x - A.x, dy = B.y - A.y, dd = Math.hypot(dx, dy);
+          if (dd > 0 && dd < 34) { const s = (34 - dd) / 2, nx = dx / dd, ny = dy / dd; A.x -= nx * s; A.y -= ny * s; B.x += nx * s; B.y += ny * s; A.v *= .97; B.v *= .97; }
+        }
+        disegna();
         if (tr - hudT > .25) { hudT = tr; for (const [id, c] of car) aggChip(id, c.fine != null ? `🏁 ${sec1(c.fine)} s` : `giro ${lim(Math.floor(c.prog / N) + 1, 1, GIRI)}/${GIRI}`); }
       }, () => [...car.values()].every(c => c.fine != null));
       await attendi(900);
@@ -1591,36 +1621,36 @@ export default {
     }
 
     // ---------- 💥 Autoscontri ----------
+    // autoscontri veri: volante + GAS/FRENO (retromarcia), l'auto va dove punta il muso ma dopo un urto scivola
     async function mgScontri() {
-      const joy = joyAvvia('scontri');
+      const joy = volanteAvvia('scontri');
       const W = 1480, H = 580, CX = W / 2, CY = H / 2, R0 = 275, RMIN = 140, RP = 30;
-      vistaMg('💥 Autoscontri: buttali fuori!', `${tempoBar()}<div class="pt-jar pt-sco" style="width:${W}px;height:${H}px"><div class="pt-ring"></div>
-        ${giocanti.map(p => `<div class="pt-disco" data-id="${p.id}" style="--c:${colore(p)}">${renderBust(p.avatar, { size: 54 })}</div>`).join('')}</div>`);
+      vistaMg('💥 Autoscontri: buttali fuori!', `${tempoBar()}${hud(giocanti.map(p => chipAuto(p, 'in pista')).join(''))}<div class="pt-jar pt-sco" style="width:${W}px;height:${H}px"><div class="pt-ring"></div>
+        ${giocanti.map(p => `<div class="pt-disco" data-id="${p.id}" style="--c:${colore(p)}"><i class="muso"></i>${renderBust(p.avatar, { size: 54 })}</div>`).join('')}</div>`);
       const ring = ctx.stage.querySelector('.pt-ring');
-      const dis = new Map(giocanti.map((p, i) => { const a = i / giocanti.length * Math.PI * 2 - Math.PI / 2; return [p.id, { x: CX + Math.cos(a) * 120, y: CY + Math.sin(a) * 120, vx: 0, vy: 0, fuori: null, turbo: -9, bordo: 0 }]; }));
+      // tutti guardano verso il centro
+      const dis = new Map(giocanti.map((p, i) => { const a = i / giocanti.length * Math.PI * 2 - Math.PI / 2; return [p.id, { x: CX + Math.cos(a) * 150, y: CY + Math.sin(a) * 150, h: a + Math.PI, vx: 0, vy: 0, fuori: null, bordo: 0 }]; }));
       const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-disco[data-id="${p.id}"]`)]));
-      let Rr = R0;
+      const disegna = () => { for (const [id, d] of dis) { const e = elOf.get(id); if (!e || d.fuori != null) continue; e.style.transform = `translate(${d.x}px, ${d.y}px)`; e.firstElementChild.style.transform = `rotate(${d.h}rad)`; } };
+      disegna();
+      await semaforo(ctx.stage.querySelector('.pt-sco'));
+      let Rr = R0, hudT = 0;
       const vivi = () => [...dis.values()].filter(d => d.fuori == null);
       await ciclo(MINIGIOCHI.scontri.durata, (dt, tr) => {
         Rr = tr < 12 ? R0 : Math.max(RMIN, R0 - (tr - 12) * 5);
         ring.style.width = ring.style.height = Rr * 2 + 'px';
         for (const p of giocanti) {
           const d = dis.get(p.id), j = joy.get(p.id); if (!d || d.fuori != null) continue;
-          d.vx = (d.vx + j.x * 700 * dt) * (1 - 1.8 * dt); d.vy = (d.vy + j.y * 700 * dt) * (1 - 1.8 * dt);
-          const v = Math.hypot(d.vx, d.vy); if (v > 380 && tr - d.turbo > .4) { d.vx *= 380 / v; d.vy *= 380 / v; }
-          if (j.t > j.fatti) {
-            j.fatti = j.t;
-            if (tr > 1.5 && tr - d.turbo > 1.6) {
-              d.turbo = tr;
-              let ux = j.x, uy = j.y, n = Math.hypot(ux, uy);
-              if (n < .2) { ux = d.vx; uy = d.vy; n = Math.hypot(ux, uy) || 1; }
-              d.vx += ux / n * 340; d.vy += uy / n * 340;
-              const e = elOf.get(p.id); e?.classList.remove('turbo'); void e?.offsetWidth; e?.classList.add('turbo'); sfx.whoosh();
-            }
-          }
+          const fx = Math.cos(d.h), fy = Math.sin(d.h);
+          let av = d.vx * fx + d.vy * fy, lat = -d.vx * fy + d.vy * fx;          // velocità in avanti e di lato
+          if (j.f) av -= (av > 0 ? 700 : 300) * dt; else if (j.g) av += (av < 0 ? 700 : 420) * dt; else av -= Math.sign(av) * Math.min(Math.abs(av), 160 * dt);
+          av = lim(av, -170, Math.max(330, av - 300 * dt));                        // dopo una spinta si può andare più forte per un attimo
+          lat *= Math.max(0, 1 - 3.2 * dt);                                          // le gomme "tengono" piano piano
+          d.h += j.x * 3.1 * dt * lim(Math.abs(av) / 150, .25, 1) * (av < -5 ? -1 : 1);
+          const nx = Math.cos(d.h), ny = Math.sin(d.h);
+          d.vx = nx * av - ny * lat; d.vy = ny * av + nx * lat;
           d.x += d.vx * dt; d.y += d.vy * dt;
         }
-        // urti (stessa massa, un po' "molleggiati")
         const v = vivi();
         for (let a = 0; a < v.length; a++) for (let b = a + 1; b < v.length; b++) {
           const A = v[a], B = v[b], dx = B.x - A.x, dy = B.y - A.y, dd = Math.hypot(dx, dy);
@@ -1628,20 +1658,20 @@ export default {
           const nx = dx / dd, ny = dy / dd, sov = RP * 2 - dd;
           A.x -= nx * sov / 2; A.y -= ny * sov / 2; B.x += nx * sov / 2; B.y += ny * sov / 2;
           const rel = (A.vx - B.vx) * nx + (A.vy - B.vy) * ny;
-          if (rel > 0) { const j = rel * 1.15; A.vx -= j * nx; A.vy -= j * ny; B.vx += j * nx; B.vy += j * ny; if (rel > 120) sfx.pop(); }
+          if (rel > 0) { const k = rel * 1.25; A.vx -= k * nx; A.vy -= k * ny; B.vx += k * nx; B.vy += k * ny; if (rel > 90) { sfx.pop(); const e1 = elOf.get([...dis].find(x => x[1] === A)?.[0]), e2 = elOf.get([...dis].find(x => x[1] === B)?.[0]); [e1, e2].forEach(e => { e?.classList.remove('botta'); void e?.offsetWidth; e?.classList.add('botta'); }); } }
         }
         for (const p of giocanti) {
           const d = dis.get(p.id), e = elOf.get(p.id); if (!d || !e) continue;
-          // sul bordo si "traballa" un attimo (si può ancora rientrare): si cade dopo 0,35 s fuori
           const fuoriOra = Math.hypot(d.x - CX, d.y - CY) > Rr + RP * .3;
           d.bordo = fuoriOra ? d.bordo + dt : 0;
           e.classList.toggle('bilico', fuoriOra && d.fuori == null);
           if (d.fuori == null && d.bordo > .35) {
             d.fuori = tr * 1000; e.classList.add('cade'); sfx.buzzer?.(); ctx.emote(p.id, 'triste', 2000);
+            e.style.transform = `translate(${d.x}px, ${d.y}px) scale(.2)`;
           }
-          if (d.fuori == null) e.style.transform = `translate(${d.x}px, ${d.y}px)`;
-          else e.style.transform = `translate(${d.x}px, ${d.y}px) scale(.2)`;
         }
+        disegna();
+        if (tr - hudT > .25) { hudT = tr; for (const [id, d] of dis) aggChip(id, d.fuori == null ? 'in pista' : '💦 fuori'); }
       }, () => vivi().length <= 1);
       await attendi(1000);
       return [...dis].sort((a, b) => (b[1].fuori ?? Infinity) - (a[1].fuori ?? Infinity))
@@ -1883,7 +1913,7 @@ export default {
         else if (d.a === 'incassa' && mgAttuale === 'incassa') mgDati?.agg?.(p.id);
         else if (d.a === 'joy' && mgDati?.joy?.has(p.id)) {
           const j = mgDati.joy.get(p.id), num = (v, a) => Math.max(-a, Math.min(a, Number(v) || 0));
-          j.x = num(d.x, 1); j.y = num(d.y, 1);
+          j.x = num(d.x, 1); j.y = num(d.y, 1); j.g = d.g ? 1 : 0; j.f = d.f ? 1 : 0;
           const t = Math.round(Number(d.t) || 0); if (t > j.t) j.t = Math.min(t, j.t + 3);
         }
         else if (d.a === 'simon' && mgAttuale === 'simon') mgDati?.agg?.(p.id, { ok: !!d.ok, ms: Number(d.ms) || 0 });
@@ -2122,6 +2152,52 @@ export default {
       tastoMovimento(root.querySelector('.ptp-joy'));
       T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; };   // per i robot del collaudo
       pulizia.push(() => { T.joyDito = null; });
+    } else if (view === 'mg-volante') {
+      // 🏎️ volante: telefono in orizzontale, si sterza RUOTANDOLO (angolo della gravità sullo schermo, rispetto a
+      // com'era all'inizio: così vale per iPhone e Android e per entrambi i versi dell'orizzontale);
+      // senza sensori si gira il volante col dito. GAS a destra, FRENO a sinistra (si possono tenere insieme allo sterzo)
+      root.innerHTML = `<div class="ptp ptp-vol" style="--c:${d.col}">
+        <div class="ptp-vauto"><em class="pt-minicar"></em><b>La tua auto è ${esc(d.nomeCol)}</b></div>
+        <p class="ptp-vgira">📱↔️ Gira il telefono in orizzontale e tienilo come un volante</p>
+        <div class="ptp-vcom">
+          <button class="ptp-vped freno"><span>🛑</span><b>FRENO</b></button>
+          <div class="ptp-volante"><div class="ruota"><i class="raggio r1"></i><i class="raggio r2"></i><i class="raggio r3"></i><i class="mozzo">${d.e}</i></div></div>
+          <button class="ptp-vped gas"><span>🚀</span><b>GAS</b></button>
+        </div>
+        <p class="ptp-jsub">ruota il telefono per sterzare (o gira il volante col dito) · <button class="ptp-jcentra">🎯 Dritto</button></p></div>`;
+      const ruota = root.querySelector('.ruota'), vol = root.querySelector('.ptp-volante');
+      let x = 0, th0 = null, dito = null, g = 0, f = 0, inviato = '', raf;
+      const cl = v => Math.max(-1, Math.min(1, v));
+      const mot = e => {
+        const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+        if (Math.hypot(a.x, a.y) < 3.5) return;                     // telefono steso: niente sterzo
+        const th = Math.atan2(a.y, a.x);
+        if (th0 == null) th0 = th;
+        let dd = th - th0; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
+        if (!dito) x = x * .55 + cl(dd / (38 * Math.PI / 180)) * .45;
+      };
+      addEventListener('devicemotion', mot); pulizia.push(() => removeEventListener('devicemotion', mot));
+      root.querySelector('.ptp-jcentra').onclick = () => { th0 = null; x = 0; api.vibrate(15); };
+      // volante col dito: si trascina di lato
+      vol.addEventListener('pointerdown', e => { e.preventDefault(); dito = { x0: e.clientX, v0: x }; try { vol.setPointerCapture(e.pointerId); } catch (z) {} });
+      vol.addEventListener('pointermove', e => { if (dito) x = cl(dito.v0 + (e.clientX - dito.x0) / (vol.clientWidth * .45)); });
+      const lascia = () => { if (dito) { dito = null; x = 0; } };
+      vol.addEventListener('pointerup', lascia); vol.addEventListener('pointercancel', lascia);
+      const pedale = (b, su) => {
+        const on = ev => { ev.preventDefault(); su(1); b.classList.add('giu'); api.vibrate(10); manda(true); try { b.setPointerCapture(ev.pointerId); } catch (z) {} };
+        const off = () => { su(0); b.classList.remove('giu'); manda(true); };
+        b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+        b.addEventListener('contextmenu', e => e.preventDefault());
+      };
+      pedale(root.querySelector('.gas'), v => { g = v; });
+      pedale(root.querySelector('.freno'), v => { f = v; });
+      const manda = forza => { const m = `${x.toFixed(2)},${g},${f}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: 0, g, f, t: 0 }); } };
+      const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, g: 0, f: 0, t: 0 }); });
+      const disegna = () => { ruota.style.transform = `rotate(${x * 90}deg)`; raf = requestAnimationFrame(disegna); };
+      raf = requestAnimationFrame(disegna); pulizia.push(() => cancelAnimationFrame(raf));
+      tastoMovimento(root.querySelector('.ptp-vol'));
+      T.volFinto = (sx, sg, sf) => { if (sx != null) { dito = dito || { x0: 0, v0: 0 }; x = cl(sx); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
+      pulizia.push(() => { T.volFinto = null; });
     } else if (view === 'mg-frittata') {
       // 🍳 lancetta avanti e indietro: tocca nel verde
       root.innerHTML = `<div class="ptp ptp-fritt"><p class="ptp-t">🍳 Lancio <span class="nl">1</span>/${d.lanci}</p><div class="ptp-padella"><span>🍳</span></div>
