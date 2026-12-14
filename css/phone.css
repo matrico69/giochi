@@ -405,3 +405,20 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .tematel-confetti { --tt-a: #FFF1D6; --tt-b: #E6E6FF; --tt-base: #FFFDF8; --tt-pat: radial-gradient(circle,rgba(255,94,94,.35) 0 2px,transparent 2.5px),radial-gradient(circle,rgba(79,168,255,.35) 0 2px,transparent 2.5px),radial-gradient(circle,rgba(94,214,168,.35) 0 2px,transparent 2.5px); --tt-size: 23px 23px, 37px 37px, 51px 51px; --tt-anim: tt-cade 9s linear infinite; }
 .tematel-cristallo { --tt-a: #F0E8FF; --tt-b: #E6FFF8; --tt-base: #FDFCFF; --tt-pat: conic-gradient(from 45deg,rgba(185,160,255,.22) 0 25%,transparent 25% 50%,rgba(150,240,220,.22) 50% 75%,transparent 75%); --tt-size: 30px 30px; }
 .tematel-olimpo { --tt-a: #FFF6D6; --tt-b: #E6F0FF; --tt-base: #FFFEFA; --tt-pat: radial-gradient(ellipse 34px 12px,rgba(255,255,255,.95) 60%,transparent 62%),radial-gradient(circle,rgba(224,168,0,.3) 0 2px,transparent 2.5px); --tt-size: 130px 70px, 30px 30px; --tt-anim: tt-scorri 28s linear infinite; }
+
+/* 🐾 animali e 💎 rarità a livelli (dicembre 2026) */
+.ng-pet { display: grid; place-items: center; height: 46px; margin: 2px 0 4px; }
+.ng-pet .pet { font-size: 30px; }
+.sc-premio .ng-pet { transform: scale(1.9); margin: 26px 0 22px; }
+.ng-o { position: relative; }
+.ng-liv { position: absolute; top: 4px; left: 50%; translate: -50% 0; font-style: normal; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.ng-o:has(.ng-liv) { padding-top: 18px; }
+.ng-o.liv-comune .ng-liv { background: #9AA3B2; }
+.ng-o.liv-raro .ng-liv { background: #3E8EF7; } .ng-o.liv-raro { box-shadow: 0 3px 0 #9CC4FB; }
+.ng-o.liv-epico .ng-liv { background: #A35CFF; } .ng-o.liv-epico { box-shadow: 0 3px 0 #CFA9FF; }
+.ng-o.liv-leggendario .ng-liv { background: linear-gradient(90deg, #F5B800, #FF8A3D); } .ng-o.liv-leggendario { box-shadow: 0 3px 0 #F5B800, 0 0 0 2px #FFE38A inset; }
+.ng-o.liv-creatore .ng-liv { background: #FF5A8A; }
+.sc-liv { font: 900 1.1em var(--font-title); padding: 4px 14px; border-radius: 999px; background: #EEF0F4; color: #5B6475; }
+.sc-premio.liv-raro .sc-liv { background: #3E8EF7; color: #fff; }
+.sc-premio.liv-epico .sc-liv { background: #A35CFF; color: #fff; animation: pulse 1s ease-in-out infinite; }
+.sc-premio.liv-leggendario .sc-liv { background: linear-gradient(90deg, #F5B800, #FF8A3D); color: #fff; animation: pulse .8s ease-in-out infinite; box-shadow: 0 0 18px rgba(245,184,0,.8); }

@@ -155,11 +155,11 @@ function onMessage(peerId, msg) {
       if (!p || typeof msg.id !== 'string') return;
       const r = compra(p, msg.id, eCreatore(p));
       const vinto = r.scatola && { ...r.scatola.vinto }, sc = r.scatola && { e: r.scatola.sc.e, nome: r.scatola.sc.nome };
-      net.send(peerId, { t: 'negozio-esito', ok: r.ok, msg: r.msg, scatola: r.scatola ? { sc, vinto, raro: r.scatola.raro } : null, premi: r.premi || [] });
+      net.send(peerId, { t: 'negozio-esito', ok: r.ok, msg: r.msg, scatola: r.scatola ? { sc, vinto, raro: r.scatola.raro, liv: r.scatola.liv } : null, premi: r.premi || [] });
       mandaPortafoglio(p);
       if (r.ok) { renderPlayers(); renderScorebar(); if (S.screen === 'lobby') sfx.pop(); }
       // sulla TV si festeggiano i rari e le collezioni (solo in lobby: in partita niente distrazioni)
-      if (S.screen === 'lobby' && r.scatola?.raro) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>💎 ${esc(p.name)} ha trovato un RARO: ${r.scatola.vinto.e} ${esc(r.scatola.vinto.nome)}!</span>`, 3500);
+      if (S.screen === 'lobby' && (r.scatola?.liv === 'leggendario' || r.scatola?.liv === 'epico')) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>${r.scatola.liv === 'leggendario' ? '🌟' : '🟣'} ${esc(p.name)} ha trovato un oggetto ${r.scatola.liv.toUpperCase()}: ${r.scatola.vinto.e} ${esc(r.scatola.vinto.nome)}!</span>`, 3500);
       if (S.screen === 'lobby') for (const o of r.premi || []) toast(`${renderBust(p.avatar, { size: 36, animato: false })} <span>🏆 ${esc(p.name)} ha completato una collezione: ${o.e} ${esc(o.nome)}!</span>`, 3500);
       return;
     }
@@ -546,7 +546,7 @@ function renderPlayers(newId) {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const lk = look(p.id);
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>
+      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${lk.animale ? `<i class="pet pet-${lk.animale.anim}" title="animale da compagnia">${lk.animale.e}</i>` : ''}
       <div class="nm">${esc(p.name)}</div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}
@@ -1019,6 +1019,9 @@ function renderScorebar(marks = {}) {
     const lk = look(p.id);
     const cl = classiLook(lk);
     e.className = (e.className.replace(/\b(cornice|nome|mossa)-\S+/g, '').trim() + ' ' + cl).trim();
+    // 🐾 animale da compagnia accanto al busto
+    const petHtml = lk.animale ? `<i class="pet pet-${lk.animale.anim}">${lk.animale.e}</i>` : '';
+    if ((e.querySelector('.pet')?.outerHTML || '') !== petHtml) { e.querySelector('.pet')?.remove(); if (petHtml) e.querySelector('.av').insertAdjacentHTML('afterend', petHtml); }
     countTo(e.querySelector('.s'), p.score);
     e.classList.toggle('off', !p.connected);
     if (marks[p.id] !== undefined) e.classList.toggle('done', !!marks[p.id]);
@@ -1231,7 +1234,7 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
   const podioDi = p => { const c = look(p.id).podio; return c ? 'podio-' + c : ''; };
-  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${look(p.id).animale ? `<i class="pet pet-${look(p.id).animale.anim}">${look(p.id).animale.e}</i>` : ''}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk">${n}</div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';

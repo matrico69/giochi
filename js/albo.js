@@ -220,6 +220,8 @@ const M = (id, e, nome, prezzo) => ({ id: 'm-' + id, tipo: 'mossa', e, nome, pre
 const T = (id, e, nome, prezzo) => ({ id: 't-' + id, tipo: 'titolo', e, nome, prezzo });
 const P = (id, e, nome, prezzo) => ({ id: 'p-' + id, tipo: 'podio', e, nome, prezzo, css: id });   // sfondo del tuo gradino sul podio
 const TT = (id, e, nome, prezzo) => ({ id: 'h-' + id, tipo: 'tema', e, nome, prezzo, css: id });   // tema del TUO telefono
+// 🐾 animale da compagnia: sta accanto al tuo personaggio sulla TV (anim: salta | vola | nuota | fluttua)
+const AN = (id, e, nome, prezzo, anim = 'salta') => ({ id: 'a-' + id, tipo: 'animale', e, nome, prezzo, anim });
 const SC = (id, e, nome, prezzo, scatola) => ({ id: 's-' + id, tipo: 'scatola', e, nome, prezzo, scatola });   // 🎁 si "consuma": dentro c'è un oggetto a caso
 export const NEGOZIO = [
   C('bronzo', '🥉', 'Bronzo', 40), C('argento', '🥈', 'Argento', 70), C('oro', '🥇', 'Oro', 100),
@@ -354,6 +356,18 @@ export const NEGOZIO = [
   P('elettrico', '⚡', 'Podio elettrico', 170), P('bosco', '🍄', 'Podio bosco', 110), { ...P('cristallo', '🔮', 'Podio di cristallo', 0), raro: true }, TT('bolle', '🫧', 'Bolle', 80),
   TT('polo', '🐧', 'Polo Nord', 90), TT('deserto', '🌵', 'Deserto', 70), TT('funghetti', '🍄', 'Funghetti', 80), TT('confetti', '🎊', 'Coriandoli', 100),
   { ...TT('cristallo', '🔮', 'Cristallo', 0), raro: true },
+  // 🐾 animali da compagnia (dicembre 2026)
+  AN('cagnolino', '🐶', 'Cagnolino', 50), AN('gattino', '🐱', 'Gattino', 50), AN('criceto', '🐹', 'Criceto', 40), AN('coniglio', '🐰', 'Coniglietto', 45),
+  AN('pulcino', '🐤', 'Pulcino', 40, 'vola'), AN('ranocchio', '🐸', 'Ranocchio', 45), AN('tartaruga', '🐢', 'Tartaruga', 55), AN('coccinella', '🐞', 'Coccinella', 40, 'vola'),
+  AN('pesciolino', '🐠', 'Pesciolino', 50, 'nuota'), AN('maialino', '🐷', 'Maialino', 60),
+  AN('volpe', '🦊', 'Volpe', 110), AN('panda', '🐼', 'Panda', 130), AN('koala', '🐨', 'Koala', 120), AN('gufo', '🦉', 'Gufo', 120, 'vola'),
+  AN('pinguino', '🐧', 'Pinguino', 110), AN('lontra', '🦦', 'Lontra', 140, 'nuota'), AN('riccio', '🦔', 'Riccio', 100), AN('polpo', '🐙', 'Polpo', 130, 'nuota'),
+  AN('pappagallo', '🦜', 'Pappagallo', 150, 'vola'), AN('ape', '🐝', 'Ape operaia', 100, 'vola'), AN('bradipo', '🦥', 'Bradipo', 160),
+  AN('leone', '🦁', 'Leone', 220), AN('tigre', '🐯', 'Tigre', 220), AN('delfino', '🐬', 'Delfino', 200, 'nuota'), AN('fenicottero', '🦩', 'Fenicottero', 190, 'vola'),
+  AN('pavone', '🦚', 'Pavone', 240), AN('squalo', '🦈', 'Squalo', 260, 'nuota'), AN('balena', '🐳', 'Balena', 280, 'nuota'), AN('farfalla', '🦋', 'Farfalla magica', 180, 'vola'),
+  { ...AN('unicorno', '🦄', 'Unicorno', 0, 'fluttua'), raro: true }, { ...AN('drago', '🐉', 'Drago', 0, 'fluttua'), raro: true },
+  { ...AN('trex', '🦖', 'T-Rex', 0), raro: true }, { ...AN('mammut', '🦣', 'Mammut', 0), raro: true },
+  { ...AN('barboncino', '🐩', 'Barboncino da concorso', 0), premio: 'cuccioli' }, { ...AN('foca', '🦭', 'Foca', 0, 'nuota'), premio: 'abissi' },
   // 👑 altri esclusivi del creatore (dicembre 2026)
   { ...C('buconero', '🕳️', 'Buco nero', 0), solo: true }, { ...C('olimpo', '⚡', 'Olimpo', 0), solo: true },
   { ...N('oroliquido', '🫠', 'Oro liquido', 0), solo: true }, { ...M('teletrasporto', '🌀', 'Teletrasporto', 0), solo: true },
@@ -382,7 +396,20 @@ export const NEGOZIO = [
   { ...C('re-sole', '🌞', 'Re Sole', 0), solo: true }, { ...C('mondo', '🌍', 'Il mondo è mio', 0), solo: true }, { ...N('re-sole', '🌞', 'Nome Re Sole', 0), solo: true }, { ...N('mondo', '🌍', 'Nome globale', 0), solo: true },
   { ...M('imperatore', '🏯', 'Passo dell\'imperatore', 0), solo: true }, { ...M('cometa', '☄️', 'Cometa del creatore', 0), solo: true }, { ...T('bigboss', '🦁', 'Il Big Boss', 0), solo: true }, { ...T('caciaraverse', '🪐', 'Signore del Caciaraverse', 0), solo: true },
   { ...T('fuorilegge', '🤠', 'Fuorilegge del codice', 0), solo: true }, { ...T('mastermind', '🧩', 'Mastermind', 0), solo: true }, { ...P('mondo', '🌍', 'Podio del mondo', 0), solo: true }, { ...TT('olimpo', '🏛️', 'Monte Olimpo', 0), solo: true },
+  // 👑 🐾 animali del creatore
+  { ...AN('draghetto', '🐲', 'Draghetto reale', 0, 'fluttua'), solo: true }, { ...AN('aquila', '🦅', 'Aquila imperiale', 0, 'vola'), solo: true }, { ...AN('alieno', '👽', 'Alieno domestico', 0, 'fluttua'), solo: true },
 ];
+// 💎 RARITÀ A LIVELLI (dicembre 2026): comune · raro · epico · leggendario (+ creatore per gli esclusivi)
+// leggendario = solo dalle scatole (raro: true); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
+export const LIVELLI = { comune: { nome: 'Comune', col: '#9AA3B2' }, raro: { nome: 'Raro', col: '#3E8EF7' }, epico: { nome: 'Epico', col: '#A35CFF' }, leggendario: { nome: 'Leggendario', col: '#F5B800' }, creatore: { nome: 'Creatore', col: '#FF5A8A' } };
+export function livello(o) {
+  if (o.solo) return 'creatore';
+  if (o.raro) return 'leggendario';
+  if (o.premio || o.impresa) return 'epico';
+  if (o.tipo === 'scatola') return o.prezzo >= 300 ? 'epico' : 'raro';
+  return o.prezzo >= 180 ? 'epico' : o.prezzo >= 100 ? 'raro' : 'comune';
+}
+for (const o of NEGOZIO) o.liv = livello(o);
 // cappelli di prima: rimborsati una volta (prezzi di allora)
 const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };
 function rimborsaCappelli() {
@@ -412,6 +439,8 @@ export const COLLEZIONI = [
   { id: 'frullati', e: '🥤', nome: 'Frullatore', pezzi: ['h-fragola', 'h-mirtillo', 'h-lime', 'h-cocco'], premio: 'h-frullato' },
   { id: 'dolci', e: '🧁', nome: 'Pasticcere', pezzi: ['p-cioccolato', 'p-caramelle', 'p-fragola', 'p-limone'], premio: 'p-pasticceria' },
   { id: 'mestieri', e: '🧰', nome: 'Tuttofare', pezzi: ['t-pizzaiolo', 't-fotografo', 't-regista', 't-pilota', 't-astronomo'], premio: 't-tuttofare' },
+  { id: 'cuccioli', e: '🐾', nome: 'Cuccioli', pezzi: ['a-cagnolino', 'a-gattino', 'a-criceto', 'a-coniglio'], premio: 'a-barboncino' },
+  { id: 'abissi', e: '🌊', nome: 'Negli abissi', pezzi: ['a-pesciolino', 'a-polpo', 'a-delfino', 'a-squalo'], premio: 'a-foca' },
 ];
 // 🎭 set a tema: tutti e 4 i pezzi indossati = bonus sulla TV (brillano + ✨ attorno al titolo)
 export const SET = [
@@ -473,20 +502,23 @@ export function compra(p, id, creatore = false) {
   salvaAlbo();
   return { ok: true, msg: `${o.e} ${o.nome} comprato!${msgPremi(nuovi)}`, premi: nuovi };
 }
-// 🎁 scatola: un oggetto che non hai (prezzo ≤ max), con una probabilità di un RARO
+// 🎁 scatola: un oggetto che non hai, pescato per LIVELLO di rarità
+// base: comune 60% · raro 30% · epico 7% · leggendario 3% (solo oggetti fino a 140 💰, più i leggendari)
+// d'oro: comune 10% · raro 35% · epico 35% · leggendario 20%
+const PROB_SCATOLA = { base: { comune: .6, raro: .3, epico: .07, leggendario: .03 }, oro: { comune: .1, raro: .35, epico: .35, leggendario: .2 } };
 function apriScatola(g, sc) {
-  const manca = NEGOZIO.filter(o => pescabile(o) && !g.possiede.includes(o.id));
-  const rari = manca.filter(o => o.raro), normali = manca.filter(o => !o.raro && o.prezzo <= sc.scatola.max);
-  let lista = rari.length && Math.random() < sc.scatola.raro ? rari : normali.length ? normali : rari;
-  if (!lista.length) return { ok: false, msg: 'Hai già tutto quello che può uscire! 🤯' };
-  // nella scatola d'oro escono di più gli oggetti cari
-  const pesi = lista.map(o => o.raro ? 1 : sc.scatola.max > 1000 ? 1 + o.prezzo / 60 : 1);
-  let r = Math.random() * pesi.reduce((a, b) => a + b, 0), vinto = lista[lista.length - 1];
-  for (let i = 0; i < lista.length; i++) { r -= pesi[i]; if (r <= 0) { vinto = lista[i]; break; } }
+  const oro = sc.scatola.max > 1000;
+  const manca = NEGOZIO.filter(o => pescabile(o) && !g.possiede.includes(o.id) && (oro || o.raro || o.prezzo <= sc.scatola.max));
+  if (!manca.length) return { ok: false, msg: 'Hai già tutto quello che può uscire! 🤯' };
+  const per = {}; for (const o of manca) (per[o.liv] ||= []).push(o);
+  const prob = PROB_SCATOLA[oro ? 'oro' : 'base'], livs = Object.keys(prob).filter(l => per[l]);
+  let r = Math.random() * livs.reduce((t, l) => t + prob[l], 0), liv = livs[livs.length - 1];
+  for (const l of livs) { r -= prob[l]; if (r <= 0) { liv = l; break; } }
+  const lista = per[liv], vinto = lista[Math.floor(Math.random() * lista.length)];
   g.monete -= sc.prezzo; g.possiede.push(vinto.id); g.indossa[vinto.tipo] = vinto.id;
   const nuovi = [...premiCollezioni(g), ...controllaImprese(g)];
   salvaAlbo();
-  return { ok: true, msg: `${vinto.e} ${vinto.nome}!${msgPremi(nuovi)}`, scatola: { sc, vinto, raro: !!vinto.raro }, premi: nuovi };
+  return { ok: true, msg: `${vinto.e} ${vinto.nome}!${msgPremi(nuovi)}`, scatola: { sc, vinto, raro: !!vinto.raro, liv: vinto.liv }, premi: nuovi };
 }
 // 🎁 regalo dell'admin: un oggetto a caso (non esclusivo) che non ha ancora, e lo indossa
 export function regalaOggetto(p) {
@@ -509,6 +541,7 @@ export function look(pid) {
   const i = g.indossa || {}, l = {};
   for (const t of ['cornice', 'nome', 'mossa', 'podio']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
   if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = `${o.e} ${o.nome}`; }
+  if (i.animale) { const o = oggetto(i.animale); if (o) l.animale = { e: o.e, anim: o.anim || 'salta' }; }
   const set = SET.find(st => st.pezzi.every(id => Object.values(i).includes(id)));
   if (set) { l.set = set.id; if (l.titolo) l.titolo = `✨ ${l.titolo} ✨`; }
   return l;

@@ -216,13 +216,15 @@ function onMessage(m) {
 //  💰 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
 // ------------------------------------------------------------
 let borsa = null, tabNg = 'negozio', stats = null;
-const TIPI = { scatola: '🎁 Scatole a sorpresa', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
+const LIV = { comune: 'Comune', raro: 'Raro', epico: 'Epico', leggendario: 'Leggendario', creatore: 'Creatore' };
+const TIPI = { scatola: '🎁 Scatole a sorpresa', animale: '🐾 Animali da compagnia', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
 // anteprima dell'oggetto (stesse classi della TV, da theme.css)
 const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><i><b>${esc(me?.name || 'Nome')}</b></i></span>`
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}">1</span>`
   : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
+  : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}">${o.e}</i></span>`
   : `<span class="e">${o.e}</span>`;
 // 📱 tema del telefono: si ricorda anche prima di collegarsi
 function applicaTemaTel(css) {
@@ -253,7 +255,8 @@ function disegnaNegozio() {
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
       const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.impresa ? '🎯 Premio impresa' : o.prezzo + ' 💰';
       const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', o.impresa && 'impresa', (o.raro || o.premio || o.impresa) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !o.impresa && !puoi && 'caro'].filter(Boolean).join(' ');
-      return `<button class="ng-o ${cls}" data-o="${o.id}">${anteprima(o)}<b>${esc(o.nome)}</b><small>${nota}</small></button>`;
+      const lv = LIV[o.liv];
+      return `<button class="ng-o ${cls} liv-${o.liv || 'comune'}" data-o="${o.id}">${lv && o.tipo !== 'scatola' ? `<em class="ng-liv">${lv}</em>` : ''}${anteprima(o)}<b>${esc(o.nome)}</b><small>${nota}</small></button>`;
     }).join('')}</div>`).join('')}`;
   } else if (tabNg === 'collezioni') {
     const nomeDi = id => { const o = b.negozio.find(x => x.id === id); return o ? `${o.e} ${o.nome}` : id; };
@@ -305,21 +308,21 @@ function disegnaNegozio() {
     if (!mio && o.impresa) { tabNg = 'collezioni'; disegnaNegozio(); toast('🎯 Si sblocca con un\'impresa: guarda la lista', 1800); return; }
     if (!mio && b.monete < o.prezzo) { toast(`Ti mancano ${o.prezzo - b.monete} 💰`, 1500); vibrate(80); return; }
     if (!mio && o.solo) return room?.send({ t: 'negozio', id: o.id });   // 👑 esclusivi del creatore: gratis, subito
-    if (o.tipo === 'scatola') return conferma({ e: o.e, titolo: `Aprire ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete}). Dentro c'è un oggetto che non hai${o.scatola?.raro > .1 ? ', con più probabilità di un RARO 💎' : ''}.`, si: '🎁 Apri!', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
+    if (o.tipo === 'scatola') return conferma({ e: o.e, titolo: `Aprire ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete}). Dentro c'è un oggetto che non hai. ${o.scatola?.max > 1000 ? 'Probabilità: 🌟 leggendario 20% · 🟣 epico 35% · 🔵 raro 35% · ⚪ comune 10%' : 'Probabilità: 🌟 leggendario 3% · 🟣 epico 7% · 🔵 raro 30% · ⚪ comune 60%'}.`, si: '🎁 Apri!', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
     if (!mio) conferma({ e: o.e, titolo: `Comprare ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete})`, si: '🛒 Compra', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
     else room?.send({ t: 'negozio', id: o.id });
   });
 }
 // 🎁 la scatola trema, si apre e mostra cosa c'era dentro
 function apriScatolaTel(m) {
-  const { sc, vinto, raro } = m.scatola;
+  const { sc, vinto, raro } = m.scatola, liv = vinto.liv || (raro ? 'leggendario' : 'comune');
   const d = document.createElement('div');
   d.className = 'fus-chiede sc-apri';
   d.innerHTML = `<div class="fus-box"><div class="sc-scatola">${esc(sc.e)}</div>
-    <div class="sc-premio">${raro ? '<span class="sc-raro">💎 RARO!</span>' : ''}${anteprima(vinto)}<h2>${esc(vinto.e)} ${esc(vinto.nome)}</h2><p>${m.premi?.length ? `🏆 E hai completato una collezione: ${m.premi.map(o => esc(o.e + ' ' + o.nome)).join(', ')}!` : 'Ce l\'hai già addosso: si vede sulla TV!'}</p><button class="btn menta">Evvai!</button></div></div>`;
+    <div class="sc-premio liv-${liv}"><span class="sc-liv">${{ comune: '⚪ Comune', raro: '🔵 Raro', epico: '🟣 EPICO!', leggendario: '🌟 LEGGENDARIO!' }[liv] || ''}</span>${anteprima(vinto)}<h2>${esc(vinto.e)} ${esc(vinto.nome)}</h2><p>${m.premi?.length ? `🏆 E hai completato una collezione: ${m.premi.map(o => esc(o.e + ' ' + o.nome)).join(', ')}!` : 'Ce l\'hai già addosso: si vede sulla TV!'}</p><button class="btn menta">Evvai!</button></div></div>`;
   document.body.appendChild(d);
   vibrate([40, 40, 40, 40, 40]);
-  setTimeout(() => { d.classList.add('aperta'); sfx.pop(); vibrate(raro ? [80, 40, 80, 40, 200] : [60, 30, 120]); if (raro) confettiTel(); }, 1500);
+  setTimeout(() => { d.classList.add('aperta'); sfx.pop(); const forte = liv === 'epico' || liv === 'leggendario'; vibrate(forte ? [80, 40, 80, 40, 200] : [60, 30, 120]); if (forte) confettiTel(); }, 1500);
   d.querySelector('.btn').onclick = () => d.remove();
 }
 function confettiTel() { try { confetti?.({ count: 120 }); } catch (e) {} }
