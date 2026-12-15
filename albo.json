@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797333229111,
+ "aggiornato": 1797333268149,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -126,7 +126,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 765,
+   "monete": 615,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
@@ -138,14 +138,16 @@
     "f-mimetica",
     "a-gattino",
     "f-ninja",
-    "m-fantasma"
+    "m-fantasma",
+    "p-fiamme"
    ],
    "indossa": {
     "cornice": "f-ninja",
     "titolo": "t-patatina",
     "nome": "n-oro",
     "animale": "a-gattino",
-    "mossa": "m-fantasma"
+    "mossa": "m-fantasma",
+    "podio": "p-fiamme"
    },
    "serie": 0,
    "serieMax": 1,
