@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1797333519332,
+ "aggiornato": 1797333527720,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
     "pg": "giulia",
-    "skin": "bobbymalen"
+    "skin": "norrisfan"
    },
    "partite": 32,
    "vittorie": 13,
@@ -97,7 +97,7 @@
     "Pf3v4oed8"
    ],
    "pid": "Pf3v4oed8",
-   "emoteTot": 331,
+   "emoteTot": 332,
    "vintePer": {
     "party": 2,
     "bomba": 1,
@@ -111,7 +111,7 @@
    "nome": "juj",
    "avatar": {
     "pg": "chiara",
-    "skin": "spidey"
+    "skin": "tennis"
    },
    "partite": 16,
    "vittorie": 2,
@@ -155,7 +155,7 @@
     "P8w9njxts"
    ],
    "pid": "P8w9njxts",
-   "emoteTot": 1281,
+   "emoteTot": 1282,
    "vintePer": {
     "party": 1,
     "caso-chiuso": 1
@@ -2983,18 +2983,18 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797333522718,
+   "ultima": 1797333530924,
    "partite": [],
    "emote": {
-    "P8w9njxts": 11,
-    "Pf3v4oed8": 18
+    "P8w9njxts": 12,
+    "Pf3v4oed8": 19
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 11
+     "speciale": 12
     },
     "Pf3v4oed8": {
-     "speciale": 5,
+     "speciale": 6,
      "ride": 1,
      "fuoco": 2,
      "scorreggia": 2,
