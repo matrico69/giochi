@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797335233151,
+ "aggiornato": 1797335253183,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "ottini",
     "skin": "base"
    },
-   "partite": 46,
+   "partite": 47,
    "vittorie": 21,
-   "podi": 44,
+   "podi": 45,
    "ultimi": 3,
    "punti": 312,
    "medaglie": {
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 1764,
+   "monete": 1789,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -90,7 +90,7 @@
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
-   "serie": 2,
+   "serie": 0,
    "serieMax": 4,
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "telefoni": [
@@ -113,9 +113,9 @@
     "pg": "giulia",
     "skin": "bobbymalen"
    },
-   "partite": 30,
+   "partite": 31,
    "vittorie": 8,
-   "podi": 26,
+   "podi": 27,
    "ultimi": 8,
    "punti": 260,
    "medaglie": {
@@ -127,7 +127,7 @@
     "Archivista": 1,
     "Re del Pavimento": 6
    },
-   "monete": 1931,
+   "monete": 1956,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
@@ -2988,7 +2988,7 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797335233150,
+   "ultima": 1797335253182,
    "partite": [
     {
      "id": "pavimento",
@@ -3562,6 +3562,41 @@
      "monete": {
       "Pf3v4oed8": 30,
       "P8w9njxts": 17
+     }
+    },
+    {
+     "id": "pavimento",
+     "nome": "Il Pavimento",
+     "icona": "🟦",
+     "quando": 1797335253182,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pf3v4oed8": 25,
+      "P8w9njxts": 25
      }
     }
    ],
