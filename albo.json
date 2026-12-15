@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797278556090,
+ "aggiornato": 1797333057015,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -111,7 +111,7 @@
    "nome": "juj",
    "avatar": {
     "pg": "giulia",
-    "skin": "bigbabol"
+    "skin": "2468"
    },
    "partite": 16,
    "vittorie": 2,
@@ -126,19 +126,21 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 55,
+   "monete": 855,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
     "t-cavaliere",
     "n-oro",
     "t-veterano",
-    "t-patatina"
+    "t-patatina",
+    "a-pinguino"
    ],
    "indossa": {
     "cornice": "f-pizza",
     "titolo": "t-patatina",
-    "nome": "n-oro"
+    "nome": "n-oro",
+    "animale": "a-pinguino"
    },
    "serie": 0,
    "serieMax": 1,
@@ -146,7 +148,7 @@
     "P8w9njxts"
    ],
    "pid": "P8w9njxts",
-   "emoteTot": 1270,
+   "emoteTot": 1271,
    "vintePer": {
     "party": 1,
     "caso-chiuso": 1
@@ -2966,6 +2968,21 @@
    },
    "emotePreferite": {
     "Pf3v4oed8": {
+     "speciale": 1
+    }
+   },
+   "fusioni": []
+  },
+  {
+   "id": "2026-12-15-0h7f",
+   "inizio": 1797333049848,
+   "ultima": 1797333049848,
+   "partite": [],
+   "emote": {
+    "P8w9njxts": 1
+   },
+   "emotePreferite": {
+    "P8w9njxts": {
      "speciale": 1
     }
    },
