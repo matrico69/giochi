@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797333061315,
+ "aggiornato": 1797333068950,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -126,7 +126,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 855,
+   "monete": 1055,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
