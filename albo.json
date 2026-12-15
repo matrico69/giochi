@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797333469460,
+ "aggiornato": 1797333479221,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -97,7 +97,7 @@
     "Pf3v4oed8"
    ],
    "pid": "Pf3v4oed8",
-   "emoteTot": 329,
+   "emoteTot": 330,
    "vintePer": {
     "party": 2,
     "bomba": 1,
@@ -110,8 +110,8 @@
   "juj": {
    "nome": "juj",
    "avatar": {
-    "pg": "giulia",
-    "skin": "norrisfan"
+    "pg": "fabio",
+    "skin": "lemmeborrow20"
    },
    "partite": 16,
    "vittorie": 2,
@@ -155,7 +155,7 @@
     "P8w9njxts"
    ],
    "pid": "P8w9njxts",
-   "emoteTot": 1274,
+   "emoteTot": 1275,
    "vintePer": {
     "party": 1,
     "caso-chiuso": 1
@@ -2983,15 +2983,15 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797333470600,
+   "ultima": 1797333480622,
    "partite": [],
    "emote": {
-    "P8w9njxts": 4,
-    "Pf3v4oed8": 16
+    "P8w9njxts": 5,
+    "Pf3v4oed8": 17
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 4
+     "speciale": 5
     },
     "Pf3v4oed8": {
      "speciale": 4,
@@ -3001,7 +3001,8 @@
      "triste": 3,
      "applausi": 1,
      "sorpreso": 1,
-     "arrabbiato": 2
+     "arrabbiato": 2,
+     "balla": 1
     }
    },
    "fusioni": []
