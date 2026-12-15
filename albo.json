@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797333499858,
+ "aggiornato": 1797333506178,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -111,7 +111,7 @@
    "nome": "juj",
    "avatar": {
     "pg": "chiara",
-    "skin": "alternative"
+    "skin": "bucky"
    },
    "partite": 16,
    "vittorie": 2,
@@ -155,7 +155,7 @@
     "P8w9njxts"
    ],
    "pid": "P8w9njxts",
-   "emoteTot": 1277,
+   "emoteTot": 1278,
    "vintePer": {
     "party": 1,
     "caso-chiuso": 1
@@ -2983,15 +2983,15 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797333501175,
+   "ultima": 1797333506267,
    "partite": [],
    "emote": {
-    "P8w9njxts": 7,
+    "P8w9njxts": 8,
     "Pf3v4oed8": 17
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 7
+     "speciale": 8
     },
     "Pf3v4oed8": {
      "speciale": 4,
