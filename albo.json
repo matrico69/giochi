@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797334233940,
+ "aggiornato": 1797334339300,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "ottini",
     "skin": "base"
    },
-   "partite": 37,
+   "partite": 38,
    "vittorie": 16,
-   "podi": 35,
+   "podi": 36,
    "ultimi": 3,
    "punti": 292,
    "medaglie": {
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 646,
+   "monete": 763,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -90,7 +90,7 @@
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
-   "serie": 3,
+   "serie": 0,
    "serieMax": 4,
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "telefoni": [
@@ -113,11 +113,11 @@
     "pg": "giulia",
     "skin": "bobbymalen"
    },
-   "partite": 21,
-   "vittorie": 4,
-   "podi": 17,
+   "partite": 22,
+   "vittorie": 5,
+   "podi": 18,
    "ultimi": 8,
-   "punti": 244,
+   "punti": 248,
    "medaglie": {
     "Orecchio bionico": 1,
     "Panico totale": 2,
@@ -125,9 +125,9 @@
     "Re dei minigiochi": 1,
     "Sherlock": 1,
     "Archivista": 1,
-    "Re del Pavimento": 2
+    "Re del Pavimento": 3
    },
-   "monete": 826,
+   "monete": 956,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
@@ -141,7 +141,8 @@
     "f-ninja",
     "m-fantasma",
     "p-fiamme",
-    "h-festaiolo"
+    "h-festaiolo",
+    "t-medagliere"
    ],
    "indossa": {
     "cornice": "f-ninja",
@@ -151,7 +152,7 @@
     "mossa": "m-fantasma",
     "podio": "p-fiamme"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "telefoni": [
     "P8w9njxts"
@@ -161,7 +162,7 @@
    "vintePer": {
     "party": 1,
     "caso-chiuso": 1,
-    "pavimento": 2
+    "pavimento": 3
    }
   },
   "tecnicocarne": {
@@ -2986,7 +2987,7 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797334233938,
+   "ultima": 1797334339298,
    "partite": [
     {
      "id": "pavimento",
@@ -3191,6 +3192,47 @@
      "monete": {
       "Pf3v4oed8": 30,
       "P8w9njxts": 17
+     }
+    },
+    {
+     "id": "pavimento",
+     "nome": "Il Pavimento",
+     "icona": "🟦",
+     "quando": 1797334339298,
+     "classifica": [
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 4,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P8w9njxts",
+       "emoji": "🟦",
+       "nome": "Re del Pavimento"
+      }
+     ],
+     "monete": {
+      "P8w9njxts": 30,
+      "Pf3v4oed8": 17
      }
     }
    ],
