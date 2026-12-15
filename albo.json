@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797333057015,
+ "aggiornato": 1797333061315,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -134,10 +134,11 @@
     "n-oro",
     "t-veterano",
     "t-patatina",
-    "a-pinguino"
+    "a-pinguino",
+    "f-mimetica"
    ],
    "indossa": {
-    "cornice": "f-pizza",
+    "cornice": "f-mimetica",
     "titolo": "t-patatina",
     "nome": "n-oro",
     "animale": "a-pinguino"
