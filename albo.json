@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797333686174,
+ "aggiornato": 1797333846199,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,9 +8,9 @@
     "pg": "ottini",
     "skin": "base"
    },
-   "partite": 33,
+   "partite": 34,
    "vittorie": 13,
-   "podi": 31,
+   "podi": 32,
    "ultimi": 3,
    "punti": 280,
    "medaglie": {
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 439,
+   "monete": 456,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -113,11 +113,11 @@
     "pg": "giulia",
     "skin": "bobbymalen"
    },
-   "partite": 17,
-   "vittorie": 3,
-   "podi": 13,
+   "partite": 18,
+   "vittorie": 4,
+   "podi": 14,
    "ultimi": 8,
-   "punti": 240,
+   "punti": 244,
    "medaglie": {
     "Orecchio bionico": 1,
     "Panico totale": 2,
@@ -125,9 +125,9 @@
     "Re dei minigiochi": 1,
     "Sherlock": 1,
     "Archivista": 1,
-    "Re del Pavimento": 1
+    "Re del Pavimento": 2
    },
-   "monete": 645,
+   "monete": 675,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
@@ -151,8 +151,8 @@
     "mossa": "m-fantasma",
     "podio": "p-fiamme"
    },
-   "serie": 1,
-   "serieMax": 1,
+   "serie": 2,
+   "serieMax": 2,
    "telefoni": [
     "P8w9njxts"
    ],
@@ -161,7 +161,7 @@
    "vintePer": {
     "party": 1,
     "caso-chiuso": 1,
-    "pavimento": 1
+    "pavimento": 2
    }
   },
   "tecnicocarne": {
@@ -2986,13 +2986,54 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797333686173,
+   "ultima": 1797333846197,
    "partite": [
     {
      "id": "pavimento",
      "nome": "Il Pavimento",
      "icona": "🟦",
      "quando": 1797333686173,
+     "classifica": [
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 4,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P8w9njxts",
+       "emoji": "🟦",
+       "nome": "Re del Pavimento"
+      }
+     ],
+     "monete": {
+      "P8w9njxts": 30,
+      "Pf3v4oed8": 17
+     }
+    },
+    {
+     "id": "pavimento",
+     "nome": "Il Pavimento",
+     "icona": "🟦",
+     "quando": 1797333846197,
      "classifica": [
       {
        "pid": "P8w9njxts",
