@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1797335624300,
+ "aggiornato": 1797342280284,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
     "pg": "ottini",
-    "skin": "base"
+    "skin": "bdsm"
    },
    "partite": 50,
    "vittorie": 23,
@@ -98,7 +98,7 @@
     "Pf3v4oed8"
    ],
    "pid": "Pf3v4oed8",
-   "emoteTot": 332,
+   "emoteTot": 333,
    "vintePer": {
     "party": 2,
     "bomba": 1,
@@ -2989,7 +2989,7 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797335624298,
+   "ultima": 1797342275283,
    "partite": [
     {
      "id": "pavimento",
@@ -3726,14 +3726,14 @@
    ],
    "emote": {
     "P8w9njxts": 13,
-    "Pf3v4oed8": 19
+    "Pf3v4oed8": 20
    },
    "emotePreferite": {
     "P8w9njxts": {
      "speciale": 13
     },
     "Pf3v4oed8": {
-     "speciale": 6,
+     "speciale": 7,
      "ride": 1,
      "fuoco": 2,
      "scorreggia": 2,
