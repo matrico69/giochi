@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797342764475,
+ "aggiornato": 1797342801524,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -150,11 +150,11 @@
    ],
    "indossa": {
     "cornice": "f-ninja",
-    "titolo": "t-patatina",
     "nome": "n-oro",
     "animale": "a-gattino",
     "mossa": "m-fantasma",
-    "podio": "p-fiamme"
+    "podio": "p-fiamme",
+    "titolo": "t-patatina"
    },
    "serie": 0,
    "serieMax": 2,
