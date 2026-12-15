@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797342307053,
+ "aggiornato": 1797342748919,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -8,14 +8,14 @@
     "pg": "ottini",
     "skin": "bdsm"
    },
-   "partite": 50,
+   "partite": 51,
    "vittorie": 23,
-   "podi": 48,
+   "podi": 49,
    "ultimi": 3,
-   "punti": 320,
+   "punti": 341,
    "medaglie": {
     "Primo al traguardo": 3,
-    "Re dei minigiochi": 3,
+    "Re dei minigiochi": 4,
     "Panico totale": 1,
     "Capitano": 1,
     "Fiuto": 1,
@@ -27,7 +27,7 @@
     "Sherlock": 1,
     "Archivista": 1
    },
-   "monete": 2166,
+   "monete": 2188,
    "possiede": [
     "f-oro",
     "f-creatore",
@@ -91,7 +91,7 @@
     "titolo": "t-goat",
     "animale": "a-squalo"
    },
-   "serie": 2,
+   "serie": 0,
    "serieMax": 4,
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "telefoni": [
@@ -112,23 +112,23 @@
    "nome": "juj",
    "avatar": {
     "pg": "giulia",
-    "skin": "bobbymalen"
+    "skin": "bigbabol"
    },
-   "partite": 34,
-   "vittorie": 9,
-   "podi": 30,
+   "partite": 35,
+   "vittorie": 10,
+   "podi": 31,
    "ultimi": 8,
-   "punti": 264,
+   "punti": 304,
    "medaglie": {
     "Orecchio bionico": 1,
     "Panico totale": 2,
-    "Primo al traguardo": 1,
+    "Primo al traguardo": 2,
     "Re dei minigiochi": 1,
     "Sherlock": 1,
     "Archivista": 1,
     "Re del Pavimento": 7
    },
-   "monete": 2320,
+   "monete": 2450,
    "possiede": [
     "f-pizza",
     "m-chiacchierone",
@@ -144,7 +144,8 @@
     "p-fiamme",
     "h-festaiolo",
     "t-medagliere",
-    "h-trofei"
+    "h-trofei",
+    "n-campione"
    ],
    "indossa": {
     "cornice": "f-ninja",
@@ -154,7 +155,7 @@
     "mossa": "m-fantasma",
     "podio": "p-fiamme"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "telefoni": [
     "P8w9njxts"
@@ -162,7 +163,7 @@
    "pid": "P8w9njxts",
    "emoteTot": 1284,
    "vintePer": {
-    "party": 1,
+    "party": 2,
     "caso-chiuso": 1,
     "pavimento": 7
    }
@@ -2989,7 +2990,7 @@
   {
    "id": "2026-12-15-0h7f",
    "inizio": 1797333049848,
-   "ultima": 1797342302050,
+   "ultima": 1797342748918,
    "partite": [
     {
      "id": "pavimento",
@@ -3721,6 +3722,52 @@
      "monete": {
       "Pf3v4oed8": 30,
       "P8w9njxts": 17
+     }
+    },
+    {
+     "id": "party",
+     "nome": "Caciara Party",
+     "icona": "🎲",
+     "quando": 1797342748918,
+     "classifica": [
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bigbabol"
+       },
+       "punti": 40,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "bdsm"
+       },
+       "punti": 21,
+       "pos": 2,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P8w9njxts",
+       "emoji": "🏁",
+       "nome": "Primo al traguardo"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🎮",
+       "nome": "Re dei minigiochi"
+      }
+     ],
+     "monete": {
+      "P8w9njxts": 30,
+      "Pf3v4oed8": 22
      }
     }
    ],
