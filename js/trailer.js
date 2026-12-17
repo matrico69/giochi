@@ -20,6 +20,7 @@ const COPIONI = {
   fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥', '🔧', '📺'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'SCUOTETE!', 'NON È MIO!', 'IN SALVO'] },
   montagna: { e: ['🏔️', '🔥', '🍖', '🌨️', '🕵️', '🚁'], w: ['7 GIORNI', 'VOTATE!', 'CHI È IL TRADITORE?', 'SALVI'] },
   prezzo: { e: ['💸', '🛒', '🏷️', '🤑', '🎯', '📦'], w: ['QUANTO COSTA?', 'NON SFORARE', 'PREZZO ESATTO', 'AFFARE!'] },
+  spie: { e: ['🕵️', '🗺️', '💀', '🔴', '🔵', '🤫'], w: ['UNA PAROLA', 'UN NUMERO', 'NON L\'ASSASSINO!', 'TROVA I TUOI AGENTI'] },
   pavimento: { e: ['🟦', '📸', '⏱️', '⚔️', '🏆', '🗺️'], w: ['SCEGLI IL RIVALE', 'COSA VEDI?', 'PASSO!', 'IL PAVIMENTO È MIO'] },
   'indovina-chi': { e: ['🤔', '❓', '🙈', '📱', '🦁', '🍕'], w: ['CHI SONO?', 'SÌ O NO?', 'IN FRONTE', 'INDOVINA!'] },
   buzzer: { e: ['🔔', '⚡', '👆', '🎤', '🥇', '⏱️'], w: ['PREMI!', 'PRIMO!', 'TROPPO TARDI', 'INVENTA TU'] },

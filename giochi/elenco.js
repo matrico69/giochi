@@ -22,4 +22,5 @@ export default [
   'montagna',
   'prezzo',
   'pavimento',
+  'spie',
 ];
