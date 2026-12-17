@@ -1435,7 +1435,7 @@ export default {
     const chipAuto = (p, txt) => `<span class="pt-jc auto" data-id="${p.id}" style="--c:${colore(p)}"><em class="pt-minicar"></em>${renderBust(p.avatar, { size: 34 })}<b>${esc(p.name)}</b><i>${txt}</i></span>`;
     // semaforo da F1: 5 luci che si accendono, poi si spengono = VIA (intanto ognuno guarda il suo colore)
     async function semaforo(box) {
-      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><p>🎨 Guarda il colore della tua auto sul telefono e giralo in orizzontale!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
+      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><div class="gira"><span>📱</span><b>GIRATE IL TELEFONO IN ORIZZONTALE</b><small>🛑 freno a sinistra · 🚀 gas a destra · sterzate ruotandolo come un volante</small></div><p>🎨 Guarda il colore della tua auto sul telefono!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
       const f1 = box.querySelector('.pt-f1');
       await attendi(2600);
       for (const l of f1.querySelectorAll('.luci i')) { l.classList.add('on'); sfx.tick(); await attendi(650); }
@@ -2164,33 +2164,48 @@ export default {
       T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; };   // per i robot del collaudo
       pulizia.push(() => { T.joyDito = null; });
     } else if (view === 'mg-volante') {
-      // 🏎️ volante: telefono in orizzontale, si sterza RUOTANDOLO (angolo della gravità sullo schermo, rispetto a
-      // com'era all'inizio: così vale per iPhone e Android e per entrambi i versi dell'orizzontale);
-      // senza sensori si gira il volante col dito. GAS a destra, FRENO a sinistra (si possono tenere insieme allo sterzo)
-      root.innerHTML = `<div class="ptp ptp-vol" style="--c:${d.col}">
-        <div class="ptp-vauto"><em class="pt-minicar"></em><b>La tua auto è ${esc(d.nomeCol)}</b></div>
-        <p class="ptp-vgira">📱↔️ Gira il telefono in orizzontale e tienilo come un volante</p>
-        <div class="ptp-vcom">
-          <button class="ptp-vped freno"><span>🛑</span><b>FRENO</b></button>
+      // 🏎️ CONTROLLER IN ORIZZONTALE (segnalazione 17/12, Marco: 'voglio proprio che i comandi siano in orizzontale').
+      // Il controller copre tutto lo schermo (fuori dal root, sopra l'header) ed è SEMPRE disegnato in orizzontale:
+      // se lo schermo è in verticale (blocco rotazione acceso) lo giriamo noi di 90°, dal lato giusto secondo la
+      // gravità. FRENO a sinistra, volante al centro, GAS a destra. Si sterza RUOTANDO il telefono (angolo della
+      // gravità rispetto all'orizzontale vera) o trascinando il volante col dito.
+      root.innerHTML = `<div class="ptp ptp-vol-attesa"><p class="ptp-t">📱↔️ Gira il telefono!</p></div>`;
+      const fs = document.createElement('div');
+      fs.className = 'ptp-volfs';
+      fs.style.setProperty('--c', d.col);
+      fs.innerHTML = `<div class="ptp-volin">
+        <button class="ptp-vped freno"><span>🛑</span><b>FRENO</b></button>
+        <div class="ptp-vmezzo">
+          <div class="ptp-vauto"><em class="pt-minicar"></em><b>${esc(d.nomeCol)}</b></div>
           <div class="ptp-volante"><div class="ruota"><i class="raggio r1"></i><i class="raggio r2"></i><i class="raggio r3"></i><i class="mozzo">${d.e}</i></div></div>
-          <button class="ptp-vped gas"><span>🚀</span><b>GAS</b></button>
+          <button class="ptp-jcentra" title="Dritto">🎯</button>
         </div>
-        <p class="ptp-jsub">ruota il telefono per sterzare (o gira il volante col dito) · <button class="ptp-jcentra">🎯 Dritto</button></p></div>`;
-      const ruota = root.querySelector('.ruota'), vol = root.querySelector('.ptp-volante');
-      let x = 0, th0 = null, dito = null, g = 0, f = 0, inviato = '', raf;
+        <button class="ptp-vped gas"><span>🚀</span><b>GAS</b></button>
+      </div>`;
+      document.body.appendChild(fs);
+      pulizia.push(() => fs.remove());
+      const iOSg = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const verticale = () => innerHeight > innerWidth;
+      let giro = 90;                                                // gradi di rotazione del disegno (se lo schermo è verticale)
+      const orienta = () => fs.style.setProperty('--giro', verticale() ? giro + 'deg' : '0deg');
+      fs.classList.toggle('vert', verticale()); orienta();
+      const ridim = () => { fs.classList.toggle('vert', verticale()); orienta(); };
+      addEventListener('resize', ridim); pulizia.push(() => removeEventListener('resize', ridim));
+      const ruota = fs.querySelector('.ruota'), vol = fs.querySelector('.ptp-volante');
+      let x = 0, th0 = null, dito = null, g = 0, f = 0, inviato = '', raf, ultimoA = null;
       const cl = v => Math.max(-1, Math.min(1, v));
-      // (17/12, bug) prima il "dritto" si prendeva dal PRIMO dato del sensore, cioè col telefono ancora in verticale:
-      // girandolo in orizzontale risultava sterzato al massimo e l'auto girava sempre in tondo. Ora il dritto è
-      // l'orizzontale vera (gravità lungo il lato lungo); in verticale lo sterzo dal sensore è spento.
-      const gira = root.querySelector('.ptp-vgira');
-      let ultimoA = null;
       const mot = e => {
         const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
         if (Math.hypot(a.x, a.y) < 3.5) return;                     // telefono steso: niente sterzo
         ultimoA = a;
         const oriz = Math.abs(a.x) > Math.abs(a.y) * 1.2;
-        gira.classList.toggle('lampeggia', !oriz && !dito);
-        if (!oriz) { if (!dito) x *= .6; return; }                  // in verticale: dritto
+        if (oriz && verticale()) {
+          // da che lato è girato? 'giù' = gravità (iPhone la dà già verso il basso, Android al contrario)
+          const giuX = iOSg ? a.x : -a.x;
+          const nuovo = giuX > 0 ? 90 : -90;
+          if (nuovo !== giro) { giro = nuovo; orienta(); }
+        }
+        if (!oriz) { if (!dito) x *= .6; return; }                  // non in orizzontale: dritto
         const th = Math.atan2(a.y, a.x);
         const rif = th0 ?? (a.x > 0 ? 0 : Math.PI);
         let dd = th - rif; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
@@ -2198,13 +2213,12 @@ export default {
         if (!dito) x = x * .55 + cl(v / (34 * Math.PI / 180)) * .45;
       };
       addEventListener('devicemotion', mot); pulizia.push(() => removeEventListener('devicemotion', mot));
-      const centra = root.querySelector('.ptp-jcentra');
-      centra.addEventListener('pointerdown', ev => { ev.preventDefault(); th0 = ultimoA && Math.abs(ultimoA.x) > Math.abs(ultimoA.y) * 1.2 ? Math.atan2(ultimoA.y, ultimoA.x) : null; x = 0; api.vibrate(15); });
-      // due dita insieme (pedale + volante): su iPhone partiva lo zoom/scroll della pagina e il pedale si "staccava"
-      bloccaGesti(root.querySelector('.ptp-vol'));
-      // volante col dito: si trascina di lato
-      vol.addEventListener('pointerdown', e => { e.preventDefault(); dito = { x0: e.clientX, v0: x }; try { vol.setPointerCapture(e.pointerId); } catch (z) {} });
-      vol.addEventListener('pointermove', e => { if (dito) x = cl(dito.v0 + (e.clientX - dito.x0) / (vol.clientWidth * .45)); });
+      fs.querySelector('.ptp-jcentra').addEventListener('pointerdown', ev => { ev.preventDefault(); th0 = ultimoA && Math.abs(ultimoA.x) > Math.abs(ultimoA.y) * 1.2 ? Math.atan2(ultimoA.y, ultimoA.x) : null; x = 0; api.vibrate(15); });
+      bloccaGesti(fs);
+      // volante col dito: si trascina di lato (lungo il lato lungo del disegno, anche quando è girato)
+      const lungo = e => { const gi = verticale() ? giro : 0; return gi === 90 ? e.clientY : gi === -90 ? -e.clientY : e.clientX; };
+      vol.addEventListener('pointerdown', e => { e.preventDefault(); dito = { x0: lungo(e), v0: x }; try { vol.setPointerCapture(e.pointerId); } catch (z) {} });
+      vol.addEventListener('pointermove', e => { if (dito) x = cl(dito.v0 + (lungo(e) - dito.x0) / (Math.max(vol.clientWidth, vol.clientHeight) * .45)); });
       const lascia = () => { if (dito) { dito = null; x = 0; } };
       vol.addEventListener('pointerup', lascia); vol.addEventListener('pointercancel', lascia);
       const pedale = (b, su) => {
@@ -2213,13 +2227,13 @@ export default {
         b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
         b.addEventListener('contextmenu', e => e.preventDefault());
       };
-      pedale(root.querySelector('.gas'), v => { g = v; });
-      pedale(root.querySelector('.freno'), v => { f = v; });
+      pedale(fs.querySelector('.gas'), v => { g = v; });
+      pedale(fs.querySelector('.freno'), v => { f = v; });
       const manda = forza => { const m = `${x.toFixed(2)},${g},${f}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: 0, g, f, t: 0 }); } };
       const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, g: 0, f: 0, t: 0 }); });
       const disegna = () => { ruota.style.transform = `rotate(${x * 90}deg)`; raf = requestAnimationFrame(disegna); };
       raf = requestAnimationFrame(disegna); pulizia.push(() => cancelAnimationFrame(raf));
-      tastoMovimento(root.querySelector('.ptp-vol'));
+      tastoMovimento(fs.querySelector('.ptp-vmezzo'));
       T.volFinto = (sx, sg, sf) => { if (sx != null) { dito = dito || { x0: 0, v0: 0 }; x = cl(sx); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
       pulizia.push(() => { T.volFinto = null; });
     } else if (view === 'mg-frittata') {

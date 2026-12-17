@@ -13,6 +13,7 @@
 //  Domande in domande.json (punti: 10 alla 1ª, 9 alla 2ª… o punti propri).
 // ============================================================
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '../../js/squadre.js';
 
 function css() {
@@ -40,7 +41,7 @@ export default {
     const squadra = new Map();
     const punti = [0, 0];
     let mostraCat = !!cfg.mostraCategoria;
-    let mazzo = shuffle(cfg.domande), im = 0;
+    let mazzo = mescolaNuovi('family-feud', cfg.domande), im = 0;
     let fase = 'squadre';           // squadre | intro | gioco | steal | esito | fine
     let r = 0, q = null, rivelate = new Set(), attiva = 0, errori = 0, stealErr = false, piatto = 0, chiPrende = -1;
     let tOut = null, mult = 1, fo = null;   // fo = faccia a faccia {pid:[a,b], primo, turno, ris:[i|-1|null, …], vince}
@@ -49,7 +50,7 @@ export default {
 
     const membri = s => ctx.players().filter(p => squadra.get(p.id) === s);
     const ptsDi = (q, i) => (q.punti?.[i] ?? (10 - i));
-    const pesca = () => { if (im >= mazzo.length) { mazzo = shuffle(cfg.domande); im = 0; } return mazzo[im++]; };
+    const pesca = () => { if (im >= mazzo.length) { mazzo = mescolaNuovi('family-feud', cfg.domande); im = 0; } const q = mazzo[im++]; visto('family-feud', q); return q; };
     function assicura(p) { if (!squadra.has(p.id)) { const a = membri(0).length, b = membri(1).length; squadra.set(p.id, a <= b ? 0 : 1); } }
 
     // ======================================================

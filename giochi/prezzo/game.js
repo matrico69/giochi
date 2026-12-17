@@ -7,6 +7,7 @@
 //  ("nome prezzo", salvati sul Mac in localStorage).
 // ============================================================
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 function css() {
   const href = new URL('style.css', import.meta.url).href;
   if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
@@ -96,8 +97,8 @@ export default {
     async function nuovoRound() {
       if (!vivo) return;
       round++;
-      if (!mazzo.length) mazzo = shuffle(tutti());
-      prod = mazzo.pop();
+      if (!mazzo.length) mazzo = mescolaNuovi('prezzo', tutti()).reverse();   // pop = prima i mai visti
+      prod = mazzo.pop(); visto('prezzo', prod);
       stime = new Map(); resto = secondi; fase = 'stima';
       sfx.whoosh?.();
       const chi = ctx.players().filter(conTel);

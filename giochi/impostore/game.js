@@ -14,6 +14,7 @@
 //  Parole in parole.json, divise per categoria.
 // ============================================================
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 import { renderBust as bustTel } from '../../js/avatar.js';
 
 function css() {
@@ -114,8 +115,10 @@ export default {
       if (!cats.length) { ctx.toast?.('Scegli almeno una categoria'); return false; }
       let pool = cats.flatMap(c => CAT[c].map(w => [c, w])).filter(([, w]) => !usate.has(w));
       if (!pool.length) { usate.clear(); pool = cats.flatMap(c => CAT[c].map(w => [c, w])); }
+      const mai = pool.filter(([, w]) => !giaVisto('impostore', w));   // prima le parole mai uscite nelle serate passate
+      if (mai.length) pool = mai;
       [categoria, parola] = pool[Math.floor(Math.random() * pool.length)];
-      usate.add(parola);
+      usate.add(parola); visto('impostore', parola);
       parola = parola.toUpperCase();  // parola importante = in maiuscolo
       return true;
     }

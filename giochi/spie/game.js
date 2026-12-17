@@ -20,6 +20,7 @@ const MAIU = w => String(w || '').trim().toLocaleUpperCase('it-IT');
 const senzaAccenti = w => MAIU(w).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const EMO = { 0: '🕵️', 1: '🕵️', n: '🧍', x: '💀' };
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '../../js/squadre.js';
 
 export default {
@@ -132,7 +133,8 @@ export default {
       partite++;
       scegliCapitani();
       squadreBarra();
-      const parole = shuffle(PAROLE).slice(0, 25);
+      const parole = shuffle(mescolaNuovi('spie', PAROLE).slice(0, 25));   // prima le parole mai uscite
+      parole.forEach(w => visto('spie', w));
       const colori = shuffle([...Array(9).fill(chiInizia), ...Array(8).fill(1 - chiInizia), ...Array(7).fill('n'), 'x']);
       board = parole.map((w, i) => ({ w, c: colori[i], rev: false, da: null }));
       attiva = chiInizia; chiInizia = 1 - chiInizia;
@@ -322,7 +324,7 @@ export default {
       ctx.setQuestion({
         titolo: `🗺️ Mappa segreta · tocca a ${SQ[attiva].nome}`,
         testo: indizio && fase !== 'indizio' ? `${indizio.w} · ${nomeN(indizio.n)}` : 'Il capitano sta pensando…',
-        elenco: board.map(c => ({ t: `${c.c === 0 ? SQ[0].emoji : c.c === 1 ? SQ[1].emoji : c.c === 'x' ? '💀' : '⚪'} ${c.w}`, ok: c.rev })),
+        griglia: board.map(c => ({ t: c.w, c: String(c.c), ok: c.rev })),   // tabellone colorato (segnalazione 17/12)
       });
       ctx.setInfo(`${SQ[0].nome} ${restanti(0)} · ${SQ[1].nome} ${restanti(1)} da trovare · tocca a ${SQ[attiva].nome}`);
       const c = [];

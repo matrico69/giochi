@@ -126,3 +126,10 @@ small.lento { color: #FFC93C; }
 /* volume musica */
 .g-musica { display: inline-flex; align-items: center; gap: 6px; }
 .g-musica input { width: 110px; accent-color: #FFD25C; }
+
+/* griglia colorata (Spie: la mappa segreta del tabellone) */
+.qgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 6px 0 8px; }
+.qgrid span { padding: 10px 4px; border-radius: 12px; text-align: center; font: 800 .82em var(--font); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.qgrid .g-0 { background: #FF6F7D; } .qgrid .g-1 { background: #5AA9FF; }
+.qgrid .g-n { background: #E9DCC4; color: #4A3E30; } .qgrid .g-x { background: #1E1A26; }
+.qgrid .ok { opacity: .35; text-decoration: line-through; }

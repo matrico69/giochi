@@ -803,6 +803,8 @@ function chiudiVetrina(subito = false) {
   const v = $('#vetrina');
   if (!vetrinaAperta()) return;
   const fine = () => { v.classList.add('hidden'); v.classList.remove('apre', 'chiude'); fermaTrailer?.(); fermaTrailer = null; vetrinaId = null; gmSync(); };
+  // (segnalazione 17/12) tornando a 'Tutti i giochi' non resta nessun gioco selezionato
+  if (!subito) { S.selected = null; document.querySelectorAll('.game-card.sel').forEach(c => c.classList.remove('sel')); updateStart(); }
   if (!subito) musica.suona('lobby');
   $('.games-panel').classList.remove('vetrina-on');
   if (subito) return fine();

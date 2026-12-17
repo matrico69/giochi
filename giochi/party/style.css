@@ -598,6 +598,13 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .pt-minicar::after { content: ''; position: absolute; right: 5px; top: 3px; width: 6px; height: 10px; border-radius: 2px; background: rgba(30,40,60,.75); }
 .pt-jc.auto { gap: 7px; padding-left: 10px; }
 .pt-f1 { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: rgba(10,8,25,.55); }
+.pt-f1 .gira { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 40px; border-radius: 28px; background: #FFD25C; color: #3A2E10; box-shadow: 0 8px 0 #C99A1E; animation: pt-giratv 1.6s ease-in-out infinite; }
+.pt-f1 .gira span { font-size: 70px; line-height: 1.2; animation: pt-telgira 1.6s ease-in-out infinite; }
+.pt-f1 .gira b { font: 700 46px var(--font-title); }
+.pt-f1 .gira small { font-size: 22px; font-weight: 800; opacity: .8; }
+@keyframes pt-telgira { 0%, 20% { rotate: 0deg; } 50%, 80% { rotate: -90deg; } 100% { rotate: 0deg; } }
+@keyframes pt-giratv { 50% { scale: 1.03; } }
+.pt-f1.via .gira { display: none; }
 .pt-f1 p { margin: 0; font-family: var(--font-title); font-size: 38px; text-align: center; padding: 10px 30px; border-radius: 20px; background: rgba(0,0,0,.45); }
 .pt-f1 .luci { display: flex; gap: 22px; padding: 18px 26px; border-radius: 26px; background: #15121F; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .pt-f1 .luci i { width: 70px; height: 70px; border-radius: 50%; background: #3A1414; box-shadow: inset 0 -6px 10px rgba(0,0,0,.5); transition: background .1s, box-shadow .1s; }
@@ -611,33 +618,24 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .pt-disco.botta > .avatar { animation: pt-botta .3s; }
 @keyframes pt-botta { 40% { scale: 1.18; box-shadow: 0 0 0 9px #fff, 0 0 30px #FFD25C; } }
 
-/* telefono: volante */
-.ptp-vol { justify-content: flex-start; gap: 6px; padding-top: 4px; }
-.ptp-vauto { display: flex; align-items: center; gap: 10px; padding: 6px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 4px var(--c), 0 3px 0 rgba(0,0,0,.08); font-size: 18px; }
-.ptp-vauto b { text-transform: uppercase; }
-.ptp-vauto .pt-minicar { width: 40px; height: 22px; }
-.ptp-vgira { margin: 0; font-size: 14px; font-weight: 800; color: #7A5CC8; }
-.ptp-vgira.lampeggia { color: #E8505A; font-size: 17px; animation: pt-lamp .8s ease-in-out infinite alternate; }
-@keyframes pt-lamp { from { opacity: 1; } to { opacity: .35; } }
-.ptp-vcom { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; flex: 1; min-height: 0; }
-.ptp-vped { flex: 0 0 26%; align-self: stretch; max-height: 360px; border: 0; border-radius: 26px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: translate .05s; }
-.ptp-vped span { font-size: 38px; } .ptp-vped b { font-size: 18px; font-weight: 900; }
-.ptp-vped.gas { background: linear-gradient(#8CF0B8, #3FBF7F); box-shadow: 0 8px 0 #2B8F5C; }
+/* telefono: volante — controller a tutto schermo, sempre in orizzontale (girato di 90° se lo schermo è verticale) */
+.ptp-volfs { position: fixed; inset: 0; z-index: 45; background: linear-gradient(160deg, #FFF8EE, #F3E6FF); overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.ptp-volin { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100vh; translate: -50% -50%; rotate: var(--giro, 0deg); transition: rotate .35s;
+  display: flex; align-items: stretch; gap: 14px; padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 14px); box-sizing: border-box; }
+.ptp-volfs.vert .ptp-volin { width: 100vh; height: 100vw; padding: 14px calc(env(safe-area-inset-top) + 12px); }
+.ptp-vped { flex: 0 0 27%; border: 0; border-radius: 30px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: translate .05s; }
+.ptp-vped span { font-size: 46px; line-height: 1.3; } .ptp-vped b { font-size: 22px; font-weight: 900; letter-spacing: .04em; }
+.ptp-vped.gas { background: linear-gradient(#8CF0B8, #3FBF7F); box-shadow: 0 8px 0 #2B8F5C; color: #1E4D35; }
 .ptp-vped.freno { background: linear-gradient(#FF9C9C, #E8505A); box-shadow: 0 8px 0 #A3283A; color: #fff; }
 .ptp-vped.giu { translate: 0 6px; box-shadow: 0 2px 0 rgba(0,0,0,.3); filter: brightness(1.08); }
-.ptp-volante { flex: 1; display: grid; place-items: center; touch-action: none; min-width: 0; height: 100%; }
-.ptp-volante .ruota { position: relative; width: min(100%, 230px); aspect-ratio: 1; border-radius: 50%; border: 16px solid #2E2A3A; box-shadow: inset 0 0 0 4px var(--c), 0 0 0 4px var(--c), 0 8px 16px rgba(0,0,0,.25); background: rgba(255,255,255,.4); }
-.ptp-vol:has(.ptp-volante) .ruota { max-height: 100%; }
+.ptp-vmezzo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; }
+.ptp-vauto { display: flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 4px var(--c), 0 3px 0 rgba(0,0,0,.08); font-size: 16px; }
+.ptp-vauto .pt-minicar { width: 36px; height: 20px; }
+.ptp-volante { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; touch-action: none; }
+.ptp-volante .ruota { position: relative; height: min(100%, 260px); aspect-ratio: 1; border-radius: 50%; border: 16px solid #2E2A3A; box-shadow: inset 0 0 0 4px var(--c), 0 0 0 4px var(--c), 0 8px 16px rgba(0,0,0,.25); background: rgba(255,255,255,.4); box-sizing: border-box; }
 .ptp-volante .raggio { position: absolute; left: 50%; top: 50%; width: 50%; height: 12px; margin-top: -6px; background: #2E2A3A; border-radius: 6px; transform-origin: 0 50%; }
 .ptp-volante .r1 { rotate: 180deg; } .ptp-volante .r2 { rotate: 0deg; } .ptp-volante .r3 { rotate: 90deg; }
-.ptp-volante .mozzo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 36%; aspect-ratio: 1; border-radius: 50%; background: var(--c); display: grid; place-items: center; font-style: normal; font-size: 26px; box-shadow: inset 0 0 0 4px #2E2A3A; }
-/* in orizzontale tutto su una riga e più basso */
-@media (orientation: landscape) {
-  .ptp-vgira { display: none; }
-  .ptp-vol { gap: 4px; }
-  .ptp-vped { flex-basis: 30%; }
-  .ptp-volante .ruota { width: auto; height: min(100%, 220px); }
-}
-@media (orientation: portrait) {
-  .ptp-vcom { max-height: 380px; }
-}
+.ptp-volante .mozzo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 36%; aspect-ratio: 1; border-radius: 50%; background: var(--c); display: grid; place-items: center; font-style: normal; font-size: 26px; line-height: 1.3; box-shadow: inset 0 0 0 4px #2E2A3A; }
+.ptp-vmezzo .ptp-jcentra { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 0 #EADBC6; font-size: 20px; line-height: 1.3; }
+.ptp-vmezzo .ptp-perm { position: absolute; bottom: 0; left: 50%; translate: -50% 0; font-size: 13px; padding: 8px 12px; z-index: 2; }
+

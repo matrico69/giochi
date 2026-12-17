@@ -10,6 +10,7 @@ const SHAPES = [
   '<svg viewBox="0 0 40 40"><path d="M20 3 L37 20 L20 37 L3 20 Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
 ];
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 function css() {
   const href = new URL('style.css', import.meta.url).href;
   if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
@@ -31,7 +32,7 @@ export default {
     css();
     const cfg = await ctx.loadJSON('domande.json');
     const tempo = cfg.tempo || 20;
-    const domande = cfg.mescola ? shuffle(cfg.domande) : cfg.domande;
+    const domande = cfg.mescola ? mescolaNuovi('quiz-lampo', cfg.domande) : cfg.domande;   // prima le domande mai uscite
     const ogni = cfg.classificaOgni || 5;
     const { esc, renderAvatar, sfx } = ctx;
 
@@ -65,6 +66,7 @@ export default {
     async function ask(i) {
       n = i; answers = new Map(); phase = 'question'; skipped = false;
       const q = domande[n];
+      visto('quiz-lampo', q);
       draw(q);
       sfx.whoosh();
       updateCount();

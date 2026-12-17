@@ -50,7 +50,7 @@ export function robot(frame, { velocita = 1 } = {}) {
     const rif = q(view, '.ptp-rif');
     if (rif) { if (rif.classList.contains('verde') && !st.viste.has(rif)) { st.viste.add(rif); setTimeout(() => { try { evento(win, rif, 'pointerdown'); } catch (e) {} }, 220 + Math.random() * 380); } return; }
     // 🏎️ volante del Party: gas quasi sempre, sterzo a caso
-    if (q(view, '.ptp-vol')) {
+    if (q(view, '.ptp-vol-attesa') || win.document.querySelector('.ptp-volfs')) {
       const T = win.__pt;
       if (T?.volFinto) { st.ang = (st.ang ?? 0) + (Math.random() - .5) * .5; T.volFinto(Math.sin(st.ang) * .8, Math.random() < .85, Math.random() < .05); }
       return;

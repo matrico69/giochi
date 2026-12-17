@@ -16,6 +16,7 @@ function css() {
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+import { pescatore } from '../../js/mazzo.js';
 import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '../../js/squadre.js';
 
 export default {
@@ -46,8 +47,7 @@ export default {
     // tutte le parole in MAIUSCOLO
     const MAIU = w => String(w).toLocaleUpperCase('it-IT');
     const CARTE = cfg.carte.map(c => ({ parola: MAIU(c.parola), vietate: c.vietate.map(MAIU) }));
-    let mazzo = shuffle(CARTE), im = 0;
-    const pesca = () => { if (im >= mazzo.length) { mazzo = shuffle(CARTE); im = 0; } return mazzo[im++]; };
+    const pesca = pescatore('tabu', CARTE);   // prima le carte mai uscite nelle serate passate
 
     const squadra = new Map();        // pid -> 0 | 1
     const punti = [0, 0];

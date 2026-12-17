@@ -10,6 +10,7 @@
 //  Versioni: normale, senza censure, mista. Domande in domande.json.
 // ============================================================
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 function css() {
   const href = new URL('style.css', import.meta.url).href;
   if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
@@ -62,10 +63,10 @@ export default {
 
     function preparaMazzo() {
       const n = cfg.normale || [], s = cfg.senzaCensure || [];
-      mazzo = shuffle(versione === 'normale' ? n : versione === 'senzaCensure' ? s : [...n, ...s]);
+      mazzo = mescolaNuovi('cinque-secondi', versione === 'normale' ? n : versione === 'senzaCensure' ? s : [...n, ...s]);
       im = 0;
     }
-    const pesca = () => { if (im >= mazzo.length) preparaMazzo(); return mazzo[im++]; };
+    const pesca = () => { if (im >= mazzo.length) preparaMazzo(); const q = mazzo[im++]; visto('cinque-secondi', q); return q; };
     const sbircia = () => mazzo[im] ?? mazzo[0];
     function suggerito() {
       // chi ha giocato meno volte (a parità, a caso)

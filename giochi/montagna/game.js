@@ -8,6 +8,7 @@
 //  Eventi in eventi.json.
 // ============================================================
 
+import { mescolaNuovi, visto, giaVisto } from '../../js/mazzo.js';
 import { renderBust as bustTel } from '../../js/avatar.js';
 
 function css() {
@@ -104,7 +105,7 @@ export default {
       giocanti = ctx.players().filter(conTel);
       if (giocanti.length < 2) { sfx.wrong(); return impostazioni(); }
       ris = { cibo: 7, calore: 7, salute: 6, morale: 6 }; crisi = new Set(); ultimoSab = null;
-      mazzo = shuffle(DATI.eventi); giorno = 0; sventato = false;
+      mazzo = mescolaNuovi('montagna', DATI.eventi).reverse(); giorno = 0;   // pop = prima gli eventi mai capitati sventato = false;
       traditore = traditoreOn && giocanti.length >= 3 ? giocanti[Math.floor(Math.random() * giocanti.length)] : null;
       fase = 'ruoli';
       ctx.stage.innerHTML = `<div class="mo mo-ruoli"><div class="mo-monti"></div><div class="mo-big">🎒</div><h1>Guardate il telefono di nascosto</h1><p>${traditore ? 'Uno di voi è il <b>TRADITORE</b>… 🕵️' : 'Niente traditori questa volta: tutti per uno!'}</p></div>`;
@@ -120,6 +121,7 @@ export default {
       giorno++;
       if (giorno > GIORNI) return finale(true);
       evento = mazzo.pop() || shuffle(DATI.eventi)[0];
+      visto('montagna', evento);
       voti = new Map(); resto = durataVoto; fase = 'voto';
       sfx.whoosh?.();
       ctx.stage.innerHTML = `<div class="mo mo-giorno"><div class="mo-monti"></div>
