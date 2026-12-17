@@ -1958,7 +1958,8 @@ export default {
     }
     // prova silenziosa una volta: su Android/Chrome (che ha la stessa funzione) il permesso arriva
     // subito senza tocco; su iPhone viene rifiutata e basta (si richiede poi dentro un tocco)
-    if (serveConsenso && !T.movOk && !T.sondato) {
+    const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (serveConsenso && !iOS && !T.movOk && !T.sondato) {
       T.sondato = true;
       try { DeviceMotionEvent.requestPermission().then(r => { if (r === 'granted') { T.movOk = true; T.aggiornaPerm?.(); } }).catch(() => {}); } catch (e) {}
     }
@@ -1966,14 +1967,15 @@ export default {
     if (serveConsenso && !T.autoReg) {
       T.autoReg = true;
       const auto = () => { if (T.movOk || T.autoChiesto) return; T.autoChiesto = true; chiediMovimento(); };
-      document.addEventListener('pointerup', auto, { capture: true, once: true });
+      // 'click' e non 'pointerup': per iOS solo click/touchend valgono come gesto per chiedere il permesso
+      document.addEventListener('click', auto, { capture: true, once: true });
     }
     // tasto "Attiva lo scuotimento" (solo su iPhone finché il permesso non c'è)
     const tastoMovimento = box => {
       if (!serveConsenso || T.movOk || !box) return;
       const b = document.createElement('button');
       b.className = 'btn cielo ptp-perm'; b.textContent = '📱 Attiva lo scuotimento';
-      b.onclick = () => { b.textContent = '…'; chiediMovimento().then(ok => { if (ok) b.remove(); else { b.textContent = '🚫 Permesso negato: usa i tocchi'; b.disabled = true; } }); };
+      b.onclick = () => { b.textContent = '…'; chiediMovimento().then(ok => { if (ok) b.remove(); else b.textContent = '🔁 Non attivo: tocca per riprovare (se no chiudi e riapri l\'app)'; }); };
       box.appendChild(b);
       T.aggiornaPerm = () => { if (T.movOk) b.remove(); };
     };
@@ -1996,6 +1998,14 @@ export default {
       pulizia.push(() => removeEventListener('devicemotion', f));
     };
     pulizia.push(() => { T.aggiornaPerm = null; });
+    // blocca zoom/scroll/menu del sistema mentre si usano più dita (controller): i tocchi restano ai pulsanti
+    const bloccaGesti = el => {
+      if (!el) return;
+      const no = e => { if (e.cancelable) e.preventDefault(); };
+      el.addEventListener('touchstart', no, { passive: false }); el.addEventListener('touchmove', no, { passive: false });
+      el.addEventListener('contextmenu', no);
+      document.addEventListener('gesturestart', no); pulizia.push(() => document.removeEventListener('gesturestart', no));
+    };
 
     if (view === 'dado') {
       const og = d.oggetti || [];
@@ -2138,7 +2148,8 @@ export default {
       const cl = v => Math.max(-1, Math.min(1, v));
       const ori = e => { if (e.gamma == null) return; if (b0 == null) { b0 = e.beta; g0 = d.soloX ? 0 : e.gamma; } tx = cl((e.gamma - g0) / 24); ty = cl((e.beta - b0) / 24); };
       addEventListener('deviceorientation', ori); pulizia.push(() => removeEventListener('deviceorientation', ori));
-      root.querySelector('.ptp-jcentra').onclick = () => { b0 = null; api.vibrate(15); };
+      root.querySelector('.ptp-jcentra').addEventListener('pointerdown', ev => { ev.preventDefault(); b0 = null; api.vibrate(15); });
+      bloccaGesti(root.querySelector('.ptp-joy'));
       const dalDito = e => { const r = pad.getBoundingClientRect(), rr = r.width / 2; let x = (e.clientX - r.left - rr) / rr, y = (e.clientY - r.top - rr) / rr; const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; } dito = [x, d.soloX ? 0 : y]; };
       pad.addEventListener('pointerdown', e => { e.preventDefault(); dalDito(e); try { pad.setPointerCapture(e.pointerId); } catch (x) {} });
       pad.addEventListener('pointermove', e => { if (dito) dalDito(e); });
@@ -2168,16 +2179,29 @@ export default {
       const ruota = root.querySelector('.ruota'), vol = root.querySelector('.ptp-volante');
       let x = 0, th0 = null, dito = null, g = 0, f = 0, inviato = '', raf;
       const cl = v => Math.max(-1, Math.min(1, v));
+      // (17/12, bug) prima il "dritto" si prendeva dal PRIMO dato del sensore, cioè col telefono ancora in verticale:
+      // girandolo in orizzontale risultava sterzato al massimo e l'auto girava sempre in tondo. Ora il dritto è
+      // l'orizzontale vera (gravità lungo il lato lungo); in verticale lo sterzo dal sensore è spento.
+      const gira = root.querySelector('.ptp-vgira');
+      let ultimoA = null;
       const mot = e => {
         const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
         if (Math.hypot(a.x, a.y) < 3.5) return;                     // telefono steso: niente sterzo
+        ultimoA = a;
+        const oriz = Math.abs(a.x) > Math.abs(a.y) * 1.2;
+        gira.classList.toggle('lampeggia', !oriz && !dito);
+        if (!oriz) { if (!dito) x *= .6; return; }                  // in verticale: dritto
         const th = Math.atan2(a.y, a.x);
-        if (th0 == null) th0 = th;
-        let dd = th - th0; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
-        if (!dito) x = x * .55 + cl(dd / (38 * Math.PI / 180)) * .45;
+        const rif = th0 ?? (a.x > 0 ? 0 : Math.PI);
+        let dd = th - rif; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
+        const zm = 4 * Math.PI / 180, v = Math.abs(dd) < zm ? 0 : dd - Math.sign(dd) * zm;   // zona morta di 4°
+        if (!dito) x = x * .55 + cl(v / (34 * Math.PI / 180)) * .45;
       };
       addEventListener('devicemotion', mot); pulizia.push(() => removeEventListener('devicemotion', mot));
-      root.querySelector('.ptp-jcentra').onclick = () => { th0 = null; x = 0; api.vibrate(15); };
+      const centra = root.querySelector('.ptp-jcentra');
+      centra.addEventListener('pointerdown', ev => { ev.preventDefault(); th0 = ultimoA && Math.abs(ultimoA.x) > Math.abs(ultimoA.y) * 1.2 ? Math.atan2(ultimoA.y, ultimoA.x) : null; x = 0; api.vibrate(15); });
+      // due dita insieme (pedale + volante): su iPhone partiva lo zoom/scroll della pagina e il pedale si "staccava"
+      bloccaGesti(root.querySelector('.ptp-vol'));
       // volante col dito: si trascina di lato
       vol.addEventListener('pointerdown', e => { e.preventDefault(); dito = { x0: e.clientX, v0: x }; try { vol.setPointerCapture(e.pointerId); } catch (z) {} });
       vol.addEventListener('pointermove', e => { if (dito) x = cl(dito.v0 + (e.clientX - dito.x0) / (vol.clientWidth * .45)); });

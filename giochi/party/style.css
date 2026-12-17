@@ -617,6 +617,8 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .ptp-vauto b { text-transform: uppercase; }
 .ptp-vauto .pt-minicar { width: 40px; height: 22px; }
 .ptp-vgira { margin: 0; font-size: 14px; font-weight: 800; color: #7A5CC8; }
+.ptp-vgira.lampeggia { color: #E8505A; font-size: 17px; animation: pt-lamp .8s ease-in-out infinite alternate; }
+@keyframes pt-lamp { from { opacity: 1; } to { opacity: .35; } }
 .ptp-vcom { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; flex: 1; min-height: 0; }
 .ptp-vped { flex: 0 0 26%; align-self: stretch; max-height: 360px; border: 0; border-radius: 26px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: translate .05s; }
 .ptp-vped span { font-size: 38px; } .ptp-vped b { font-size: 18px; font-weight: 900; }

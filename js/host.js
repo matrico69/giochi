@@ -486,6 +486,8 @@ async function lobby() {
   applicaSpettatori();
   $('#app').classList.remove('senza-punti');
   chiudiVetrina(true);
+  // (segnalazione 14/12) tornando in lobby nessun gioco resta selezionato (per rigiocarlo c'è 🔁 Rivincita)
+  S.selected = null; document.querySelectorAll('.game-card.sel').forEach(c => c.classList.remove('sel')); updateStart?.();
   musica.suona('lobby');
   show('lobby');
   for (const p of S.players.values()) sendScreen(p.id, { t: 'screen', view: 'lobby' });

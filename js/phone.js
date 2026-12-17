@@ -381,12 +381,11 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}<button class="btn panna" id="b-fs2">⛶ Schermo intero</button></div>
+      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}</div>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
     if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriNegozio('stats'); };
-    bottoneSchermoIntero($('#b-fs2'), { testo: 'Schermo intero' });
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
