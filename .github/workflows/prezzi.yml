@@ -1,0 +1,44 @@
+# Scarica prezzi VERI dei supermercati (Open Prices) con le foto dei prodotti
+# per "Il Prezzo è Giusto". Parte da solo ogni lunedì, quando cambia lo script,
+# oppure a mano da Actions → "Prezzi veri" → Run workflow.
+name: Prezzi veri
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/prepara_prezzi.py'
+      - '.github/workflows/prezzi.yml'
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prezzi
+  cancel-in-progress: false
+
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/prepara_prezzi.py
+      - name: Salva i prezzi
+        run: |
+          git config user.name "robot-prezzi"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add giochi/prezzo/supermercato.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Prezzi veri aggiornati"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((i * 3))
+            git pull --rebase -X theirs origin main || git rebase --abort
+          done
+          exit 1

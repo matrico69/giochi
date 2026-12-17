@@ -51,3 +51,13 @@
 .prp-tasti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .prp-tasti button { height: 60px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #EADBC6; font: 800 26px var(--font-title, Fredoka), system-ui, sans-serif; color: var(--ink); }
 .prp-tasti button:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6; }
+
+/* 🛒 prodotti veri con la foto (17/12/2026) */
+.pr-foto { display: block; margin: 0 auto 10px; height: 330px; max-width: 640px; object-fit: contain; border-radius: 22px; background: #fff; padding: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.18); animation: pop-in .6s .1s both; }
+.pr-vetrina.con-foto { padding-top: 20px; }
+.pr-vetrina.con-foto h2 { font-size: 44px; }
+.pr-dove { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 999px; background: rgba(58,42,0,.08); font-size: 19px; font-weight: 800; opacity: .8; }
+.pr-vetrina.piccola .pr-foto { height: 90px; max-width: 140px; margin: 0; padding: 6px; border-radius: 14px; animation: none; }
+.pr-vetrina.piccola .pr-dove { margin: 0; font-size: 15px; }
+.prp-prod img { width: 84px; height: 84px; object-fit: contain; border-radius: 14px; background: #fff; flex: none; }
+.pr-seg button:disabled { opacity: .4; }

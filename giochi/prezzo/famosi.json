@@ -1,0 +1,152 @@
+{
+ "nota": "Prezzi di listino all'uscita in Italia",
+ "prodotti": [
+  {
+   "emoji": "🎮",
+   "nome": "PlayStation 5",
+   "w": "PlayStation 5",
+   "prezzo": 499.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2020)"
+  },
+  {
+   "emoji": "🎮",
+   "nome": "PlayStation 5 Pro",
+   "w": "PlayStation 5 Pro",
+   "prezzo": 799.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2024)"
+  },
+  {
+   "emoji": "🎮",
+   "nome": "Xbox Series X",
+   "w": "Xbox Series X and Series S",
+   "prezzo": 499.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2020)"
+  },
+  {
+   "emoji": "🎮",
+   "nome": "Xbox Series S",
+   "w": "Xbox Series X and Series S",
+   "prezzo": 299.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2020)"
+  },
+  {
+   "emoji": "🕹️",
+   "nome": "Nintendo Switch",
+   "w": "Nintendo Switch",
+   "prezzo": 329.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2017)"
+  },
+  {
+   "emoji": "🕹️",
+   "nome": "Nintendo Switch OLED",
+   "w": "Nintendo Switch",
+   "prezzo": 349.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2021)"
+  },
+  {
+   "emoji": "🕹️",
+   "nome": "Nintendo Switch 2",
+   "w": "Nintendo Switch 2",
+   "prezzo": 469.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2025)"
+  },
+  {
+   "emoji": "🕹️",
+   "nome": "Steam Deck (64 GB)",
+   "w": "Steam Deck",
+   "prezzo": 419.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2022)"
+  },
+  {
+   "emoji": "🥽",
+   "nome": "Meta Quest 3 (512 GB)",
+   "w": "Meta Quest 3",
+   "prezzo": 699.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2023)"
+  },
+  {
+   "emoji": "🥽",
+   "nome": "PlayStation VR2",
+   "w": "PlayStation VR2",
+   "prezzo": 599.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2023)"
+  },
+  {
+   "emoji": "📱",
+   "nome": "iPhone 16",
+   "w": "IPhone 16",
+   "prezzo": 979.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2024)"
+  },
+  {
+   "emoji": "📱",
+   "nome": "iPhone 15 Pro",
+   "w": "IPhone 15 Pro",
+   "prezzo": 1239.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2023)"
+  },
+  {
+   "emoji": "📱",
+   "nome": "Samsung Galaxy S24 Ultra",
+   "w": "Samsung Galaxy S24",
+   "prezzo": 1499.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2024)"
+  },
+  {
+   "emoji": "📱",
+   "nome": "Google Pixel 8",
+   "w": "Pixel 8",
+   "prezzo": 799.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2023)"
+  },
+  {
+   "emoji": "💻",
+   "nome": "MacBook Air M1",
+   "w": "MacBook Air (Apple silicon)",
+   "prezzo": 1159.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2020)"
+  },
+  {
+   "emoji": "⌚",
+   "nome": "Apple Watch Ultra",
+   "w": "Apple Watch Ultra",
+   "prezzo": 999.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2022)"
+  },
+  {
+   "emoji": "🎧",
+   "nome": "AirPods Max",
+   "w": "AirPods Max",
+   "prezzo": 629.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2020)"
+  },
+  {
+   "emoji": "📖",
+   "nome": "Kindle Paperwhite",
+   "w": "Amazon Kindle",
+   "prezzo": 149.99,
+   "desc": "Prezzo di listino in Italia all'uscita (2021)"
+  },
+  {
+   "emoji": "🍲",
+   "nome": "Bimby TM6",
+   "w": "Thermomix",
+   "prezzo": 1359.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2019)"
+  },
+  {
+   "emoji": "🚗",
+   "nome": "Fiat 500 (versione base)",
+   "w": "Fiat 500 (2007)",
+   "prezzo": 10500.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2007)"
+  },
+  {
+   "emoji": "🏎️",
+   "nome": "Ferrari 296 GTB",
+   "w": "Ferrari 296",
+   "prezzo": 269000.0,
+   "desc": "Prezzo di listino in Italia all'uscita (2021)"
+  }
+ ]
+}
