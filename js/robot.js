@@ -41,6 +41,22 @@ export function robot(frame, { velocita = 1 } = {}) {
     if (q(doc, '#fus-chiede:not(.hidden)')) { if (prob(.05)) { q(doc, prob(.85) ? '#fus-si' : '#fus-no')?.click(); } return; }
     const view = q(doc, '#view'); if (!view || view.closest('.hidden')) return;
 
+    // ================= TRAUMA DEL TRAM: la leva del giudice =================
+    const guida = q(view, '.tmp-guida');
+    if (guida) {
+      const r = guida.getBoundingClientRect(), dec = q(view, '.tmp-leva.decidi');
+      if (dec && prob(.08)) {
+        const y = prob(.5) ? r.top + 2 : r.bottom - 2;
+        evento(win, guida, 'pointerdown', r.left + r.width / 2, r.top + r.height / 2);
+        setTimeout(() => { try { evento(win, guida, 'pointermove', r.left + r.width / 2, y); evento(win, guida, 'pointerup', r.left + r.width / 2, y); } catch (e) {} }, 300);
+        pausa(2000, 3000);
+      } else if (!dec && prob(.04)) {
+        const y = r.top + Math.random() * r.height;
+        evento(win, guida, 'pointerdown', r.left + r.width / 2, y); setTimeout(() => { try { evento(win, guida, 'pointerup', r.left + r.width / 2, y); } catch (e) {} }, 120);
+      }
+      return;
+    }
+
     // ================= CACIARA PARTY =================
     if (q(view, '.ptp-dadone:not(.gira)')) { if (prob(.06)) premi(win, q(view, '.ptp-dadone')); return; }
     const pad = q(view, '.ptp-tap:not(.patata) .ptp-pad');

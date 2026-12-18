@@ -28,7 +28,7 @@ const IMG = new URL('img/', import.meta.url).href;
 
 // geometria della scena (px della tela 1600×900): servono al tram che corre sui binari
 const G = { x0: 270, cw: 280, gap: 16, y: [201, 521], yb: 361 };
-const percorso = s => `M -60 ${G.yb} L 120 ${G.yb} C 200 ${G.yb} 190 ${G.y[s]} ${G.x0} ${G.y[s]} L 1240 ${G.y[s]}`;
+const percorso = s => `M -60 ${G.yb} L 120 ${G.yb} C 200 ${G.yb} 190 ${G.y[s]} ${G.x0} ${G.y[s]} L 1150 ${G.y[s]}`;
 
 const CITAZIONI = ['Non me ne pento', 'Ho seguito il cuore', 'Era evidente', 'Rifarei tutto', 'Il tram ha deciso da solo', 'Dormirò benissimo', 'Chiedo scusa alle famiglie… più o meno', 'Era un piano perfetto', 'Mi hanno convinto con le lacrime', 'Non ho rimpianti, solo un tram'];
 const TITOLI = [
@@ -406,6 +406,7 @@ export default {
                 sfx.buzzer(); ctx.stage.querySelector('.tm-scena')?.classList.remove('trema'); void ctx.stage.offsetWidth; ctx.stage.querySelector('.tm-scena')?.classList.add('trema');
               }
             }
+            tram.style.opacity = u > .85 ? String(Math.max(0, (1 - u) / .15)) : '1';
             u < 1 ? requestAnimationFrame(passo) : res();
           };
           requestAnimationFrame(passo);
@@ -662,7 +663,7 @@ export default {
       metti(W.v);
       const da = e => { const r = guida.getBoundingClientRect(); return ((e.clientY - r.top) / r.height) * 2 - 1; };
       const manda = forza => { const t = performance.now(); if (forza || t - ult > 120) { ult = t; api.send({ a: 'leva', v: Math.round(W.v * 100) / 100, k: d.k }); } };
-      guida.addEventListener('pointerdown', e => { tocco = true; guida.setPointerCapture(e.pointerId); metti(da(e)); manda(); });
+      guida.addEventListener('pointerdown', e => { tocco = true; try { guida.setPointerCapture(e.pointerId); } catch { } metti(da(e)); manda(); });
       guida.addEventListener('pointermove', e => { if (!tocco) return; metti(da(e)); manda(); if (Math.abs(W.v) > .95) api.vibrate(8); });
       const lascia = () => {
         if (!tocco) return; tocco = false; manda(true);
