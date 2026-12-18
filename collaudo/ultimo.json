@@ -1,0 +1,33 @@
+{
+ "firme": [
+  "caso-chiuso|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  span.avatar.bust.pg",
+  "fuga|grafica|tv: sovrapposti: span «🌳»  ⟷  div.fu-conta «# / # ordini»",
+  "fuga|grafica|tv: sovrapposti: span «🏙️»  ⟷  span «🚀»",
+  "fuga|grafica|tv: sovrapposti: span «🏭»  ⟷  span.avatar.bust.pg",
+  "fuga|grafica|tv: sovrapposti: span.fu-da «🌍»  ⟷  span «🚀»",
+  "impostore|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  h# «🤝 Parità!»",
+  "mimo|grafica|tv: sovrapposti: b «#:#»  ⟷  b «IO IL LUNEDÌ MATTINA»",
+  "mimo|grafica|tv: sovrapposti: div.mi-tempo «⏱️ #:#»  ⟷  b «IO IL LUNEDÌ MATTINA»",
+  "mimo|grafica|tv: sovrapposti: div.mi-tempo «⏱️ #:#»  ⟷  b «QUANDO IL WIFI SALTA»",
+  "montagna|grafica|tel#: sovrapposti: b «Tocca per vedere chi sei»  ⟷  h# «Sei un sopravvissuto»",
+  "montagna|grafica|tel#: sovrapposti: div.mop-dorso «🎒 Tocca per vedere chi sei di nascosto!»  ⟷  h# «SEI IL TRADITORE»",
+  "montagna|grafica|tel#: sovrapposti: div.mop-dorso «🎒 Tocca per vedere chi sei di nascosto!»  ⟷  h# «Sei un sopravvissuto»",
+  "montagna|grafica|tel#: sovrapposti: div.mop-dorso «🎒 Tocca per vedere chi sei di nascosto!»  ⟷  p «Di notte sabota il gruppo senza farti sc»",
+  "montagna|grafica|tel#: sovrapposti: div.mop-dorso «🎒 Tocca per vedere chi sei di nascosto!»  ⟷  p «Ma tra voi c'è un traditore: tenete gli »",
+  "montagna|grafica|tel#: sovrapposti: div.mop-dorso «🎒 Tocca per vedere chi sei di nascosto!»  ⟷  span «🕵️»",
+  "montagna|grafica|tel#: sovrapposti: div.mop-dorso «🎒 Tocca per vedere chi sei di nascosto!»  ⟷  span «🧗»",
+  "montagna|grafica|tel#: sovrapposti: small «di nascosto!»  ⟷  p «Di notte sabota il gruppo senza farti sc»",
+  "montagna|grafica|tel#: sovrapposti: small «di nascosto!»  ⟷  p «Ma tra voi c'è un traditore: tenete gli »",
+  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  span.avatar.bust.pg",
+  "party|grafica|tv: fuori: div.pt-c.ancora «🎲»",
+  "party|grafica|tv: fuori: div.pt-c.bivio «🔀»",
+  "party|grafica|tv: fuori: div.pt-c.duello «⚔️»",
+  "party|grafica|tv: fuori: div.pt-c.scambio «🌀»",
+  "tabu|grafica|tel#: sovrapposti: li «COMODO»  ⟷  button#tp-si.btn.big.corallo «👎 Sì, via il punto»",
+  "tabu|grafica|tel#: sovrapposti: li «CUSCINI»  ⟷  p.tp-q «Ha detto una parola vietata?»",
+  "tabu|grafica|tel#: sovrapposti: li «LIKE»  ⟷  button#tp-b.tp-bip «🚨 BIP!»",
+  "tabu|grafica|tel#: sovrapposti: li «TELEVISIONE»  ⟷  p.tp-q «Ha detto una parola vietata?»",
+  "tram|grafica|tv: sovrapposti: span.avatar.pg.av-anim  ⟷  div.tm-mod «🫠 …è in realtà un gruppo di # bambini i»"
+ ],
+ "quando": "2026-12-18T15:14:07"
+}
