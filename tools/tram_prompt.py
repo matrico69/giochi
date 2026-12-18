@@ -188,16 +188,49 @@ un impiegato che ruba di nascosto un panino dal frigo
 un professore severo col registro e occhiali abbassati
 un drago verde che sputa fuoco
 una ladra con maschera e documenti finti in mano""".split('\n')
+# 🔞 allusive (Gemini non fa roba esplicita: versioni comiche) — descrizioni per id
+EXTRA = {
+ 'c-il-tuo-ex-che-ti-manda-ancora-messaggi-a': "un ragazzo nel letto al buio col telefono illuminato in faccia e una sveglia che segna le 3:00, sorriso furbo",
+ 'c-un-esibizionista-al-parco': "un signore di spalle con l'impermeabile spalancato verso tre piccioni scioccati, cappello e occhiali scuri",
+ 'c-chi-manda-foto-non-richieste': "un tizio con ghigno che manda un messaggio, sullo schermo una melanzana gigante",
+ 'c-il-re-del-sexting-in-ufficio': "un impiegato rosso in faccia che scrive col telefono nascosto sotto la scrivania, con una coroncina",
+ 'c-chi-ti-scrive-ciao-bella-alle-4-di-notte': "un ragazzo sul divano al buio con occhiaie che manda un cuoricino, la luna alla finestra",
+ 'c-il-palestrato-che-si-fotografa-allo-spec': "un palestrato enorme in boxer a cuori che si fa il selfie allo specchio facendo il bicipite",
+ 'c-il-coinquilino-che-canta-nudo-sotto-la-d': "un ragazzo dentro la doccia con la tendina tirata fino alle spalle che canta con lo shampoo come microfono",
+ 'c-quello-che-fa-battute-sporche-a-ogni-fra': "un tizio che fa l'occhiolino tenendo una banana, sopracciglia che ballano",
+ 'c-quello-che-bacia-con-troppa-lingua': "un ragazzo con la lingua lunghissima a spirale da cartone animato e occhi chiusi",
+ 'c-il-tuo-ex-che-si-e-gia-fidanzato-dopo-du': "un ragazzo che si fa un selfie abbracciato a una nuova fidanzata, cuori ovunque, sorriso da schiaffi",
+ 'i-la-tua-cotta-che-finalmente-ti-ha-rispos': "una ragazza timida che stringe il telefono al petto con gli occhi a cuore",
+ 'i-il-personal-trainer-piu-bello-della-pale': "un personal trainer muscoloso e sorridente con fischietto e manubrio, aura scintillante",
+ 'i-due-sposini-in-luna-di-miele-non-disturb': "una porta d'albergo con il cartellino 'non disturbare' e cuoricini che escono da sotto la porta",
+ 'i-il-vicino-che-fa-yoga-nudo-in-terrazza': "un signore in posizione yoga coperto solo da piante in vaso messe strategicamente",
+ 'i-un-contadino-fiero-delle-sue-melanzane-g': "un contadino orgoglioso che abbraccia una melanzana più grande di lui",
+ 'i-la-bagnina-che-ti-ha-fatto-la-respirazio': "una bagnina col costume rosso, fischietto e salvagente che fa l'occhiolino",
+ 'i-il-tuo-appuntamento-perfetto-al-secondo-': "una ragazza elegante al tavolino con un calice di vino e le guance rosse, candela accesa",
+}
 inn = D['innocenti']; cat = D['cattivi']
+inn_ok = [c for c in inn if not c.get('a')]
 cat_ok = [c for c in cat if not c.get('a')]
-assert len(INN) == len(inn), (len(INN), len(inn))
+assert len(INN) == len(inn_ok), (len(INN), len(inn_ok))
 assert len(CAT) == len(cat_ok), (len(CAT), len(cat_ok))
-carte = [(c['id'], 'inn', d) for c, d in zip(inn, INN)] + [(c['id'], 'cat', d) for c, d in zip(cat_ok, CAT)]
-griglie = [carte[i:i + 9] for i in range(0, len(carte), 9)]
-json.dump({'griglie': [[c[0] for c in g] for g in griglie]}, open(f'{R}/giochi/tram/griglie.json', 'w'), indent=1)
-
+DESC = {c['id']: d for c, d in zip(inn_ok, INN)}
+DESC.update({c['id']: d for c, d in zip(cat_ok, CAT)})
+for c in inn + cat:
+    if c.get('a') and c['id'] not in EXTRA: print('manca la descrizione di', c['id'])
+DESC.update(EXTRA)
+ADULTI = {c['id'] for c in inn + cat if c.get('a')}
+# le griglie già fatte NON cambiano mai: le carte nuove vanno in griglie nuove in fondo
+GF = f'{R}/giochi/tram/griglie.json'
+vecchie = json.load(open(GF))['griglie'] if os.path.exists(GF) else []
+messe = {i for g in vecchie for i in g}
+nuove = [c['id'] for c in inn + cat if c['id'] in DESC and c['id'] not in messe]
+normali = [i for i in nuove if i not in ADULTI]; spinte = [i for i in nuove if i in ADULTI]
+griglie_id = vecchie + [normali[i:i + 9] for i in range(0, len(normali), 9)] + [spinte[i:i + 9] for i in range(0, len(spinte), 9)]
+json.dump({'griglie': griglie_id}, open(GF, 'w'), indent=1)
+griglie = [[(i, None, DESC[i]) for i in g] for g in griglie_id]
+carte = [c for g in griglie for c in g]
 righe = ['# 🚋 Il Trauma del Tram: prompt per Gemini', '',
- f'{len(carte)} carte in {len(griglie)} immagini da 9. Le carte 🔞 restano con le emoji.', '',
+ f'{len(carte)} carte in {len(griglie)} immagini da 9. Le griglie 🔞 sono in versione allusiva e comica (Gemini non fa roba esplicita).', '',
  '## Come fare', '',
  '1. Apri una **chat nuova** di Gemini, allega 2-3 personaggi CACIARA interi e incolla il **Prompt di stile**.',
  '2. Poi incolla una griglia alla volta (si possono fare anche più griglie nella stessa chat).',
@@ -212,8 +245,8 @@ righe = ['# 🚋 Il Trauma del Tram: prompt per Gemini', '',
  'A horizontal 4:3 background in the same chibi style: a straight railway track crossing the whole image left to right in the lower third, seen from the side and slightly from above, touching both side edges at the same height. Soft pastel countryside behind it: rounded hills, a few fluffy trees, cute clouds. Empty: no people, no animals, no trains.',
  '```', '', 'Per gli altri sfondi cambia la parte "Soft pastel countryside…" con: *a cute Italian town square at sunset*, *a snowy mountain valley*, *a tropical beach with palm trees*.', '']
 for n, g in enumerate(griglie, 1):
-    righe += [f'## Griglia {n:02d} → `griglia-{n:02d}.png`', '', '```',
-      f'A 3x3 grid of exactly {len(g)} separate chibi characters' + ('' if len(g) == 9 else ' (leave the remaining cells empty white)') + ', in the same style, on a plain pure white background with lots of white space between them. Each one full body, standing, facing the viewer, same size, feet on the same invisible line, no shadows, no ground, no frames, no text. Order row by row, left to right (descriptions in Italian):']
+    righe += [f'## Griglia {n:02d}' + (' 🔞' if any(i in ADULTI for i, _, _ in g) else '') + f' → `griglia-{n:02d}.png`', '', '```',
+      f'A {"3x3" if len(g) > 6 else "3x2" if len(g) > 3 else "1x3"} grid of exactly {len(g)} separate chibi characters' + ('' if len(g) == 9 else ' (leave any extra cell empty white)') + (', funny and cartoonish, allusive but NOT explicit, everyone decently covered' if any(i in ADULTI for i, _, _ in g) else '') + ', in the same style, on a plain pure white background with lots of white space between them. Each one full body, standing, facing the viewer, same size, feet on the same invisible line, no shadows, no ground, no frames, no text. Order row by row, left to right (descriptions in Italian):']
     righe += [f'{i}. {d}' for i, (_, _, d) in enumerate(g, 1)]
     righe += ['```', '']
 open(f'{R}/giochi/tram/PROMPT_GEMINI.md', 'w').write('\n'.join(righe))

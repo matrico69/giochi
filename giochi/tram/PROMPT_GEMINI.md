@@ -1,6 +1,6 @@
 # 🚋 Il Trauma del Tram: prompt per Gemini
 
-184 carte in 21 immagini da 9. Le carte 🔞 restano con le emoji.
+201 carte in 23 immagini da 9. Le griglie 🔞 sono in versione allusiva e comica (Gemini non fa roba esplicita).
 
 ## Come fare
 
@@ -329,9 +329,38 @@ A 3x3 grid of exactly 9 separate chibi characters, in the same style, on a plain
 ## Griglia 21 → `griglia-21.png`
 
 ```
-A 3x3 grid of exactly 4 separate chibi characters (leave the remaining cells empty white), in the same style, on a plain pure white background with lots of white space between them. Each one full body, standing, facing the viewer, same size, feet on the same invisible line, no shadows, no ground, no frames, no text. Order row by row, left to right (descriptions in Italian):
+A 3x2 grid of exactly 4 separate chibi characters (leave any extra cell empty white), in the same style, on a plain pure white background with lots of white space between them. Each one full body, standing, facing the viewer, same size, feet on the same invisible line, no shadows, no ground, no frames, no text. Order row by row, left to right (descriptions in Italian):
 1. un impiegato che ruba di nascosto un panino dal frigo
 2. un professore severo col registro e occhiali abbassati
 3. un drago verde che sputa fuoco
 4. una ladra con maschera e documenti finti in mano
+```
+
+## Griglia 22 🔞 → `griglia-22.png`
+
+```
+A 3x3 grid of exactly 9 separate chibi characters, funny and cartoonish, allusive but NOT explicit, everyone decently covered, in the same style, on a plain pure white background with lots of white space between them. Each one full body, standing, facing the viewer, same size, feet on the same invisible line, no shadows, no ground, no frames, no text. Order row by row, left to right (descriptions in Italian):
+1. una ragazza timida che stringe il telefono al petto con gli occhi a cuore
+2. un personal trainer muscoloso e sorridente con fischietto e manubrio, aura scintillante
+3. una porta d'albergo con il cartellino 'non disturbare' e cuoricini che escono da sotto la porta
+4. un signore in posizione yoga coperto solo da piante in vaso messe strategicamente
+5. un contadino orgoglioso che abbraccia una melanzana più grande di lui
+6. una bagnina col costume rosso, fischietto e salvagente che fa l'occhiolino
+7. una ragazza elegante al tavolino con un calice di vino e le guance rosse, candela accesa
+8. un ragazzo nel letto al buio col telefono illuminato in faccia e una sveglia che segna le 3:00, sorriso furbo
+9. un signore di spalle con l'impermeabile spalancato verso tre piccioni scioccati, cappello e occhiali scuri
+```
+
+## Griglia 23 🔞 → `griglia-23.png`
+
+```
+A 3x3 grid of exactly 8 separate chibi characters (leave any extra cell empty white), funny and cartoonish, allusive but NOT explicit, everyone decently covered, in the same style, on a plain pure white background with lots of white space between them. Each one full body, standing, facing the viewer, same size, feet on the same invisible line, no shadows, no ground, no frames, no text. Order row by row, left to right (descriptions in Italian):
+1. un tizio con ghigno che manda un messaggio, sullo schermo una melanzana gigante
+2. un impiegato rosso in faccia che scrive col telefono nascosto sotto la scrivania, con una coroncina
+3. un ragazzo sul divano al buio con occhiaie che manda un cuoricino, la luna alla finestra
+4. un palestrato enorme in boxer a cuori che si fa il selfie allo specchio facendo il bicipite
+5. un ragazzo dentro la doccia con la tendina tirata fino alle spalle che canta con lo shampoo come microfono
+6. un tizio che fa l'occhiolino tenendo una banana, sopracciglia che ballano
+7. un ragazzo con la lingua lunghissima a spirale da cartone animato e occhi chiusi
+8. un ragazzo che si fa un selfie abbracciato a una nuova fidanzata, cuori ovunque, sorriso da schiaffi
 ```

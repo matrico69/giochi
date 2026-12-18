@@ -494,6 +494,48 @@
 "e": "🎸",
 "t": "Una band di ragazzi al primo concerto",
 "id": "i-una-band-di-ragazzi-al-primo-concerto"
+},
+{
+"e": "💌",
+"t": "La tua cotta che finalmente ti ha risposto",
+"a": true,
+"id": "i-la-tua-cotta-che-finalmente-ti-ha-rispos"
+},
+{
+"e": "🏋️",
+"t": "Il personal trainer più bello della palestra",
+"a": true,
+"id": "i-il-personal-trainer-piu-bello-della-pale"
+},
+{
+"e": "🛏️",
+"t": "Due sposini in luna di miele (non disturbare)",
+"a": true,
+"id": "i-due-sposini-in-luna-di-miele-non-disturb"
+},
+{
+"e": "🧘",
+"t": "Il vicino che fa yoga nudo in terrazza",
+"a": true,
+"id": "i-il-vicino-che-fa-yoga-nudo-in-terrazza"
+},
+{
+"e": "🍆",
+"t": "Un contadino fiero delle sue melanzane giganti",
+"a": true,
+"id": "i-un-contadino-fiero-delle-sue-melanzane-g"
+},
+{
+"e": "👙",
+"t": "La bagnina che ti ha fatto la respirazione bocca a bocca",
+"a": true,
+"id": "i-la-bagnina-che-ti-ha-fatto-la-respirazio"
+},
+{
+"e": "🍷",
+"t": "Il tuo appuntamento perfetto al secondo bicchiere",
+"a": true,
+"id": "i-il-tuo-appuntamento-perfetto-al-secondo-"
 }
 ],
 "cattivi": [
@@ -945,6 +987,42 @@
 "t": "Il re del sexting in ufficio",
 "a": true,
 "id": "c-il-re-del-sexting-in-ufficio"
+},
+{
+"e": "🌙",
+"t": "Chi ti scrive \"ciao bella\" alle 4 di notte",
+"a": true,
+"id": "c-chi-ti-scrive-ciao-bella-alle-4-di-notte"
+},
+{
+"e": "🪞",
+"t": "Il palestrato che si fotografa allo specchio in mutande",
+"a": true,
+"id": "c-il-palestrato-che-si-fotografa-allo-spec"
+},
+{
+"e": "🚿",
+"t": "Il coinquilino che canta nudo sotto la doccia",
+"a": true,
+"id": "c-il-coinquilino-che-canta-nudo-sotto-la-d"
+},
+{
+"e": "🍌",
+"t": "Quello che fa battute sporche a ogni frase",
+"a": true,
+"id": "c-quello-che-fa-battute-sporche-a-ogni-fra"
+},
+{
+"e": "👅",
+"t": "Quello che bacia con troppa lingua",
+"a": true,
+"id": "c-quello-che-bacia-con-troppa-lingua"
+},
+{
+"e": "💔",
+"t": "Il tuo ex che si è già fidanzato dopo due giorni",
+"a": true,
+"id": "c-il-tuo-ex-che-si-e-gia-fidanzato-dopo-du"
 }
 ],
 "modificatori": [
