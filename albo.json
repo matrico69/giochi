@@ -1,7 +1,47 @@
 {
  "v": 2,
- "aggiornato": 1797600426611,
- "giocatori": {},
- "serate": [],
+ "aggiornato": 1797600453256,
+ "giocatori": {
+  "bomber": {
+   "nome": "bomber",
+   "avatar": {
+    "pg": "ottini",
+    "skin": "bdsm"
+   },
+   "pid": "Pf3v4oed8",
+   "telefoni": [
+    "Pf3v4oed8"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0,
+   "emoteTot": 1
+  }
+ },
+ "serate": [
+  {
+   "id": "2026-12-18-irdo",
+   "inizio": 1797600455718,
+   "ultima": 1797600455718,
+   "partite": [],
+   "emote": {
+    "Pf3v4oed8": 1
+   },
+   "emotePreferite": {
+    "Pf3v4oed8": {
+     "speciale": 1
+    }
+   },
+   "fusioni": []
+  }
+ ],
  "record": {}
 }
