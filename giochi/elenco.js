@@ -23,4 +23,5 @@ export default [
   'prezzo',
   'pavimento',
   'spie',
+  'onda',
 ];

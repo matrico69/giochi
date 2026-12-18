@@ -1,0 +1,640 @@
+{
+"carte": [
+{
+"a": "Freddo",
+"b": "Caldo"
+},
+{
+"a": "Brutto",
+"b": "Bello"
+},
+{
+"a": "Sopravvalutato",
+"b": "Sottovalutato"
+},
+{
+"a": "Inutile",
+"b": "Utile"
+},
+{
+"a": "Facile",
+"b": "Difficile"
+},
+{
+"a": "Noioso",
+"b": "Divertente"
+},
+{
+"a": "Salato",
+"b": "Dolce"
+},
+{
+"a": "Economico",
+"b": "Costoso"
+},
+{
+"a": "Silenzioso",
+"b": "Rumoroso"
+},
+{
+"a": "Piccolo",
+"b": "Enorme"
+},
+{
+"a": "Lento",
+"b": "Veloce"
+},
+{
+"a": "Antico",
+"b": "Moderno"
+},
+{
+"a": "Puzza",
+"b": "Profuma"
+},
+{
+"a": "Triste",
+"b": "Felice"
+},
+{
+"a": "Sano",
+"b": "Schifezza"
+},
+{
+"a": "Normale",
+"b": "Strano"
+},
+{
+"a": "Pericoloso",
+"b": "Sicuro"
+},
+{
+"a": "Morbido",
+"b": "Duro"
+},
+{
+"a": "Leggero",
+"b": "Pesante"
+},
+{
+"a": "Romantico",
+"b": "Per niente romantico"
+},
+{
+"a": "Da sfigati",
+"b": "Da fighi"
+},
+{
+"a": "Fa paura",
+"b": "Fa ridere"
+},
+{
+"a": "Pulito",
+"b": "Sporco"
+},
+{
+"a": "Banale",
+"b": "Originale"
+},
+{
+"a": "Da maschi",
+"b": "Da femmine"
+},
+{
+"a": "Gusto orribile",
+"b": "Gusto buonissimo"
+},
+{
+"a": "Passato di moda",
+"b": "Di moda"
+},
+{
+"a": "Da vecchi",
+"b": "Da giovani"
+},
+{
+"a": "Rilassante",
+"b": "Stressante"
+},
+{
+"a": "Lavoro facile",
+"b": "Lavoro duro"
+},
+{
+"a": "Superpotere inutile",
+"b": "Superpotere fortissimo"
+},
+{
+"a": "Film brutto",
+"b": "Capolavoro"
+},
+{
+"a": "Canzone brutta",
+"b": "Canzone bellissima"
+},
+{
+"a": "Cibo da colazione",
+"b": "Cibo da cena"
+},
+{
+"a": "Ingrediente pizza orribile",
+"b": "Ingrediente pizza perfetto"
+},
+{
+"a": "Cattivo",
+"b": "Buono"
+},
+{
+"a": "Stupido",
+"b": "Geniale"
+},
+{
+"a": "Cosa da fare da soli",
+"b": "Cosa da fare in gruppo"
+},
+{
+"a": "Animale innocuo",
+"b": "Animale letale"
+},
+{
+"a": "Animale brutto",
+"b": "Animale carino"
+},
+{
+"a": "Fa bene alla salute",
+"b": "Fa male alla salute"
+},
+{
+"a": "Regalo pessimo",
+"b": "Regalo perfetto"
+},
+{
+"a": "Invenzione inutile",
+"b": "Invenzione fondamentale"
+},
+{
+"a": "Squadra scarsa",
+"b": "Squadra fortissima"
+},
+{
+"a": "Lavoro noioso",
+"b": "Lavoro dei sogni"
+},
+{
+"a": "Vacanza da incubo",
+"b": "Vacanza da sogno"
+},
+{
+"a": "Sport facile",
+"b": "Sport difficilissimo"
+},
+{
+"a": "Nome brutto",
+"b": "Nome bellissimo"
+},
+{
+"a": "Odore schifoso",
+"b": "Odore buonissimo"
+},
+{
+"a": "Cosa normale",
+"b": "Cosa illegale"
+},
+{
+"a": "Da fare in pubblico",
+"b": "Da fare solo in privato"
+},
+{
+"a": "Stagione peggiore",
+"b": "Stagione migliore"
+},
+{
+"a": "Pianta",
+"b": "Animale"
+},
+{
+"a": "Vero",
+"b": "Falso"
+},
+{
+"a": "Cosa da poveri",
+"b": "Cosa da ricchi"
+},
+{
+"a": "Prima uscita brutta",
+"b": "Prima uscita perfetta"
+},
+{
+"a": "Scusa credibile",
+"b": "Scusa assurda"
+},
+{
+"a": "Facile da disegnare",
+"b": "Difficile da disegnare"
+},
+{
+"a": "Facile da pronunciare",
+"b": "Impossibile da pronunciare"
+},
+{
+"a": "Personaggio buono",
+"b": "Personaggio cattivo"
+},
+{
+"a": "Eroe",
+"b": "Cattivo"
+},
+{
+"a": "Snack sano",
+"b": "Snack pesante"
+},
+{
+"a": "Verdura",
+"b": "Frutta"
+},
+{
+"a": "Liquido",
+"b": "Solido"
+},
+{
+"a": "Peggior lavoro",
+"b": "Miglior lavoro"
+},
+{
+"a": "Videogioco facile",
+"b": "Videogioco difficilissimo"
+},
+{
+"a": "Città brutta",
+"b": "Città bellissima"
+},
+{
+"a": "Dura un attimo",
+"b": "Dura per sempre"
+},
+{
+"a": "Senza valore",
+"b": "Inestimabile"
+},
+{
+"a": "Si mangia crudo",
+"b": "Si mangia cotto"
+},
+{
+"a": "Da fare la mattina",
+"b": "Da fare la notte"
+},
+{
+"a": "Soft",
+"b": "Hardcore"
+},
+{
+"a": "Tranquillo",
+"b": "Caotico"
+},
+{
+"a": "Fragile",
+"b": "Indistruttibile"
+},
+{
+"a": "Meme vecchio",
+"b": "Meme del momento"
+},
+{
+"a": "App inutile",
+"b": "App indispensabile"
+},
+{
+"a": "Insulto leggero",
+"b": "Insulto pesante"
+},
+{
+"a": "Mostro debole",
+"b": "Mostro terrificante"
+},
+{
+"a": "Professione onesta",
+"b": "Professione losca"
+},
+{
+"a": "Si trova ovunque",
+"b": "Rarissimo"
+},
+{
+"a": "Sapore leggero",
+"b": "Sapore fortissimo"
+},
+{
+"a": "Cosa da nerd",
+"b": "Cosa da sportivi"
+},
+{
+"a": "Comune",
+"b": "Esclusivo"
+},
+{
+"a": "Cosa da bambini",
+"b": "Cosa da adulti"
+},
+{
+"a": "Infantile",
+"b": "Maturo"
+},
+{
+"a": "Elegante",
+"b": "Trasandato"
+},
+{
+"a": "Gelato schifoso",
+"b": "Gelato buonissimo"
+},
+{
+"a": "Talento inutile",
+"b": "Talento utilissimo"
+},
+{
+"a": "Facile da imparare",
+"b": "Impossibile da imparare"
+},
+{
+"a": "Paura minima",
+"b": "Paura folle"
+},
+{
+"a": "Brutta parola",
+"b": "Bella parola"
+},
+{
+"a": "Cosa che dura poco",
+"b": "Cosa che dura tanto"
+},
+{
+"a": "Si può fare in macchina",
+"b": "Non si fa in macchina"
+},
+{
+"a": "Fumetto/cartone poco famoso",
+"b": "Famosissimo"
+},
+{
+"a": "Calciatore scarso",
+"b": "Fuoriclasse"
+},
+{
+"a": "Influencer sconosciuto",
+"b": "Influencer famosissimo"
+},
+{
+"a": "Cosa da Milano",
+"b": "Cosa da Roma"
+},
+{
+"a": "Nord",
+"b": "Sud"
+},
+{
+"a": "Montagna",
+"b": "Mare"
+},
+{
+"a": "Inverno",
+"b": "Estate"
+},
+{
+"a": "Gatto",
+"b": "Cane"
+},
+{
+"a": "Introverso",
+"b": "Estroverso"
+},
+{
+"a": "Ordinato",
+"b": "Disordinato"
+},
+{
+"a": "Viaggio corto",
+"b": "Viaggio lunghissimo"
+},
+{
+"a": "Cosa da ristorante elegante",
+"b": "Cosa da sagra"
+},
+{
+"a": "Bevanda leggera",
+"b": "Bevanda fortissima"
+},
+{
+"a": "Cocktail per principianti",
+"b": "Cocktail per esperti"
+},
+{
+"a": "Serata tranquilla",
+"b": "Serata pazza"
+},
+{
+"a": "Parola difficile",
+"b": "Parola facile"
+},
+{
+"a": "Tecnologia vecchia",
+"b": "Tecnologia del futuro"
+},
+{
+"a": "Colore triste",
+"b": "Colore allegro"
+},
+{
+"a": "Musica rilassante",
+"b": "Musica da discoteca"
+},
+{
+"a": "Morte stupida",
+"b": "Morte eroica"
+},
+{
+"a": "Ricordo bello",
+"b": "Ricordo imbarazzante"
+},
+{
+"a": "Gesto gentile",
+"b": "Gesto maleducato"
+},
+{
+"a": "Abitudine sana",
+"b": "Vizio"
+},
+{
+"a": "Fa ingrassare",
+"b": "Non fa ingrassare"
+},
+{
+"a": "Cosa vecchia ma bella",
+"b": "Cosa nuova ma brutta"
+},
+{
+"a": "Rumore piacevole",
+"b": "Rumore insopportabile"
+},
+{
+"a": "Mestiere che esisterà sempre",
+"b": "Mestiere che sparirà"
+},
+{
+"a": "Va in frigo",
+"b": "Non va in frigo"
+},
+{
+"a": "Pizza sbagliata",
+"b": "Pizza giusta"
+},
+{
+"a": "Cosa che si presta",
+"b": "Cosa che non si presta mai"
+},
+{
+"a": "Arma debole",
+"b": "Arma potentissima"
+},
+{
+"a": "Scusa per non uscire debole",
+"b": "Scusa perfetta"
+},
+{
+"a": "Messaggio da mandare",
+"b": "Messaggio da non mandare mai"
+},
+{
+"a": "Ex da dimenticare",
+"b": "Ex da rimpiangere"
+},
+{
+"a": "Personaggio storico buono",
+"b": "Personaggio storico cattivo"
+},
+{
+"a": "Superstizione stupida",
+"b": "Superstizione vera"
+},
+{
+"a": "Telefono da buttare",
+"b": "Telefono top"
+},
+{
+"a": "Insetto innocuo",
+"b": "Insetto terrificante"
+},
+{
+"a": "Peggior posto per dormire",
+"b": "Miglior posto per dormire"
+},
+{
+"a": "Profumo da nonna",
+"b": "Profumo da sera"
+},
+{
+"a": "Hobby noioso",
+"b": "Hobby avventuroso"
+},
+{
+"a": "Dolce leggero",
+"b": "Dolce bomba calorica"
+},
+{
+"a": "Vino da pochi euro",
+"b": "Vino pregiato"
+},
+{
+"a": "Si fa a scuola",
+"b": "Non si fa a scuola"
+},
+{
+"a": "Lavoro da casa",
+"b": "Lavoro all'aperto"
+},
+{
+"a": "Nome da cane",
+"b": "Nome da persona"
+},
+{
+"a": "Tradizione inutile",
+"b": "Tradizione sacra"
+},
+{
+"a": "Domenica pessima",
+"b": "Domenica perfetta"
+},
+{
+"a": "Facile da nascondere",
+"b": "Impossibile da nascondere"
+},
+{
+"a": "Battuta squallida",
+"b": "Battuta geniale"
+},
+{
+"a": "Cosa da vegano",
+"b": "Cosa da carnivoro"
+},
+{
+"a": "Taglio di capelli brutto",
+"b": "Taglio di capelli figo"
+},
+{
+"a": "Pigro",
+"b": "Iperattivo"
+},
+{
+"a": "Furbo",
+"b": "Ingenuo"
+},
+{
+"a": "Cosa da Natale",
+"b": "Cosa da Ferragosto"
+},
+{
+"a": "Esame facile",
+"b": "Esame impossibile"
+},
+{
+"a": "Piatto da mangiare con le mani",
+"b": "Piatto da mangiare con le posate"
+},
+{
+"a": "Cosa che si dimentica subito",
+"b": "Indimenticabile"
+},
+{
+"a": "Debole",
+"b": "Fortissimo"
+},
+{
+"a": "Breve",
+"b": "Lunghissimo"
+},
+{
+"a": "Basso",
+"b": "Alto"
+},
+{
+"a": "Vicino",
+"b": "Lontanissimo"
+},
+{
+"a": "Semplice",
+"b": "Complicatissimo"
+},
+{
+"a": "Dimenticabile",
+"b": "Leggendario"
+},
+{
+"a": "Pericolo basso",
+"b": "Pericolo mortale"
+},
+{
+"a": "Zero stile",
+"b": "Stile da vendere"
+}
+]
+}
