@@ -16,7 +16,11 @@ GRIGLIE = json.load(open(f'{DIR}/griglie.json'))['griglie']
 H = 320  # altezza massima di un personaggio
 
 def trasparente(im):
-    """Toglie il bianco attaccato ai bordi (il bianco dentro al personaggio resta)."""
+    """Toglie il bianco attaccato ai bordi (il bianco dentro al personaggio resta).
+    Se l'immagine ha già lo sfondo trasparente (Gemini a volte lo fa) usa quello."""
+    if im.mode == 'RGBA' and np.asarray(im)[..., 3].min() < 10:
+        box = im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()
+        return im.crop(box) if box else im
     a = np.asarray(im.convert('RGB')).astype(np.int16)
     bianco = (a.min(axis=2) > 228) & (a.max(axis=2) - a.min(axis=2) < 22)
     lab, _ = ndimage.label(bianco)
@@ -32,11 +36,15 @@ def trasparente(im):
 
 def pezzi(im, n):
     """Trova i personaggi come macchie non bianche; se non tornano i conti, taglia a griglia 3×3."""
-    a = np.asarray(im.convert('RGB')).astype(np.int16)
-    pieno = ~((a.min(axis=2) > 228) & (a.max(axis=2) - a.min(axis=2) < 22))
-    pieno = ndimage.binary_dilation(pieno, iterations=max(4, im.width // 120))
+    if im.mode == 'RGBA' and np.asarray(im)[..., 3].min() < 10:
+        pieno = np.asarray(im)[..., 3] > 20
+    else:
+        a = np.asarray(im.convert('RGB')).astype(np.int16)
+        pieno = ~((a.min(axis=2) > 228) & (a.max(axis=2) - a.min(axis=2) < 22))
+    S = 4  # le macchie si cercano su una copia 4 volte più piccola (molto più veloce)
+    pieno = ndimage.binary_dilation(pieno[::S, ::S], iterations=max(2, im.width // 480))
     lab, k = ndimage.label(pieno)
-    boxes = ndimage.find_objects(lab)
+    boxes = [(slice(a.start * S, min(im.height, a.stop * S)), slice(b.start * S, min(im.width, b.stop * S))) for a, b in ndimage.find_objects(lab)]
     aree = sorted(((s[0].stop - s[0].start) * (s[1].stop - s[1].start), s) for s in boxes)
     grandi = [s for ar, s in aree if ar > im.width * im.height / 200]
     if len(grandi) == n:
@@ -54,13 +62,14 @@ for f in sorted(glob.glob(f'{DIR}/originali/griglia-*')):
     if not 0 <= g < len(GRIGLIE):
         print('griglia sconosciuta', f); continue
     ids = GRIGLIE[g]
-    im = Image.open(f).convert('RGB')
+    im = Image.open(f)
+    im = im.convert('RGBA' if 'A' in im.getbands() else 'RGB')
     pz, come = pezzi(im, len(ids))
     print(os.path.basename(f), come, len(pz))
     for cid, p in zip(ids, pz):
         t = trasparente(p)
         if t.height > H: t = t.resize((max(1, round(t.width * H / t.height)), H), Image.LANCZOS)
-        t.save(f'{OUT}/{cid}.webp', quality=88, method=6)
+        t.save(f'{OUT}/{cid}.webp', quality=88, method=4)
         fatti += 1
 sfondi = 0
 for f in sorted(glob.glob(f'{DIR}/originali/sfondo-*')):

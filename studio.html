@@ -204,7 +204,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 // musiche: pezzi lunghi (gli altri suoni max 6 s)
 const MAX_MUSICA = 120;
 const maxDi = k => String(k).startsWith('musica:') ? MAX_MUSICA : 6;
-const NOMI_MUSICHE = { lobby: '🏠 Lobby', 'quiz-lampo': '⚡ Quiz Lampo', passaparola: '🎡 Passaparola', tabu: '🤐 Tabù', 'cinque-secondi': '⏱️ 5 Secondi', 'family-feud': '👨‍👩‍👧‍👦 Family Feud', impostore: '🕵️ L\'Impostore', 'indovina-chi': '🤔 Indovina Chi', buzzer: '🔔 Buzzer', meme: '🖼️ Che Meme?', party: '🎲 Caciara Party', sarabanda: '🎵 Sarabanda (solo vetrina)', 'dj-guerra': '🎧 DJ Guerra (solo vetrina)' };
+const NOMI_MUSICHE = { lobby: '🏠 Lobby', 'quiz-lampo': '⚡ Quiz Lampo', passaparola: '🎡 Passaparola', tabu: '🤐 Tabù', 'cinque-secondi': '⏱️ 5 Secondi', 'family-feud': '👨‍👩‍👧‍👦 Family Feud', impostore: '🕵️ L\'Impostore', 'indovina-chi': '🤔 Indovina Chi', buzzer: '🔔 Buzzer', meme: '🖼️ Che Meme?', party: '🎲 Caciara Party', sarabanda: '🎵 Sarabanda (solo vetrina)', 'dj-guerra': '🎧 DJ Guerra (solo vetrina)', bomba: '💣 Bomba!', 'caso-chiuso': '🔍 Caso Chiuso', fuga: '🚀 Fuga dal Pianeta', montagna: '🏔️ Sopravvivenza in montagna', prezzo: '💶 Il Prezzo è Giusto', pavimento: '🟦 Il Pavimento', spie: '🕵️ Spie', onda: '📡 Sulla stessa onda', mimo: '🤐 Il Mimo', tram: '🚋 Il Trauma del Tram' };
 let provaMusica = null;
 function righeSuoni() {
   const g = [];

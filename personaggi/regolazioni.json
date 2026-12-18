@@ -1023,5 +1023,13 @@
    290,
    245
   ]
+ },
+ "ottini__giuliocesare": {
+  "skin": "Giulio Cesare",
+  "speciale": {
+   "base": "corona",
+   "nome": "Veni, vidi, vici",
+   "emoji": "🏛️"
+  }
  }
 }
