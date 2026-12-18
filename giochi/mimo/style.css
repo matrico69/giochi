@@ -1,0 +1,68 @@
+/* ============ Il Mimo: TV ============ */
+body.mi-on #timer { display: none !important; }
+#stage > .mi { position: absolute; inset: 0; --t0: #FF6F7D; --t0d: #C9405A; --t1: #5AA9FF; --t1d: #2F6FCB; }
+.mi-setup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.mi-title { font-size: 70px; margin: 0; }
+.mi-big { font-size: 90px; line-height: 1.2; }
+.mi-sub { font-size: 24px; opacity: .85; margin: 0; }
+.mi-teams { display: flex; align-items: stretch; gap: 22px; }
+.mi-team { --c: var(--t0); --cd: var(--t0d); width: 520px; min-height: 190px; padding: 14px 16px; border-radius: 30px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 3px solid color-mix(in srgb, var(--c) 60%, transparent); }
+.mi-team.t1 { --c: var(--t1); --cd: var(--t1d); }
+.mi-team h2 { text-align: center; font-size: 34px; margin: 0 0 10px; color: #fff; text-shadow: 0 4px 0 var(--cd); }
+.mi-mem { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mi-pl { position: relative; width: 104px; padding: 8px 4px; border: 0; border-radius: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(255,255,255,.08); color: inherit; font: 800 16px var(--font); }
+.mi-pl span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mi-pl i { position: absolute; top: -6px; right: -2px; font-style: normal; font-size: 22px; line-height: 1.3; display: none; background: #fff; border-radius: 50%; }
+.mi-pl.ok i { display: block; } div.mi-pl { opacity: .5; } div.mi-pl.ok { opacity: 1; }
+.mi-vuoto { opacity: .5; margin: 30px 0; }
+.mi-vs { align-self: center; font: 700 48px var(--font-title); color: var(--giallo); }
+.mi-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.mi-box { background: rgba(255,255,255,.08); border-radius: 20px; padding: 10px 14px; text-align: center; }
+.mi-box h3 { margin: 0 0 8px; font-size: 18px; }
+.mi-seg { display: flex; gap: 6px; }
+.mi-seg button { border: 0; border-radius: 14px; padding: 9px 13px; font: 800 16px var(--font); background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+.mi-seg button.on { background: #FF9F5A; color: #3A1E00; box-shadow: 0 4px 0 #B8612A; }
+.mi-warn { font-size: 17px; opacity: .7; margin: 0; }
+
+.mi-gioco { display: flex; flex-direction: column; padding: 16px 40px 0; }
+.mi-punti { display: flex; justify-content: center; gap: 24px; }
+.mi-sq { --c: var(--t0); --cd: var(--t0d); display: flex; align-items: center; gap: 14px; padding: 8px 22px; border-radius: 22px; background: color-mix(in srgb, var(--c) 18%, transparent); border: 3px solid transparent; opacity: .6; transition: .3s; }
+.mi-sq.t1 { --c: var(--t1); --cd: var(--t1d); }
+.mi-sq.on { opacity: 1; border-color: var(--c); box-shadow: 0 0 30px -6px var(--c); }
+.mi-sq span { font: 700 26px var(--font-title); }
+.mi-sq b { font: 700 46px var(--font-title); color: #fff; text-shadow: 0 4px 0 var(--cd); }
+.mi-sq small { font-size: 14px; opacity: .7; }
+.mi-palco { flex: 1; display: flex; align-items: center; justify-content: center; gap: 70px; margin-bottom: 110px; }
+.mi-attore { position: relative; display: flex; flex-direction: column; align-items: center; }
+.mi-attore .avatar { animation: mi-mima 2.2s ease-in-out infinite; }
+@keyframes mi-mima { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; translate: 0 -8px; } }
+.mi-nome { margin-top: 6px; font: 700 40px var(--font-title); }
+.mi-lato { display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 480px; }
+.mi-prep { font-size: 34px; font-weight: 800; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.mi-prep small { font-size: 20px; opacity: .7; }
+.mi-parole { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 620px; }
+.mi-parole i { width: 70px; height: 70px; border-radius: 16px; background: #FFF6E6; box-shadow: 0 6px 0 #D9C7A8; }
+.mi-parole small { width: 100%; text-align: center; font-size: 22px; font-weight: 800; opacity: .8; }
+.mi-tempo { font: 700 80px var(--font-title); padding: 6px 34px; border-radius: 30px; background: rgba(255,255,255,.1); }
+.mi-tempo.poco { color: #FF6F7D; animation: mi-batti .5s ease-in-out infinite alternate; }
+@keyframes mi-batti { to { scale: 1.08; } }
+.mi-zitto { font: 700 34px var(--font-title); color: #FFD25C; }
+.mi-esito { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 5; min-width: 700px; max-width: 1300px; padding: 26px 50px; border-radius: 34px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 0 0 6px #fff, 0 30px 80px rgba(0,0,0,.5); animation: pop-in .5s cubic-bezier(.2,1.5,.4,1) both; }
+.mi-esito.ok { background: linear-gradient(160deg, #4FD18B, #22895A); }
+.mi-esito.ko { background: linear-gradient(160deg, #6A5A7A, #3A2E4A); }
+.mi-esito small { font: 700 30px var(--font-title); opacity: .9; }
+.mi-esito b { font: 700 60px var(--font-title); line-height: 1.1; }
+.mi-esito span { font-size: 22px; font-weight: 800; opacity: .85; }
+
+/* ============ telefono ============ */
+.mip { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 8px 4px; }
+.mip-msg { min-height: 60vh; justify-content: center; }
+.mip-big { font-size: 80px; line-height: 1.2; }
+.mip h2 { margin: 0; font-size: 1.2em; }
+.mip-nota { margin: 0; font-size: 13px; opacity: .7; }
+.mip-in { width: 100%; font: 700 1.1em var(--font); padding: 12px; border-radius: 14px; border: 3px solid #FFDCC0; background: #fff; color: #3A2E4A; }
+.mip-ruolo { margin: 0; font-weight: 900; }
+.mip-frase { width: 100%; padding: 26px 14px; border-radius: 24px; background: #2E2A3A; color: #fff; font: 700 1.9em var(--font-title); line-height: 1.15; box-shadow: 0 6px 0 #000; word-break: break-word; }
+.mip-mima.pronto .mip-frase { background: linear-gradient(160deg, #FF9F5A, #E8505A); }
+.mip-zitto { margin: 0; font-weight: 800; color: #C9405A; }
+.mip-giudica .mip-frase { background: #3A3346; font-size: 1.6em; }

@@ -24,4 +24,5 @@ export default [
   'pavimento',
   'spie',
   'onda',
+  'mimo',
 ];
