@@ -1,9 +1,9 @@
 // ============================================================
 //  IL TRAUMA DEL TRAM 🚋 (18/12/2026, richiesta di Marco: dal video "Melagoodo vs il trauma
 //  del tram" + regole del gioco originale, carte scritte da noi)
-//  Un GIUDICE guida il tram. Due squadre: ogni binario parte con un innocente a caso, la
-//  squadra ci mette un suo INNOCENTE, gli avversari ci piazzano un CATTIVO, poi tutti
-//  attaccano MODIFICATORI su qualsiasi carta (anche quelle avversarie). Arringa a voce a
+//  Un GIUDICE guida il tram. Due squadre: ogni squadra mette UN suo INNOCENTE sul proprio
+//  binario e UN CATTIVO su quello degli avversari (2 carte per binario, 18/12 Marco), poi ogni
+//  membro attacca un MODIFICATORE su qualsiasi carta (anche avversaria), max 4 per carta. Arringa a voce a
 //  turni, il giudice muove la LEVA dal telefono (si vede in diretta sulla TV) e alla fine la
 //  tira fino in fondo: il tram investe un binario, 💀 a ogni membro di quella squadra.
 //  Vince chi prende meno 💀 (i punti in classifica = round in cui ti sei salvato).
@@ -27,7 +27,8 @@ const STOP = Symbol('stop');
 const IMG = new URL('img/', import.meta.url).href;
 
 // geometria della scena (px della tela 1600×900): servono al tram che corre sui binari
-const G = { x0: 270, cw: 280, gap: 16, y: [173, 493], yb: 333 };
+const G = { x0: 270, cw: 440, gap: 30, y: [173, 493], yb: 333 };
+const MAX_MOD = 4;   // modificatori al massimo su una carta
 const percorso = s => `M -60 ${G.yb} L 120 ${G.yb} C 200 ${G.yb} 190 ${G.y[s]} ${G.x0} ${G.y[s]} L 1150 ${G.y[s]}`;
 
 const CITAZIONI = ['Non me ne pento', 'Ho seguito il cuore', 'Era evidente', 'Rifarei tutto', 'Il tram ha deciso da solo', 'Dormirò benissimo', 'Chiedo scusa alle famiglie… più o meno', 'Era un piano perfetto', 'Mi hanno convinto con le lacrime', 'Non ho rimpianti, solo un tram'];
@@ -108,7 +109,7 @@ export default {
     const aspetta = (pid, o) => { ultimo.set(pid, { wait: o }); ctx.phoneWait(pid, o); };
     const sfondoDi = c => FOTO.sfondi ? `${IMG}sfondo-${(c.t.length % FOTO.sfondi) + 1}.webp` : null;
     const pubCarta = c => ({ t: c.t, e: c.e, tipo: c.tipo, img: c.id && FOTO.carte.has(c.id) ? IMG + c.id + '.webp' : null, sf: sfondoDi(c), pg: c.pg || null, mods: c.mods.map(m => m.t) });
-    const pubBinari = () => binari.map(b => b.map(pubCarta));
+    const pubBinari = () => binari.map(b => b.filter(Boolean).map(pubCarta));
 
     // ---------- tempo ----------
     function conto(sec) {
@@ -244,8 +245,7 @@ export default {
 
     async function round() {
       preparaRound();
-      binari = [[{ ...pesca('innocenti'), tipo: 'inn', mods: [] }], [{ ...pesca('innocenti'), tipo: 'inn', mods: [] }]];
-      binari.forEach(b => segnaVista('innocenti', b[0]));
+      binari = [[null, null], [null, null]];   // [innocente della squadra, cattivo degli avversari]
       leva = 0; levaMax = [0, 0]; parla = null;
       fase = 'intro';
       await ctx.intermezzo('round', { titolo: `Round ${r} di ${totRound}`, sottotitolo: `⚖️ ${nomeG()} guida il tram` }); ok();
@@ -256,7 +256,8 @@ export default {
         const m = membri(s).filter(conTel);
         const n = m.length; if (!n) return { inn: null, cat: null, mod: [] };
         const inn = m[r % n], cat = m[(r + 1) % n];
-        const mod = n >= 3 ? m.filter(p => p !== inn && p !== cat).slice(0, 3) : [inn];
+        // modificatori: tutti quelli della squadra (max 4), prima chi non ha scelto le carte
+        const mod = [...m.filter(p => p !== inn && p !== cat), ...m.filter(p => p === inn || p === cat)].slice(0, 4);
         return { inn, cat, mod };
       });
       disegna();
@@ -295,12 +296,12 @@ export default {
         const c = { ...carte[i], mods: [], da: p?.id };
         segnaVista(tipo === 'inn' ? 'innocenti' : 'cattivi', c);
         const dove = tipo === 'inn' ? s : 1 - s;
-        binari[dove][tipo === 'inn' ? 1 : 2] = c;
+        binari[dove][tipo === 'inn' ? 0 : 1] = c;
         // rullo di tamburi + carta che cade
         banner(tipo === 'inn' ? `${SQ[s].emoji} ${esc(SQ[s].nome)} salvano…` : `${SQ[s].emoji} ${esc(SQ[s].nome)} piazzano sul binario di ${esc(SQ[1 - s].nome)}…`);
         for (let t = 0; t < 6; t++) { sfx.tickSu?.(t / 6); await attendi(140); }
         disegna(); ok();
-        const el = ctx.stage.querySelector(`.tm-bin.t${dove} .tm-c[data-i="${tipo === 'inn' ? 1 : 2}"]`);
+        const el = ctx.stage.querySelector(`.tm-bin.t${dove} .tm-c[data-i="${tipo === 'inn' ? 0 : 1}"]`);
         el?.classList.add('entra', tipo);
         tipo === 'inn' ? sfx.correct() : sfx.buzzer();
         await attendi(1900); ok();
@@ -310,14 +311,16 @@ export default {
     async function faseMod(ruoli) {
       fase = 'mod'; k++;
       const att = new Map();
-      const bers = () => binari.flatMap((b, s) => b.map((c, i) => ({ b: s * 3 + i, s, t: c.t, e: c.e, tipo: c.tipo, n: c.mods.length })));
+      const bers = () => binari.flatMap((b, s) => b.map((c, i) => c && ({ b: s * 2 + i, s, t: c.t, e: c.e, tipo: c.tipo, n: c.mods.length, max: MAX_MOD })).filter(Boolean));
+      const carta2 = b => binari[Math.floor(b / 2)]?.[b % 2];
+      const libera = b => { const c = carta2(b); return c && c.mods.length < MAX_MOD; };
       for (const s of [0, 1]) for (const p of ruoli[s].mod) {
         if (att.has(p.id)) continue;
         const carte = Array.from({ length: 3 }, () => pesca('modificatori'));
         att.set(p.id, { s, carte });
         manda(p.id, 'mod', { k, mods: carte.map(c => ({ t: c.t, e: c.e })), bianca: !bianca.has(p.id), bers: bers(), sq: s, nomi: SQ.map(x => ({ nome: x.nome, emoji: x.emoji })) });
       }
-      banner('🏷️ MODIFICATORI: attaccateli su qualsiasi carta, anche su quelle degli avversari!', att);
+      banner('🏷️ MODIFICATORI: attaccateli su qualsiasi carta, anche degli avversari (max 4 per carta)!', att);
       ctx.setControls([{ id: 'next', label: 'Basta, si va avanti', icon: '⏭️', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
       const ris = await raccogli(att, 50); ok();
       banner('🏷️ Arrivano i modificatori…');
@@ -327,16 +330,19 @@ export default {
         if (v) {
           if (v.w && !bianca.has(pid)) { m = { t: '…' + String(v.w).replace(/^[.…\s]+/, '').slice(0, 70), e: '✍️', da: pid, scritto: true }; bianca.add(pid); }
           else m = { ...info.carte[Math.max(0, Math.min(2, +v.i || 0))], da: pid };
-          b = Math.max(0, Math.min(5, +v.b || 0));
+          b = Math.max(0, Math.min(3, +v.b || 0));
         } else {
           m = { ...caso(info.carte), da: pid };
-          b = info.s * 3 + 1 + Math.floor(Math.random() * 2); // a caso: meglio sulla propria squadra
+          b = info.s * 2; // a caso: sul proprio innocente
         }
+        // carta già piena (4 modificatori): va sulla carta più vicina con posto
+        if (!libera(b)) b = [b ^ 1, info.s * 2, info.s * 2 + 1, 0, 1, 2, 3].find(libera) ?? -1;
+        if (b < 0) continue;
         if (!m.scritto) segnaVista('modificatori', m);
-        const c = binari[Math.floor(b / 3)][b % 3];
+        const c = carta2(b);
         c.mods.push(m);
         disegna(); ok();
-        const el = ctx.stage.querySelector(`.tm-bin.t${Math.floor(b / 3)} .tm-c[data-i="${b % 3}"] .tm-mod:last-child`);
+        const el = ctx.stage.querySelector(`.tm-bin.t${Math.floor(b / 2)} .tm-c[data-i="${b % 2}"] .tm-mod:last-child`);
         el?.classList.add('sciaf');
         sfx.pop(); sfx.whoosh?.();
         await attendi(1700); ok();
@@ -408,7 +414,7 @@ export default {
             const u = Math.min(1, (now - t0) / durata), e = u * u * (1.4 - .4 * u);
             const pt = path.getPointAtLength(e * L), pt2 = path.getPointAtLength(Math.min(L, e * L + 2));
             tram.style.transform = `translate(${pt.x}px, ${pt.y}px) rotate(${Math.atan2(pt2.y - pt.y, pt2.x - pt.x)}rad)`;
-            for (let i = 0; i < 3; i++) {
+            for (let i = 0; i < 2; i++) {
               if (!colpite.has(i) && pt.x > G.x0 + i * (G.cw + G.gap) + 40) {
                 colpite.add(i);
                 ctx.stage.querySelector(`.tm-bin.t${s} .tm-c[data-i="${i}"]`)?.classList.add('colpita');
@@ -427,7 +433,7 @@ export default {
       morte.forEach(p => { inc(morti, p.id); ctx.emote(p.id, 'triste', 2500); });
       salva.forEach(p => { inc(salvi, p.id); ctx.addPoints(p.id, 1); ctx.emote(p.id, 'esulta', 2500); });
       if (levaMax[1 - s] >= .7) salva.forEach(p => inc(rimonte, p.id)); // la leva puntava su di loro e si sono salvati
-      if (giudice) inc(uccisiInn, giudice.id, binari[s].filter(c => c.tipo === 'inn').length);
+      if (giudice) inc(uccisiInn, giudice.id, binari[s].filter(c => c?.tipo === 'inn').length);
       ctx.stage.querySelector(`.tm-bin.t${1 - s}`)?.classList.add('salvo');
       ctx.stage.querySelector(`.tm-bin.t${s}`)?.classList.add('morto');
       aggiornaPannelli();
@@ -443,7 +449,7 @@ export default {
     // 📰 la prima pagina del giornale
     async function giornale(s) {
       fase = 'giornale';
-      const vitt = binari[s], salvi2 = binari[1 - s];
+      const vitt = binari[s].filter(Boolean), salvi2 = binari[1 - s].filter(Boolean);
       const nomeC = c => MAIU(c.t) + (c.mods.length ? ` (CHE ${MAIU(c.mods[0].t.replace(/^[.…\s]+/, ''))})` : '');
       const lista = vitt.map(nomeC);
       const testa = caso(TITOLI)(lista.slice(0, -1).join(', ') + ' E ' + lista.at(-1));
@@ -492,13 +498,13 @@ export default {
       if (!c) return `<div class="tm-c vuota" data-i="${i}"><span>?</span></div>`;
       const n = MAIU(c.t).length;
       const sf = sfondoDi(c);
-      return `<div class="tm-c ${c.tipo}" data-i="${i}">
+      return `<div class="tm-c ${c.tipo}${c.mods.length ? ' con-mod m' + c.mods.length : ''}" data-i="${i}">
         <div class="tm-quadro${sf ? ' sf' : ''}"${sf ? ` style="--sf:url('${sf}')"` : ''}>
           <div class="tm-vis">${visuale(c, 130)}</div>
           <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod">${m.e} ${esc(m.t)}</div>`).join('')}</div>
           <i class="tm-boom">💥</i>
         </div>
-        <div class="tm-nome" style="--fs:${n > 34 ? 12 : n > 22 ? 14 : 16}px"><i>${c.tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
+        <div class="tm-nome" style="--fs:${n > 44 ? 14 : n > 30 ? 16 : 19}px"><i>${c.tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
       </div>`;
     }
     function pannello(s) {
@@ -515,7 +521,7 @@ export default {
           <div class="tm-g">${giudice ? renderBust(giudice.avatar, { size: 84 }) : '<span class="tm-gm">🎮</span>'}<div><small>⚖️ GIUDICE</small><b>${esc(nomeG())}</b></div></div>
           <div class="tm-leva" style="--leva:${leva}"><i></i><b></b></div>
           <div class="tm-tram"></div>
-          ${[0, 1].map(s => `<div class="tm-bin t${s} ${parla === s ? 'parla' : ''}"><div class="tm-carte">${[0, 1, 2].map(i => carta(binari[s][i], i)).join('')}</div>${pannello(s)}</div>`).join('')}
+          ${[0, 1].map(s => `<div class="tm-bin t${s} ${parla === s ? 'parla' : ''}"><div class="tm-carte">${[0, 1].map(i => carta(binari[s][i], i)).join('')}</div>${pannello(s)}</div>`).join('')}
         </div>
       </div>`;
       const tram = ctx.stage.querySelector('.tm-tram');
@@ -636,10 +642,10 @@ export default {
         root.innerHTML = `<div class="tmp">
           <div class="tmp-mod on">${m.e} ${esc(m.t)}</div>
           <h2>Su chi lo attacchi?</h2>
-          ${[0, 1].map(s => `<div class="tmp-bers t${s}"><h4>${d.nomi[s].emoji} ${esc(d.nomi[s].nome)}${s === d.sq ? ' (voi)' : ''}</h4>${d.bers.filter(x => x.s === s).map(x => `<button class="tmp-b ${x.tipo}" data-b="${x.b}">${x.e} ${esc(MA(x.t))}${x.n ? ` <small>🏷️${x.n}</small>` : ''}</button>`).join('')}</div>`).join('')}
+          ${[0, 1].map(s => `<div class="tmp-bers t${s}"><h4>${d.nomi[s].emoji} ${esc(d.nomi[s].nome)}${s === d.sq ? ' (voi)' : ''}</h4>${d.bers.filter(x => x.s === s).map(x => `<button class="tmp-b ${x.tipo}" data-b="${x.b}"${x.n >= (x.max || 4) ? ' disabled' : ''}>${x.e} ${esc(MA(x.t))}${x.n ? ` <small>🏷️${x.n}/${x.max || 4}${x.n >= (x.max || 4) ? ' piena' : ''}</small>` : ''}</button>`).join('')}</div>`).join('')}
           <button class="btn panna" id="tmp-ind">‹ Cambia modificatore</button>
         </div>`;
-        root.querySelectorAll('.tmp-b').forEach(b => b.onclick = () => { root.querySelectorAll('.tmp-b').forEach(x => x.disabled = true); b.classList.add('on'); api.vibrate(40); api.send({ a: 'mod', i: scelta, w: scelta < 0 ? scritto : null, b: +b.dataset.b, k: d.k }); });
+        root.querySelectorAll('.tmp-b:not([disabled])').forEach(b => b.onclick = () => { root.querySelectorAll('.tmp-b').forEach(x => x.disabled = true); b.classList.add('on'); api.vibrate(40); api.send({ a: 'mod', i: scelta, w: scelta < 0 ? scritto : null, b: +b.dataset.b, k: d.k }); });
         root.querySelector('#tmp-ind').onclick = passo1;
       };
       passo1();
