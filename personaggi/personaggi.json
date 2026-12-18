@@ -862,9 +862,14 @@
      }
     },
     "giuliocesare": {
-     "nome": "Giuliocesare",
+     "nome": "Giulio Cesare",
      "img": "personaggi/ottini/giuliocesare.webp",
-     "v": "7a3d67fa"
+     "v": "7a3d67fa",
+     "speciale": {
+      "base": "corona",
+      "nome": "Veni, vidi, vici",
+      "emoji": "🏛️"
+     }
     },
     "ludopatico": {
      "nome": "Ludopatico",
