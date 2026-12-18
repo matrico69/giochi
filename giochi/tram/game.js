@@ -513,7 +513,9 @@ export default {
       mostraTempo();
       ctx.setInfo(`Round ${r}/${totRound} · ⚖️ ${nomeG()}`);
     }
+    const FASI = ['inn', 'cat', 'mod', 'arringa', 'decidi', 'investi', 'giornale'];
     function banner(html, att) {
+      ctx.stage.querySelectorAll('.tm-fasi span').forEach((el, i) => el.classList.toggle('on', FASI[i] === fase));
       const b = ctx.stage.querySelector('.tm-ban');
       if (b) b.innerHTML = html + (att?.size ? `<span class="tm-chi">${[...att.keys()].map(id => { const p = ctx.player(id); return p ? `<i data-id="${id}">${renderBust(p.avatar, { size: 36 })}</i>` : ''; }).join('')}</span>` : '');
     }
