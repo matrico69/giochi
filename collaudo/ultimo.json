@@ -1,8 +1,8 @@
 {
  "firme": [
-  "caso-chiuso|grafica|tv: sovrapposti: small «# indizio»  ⟷  span.avatar.bust.pg",
-  "tabu|grafica|tv: sovrapposti: div.tb-sec «#»  ⟷  div.tb-lab «SECONDI»",
-  "tram|grafica|tv: sovrapposti: div.tm-nome «😇 DUE LONTRE CHE SI TENGONO PER MANO»  ⟷  div.tm-nome «😇 UN ASTRONAUTA APPENA TORNATO DALLO SP»"
+  "tabu|grafica|tel#: sovrapposti: li «PIATTI»  ⟷  p.tp-q «Ha detto una parola vietata?»",
+  "tabu|grafica|tel#: sovrapposti: li «RITMO»  ⟷  button#tp-si.btn.big.corallo «👎 Sì, via il punto»",
+  "tabu|grafica|tel#: sovrapposti: li «SUONARE»  ⟷  p.tp-q «Ha detto una parola vietata?»"
  ],
- "quando": "2026-12-18T15:59:11"
+ "quando": "2026-12-18T19:33:00"
 }
