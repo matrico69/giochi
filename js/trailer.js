@@ -20,6 +20,7 @@ const COPIONI = {
   fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥', '🔧', '📺'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'SCUOTETE!', 'NON È MIO!', 'IN SALVO'] },
   montagna: { e: ['🏔️', '🔥', '🍖', '🌨️', '🕵️', '🚁'], w: ['7 GIORNI', 'VOTATE!', 'CHI È IL TRADITORE?', 'SALVI'] },
   prezzo: { e: ['💸', '🛒', '🏷️', '🤑', '🎯', '📦'], w: ['QUANTO COSTA?', 'NON SFORARE', 'PREZZO ESATTO', 'AFFARE!'] },
+  tram: { e: ['🚋', '😇', '😈', '💀', '🕹️', '💥'], w: ['CHI INVESTI?', 'TIRA LA LEVA', 'INNOCENTI', 'CATTIVI'] },
   mimo: { e: ['🤐', '🎭', '🤫', '🙊', '🕺', '⏱️'], w: ['NON SI PARLA', 'MIMA!', 'INDOVINATE!', 'VACANZE DI NATALE 2000'] },
   onda: { e: ['📡', '🎯', '🌡️', '🔮', '🤔', '🎚️'], w: ['UN INDIZIO', 'GIRA LA LANCETTA', 'FREDDO ↔ CALDO', 'CENTRO!'] },
   spie: { e: ['🕵️', '🗺️', '💀', '🔴', '🔵', '🤫'], w: ['UNA PAROLA', 'UN NUMERO', 'NON L\'ASSASSINO!', 'TROVA I TUOI AGENTI'] },

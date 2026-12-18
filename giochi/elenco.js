@@ -25,4 +25,5 @@ export default [
   'spie',
   'onda',
   'mimo',
+  'tram',
 ];
