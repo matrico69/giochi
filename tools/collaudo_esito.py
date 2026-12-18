@@ -61,12 +61,15 @@ def main():
         return
     ora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
     base = ora.strftime('%Y%m%d-%H%M%S') + '-collaudo'
-    # foto: la prima con un problema nuovo (TV + iPad + telefoni insieme)
+    # foto: per ogni gioco (max 8) la prima con un problema nuovo (TV + iPad + telefoni insieme).
+    # La prima è anche <base>.png (quella che mostra il laboratorio); le altre <base>-<gioco>.png
+    fotoGioco = {}
     for g, righe in nuovi.items():
+        if len(fotoGioco) >= 8: break
         for tipo, x, nf in righe:
             if nf and os.path.exists(os.path.join(DIR, g, nf)):
-                foto = os.path.join(DIR, g, nf); break
-        if foto: break
+                fotoGioco[g] = os.path.join(DIR, g, nf); break
+    foto = next(iter(fotoGioco.values()), None)
     n_err = sum(1 for r in nuovi.values() for t, *_ in r if t == 'errore')
     n_gr = sum(1 for r in nuovi.values() for t, *_ in r if t == 'grafica')
     md = ['---', 'stato: aperta', 'tipo: collaudo', 'dove: robot di GitHub',
@@ -78,16 +81,17 @@ def main():
     if LINK: md += [f'Tutte le foto del giro (zip, 14 giorni): {LINK}', '']
     for g, righe in nuovi.items():
         md.append(f'## {nomeGioco(g)} (`{g}`)')
+        if g in fotoGioco and fotoGioco[g] != foto: md.append(f'![{g}]({base}-{g}.png)')
         for tipo, x, nf in righe[:25]:
             md.append(f'- {"🐞" if tipo == "errore" else "🎨"} {x[:300]}{f"  _(foto {nf})_" if nf else ""}')
         if len(righe) > 25: md.append(f'- … e altre {len(righe) - 25}')
         md.append('')
     os.makedirs(SEG, exist_ok=True)
     open(os.path.join(SEG, base + '.md'), 'w', encoding='utf-8').write('\n'.join(md))
-    if foto:
-        im = Image.open(foto).convert('RGB')
+    for g, f in fotoGioco.items():
+        im = Image.open(f).convert('RGB')
         if im.width > 1800: im = im.resize((1800, round(im.height * 1800 / im.width)))
-        im.save(os.path.join(SEG, base + '.png'))
+        im.save(os.path.join(SEG, base + ('.png' if f == foto else f'-{g}.png')))
     print(f'Segnalazione scritta: {base}.md ({n_err} errori, {n_gr} grafica)')
 
 if __name__ == '__main__':

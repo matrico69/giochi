@@ -53,6 +53,11 @@ CONTROLLA = r"""
   // 2) fuori dallo schermo (testo e bottoni), se non dentro qualcosa che scorre
   for (const el of tutti) {
     if (!(testoDiretto(el) || el.tagName === 'BUTTON') || !vis(el) || scorre(el)) continue;
+    if (getComputedStyle(el).pointerEvents === 'none' && !/[\p{L}\p{N}]/u.test(el.textContent || '')) continue;   // decorazioni che escono apposta
+    // tagliato apposta da un contenitore dentro lo schermo (telecamera del Party, scene che scorrono)
+    let clip = null;
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if (/hidden|clip/.test(c.overflowX + c.overflowY)) { clip = a.getBoundingClientRect(); break; } }
+    if (clip && clip.left >= -4 && clip.top >= -4 && clip.right <= W + 4 && clip.bottom <= H + 4) continue;
     const r = el.getBoundingClientRect();
     if (r.right > W + 4 || r.left < -4 || r.bottom > H + 4 || r.top < -4) {
       // le cose fuori dalla tela ma dentro la finestra (TV con bande) vanno bene
@@ -64,11 +69,24 @@ CONTROLLA = r"""
   const cand = tutti.filter(el => (testoDiretto(el) || el.tagName === 'BUTTON' || el.classList.contains('avatar')) && vis(el) && !el.closest('.hidden, .em-vola, .pioggia-tv, .coriandoli, .dock'));
   const R = cand.map(el => el.getBoundingClientRect());
   // veli e finestre sopra al gioco (pausa, podio, intermezzi, toast): coprire è voluto
-  const VELI = '.overlay, .inter, #velo-pausa, [class*="velo"], .modale, .pt-conto, .cc-prova, .toasts, .podio, #podium, .wrapped';
-  const velo = el => el.closest(VELI);
+  const VELI = '[class*="esito"], .overlay, .inter, #velo-pausa, [class*="velo"], .modale, .pt-conto, .cc-prova, .toasts, .podio, #podium, .wrapped';
+  // in più: un livello absolute/fixed grande (≥ 25% dello schermo) con uno sfondo suo = velo
+  const pieno = c => { const m = (c.backgroundColor || '').match(/rgba?\(([^)]+)\)/); const a = m ? (m[1].split(',')[3] ?? 1) : 0; return +a > .3 || (c.backgroundImage && c.backgroundImage !== 'none'); };
+  const velo = el => { const v = el.closest(VELI); if (v) return v;
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const c = getComputedStyle(a); if (!/absolute|fixed/.test(c.position)) continue;
+      const r = a.getBoundingClientRect(); if (r.width * r.height < innerWidth * innerHeight * .25) continue;
+      if (pieno(c) || pieno(getComputedStyle(a, '::before'))) return a;
+    }
+    return null; };
+  // decorazioni: solo emoji e non si toccano (scenari, sfondi)
+  const decoro = el => getComputedStyle(el).pointerEvents === 'none' && !/[\p{L}\p{N}]/u.test(el.textContent || '');
   let n = 0;
   for (let i = 0; i < cand.length && n < 12; i++) for (let j = i + 1; j < cand.length && n < 12; j++) {
     const a = cand[i], b = cand[j]; if (a.contains(b) || b.contains(a) || velo(a) !== velo(b)) continue;
+    if (a.classList.contains('avatar') && b.classList.contains('avatar')) continue;   // busti in fila apposta (votanti, folla)
+    if (decoro(a) || decoro(b)) continue;
+    if (a.parentElement === b.parentElement && getComputedStyle(a).display === 'inline' && getComputedStyle(b).display === 'inline') continue;   // grassetti nella stessa frase che va a capo
     const ra = R[i], rb = R[j];
     const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
     if (w <= 4 || h <= 4) continue;
@@ -181,6 +199,14 @@ def main():
         br.close()
 
 def foto(pg, g, dir_, ultimo, k, problemi, etichetta=''):
+    # controlli di grafica su ogni schermo, subito prima delle foto (stesso momento)
+    trovati = []
+    for nomeF in ['tv', 'gm'] + [f'tel{i}' for i in range(8)]:
+        f = pg.frame(name=nomeF)
+        if not f: continue
+        try:
+            for tipo, d in f.evaluate(CONTROLLA): trovati.append(f'{nomeF}: {tipo}: {d}')
+        except Exception: pass
     try:
         imgs = [Image.open(io.BytesIO(pg.locator('#tv').screenshot()))]
         tels = []
@@ -208,14 +234,6 @@ def foto(pg, g, dir_, ultimo, k, problemi, etichetta=''):
     for t in tel_r: out.paste(t, (x, 695)); x += t.width + 20
     nome = f'{k:02d}{"-" + etichetta if etichetta else ""}.png'
     out.save(os.path.join(dir_, nome))
-    # controlli di grafica su ogni schermo
-    trovati = []
-    for nomeF in ['tv', 'gm'] + [f'tel{i}' for i in range(len(tels))]:
-        f = pg.frame(name=nomeF)
-        if not f: continue
-        try:
-            for tipo, d in f.evaluate(CONTROLLA): trovati.append(f'{nomeF}: {tipo}: {d}')
-        except Exception: pass
     if trovati: problemi[nome] = trovati
     return h, k
 
