@@ -10,7 +10,9 @@
 import { robot } from '../js/robot.js';
 const q = new URLSearchParams(location.search);
 const TEL = (q.get('tel') || '360x640,390x844,430x932,375x667').split(',').map(s => s.split('x').map(Number));
-const NOMI = ['Marco', 'Giulia', 'Bartolomeo', 'Gaia', 'Fabio', 'Anna'];
+// prova cattiva (?cattivo=1): nomi al limite (12 lettere larghe, accenti, emoji, una lettera)
+const NOMI = q.get('cattivo') ? ['WWWWWWWWWWWW', 'Àèìòù Ñandú', 'Bartolomeooo', '😎😎 Luca', 'X', 'MMMMMMMMMMMM', 'Giulia Maria', 'Ok']
+  : ['Marco', 'Giulia', 'Bartolomeo', 'Gaia', 'Fabio', 'Anna', 'Luca', 'Chiara'];
 const tv = Object.assign(document.createElement('iframe'), { id: 'tv', name: 'tv', src: '../index.html?local=1' });
 Object.assign(tv.style, { left: '0px', top: '0px', width: (q.get('tvw') || 1600) + 'px', height: (q.get('tvh') || 900) + 'px' });
 document.body.appendChild(tv);
@@ -23,7 +25,7 @@ window.avvia = (codice, pin) => {
     Object.assign(f.style, { left: x + 'px', top: '920px', width: w + 'px', height: h + 'px' });
     x += w + 20;
     document.body.appendChild(f);
-    f.addEventListener('load', () => { const r = robot(f, { velocita: 1.3 }); window.robots[i] = r; });
+    f.addEventListener('load', () => { window.robots[i]?.ferma?.(); const r = robot(f, { velocita: 1.3 }); window.robots[i] = r; });
   });
   if (q.get('gm') !== '0') {
     const g = Object.assign(document.createElement('iframe'), { id: 'gm', name: 'gm', src: `../gm.html?c=${codice}&pin=${pin}&local=1` });
@@ -31,6 +33,8 @@ window.avvia = (codice, pin) => {
     document.body.appendChild(g);
   }
 };
+// telefono che cade e si ricollega (ricarica la pagina, come chi esce dall'app)
+window.ricarica = i => { const f = document.getElementById('tel' + i); if (f) f.src = f.src; };
 // scosse finte per tutti (dado, corsa, fune…)
 window.scuotiTutti = () => window.robots.forEach(r => r?.scuoti(900));
 </script>

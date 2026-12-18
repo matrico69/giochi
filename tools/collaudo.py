@@ -17,13 +17,16 @@ B = 'http://localhost:8765/'
 GIOCHI = sys.argv[1] if len(sys.argv) > 1 else 'tutti'
 DURATA = float(sys.argv[2]) if len(sys.argv) > 2 else 120
 OUT = sys.argv[3] if len(sys.argv) > 3 else '/tmp/collaudo'
-TEL = os.environ.get('TEL', '360x640,390x844,430x932,375x667')
+CATTIVO = os.environ.get('CATTIVO') == '1'   # prova cattiva: nomi al limite, 6 telefoni (anche 320 px), cadute e pause
+TEL = os.environ.get('TEL', '320x568,360x640,390x844,430x932,375x667,414x736' if CATTIVO else '360x640,390x844,430x932,375x667')
 os.makedirs(OUT, exist_ok=True)
 
 # controlli di grafica fatti DENTRO ogni schermo (TV, iPad, telefono)
 CONTROLLA = r"""
 (() => {
-  const W = innerWidth, H = innerHeight, out = [];
+  const W = innerWidth, out = [];
+  // pagina che scorre (telefono): quello sotto la piega si raggiunge scorrendo
+  const H = Math.max(innerHeight, document.scrollingElement?.scrollHeight || 0);
   const vis = el => { const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < .05) return false;
     for (let a = el; a; a = a.parentElement) { const c = getComputedStyle(a); if (c.display === 'none' || +c.opacity < .05 || a.classList?.contains('hidden')) return false; }
     const r = el.getBoundingClientRect(); return r.width > 3 && r.height > 3; };
@@ -39,6 +42,14 @@ CONTROLLA = r"""
     const nasconde = cs.overflowX === 'hidden' || cs.overflowY === 'hidden' || cs.overflow === 'clip';
     if (nasconde && cs.textOverflow !== 'ellipsis' && (el.scrollWidth > el.clientWidth + 3 || el.scrollHeight > el.clientHeight + 6)) out.push(['tagliato', desc(el)]);
   }
+  // 1b) riga unica più larga del suo riquadro (sborda sopra le cose vicine)
+  for (const el of tutti) {
+    if (!testoDiretto(el) || !vis(el) || scorre(el)) continue;
+    const cs = getComputedStyle(el), p = el.parentElement;
+    if (!p || !/nowrap|pre/.test(cs.whiteSpace) || /absolute|fixed/.test(cs.position) || cs.textOverflow === 'ellipsis') continue;
+    const pc = getComputedStyle(p), spazio = p.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight);
+    if (el.offsetWidth > spazio + 3 && spazio > 10) out.push(['largo', desc(el) + ` (${el.offsetWidth}px in ${Math.round(spazio)}px)`]);
+  }
   // 2) fuori dallo schermo (testo e bottoni), se non dentro qualcosa che scorre
   for (const el of tutti) {
     if (!(testoDiretto(el) || el.tagName === 'BUTTON') || !vis(el) || scorre(el)) continue;
@@ -52,9 +63,12 @@ CONTROLLA = r"""
   // 3) sovrapposizioni tra testi/bottoni/avatar che si vedono davvero (quello sopra copre quello sotto)
   const cand = tutti.filter(el => (testoDiretto(el) || el.tagName === 'BUTTON' || el.classList.contains('avatar')) && vis(el) && !el.closest('.hidden, .em-vola, .pioggia-tv, .coriandoli, .dock'));
   const R = cand.map(el => el.getBoundingClientRect());
+  // veli e finestre sopra al gioco (pausa, podio, intermezzi, toast): coprire è voluto
+  const VELI = '.overlay, .inter, #velo-pausa, [class*="velo"], .modale, .pt-conto, .cc-prova, .toasts, .podio, #podium, .wrapped';
+  const velo = el => el.closest(VELI);
   let n = 0;
   for (let i = 0; i < cand.length && n < 12; i++) for (let j = i + 1; j < cand.length && n < 12; j++) {
-    const a = cand[i], b = cand[j]; if (a.contains(b) || b.contains(a)) continue;
+    const a = cand[i], b = cand[j]; if (a.contains(b) || b.contains(a) || velo(a) !== velo(b)) continue;
     const ra = R[i], rb = R[j];
     const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
     if (w <= 4 || h <= 4) continue;
@@ -110,7 +124,7 @@ def main():
                 if m not in errori: errori.append(m)
             pg.on('pageerror', lambda e: err(f'pageerror: {e}'))
             pg.on('console', lambda m: m.type == 'error' and err(f'console: {m.text}'))
-            pg.goto(B + f'tools/collaudo.html?tel={TEL}')
+            pg.goto(B + f'tools/collaudo.html?tel={TEL}' + ('&cattivo=1' if CATTIVO else ''))
             pg.wait_for_timeout(2500)
             tv = pg.frame(name='tv')
             tv.evaluate("document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter'}))")
@@ -125,7 +139,21 @@ def main():
             ultimo, k, via = None, 0, 0
             fine = time.time() + DURATA
             prossimaFoto = 0
+            # prova cattiva: cose brutte in momenti a caso della partita
+            guai = {0.35: 'ricarica', 0.55: 'pausa', 0.75: 'ricarica2'} if CATTIVO else {}
             while time.time() < fine:
+                quota = 1 - (fine - time.time()) / DURATA
+                for q_, cosa in list(guai.items()):
+                    if quota < q_: continue
+                    del guai[q_]
+                    try:
+                        if cosa == 'ricarica': pg.evaluate("ricarica(1)"); eventi.append('💥 telefono 1 caduto e ricollegato')
+                        elif cosa == 'ricarica2': pg.evaluate("ricarica(4)"); eventi.append('💥 telefono 4 caduto e ricollegato')
+                        elif cosa == 'pausa':
+                            tv.evaluate("caciara.setPaused(true)"); pg.wait_for_timeout(1500)
+                            ultimo, k = foto(pg, g, dir_, ultimo, k, problemi, etichetta='pausa')
+                            pg.wait_for_timeout(1500); tv.evaluate("caciara.setPaused(false)"); eventi.append('⏸️ pausa di 3 s')
+                    except Exception as e: eventi.append(f'guaio {cosa}: {str(e)[:80]}')
                 try:
                     if via < 4:
                         r = tv.evaluate(TV_VIA)

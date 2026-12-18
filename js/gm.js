@@ -1,6 +1,8 @@
 // ============================================================
 //  gm.js — pannello del game master (iPad)
 // ============================================================
+import { adattaAuto } from './adatta.js';
+adattaAuto();
 import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';

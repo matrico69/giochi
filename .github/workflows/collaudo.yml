@@ -1,0 +1,114 @@
+# 🤖 COLLAUDO AUTOMATICO: a ogni modifica del gioco un robot apre TV + iPad +
+# 6 telefoni finti (anche piccoli, con nomi lunghissimi, cadute e pause) e fa
+# giocare i giochi toccati (o tutti se è cambiato il "nucleo"). Qui c'è internet:
+# si provano anche canzoni, foto e prezzi. Se trova errori o problemi di grafica
+# NUOVI scrive una segnalazione in segnalazioni/ (tipo: collaudo).
+# Ogni domenica notte: giro completo, normale + cattivo.
+# Le foto di ogni giro restano 14 giorni negli "Artifacts" del giro.
+name: Collaudo automatico
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'giochi/**'
+      - '*.html'
+      - 'tools/collaudo*'
+      - '.github/workflows/collaudo.yml'
+      - '!giochi/*/originali/**'
+      - '!giochi/tram/img/**'
+      - '!giochi/*/PROMPT*'
+  schedule:
+    - cron: '17 2 * * 0'
+  workflow_dispatch:
+    inputs:
+      giochi:
+        description: 'Giochi (es. tabu,party) oppure tutti'
+        default: 'tutti'
+      secondi:
+        description: 'Secondi per gioco'
+        default: '60'
+      cattivo:
+        description: 'Prova cattiva (nomi lunghi, 6 telefoni, cadute)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collaudo
+  cancel-in-progress: true
+
+jobs:
+  collaudo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepara il browser
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-color-emoji >/dev/null || true
+      - name: Quali giochi provare
+        id: quali
+        run: |
+          G=tutti; S=40
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            G="${{ inputs.giochi }}"; S="${{ inputs.secondi }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            CAMBIATI=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null || echo NUCLEO)
+            # solo cartelle di giochi toccate → solo quei giochi; se no (js/, css/, html) → tutti
+            if [ -n "$CAMBIATI" ] && ! echo "$CAMBIATI" | grep -qv '^giochi/'; then
+              G=$(echo "$CAMBIATI" | cut -d/ -f2 | sort -u | grep -v '^elenco.js$' | paste -sd, -)
+              S=75
+            fi
+          fi
+          [ -z "$G" ] && G=tutti
+          echo "giochi=$G" >> $GITHUB_OUTPUT; echo "secondi=$S" >> $GITHUB_OUTPUT
+          echo "Provo: $G ($S s ciascuno)"
+      - name: Gioca (prova cattiva)
+        if: github.event_name != 'workflow_dispatch' || inputs.cattivo
+        env:
+          CATTIVO: '1'
+        run: |
+          (python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          python3 tools/collaudo.py "${{ steps.quali.outputs.giochi }}" "${{ steps.quali.outputs.secondi }}" /tmp/collaudo-cattivo
+          python3 tools/collaudo_esito.py /tmp/collaudo-cattivo "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - name: Gioca (normale, la domenica e a mano)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.cattivo)
+        run: |
+          (pgrep -f "http.server 8765" >/dev/null || (python3 -m http.server 8765 >/dev/null 2>&1 &))
+          sleep 2
+          python3 tools/collaudo.py "${{ steps.quali.outputs.giochi }}" "${{ steps.quali.outputs.secondi }}" /tmp/collaudo-normale
+          python3 tools/collaudo_esito.py /tmp/collaudo-normale "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - name: Foto del giro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collaudo-foto
+          path: /tmp/collaudo-*
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Salva segnalazioni e memoria
+        run: |
+          git config user.name "robot-collaudo"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add segnalazioni collaudo
+          git diff --cached --quiet && exit 0
+          git commit -m "🤖 Collaudo automatico [skip ci]"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((i * 3))
+            git pull --rebase -X theirs origin main || git rebase --abort
+          done
+          exit 1

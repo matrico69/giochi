@@ -43,7 +43,8 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .cdot.off { background: var(--corallo); animation: pulse .8s infinite; }
 .cdot.lento:not(.off) { background: #FFC93C; }
 
-#view { flex: 1; width: 100%; min-height: 0; position: relative; }
+#view { flex: 1; width: 100%; min-height: 0; position: relative; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+/* ↑ rete di sicurezza: su un telefono piccolo quello che non ci sta si raggiunge scorrendo (prima restava tagliato sotto) */
 .lobby-p, .wait-p { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; animation: fade-in .4s both; }
 .lobby-p h1, .wait-p h1 { font-size: 2.3em; }
 .lobby-p p, .wait-p p { color: var(--ink-soft); margin: 0 0 18px; line-height: 1.45; font-size: 1.1em; }

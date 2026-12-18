@@ -1,6 +1,8 @@
 // ============================================================
 //  phone.js — il telefono del giocatore (controller)
 // ============================================================
+import { adattaAuto } from './adatta.js';
+adattaAuto();
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar, normalizzaAvatar, haPersonaggi } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';

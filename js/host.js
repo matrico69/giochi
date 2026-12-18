@@ -3,6 +3,8 @@
 //  Gestisce: stanza, giocatori, punteggi, timer, game master,
 //  e fa partire i giochi che stanno in /giochi
 // ============================================================
+import { adattaAuto } from './adatta.js';
+adattaAuto();
 import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter, PG, normalizzaAvatar } from './avatar.js';
 import { avviaTrailer } from './trailer.js';
@@ -1722,7 +1724,7 @@ loadGames();
 startNet();
 
 // per i test dalla console
-window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, action, next, slotGiochi, mostraAlbo, wrapped, fotoRicordo };
+window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, action, next, slotGiochi, mostraAlbo, wrapped, fotoRicordo, setPaused };
 // 🧪 laboratorio: regala (o toglie) monete a un giocatore
 window.caciara.regalaMonete = (pid, n) => {
   const p = S.players.get(pid); if (!p) return null;
