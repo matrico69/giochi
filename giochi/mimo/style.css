@@ -12,7 +12,7 @@ body.mi-on #timer { display: none !important; }
 .mi-mem { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .mi-pl { position: relative; width: 104px; padding: 8px 4px; border: 0; border-radius: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(255,255,255,.08); color: inherit; font: 800 16px var(--font); }
 .mi-pl span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mi-pl i { position: absolute; top: -6px; right: -2px; font-style: normal; font-size: 22px; line-height: 1.3; display: none; background: #fff; border-radius: 50%; }
+.mi-pl i { position: absolute; top: -6px; right: -4px; font-style: normal; font-size: 22px; line-height: 1.3; display: none; }
 .mi-pl.ok i { display: block; } div.mi-pl { opacity: .5; } div.mi-pl.ok { opacity: 1; }
 .mi-vuoto { opacity: .5; margin: 30px 0; }
 .mi-vs { align-self: center; font: 700 48px var(--font-title); color: var(--giallo); }

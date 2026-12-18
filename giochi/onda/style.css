@@ -13,11 +13,11 @@
 
 /* ============ TV ============ */
 #stage > .od { position: absolute; inset: 0; }
-.od-setup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-.od-big { font-size: 90px; line-height: 1.2; animation: pop-in .5s both; }
-.od-logo { font-size: 74px; color: #D9B8FF; text-shadow: 0 6px 0 #6A3FBF; margin: -10px 0 0; }
+.od-setup { position: absolute; inset: 0 0 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.od-big { font-size: 64px; line-height: 1.25; animation: pop-in .5s both; }
+.od-logo { font-size: 64px; color: #D9B8FF; text-shadow: 0 6px 0 #6A3FBF; margin: -10px 0 0; }
 .od-sub { font-size: 24px; opacity: .85; margin: 0; }
-.od-esempio { position: relative; width: 420px; margin: 4px 0 30px; }
+.od-esempio { position: relative; width: 340px; margin: 0 0 40px; }
 .od-esempio .sx, .od-esempio .dx { position: absolute; bottom: -30px; font: 900 18px var(--font); }
 .od-esempio .sx { left: 0; color: #5AA9FF; } .od-esempio .dx { right: 0; color: #FF6F7D; }
 .od-esempio .ind { position: absolute; left: 50%; bottom: -32px; translate: -50% 0; font-size: 17px; white-space: nowrap; }
@@ -55,7 +55,7 @@
 .od-chi { display: flex; gap: 10px; }
 .od-g { position: relative; opacity: .45; transition: opacity .3s; }
 .od-g.ok { opacity: 1; }
-.od-g i { position: absolute; right: -8px; bottom: -6px; font-style: normal; font-size: 22px; line-height: 1.3; display: none; background: #fff; border-radius: 50%; }
+.od-g i { position: absolute; right: -8px; bottom: -6px; font-style: normal; font-size: 22px; line-height: 1.3; display: none; }
 .od-g.ok i { display: block; }
 .od-tempo { font: 700 40px var(--font-title); padding: 6px 22px; border-radius: 999px; background: rgba(255,255,255,.1); }
 .od-esito { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 100px; opacity: 0; translate: 0 20px; transition: .5s; }
@@ -75,3 +75,15 @@
 .odp input { width: 100%; font: 700 1.25em var(--font); text-align: center; padding: 12px; border-radius: 16px; border: 3px solid #E5D3FF; background: #fff; color: #3A2E4A; }
 .odp-err { margin: 0; color: #C9405A; font-weight: 900; }
 .odp-nota { margin: 0; font-size: 12px; opacity: .7; }
+
+/* 👥 modalità a squadre */
+.od-warn { margin: 0; font-size: 18px; color: #FFD85C; }
+.od-sq { display: flex; gap: 10px; }
+.od-sq span { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); font: 700 22px var(--font-title); opacity: .6; }
+.od-sq span.on { opacity: 1; box-shadow: 0 0 0 3px currentColor inset; }
+.od-sq span.t0 { color: #FF9AA5; } .od-sq span.t1 { color: #9CCBFF; }
+.od-sq b { color: #fff; margin-left: 4px; }
+.od-lato { font: 700 26px var(--font-title); color: #FFD85C; }
+.odp-lati { display: flex; gap: 8px; }
+.odp-lati .btn { flex: 1; font-size: 17px; padding-left: 6px; padding-right: 6px; }
+.odp-lati .btn.on { outline: 4px solid #2E2A3A; }

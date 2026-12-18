@@ -88,10 +88,28 @@ export default {
         { id: 'via', label: 'Inizia', icon: '▶️', style: ok ? 'menta' : 'panna' },
         { id: 'mischia', label: 'Mischia squadre', icon: '🔀', style: 'panna' },
         ...ctx.players().map(p => { const s = squadra.get(p.id); return { id: 'p:' + p.id, label: `${p.name} → ${SQ[1 - s].nome}`, icon: SQ[s].emoji, style: s ? 'cielo' : 'rosa' }; }),
+        ...controlliImp(),
         ...controlliNomi(SQ),
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
       ]);
       for (const p of ctx.players().filter(conTel)) { const s = squadra.get(p.id); ctx.sendTo(p.id, 'squadra', { sq: s, nome: SQ[s].nome, emoji: SQ[s].emoji }); }
+    }
+
+    // impostazioni anche dai comandi (iPad e capo lobby): ogni tocco passa all'opzione dopo
+    const OPZ = {
+      'Frasi': [['scritte', '✍️ Le scrivete voi'], ['misto', '✍️ + 🎲'], ['mazzo', '🎲 Dal mazzo']],
+      'A testa': [[1, '1 a testa'], [2, '2 a testa'], [3, '3 a testa']],
+      'Per squadra': [[3, '3 a squadra'], [5, '5 a squadra'], [8, '8 a squadra']],
+      'Tempo': [[60, '1 min'], [120, '2 min'], [180, '3 min'], [0, '∞']],
+      'Mazzo': [[0, '😇 Normale'], [1, '🔞 Anche adulti']],
+      'N° parole': [[1, 'sulla TV'], [0, 'nascosto']],
+    };
+    const valore = k => ({ 'Frasi': fonte, 'A testa': perTesta, 'Per squadra': frasiSq, 'Tempo': secondi, 'Mazzo': adulti ? 1 : 0, 'N° parole': mostraN ? 1 : 0 })[k];
+    function controlliImp() {
+      return Object.keys(OPZ).filter(k => fonte === 'mazzo' ? k !== 'A testa' : k !== 'Per squadra').map(k => {
+        const l = OPZ[k], i = l.findIndex(o => String(o[0]) === String(valore(k)));
+        return { id: `set:${k}:${l[(i + 1) % l.length][0]}`, label: `${k}: ${(l[i] || l[0])[1]}`, icon: '⚙️', style: 'panna' };
+      });
     }
 
     // ======================================================

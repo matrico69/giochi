@@ -1260,7 +1260,7 @@ function intermezzo(tipo = 'round', o = {}) {
     dur = (dur || 3300) + RESPIRO.via;
     html = `<div class="inter inter-via">
       <div class="iv-num" style="animation-delay:0s">3</div><div class="iv-num" style="animation-delay:.75s">2</div><div class="iv-num" style="animation-delay:1.5s">1</div>
-      <div class="iv-go">${esc(o.titolo || 'VIA!')}</div>
+      <div class="iv-go" style="font-size:${(t => t.length > 16 ? 110 : t.length > 10 ? 150 : 220)(o.titolo || 'VIA!')}px">${esc(o.titolo || 'VIA!')}</div>
       <div class="iv-crew">${list.map((p, i) => `<div style="animation-delay:${i * .07}s">${renderAvatar(p.avatar, { size: 170, emote: 'esulta' })}</div>`).join('')}</div>
     </div>`;
     [0, 750, 1500].forEach(t => setTimeout(() => sfx.tock(), t));

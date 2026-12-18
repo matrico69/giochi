@@ -154,7 +154,7 @@
 /* intro del gioco */
 .intro { position: absolute; inset: 0; display: grid; place-items: center; }
 .intro .card { width: 760px; padding: 50px 60px; text-align: center; animation: pop-in .6s cubic-bezier(.2,1.4,.4,1) both; }
-.intro .ic { font-size: 130px; margin-top: -120px; filter: drop-shadow(0 10px 0 rgba(0,0,0,.18)); animation: wiggle 1s ease .4s; }
+.intro .ic { font-size: 110px; line-height: 1.25; margin-top: -10px; filter: drop-shadow(0 10px 0 rgba(0,0,0,.18)); animation: wiggle 1s ease .4s; }
 .intro h1 { font-size: 72px; margin: 6px 0 10px; }
 .intro p { font-size: 24px; color: var(--ink-soft); margin: 0; line-height: 1.4; }
 
@@ -222,7 +222,7 @@
 .inter-via { --bg-inter: radial-gradient(circle 900px at 50% calc(50% - 40px), rgba(34,16,76,.96), rgba(6,3,18,.985)); }
 .iv-num, .iv-go { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: var(--font-title); font-weight: 700; opacity: 0; }
 .iv-num { font-size: 300px; line-height: 1; color: #fff; text-shadow: 0 10px 0 #5B1F45, 0 30px 60px rgba(0,0,0,.5); animation: iv-pop .75s cubic-bezier(.2,1.4,.4,1) both; }
-.iv-go { top: 270px; font-size: 220px; line-height: 1; background: linear-gradient(180deg,#FFE38A,#FFB347 55%,#FF7A6B); -webkit-background-clip: text; background-clip: text; color: transparent;
+.iv-go { top: 270px; font-size: 220px; line-height: 1; white-space: nowrap; background: linear-gradient(180deg,#FFE38A,#FFB347 55%,#FF7A6B); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 8px 0 #B8433F) drop-shadow(0 16px 0 #5B1F45); animation: iv-go .9s cubic-bezier(.2,1.4,.4,1) 2.25s both; }
 @keyframes iv-pop { 0% { opacity: 0; transform: scale(2.2); } 25% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: scale(.95); } 100% { opacity: 0; transform: scale(.6); } }
 @keyframes iv-go { 0% { opacity: 0; transform: scale(.3) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }

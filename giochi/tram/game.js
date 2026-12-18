@@ -27,7 +27,7 @@ const STOP = Symbol('stop');
 const IMG = new URL('img/', import.meta.url).href;
 
 // geometria della scena (px della tela 1600×900): servono al tram che corre sui binari
-const G = { x0: 270, cw: 280, gap: 16, y: [201, 521], yb: 361 };
+const G = { x0: 270, cw: 280, gap: 16, y: [173, 493], yb: 333 };
 const percorso = s => `M -60 ${G.yb} L 120 ${G.yb} C 200 ${G.yb} 190 ${G.y[s]} ${G.x0} ${G.y[s]} L 1150 ${G.y[s]}`;
 
 const CITAZIONI = ['Non me ne pento', 'Ho seguito il cuore', 'Era evidente', 'Rifarei tutto', 'Il tram ha deciso da solo', 'Dormirò benissimo', 'Chiedo scusa alle famiglie… più o meno', 'Era un piano perfetto', 'Mi hanno convinto con le lacrime', 'Non ho rimpianti, solo un tram'];
@@ -63,7 +63,7 @@ export default {
     const conTel = p => p && !p.local && p.connected !== false;
     const attendi = ms => new Promise(r => setTimeout(r, ms));
 
-    let modo = 'turno', nRound = 5, giri = 1, arr = 45, replica = true, adulti = true, conVoi = true;
+    let modo = 'turno', nRound = 5, giri = 1, arr = 60, replica = true, adulti = true, conVoi = true;
     // 🔁 impostazioni ricordate per la rivincita
     ({ modo = modo, nRound = nRound, giri = giri, arr = arr, replica = replica, adulti = adulti, conVoi = conVoi } = ctx.ricordo || {});
     ctx.ricorda(() => ({ modo, nRound, giri, arr, replica, adulti, conVoi }));
@@ -106,7 +106,8 @@ export default {
     // ---------- invio ai telefoni (ricordato per chi si ricollega) ----------
     const manda = (pid, view, data) => { ultimo.set(pid, { view, data }); ctx.sendTo(pid, view, data); };
     const aspetta = (pid, o) => { ultimo.set(pid, { wait: o }); ctx.phoneWait(pid, o); };
-    const pubCarta = c => ({ t: c.t, e: c.e, tipo: c.tipo, img: c.id && FOTO.carte.has(c.id) ? IMG + c.id + '.webp' : null, mods: c.mods.map(m => m.t) });
+    const sfondoDi = c => FOTO.sfondi ? `${IMG}sfondo-${(c.t.length % FOTO.sfondi) + 1}.webp` : null;
+    const pubCarta = c => ({ t: c.t, e: c.e, tipo: c.tipo, img: c.id && FOTO.carte.has(c.id) ? IMG + c.id + '.webp' : null, sf: sfondoDi(c), pg: c.pg || null, mods: c.mods.map(m => m.t) });
     const pubBinari = () => binari.map(b => b.map(pubCarta));
 
     // ---------- tempo ----------
@@ -132,7 +133,8 @@ export default {
     // raccoglie le risposte dei telefoni: attese = Map pid → info; finisce quando rispondono tutti o col tempo
     async function raccogli(mappa, sec) {
       attese = mappa; scelto = new Map();
-      if (mappa.size) await conto(sec);
+      // niente cronometro (segnalazione 18/12): si aspetta che rispondano tutti, Avanti salta
+      if (mappa.size) await new Promise(res => { pulisciTempo(); resto = 0; mostraTempo(); svegli = () => { svegli = null; res(); }; });
       const ris = scelto; attese = null; scelto = null; resto = 0; mostraTempo();
       return ris;
     }
@@ -173,7 +175,7 @@ export default {
         ${corpo}
         <div class="tm-row">
           ${modo === 'turno' ? seg('Giudice', giri, [[1, '1 volta a testa'], [2, '2 volte a testa']]) : seg('Round', nRound, [[3, '3'], [5, '5'], [8, '8']])}
-          ${seg('Arringa', arr, [[30, '30 s'], [45, '45 s'], [60, '1 min']])}
+          ${seg('Arringa', arr, [[45, '45 s'], [60, '1 min'], [90, '1 min e ½']])}
           ${seg('Replica', replica ? 1 : 0, [[1, 'Sì'], [0, 'No']])}
           ${seg('Mazzo', adulti ? 1 : 0, [[0, '😇 Normale'], [1, '🔞 Anche adulti']])}
           ${seg('Carte con voi', conVoi ? 1 : 0, [[1, '🙋 Sì'], [0, 'No']])}
@@ -190,6 +192,13 @@ export default {
       ctx.setControls([
         { id: 'via', label: 'Inizia', icon: '▶️', style: okk ? 'menta' : 'panna' },
         { id: modo === 'turno' ? 'set:Modo:fisso' : 'set:Modo:turno', label: modo === 'turno' ? 'Passa a giudice fisso' : 'Passa a giudice a turno', icon: '🔁', style: 'panna' },
+        ...[ // impostazioni anche da iPad e capo lobby: ogni tocco passa all'opzione dopo
+          modo === 'turno' ? ['Giudice', giri, [[1, '1 volta a testa'], [2, '2 volte a testa']]] : ['Round', nRound, [[3, '3'], [5, '5'], [8, '8']]],
+          ['Arringa', arr, [[45, '45 s'], [60, '1 min'], [90, '1 min e ½']]],
+          ['Replica', replica ? 1 : 0, [[1, 'sì'], [0, 'no']]],
+          ['Mazzo', adulti ? 1 : 0, [[0, '😇 normale'], [1, '🔞 anche adulti']]],
+          ['Carte con voi', conVoi ? 1 : 0, [[1, 'sì'], [0, 'no']]],
+        ].map(([k, v, l]) => { const i = Math.max(0, l.findIndex(o => o[0] === v)); return { id: `set:${k}:${l[(i + 1) % l.length][0]}`, label: `${k}: ${l[i][1]}`, icon: '⚙️', style: 'panna' }; }),
         ...(modo === 'fisso' ? [{ id: 'mischia', label: 'Mischia squadre', icon: '🔀', style: 'panna' },
           ...ctx.players().map(p => { const v = posto.get(p.id); return { id: 'p:' + p.id, label: `${p.name}: ${v === 'g' ? '⚖️' : SQ[v].emoji} → ${v === 0 ? SQ[1].emoji : v === 1 ? '⚖️' : SQ[0].emoji}`, icon: v === 'g' ? '⚖️' : SQ[v].emoji, style: v === 'g' ? 'lilla' : v ? 'cielo' : 'rosa' }; }),
           ...controlliNomi(SQ)] : []),
@@ -337,7 +346,7 @@ export default {
     async function arringhe() {
       fase = 'arringa';
       const primo = r % 2;
-      const turni = [[primo, arr], [1 - primo, arr], ...(replica ? [[primo, 20], [1 - primo, 20]] : [])];
+      const turni = [[primo, arr], [1 - primo, arr], ...(replica ? [[primo, 30], [1 - primo, 30]] : [])];
       ctx.setQuestion({ titolo: `⚖️ Giudice: ${nomeG()}`, elenco: binari.flatMap((b, s) => b.map(c => ({ t: `${SQ[s].emoji} ${MAIU(c.t)}${c.mods.length ? ' · ' + c.mods.map(m => m.t).join(' · ') : ''}`, ok: c.tipo === 'inn' }))) });
       for (let i = 0; i < turni.length; i++) {
         const [s, sec] = turni[i];
@@ -367,8 +376,8 @@ export default {
         banner(`🕹️ ${esc(MAIU(nomeG()))}, TIRA LA LEVA!`);
         mandaGiudice('decidi');
         for (const p of tutti()) if (p.id !== giudice?.id) aspetta(p.id, { title: `${nomeG()} sta decidendo…`, text: 'Pregate 🙏', emoji: '🕹️' });
-        ctx.setControls([...controlliTira(), { id: 'caso', label: 'Decide il tram (a caso)', icon: '🎲', style: 'panna', segreto: true }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
-        await conto(giudice ? 40 : 600); ok();
+        ctx.setControls([...controlliTira(), { id: 'caso', label: 'Decide il tram (a caso)', icon: '🎲', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
+        await new Promise(res => { pulisciTempo(); resto = 0; mostraTempo(); svegli = () => { svegli = null; res(); }; }); ok();
       }
       let s = tirato;
       if (s == null) s = leva < -0.15 ? 0 : leva > 0.15 ? 1 : (Math.random() < .5 ? 0 : 1);
@@ -482,12 +491,14 @@ export default {
     function carta(c, i) {
       if (!c) return `<div class="tm-c vuota" data-i="${i}"><span>?</span></div>`;
       const n = MAIU(c.t).length;
-      const sf = FOTO.sfondi ? ` style="--sf:url('${IMG}sfondo-${(c.t.length % FOTO.sfondi) + 1}.webp')"` : '';
-      return `<div class="tm-c ${c.tipo}${FOTO.sfondi ? ' sf' : ''}" data-i="${i}"${sf}>
-        <div class="tm-vis">${visuale(c)}</div>
-        <div class="tm-nome" style="--fs:${n > 34 ? 13 : n > 24 ? 15 : 17}px">${esc(MAIU(c.t))}</div>
-        <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod">${m.e} ${esc(m.t)}</div>`).join('')}</div>
-        <i class="tm-boom">💥</i>
+      const sf = sfondoDi(c);
+      return `<div class="tm-c ${c.tipo}" data-i="${i}">
+        <div class="tm-quadro${sf ? ' sf' : ''}"${sf ? ` style="--sf:url('${sf}')"` : ''}>
+          <div class="tm-vis">${visuale(c, 130)}</div>
+          <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod">${m.e} ${esc(m.t)}</div>`).join('')}</div>
+          <i class="tm-boom">💥</i>
+        </div>
+        <div class="tm-nome" style="--fs:${n > 34 ? 12 : n > 22 ? 14 : 16}px"><i>${c.tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
       </div>`;
     }
     function pannello(s) {
@@ -495,7 +506,6 @@ export default {
         <div class="tm-pmem">${membri(s).map(p => `<div class="tm-pm">${renderBust(p.avatar, { size: 54 })}<b>💀${morti.get(p.id) || 0}</b><span>${esc(p.name)}</span></div>`).join('')}</div></div>`;
     }
     function disegna() {
-      const fasi = { inn: 'Innocenti', cat: 'Cattivi', mod: 'Modificatori', arringa: 'Arringhe', decidi: 'La leva', investi: 'Il tram', giornale: 'Il giornale' };
       ctx.stage.innerHTML = `<div class="tm tm-gioco">
         <div class="tm-top"><div class="tm-ban"></div><div class="tm-tempo" hidden>⏱️ <b>0:00</b></div></div>
         <div class="tm-scena">
@@ -507,16 +517,13 @@ export default {
           <div class="tm-tram"></div>
           ${[0, 1].map(s => `<div class="tm-bin t${s} ${parla === s ? 'parla' : ''}"><div class="tm-carte">${[0, 1, 2].map(i => carta(binari[s][i], i)).join('')}</div>${pannello(s)}</div>`).join('')}
         </div>
-        <div class="tm-fasi">${Object.entries(fasi).map(([f, t]) => `<span class="${f === fase ? 'on' : ''}">${t}</span>`).join('')}</div>
       </div>`;
       const tram = ctx.stage.querySelector('.tm-tram');
       if (tram) tram.style.transform = `translate(80px, ${G.yb}px)`;
       mostraTempo();
       ctx.setInfo(`Round ${r}/${totRound} · ⚖️ ${nomeG()}`);
     }
-    const FASI = ['inn', 'cat', 'mod', 'arringa', 'decidi', 'investi', 'giornale'];
     function banner(html, att) {
-      ctx.stage.querySelectorAll('.tm-fasi span').forEach((el, i) => el.classList.toggle('on', FASI[i] === fase));
       const b = ctx.stage.querySelector('.tm-ban');
       if (b) b.innerHTML = html + (att?.size ? `<span class="tm-chi">${[...att.keys()].map(id => { const p = ctx.player(id); return p ? `<i data-id="${id}">${renderBust(p.avatar, { size: 36 })}</i>` : ''; }).join('')}</span>` : '');
     }
@@ -599,7 +606,7 @@ export default {
     css();
     const root = api.root, esc = api.esc;
     const MA = s => String(s || '').toLocaleUpperCase('it-IT');
-    const vis = c => c.img ? `<img src="${c.img}" alt="">` : `<span>${c.e}</span>`;
+    const vis = c => `<div class="tmp-q"${c.sf ? ` style="background-image:url('${c.sf}')"` : ''}>${c.pg ? api.renderAvatar(c.pg, { size: 130 }) : c.img ? `<img src="${c.img}" alt="">` : `<span>${c.e}</span>`}</div>`;
     const lista = (b, s, nomi) => `<div class="tmp-bin t${s}"><h4>${nomi[s].emoji} ${esc(nomi[s].nome)}</h4>${b.map(c => `<div class="tmp-riga ${c.tipo}"><b>${c.e} ${esc(MA(c.t))}</b>${c.mods.map(m => `<i>${esc(m)}</i>`).join('')}</div>`).join('')}</div>`;
 
     if (view === 'posto') {
@@ -609,7 +616,7 @@ export default {
       root.innerHTML = `<div class="tmp">
         <h2>${d.tipo === 'inn' ? '😇 Scegli un INNOCENTE' : '😈 Scegli un CATTIVO'}</h2>
         <p class="tmp-nota">Lo metti ${esc(d.dove)}</p>
-        <div class="tmp-mano">${d.carte.map((c, i) => `<button class="tmp-carta ${c.tipo}" data-i="${i}"><div class="tmp-vis">${vis(c)}</div><b>${esc(MA(c.t))}</b></button>`).join('')}</div>
+        <div class="tmp-mano">${d.carte.map((c, i) => `<button class="tmp-carta ${c.tipo}" data-i="${i}">${vis(c)}<b>${esc(MA(c.t))}</b></button>`).join('')}</div>
       </div>`;
       root.querySelectorAll('.tmp-carta').forEach(b => b.onclick = () => { root.querySelectorAll('.tmp-carta').forEach(x => x.disabled = true); b.classList.add('on'); api.vibrate(40); api.send({ a: 'scegli', i: +b.dataset.i, k: d.k }); });
     } else if (view === 'mod') {
