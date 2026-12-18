@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797600460719,
+ "aggiornato": 1797600969806,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,26 +12,95 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 0,
-   "vittorie": 0,
-   "podi": 0,
+   "partite": 1,
+   "vittorie": 1,
+   "podi": 1,
    "ultimi": 0,
-   "punti": 0,
+   "punti": 1,
    "medaglie": {},
-   "monete": 0,
+   "monete": 25,
    "possiede": [],
    "indossa": {},
-   "serie": 0,
-   "serieMax": 0,
-   "emoteTot": 1
+   "serie": 1,
+   "serieMax": 1,
+   "emoteTot": 1,
+   "vintePer": {
+    "mimo": 1
+   }
   }
  },
  "serate": [
   {
    "id": "2026-12-18-irdo",
    "inizio": 1797600455718,
-   "ultima": 1797600455718,
-   "partite": [],
+   "ultima": 1797600969805,
+   "partite": [
+    {
+     "id": "mimo",
+     "nome": "Il Mimo",
+     "icona": "🤐",
+     "quando": 1797600969805,
+     "classifica": [
+      {
+       "pid": "P1gjhowj0",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "franci",
+        "skin": "ginnasta"
+       },
+       "punti": 1,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P4yb7emxl",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "base"
+       },
+       "punti": 1,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P9xzvv3xz",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "anna",
+        "skin": "hihihihihi"
+       },
+       "punti": 1,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "bdsm"
+       },
+       "punti": 1,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P4yb7emxl",
+       "emoji": "⚡",
+       "nome": "Mimo lampo"
+      }
+     ],
+     "monete": {
+      "P1gjhowj0": 25,
+      "P4yb7emxl": 30,
+      "P9xzvv3xz": 25,
+      "Pf3v4oed8": 25
+     }
+    }
+   ],
    "emote": {
     "Pf3v4oed8": 1
    },
@@ -43,5 +112,18 @@
    "fusioni": []
   }
  ],
- "record": {}
+ "record": {
+  "punti:mimo": {
+   "valore": 1,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "ottini",
+    "skin": "bdsm"
+   },
+   "gioco": "Il Mimo",
+   "icona": "🤐",
+   "quando": 1797600969805
+  }
+ }
 }
