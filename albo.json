@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797600969806,
+ "aggiornato": 1797601052249,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,16 +12,16 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 1,
-   "podi": 1,
+   "podi": 2,
    "ultimi": 0,
    "punti": 1,
    "medaglie": {},
-   "monete": 25,
+   "monete": 50,
    "possiede": [],
    "indossa": {},
-   "serie": 1,
+   "serie": 0,
    "serieMax": 1,
    "emoteTot": 1,
    "vintePer": {
@@ -33,7 +33,7 @@
   {
    "id": "2026-12-18-irdo",
    "inizio": 1797600455718,
-   "ultima": 1797600969805,
+   "ultima": 1797601052248,
    "partite": [
     {
      "id": "mimo",
@@ -96,6 +96,65 @@
      "monete": {
       "P1gjhowj0": 25,
       "P4yb7emxl": 30,
+      "P9xzvv3xz": 25,
+      "Pf3v4oed8": 25
+     }
+    },
+    {
+     "id": "tram",
+     "nome": "Il Trauma del Tram",
+     "icona": "🚋",
+     "quando": 1797601052248,
+     "classifica": [
+      {
+       "pid": "P1gjhowj0",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "franci",
+        "skin": "ginnasta"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P4yb7emxl",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "P9xzvv3xz",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "anna",
+        "skin": "hihihihihi"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": true
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "bdsm"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "P1gjhowj0": 25,
+      "P4yb7emxl": 25,
       "P9xzvv3xz": 25,
       "Pf3v4oed8": 25
      }
