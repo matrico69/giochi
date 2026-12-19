@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:22.691Z",
+ "aggiornato": "2026-12-19T15:31:31.771Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -195,6 +195,21 @@
   "c-un-bagarino-che-rivende-i-biglietti-di": {
    "v": "si",
    "t": "Un bagarino che rivende i biglietti di Taylor Swift a 3000 euro",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-spoilera-il-vincitore-di-sanre": {
+   "v": "si",
+   "t": "Uno che spoilera il vincitore di Sanremo prima della finale",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-vende-autografi-falsi-di-messi": {
+   "v": "no",
+   "t": "Uno che vende autografi falsi di Messi su Vinted",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-al-karaoke-canta-sfera-ebbasta": {
+   "v": "si",
+   "t": "Uno che al karaoke canta Sfera Ebbasta senza sapere le parole e non molla il microfono",
    "tipo": "cattivi"
   }
  }
