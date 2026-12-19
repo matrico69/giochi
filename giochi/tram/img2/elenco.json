@@ -5,12 +5,18 @@
    "n": 1,
    "file": "sfondo-1.webp",
    "rot": 0.871
+  },
+  {
+   "n": 2,
+   "file": "sfondo-2.webp",
+   "rot": 0.801
   }
  ],
  "tagliate": [],
  "griglie": {},
  "fonti": {
-  "sfondo-1.jpg": "582ee394c59024ce7dcdd29563b7e02f"
+  "sfondo-1.jpg": "582ee394c59024ce7dcdd29563b7e02f",
+  "sfondo-2.jpg": "7b5b6acb8c6ea55f59d91094eee4db92"
  },
- "aggiornato": "2026-12-19T13:18:18+00:00"
+ "aggiornato": "2026-12-19T13:19:23+00:00"
 }
