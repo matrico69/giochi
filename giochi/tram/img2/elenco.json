@@ -315,6 +315,62 @@
   "i-una-trapezista-che-lavora-senza-rete": {
    "w": 213,
    "h": 300
+  },
+  "i-una-coppia-che-ha-adottato-quattro-fra": {
+   "w": 301,
+   "h": 296
+  },
+  "i-un-cantante-di-sanremo-che-dona-tutto": {
+   "w": 210,
+   "h": 306
+  },
+  "i-un-calciatore-di-serie-a-che-va-a-trov": {
+   "w": 236,
+   "h": 288
+  },
+  "c-un-truffatore-che-svuota-i-conti-delle": {
+   "w": 275,
+   "h": 299
+  },
+  "c-uno-che-abbandona-il-cane-in-autostrad": {
+   "w": 309,
+   "h": 301
+  },
+  "c-un-chirurgo-che-opera-ubriaco": {
+   "w": 247,
+   "h": 301
+  },
+  "c-un-uomo-che-ha-sposato-la-moglie-solo": {
+   "w": 296,
+   "h": 296
+  },
+  "c-un-influencer-che-finge-un-tumore-per": {
+   "w": 278,
+   "h": 288
+  },
+  "c-un-sicario-in-pausa-pranzo": {
+   "w": 192,
+   "h": 309
+  },
+  "c-un-trafficante-d-organi-con-la-borsa-f": {
+   "w": 226,
+   "h": 304
+  },
+  "c-il-tuo-ex-che-gira-le-tue-foto-private": {
+   "w": 161,
+   "h": 301
+  },
+  "c-un-bracconiere-con-una-zanna-d-avorio": {
+   "w": 239,
+   "h": 304
+  },
+  "c-uno-che-ruba-le-offerte-in-chiesa": {
+   "w": 255,
+   "h": 299
+  },
+  "c-un-pirata-della-strada-che-ha-investit": {
+   "w": 312,
+   "h": 281
   }
  },
  "sfondi": [
@@ -366,7 +422,9 @@
   "i-un-postino-in-bicicletta-che-fa-le-con",
   "i-il-meccanico-che-ti-ripara-la-macchina",
   "i-un-ferroviere-al-suo-ultimo-giorno-pri",
-  "i-un-avvocata-che-difende-gratis-chi-non"
+  "i-un-avvocata-che-difende-gratis-chi-non",
+  "i-un-gelataio-che-regala-il-cono-ai-bamb",
+  "c-un-banchiere-che-ha-fatto-fallire-i-ri"
  ],
  "griglie": {
   "griglia-01": {
@@ -499,6 +557,28 @@
     "i-un-ferroviere-al-suo-ultimo-giorno-pri",
     "i-un-avvocata-che-difende-gratis-chi-non"
    ]
+  },
+  "griglia-07": {
+   "ok": [
+    "i-una-coppia-che-ha-adottato-quattro-fra",
+    "i-un-cantante-di-sanremo-che-dona-tutto",
+    "i-un-calciatore-di-serie-a-che-va-a-trov",
+    "c-un-truffatore-che-svuota-i-conti-delle",
+    "c-uno-che-abbandona-il-cane-in-autostrad",
+    "c-un-chirurgo-che-opera-ubriaco",
+    "c-un-uomo-che-ha-sposato-la-moglie-solo",
+    "c-un-influencer-che-finge-un-tumore-per",
+    "c-un-sicario-in-pausa-pranzo",
+    "c-un-trafficante-d-organi-con-la-borsa-f",
+    "c-il-tuo-ex-che-gira-le-tue-foto-private",
+    "c-un-bracconiere-con-una-zanna-d-avorio",
+    "c-uno-che-ruba-le-offerte-in-chiesa",
+    "c-un-pirata-della-strada-che-ha-investit"
+   ],
+   "tagliate": [
+    "i-un-gelataio-che-regala-il-cono-ai-bamb",
+    "c-un-banchiere-che-ha-fatto-fallire-i-ri"
+   ]
   }
  },
  "fonti": {
@@ -513,8 +593,9 @@
   "griglia-03.png": "60dbd7c3c00499906feaf8381a01ba1d",
   "griglia-04.png": "1cf3d326a983b56e93511c6928b59b02",
   "griglia-05.png": "75138e9e9b37d54b53bc066d80651272",
-  "griglia-06.png": "bdbf0c2b17c3824305ad384bb6f3e50f"
+  "griglia-06.png": "bdbf0c2b17c3824305ad384bb6f3e50f",
+  "griglia-07.png": "a49413534cf8841ab003a8bb0d8c7e28"
  },
- "aggiornato": "2026-12-19T13:26:34+00:00",
+ "aggiornato": "2026-12-19T13:27:15+00:00",
  "controllo": "controllo.webp"
 }
