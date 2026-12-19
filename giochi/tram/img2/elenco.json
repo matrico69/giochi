@@ -741,7 +741,7 @@
   {
    "n": 1,
    "file": "sfondo-1.webp",
-   "rot": 0.871
+   "rot": 0.8
   },
   {
    "n": 2,
@@ -1035,14 +1035,14 @@
   "griglia-12.png": "626eb45be4f64f097af6af023b03b54d",
   "griglia-13.png": "cc0b3a3fd817b8dd980ebe7b91a510c2",
   "griglia-14.png": "370c676e3dd057a22ca38ff138422441",
-  "sfondo-1.jpg": "582ee394c59024ce7dcdd29563b7e02f",
+  "sfondo-1.jpg": "ed462923406cd7574bb336c0c5f57f07",
   "sfondo-2.jpg": "7b5b6acb8c6ea55f59d91094eee4db92",
   "sfondo-3.jpg": "b2c17213a2dd9be2ff4cd2b8d6b77e9a",
   "sfondo-4.jpg": "a6bd4d136ae2a391a79f8ac22405e0ca",
   "sfondo-5.jpg": "563f18c5fd0fd6c953bbafaefa048796",
   "sfondo-6.jpg": "e743d573ad78c93eeac712f196b909b7"
  },
- "aggiornato": "2026-12-19T13:36:20+00:00",
+ "aggiornato": "2026-12-19T13:45:48+00:00",
  "controllo": "controllo.webp",
  "lati": {
   "griglia-01": 512,
@@ -1058,7 +1058,7 @@
   "griglia-12": 512,
   "griglia-13": 512,
   "griglia-14": 512,
-  "sfondo-1": 219,
+  "sfondo-1": 1280,
   "sfondo-2": 219,
   "sfondo-3": 219,
   "sfondo-4": 219,
