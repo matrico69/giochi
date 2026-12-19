@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:30:32.660Z",
+ "aggiornato": "2026-12-19T15:30:45.240Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -105,6 +105,26 @@
   "i-una-vecchietta-che-vota-al-bano-a-ogni": {
    "v": "no",
    "t": "Una vecchietta che vota Al Bano a ogni Sanremo dal 1984",
+   "tipo": "innocenti"
+  },
+  "i-una-ballerina-scartata-da-amici-che-ci": {
+   "v": "no",
+   "t": "Una ballerina scartata da Amici che ci riprova ogni anno",
+   "tipo": "innocenti"
+  },
+  "i-un-tassista-che-ha-portato-gerry-scott": {
+   "v": "no",
+   "t": "Un tassista che ha portato Gerry Scotti e non ha voluto i soldi",
+   "tipo": "innocenti"
+  },
+  "i-un-ragazzo-giapponese-che-ha-imparato": {
+   "v": "no",
+   "t": "Un ragazzo giapponese che ha imparato l'italiano con le canzoni di Laura Pausini",
+   "tipo": "innocenti"
+  },
+  "i-una-cuoca-di-paese-che-ha-battuto-crac": {
+   "v": "no",
+   "t": "Una cuoca di paese che ha battuto Cracco in una sfida di tortellini",
    "tipo": "innocenti"
   }
  }
