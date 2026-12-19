@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:58:09.021Z",
+ "aggiornato": "2026-12-19T12:58:21.071Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -9,6 +9,11 @@
   "i-un-pompiere-che-ha-appena-tirato-fuori": {
    "v": "si",
    "t": "Un pompiere che ha appena tirato fuori una famiglia da un incendio",
+   "tipo": "innocenti"
+  },
+  "i-una-ricercatrice-a-un-passo-dalla-cura": {
+   "v": "si",
+   "t": "Una ricercatrice a un passo dalla cura per l'Alzheimer",
    "tipo": "innocenti"
   }
  }
