@@ -120,7 +120,9 @@ function statoSfondo(s) {
 const MALE = { tagliata: '✂️ tagliata', storta: '↗️ storta', misura: '📏 misura sbagliata' };
 const impronta = id => EL?.carte?.[id] ? `${EL.carte[id].w}x${EL.carte[id].h}` : '';
 const segnoValido = id => { const g = segni[id]; return g && (!g.img || g.img === impronta(id)); };
-const segnateMale = () => Object.keys(segni).filter(id => !id.startsWith('pg:') && MALE[segni[id].v] && segnoValido(id) && EL?.carte?.[id]);
+// anche una nota scritta senza premere un tasto vuol dire che qualcosa non va
+const eMale = g => MALE[g.v] || (g.v === 'nota' && g.nota);
+const segnateMale = () => Object.keys(segni).filter(id => !id.startsWith('pg:') && eMale(segni[id]) && segnoValido(id) && EL?.carte?.[id]);
 const tagliate = () => [...new Set([...(EL?.tagliate || []), ...segnateMale()])];
 
 function disegna() {
@@ -163,7 +165,7 @@ function promptDi(k) {
   if (k[0] === 'g') return G.griglie.find(g => g.n === +k.slice(1)).prompt;
   const ids = tagliate().slice(0, 16);
   return `Griglia 4×4 (16 caselle uguali) di personaggi separati.\n${G.stile}\n\nOrdine: da sinistra a destra, riga per riga dall'alto. Fai ESATTAMENTE questi soggetti, nello stesso ordine:\n`
-    + ids.map((i, j) => `${j + 1}. ${G.desc[i] || i}${segni[i]?.v === 'storta' ? ' (dritto, in piedi, frontale)' : ''}${segni[i]?.nota ? ' — ' + segni[i].nota : ''}`).join('\n') + (ids.length < 16 ? `\nLe ultime ${16 - ids.length} caselle restano VUOTE.` : '');
+    + ids.map((i, j) => `${j + 1}. ${G.desc[i] || i}${segni[i]?.v === 'storta' ? ' (dritto, in piedi, frontale)' : ''}`).join('\n') + (ids.length < 16 ? `\nLe ultime ${16 - ids.length} caselle restano VUOTE.` : '');
 }
 async function copia(k) {
   const t = promptDi(k);
@@ -256,7 +258,7 @@ function cartaMock(c) {
 function statoSegno(c) {
   const g = segni[c.id];
   if (!g) return '';
-  if (g.v === 'nota') return '';
+  if (g.v === 'nota' && !g.nota) return '';
   if (!segnoValido(c.id)) return 'vecchio';
   return g.v === 'ok' ? 'ok' : 'male';
 }

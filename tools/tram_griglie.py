@@ -19,6 +19,21 @@ PIEDI, TESTA = .90, .07   # linee della guida (frazione della casella)
 
 # come DISEGNARE certe carte (Gemini rifiuta armi puntate, sangue, nudo): descrizione buffa ma riconoscibile
 VISTA = {
+    'i-una-vedova-che-rilegge-le-lettere-del': 'una vecchina vedova IN PIEDI, vestita di nero, che stringe al petto un pacchetto di lettere legate con un nastro, occhi lucidi',
+    'i-una-ragazza-che-veglia-la-nonna-in-osp': "una ragazza stanca IN PIEDI con le occhiaie, che tiene per mano la nonna in vestaglia d'ospedale (in piedi anche lei, con l'asta della flebo)",
+    'i-una-maestra-in-pensione-che-fa-ripetiz': 'una maestra anziana IN PIEDI con gli occhiali sul naso, che regge un quaderno aperto e una matita, accanto a un bambino con lo zaino',
+    'i-un-bibliotecario-che-legge-le-fiabe-ai': 'un nonno bibliotecario IN PIEDI che legge un grande libro di fiabe aperto, con due bambini in piedi attaccati alle sue gambe',
+    'i-un-vecchio-maestro-di-scacchi-che-inse': 'un vecchio maestro di scacchi IN PIEDI con la barba bianca, che regge una scacchiera sotto il braccio e alza un pezzo del re, accanto a un detenuto in tuta arancione',
+    'i-un-bambino-che-scrive-la-letterina-a-b': 'un bambino IN PIEDI in pigiama che alza con due mani una letterina per Babbo Natale',
+    'c-un-influencer-che-finge-un-tumore-per': "un'influencer IN PIEDI con un finto foulard da malata in testa, che si fa un selfie piangendo e tiene un salvadanaio pieno di soldi",
+    'c-un-commercialista-che-ruba-ai-suoi-cli': 'un commercialista IN PIEDI in giacca e cravatta, con una valigetta piena di banconote che escono fuori e un sorrisetto furbo',
+    'c-uno-che-insulta-i-bambini-online-per-s': 'un tipo sciatto IN PIEDI in canottiera che scrive arrabbiato sul telefono, col fumo che gli esce dalle orecchie',
+    'c-un-boss-mafioso-in-latitanza-da-trent': 'un vecchio boss IN PIEDI con coppola, occhiali scuri e sigaro, che si nasconde dietro un giornale aperto tenuto in mano; gambe e scarpe ben visibili',
+    'c-uno-chef-che-mette-il-topicida-nel-pia': 'uno chef IN PIEDI con il cappello alto, che tiene un piatto in una mano e con l’altra ci versa una boccetta con scritto VELENO, ghigno cattivo',
+    'c-un-conduttore-che-umilia-i-concorrenti': 'un conduttore TV IN PIEDI con giacca luccicante e microfono, che ride indicando qualcuno fuori scena',
+    'c-un-hacker-che-ha-bloccato-i-computer-d': 'un hacker IN PIEDI col cappuccio, che tiene in mano un portatile aperto con un teschio sullo schermo',
+    'c-uno-che-si-e-mangiato-la-torta-del-com': 'un adulto goloso IN PIEDI con la faccia sporca di panna, che regge il vassoio vuoto di una torta con una candelina',
+    'c-uno-che-segue-le-ambulanze-per-arrivar': 'un automobilista arrogante IN PIEDI con occhiali da sole e chiavi della macchina, che fa il segno di vittoria accanto a una piccola ambulanza giocattolo',
     'c-un-sicario-in-pausa-pranzo': 'un sicario elegante in completo nero e occhiali scuri che mangia un panino, con una custodia da violino sotto il braccio',
     'c-un-trafficante-d-organi-con-la-borsa-f': "un tipo losco con una borsa frigo da picnic con scritto 'ORGANI' e un sorrisetto",
     'c-un-neonazista-con-la-testa-rasata-e-un': 'uno skinhead arrabbiato con giubbotto bomber e anfibi, SENZA simboli politici',
@@ -34,14 +49,14 @@ VISTA = {
     'c-uno-che-ha-messo-una-telecamera-nel-ca': 'un tipo viscido in tuta da palestra che nasconde una minuscola telecamera dietro la schiena',
     'c-un-piromane-che-ha-bruciato-un-bosco-p': 'un ragazzo annoiato con un fiammifero acceso e una tanica rossa',
     'c-uno-spacciatore-fuori-da-una-scuola-me': 'uno spacciatore col cappuccio che apre il giubbotto pieno di bustine colorate',
-    'c-un-boss-mafioso-in-latitanza-da-trent': 'un vecchio boss con coppola, occhiali scuri e un sigaro, nascosto dietro un giornale',
 }
 
 STILE = """Disegna nello STESSO stile chibi dell'immagine di stile allegata: personaggi carini a testa grande, contorni scuri puliti, colori pieni e allegri, ombre morbide, look da sticker.
 Usa l'immagine GUIDA allegata SOLO per l'impaginazione e NON disegnare le sue linee, i bordi, i colori o numeri.
 Regole per OGNI casella:
 - un solo soggetto (o un piccolo gruppo stretto insieme) al centro della sua casella;
-- INTERO dalla testa ai piedi, mai tagliato: margine libero su tutti i lati;
+- INTERO dalla testa ai piedi, mai tagliato: margine libero su tutti i lati; gambe e scarpe SEMPRE visibili;
+- SEMPRE IN PIEDI: niente tavoli, scrivanie, banchi, letti, sedie, divani o mezzi; gli oggetti si tengono IN MANO;
 - piedi appoggiati sulla linea verde della guida, testa sotto la linea rossa;
 - un adulto occupa tutta l'altezza tra le due linee; bambini, animali e oggetti in proporzione più piccoli;
 - in piedi, di fronte o di tre quarti, niente pavimento, niente ombre per terra, niente scenario, niente scritte (tranne quelle indicate);
