@@ -579,7 +579,7 @@ function rifaiVoto() {
 }
 // pillola sotto la ⚙️ (solo icone): comandi da capo, pausa, audio emote, musica (slider), nuova votazione.
 // La ⚙️ apre e richiude; 🎵 trasforma la pillola nello slider del volume, ritoccato torna alle icone.
-// la pillola si chiude SOLO ritoccando l'ingranaggio (Marco): toccare fuori o una voce non la chiude
+// la pillola si chiude ritoccando l'ingranaggio, toccando fuori o scegliendo una voce (tranne 🔔 e 🎵)
 function chiudiPillola(subito = false) {
   const t = $('#capo-pillola'); if (!t) return;
   if (subito || t.classList.contains('chiude')) { t.remove(); return; }
@@ -651,6 +651,13 @@ $('#b-capo').onclick = e => {
   e.stopPropagation(); sfx.pop();
   if ($('#capo-pillola:not(.chiude)')) chiudiPillola(); else apriPillola();
 };
+// toccare QUALSIASI altra cosa fuori dalla pillola la chiude (segnalazione 19/12): restano aperte solo
+// campanella e volume (dentro la pillola) e l'ingranaggio, che la apre e la richiude
+document.addEventListener('pointerdown', e => {
+  const t = $('#capo-pillola:not(.chiude)'); if (!t) return;
+  if (t.contains(e.target) || e.target.closest('#b-capo')) return;
+  chiudiPillola();
+}, true);
 // finestrella di conferma
 function conferma({ e = '❓', titolo, testo = '', si = 'Sì', no = 'Annulla' }) {
   return new Promise(ok => {

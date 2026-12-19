@@ -1,8 +1,9 @@
 // ============================================================
 //  IL PREZZO È GIUSTO 💸
 //  Sulla TV un prodotto assurdo, sul telefono si scrive quanto
-//  costa. Vince chi ci va più vicino SENZA superarlo (se sforano
-//  tutti, vince il più vicino). Prezzo esatto (±2%) = bonus.
+//  costa. Vince chi ci va più vicino, sopra o sotto (19/12, Marco:
+//  'punti a chi si avvicina di più, in eccesso o difetto').
+//  Prezzo esatto (±2%) = bonus.
 //  Prodotti in prodotti.json + quelli aggiunti dall'iPad
 //  ("nome prezzo", salvati sul Mac in localStorage).
 // ============================================================
@@ -72,7 +73,7 @@ export default {
   corto: 'Prezzo Giusto',
   icona: '💸',
   colore: '#FFC93C',
-  descrizione: 'Prodotti VERI del supermercato con la foto e il prezzo dello scontrino, cose famose e prodotti assurdi: indovina quanto costano senza sforare!',
+  descrizione: 'Prodotti VERI del supermercato con la foto e il prezzo dello scontrino, cose famose e prodotti assurdi: indovina quanto costano: vince chi ci va più vicino!',
   collegamento: true,
   minGiocatori: 1,
   timerProprio: true,
@@ -90,7 +91,7 @@ export default {
     const conTel = p => p && !p.local && p.connected !== false;
     const attendi = ms => new Promise(r => setTimeout(r, ms));
 
-    let nRound = 8, secondi = 25, fonti = ['super', 'famosi', 'assurdi', 'miei'];
+    let nRound = 8, secondi = 25, fonti = ['famosi', 'assurdi', 'miei'];   // 🛒 supermercato spento di base (Marco: più cose assurde)
     // 🔁 impostazioni ricordate per la rivincita
     ({ nRound = nRound, secondi = secondi, fonti = fonti } = ctx.ricordo || {});
     fonti = new Set(fonti);
@@ -108,7 +109,7 @@ export default {
       ctx.stage.innerHTML = `<div class="pr"><div class="pr-setup">
         <div class="pr-big">💸</div>
         <h1 class="pr-logo">Il Prezzo è Giusto</h1>
-        <p class="pr-sub">Indovina quanto costa, <b>senza sforare</b>! Prezzo esatto = bonus 🎯</p>
+        <p class="pr-sub">Indovina quanto costa: vince chi ci va <b>più vicino</b>, sopra o sotto! Prezzo esatto = bonus 🎯</p>
         <div class="pr-row">
           <div class="pr-box"><h3>Prodotti</h3><div class="pr-seg">${[5, 8, 12].map(k => `<button class="${nRound === k ? 'on' : ''}" data-r="${k}">${k}</button>`).join('')}</div></div>
           <div class="pr-box"><h3>Tempo</h3><div class="pr-seg">${[15, 25, 40].map(k => `<button class="${secondi === k ? 'on' : ''}" data-s="${k}">${k} s</button>`).join('')}</div></div>
@@ -154,7 +155,12 @@ export default {
       round++;
       // prende il prossimo prodotto; se ha una foto che non si carica, passa al successivo (max 6 tentativi)
       for (let i = 0; i < 6; i++) {
-        if (!mazzo.length) mazzo = mescolaNuovi('prezzo', tutti()).reverse();   // pop = prima i mai visti
+        if (!mazzo.length) {
+          // 🛒 i prodotti del supermercato sono tanti: al massimo 1 su 4, il resto assurdi/famosi/vostri
+          const l = tutti(), sup = l.filter(x => x.fonte === 'super'), altri = l.filter(x => x.fonte !== 'super');
+          const quanti = altri.length ? Math.min(sup.length, Math.ceil(altri.length / 3)) : sup.length;
+          mazzo = mescolaNuovi('prezzo', [...altri, ...mescolaNuovi('prezzo', sup).slice(0, quanti)]).reverse();   // pop = prima i mai visti
+        }
         prod = mazzo.pop(); visto('prezzo', prod);
         if (!prod.img || await carica(prod.img)) break;
         prod = { ...prod, img: null };
@@ -196,15 +202,13 @@ export default {
       pulisci(); fase = 'svela';
       const P = prod.prezzo;
       const righe = [...stime].map(([pid, v]) => ({ p: ctx.player(pid), v, diff: P - v })).filter(r => r.p);
-      // classifica: prima chi non ha sforato (più vicino), poi chi ha sforato (più vicino)
-      righe.sort((a, b) => ((a.diff < 0) - (b.diff < 0)) || Math.abs(a.diff) - Math.abs(b.diff));
-      const tuttiSforano = righe.length && righe.every(r => r.diff < 0);
+      // classifica: il più vicino, sopra o sotto
+      righe.sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff));
       const premi = [3, 2, 1];
       ctx.stage.innerHTML = `<div class="pr pr-svela">
         <div class="pr-vetrina piccola ${prod.img ? 'con-foto' : ''}">${prod.img ? `<img class="pr-foto" src="${esc(prod.img)}" alt="">` : `<span class="pr-e">${prod.emoji || '📦'}</span>`}<h2>${esc(prod.nome)}</h2>${prod.dove ? `<small class="pr-dove">${esc(prod.dove)}</small>` : ''}</div>
         <div class="pr-prezzo">💸 <b data-n="${P}">0,00 €</b></div>
-        <div class="pr-righe">${righe.map((r, i) => `<div class="pr-r ${r.diff < 0 ? 'sfora' : ''}" style="animation-delay:${2.4 + i * .25}s">${renderBust(r.p.avatar, { size: 54 })}<b>${esc(r.p.name)}</b><span class="v">${euro(r.v)}</span><span class="d">${r.diff < 0 ? `sforato di ${euro(-r.diff)} 💥` : r.diff === 0 ? 'ESATTO! 🎯' : `−${euro(r.diff)}`}</span><span class="pt"></span></div>`).join('') || '<p class="pr-nessuno">Nessuno ha risposto 🙈</p>'}</div>
-        ${tuttiSforano ? '<p class="pr-avviso">Avete sforato tutti! Vince comunque il più vicino 😅</p>' : ''}
+        <div class="pr-righe">${righe.map((r, i) => `<div class="pr-r" style="animation-delay:${2.4 + i * .25}s">${renderBust(r.p.avatar, { size: 54 })}<b>${esc(r.p.name)}</b><span class="v">${euro(r.v)}</span><span class="d">${r.diff === 0 ? 'ESATTO! 🎯' : r.diff < 0 ? `+${euro(-r.diff)} ⬆️` : `−${euro(r.diff)} ⬇️`}</span><span class="pt"></span></div>`).join('') || '<p class="pr-nessuno">Nessuno ha risposto 🙈</p>'}</div>
       </div>`;
       // il prezzo sale come un contatore
       const el = ctx.stage.querySelector('.pr-prezzo b');
@@ -212,16 +216,16 @@ export default {
       await new Promise(r => { const f = () => { const k = Math.min(1, (performance.now() - t0) / dur); el.textContent = euro(P * (1 - Math.pow(1 - k, 3))); k < 1 ? requestAnimationFrame(f) : r(); }; f(); });
       sfx.fanfare?.();
       // punti
-      const ok = tuttiSforano ? righe : righe.filter(r => r.diff >= 0);
+      const ok = righe;
       ok.slice(0, 3).forEach((r, i) => {
         let pt = premi[i];
         const esatto = Math.abs(r.diff) <= Math.max(.5, P * .02);
-        if (esatto && r.diff >= 0) { pt += 2; esatti.set(r.p.id, (esatti.get(r.p.id) || 0) + 1); }
+        if (esatto) { pt += 2; esatti.set(r.p.id, (esatti.get(r.p.id) || 0) + 1); }
         ctx.addPoints(r.p.id, pt);
         const rr = ctx.stage.querySelectorAll('.pr-r')[righe.indexOf(r)];
         if (rr) { rr.classList.add('premio'); rr.querySelector('.pt').textContent = `+${pt}`; }
       });
-      for (const r of righe) ctx.phoneWait(r.p.id, { title: euro(P), text: r.diff < 0 ? 'Hai sforato! 💥' : r.diff === 0 ? 'Prezzo ESATTO! 🎯' : `Mancavano ${euro(r.diff)}`, emoji: '💸', mood: ok.slice(0, 1).includes(r) ? 'felice' : undefined });
+      for (const r of righe) ctx.phoneWait(r.p.id, { title: euro(P), text: r.diff === 0 ? 'Prezzo ESATTO! 🎯' : r.diff < 0 ? `Troppo alto di ${euro(-r.diff)}` : `Troppo basso di ${euro(r.diff)}`, emoji: '💸', mood: ok.slice(0, 1).includes(r) ? 'felice' : undefined });
       ctx.setControls([{ id: 'next', label: round >= nRound ? 'Fine' : 'Prossimo prodotto', icon: '▶️', style: 'giallo' }]);
       await attendi(1200);
       await ctx.waitNext();

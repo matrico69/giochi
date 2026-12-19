@@ -1,41 +1,575 @@
 {
-  "nota": "Prezzi indicativi (online, fine 2026): servono per giocare, non per comprare!",
-  "prodotti": [
-    { "emoji": "🥿", "nome": "Pantofole scaldapiedi USB", "desc": "Si collegano al computer e scaldano i piedi in ufficio", "prezzo": 21.99 },
-    { "emoji": "🍌", "nome": "Porta-banana di plastica", "desc": "Custodia rigida a forma di banana, perché la banana non si ammacchi", "prezzo": 7.49 },
-    { "emoji": "🐔", "nome": "Gallina di gomma che strilla", "desc": "La stringi e urla. Tutto qui.", "prezzo": 8.99 },
-    { "emoji": "🧻", "nome": "Carta igienica con sudoku", "desc": "Un rotolo con giochi stampati su ogni strappo", "prezzo": 9.90 },
-    { "emoji": "🦖", "nome": "Costume gonfiabile da T-Rex", "desc": "Per adulti, con ventolina a batterie", "prezzo": 44.99 },
-    { "emoji": "🍕", "nome": "Coperta a forma di pizza", "desc": "Rotonda, 150 cm, ti arrotoli come un calzone", "prezzo": 24.90 },
-    { "emoji": "🐱", "nome": "Zampa di gatto sputa-schiuma per il latte", "desc": "Montalatte a pila col manico a zampetta", "prezzo": 12.99 },
-    { "emoji": "🎤", "nome": "Microfono karaoke Bluetooth con luci", "desc": "Cassa integrata, effetti voce e lucine disco", "prezzo": 29.99 },
-    { "emoji": "🧲", "nome": "Sabbia magnetica antistress", "desc": "250 g di sabbia nera che si attacca a una calamita", "prezzo": 14.50 },
-    { "emoji": "🥚", "nome": "Separatore di tuorli a faccina", "desc": "Il tuorlo esce dal naso della faccina. Davvero.", "prezzo": 6.99 },
-    { "emoji": "🦆", "nome": "Paperella di gomma gigante", "desc": "Alta 40 cm, per vasche molto grandi o persone molto sole", "prezzo": 27.00 },
-    { "emoji": "🧦", "nome": "Calzini con la tua faccia stampata", "desc": "Mandi una foto e te li spediscono", "prezzo": 19.90 },
-    { "emoji": "🎧", "nome": "Fascia per dormire con cuffie", "desc": "Benda morbida con altoparlanti piatti dentro", "prezzo": 17.99 },
-    { "emoji": "🚽", "nome": "Luce notturna per il water", "desc": "Si accende quando entri in bagno, 8 colori", "prezzo": 9.99 },
-    { "emoji": "🥤", "nome": "Borraccia con promemoria orari", "desc": "Scritte sul lato: 'bevi entro le 11!'", "prezzo": 15.99 },
-    { "emoji": "🍳", "nome": "Padella per pancake a faccine", "desc": "7 stampini: sorrisi, occhiolini e lingue", "prezzo": 22.90 },
-    { "emoji": "🕺", "nome": "Palla stroboscopica da discoteca", "desc": "Con telecomando e 12 programmi di luci", "prezzo": 18.99 },
-    { "emoji": "🐶", "nome": "Impermeabile per cane con cappuccio", "desc": "Taglia M, giallo, con tasche (per cosa?)", "prezzo": 16.49 },
-    { "emoji": "🧀", "nome": "Grattugia elettrica a batteria", "desc": "Premi il tasto e grattugia da sola", "prezzo": 26.90 },
-    { "emoji": "🪴", "nome": "Vaso che parla quando ha sete", "desc": "Sensore di umidità e frasi registrate", "prezzo": 39.99 },
-    { "emoji": "🎲", "nome": "Dado gigante gonfiabile", "desc": "Lato 50 cm, per giochi da giardino", "prezzo": 11.99 },
-    { "emoji": "🍿", "nome": "Macchina per popcorn da tavolo", "desc": "Ad aria calda, 3 minuti, stile cinema anni '50", "prezzo": 34.99 },
-    { "emoji": "🧊", "nome": "Stampo per ghiaccio a forma di teschio", "desc": "Fa 4 teschi giganti per i drink", "prezzo": 8.49 },
-    { "emoji": "🦄", "nome": "Corno da unicorno per gatti", "desc": "Cappellino con corno e orecchie di feltro", "prezzo": 6.90 },
-    { "emoji": "🛁", "nome": "Vassoio da vasca in bambù", "desc": "Con leggio per tablet e porta-calice", "prezzo": 32.99 },
-    { "emoji": "⏰", "nome": "Sveglia che scappa", "desc": "Ha le ruote e fugge per la stanza quando suona", "prezzo": 36.90 },
-    { "emoji": "🥓", "nome": "Cerotti a forma di bacon", "desc": "Scatola da 15, profumo non incluso", "prezzo": 5.99 },
-    { "emoji": "🎅", "nome": "Babbo Natale che balla e canta", "desc": "Alto 30 cm, ripete 'Jingle Bells' all'infinito", "prezzo": 19.99 },
-    { "emoji": "🌮", "nome": "Supporto per tacos a dinosauro", "desc": "Il taco sta in piedi sulla schiena del dino", "prezzo": 13.49 },
-    { "emoji": "🧠", "nome": "Puzzle 3D del cervello umano", "desc": "46 pezzi, scala 1:1, con libretto", "prezzo": 23.90 },
-    { "emoji": "🐟", "nome": "Pesce cantante da parete", "desc": "Muove la testa e la coda e canta", "prezzo": 29.90 },
-    { "emoji": "📸", "nome": "Fotocamera istantanea da bambino", "desc": "Stampa su carta termica, con 3 rotoli", "prezzo": 42.99 },
-    { "emoji": "🪒", "nome": "Rasoio per palline dei maglioni", "desc": "Toglie i pallini di lana, ricaricabile", "prezzo": 14.99 },
-    { "emoji": "🧸", "nome": "Peluche capibara gigante", "desc": "90 cm di capibara morbidissimo", "prezzo": 38.00 },
-    { "emoji": "🍷", "nome": "Bicchiere da vino che contiene una bottiglia intera", "desc": "750 ml in un solo calice", "prezzo": 16.90 },
-    { "emoji": "🚗", "nome": "Macchinina telecomandata che si arrampica sui muri", "desc": "Aspirazione a ventola, va anche sul soffitto", "prezzo": 31.99 }
-  ]
+ "nota": "Prezzi indicativi (online, fine 2026): servono per giocare, non per comprare!",
+ "prodotti": [
+  {
+   "emoji": "🥿",
+   "nome": "Pantofole scaldapiedi USB",
+   "desc": "Si collegano al computer e scaldano i piedi in ufficio",
+   "prezzo": 21.99
+  },
+  {
+   "emoji": "🍌",
+   "nome": "Porta-banana di plastica",
+   "desc": "Custodia rigida a forma di banana, perché la banana non si ammacchi",
+   "prezzo": 7.49
+  },
+  {
+   "emoji": "🐔",
+   "nome": "Gallina di gomma che strilla",
+   "desc": "La stringi e urla. Tutto qui.",
+   "prezzo": 8.99
+  },
+  {
+   "emoji": "🧻",
+   "nome": "Carta igienica con sudoku",
+   "desc": "Un rotolo con giochi stampati su ogni strappo",
+   "prezzo": 9.9
+  },
+  {
+   "emoji": "🦖",
+   "nome": "Costume gonfiabile da T-Rex",
+   "desc": "Per adulti, con ventolina a batterie",
+   "prezzo": 44.99
+  },
+  {
+   "emoji": "🍕",
+   "nome": "Coperta a forma di pizza",
+   "desc": "Rotonda, 150 cm, ti arrotoli come un calzone",
+   "prezzo": 24.9
+  },
+  {
+   "emoji": "🐱",
+   "nome": "Zampa di gatto sputa-schiuma per il latte",
+   "desc": "Montalatte a pila col manico a zampetta",
+   "prezzo": 12.99
+  },
+  {
+   "emoji": "🎤",
+   "nome": "Microfono karaoke Bluetooth con luci",
+   "desc": "Cassa integrata, effetti voce e lucine disco",
+   "prezzo": 29.99
+  },
+  {
+   "emoji": "🧲",
+   "nome": "Sabbia magnetica antistress",
+   "desc": "250 g di sabbia nera che si attacca a una calamita",
+   "prezzo": 14.5
+  },
+  {
+   "emoji": "🥚",
+   "nome": "Separatore di tuorli a faccina",
+   "desc": "Il tuorlo esce dal naso della faccina. Davvero.",
+   "prezzo": 6.99
+  },
+  {
+   "emoji": "🦆",
+   "nome": "Paperella di gomma gigante",
+   "desc": "Alta 40 cm, per vasche molto grandi o persone molto sole",
+   "prezzo": 27.0
+  },
+  {
+   "emoji": "🧦",
+   "nome": "Calzini con la tua faccia stampata",
+   "desc": "Mandi una foto e te li spediscono",
+   "prezzo": 19.9
+  },
+  {
+   "emoji": "🎧",
+   "nome": "Fascia per dormire con cuffie",
+   "desc": "Benda morbida con altoparlanti piatti dentro",
+   "prezzo": 17.99
+  },
+  {
+   "emoji": "🚽",
+   "nome": "Luce notturna per il water",
+   "desc": "Si accende quando entri in bagno, 8 colori",
+   "prezzo": 9.99
+  },
+  {
+   "emoji": "🥤",
+   "nome": "Borraccia con promemoria orari",
+   "desc": "Scritte sul lato: 'bevi entro le 11!'",
+   "prezzo": 15.99
+  },
+  {
+   "emoji": "🍳",
+   "nome": "Padella per pancake a faccine",
+   "desc": "7 stampini: sorrisi, occhiolini e lingue",
+   "prezzo": 22.9
+  },
+  {
+   "emoji": "🕺",
+   "nome": "Palla stroboscopica da discoteca",
+   "desc": "Con telecomando e 12 programmi di luci",
+   "prezzo": 18.99
+  },
+  {
+   "emoji": "🐶",
+   "nome": "Impermeabile per cane con cappuccio",
+   "desc": "Taglia M, giallo, con tasche (per cosa?)",
+   "prezzo": 16.49
+  },
+  {
+   "emoji": "🧀",
+   "nome": "Grattugia elettrica a batteria",
+   "desc": "Premi il tasto e grattugia da sola",
+   "prezzo": 26.9
+  },
+  {
+   "emoji": "🪴",
+   "nome": "Vaso che parla quando ha sete",
+   "desc": "Sensore di umidità e frasi registrate",
+   "prezzo": 39.99
+  },
+  {
+   "emoji": "🎲",
+   "nome": "Dado gigante gonfiabile",
+   "desc": "Lato 50 cm, per giochi da giardino",
+   "prezzo": 11.99
+  },
+  {
+   "emoji": "🍿",
+   "nome": "Macchina per popcorn da tavolo",
+   "desc": "Ad aria calda, 3 minuti, stile cinema anni '50",
+   "prezzo": 34.99
+  },
+  {
+   "emoji": "🧊",
+   "nome": "Stampo per ghiaccio a forma di teschio",
+   "desc": "Fa 4 teschi giganti per i drink",
+   "prezzo": 8.49
+  },
+  {
+   "emoji": "🦄",
+   "nome": "Corno da unicorno per gatti",
+   "desc": "Cappellino con corno e orecchie di feltro",
+   "prezzo": 6.9
+  },
+  {
+   "emoji": "🛁",
+   "nome": "Vassoio da vasca in bambù",
+   "desc": "Con leggio per tablet e porta-calice",
+   "prezzo": 32.99
+  },
+  {
+   "emoji": "⏰",
+   "nome": "Sveglia che scappa",
+   "desc": "Ha le ruote e fugge per la stanza quando suona",
+   "prezzo": 36.9
+  },
+  {
+   "emoji": "🥓",
+   "nome": "Cerotti a forma di bacon",
+   "desc": "Scatola da 15, profumo non incluso",
+   "prezzo": 5.99
+  },
+  {
+   "emoji": "🎅",
+   "nome": "Babbo Natale che balla e canta",
+   "desc": "Alto 30 cm, ripete 'Jingle Bells' all'infinito",
+   "prezzo": 19.99
+  },
+  {
+   "emoji": "🌮",
+   "nome": "Supporto per tacos a dinosauro",
+   "desc": "Il taco sta in piedi sulla schiena del dino",
+   "prezzo": 13.49
+  },
+  {
+   "emoji": "🧠",
+   "nome": "Puzzle 3D del cervello umano",
+   "desc": "46 pezzi, scala 1:1, con libretto",
+   "prezzo": 23.9
+  },
+  {
+   "emoji": "🐟",
+   "nome": "Pesce cantante da parete",
+   "desc": "Muove la testa e la coda e canta",
+   "prezzo": 29.9
+  },
+  {
+   "emoji": "📸",
+   "nome": "Fotocamera istantanea da bambino",
+   "desc": "Stampa su carta termica, con 3 rotoli",
+   "prezzo": 42.99
+  },
+  {
+   "emoji": "🪒",
+   "nome": "Rasoio per palline dei maglioni",
+   "desc": "Toglie i pallini di lana, ricaricabile",
+   "prezzo": 14.99
+  },
+  {
+   "emoji": "🧸",
+   "nome": "Peluche capibara gigante",
+   "desc": "90 cm di capibara morbidissimo",
+   "prezzo": 38.0
+  },
+  {
+   "emoji": "🍷",
+   "nome": "Bicchiere da vino che contiene una bottiglia intera",
+   "desc": "750 ml in un solo calice",
+   "prezzo": 16.9
+  },
+  {
+   "emoji": "🚗",
+   "nome": "Macchinina telecomandata che si arrampica sui muri",
+   "desc": "Aspirazione a ventola, va anche sul soffitto",
+   "prezzo": 31.99
+  },
+  {
+   "emoji": "🦆",
+   "nome": "Paperella di gomma gigante gonfiabile",
+   "desc": "Alta 2 metri, per il giardino o la piscina",
+   "prezzo": 59.99
+  },
+  {
+   "emoji": "🍞",
+   "nome": "Tostapane che stampa la tua faccia sul pane",
+   "desc": "Con 1 stampo a forma di emoji",
+   "prezzo": 34.9
+  },
+  {
+   "emoji": "🐐",
+   "nome": "Capra in affitto per un giorno",
+   "desc": "Tosa il prato da sola, consegna inclusa (Emilia)",
+   "prezzo": 120.0
+  },
+  {
+   "emoji": "🪑",
+   "nome": "Sedia a forma di mano gigante",
+   "desc": "In vetroresina dorata, da salotto kitsch",
+   "prezzo": 389.0
+  },
+  {
+   "emoji": "🛁",
+   "nome": "Bagnoschiuma al gusto pizza",
+   "desc": "Profumo di pomodoro e origano, 500 ml",
+   "prezzo": 6.99
+  },
+  {
+   "emoji": "🦷",
+   "nome": "Spazzolino che suona canzoni",
+   "desc": "2 minuti di musica mentre ti lavi i denti",
+   "prezzo": 14.99
+  },
+  {
+   "emoji": "🐟",
+   "nome": "Pesce che canta da parete",
+   "desc": "Si gira verso di te e canta, a pile",
+   "prezzo": 24.99
+  },
+  {
+   "emoji": "🌵",
+   "nome": "Cactus che balla e ripete quello che dici",
+   "desc": "Peluche a pile, ha anche le luci",
+   "prezzo": 17.9
+  },
+  {
+   "emoji": "🦢",
+   "nome": "Lampada a forma di oca",
+   "desc": "Luce LED, l'oca è lunga 50 cm",
+   "prezzo": 39.9
+  },
+  {
+   "emoji": "🧠",
+   "nome": "Cuscino a forma di cervello",
+   "desc": "Peluche anatomico, 40 cm",
+   "prezzo": 22.5
+  },
+  {
+   "emoji": "🦶",
+   "nome": "Ciabatte a forma di piedi pelosi",
+   "desc": "Sembri un hobbit, taglia unica",
+   "prezzo": 19.99
+  },
+  {
+   "emoji": "🍳",
+   "nome": "Padella che dice 'buongiorno'",
+   "desc": "Fa le uova a forma di faccina sorridente",
+   "prezzo": 18.5
+  },
+  {
+   "emoji": "🐶",
+   "nome": "Occhiali da sole per cani",
+   "desc": "Con protezione UV e cinturino regolabile",
+   "prezzo": 21.0
+  },
+  {
+   "emoji": "🎂",
+   "nome": "Torta finta di gommapiuma per scherzi",
+   "desc": "Sembra vera, la tagli e fa 'squeeeak'",
+   "prezzo": 26.0
+  },
+  {
+   "emoji": "🚽",
+   "nome": "Tazza da caffè a forma di water",
+   "desc": "Ceramica, 350 ml, schifosa ma vera",
+   "prezzo": 12.9
+  },
+  {
+   "emoji": "🧀",
+   "nome": "Profumo all'odore di formaggio",
+   "desc": "Edizione limitata per collezionisti, 30 ml",
+   "prezzo": 45.0
+  },
+  {
+   "emoji": "🥒",
+   "nome": "Spray al cetriolino sottaceto",
+   "desc": "Per spruzzare 'aroma pickle' sui panini",
+   "prezzo": 8.9
+  },
+  {
+   "emoji": "🎅",
+   "nome": "Babbo Natale che si arrampica sulla finestra",
+   "desc": "Pupazzo con ventose, 90 cm",
+   "prezzo": 29.9
+  },
+  {
+   "emoji": "🦄",
+   "nome": "Unicorno gonfiabile da cavalcare in piscina",
+   "desc": "2,5 metri, regge 2 persone",
+   "prezzo": 49.9
+  },
+  {
+   "emoji": "🪳",
+   "nome": "Scarafaggio telecomandato",
+   "desc": "Per spaventare i coinquilini, con ricarica USB",
+   "prezzo": 15.99
+  },
+  {
+   "emoji": "🧻",
+   "nome": "Rotolo di carta igienica d'oro 24 carati",
+   "desc": "Australiano, esiste davvero (1 rotolo)",
+   "prezzo": 1300000.0
+  },
+  {
+   "emoji": "🍝",
+   "nome": "Forchetta che arrotola gli spaghetti da sola",
+   "desc": "A pile, gira da sola",
+   "prezzo": 13.9
+  },
+  {
+   "emoji": "🐌",
+   "nome": "Crema per il viso con bava di lumaca",
+   "desc": "50 ml, coreana",
+   "prezzo": 19.9
+  },
+  {
+   "emoji": "🥤",
+   "nome": "Cappello porta-lattine con cannucce",
+   "desc": "Due birre ai lati, bevi senza mani",
+   "prezzo": 11.9
+  },
+  {
+   "emoji": "🦴",
+   "nome": "Osso di dinosauro vero (frammento)",
+   "desc": "Pezzetto di vertebra, 3 cm, con certificato",
+   "prezzo": 89.0
+  },
+  {
+   "emoji": "🧸",
+   "nome": "Orsetto che registra la tua voce",
+   "desc": "Premi la pancia e ripete il messaggio",
+   "prezzo": 24.9
+  },
+  {
+   "emoji": "🎈",
+   "nome": "Palloncino a forma di cacca sorridente",
+   "desc": "Gigante, 90 cm, gonfiabile ad elio",
+   "prezzo": 9.9
+  },
+  {
+   "emoji": "🛏️",
+   "nome": "Letto a forma di macchina da corsa",
+   "desc": "Per bambini, rosso, con le ruote finte",
+   "prezzo": 349.0
+  },
+  {
+   "emoji": "🐹",
+   "nome": "Ruota per criceti per esseri umani",
+   "desc": "Ruota da corsa gigante per adulti, legno",
+   "prezzo": 1899.0
+  },
+  {
+   "emoji": "🪤",
+   "nome": "Trappola per topi a forma di Lego",
+   "desc": "Funziona, ma ti fa anche paura",
+   "prezzo": 14.5
+  },
+  {
+   "emoji": "🎧",
+   "nome": "Cuffie con orecchie da gatto luminose",
+   "desc": "LED che cambiano colore, Bluetooth",
+   "prezzo": 34.99
+  },
+  {
+   "emoji": "🍷",
+   "nome": "Bicchiere da vino da 1 bottiglia intera",
+   "desc": "Ci entra tutta la bottiglia, 750 ml",
+   "prezzo": 17.9
+  },
+  {
+   "emoji": "🌭",
+   "nome": "Hot dog di peluche per cani",
+   "desc": "Gioco che squittisce, 30 cm",
+   "prezzo": 8.99
+  },
+  {
+   "emoji": "📦",
+   "nome": "Scatola di niente",
+   "desc": "Venduta davvero online: dentro non c'è nulla",
+   "prezzo": 5.0
+  },
+  {
+   "emoji": "🪨",
+   "nome": "Sasso domestico (Pet Rock)",
+   "desc": "Con scatola, paglia e manuale di istruzioni",
+   "prezzo": 19.95
+  },
+  {
+   "emoji": "🥔",
+   "nome": "Patata con un messaggio scritto sopra",
+   "desc": "Te la spediscono per posta a chi vuoi",
+   "prezzo": 12.0
+  },
+  {
+   "emoji": "💩",
+   "nome": "Cacca di renna confezionata",
+   "desc": "Cioccolatini in barattolo da souvenir di Lapponia",
+   "prezzo": 7.5
+  },
+  {
+   "emoji": "🧲",
+   "nome": "Calamita da frigo a forma di fetta di salame",
+   "desc": "Realistica, 8 cm",
+   "prezzo": 4.9
+  },
+  {
+   "emoji": "🔦",
+   "nome": "Torcia a forma di pollo di gomma",
+   "desc": "Premi e il pollo fa luce dal becco",
+   "prezzo": 9.9
+  },
+  {
+   "emoji": "🦩",
+   "nome": "Fenicottero di plastica da giardino (coppia)",
+   "desc": "Rosa, 80 cm, americano originale",
+   "prezzo": 29.9
+  },
+  {
+   "emoji": "🎻",
+   "nome": "Violino Stradivari (all'asta)",
+   "desc": "Il 'Messiah', se mai lo vendessero: stima",
+   "prezzo": 20000000.0
+  },
+  {
+   "emoji": "🥇",
+   "nome": "Medaglia d'oro olimpica di Parigi 2024",
+   "desc": "Valore del metallo (soprattutto argento!)",
+   "prezzo": 950.0
+  },
+  {
+   "emoji": "🍉",
+   "nome": "Anguria quadrata giapponese",
+   "desc": "Cresciuta in uno stampo, 1 frutto",
+   "prezzo": 200.0
+  },
+  {
+   "emoji": "🍓",
+   "nome": "Fragola bianca giapponese (1 frutto)",
+   "desc": "Varietà 'White Jewel'",
+   "prezzo": 10.0
+  },
+  {
+   "emoji": "🐄",
+   "nome": "Mucca da latte frisona adulta",
+   "desc": "Prezzo medio in Italia, al mercato",
+   "prezzo": 1800.0
+  },
+  {
+   "emoji": "🛸",
+   "nome": "Biglietto per lo spazio con Virgin Galactic",
+   "desc": "Volo suborbitale di pochi minuti",
+   "prezzo": 600000.0
+  },
+  {
+   "emoji": "🌙",
+   "nome": "Un acro di terreno sulla Luna",
+   "desc": "Certificato 'ufficiale' (non vale niente)",
+   "prezzo": 29.99
+  },
+  {
+   "emoji": "⭐",
+   "nome": "Dare il nome a una stella",
+   "desc": "Certificato non riconosciuto dagli astronomi",
+   "prezzo": 39.0
+  },
+  {
+   "emoji": "🎫",
+   "nome": "Biglietto della finale di Champions (rivendita)",
+   "desc": "Prezzo medio sui siti di rivendita",
+   "prezzo": 1800.0
+  },
+  {
+   "emoji": "🍔",
+   "nome": "Panino più caro del mondo",
+   "desc": "Con tartufo, foie gras e oro, Olanda",
+   "prezzo": 5000.0
+  },
+  {
+   "emoji": "🍕",
+   "nome": "Pizza margherita a Napoli da Michele",
+   "desc": "Prezzo nel locale storico",
+   "prezzo": 6.0
+  },
+  {
+   "emoji": "☕",
+   "nome": "Caffè al bar a Milano",
+   "desc": "Prezzo medio al banco",
+   "prezzo": 1.3
+  },
+  {
+   "emoji": "🚌",
+   "nome": "Biglietto ATM Milano (singolo)",
+   "desc": "Metro e bus, 90 minuti",
+   "prezzo": 2.2
+  },
+  {
+   "emoji": "🥐",
+   "nome": "Brioche al bar con cappuccino a Roma",
+   "desc": "Colazione media",
+   "prezzo": 2.8
+  },
+  {
+   "emoji": "🍺",
+   "nome": "Birra media allo stadio di San Siro",
+   "desc": "Prezzo medio in partita",
+   "prezzo": 7.0
+  },
+  {
+   "emoji": "🚿",
+   "nome": "Doccia a gettoni in spiaggia",
+   "desc": "5 minuti in un lido della Romagna",
+   "prezzo": 1.0
+  },
+  {
+   "emoji": "⛱️",
+   "nome": "Ombrellone e 2 lettini al Twiga",
+   "desc": "Prima fila, una giornata d'agosto",
+   "prezzo": 1500.0
+  },
+  {
+   "emoji": "🎟️",
+   "nome": "Biglietto per Gardaland",
+   "desc": "Ingresso intero in cassa",
+   "prezzo": 59.0
+  },
+  {
+   "emoji": "🥤",
+   "nome": "Coca-Cola in autogrill",
+   "desc": "Bottiglietta da 50 cl",
+   "prezzo": 2.9
+  }
+ ]
 }

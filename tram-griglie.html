@@ -76,7 +76,7 @@
 <script type="module">
 import * as GH from './js/github.js';
 import { PG, renderAvatar } from './js/avatar.js';
-import { stringiNome } from './giochi/tram/game.js';
+import { stringiNome, pgVis } from './giochi/tram/game.js';
 
 const DIR = 'giochi/tram/originali2';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -243,7 +243,7 @@ const MOD_PROVA = () => CARTE.modificatori.slice(0, 2);
 function cartaMock(c) {
   const sf = sfondoDi(c.id);
   const im = c.id && EL?.carte?.[c.id] ? { url: `giochi/tram/img2/${c.id}.webp?v=${impronta(c.id)}`, h: EL.carte[c.id].h / 300 } : null;
-  const vis = c.pg ? `<div class="tm-pg">${renderAvatar(c.pg, { size: 130 })}</div>`
+  const vis = c.pg ? (pgVis(c.pg) || `<div class="tm-pg">${renderAvatar(c.pg, { size: 130 })}</div>`)
     : im ? `<img class="tm-img scala" src="${im.url}" alt="" style="height:${(im.h * 100).toFixed(1)}%">` : `<span class="tm-e">${c.e}</span>`;
   const mods = conMod ? MOD_PROVA() : [];
   const tipo = c.tipo === 'cat' ? 'cat' : 'inn';

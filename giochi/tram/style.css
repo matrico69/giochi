@@ -205,3 +205,16 @@ body.tm-on #timer { display: none !important; }
 .tmp-q.sf2 { position: relative; height: auto; aspect-ratio: 2.75; padding: 0; background-position: center; }
 .tmp-q.sf2 img { position: absolute; left: 50%; translate: -50% 0; bottom: calc((1 - var(--rot) - var(--giu)) * 100% - 3px); max-width: 80%; max-height: none; object-fit: contain; object-position: bottom; }
 .tmp-q.sf2 span { position: absolute; left: 50%; translate: -50% 0; bottom: calc((1 - var(--rot) - var(--giu)) * 100% - 6px); font-size: 52px; }
+
+/* 🙋 i nostri personaggi ritagliati (pgVis): alti come un adulto, piedi sul binario */
+.tm-pgc { position: relative; display: block; height: 100%; overflow: hidden; flex: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.tm-pgc img { position: absolute; max-width: none; height: auto; }
+.tm-foto .tm-pgc { height: 120px; margin: 0 auto; }
+.tmp-q .tm-pgc { height: 92%; }
+.tmp-q.sf2 .tm-pgc { position: absolute; left: 50%; translate: -50% 0; bottom: calc((1 - var(--rot) - var(--giu)) * 100% - 3px); height: 78%; }
+.tmp-q .tm-pgc img, .tmp-q.sf2 .tm-pgc img { position: absolute; bottom: auto; translate: none; max-width: none; max-height: none; height: auto; }
+/* giornale (collaudo 19/12): un po' d'aria tra le righe (la pagina è ruotata: i riquadri si toccavano) */
+.tm-testata small { display: block; margin-bottom: 8px; }
+.tm-cit { line-height: 1.35; margin-bottom: 10px; }
+.tm-salvi { line-height: 1.35; }
+.tm-foto figure { overflow: hidden; }

@@ -61,3 +61,13 @@
 .pr-vetrina.piccola .pr-dove { margin: 0; font-size: 15px; }
 .prp-prod img { width: 84px; height: 84px; object-fit: contain; border-radius: 14px; background: #fff; flex: none; }
 .pr-seg button:disabled { opacity: .4; }
+
+/* 19/12 (segnalazione: la vetrina finiva sopra le facce e il tempo): la vetrina si stringe, la foto si adatta */
+#stage > .pr:not(.pr-svela) { padding-bottom: 150px; }
+.pr-vetrina { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; margin-top: 22px; }
+.pr-vetrina.con-foto .pr-foto { height: auto; flex: 0 1 300px; min-height: 120px; max-height: 300px; }
+.pr-vetrina h2 { max-width: 100%; }
+.pr-sotto { flex: none; margin-top: auto; padding-top: 22px; }
+.pr-vetrina.piccola { flex-direction: row; }
+.pr-vetrina.piccola.con-foto .pr-foto { flex: none; height: 90px; min-height: 0; }
+.pr-nessuno { text-align: center; }

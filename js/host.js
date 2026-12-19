@@ -1009,12 +1009,14 @@ function openOverlay(kind, html) {
   const o = $('#overlay');
   o.innerHTML = html; o.classList.remove('hidden');
   S.overlay = kind;
+  gmSync();   // iPad e capo sanno subito che c'è un overlay
   return o;
 }
 function closeOverlay() {
   const o = $('#overlay');
   o.classList.add('hidden'); o.innerHTML = '';
   S.overlay = null;
+  gmSync();   // (segnalazione 19/12: chiuso il voto del capo, i suoi bottoni restavano spenti)
 }
 
 // ------------------------------------------------------------

@@ -13,6 +13,7 @@
 //  sopra img/sfondo-<n>.webp (fatte con Gemini, tagliate dal robot); se no emoji.
 // ============================================================
 import { mescolaNuovi, visto } from '../../js/mazzo.js';
+import { pgSkin, normalizzaAvatar } from '../../js/avatar.js';
 import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '../../js/squadre.js';
 
 function css() {
@@ -27,12 +28,21 @@ const STOP = Symbol('stop');
 const IMG = new URL('img/', import.meta.url).href;
 const IMG2 = new URL('img2/', import.meta.url).href;
 // 💀 i gettoni dei morti si chiamano 'monete morte' (Marco, 19/12)
+// 🙋 i NOSTRI personaggi nelle carte (segnalazione 19/12: 'storti o buggati'): ritagliati sul loro rettangolo
+// (`box` in personaggi.json) e alti come un adulto di Gemini, coi piedi sul binario; usata anche da tram-griglie.html
+export function pgVis(av) {
+  const s = av && pgSkin(normalizzaAvatar(av));
+  if (!s?.box) return null;
+  const [x0, y0, x1, y1] = s.box, w = x1 - x0, h = y1 - y0;
+  const url = new URL('../../' + s.img + (s.v ? '?v=' + s.v : ''), import.meta.url).href;
+  return `<span class="tm-pgc" style="aspect-ratio:${w}/${h}"><img src="${url}" alt="" style="width:${(1024 / w * 100).toFixed(2)}%;left:${(-x0 / w * 100).toFixed(2)}%;top:${(-y0 / h * 100).toFixed(2)}%"></span>`;
+}
 const mm = n => n === 1 ? '1 moneta morta' : `${n} monete morte`;
 // rimpicciolisce la scritta di una carta finché ci sta (min 10 px); usata anche da tram-griglie.html
-export function stringiNome(n) {
+export function stringiNome(n, min = 10) {
   if (!n.isConnected || !n.clientHeight) return;
   let fs = parseFloat(getComputedStyle(n).fontSize);
-  while ((n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1) && fs > 10) { fs -= .5; n.style.fontSize = fs + 'px'; }
+  while ((n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1) && fs > min) { fs -= .5; n.style.fontSize = fs + 'px'; }
   n.classList.add('stretto');
 }   // carte nuove (robot prepara_tram2.py)
 
@@ -531,13 +541,14 @@ export default {
     //  DISEGNO TV
     // ======================================================
     function visuale(c, size = 150) {
-      if (c.pg) return `<div class="tm-pg">${renderAvatar(c.pg, { size })}</div>`;
+      if (c.pg) return pgVis(c.pg) || `<div class="tm-pg">${renderAvatar(c.pg, { size })}</div>`;
       const im = imgDi(c);
       if (im) return `<img class="tm-img${im.h ? ' scala' : ''}" src="${im.url}" alt=""${im.h ? ` style="height:${(im.h * 100).toFixed(1)}%"` : ''}>`;
       return `<span class="tm-e">${c.e}</span>`;
     }
     // 🔤 scritte delle carte (19/12, scelta C2 di Marco): partono grandi e si rimpiccioliscono finché ci stanno tutte
-    const stringi = () => { for (const n of ctx.stage.querySelectorAll('.tm-nome:not(.stretto)')) stringiNome(n); };
+    // anche gli adesivi dei modificatori (collaudo 19/12: '…con l'ananas insieme' tagliato)
+    const stringi = () => { for (const n of ctx.stage.querySelectorAll('.tm-nome:not(.stretto)')) stringiNome(n); for (const n of ctx.stage.querySelectorAll('.tm-mod:not(.stretto)')) stringiNome(n, 9); };
     const osserva = new MutationObserver(() => requestAnimationFrame(stringi));
     osserva.observe(ctx.stage, { childList: true, subtree: true });
     function carta(c, i) {
@@ -658,7 +669,7 @@ export default {
     css();
     const root = api.root, esc = api.esc;
     const MA = s => String(s || '').toLocaleUpperCase('it-IT');
-    const vis = c => `<div class="tmp-q${c.rot ? ' sf2' : ''}"${c.sf ? ` style="background-image:url('${c.sf}')${c.rot ? `;--rot:${c.rot}` : ''}"` : ''}>${c.pg ? api.renderAvatar(c.pg, { size: 130 }) : c.img ? `<img src="${c.img}" alt=""${c.hh ? ` style="height:${(c.hh * 78).toFixed(1)}%"` : ''}>` : `<span>${c.e}</span>`}</div>`;
+    const vis = c => `<div class="tmp-q${c.rot ? ' sf2' : ''}"${c.sf ? ` style="background-image:url('${c.sf}')${c.rot ? `;--rot:${c.rot}` : ''}"` : ''}>${c.pg ? (pgVis(c.pg) || api.renderAvatar(c.pg, { size: 130 })) : c.img ? `<img src="${c.img}" alt=""${c.hh ? ` style="height:${(c.hh * 78).toFixed(1)}%"` : ''}>` : `<span>${c.e}</span>`}</div>`;
     const lista = (b, s, nomi) => `<div class="tmp-bin t${s}"><h4>${nomi[s].emoji} ${esc(nomi[s].nome)}</h4>${b.map(c => `<div class="tmp-riga ${c.tipo}"><b>${c.e} ${esc(MA(c.t))}</b>${c.mods.map(m => `<i>${esc(m)}</i>`).join('')}</div>`).join('')}</div>`;
 
     if (view === 'posto') {

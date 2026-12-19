@@ -146,6 +146,8 @@ def main():
         # v = impronta del file: cambia solo se cambia l'immagine → telefoni e TV la tengono in cache finché non cambia
         v = hashlib.md5(open(dest, 'rb').read()).hexdigest()[:8]
         p['skin'][skin] = {'nome': r.get('skin', skin.replace('_', ' ').title()), 'img': f'personaggi/{pg}/{skin}.webp', 'v': v}
+        # box = rettangolo del personaggio sulla tela (serve a ritagliarlo, es. nelle carte del Tram)
+        p['skin'][skin]['box'] = list(im.convert('RGBA').split()[-1].point(lambda a: 255 if a > 40 else 0).getbbox() or (0, 0, TELA, TELA))
         if r.get('faccia'):
             p['skin'][skin]['faccia'] = r['faccia']   # cerchio su misura solo se lo chiedi
         if r.get('speciale'):

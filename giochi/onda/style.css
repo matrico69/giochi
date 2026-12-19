@@ -87,3 +87,8 @@
 .odp-lati { display: flex; gap: 8px; }
 .odp-lati .btn { flex: 1; font-size: 17px; padding-left: 6px; padding-right: 6px; }
 .odp-lati .btn.on { outline: 4px solid #2E2A3A; }
+
+/* 19/12 (segnalazione: 'spaiate, asimmetriche'): le due estremità sono gemelle, stessa larghezza e altezza */
+.od-capo { width: 330px; max-width: none; height: 86px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; bottom: -96px; }
+.od-capo { overflow: hidden; }
+.od-sotto { margin-top: 114px; }
