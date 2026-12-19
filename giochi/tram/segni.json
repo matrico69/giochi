@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T14:01:54.204Z",
+ "aggiornato": "2026-12-19T14:02:02.494Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -78,6 +78,12 @@
    "nota": "non ha gambe e il pc è posato sul nulla",
    "img": "284x273",
    "quando": "2026-12-19T14:01:51.702Z"
+  },
+  "c-uno-che-si-e-mangiato-la-torta-del-com": {
+   "v": "tagliata",
+   "nota": "non ha gambe e il pc è posato sul nulla",
+   "img": "258x297",
+   "quando": "2026-12-19T14:01:59.992Z"
   }
  }
 }
