@@ -563,6 +563,22 @@
   "c-un-tombarolo-che-ruba-i-fiori-dai-cimi": {
    "w": 252,
    "h": 290
+  },
+  "c-uno-che-avvelena-i-cani-del-parco-con": {
+   "w": 220,
+   "h": 291
+  },
+  "c-un-truffatore-che-si-finge-prete-per-f": {
+   "w": 212,
+   "h": 304
+  },
+  "c-uno-che-fa-scattare-l-allarme-antincen": {
+   "w": 250,
+   "h": 296
+  },
+  "c-un-dirigente-che-ha-nascosto-che-le-su": {
+   "w": 217,
+   "h": 306
   }
  },
  "sfondi": [
@@ -875,6 +891,15 @@
     "c-uno-che-ruba-il-bastone-ai-ciechi-per",
     "c-un-primario-che-fa-saltare-la-fila-sol"
    ]
+  },
+  "griglia-13": {
+   "ok": [
+    "c-uno-che-avvelena-i-cani-del-parco-con",
+    "c-un-truffatore-che-si-finge-prete-per-f",
+    "c-uno-che-fa-scattare-l-allarme-antincen",
+    "c-un-dirigente-che-ha-nascosto-che-le-su"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -894,8 +919,9 @@
   "griglia-08.png": "4a6f9b3b102949cf37f62ff715474581",
   "griglia-09.png": "ace948e417c0d989c3e0122cd05d71a2",
   "griglia-10.png": "dd0994c928da9c0afd45ed8d4d094645",
-  "griglia-12.png": "626eb45be4f64f097af6af023b03b54d"
+  "griglia-12.png": "626eb45be4f64f097af6af023b03b54d",
+  "griglia-13.png": "cc0b3a3fd817b8dd980ebe7b91a510c2"
  },
- "aggiornato": "2026-12-19T13:29:48+00:00",
+ "aggiornato": "2026-12-19T13:30:34+00:00",
  "controllo": "controllo.webp"
 }
