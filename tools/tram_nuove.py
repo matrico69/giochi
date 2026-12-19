@@ -130,6 +130,37 @@ INN = """
 🎶|Un ragazzo giapponese che ha imparato l'italiano con le canzoni di Laura Pausini
 🧑‍🍳|Una cuoca di paese che ha battuto Cracco in una sfida di tortellini
 📸|Un fan che ha incontrato Khaby Lame e ha fatto il suo gesto, senza dire una parola
+# ⭐ STILE RIBALTONE (19/12, Marco: "ma è Hitler da piccolo", "ha appena trovato la cura per il cancro")
+🔬|Il medico che sta per trovare la cura per il cancro
+👶|Una neonata che diventerà la prima donna Papa
+👩‍🚀|L'astronauta che domani deve deviare l'asteroide
+🧒|Un bambino che salverà l'umanità, ma ancora non lo sa
+🐼|L'ultimo panda della Terra
+🙏|Una suora che ha cresciuto 300 orfani
+💰|Una vecchina che ha appena vinto 2 milioni al Gratta e Vinci
+🩺|Un chirurgo che sta andando a operare te
+🔧|L'unico idraulico che risponde il 15 agosto
+💞|La tua anima gemella (non l'avete ancora conosciuta)
+👛|Uno che ha trovato il tuo portafoglio e te lo sta riportando
+🧪|La scienziata che ha inventato la pizza che non fa ingrassare
+🐝|L'apicoltore che tiene in vita le ultime api d'Europa
+🧑‍✈️|Il pilota che ha appena fatto atterrare un aereo in avaria sul fiume
+💉|Un donatore di sangue raro, l'unico compatibile in tutta Italia
+🌍|La ragazzina che ha convinto il mondo a salvare l'Amazzonia
+🎰|L'unico che conosce i sei numeri del prossimo Superenalotto
+🛰️|L'ingegnere che tiene in orbita tutti i satelliti del GPS
+🧓|Un nonno che ha 105 anni e non ha mai preso una multa
+🐶|Un cane che ha appena trovato tre bambini sotto le macerie
+🎾|Sinner, la sera prima della finale degli Australian Open
+🎤|Geolier, il giorno del suo primo concerto a San Siro
+⚽|Lamine Yamal, il giorno della sua prima finale dei Mondiali
+🤳|Khaby Lame, mentre spiega in silenzio come si apre un barattolo
+🎶|Annalisa, a un minuto dall'esibizione di Sanremo
+🏎️|Leclerc, all'ultimo giro del Gran Premio di Monza in testa
+🎸|I Måneskin il giorno della reunion
+🦸|MrBeast, mentre regala una casa a uno sconosciuto
+🐤|Un pulcino appena nato
+⛑️|Il soccorritore che ha tirato fuori dieci persone da una valanga
 """
 
 CAT = """
@@ -245,6 +276,37 @@ CAT = """
 💬|Uno che insulta Sinner sui social perché gli ha fatto perdere la schedina
 📺|Uno che chiama la d'Urso per raccontare in diretta gli affari dei vicini
 🎫|Uno che ha comprato tutti i biglietti di Ultimo per rivenderli al triplo
+# ⭐ STILE RIBALTONE (19/12, Marco: "ma è Hitler da piccolo", "ha appena trovato la cura per il cancro")
+👶|Hitler a 8 anni
+📑|L'inventore della burocrazia italiana
+✈️|Un pilota che ha deciso di schiantarsi apposta, con 150 passeggeri a bordo
+🦠|Uno scienziato che ha creato un virus in laboratorio per noia
+🎖️|Un dittatore in pensione che si gode i soldi rubati al suo popolo
+💾|L'hacker che ha cancellato tutti i backup del mondo
+👴|Un serial killer di 92 anni, ormai in pensione
+📱|Uno che mette like alle foto della tua ex alle 4 di notte
+🎙️|Uno che manda vocali da 7 minuti
+🦷|Un dentista che non usa l'anestesia per principio
+📹|Uno che va in palestra solo per filmare le ragazze
+🚲|Uno che ti ha rubato la bici e ci passa ogni giorno sotto casa tua
+🕯️|Il capo di una setta con 40 mogli
+☢️|Uno che ha venduto i codici delle atomiche su Telegram
+🌳|Uno che ha dato fuoco a un parco nazionale per fare un video
+🧯|Uno che ha staccato gli allarmi antincendio di un ospedale per fare uno scherzo
+💊|Uno che vende farmaci falsi ai malati terminali
+🐋|Un bracconiere che ha ucciso l'ultimo rinoceronte bianco
+🎟️|Uno che si è comprato tutti i biglietti della finale di Champions per non farci andare nessuno
+💣|Un terrorista che ha appena piazzato una bomba, ma ha dimenticato dove
+🧬|Uno che clona i cani degli altri e li rivende come di razza
+🎮|Uno che ha venduto il tuo account del gioco con 3000 ore dentro
+🧾|L'evasore fiscale più grande d'Italia
+🐕|Uno che abbandona il cane in autostrada ogni estate, uno nuovo ogni anno
+🏚️|Un padrone di casa che affitta un sottoscala senza finestre a 900 euro
+🚑|Uno che chiama l'ambulanza per farsi portare al concerto
+🔥|Il piromane che ha bruciato la casa di riposo di tua nonna
+🧪|L'inventore della pizza con l'ananas
+📵|Uno che legge e non risponde da 47 giorni
+🗑️|Uno che butta la spazzatura dal finestrino in autostrada
 """
 
 MOD = """
@@ -577,6 +639,76 @@ rib|👑|…ha appena vinto il Festival di Sanremo
 con|📸|…se muore, la Ferragni fa una storia triste con lui
 leg|🦁|…ha fatto da controfigura a Zlatan
 rib|🏆|…domani gioca la finale di Champions con l'Inter
+# ⭐ STILE RIBALTONE (19/12, Marco: "ma è Hitler da piccolo", "ha appena trovato la cura per il cancro")
+rib|👶|…ma è Hitler da piccolo
+rib|🔬|…ha appena trovato la cura per il cancro
+rib|🍼|…ma è Mussolini da neonato
+rib|🧠|…ha appena trovato la cura per l'Alzheimer
+rib|💣|…è l'unico che sa disinnescare la bomba sotto lo stadio
+con|🏛️|…tra 20 anni diventerà Presidente del Consiglio
+con|⏳|…tra 20 anni inventerà la macchina del tempo
+con|🪐|…tra 20 anni scoprirà la vita su Marte
+con|💥|…tra 20 anni scatenerà la terza guerra mondiale
+con|🕊️|…è il futuro papà dell'uomo che fermerà la terza guerra mondiale
+con|🦠|…è il paziente zero di una pandemia che non è ancora iniziata
+rib|☢️|…ha in tasca i codici delle atomiche
+con|⚽|…se muore, il calcio italiano viene abolito
+con|🌐|…se muore, internet si spegne per sempre
+rib|🔥|…ha appena salvato 300 bambini da un incendio
+rib|✝️|…è la reincarnazione di Gesù
+rib|😈|…è l'anticristo, e lo sa
+rib|🎰|…ha il biglietto vincente del Superenalotto in tasca
+con|🔪|…se sopravvive, uccide un innocente a caso
+leg|📖|…ha scritto il libro che ti ha cambiato la vita
+con|🍕|…se muore, il mondo dimentica come si fa la pizza
+rib|🐶|…ma è un cane
+rib|👧|…ma ha 3 anni
+rib|🪞|…sei tu tra vent'anni
+leg|💸|…ti deve 5000 euro
+leg|📼|…ha il video, e sai benissimo quale
+rib|🚋|…e sta guidando il tram
+leg|🔍|…ha la tua cronologia di internet
+leg|⚰️|…è l'unico che sa dove hai nascosto il corpo
+con|💰|…se muore, ti arriva la sua eredità
+rib|👨‍👩‍👧|…è il papà di {G}
+rib|🧬|…è il clone di {G}
+con|🌋|…se muore, il vulcano sotto Napoli si sveglia
+con|🌡️|…se sopravvive, la temperatura della Terra scende di 2 gradi
+rib|👽|…è un alieno venuto a salvarci
+rib|🤖|…è un'intelligenza artificiale che ha preso coscienza
+con|📉|…se muore, crolla la borsa di tutto il mondo
+rib|🧓|…è l'ultimo testimone della Seconda guerra mondiale
+con|🎓|…se muore, tutti gli esami universitari d'Italia vengono annullati
+con|🎤|…se muore, Sfera Ebbasta smette di fare musica
+con|🎵|…se sopravvive, Geolier gli scrive una canzone
+con|🎾|…se muore, Sinner perde tutte le finali per sempre
+leg|📲|…ha il numero di telefono di Taylor Swift
+con|🏝️|…se sopravvive, MrBeast gli regala un'isola
+con|🔴|…se muore, il Milan vince lo scudetto per 10 anni di fila
+con|💙|…se muore, Messi torna al Barcellona
+con|📺|…se sopravvive, cancellano Sanremo per sempre
+rib|🏆|…è il prossimo vincitore di Sanremo
+con|⚽|…se muore, Lamine Yamal si ritira
+rib|💲|…tra 10 anni sarà più ricco di Elon Musk
+leg|🎮|…è l'unico che ha battuto Blur a Fortnite
+con|📸|…se muore, Khaby Lame finalmente parla
+leg|🔥|…è il ghostwriter di Tony Effe
+con|🏎️|…se muore, la Ferrari vince il mondiale
+leg|👑|…è il cugino segreto di Lazza
+rib|🎬|…è la controfigura di Zendaya
+con|🎶|…se sopravvive, Bad Bunny canta al suo matrimonio
+leg|🦈|…ha battuto Ronaldo a un rigore
+con|🐐|…se muore, Ronaldo e Messi giocano finalmente insieme
+rib|🌟|…sarà il prossimo Pallone d'Oro
+con|🥤|…se muore, chiudono tutti i McDonald's d'Italia
+con|📱|…se muore, TikTok viene chiuso per sempre
+leg|🤝|…ha presentato Fedez e la Ferragni
+con|🍷|…se sopravvive, regala a tutti voi un weekend a Ibiza
+con|🎧|…se muore, Spotify diventa a pagamento per sempre
+leg|🎥|…ha fatto la comparsa in Mare Fuori
+rib|🧢|…è Anna Pepe prima di diventare famosa
+con|💿|…se sopravvive, Olly gli dedica il prossimo album
+con|🌊|…se muore, l'Italia non vince più gli Europei
 """
 
 def slug(t, p):
@@ -585,7 +717,7 @@ def slug(t, p):
     return (p + t)[:40].strip('-')
 
 def righe(txt):
-    return [r.strip() for r in txt.strip().split('\n') if r.strip()]
+    return [r.strip() for r in txt.strip().split('\n') if r.strip() and not r.strip().startswith('#')]
 
 def carte(txt, p):
     out, ids = [], set()

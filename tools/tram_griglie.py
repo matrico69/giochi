@@ -19,6 +19,25 @@ PIEDI, TESTA = .90, .07   # linee della guida (frazione della casella)
 
 # come DISEGNARE certe carte (Gemini rifiuta armi puntate, sangue, nudo): descrizione buffa ma riconoscibile
 VISTA = {
+    # ⭐ stile ribaltone (19/12): VIP disegnati come gente qualunque, niente ritratti
+    'i-sinner-la-sera-prima-della-finale-degl': 'un giovane tennista coi capelli rossi ricci, in tuta, con la racchetta in spalla e un trofeo che sogna sopra la testa (non un ritratto di una persona vera)',
+    'i-geolier-il-giorno-del-suo-primo-concer': 'un giovane rapper con felpa larga, catenina e microfono, emozionato davanti a uno stadio (non un ritratto di una persona vera)',
+    'i-lamine-yamal-il-giorno-della-sua-prima': 'un ragazzo calciatore giovanissimo con la maglia rossa e il pallone sotto il braccio (non un ritratto di una persona vera)',
+    'i-khaby-lame-mentre-spiega-in-silenzio-c': 'un ragazzo che con le mani aperte mostra un barattolo, faccia da "è ovvio" (non un ritratto di una persona vera)',
+    'i-annalisa-a-un-minuto-dall-esibizione-d': 'una cantante con un vestito da sera luccicante e il microfono, emozionata dietro le quinte (non un ritratto di una persona vera)',
+    'i-leclerc-all-ultimo-giro-del-gran-premi': 'un pilota di Formula 1 in tuta rossa col casco sotto il braccio che festeggia (non un ritratto di una persona vera)',
+    'i-i-maneskin-il-giorno-della-reunion': 'una band rock glam di quattro ragazzi con chitarre e paillettes che si abbracciano (non ritratti di persone vere)',
+    'i-mrbeast-mentre-regala-una-casa-a-uno-s': 'uno youtuber sorridente con le chiavi di una casa in mano e una pioggia di soldi (non un ritratto di una persona vera)',
+    'c-hitler-a-8-anni': "un bambino di 8 anni dall'aria severa, riga di lato, calzoncini corti anni '20, che fa il broncio da prepotente (nessun simbolo politico, niente baffi)",
+    'c-un-pilota-che-ha-deciso-di-schiantarsi': "un pilota d'aereo con la divisa e un ghigno inquietante, con un modellino di aereo in mano",
+    'c-uno-scienziato-che-ha-creato-un-virus': 'uno scienziato pazzo col camice che sbadiglia tenendo una provetta verde fumante',
+    'c-un-dittatore-in-pensione-che-si-gode-i': 'un vecchio dittatore in divisa piena di medaglie, in infradito, con un cocktail e sacchi di soldi',
+    'c-un-serial-killer-di-92-anni-ormai-in-p': 'un vecchietto col bastone e un sorriso inquietante, con un coltello da cucina nella tasca del cardigan',
+    'c-uno-che-va-in-palestra-solo-per-filmar': 'un tipo viscido in canottiera da palestra che filma di nascosto col telefono',
+    'c-il-capo-di-una-setta-con-40-mogli': 'un santone con la tunica bianca, la barba lunga e un medaglione, braccia aperte',
+    'c-un-terrorista-che-ha-appena-piazzato-u': 'un tipo in passamontagna che si gratta la testa confuso, con un detonatore a forma di sveglia in mano',
+    'c-uno-che-ha-venduto-i-codici-delle-atom': 'un tipo losco col cappuccio che mostra una valigetta con un bottone rosso',
+    'c-il-piromane-che-ha-bruciato-la-casa-di': 'un tipo che ride con un fiammifero acceso in mano e una tanica di benzina',
     # ⭐ carte coi VIP veri (19/12): si disegna gente qualunque, MAI la faccia del VIP
     'i-una-fan-che-ha-fatto-14-ore-di-fila-pe': "una ragazza fan stanca ma felice, con un cartello 'ULTIMO TI AMO', braccialetti luminosi e un sacco a pelo sotto il braccio",
     'i-un-raccattapalle-che-ha-passato-l-asci': 'un ragazzino raccattapalle in divisa bianca da tennis, che porge un asciugamano bianco con orgoglio',
