@@ -20,6 +20,11 @@
    "n": 4,
    "file": "sfondo-4.webp",
    "rot": 0.882
+  },
+  {
+   "n": 5,
+   "file": "sfondo-5.webp",
+   "rot": 0.823
   }
  ],
  "tagliate": [],
@@ -28,7 +33,8 @@
   "sfondo-1.jpg": "582ee394c59024ce7dcdd29563b7e02f",
   "sfondo-2.jpg": "7b5b6acb8c6ea55f59d91094eee4db92",
   "sfondo-3.jpg": "b2c17213a2dd9be2ff4cd2b8d6b77e9a",
-  "sfondo-4.jpg": "a6bd4d136ae2a391a79f8ac22405e0ca"
+  "sfondo-4.jpg": "a6bd4d136ae2a391a79f8ac22405e0ca",
+  "sfondo-5.jpg": "563f18c5fd0fd6c953bbafaefa048796"
  },
- "aggiornato": "2026-12-19T13:20:54+00:00"
+ "aggiornato": "2026-12-19T13:21:35+00:00"
 }
