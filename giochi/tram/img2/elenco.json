@@ -10,13 +10,19 @@
    "n": 2,
    "file": "sfondo-2.webp",
    "rot": 0.801
+  },
+  {
+   "n": 3,
+   "file": "sfondo-3.webp",
+   "rot": 0.833
   }
  ],
  "tagliate": [],
  "griglie": {},
  "fonti": {
   "sfondo-1.jpg": "582ee394c59024ce7dcdd29563b7e02f",
-  "sfondo-2.jpg": "7b5b6acb8c6ea55f59d91094eee4db92"
+  "sfondo-2.jpg": "7b5b6acb8c6ea55f59d91094eee4db92",
+  "sfondo-3.jpg": "b2c17213a2dd9be2ff4cd2b8d6b77e9a"
  },
- "aggiornato": "2026-12-19T13:19:23+00:00"
+ "aggiornato": "2026-12-19T13:20:11+00:00"
 }
