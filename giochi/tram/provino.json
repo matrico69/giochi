@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:47.924Z",
+ "aggiornato": "2026-12-19T15:31:55.495Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -235,6 +235,11 @@
   "c-uno-che-fa-i-video-falsi-di-gerry-scot": {
    "v": "no",
    "t": "Uno che fa i video falsi di Gerry Scotti per vendere integratori",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-insulta-sinner-sui-social-perc": {
+   "v": "si",
+   "t": "Uno che insulta Sinner sui social perché gli ha fatto perdere la schedina",
    "tipo": "cattivi"
   }
  }
