@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T14:02:27.538Z",
+ "aggiornato": "2026-12-19T14:02:42.863Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -84,6 +84,12 @@
    "nota": "non ha gambe e iil tavolo non c'è",
    "img": "258x297",
    "quando": "2026-12-19T14:02:25.034Z"
+  },
+  "c-uno-che-segue-le-ambulanze-per-arrivar": {
+   "v": "nota",
+   "img": "",
+   "nota": "non c'è il disegno",
+   "quando": "2026-12-19T14:02:40.362Z"
   }
  }
 }
