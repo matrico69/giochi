@@ -1,8 +1,12 @@
 {
  "firme": [
-  "tabu|grafica|tel#: sovrapposti: li «PIATTI»  ⟷  p.tp-q «Ha detto una parola vietata?»",
-  "tabu|grafica|tel#: sovrapposti: li «RITMO»  ⟷  button#tp-si.btn.big.corallo «👎 Sì, via il punto»",
-  "tabu|grafica|tel#: sovrapposti: li «SUONARE»  ⟷  p.tp-q «Ha detto una parola vietata?»"
+  "caso-chiuso|grafica|tv: sovrapposti: small «# indizi»  ⟷  span.avatar.bust.pg",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🖥️ Open space»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «☕ Cucinetta»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🌆 Terrazzo»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «📊 Sala riunioni»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🗄️ Sala server»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🧹 Sgabuzzino»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»"
  ],
- "quando": "2026-12-18T19:33:00"
+ "quando": "2026-12-19T12:14:39"
 }
