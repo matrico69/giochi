@@ -215,6 +215,106 @@
   "i-una-studentessa-che-ha-vinto-una-borsa": {
    "w": 270,
    "h": 307
+  },
+  "i-un-bambino-prodigio-al-suo-primo-conce": {
+   "w": 253,
+   "h": 289
+  },
+  "i-una-nonna-che-ha-appena-imparato-a-far": {
+   "w": 228,
+   "h": 299
+  },
+  "i-un-bambino-che-ha-appena-segnato-il-su": {
+   "w": 225,
+   "h": 291
+  },
+  "i-una-volontaria-che-sfama-tutti-i-gatti": {
+   "w": 291,
+   "h": 291
+  },
+  "i-un-ragazzo-che-ha-fermato-un-borseggia": {
+   "w": 220,
+   "h": 304
+  },
+  "i-un-bibliotecario-che-legge-le-fiabe-ai": {
+   "w": 294,
+   "h": 301
+  },
+  "i-una-cuoca-della-mensa-dei-poveri": {
+   "w": 235,
+   "h": 309
+  },
+  "i-un-rider-che-consegna-sotto-la-pioggia": {
+   "w": 253,
+   "h": 311
+  },
+  "i-un-mediatore-che-ha-appena-fermato-una": {
+   "w": 243,
+   "h": 301
+  },
+  "i-una-ginnasta-di-16-anni-alla-vigilia-d": {
+   "w": 258,
+   "h": 301
+  },
+  "i-una-famiglia-che-ha-appena-comprato-la": {
+   "w": 273,
+   "h": 294
+  },
+  "i-una-famiglia-in-vacanza-la-prima-dopo": {
+   "w": 294,
+   "h": 299
+  },
+  "i-un-vecchio-maestro-di-scacchi-che-inse": {
+   "w": 298,
+   "h": 268
+  },
+  "i-un-cardiochirurgo-con-un-cuore-da-trap": {
+   "w": 223,
+   "h": 305
+  },
+  "i-un-bambino-che-libera-il-pesce-appena": {
+   "w": 253,
+   "h": 273
+  },
+  "i-una-campionessa-olimpica-che-ha-donato": {
+   "w": 203,
+   "h": 305
+  },
+  "i-un-ragazzo-di-15-anni-che-pulisce-le-s": {
+   "w": 238,
+   "h": 302
+  },
+  "i-un-trombettista-della-banda-del-paese": {
+   "w": 218,
+   "h": 305
+  },
+  "i-una-nonna-che-cuce-coperte-per-i-senza": {
+   "w": 243,
+   "h": 302
+  },
+  "i-un-cameriere-che-lavora-con-un-sorriso": {
+   "w": 198,
+   "h": 302
+  },
+  "i-due-fidanzati-di-85-anni-appena-sposat": {
+   "w": 265,
+   "h": 293
+  },
+  "i-un-bambino-che-scrive-la-letterina-a-b": {
+   "w": 240,
+   "h": 263
+  },
+  "i-il-gatto-della-biblioteca-comunale": {
+   "w": 198,
+   "h": 265
+  },
+  "i-una-tartaruga-di-150-anni": {
+   "w": 250,
+   "h": 250
+  },
+  "i-una-trapezista-che-lavora-senza-rete": {
+   "w": 213,
+   "h": 300
   }
  },
  "sfondi": [
@@ -259,7 +359,14 @@
   "i-un-clown-che-fa-ridere-i-bambini-in-on",
   "i-un-papa-che-si-alza-ogni-notte-per-il",
   "i-un-autista-di-scuolabus-che-conosce-i",
-  "i-il-tuo-migliore-amico-quello-che-c-e-s"
+  "i-il-tuo-migliore-amico-quello-che-c-e-s",
+  "i-un-ragazzo-che-porta-i-fiori-sulla-tom",
+  "i-un-bambino-che-crede-ancora-a-babbo-na",
+  "i-un-attore-anziano-alla-sua-ultima-reci",
+  "i-un-postino-in-bicicletta-che-fa-le-con",
+  "i-il-meccanico-che-ti-ripara-la-macchina",
+  "i-un-ferroviere-al-suo-ultimo-giorno-pri",
+  "i-un-avvocata-che-difende-gratis-chi-non"
  ],
  "griglie": {
   "griglia-01": {
@@ -348,6 +455,50 @@
     "i-un-autista-di-scuolabus-che-conosce-i",
     "i-il-tuo-migliore-amico-quello-che-c-e-s"
    ]
+  },
+  "griglia-05": {
+   "ok": [
+    "i-un-bambino-prodigio-al-suo-primo-conce",
+    "i-una-nonna-che-ha-appena-imparato-a-far",
+    "i-un-bambino-che-ha-appena-segnato-il-su",
+    "i-una-volontaria-che-sfama-tutti-i-gatti",
+    "i-un-ragazzo-che-ha-fermato-un-borseggia",
+    "i-un-bibliotecario-che-legge-le-fiabe-ai",
+    "i-una-cuoca-della-mensa-dei-poveri",
+    "i-un-rider-che-consegna-sotto-la-pioggia",
+    "i-un-mediatore-che-ha-appena-fermato-una",
+    "i-una-ginnasta-di-16-anni-alla-vigilia-d",
+    "i-una-famiglia-che-ha-appena-comprato-la",
+    "i-una-famiglia-in-vacanza-la-prima-dopo"
+   ],
+   "tagliate": [
+    "i-un-ragazzo-che-porta-i-fiori-sulla-tom",
+    "i-un-bambino-che-crede-ancora-a-babbo-na",
+    "i-un-attore-anziano-alla-sua-ultima-reci",
+    "i-un-postino-in-bicicletta-che-fa-le-con"
+   ]
+  },
+  "griglia-06": {
+   "ok": [
+    "i-un-vecchio-maestro-di-scacchi-che-inse",
+    "i-un-cardiochirurgo-con-un-cuore-da-trap",
+    "i-un-bambino-che-libera-il-pesce-appena",
+    "i-una-campionessa-olimpica-che-ha-donato",
+    "i-un-ragazzo-di-15-anni-che-pulisce-le-s",
+    "i-un-trombettista-della-banda-del-paese",
+    "i-una-nonna-che-cuce-coperte-per-i-senza",
+    "i-un-cameriere-che-lavora-con-un-sorriso",
+    "i-due-fidanzati-di-85-anni-appena-sposat",
+    "i-un-bambino-che-scrive-la-letterina-a-b",
+    "i-il-gatto-della-biblioteca-comunale",
+    "i-una-tartaruga-di-150-anni",
+    "i-una-trapezista-che-lavora-senza-rete"
+   ],
+   "tagliate": [
+    "i-il-meccanico-che-ti-ripara-la-macchina",
+    "i-un-ferroviere-al-suo-ultimo-giorno-pri",
+    "i-un-avvocata-che-difende-gratis-chi-non"
+   ]
   }
  },
  "fonti": {
@@ -360,8 +511,10 @@
   "griglia-01.png": "d8f3d8e068ceaa1b192f3098372f9e70",
   "griglia-02.png": "59dbcf51d58e15dc171254ce77c8e623",
   "griglia-03.png": "60dbd7c3c00499906feaf8381a01ba1d",
-  "griglia-04.png": "1cf3d326a983b56e93511c6928b59b02"
+  "griglia-04.png": "1cf3d326a983b56e93511c6928b59b02",
+  "griglia-05.png": "75138e9e9b37d54b53bc066d80651272",
+  "griglia-06.png": "bdbf0c2b17c3824305ad384bb6f3e50f"
  },
- "aggiornato": "2026-12-19T13:25:49+00:00",
+ "aggiornato": "2026-12-19T13:26:34+00:00",
  "controllo": "controllo.webp"
 }
