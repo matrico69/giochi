@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:59:29.097Z",
+ "aggiornato": "2026-12-19T15:29:12.715Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -59,6 +59,11 @@
   "i-una-bambina-che-ha-appena-imparato-a-l": {
    "v": "no",
    "t": "Una bambina che ha appena imparato a leggere",
+   "tipo": "innocenti"
+  },
+  "i-un-cantante-di-sanremo-che-dona-tutto": {
+   "v": "si",
+   "t": "Un cantante di Sanremo che dona tutto il cachet in beneficenza",
    "tipo": "innocenti"
   }
  }
