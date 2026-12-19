@@ -493,7 +493,8 @@
   {
    "e": "🧑‍🎤",
    "t": "Un cantante di Sanremo che dona tutto il cachet in beneficenza",
-   "id": "i-un-cantante-di-sanremo-che-dona-tutto"
+   "id": "i-un-cantante-di-sanremo-che-dona-tutto",
+   "vip": true
   },
   {
    "e": "🏟️",
@@ -503,77 +504,92 @@
   {
    "e": "🎤",
    "t": "Una fan che ha fatto 14 ore di fila per stare in transenna da Ultimo",
-   "id": "i-una-fan-che-ha-fatto-14-ore-di-fila-pe"
+   "id": "i-una-fan-che-ha-fatto-14-ore-di-fila-pe",
+   "vip": true
   },
   {
    "e": "🎾",
    "t": "Un raccattapalle che ha passato l'asciugamano a Sinner in finale a Wimbledon",
-   "id": "i-un-raccattapalle-che-ha-passato-l-asci"
+   "id": "i-un-raccattapalle-che-ha-passato-l-asci",
+   "vip": true
   },
   {
    "e": "🍝",
    "t": "Un concorrente di MasterChef che ha fatto commuovere Cannavacciuolo",
-   "id": "i-un-concorrente-di-masterchef-che-ha-fa"
+   "id": "i-un-concorrente-di-masterchef-che-ha-fa",
+   "vip": true
   },
   {
    "e": "📺",
    "t": "Una nonna che non si è mai persa una puntata di C'è posta per te",
-   "id": "i-una-nonna-che-non-si-e-mai-persa-una-p"
+   "id": "i-una-nonna-che-non-si-e-mai-persa-una-p",
+   "vip": true
   },
   {
    "e": "⚽",
    "t": "Un bambino che ha ricevuto in regalo la maglia firmata da Totti",
-   "id": "i-un-bambino-che-ha-ricevuto-in-regalo-l"
+   "id": "i-un-bambino-che-ha-ricevuto-in-regalo-l",
+   "vip": true
   },
   {
    "e": "☕",
    "t": "Un barista che da dieci anni fa il caffè a Fiorello ogni mattina",
-   "id": "i-un-barista-che-da-dieci-anni-fa-il-caf"
+   "id": "i-un-barista-che-da-dieci-anni-fa-il-caf",
+   "vip": true
   },
   {
    "e": "🏆",
    "t": "Un tifoso argentino che ha pianto per un mese quando Messi ha vinto il Mondiale",
-   "id": "i-un-tifoso-argentino-che-ha-pianto-per"
+   "id": "i-un-tifoso-argentino-che-ha-pianto-per",
+   "vip": true
   },
   {
    "e": "🎸",
    "t": "Uno studente che suona Vasco in metro per pagarsi l'università",
-   "id": "i-uno-studente-che-suona-vasco-in-metro"
+   "id": "i-uno-studente-che-suona-vasco-in-metro",
+   "vip": true
   },
   {
    "e": "👵",
    "t": "Una vecchietta che vota Al Bano a ogni Sanremo dal 1984",
-   "id": "i-una-vecchietta-che-vota-al-bano-a-ogni"
+   "id": "i-una-vecchietta-che-vota-al-bano-a-ogni",
+   "vip": true
   },
   {
    "e": "🏎️",
    "t": "Un meccanico della Ferrari che piange a ogni vittoria di Leclerc",
-   "id": "i-un-meccanico-della-ferrari-che-piange"
+   "id": "i-un-meccanico-della-ferrari-che-piange",
+   "vip": true
   },
   {
    "e": "💃",
    "t": "Una ballerina scartata da Amici che ci riprova ogni anno",
-   "id": "i-una-ballerina-scartata-da-amici-che-ci"
+   "id": "i-una-ballerina-scartata-da-amici-che-ci",
+   "vip": true
   },
   {
    "e": "🚕",
    "t": "Un tassista che ha portato Gerry Scotti e non ha voluto i soldi",
-   "id": "i-un-tassista-che-ha-portato-gerry-scott"
+   "id": "i-un-tassista-che-ha-portato-gerry-scott",
+   "vip": true
   },
   {
    "e": "🎶",
    "t": "Un ragazzo giapponese che ha imparato l'italiano con le canzoni di Laura Pausini",
-   "id": "i-un-ragazzo-giapponese-che-ha-imparato"
+   "id": "i-un-ragazzo-giapponese-che-ha-imparato",
+   "vip": true
   },
   {
    "e": "🧑‍🍳",
    "t": "Una cuoca di paese che ha battuto Cracco in una sfida di tortellini",
-   "id": "i-una-cuoca-di-paese-che-ha-battuto-crac"
+   "id": "i-una-cuoca-di-paese-che-ha-battuto-crac",
+   "vip": true
   },
   {
    "e": "📸",
    "t": "Un fan che ha incontrato Khaby Lame e ha fatto il suo gesto, senza dire una parola",
-   "id": "i-un-fan-che-ha-incontrato-khaby-lame-e"
+   "id": "i-un-fan-che-ha-incontrato-khaby-lame-e",
+   "vip": true
   },
   {
    "e": "🔬",
@@ -583,7 +599,8 @@
   {
    "e": "👶",
    "t": "Una neonata che diventerà la prima donna Papa",
-   "id": "i-una-neonata-che-diventera-la-prima-don"
+   "id": "i-una-neonata-che-diventera-la-prima-don",
+   "vip": true
   },
   {
    "e": "👩‍🚀",
@@ -678,42 +695,50 @@
   {
    "e": "🎾",
    "t": "Sinner, la sera prima della finale degli Australian Open",
-   "id": "i-sinner-la-sera-prima-della-finale-degl"
+   "id": "i-sinner-la-sera-prima-della-finale-degl",
+   "vip": true
   },
   {
    "e": "🎤",
    "t": "Geolier, il giorno del suo primo concerto a San Siro",
-   "id": "i-geolier-il-giorno-del-suo-primo-concer"
+   "id": "i-geolier-il-giorno-del-suo-primo-concer",
+   "vip": true
   },
   {
    "e": "⚽",
    "t": "Lamine Yamal, il giorno della sua prima finale dei Mondiali",
-   "id": "i-lamine-yamal-il-giorno-della-sua-prima"
+   "id": "i-lamine-yamal-il-giorno-della-sua-prima",
+   "vip": true
   },
   {
    "e": "🤳",
    "t": "Khaby Lame, mentre spiega in silenzio come si apre un barattolo",
-   "id": "i-khaby-lame-mentre-spiega-in-silenzio-c"
+   "id": "i-khaby-lame-mentre-spiega-in-silenzio-c",
+   "vip": true
   },
   {
    "e": "🎶",
    "t": "Annalisa, a un minuto dall'esibizione di Sanremo",
-   "id": "i-annalisa-a-un-minuto-dall-esibizione-d"
+   "id": "i-annalisa-a-un-minuto-dall-esibizione-d",
+   "vip": true
   },
   {
    "e": "🏎️",
    "t": "Leclerc, all'ultimo giro del Gran Premio di Monza in testa",
-   "id": "i-leclerc-all-ultimo-giro-del-gran-premi"
+   "id": "i-leclerc-all-ultimo-giro-del-gran-premi",
+   "vip": true
   },
   {
    "e": "🎸",
    "t": "I Måneskin il giorno della reunion",
-   "id": "i-i-maneskin-il-giorno-della-reunion"
+   "id": "i-i-maneskin-il-giorno-della-reunion",
+   "vip": true
   },
   {
    "e": "🦸",
    "t": "MrBeast, mentre regala una casa a uno sconosciuto",
-   "id": "i-mrbeast-mentre-regala-una-casa-a-uno-s"
+   "id": "i-mrbeast-mentre-regala-una-casa-a-uno-s",
+   "vip": true
   },
   {
    "e": "🐤",
@@ -1234,62 +1259,74 @@
   {
    "e": "🎟️",
    "t": "Un bagarino che rivende i biglietti di Taylor Swift a 3000 euro",
-   "id": "c-un-bagarino-che-rivende-i-biglietti-di"
+   "id": "c-un-bagarino-che-rivende-i-biglietti-di",
+   "vip": true
   },
   {
    "e": "🖊️",
    "t": "Uno che vende autografi falsi di Messi su Vinted",
-   "id": "c-uno-che-vende-autografi-falsi-di-messi"
+   "id": "c-uno-che-vende-autografi-falsi-di-messi",
+   "vip": true
   },
   {
    "e": "📣",
    "t": "Uno che spoilera il vincitore di Sanremo prima della finale",
-   "id": "c-uno-che-spoilera-il-vincitore-di-sanre"
+   "id": "c-uno-che-spoilera-il-vincitore-di-sanre",
+   "vip": true
   },
   {
    "e": "🎤",
    "t": "Uno che al karaoke canta Sfera Ebbasta senza sapere le parole e non molla il microfono",
-   "id": "c-uno-che-al-karaoke-canta-sfera-ebbasta"
+   "id": "c-uno-che-al-karaoke-canta-sfera-ebbasta",
+   "vip": true
   },
   {
    "e": "🕶️",
    "t": "Uno che si spaccia per il cugino di Fedez per entrare gratis nei privé",
-   "id": "c-uno-che-si-spaccia-per-il-cugino-di-fe"
+   "id": "c-uno-che-si-spaccia-per-il-cugino-di-fe",
+   "vip": true
   },
   {
    "e": "📱",
    "t": "Uno che al concerto di Vasco filma tutto col tablet alzato davanti a te",
-   "id": "c-uno-che-al-concerto-di-vasco-filma-tut"
+   "id": "c-uno-che-al-concerto-di-vasco-filma-tut",
+   "vip": true
   },
   {
    "e": "🍳",
    "t": "Uno chef che mette la panna nella carbonara davanti a Cracco",
-   "id": "c-uno-chef-che-mette-la-panna-nella-carb"
+   "id": "c-uno-chef-che-mette-la-panna-nella-carb",
+   "vip": true
   },
   {
    "e": "🔑",
    "t": "Uno che ha rigato la Lamborghini di Leão per invidia",
-   "id": "c-uno-che-ha-rigato-la-lamborghini-di-le"
+   "id": "c-uno-che-ha-rigato-la-lamborghini-di-le",
+   "vip": true
   },
   {
    "e": "🤖",
    "t": "Uno che fa i video falsi di Gerry Scotti per vendere integratori",
-   "id": "c-uno-che-fa-i-video-falsi-di-gerry-scot"
+   "id": "c-uno-che-fa-i-video-falsi-di-gerry-scot",
+   "vip": true
   },
   {
    "e": "💬",
    "t": "Uno che insulta Sinner sui social perché gli ha fatto perdere la schedina",
-   "id": "c-uno-che-insulta-sinner-sui-social-perc"
+   "id": "c-uno-che-insulta-sinner-sui-social-perc",
+   "vip": true
   },
   {
    "e": "📺",
    "t": "Uno che chiama la d'Urso per raccontare in diretta gli affari dei vicini",
-   "id": "c-uno-che-chiama-la-d-urso-per-raccontar"
+   "id": "c-uno-che-chiama-la-d-urso-per-raccontar",
+   "vip": true
   },
   {
    "e": "🎫",
    "t": "Uno che ha comprato tutti i biglietti di Ultimo per rivenderli al triplo",
-   "id": "c-uno-che-ha-comprato-tutti-i-biglietti"
+   "id": "c-uno-che-ha-comprato-tutti-i-biglietti",
+   "vip": true
   },
   {
    "e": "👶",
@@ -1909,7 +1946,8 @@
    "k": "con",
    "e": "🎶",
    "t": "…se muore, al funerale suoneranno Gigi D'Alessio a ripetizione",
-   "id": "m-se-muore-al-funerale-suonera-la-canzon"
+   "id": "m-se-muore-al-funerale-suonera-la-canzon",
+   "vip": true
   },
   {
    "k": "con",
@@ -3257,223 +3295,260 @@
    "k": "leg",
    "e": "📱",
    "t": "…ha il numero di telefono di Sinner",
-   "id": "m-ha-il-numero-di-telefono-di-sinner"
+   "id": "m-ha-il-numero-di-telefono-di-sinner",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🧔",
    "t": "…è il sosia perfetto di Gerry Scotti",
-   "id": "m-e-il-sosia-perfetto-di-gerry-scotti"
+   "id": "m-e-il-sosia-perfetto-di-gerry-scotti",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🎟️",
    "t": "…ha i biglietti in prima fila per Ultimo e, se sopravvive, te li regala",
-   "id": "m-ha-i-biglietti-in-prima-fila-per-ultim"
+   "id": "m-ha-i-biglietti-in-prima-fila-per-ultim",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🍝",
    "t": "…è l'unico che conosce la carbonara approvata da Cannavacciuolo",
-   "id": "m-e-l-unico-che-conosce-la-carbonara-app"
+   "id": "m-e-l-unico-che-conosce-la-carbonara-app",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "👗",
    "t": "…è lo stilista di Achille Lauro",
-   "id": "m-e-lo-stilista-di-achille-lauro"
+   "id": "m-e-lo-stilista-di-achille-lauro",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🎤",
    "t": "…è appena stato invitato a Sanremo da Carlo Conti",
-   "id": "m-e-appena-stato-invitato-a-sanremo-da-c"
+   "id": "m-e-appena-stato-invitato-a-sanremo-da-c",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "💪",
    "t": "…è il personal trainer di Cristiano Ronaldo",
-   "id": "m-e-il-personal-trainer-di-cristiano-ron"
+   "id": "m-e-il-personal-trainer-di-cristiano-ron",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "💰",
    "t": "…ha appena vinto un milione da Gerry Scotti",
-   "id": "m-ha-appena-vinto-un-milione-da-gerry-sc"
+   "id": "m-ha-appena-vinto-un-milione-da-gerry-sc",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "✍️",
    "t": "…ha scritto la canzone che Annalisa porterà a Sanremo",
-   "id": "m-ha-scritto-la-canzone-che-annalisa-por"
+   "id": "m-ha-scritto-la-canzone-che-annalisa-por",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🤷",
    "t": "…è il migliore amico di Khaby Lame",
-   "id": "m-e-il-migliore-amico-di-khaby-lame"
+   "id": "m-e-il-migliore-amico-di-khaby-lame",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🎙️",
    "t": "…se muore, Fiorello ci farà una battuta in diretta domani mattina",
-   "id": "m-se-muore-fiorello-ci-fara-una-battuta"
+   "id": "m-se-muore-fiorello-ci-fara-una-battuta",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎸",
    "t": "…è il fan numero uno di Vasco e ha visto 400 concerti",
-   "id": "m-e-il-fan-numero-uno-di-vasco-e-ha-vist"
+   "id": "m-e-il-fan-numero-uno-di-vasco-e-ha-vist",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🚀",
    "t": "…se muore, Elon Musk compra il binario e lo chiama come lui",
-   "id": "m-se-muore-elon-musk-compra-il-binario-e"
+   "id": "m-se-muore-elon-musk-compra-il-binario-e",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🤝",
    "t": "…una volta ha stretto la mano a Totti e da allora non se la lava",
-   "id": "m-una-volta-ha-stretto-la-mano-a-totti-e"
+   "id": "m-una-volta-ha-stretto-la-mano-a-totti-e",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎬",
    "t": "…ha fatto la comparsa nell'ultimo film di Checco Zalone",
-   "id": "m-ha-fatto-la-comparsa-nell-ultimo-film"
+   "id": "m-ha-fatto-la-comparsa-nell-ultimo-film",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🕺",
    "t": "…se sopravvive, canta 'Tuta gold' di Mahmood sul binario",
-   "id": "m-se-sopravvive-canta-tuta-gold-di-mahmo"
+   "id": "m-se-sopravvive-canta-tuta-gold-di-mahmo",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "📝",
    "t": "…è il ghostwriter di Lazza",
-   "id": "m-e-il-ghostwriter-di-lazza"
+   "id": "m-e-il-ghostwriter-di-lazza",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎩",
    "t": "…è il sosia di Mattarella e lo mandano alle cerimonie noiose",
-   "id": "m-e-il-sosia-di-mattarella-e-lo-mandano"
+   "id": "m-e-il-sosia-di-mattarella-e-lo-mandano",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "💃",
    "t": "…ha insegnato a ballare a Elodie",
-   "id": "m-ha-insegnato-a-ballare-a-elodie"
+   "id": "m-ha-insegnato-a-ballare-a-elodie",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🏓",
    "t": "…è l'unico al mondo che ha battuto Sinner a ping pong",
-   "id": "m-e-l-unico-al-mondo-che-ha-battuto-sinn"
+   "id": "m-e-l-unico-al-mondo-che-ha-battuto-sinn",
+   "vip": true
   },
   {
    "k": "con",
    "e": "📺",
    "t": "…se muore, Barbara d'Urso ci fa tre puntate",
-   "id": "m-se-muore-barbara-d-urso-ci-fa-tre-punt"
+   "id": "m-se-muore-barbara-d-urso-ci-fa-tre-punt",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "⛪",
    "t": "…ha cucinato per il Papa",
-   "id": "m-ha-cucinato-per-il-papa"
+   "id": "m-ha-cucinato-per-il-papa",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🍽️",
    "t": "…stasera ha la cena con Alessandro Borghese: se muore, il ristorante prende 0",
-   "id": "m-stasera-ha-la-cena-con-alessandro-borg"
+   "id": "m-stasera-ha-la-cena-con-alessandro-borg",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎭",
    "t": "…è il pronipote di Totò",
-   "id": "m-e-il-pronipote-di-toto"
+   "id": "m-e-il-pronipote-di-toto",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🔫",
    "t": "…ha fatto la comparsa in Gomorra",
-   "id": "m-ha-fatto-la-comparsa-in-gomorra"
+   "id": "m-ha-fatto-la-comparsa-in-gomorra",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🍕",
    "t": "…ha la pizzeria dove mangiava Maradona",
-   "id": "m-ha-la-pizzeria-dove-mangiava-maradona"
+   "id": "m-ha-la-pizzeria-dove-mangiava-maradona",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🏫",
    "t": "…era in classe con Damiano dei Måneskin",
-   "id": "m-era-in-classe-con-damiano-dei-maneskin"
+   "id": "m-era-in-classe-con-damiano-dei-maneskin",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "⚽",
    "t": "…ha battuto Bobo Vieri al fantacalcio",
-   "id": "m-ha-battuto-bobo-vieri-al-fantacalcio"
+   "id": "m-ha-battuto-bobo-vieri-al-fantacalcio",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🧠",
    "t": "…è l'unico ad aver capito un testo di Marracash",
-   "id": "m-e-l-unico-ad-aver-capito-un-testo-di-m"
+   "id": "m-e-l-unico-ad-aver-capito-un-testo-di-m",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🥧",
    "t": "…conosce l'ingrediente segreto di Benedetta Rossi",
-   "id": "m-conosce-l-ingrediente-segreto-di-bened"
+   "id": "m-conosce-l-ingrediente-segreto-di-bened",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🎶",
    "t": "…se muore, Geolier gli dedica una canzone",
-   "id": "m-se-muore-geolier-gli-dedica-una-canzon"
+   "id": "m-se-muore-geolier-gli-dedica-una-canzon",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🏁",
    "t": "…ha fatto da autista a Valentino Rossi",
-   "id": "m-ha-fatto-da-autista-a-valentino-rossi"
+   "id": "m-ha-fatto-da-autista-a-valentino-rossi",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎹",
    "t": "…ha suonato il pianoforte con Allevi",
-   "id": "m-ha-suonato-il-pianoforte-con-allevi"
+   "id": "m-ha-suonato-il-pianoforte-con-allevi",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "👑",
    "t": "…ha appena vinto il Festival di Sanremo",
-   "id": "m-ha-appena-vinto-il-festival-di-sanremo"
+   "id": "m-ha-appena-vinto-il-festival-di-sanremo",
+   "vip": true
   },
   {
    "k": "con",
    "e": "📸",
    "t": "…se muore, la Ferragni fa una storia triste con lui",
-   "id": "m-se-muore-la-ferragni-fa-una-storia-tri"
+   "id": "m-se-muore-la-ferragni-fa-una-storia-tri",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🦁",
    "t": "…ha fatto da controfigura a Zlatan",
-   "id": "m-ha-fatto-da-controfigura-a-zlatan"
+   "id": "m-ha-fatto-da-controfigura-a-zlatan",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🏆",
    "t": "…domani gioca la finale di Champions con l'Inter",
-   "id": "m-domani-gioca-la-finale-di-champions-co"
+   "id": "m-domani-gioca-la-finale-di-champions-co",
+   "vip": true
   },
   {
    "k": "rib",
@@ -3713,181 +3788,211 @@
    "k": "con",
    "e": "🎤",
    "t": "…se muore, Sfera Ebbasta smette di fare musica",
-   "id": "m-se-muore-sfera-ebbasta-smette-di-fare"
+   "id": "m-se-muore-sfera-ebbasta-smette-di-fare",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🎵",
    "t": "…se sopravvive, Geolier gli scrive una canzone",
-   "id": "m-se-sopravvive-geolier-gli-scrive-una-c"
+   "id": "m-se-sopravvive-geolier-gli-scrive-una-c",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🎾",
    "t": "…se muore, Sinner perde tutte le finali per sempre",
-   "id": "m-se-muore-sinner-perde-tutte-le-finali"
+   "id": "m-se-muore-sinner-perde-tutte-le-finali",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "📲",
    "t": "…ha il numero di telefono di Taylor Swift",
-   "id": "m-ha-il-numero-di-telefono-di-taylor-swi"
+   "id": "m-ha-il-numero-di-telefono-di-taylor-swi",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🏝️",
    "t": "…se sopravvive, MrBeast gli regala un'isola",
-   "id": "m-se-sopravvive-mrbeast-gli-regala-un-is"
+   "id": "m-se-sopravvive-mrbeast-gli-regala-un-is",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🔴",
    "t": "…se muore, il Milan vince lo scudetto per 10 anni di fila",
-   "id": "m-se-muore-il-milan-vince-lo-scudetto-pe"
+   "id": "m-se-muore-il-milan-vince-lo-scudetto-pe",
+   "vip": true
   },
   {
    "k": "con",
    "e": "💙",
    "t": "…se muore, Messi torna al Barcellona",
-   "id": "m-se-muore-messi-torna-al-barcellona"
+   "id": "m-se-muore-messi-torna-al-barcellona",
+   "vip": true
   },
   {
    "k": "con",
    "e": "📺",
    "t": "…se sopravvive, cancellano Sanremo per sempre",
-   "id": "m-se-sopravvive-cancellano-sanremo-per-s"
+   "id": "m-se-sopravvive-cancellano-sanremo-per-s",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🏆",
    "t": "…è il prossimo vincitore di Sanremo",
-   "id": "m-e-il-prossimo-vincitore-di-sanremo"
+   "id": "m-e-il-prossimo-vincitore-di-sanremo",
+   "vip": true
   },
   {
    "k": "con",
    "e": "⚽",
    "t": "…se muore, Lamine Yamal si ritira",
-   "id": "m-se-muore-lamine-yamal-si-ritira"
+   "id": "m-se-muore-lamine-yamal-si-ritira",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "💲",
    "t": "…tra 10 anni sarà più ricco di Elon Musk",
-   "id": "m-tra-10-anni-sara-piu-ricco-di-elon-mus"
+   "id": "m-tra-10-anni-sara-piu-ricco-di-elon-mus",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎮",
    "t": "…è l'unico che ha battuto Blur a Fortnite",
-   "id": "m-e-l-unico-che-ha-battuto-blur-a-fortni"
+   "id": "m-e-l-unico-che-ha-battuto-blur-a-fortni",
+   "vip": true
   },
   {
    "k": "con",
    "e": "📸",
    "t": "…se muore, Khaby Lame finalmente parla",
-   "id": "m-se-muore-khaby-lame-finalmente-parla"
+   "id": "m-se-muore-khaby-lame-finalmente-parla",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🔥",
    "t": "…è il ghostwriter di Tony Effe",
-   "id": "m-e-il-ghostwriter-di-tony-effe"
+   "id": "m-e-il-ghostwriter-di-tony-effe",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🏎️",
    "t": "…se muore, la Ferrari vince il mondiale",
-   "id": "m-se-muore-la-ferrari-vince-il-mondiale"
+   "id": "m-se-muore-la-ferrari-vince-il-mondiale",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "👑",
    "t": "…è il cugino segreto di Lazza",
-   "id": "m-e-il-cugino-segreto-di-lazza"
+   "id": "m-e-il-cugino-segreto-di-lazza",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🎬",
    "t": "…è la controfigura di Zendaya",
-   "id": "m-e-la-controfigura-di-zendaya"
+   "id": "m-e-la-controfigura-di-zendaya",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🎶",
    "t": "…se sopravvive, Bad Bunny canta al suo matrimonio",
-   "id": "m-se-sopravvive-bad-bunny-canta-al-suo-m"
+   "id": "m-se-sopravvive-bad-bunny-canta-al-suo-m",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🦈",
    "t": "…ha battuto Ronaldo a un rigore",
-   "id": "m-ha-battuto-ronaldo-a-un-rigore"
+   "id": "m-ha-battuto-ronaldo-a-un-rigore",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🐐",
    "t": "…se muore, Ronaldo e Messi giocano finalmente insieme",
-   "id": "m-se-muore-ronaldo-e-messi-giocano-final"
+   "id": "m-se-muore-ronaldo-e-messi-giocano-final",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🌟",
    "t": "…sarà il prossimo Pallone d'Oro",
-   "id": "m-sara-il-prossimo-pallone-d-oro"
+   "id": "m-sara-il-prossimo-pallone-d-oro",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🥤",
    "t": "…se muore, chiudono tutti i McDonald's d'Italia",
-   "id": "m-se-muore-chiudono-tutti-i-mcdonald-s-d"
+   "id": "m-se-muore-chiudono-tutti-i-mcdonald-s-d",
+   "vip": true
   },
   {
    "k": "con",
    "e": "📱",
    "t": "…se muore, TikTok viene chiuso per sempre",
-   "id": "m-se-muore-tiktok-viene-chiuso-per-sempr"
+   "id": "m-se-muore-tiktok-viene-chiuso-per-sempr",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🤝",
    "t": "…ha presentato Fedez e la Ferragni",
-   "id": "m-ha-presentato-fedez-e-la-ferragni"
+   "id": "m-ha-presentato-fedez-e-la-ferragni",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🍷",
    "t": "…se sopravvive, regala a tutti voi un weekend a Ibiza",
-   "id": "m-se-sopravvive-regala-a-tutti-voi-un-we"
+   "id": "m-se-sopravvive-regala-a-tutti-voi-un-we",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🎧",
    "t": "…se muore, Spotify diventa a pagamento per sempre",
-   "id": "m-se-muore-spotify-diventa-a-pagamento-p"
+   "id": "m-se-muore-spotify-diventa-a-pagamento-p",
+   "vip": true
   },
   {
    "k": "leg",
    "e": "🎥",
    "t": "…ha fatto la comparsa in Mare Fuori",
-   "id": "m-ha-fatto-la-comparsa-in-mare-fuori"
+   "id": "m-ha-fatto-la-comparsa-in-mare-fuori",
+   "vip": true
   },
   {
    "k": "rib",
    "e": "🧢",
    "t": "…è Anna Pepe prima di diventare famosa",
-   "id": "m-e-anna-pepe-prima-di-diventare-famosa"
+   "id": "m-e-anna-pepe-prima-di-diventare-famosa",
+   "vip": true
   },
   {
    "k": "con",
    "e": "💿",
    "t": "…se sopravvive, Olly gli dedica il prossimo album",
-   "id": "m-se-sopravvive-olly-gli-dedica-il-pross"
+   "id": "m-se-sopravvive-olly-gli-dedica-il-pross",
+   "vip": true
   },
   {
    "k": "con",
    "e": "🌊",
    "t": "…se muore, l'Italia non vince più gli Europei",
-   "id": "m-se-muore-l-italia-non-vince-piu-gli-eu"
+   "id": "m-se-muore-l-italia-non-vince-piu-gli-eu",
+   "vip": true
   }
  ]
 }

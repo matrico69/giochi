@@ -72,7 +72,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 let carte = { innocenti: [], cattivi: [], modificatori: [] };
 let voti = {};                    // id → {v: 'si'|'no'|'cambia'|'nuova', nota?, t, tipo}
 let aperta = null;                // carta col ✏️ aperta: resta in lista mentre scrivi
-let tab = 'innocenti', filtro = 'davedere', ghOk = false, sporco = false, tSalva = 0;
+let tab = 'innocenti', filtro = new URLSearchParams(location.search).get('f') || 'davedere', ghOk = false, sporco = false, tSalva = 0;
 
 const salva = document.getElementById('salva');
 const avvisa = (t, c = '') => { salva.textContent = t; salva.className = c; };
@@ -100,14 +100,14 @@ function conta(k) {
 
 function disegna() {
   document.getElementById('tabs').innerHTML = Object.entries(TIPI).map(([k, t]) => { const c = conta(k); return `<button class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${t} ${c.fatte}/${c.n}</button>`; }).join('');
-  document.getElementById('filtri').innerHTML = [['davedere', '👀 Da vedere'], ['tutte', 'Tutte'], ['si', '✅'], ['no', '❌'], ['cambia', '✏️']].map(([f, t]) => `<button class="fil ${f === filtro ? 'on' : ''}" data-f="${f}">${t}</button>`).join('');
+  document.getElementById('filtri').innerHTML = [['davedere', '👀 Da vedere'], ['vip', `⭐ VIP (${carte[tab].filter(x => x.vip && !voti[x.id]?.v).length})`], ['tutte', 'Tutte'], ['si', '✅'], ['no', '❌'], ['cambia', '✏️']].map(([f, t]) => `<button class="fil ${f === filtro ? 'on' : ''}" data-f="${f}">${t}</button>`).join('');
   const c = conta(tab), tot = ['innocenti', 'cattivi', 'modificatori'].reduce((a, k) => a + conta(k).fatte, 0), totN = ['innocenti', 'cattivi', 'modificatori'].reduce((a, k) => a + carte[k].length, 0);
   document.getElementById('stato').innerHTML = `<span>✅ ${c.si}</span><span>❌ ${c.no}</span><span>✏️ ${c.cambia}</span><span>· in tutto ${tot}/${totN} viste</span>`;
   document.getElementById('barra').style.width = (100 * tot / totN) + '%';
-  const lista = carte[tab].filter(x => { const v = voti[x.id]?.v; return x.id === aperta || filtro === 'tutte' || (filtro === 'davedere' ? !v : v === filtro); });
+  const lista = carte[tab].filter(x => { const v = voti[x.id]?.v; return x.id === aperta || filtro === 'tutte' || (filtro === 'davedere' ? !v : filtro === 'vip' ? x.vip && !v : v === filtro); });
   const main = document.getElementById('main');
   main.innerHTML = `${ghOk ? '' : `<div class="avviso">Senza la chiave dello Studio i voti restano solo in questo browser. Aprilo dove hai lo <a href="studio.html">🎛️ Studio</a>, oppure <button id="chiave" class="fil on" style="color:#2A2433">🔑 incolla qui la chiave</button> (la stessa dello Studio).</div>`}
-    ${lista.map(riga).join('') || `<div class="vuoto">${filtro === 'davedere' ? '🎉 Viste tutte! Passa alla prossima scheda.' : 'Niente qui.'}</div>`}
+    ${lista.map(riga).join('') || `<div class="vuoto">${filtro === 'davedere' || filtro === 'vip' ? '🎉 Viste tutte! Passa alla prossima scheda.' : 'Niente qui.'}</div>`}
     <div class="nuova"><h3>💡 Proponi una carta tua</h3>
       <div class="riga" style="margin-bottom:8px">${Object.entries(TIPI).map(([k, t]) => `<button data-nt="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</div>
       <textarea id="nt" placeholder="${tab === 'modificatori' ? '…es. ha appena rubato il portafoglio al giudice' : 'es. Un vigile che fa le multe ai passeggini'}"></textarea>
@@ -179,7 +179,7 @@ document.addEventListener('click', e => {
   vota(id, v);
   // nella lista "da vedere" la carta votata sparisce; per ✏️ resta aperta per scrivere
   if (v === 'cambia' && voti[id]) { aperta = id; disegna(); document.querySelector(`.c[data-id="${id}"] textarea`)?.focus(); }
-  else if (filtro === 'davedere') { c.style.transition = '.25s'; c.style.opacity = '0'; c.style.transform = `translateX(${v === 'si' ? 60 : -60}px)`; setTimeout(disegna, 230); }
+  else if (filtro === 'davedere' || filtro === 'vip') { c.style.transition = '.25s'; c.style.opacity = '0'; c.style.transform = `translateX(${v === 'si' ? 60 : -60}px)`; setTimeout(disegna, 230); }
   else disegna();
 });
 document.addEventListener('input', e => {

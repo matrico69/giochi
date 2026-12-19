@@ -744,6 +744,9 @@ def mods(txt):
         out.append(c)
     return out
 
+# ⭐ carte coi VIP veri (per il filtro ⭐ VIP del provino)
+VIP = re.compile(r"Ultimo|Sinner|Cannavacciuolo|C'è posta|Totti|Fiorello|Messi|Vasco|Al Bano|Leclerc|Amici|Gerry Scotti|Pausini|Cracco|Khaby|Taylor Swift|Sanremo|Sfera|Fedez|Leão|d'Urso|Achille Lauro|Carlo Conti|Ronaldo|Annalisa|Elon Musk|Checco Zalone|Mahmood|Lazza|Mattarella|Elodie|Papa\b|Borghese|Totò|Gomorra|Maradona|Måneskin|Bobo Vieri|Marracash|Benedetta Rossi|Geolier|Valentino Rossi|Allevi|Ferragni|Zlatan|Inter\b|D'Alessio|Yamal|MrBeast|Blur|Tony Effe|Ferrari|Zendaya|Bad Bunny|Pallone d'Oro|McDonald|TikTok|Ibiza|Spotify|Mare Fuori|Anna Pepe|Olly|Milan\b|Barcellona|Europei")
+
 if __name__ == '__main__':
     d = {'innocenti': carte(INN, 'i-'), 'cattivi': carte(CAT, 'c-'), 'modificatori': mods(MOD)}
     # ID STABILI (19/12): se una carta cambia solo testo resta al suo posto e tiene il suo id
@@ -754,6 +757,9 @@ if __name__ == '__main__':
         for k, l in d.items():
             for i, c in enumerate(l):
                 if i < len(V.get(k, [])) and V[k][i].get('e') == c['e']: c['id'] = V[k][i]['id']
+    for l in d.values():
+        for c in l:
+            if VIP.search(c['t']): c['vip'] = True
     # doppioni di testo?
     for k, l in d.items():
         vist = set()
