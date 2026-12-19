@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:57:17.159Z",
+ "aggiornato": "2026-12-19T13:57:35.558Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -9,9 +9,15 @@
   },
   "i-una-ragazza-che-veglia-la-nonna-in-osp": {
    "v": "tagliata",
-   "nota": "",
+   "nota": "il letto e la nipote sono tagliati",
    "img": "280x267",
-   "quando": "2026-12-19T13:57:14.657Z"
+   "quando": "2026-12-19T13:57:28.253Z"
+  },
+  "i-una-maestra-in-pensione-che-fa-ripetiz": {
+   "v": "tagliata",
+   "nota": "il",
+   "img": "285x274",
+   "quando": "2026-12-19T13:57:33.056Z"
   }
  }
 }
