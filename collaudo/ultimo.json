@@ -1,13 +1,6 @@
 {
  "firme": [
-  "caso-chiuso|grafica|tv: sovrapposti: small «# indizi»  ⟷  span.avatar.bust.pg",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🖥️ Open space»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «☕ Cucinetta»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🌆 Terrazzo»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «📊 Sala riunioni»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🗄️ Sala server»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🧹 Sgabuzzino»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "tram|grafica|tv: tagliato: div.tm-mod.k-leg «🍕 …mangia la pizza con l'ananas insieme»"
+  "fuga|grafica|tv: sovrapposti: span.fu-da «🌍»  ⟷  span «🚀»"
  ],
- "quando": "2026-12-19T14:05:36"
+ "quando": "2026-12-19T14:47:46"
 }
