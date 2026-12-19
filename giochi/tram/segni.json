@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:58:16.545Z",
+ "aggiornato": "2026-12-19T13:58:35.993Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -30,6 +30,12 @@
    "nota": "il tavolo è tagliato",
    "img": "301x268",
    "quando": "2026-12-19T13:58:14.044Z"
+  },
+  "i-un-bambino-che-scrive-la-letterina-a-b": {
+   "v": "storta",
+   "nota": "il bambiuno è troppo in alto",
+   "img": "239x262",
+   "quando": "2026-12-19T13:58:33.492Z"
   }
  }
 }
