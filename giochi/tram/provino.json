@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:58:31.590Z",
+ "aggiornato": "2026-12-19T12:58:36.670Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -39,6 +39,11 @@
   "i-una-nonna-che-porta-le-lasagne-al-pran": {
    "v": "si",
    "t": "Una nonna che porta le lasagne al pranzo della domenica",
+   "tipo": "innocenti"
+  },
+  "i-un-infermiera-alla-fine-di-un-turno-di": {
+   "v": "si",
+   "t": "Un'infermiera alla fine di un turno di 36 ore",
    "tipo": "innocenti"
   }
  }
