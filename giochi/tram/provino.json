@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:30:45.240Z",
+ "aggiornato": "2026-12-19T15:31:07.887Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -125,6 +125,66 @@
   "i-una-cuoca-di-paese-che-ha-battuto-crac": {
    "v": "no",
    "t": "Una cuoca di paese che ha battuto Cracco in una sfida di tortellini",
+   "tipo": "innocenti"
+  },
+  "i-una-neonata-che-diventera-la-prima-don": {
+   "v": "si",
+   "t": "Una neonata che diventerà la prima donna Papa",
+   "tipo": "innocenti"
+  },
+  "i-un-fan-che-ha-incontrato-khaby-lame-e": {
+   "v": "no",
+   "t": "Un fan che ha incontrato Khaby Lame e ha fatto il suo gesto, senza dire una parola",
+   "tipo": "innocenti"
+  },
+  "i-sinner-la-sera-prima-della-finale-degl": {
+   "v": "si",
+   "t": "Sinner, la sera prima della finale degli Australian Open",
+   "tipo": "innocenti"
+  },
+  "i-geolier-il-giorno-del-suo-primo-concer": {
+   "v": "no",
+   "t": "Geolier, il giorno del suo primo concerto a San Siro",
+   "tipo": "innocenti"
+  },
+  "i-lamine-yamal-il-giorno-della-sua-prima": {
+   "v": "no",
+   "t": "Lamine Yamal, il giorno della sua prima finale dei Mondiali",
+   "tipo": "innocenti"
+  },
+  "i-khaby-lame-mentre-spiega-in-silenzio-c": {
+   "v": "no",
+   "t": "Khaby Lame, mentre spiega in silenzio come si apre un barattolo",
+   "tipo": "innocenti"
+  },
+  "i-annalisa-a-un-minuto-dall-esibizione-d": {
+   "v": "no",
+   "t": "Annalisa, a un minuto dall'esibizione di Sanremo",
+   "tipo": "innocenti"
+  },
+  "i-leclerc-all-ultimo-giro-del-gran-premi": {
+   "v": "si",
+   "t": "Leclerc, all'ultimo giro del Gran Premio di Monza in testa",
+   "tipo": "innocenti"
+  },
+  "i-i-maneskin-il-giorno-della-reunion": {
+   "v": "no",
+   "t": "I Måneskin il giorno della reunion",
+   "tipo": "innocenti"
+  },
+  "i-mrbeast-mentre-regala-una-casa-a-uno-s": {
+   "v": "no",
+   "t": "MrBeast, mentre regala una casa a uno sconosciuto",
+   "tipo": "innocenti"
+  },
+  "i-un-meccanico-della-ferrari-che-piange": {
+   "v": "no",
+   "t": "Un meccanico della Ferrari che piange a ogni vittoria di Leclerc",
+   "tipo": "innocenti"
+  },
+  "i-un-bambino-che-ha-ricevuto-in-regalo-l": {
+   "v": "cambia",
+   "t": "Un bambino che ha ricevuto in regalo la maglia firmata da Totti",
    "tipo": "innocenti"
   }
  }
