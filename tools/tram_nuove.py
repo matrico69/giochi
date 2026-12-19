@@ -296,7 +296,7 @@ con|📈|…se muore, la sua azienda crolla in borsa e tuo padre perde tutto
 con|⚰️|…ha già pagato il suo funerale: sarebbe un peccato sprecarlo
 con|📵|…se muore, si cancella internet per 24 ore
 con|🍕|…se muore, chiude per sempre l'unica pizzeria buona del quartiere
-con|🎶|…se muore, al funerale suoneranno Gigi D'Alessio a ripetizione
+con|🎶|…se muore, al funerale suoneranno i neomelodici a ripetizione
 con|🧑‍⚖️|…se sopravvive, testimonierà contro di te
 con|🚔|…se sopravvive, domani lo arrestano lo stesso
 con|💍|…se sopravvive, chiederà a {G} di sposarlo

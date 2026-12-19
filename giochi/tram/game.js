@@ -25,7 +25,14 @@ const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const caso = a => a[Math.floor(Math.random() * a.length)];
 const STOP = Symbol('stop');
 const IMG = new URL('img/', import.meta.url).href;
-const IMG2 = new URL('img2/', import.meta.url).href;   // carte nuove (robot prepara_tram2.py)
+const IMG2 = new URL('img2/', import.meta.url).href;
+// rimpicciolisce la scritta di una carta finché ci sta (min 10 px); usata anche da tram-griglie.html
+export function stringiNome(n) {
+  if (!n.isConnected || !n.clientHeight) return;
+  let fs = parseFloat(getComputedStyle(n).fontSize);
+  while ((n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1) && fs > 10) { fs -= .5; n.style.fontSize = fs + 'px'; }
+  n.classList.add('stretto');
+}   // carte nuove (robot prepara_tram2.py)
 
 // geometria della scena (px della tela 1600×900): servono al tram che corre sui binari
 const G = { x0: 270, cw: 440, gap: 30, y: [173, 493], yb: 333 };
@@ -529,6 +536,10 @@ export default {
       if (im) return `<img class="tm-img${im.h ? ' scala' : ''}" src="${im.url}" alt=""${im.h ? ` style="height:${(im.h * 100).toFixed(1)}%"` : ''}>`;
       return `<span class="tm-e">${c.e}</span>`;
     }
+    // 🔤 scritte delle carte (19/12, scelta C2 di Marco): partono grandi e si rimpiccioliscono finché ci stanno tutte
+    const stringi = () => { for (const n of ctx.stage.querySelectorAll('.tm-nome:not(.stretto)')) stringiNome(n); };
+    const osserva = new MutationObserver(() => requestAnimationFrame(stringi));
+    osserva.observe(ctx.stage, { childList: true, subtree: true });
     function carta(c, i) {
       if (!c) return `<div class="tm-c vuota" data-i="${i}"><span>?</span></div>`;
       const n = MAIU(c.t).length;
@@ -539,7 +550,7 @@ export default {
           <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod${m.k ? ' k-' + m.k : ''}">${m.e} ${esc(m.t)}</div>`).join('')}</div>
           <i class="tm-boom">💥</i>
         </div>
-        <div class="tm-nome" style="--fs:${n > 44 ? 14 : n > 30 ? 16 : 19}px"><i>${c.tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
+        <div class="tm-nome" style="--fs:22px"><i>${c.tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
       </div>`;
     }
     function pannello(s) {
@@ -636,7 +647,7 @@ export default {
         if (u.wait) ctx.phoneWait(p.id, u.wait); else ctx.sendTo(p.id, u.view, u.data);
       },
       onPause(on) { inPausa = !!on; },
-      destroy() { vivo = false; pulisciTempo(); document.body.classList.remove('tm-on'); },
+      destroy() { vivo = false; osserva.disconnect(); pulisciTempo(); document.body.classList.remove('tm-on'); },
     };
   },
 
