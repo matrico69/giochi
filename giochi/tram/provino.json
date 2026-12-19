@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:55.495Z",
+ "aggiornato": "2026-12-19T15:32:03.612Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -241,6 +241,12 @@
    "v": "si",
    "t": "Uno che insulta Sinner sui social perché gli ha fatto perdere la schedina",
    "tipo": "cattivi"
+  },
+  "c-uno-che-ha-comprato-tutti-i-biglietti": {
+   "v": "cambia",
+   "t": "Uno che ha comprato tutti i biglietti di Ultimo per rivenderli al triplo",
+   "tipo": "cattivi",
+   "nota": "ti"
   }
  }
 }
