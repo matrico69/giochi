@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:30:21.512Z",
+ "aggiornato": "2026-12-19T15:30:32.660Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -90,6 +90,21 @@
   "i-un-barista-che-da-dieci-anni-fa-il-caf": {
    "v": "no",
    "t": "Un barista che da dieci anni fa il caffè a Fiorello ogni mattina",
+   "tipo": "innocenti"
+  },
+  "i-un-tifoso-argentino-che-ha-pianto-per": {
+   "v": "no",
+   "t": "Un tifoso argentino che ha pianto per un mese quando Messi ha vinto il Mondiale",
+   "tipo": "innocenti"
+  },
+  "i-uno-studente-che-suona-vasco-in-metro": {
+   "v": "no",
+   "t": "Uno studente che suona Vasco in metro per pagarsi l'università",
+   "tipo": "innocenti"
+  },
+  "i-una-vecchietta-che-vota-al-bano-a-ogni": {
+   "v": "no",
+   "t": "Una vecchietta che vota Al Bano a ogni Sanremo dal 1984",
    "tipo": "innocenti"
   }
  }
