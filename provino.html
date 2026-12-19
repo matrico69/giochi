@@ -10,7 +10,9 @@
     /* 🚋 PROVINO (19/12/2026): Marco approva le carte nuove del Trauma del Tram.
        Legge giochi/tram/carte-nuove.json, salva i voti in giochi/tram/provino.json
        (con la chiave GitHub dello Studio; senza chiave restano in questo browser). */
-    body { margin: 0; background: #FFF6E9; color: #2A2433; font-family: var(--font); }
+    html, body { height: auto; min-height: 100%; }
+    body { margin: 0; background: #FFF6E9; color: #2A2433; font-family: var(--font); overflow: auto; }   /* theme.css blocca lo scorrimento (pensato per TV/telefono) */
+    body::before { display: none; }
     header { position: sticky; top: 0; z-index: 5; background: #2A2433; color: #fff; padding: 10px 12px 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
     header h1 { margin: 0 0 6px; font: 700 22px var(--font-title); }
     .riga { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
