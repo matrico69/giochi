@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T14:00:52.011Z",
+ "aggiornato": "2026-12-19T14:01:00.700Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -60,6 +60,12 @@
    "nota": "non ha le gambe",
    "img": "272x300",
    "quando": "2026-12-19T14:00:49.509Z"
+  },
+  "c-uno-chef-che-mette-il-topicida-nel-pia": {
+   "v": "nota",
+   "img": "262x309",
+   "nota": "non ha le gambe e il avolo è tagliato",
+   "quando": "2026-12-19T14:00:58.198Z"
   }
  }
 }
