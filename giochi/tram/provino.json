@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:59:22.668Z",
+ "aggiornato": "2026-12-19T12:59:29.097Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -54,6 +54,11 @@
   "i-il-pizzaiolo-che-regala-la-pizza-ai-se": {
    "v": "si",
    "t": "Il pizzaiolo che regala la pizza ai senzatetto ogni sera",
+   "tipo": "innocenti"
+  },
+  "i-una-bambina-che-ha-appena-imparato-a-l": {
+   "v": "no",
+   "t": "Una bambina che ha appena imparato a leggere",
    "tipo": "innocenti"
   }
  }
