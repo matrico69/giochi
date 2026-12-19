@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:59:39.531Z",
+ "aggiornato": "2026-12-19T13:59:48.518Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -48,6 +48,12 @@
    "nota": "il tavolo è talgiato",
    "img": "279x291",
    "quando": "2026-12-19T13:59:37.031Z"
+  },
+  "c-uno-che-insulta-i-bambini-online-per-s": {
+   "v": "nota",
+   "img": "279x267",
+   "nota": "non c'è il tavolo",
+   "quando": "2026-12-19T13:59:46.016Z"
   }
  }
 }
