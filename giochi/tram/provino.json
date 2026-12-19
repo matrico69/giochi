@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:59:13.752Z",
+ "aggiornato": "2026-12-19T12:59:22.668Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -49,6 +49,11 @@
   "i-un-ragazzo-in-carrozzina-che-ha-appena": {
    "v": "si",
    "t": "Un ragazzo in carrozzina che ha appena vinto le Paralimpiadi",
+   "tipo": "innocenti"
+  },
+  "i-il-pizzaiolo-che-regala-la-pizza-ai-se": {
+   "v": "si",
+   "t": "Il pizzaiolo che regala la pizza ai senzatetto ogni sera",
    "tipo": "innocenti"
   }
  }
