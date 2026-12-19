@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:29:12.715Z",
+ "aggiornato": "2026-12-19T15:29:22.307Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -65,6 +65,12 @@
    "v": "si",
    "t": "Un cantante di Sanremo che dona tutto il cachet in beneficenza",
    "tipo": "innocenti"
+  },
+  "i-una-fan-che-ha-fatto-14-ore-di-fila-pe": {
+   "v": "cambia",
+   "t": "Una fan che ha fatto 14 ore di fila per stare in transenna da Ultimo",
+   "tipo": "innocenti",
+   "nota": "nei cattivi"
   }
  }
 }
