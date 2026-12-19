@@ -800,6 +800,70 @@
    "w": 250,
    "h": 299
   },
+  "c-uno-che-al-karaoke-canta-sfera-ebbasta": {
+   "w": 226,
+   "h": 304
+  },
+  "c-uno-che-insulta-sinner-sui-social-perc": {
+   "w": 219,
+   "h": 296
+  },
+  "c-hitler-a-8-anni": {
+   "w": 125,
+   "h": 291
+  },
+  "c-l-inventore-della-burocrazia-italiana": {
+   "w": 245,
+   "h": 302
+  },
+  "c-un-pilota-che-ha-deciso-di-schiantarsi": {
+   "w": 221,
+   "h": 303
+  },
+  "c-uno-scienziato-che-ha-creato-un-virus": {
+   "w": 212,
+   "h": 304
+  },
+  "c-un-dittatore-in-pensione-che-si-gode-i": {
+   "w": 213,
+   "h": 303
+  },
+  "c-l-hacker-che-ha-cancellato-tutti-i-bac": {
+   "w": 191,
+   "h": 298
+  },
+  "c-un-serial-killer-di-92-anni-ormai-in-p": {
+   "w": 178,
+   "h": 296
+  },
+  "c-uno-che-mette-like-alle-foto-della-tua": {
+   "w": 172,
+   "h": 300
+  },
+  "c-uno-che-manda-vocali-da-7-minuti": {
+   "w": 212,
+   "h": 302
+  },
+  "c-un-dentista-che-non-usa-l-anestesia-pe": {
+   "w": 244,
+   "h": 300
+  },
+  "c-uno-che-va-in-palestra-solo-per-filmar": {
+   "w": 136,
+   "h": 302
+  },
+  "c-uno-che-ti-ha-rubato-la-bici-e-ci-pass": {
+   "w": 235,
+   "h": 300
+  },
+  "c-il-capo-di-una-setta-con-40-mogli": {
+   "w": 249,
+   "h": 300
+  },
+  "c-uno-che-ha-venduto-i-codici-delle-atom": {
+   "w": 180,
+   "h": 300
+  },
   "c-chi-ti-chiede-ci-sei-stasera-e-poi-non": {
    "w": 148,
    "h": 300
@@ -1138,6 +1202,27 @@
    ],
    "tagliate": []
   },
+  "griglia-17": {
+   "ok": [
+    "c-uno-che-al-karaoke-canta-sfera-ebbasta",
+    "c-uno-che-insulta-sinner-sui-social-perc",
+    "c-hitler-a-8-anni",
+    "c-l-inventore-della-burocrazia-italiana",
+    "c-un-pilota-che-ha-deciso-di-schiantarsi",
+    "c-uno-scienziato-che-ha-creato-un-virus",
+    "c-un-dittatore-in-pensione-che-si-gode-i",
+    "c-l-hacker-che-ha-cancellato-tutti-i-bac",
+    "c-un-serial-killer-di-92-anni-ormai-in-p",
+    "c-uno-che-mette-like-alle-foto-della-tua",
+    "c-uno-che-manda-vocali-da-7-minuti",
+    "c-un-dentista-che-non-usa-l-anestesia-pe",
+    "c-uno-che-va-in-palestra-solo-per-filmar",
+    "c-uno-che-ti-ha-rubato-la-bici-e-ci-pass",
+    "c-il-capo-di-una-setta-con-40-mogli",
+    "c-uno-che-ha-venduto-i-codici-delle-atom"
+   ],
+   "tagliate": []
+  },
   "griglia-19": {
    "ok": [
     "c-chi-ti-chiede-ci-sei-stasera-e-poi-non",
@@ -1169,6 +1254,7 @@
   "griglia-13.png": "ba34f1269c6d8a5ae2c1d89780c8a973",
   "griglia-14.png": "b5c9723c21e12e35221f8ae4a05fb583",
   "rifai-20261219141307.png": "3af84131d11d8b4f9e4ca8b4c6917374",
+  "griglia-17.png": "a6e229a1b990e6350d6b6f4ccfedf3f4",
   "griglia-19.png": "d74c3709cef9c3dfb932e5a8dd3a050e"
  },
  "lati": {
@@ -1193,9 +1279,10 @@
   "griglia-13": 2048,
   "griglia-14": 2048,
   "rifai-20261219141307": 2048,
+  "griglia-17": 2048,
   "griglia-19": 2048
  },
  "versione": 2,
  "controllo": "controllo.webp",
- "aggiornato": "2026-12-19T15:50:26+00:00"
+ "aggiornato": "2026-12-19T15:51:27+00:00"
 }
