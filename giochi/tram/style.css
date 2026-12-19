@@ -192,3 +192,15 @@ body.tm-on #timer { display: none !important; }
 .tmp-mod.k-con { box-shadow: 0 4px 0 #C0703C; } .tmp-mod.k-leg { box-shadow: 0 4px 0 #C2588E; }
 .tmp-mod.k-num { box-shadow: 0 4px 0 #4C93BF; } .tmp-mod.k-spi { box-shadow: 0 4px 0 #5E1036; }
 .tm-c.m1 .tm-mod, .tm-c.m2 .tm-mod { -webkit-line-clamp: 3; }
+
+/* 🎨 IMMAGINI NUOVE (19/12): sfondo largo come la carta, piedi esattamente sulla rotaia (--rot = altezza
+   della rotaia misurata dal robot), personaggi tutti alla stessa scala (altezza inline: 100% = adulto), ombra sotto */
+.tm-quadro.sf2 { background-position: center; }
+.tm-quadro.sf2 .tm-vis { top: 3%; bottom: calc((1 - var(--rot)) * 100% - 4px); isolation: isolate; }
+.tm-quadro.sf2 .tm-img.scala { max-height: none; max-width: 90%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.tm-quadro.sf2 .tm-vis::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 46%; max-width: 150px; height: 14px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.38), transparent); z-index: -1; }
+.tm-c.con-mod .tm-quadro.sf2 .tm-img.scala { max-width: 100%; }
+.tm-foto .tm-img.scala { height: auto !important; max-height: 120px; }
+.tmp-q.sf2 { position: relative; height: auto; aspect-ratio: 2.75; padding: 0; background-position: center; }
+.tmp-q.sf2 img { position: absolute; left: 50%; translate: -50% 0; bottom: calc((1 - var(--rot)) * 100% - 3px); max-width: 80%; max-height: none; object-fit: contain; object-position: bottom; }
+.tmp-q.sf2 span { position: absolute; left: 50%; translate: -50% 0; bottom: calc((1 - var(--rot)) * 100% - 6px); font-size: 52px; }

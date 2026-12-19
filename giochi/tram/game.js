@@ -25,6 +25,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const caso = a => a[Math.floor(Math.random() * a.length)];
 const STOP = Symbol('stop');
 const IMG = new URL('img/', import.meta.url).href;
+const IMG2 = new URL('img2/', import.meta.url).href;   // carte nuove (robot prepara_tram2.py)
 
 // geometria della scena (px della tela 1600×900): servono al tram che corre sui binari
 const G = { x0: 270, cw: 440, gap: 30, y: [173, 493], yb: 333 };
@@ -67,6 +68,9 @@ export default {
     } catch { }
     let FOTO = { carte: new Set(), sfondi: 0 };
     try { const e = await ctx.loadJSON('img/elenco.json'); FOTO = { carte: new Set(e.carte || []), sfondi: +e.sfondi || 0 }; } catch { }
+    // 🎨 immagini nuove (19/12): personaggi alla stessa scala + sfondi larghi con la rotaia misurata
+    let FOTO2 = { carte: {}, sfondi: [] };
+    try { const e = await ctx.loadJSON('img2/elenco.json'); FOTO2 = { carte: e.carte || {}, sfondi: e.sfondi || [] }; } catch { }
     const SQ = nomiSquadre();
     const conTel = p => p && !p.local && p.connected !== false;
     const attendi = ms => new Promise(r => setTimeout(r, ms));
@@ -129,8 +133,15 @@ export default {
     // ---------- invio ai telefoni (ricordato per chi si ricollega) ----------
     const manda = (pid, view, data) => { ultimo.set(pid, { view, data }); ctx.sendTo(pid, view, data); };
     const aspetta = (pid, o) => { ultimo.set(pid, { wait: o }); ctx.phoneWait(pid, o); };
-    const sfondoDi = c => FOTO.sfondi ? `${IMG}sfondo-${(c.t.length % FOTO.sfondi) + 1}.webp` : null;
-    const pubCarta = c => ({ t: c.t, e: c.e, tipo: c.tipo, img: c.id && FOTO.carte.has(c.id) ? IMG + c.id + '.webp' : null, sf: sfondoDi(c), pg: c.pg || null, mods: c.mods.map(m => m.t) });
+    // sfondo: quelli nuovi (con `rot` = altezza della rotaia, 0..1) se ci sono, se no i vecchi
+    const sfondoDi = c => {
+      if (FOTO2.sfondi.length) { const s = FOTO2.sfondi[c.t.length % FOTO2.sfondi.length]; return { url: IMG2 + s.file, rot: s.rot }; }
+      return FOTO.sfondi ? { url: `${IMG}sfondo-${(c.t.length % FOTO.sfondi) + 1}.webp`, rot: 0 } : null;
+    };
+    // immagine del personaggio: nuova (con altezza: 300 = adulto) o vecchia
+    const imgDi = c => c.id && FOTO2.carte[c.id] ? { url: IMG2 + c.id + '.webp', h: FOTO2.carte[c.id].h / 300 }
+      : c.id && FOTO.carte.has(c.id) ? { url: IMG + c.id + '.webp', h: 0 } : null;
+    const pubCarta = c => { const im = imgDi(c), sf = sfondoDi(c); return { t: c.t, e: c.e, tipo: c.tipo, img: im?.url || null, hh: im?.h || 0, sf: sf?.url || null, rot: sf?.rot || 0, pg: c.pg || null, mods: c.mods.map(m => m.t) }; };
     const pubBinari = () => binari.map(b => b.filter(Boolean).map(pubCarta));
 
     // ---------- tempo ----------
@@ -514,7 +525,8 @@ export default {
     // ======================================================
     function visuale(c, size = 150) {
       if (c.pg) return `<div class="tm-pg">${renderAvatar(c.pg, { size })}</div>`;
-      if (c.id && FOTO.carte.has(c.id)) return `<img class="tm-img" src="${IMG + c.id}.webp" alt="">`;
+      const im = imgDi(c);
+      if (im) return `<img class="tm-img${im.h ? ' scala' : ''}" src="${im.url}" alt=""${im.h ? ` style="height:${(im.h * 100).toFixed(1)}%"` : ''}>`;
       return `<span class="tm-e">${c.e}</span>`;
     }
     function carta(c, i) {
@@ -522,7 +534,7 @@ export default {
       const n = MAIU(c.t).length;
       const sf = sfondoDi(c);
       return `<div class="tm-c ${c.tipo}${c.mods.length ? ' con-mod m' + c.mods.length : ''}" data-i="${i}">
-        <div class="tm-quadro${sf ? ' sf' : ''}"${sf ? ` style="--sf:url('${sf}')"` : ''}>
+        <div class="tm-quadro${sf ? ' sf' : ''}${sf?.rot ? ' sf2' : ''}"${sf ? ` style="--sf:url('${sf.url}')${sf.rot ? `;--rot:${sf.rot}` : ''}"` : ''}>
           <div class="tm-vis">${visuale(c, 130)}</div>
           <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod${m.k ? ' k-' + m.k : ''}">${m.e} ${esc(m.t)}</div>`).join('')}</div>
           <i class="tm-boom">💥</i>
@@ -635,7 +647,7 @@ export default {
     css();
     const root = api.root, esc = api.esc;
     const MA = s => String(s || '').toLocaleUpperCase('it-IT');
-    const vis = c => `<div class="tmp-q"${c.sf ? ` style="background-image:url('${c.sf}')"` : ''}>${c.pg ? api.renderAvatar(c.pg, { size: 130 }) : c.img ? `<img src="${c.img}" alt="">` : `<span>${c.e}</span>`}</div>`;
+    const vis = c => `<div class="tmp-q${c.rot ? ' sf2' : ''}"${c.sf ? ` style="background-image:url('${c.sf}')${c.rot ? `;--rot:${c.rot}` : ''}"` : ''}>${c.pg ? api.renderAvatar(c.pg, { size: 130 }) : c.img ? `<img src="${c.img}" alt=""${c.hh ? ` style="height:${(c.hh * 78).toFixed(1)}%"` : ''}>` : `<span>${c.e}</span>`}</div>`;
     const lista = (b, s, nomi) => `<div class="tmp-bin t${s}"><h4>${nomi[s].emoji} ${esc(nomi[s].nome)}</h4>${b.map(c => `<div class="tmp-riga ${c.tipo}"><b>${c.e} ${esc(MA(c.t))}</b>${c.mods.map(m => `<i>${esc(m)}</i>`).join('')}</div>`).join('')}</div>`;
 
     if (view === 'posto') {

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🎨 Griglie del Tram</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    /* 🎨 GRIGLIE DEL TRAM (19/12/2026): Marco copia il prompt, lo fa a Gemini, trascina qui
+       l'immagine: la pagina la chiama col nome giusto e la carica su GitHub
+       (giochi/tram/originali2/), il robot (tools/prepara_tram2.py) la ritaglia. */
+    html, body { height: auto; min-height: 100%; }
+    body { margin: 0; background: #FFF6E9; color: #2A2433; font-family: var(--font); overflow: auto; }
+    body::before { display: none; }
+    header { background: #2A2433; color: #fff; padding: 14px 16px; }
+    header h1 { margin: 0; font: 700 26px var(--font-title); }
+    header p { margin: 6px 0 0; opacity: .8; font-size: 14px; }
+    main { max-width: 900px; margin: 0 auto; padding: 12px 12px 80px; }
+    .box { background: #fff; border-radius: 18px; padding: 14px; margin: 12px 0; box-shadow: 0 3px 0 #EADBC6; }
+    .box h2 { margin: 0 0 8px; font: 700 20px var(--font-title); }
+    .passi { margin: 0; padding-left: 20px; line-height: 1.6; font-weight: 600; }
+    .btn2 { border: 0; border-radius: 12px; padding: 9px 14px; font: 800 14px var(--font); background: #F4EDE2; color: #2A2433; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn2.giallo { background: #FFD85C; } .btn2.verde { background: #6BD49A; color: #fff; } .btn2.scuro { background: #2A2433; color: #fff; }
+    .riga { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; border-top: 1.5px dashed #EADBC6; padding: 10px 0; }
+    .riga:first-of-type { border-top: 0; }
+    .num { font: 700 28px var(--font-title); text-align: center; }
+    .nomi { font-size: 12.5px; line-height: 1.35; opacity: .8; }
+    .nomi b { font-size: 15px; opacity: 1; display: block; margin-bottom: 2px; }
+    .az { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 170px; }
+    .drop { border: 2.5px dashed #C9B89F; border-radius: 12px; padding: 8px; text-align: center; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .drop.su { background: #FFF0C2; border-color: #E5A800; }
+    .st { font-size: 13px; font-weight: 800; text-align: center; }
+    .ok { color: #2F9E62; } .attesa { color: #B07A00; } .male { color: #C0392B; }
+    .riga.fatta { opacity: .75; }
+    .avviso { background: #FFF0C2; border-radius: 14px; padding: 10px 12px; margin: 10px 0; font-weight: 700; font-size: 14px; }
+    #toast { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; background: #2A2433; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; opacity: 0; transition: .3s; pointer-events: none; z-index: 9; }
+    #toast.on { opacity: 1; }
+    .controllo img { width: 100%; border-radius: 12px; display: block; }
+    .chip { display: inline-block; background: #FDE3E3; color: #8E2A2A; border-radius: 999px; padding: 2px 9px; margin: 2px; font-size: 12.5px; font-weight: 800; }
+    @media (max-width: 600px) { .riga { grid-template-columns: 44px 1fr; } .az { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🎨 Griglie del Tram</h1>
+  <p>Copia il prompt → incollalo in Gemini → trascina qui l'immagine. Al nome e al caricamento ci pensa la pagina.</p>
+</header>
+<main id="main">Carico…</main>
+<div id="toast"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script type="module">
+import * as GH from './js/github.js';
+
+const DIR = 'giochi/tram/originali2';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
+let G, EL = null, caricati = new Set(), ghOk = false, bersaglio = null;
+
+async function carica() {
+  G = await (await fetch('giochi/tram/griglie-nuove.json', { cache: 'no-store' })).json();
+  try { EL = await (await fetch('giochi/tram/img2/elenco.json', { cache: 'no-store' })).json(); } catch { EL = null; }
+  ghOk = GH.token() ? (await GH.verifica()).ok : false;
+  caricati = new Set();
+  if (ghOk) { try { (await GH.elenco(DIR)).forEach(f => caricati.add(f.name.replace(/\.[a-z]+$/i, ''))); } catch { } }
+  disegna();
+}
+
+function statoGriglia(g) {
+  const nome = 'griglia-' + String(g.n).padStart(2, '0');
+  const e = EL?.griglie?.[nome];
+  if (e) return e.tagliate?.length ? `<span class="male">🔴 ${e.tagliate.length} da rifare</span>` : `<span class="ok">✅ ${e.ok.length} carte pronte</span>`;
+  if (caricati.has(nome)) return '<span class="attesa">⏳ caricata, il robot sta ritagliando…</span>';
+  return '';
+}
+function statoSfondo(s) {
+  const nome = 'sfondo-' + s.n;
+  if (EL?.sfondi?.some(x => x.n === s.n)) return '<span class="ok">✅ pronto</span>';
+  if (caricati.has(nome)) return '<span class="attesa">⏳ caricato…</span>';
+  return '';
+}
+const tagliate = () => [...new Set(EL?.tagliate || [])];
+
+function disegna() {
+  const t = tagliate();
+  const fatte = G.griglie.filter(g => EL?.griglie?.['griglia-' + String(g.n).padStart(2, '0')]).length;
+  document.getElementById('main').innerHTML = `
+    ${ghOk ? '' : `<div class="avviso">🔑 Per caricare serve la chiave GitHub dello Studio in questo browser. <button class="btn2 scuro" id="chiave">Incolla la chiave</button></div>`}
+    <div class="box"><h2>1️⃣ Prima volta: prepara Gemini</h2>
+      <ol class="passi">
+        <li>Apri una chat NUOVA di Gemini e usa sempre quella.</li>
+        <li>Scarica questi due file e allegali al primo messaggio: <a class="btn2" href="giochi/tram/kit/guida-4x4.png" download="guida-4x4.png">📐 Guida</a> <a class="btn2" href="giochi/tram/kit/stile.png" download="stile.png">🎨 Stile</a></li>
+        <li>Per ogni griglia: <b>📋 Copia prompt</b>, incollalo in Gemini <b>con la guida allegata di nuovo</b>, scarica l'immagine e trascinala nella sua riga (o toccala per sceglierla).</li>
+      </ol>
+    </div>
+    <div class="box"><h2>2️⃣ Sfondi (${G.sfondi.length})</h2>
+      ${G.sfondi.map(s => `<div class="riga"><div class="num">🏞️${s.n}</div><div class="nomi"><b>${esc(s.nome)}</b>Formato larghissimo (21:9) con il binario dritto in basso.</div>
+        <div class="az"><button class="btn2 giallo" data-copia="s${s.n}">📋 Copia prompt</button><div class="drop" data-su="sfondo-${s.n}">⬆️ Trascina qui</div><div class="st">${statoSfondo(s)}</div></div></div>`).join('')}
+    </div>
+    <div class="box"><h2>3️⃣ Personaggi: ${G.griglie.length} griglie da 16 · ${fatte} fatte</h2>
+      ${G.griglie.map(g => { const nome = 'griglia-' + String(g.n).padStart(2, '0'); const fatta = !!EL?.griglie?.[nome]; return `<div class="riga ${fatta ? 'fatta' : ''}"><div class="num">${g.n}</div>
+        <div class="nomi"><b>${g.ids.some(i => /^c-/.test(i)) ? (g.ids.every(i => /^c-/.test(i)) ? '😈 Cattivi' : '😇😈 Misti') : '😇 Innocenti'}</b>${g.nomi.map(esc).join(' · ')}</div>
+        <div class="az"><button class="btn2 giallo" data-copia="g${g.n}">📋 Copia prompt</button><div class="drop" data-su="${nome}">⬆️ Trascina qui</div><div class="st">${statoGriglia(g)}</div></div></div>`; }).join('')}
+    </div>
+    <div class="box"><h2>4️⃣ Da rifare ${t.length ? `(${t.length})` : ''}</h2>
+      ${t.length ? `<p style="margin:0 0 8px;font-weight:600">Il robot ha scartato queste perché tagliate o storte. Una griglia sola le rifà tutte:</p>
+        <div>${t.slice(0, 16).map(i => `<span class="chip">${esc(G.desc[i] || i)}</span>`).join('')}</div>
+        <div class="az" style="margin-top:10px;max-width:320px"><button class="btn2 giallo" data-copia="rifai">📋 Copia prompt dei rifacimenti</button><div class="drop" data-su="rifai">⬆️ Trascina qui</div></div>`
+        : '<p style="margin:0;font-weight:600;opacity:.7">Niente da rifare 🎉 (il robot le segna qui da solo)</p>'}
+    </div>
+    ${EL?.controllo ? `<div class="box controllo"><h2>🔍 Foglio di controllo</h2><p style="margin:0 0 8px;font-weight:600;opacity:.75">Tutte le carte pronte già sui binari. Aggiornato: ${new Date(EL.aggiornato).toLocaleString('it-IT')}</p><img src="giochi/tram/img2/${EL.controllo}?v=${encodeURIComponent(EL.aggiornato)}" alt=""></div>` : ''}
+    <p style="text-align:center"><button class="btn2" id="ricarica">🔄 Aggiorna lo stato</button></p>`;
+}
+
+function promptDi(k) {
+  if (k[0] === 's') return G.sfondi.find(s => s.n === +k.slice(1)).prompt;
+  if (k[0] === 'g') return G.griglie.find(g => g.n === +k.slice(1)).prompt;
+  const ids = tagliate().slice(0, 16);
+  return `Griglia 4×4 (16 caselle uguali) di personaggi separati.\n${G.stile}\n\nOrdine: da sinistra a destra, riga per riga dall'alto. Fai ESATTAMENTE questi soggetti, nello stesso ordine:\n`
+    + ids.map((i, j) => `${j + 1}. ${G.desc[i] || i}`).join('\n') + (ids.length < 16 ? `\nLe ultime ${16 - ids.length} caselle restano VUOTE.` : '');
+}
+async function copia(k) {
+  const t = promptDi(k);
+  try { await navigator.clipboard.writeText(t); toast('📋 Copiato! Incollalo in Gemini con la guida allegata'); }
+  catch { prompt('Copia il testo:', t); }
+}
+
+async function manda(dove, file) {
+  if (!ghOk) return toast('🔑 Prima incolla la chiave dello Studio');
+  if (!file || !file.type.startsWith('image/')) return toast('Non è un\'immagine');
+  const ext = (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+  let nome = dove;
+  if (dove === 'rifai') {
+    nome = 'rifai-' + new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+    await GH.scrivi(`${DIR}/${nome}.json`, { ids: tagliate().slice(0, 16) }, '🎨 Tram: rifacimenti');
+  }
+  toast('⏳ Carico ' + nome + '…');
+  try {
+    // tolgo eventuali versioni vecchie con un'altra estensione
+    if (dove !== 'rifai') for (const e of ['png', 'jpg', 'webp']) if (e !== ext) { try { await GH.cancella(`${DIR}/${nome}.${e}`, 'Tram: tolta versione vecchia'); } catch { } }
+    await GH.scrivi(`${DIR}/${nome}.${ext}`, file, `🎨 Tram: ${nome}`);
+    caricati.add(nome); toast('✅ ' + nome + ' caricata! Il robot la ritaglia in 1-2 minuti'); disegna();
+  } catch (e) { toast('⚠️ Non caricata: ' + (e.dettagli || e.message)); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copia],[data-su],#ricarica,#chiave');
+  if (!b) return;
+  if (b.dataset.copia) return copia(b.dataset.copia);
+  if (b.dataset.su) { bersaglio = b.dataset.su; document.getElementById('file').click(); return; }
+  if (b.id === 'ricarica') return carica();
+  if (b.id === 'chiave') { const t = prompt('Incolla la chiave GitHub dello Studio (github_pat_…)'); if (t) { GH.salvaToken(t); carica(); } }
+});
+document.getElementById('file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f && bersaglio) manda(bersaglio, f); });
+document.addEventListener('dragover', e => { const d = e.target.closest('.drop'); if (d) { e.preventDefault(); d.classList.add('su'); } });
+document.addEventListener('dragleave', e => e.target.closest('.drop')?.classList.remove('su'));
+document.addEventListener('drop', e => { const d = e.target.closest('.drop'); if (!d) return; e.preventDefault(); d.classList.remove('su'); manda(d.dataset.su, e.dataTransfer.files[0]); });
+setInterval(() => { if (document.visibilityState === 'visible' && [...caricati].length) carica(); }, 60000);
+carica();
+</script>
+</body>
+</html>

@@ -19,6 +19,8 @@ on:
       - '.github/workflows/collaudo.yml'
       - '!giochi/*/originali/**'
       - '!giochi/tram/img/**'
+      - '!giochi/tram/img2/**'
+      - '!giochi/tram/kit/**'
       - '!giochi/*/PROMPT*'
   schedule:
     - cron: '17 2 * * 0'
