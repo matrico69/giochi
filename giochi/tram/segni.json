@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:58:00.980Z",
+ "aggiornato": "2026-12-19T13:58:10.906Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -24,6 +24,12 @@
    "nota": "il nonno non ha le gambe",
    "img": "292x303",
    "quando": "2026-12-19T13:57:58.479Z"
+  },
+  "i-un-vecchio-maestro-di-scacchi-che-inse": {
+   "v": "nota",
+   "img": "301x268",
+   "nota": "il tavolo è tagliato",
+   "quando": "2026-12-19T13:58:08.404Z"
   }
  }
 }
