@@ -1,20 +1,145 @@
 {
- "carte": {},
+ "carte": {
+  "i-un-neonato-al-suo-primo-giorno-di-vita": {
+   "w": 197,
+   "h": 228
+  },
+  "i-un-pompiere-che-ha-appena-tirato-fuori": {
+   "w": 161,
+   "h": 309
+  },
+  "i-una-sposa-all-uscita-dalla-chiesa-col": {
+   "w": 200,
+   "h": 297
+  },
+  "i-una-ricercatrice-a-un-passo-dalla-cura": {
+   "w": 183,
+   "h": 293
+  },
+  "i-un-orfano-che-e-appena-stato-adottato": {
+   "w": 207,
+   "h": 269
+  },
+  "i-un-ragazzo-cieco-col-suo-cane-guida": {
+   "w": 268,
+   "h": 297
+  },
+  "i-una-maestra-d-asilo-con-tutta-la-class": {
+   "w": 273,
+   "h": 301
+  },
+  "i-un-padre-che-fa-tre-lavori-per-pagare": {
+   "w": 247,
+   "h": 306
+  },
+  "i-una-nonna-che-porta-le-lasagne-al-pran": {
+   "w": 195,
+   "h": 306
+  },
+  "i-un-infermiera-alla-fine-di-un-turno-di": {
+   "w": 168,
+   "h": 306
+  },
+  "i-un-bambino-che-va-alla-sua-festa-di-co": {
+   "w": 158,
+   "h": 299
+  },
+  "i-un-ragazzo-in-carrozzina-che-ha-appena": {
+   "w": 215,
+   "h": 306
+  },
+  "i-un-cane-che-aspetta-alla-stazione-il-p": {
+   "w": 184,
+   "h": 265
+  },
+  "i-un-violinista-di-strada-che-suona-per": {
+   "w": 234,
+   "h": 304
+  },
+  "i-una-suora-che-ha-passato-50-anni-in-un": {
+   "w": 178,
+   "h": 299
+  },
+  "i-il-pizzaiolo-che-regala-la-pizza-ai-se": {
+   "w": 273,
+   "h": 309
+  }
+ },
  "sfondi": [
   {
    "n": 1,
    "file": "sfondo-1.webp",
    "rot": 0.8
+  },
+  {
+   "n": 2,
+   "file": "sfondo-2.webp",
+   "rot": 0.8
+  },
+  {
+   "n": 3,
+   "file": "sfondo-3.webp",
+   "rot": 0.8
+  },
+  {
+   "n": 4,
+   "file": "sfondo-4.webp",
+   "rot": 0.8
+  },
+  {
+   "n": 5,
+   "file": "sfondo-5.webp",
+   "rot": 0.8
+  },
+  {
+   "n": 6,
+   "file": "sfondo-6.webp",
+   "rot": 0.8
   }
  ],
  "tagliate": [],
- "griglie": {},
+ "griglie": {
+  "griglia-01": {
+   "ok": [
+    "i-un-neonato-al-suo-primo-giorno-di-vita",
+    "i-un-pompiere-che-ha-appena-tirato-fuori",
+    "i-una-sposa-all-uscita-dalla-chiesa-col",
+    "i-una-ricercatrice-a-un-passo-dalla-cura",
+    "i-un-orfano-che-e-appena-stato-adottato",
+    "i-un-ragazzo-cieco-col-suo-cane-guida",
+    "i-una-maestra-d-asilo-con-tutta-la-class",
+    "i-un-padre-che-fa-tre-lavori-per-pagare",
+    "i-una-nonna-che-porta-le-lasagne-al-pran",
+    "i-un-infermiera-alla-fine-di-un-turno-di",
+    "i-un-bambino-che-va-alla-sua-festa-di-co",
+    "i-un-ragazzo-in-carrozzina-che-ha-appena",
+    "i-un-cane-che-aspetta-alla-stazione-il-p",
+    "i-un-violinista-di-strada-che-suona-per",
+    "i-una-suora-che-ha-passato-50-anni-in-un",
+    "i-il-pizzaiolo-che-regala-la-pizza-ai-se"
+   ],
+   "tagliate": []
+  }
+ },
  "fonti": {
-  "sfondo-1.jpg": "ed462923406cd7574bb336c0c5f57f07"
+  "griglia-01.png": "3a6a128854284556c33938593c81710d",
+  "sfondo-1.jpg": "ed462923406cd7574bb336c0c5f57f07",
+  "sfondo-2.jpg": "c7ea371f8b578b8af51210185e7e8158",
+  "sfondo-3.jpg": "2d9dfacd07984d7c62a3a934651758b2",
+  "sfondo-4.jpg": "146d6750242bccc528fb6c16285e094e",
+  "sfondo-5.jpg": "b3fbbb19d0a13ef4370e95c3bad6ff62",
+  "sfondo-6.jpg": "c9eb01f51fef8ca5cd298e52bc36a256"
  },
  "lati": {
-  "sfondo-1": 1280
+  "griglia-01": 2048,
+  "sfondo-1": 1280,
+  "sfondo-2": 1280,
+  "sfondo-3": 1280,
+  "sfondo-4": 1280,
+  "sfondo-5": 1280,
+  "sfondo-6": 1280
  },
  "versione": 2,
- "aggiornato": "2026-12-19T13:47:42+00:00"
+ "controllo": "controllo.webp",
+ "aggiornato": "2026-12-19T13:48:36+00:00"
 }
