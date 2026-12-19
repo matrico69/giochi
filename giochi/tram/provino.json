@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:15.648Z",
+ "aggiornato": "2026-12-19T15:31:22.691Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -191,6 +191,11 @@
    "v": "nuova",
    "tipo": "innocenti",
    "t": "metti totti"
+  },
+  "c-un-bagarino-che-rivende-i-biglietti-di": {
+   "v": "si",
+   "t": "Un bagarino che rivende i biglietti di Taylor Swift a 3000 euro",
+   "tipo": "cattivi"
   }
  }
 }
