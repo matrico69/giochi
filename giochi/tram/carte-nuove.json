@@ -767,6 +767,21 @@
    "t": "Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni",
    "id": "i-il-pilota-ferrari-che-sta-per-vincere",
    "vip": true
+  },
+  {
+   "e": "👁️",
+   "t": "Un cieco che oggi, dopo l'operazione, vede per la prima volta",
+   "id": "i-un-cieco-che-oggi-dopo-l-operazione-ve"
+  },
+  {
+   "e": "✈️",
+   "t": "L'unico sopravvissuto di un incidente aereo, che sta tornando a casa a piedi",
+   "id": "i-l-unico-sopravvissuto-di-un-incidente"
+  },
+  {
+   "e": "🩺",
+   "t": "Il chirurgo che tra un'ora deve operare tua madre",
+   "id": "i-il-chirurgo-che-tra-un-ora-deve-operar"
   }
  ],
  "cattivi": [
@@ -1512,6 +1527,11 @@
    "e": "🔊",
    "t": "Chi mette gli audio a tutto volume sul treno",
    "id": "c-chi-mette-gli-audio-a-tutto-volume-sul"
+  },
+  {
+   "e": "🐈",
+   "t": "Uno che ha avvelenato il gatto del vicino perché miagolava",
+   "id": "c-uno-che-ha-avvelenato-il-gatto-del-vic"
   }
  ],
  "modificatori": [
@@ -4042,6 +4062,18 @@
    "t": "…ha i biglietti per la finale di Champions, e te li regala",
    "id": "m-ha-i-biglietti-per-la-finale-di-champi",
    "vip": true
+  },
+  {
+   "k": "rib",
+   "e": "⏳",
+   "t": "…ha comunque 3 giorni di vita",
+   "id": "m-ha-comunque-3-giorni-di-vita"
+  },
+  {
+   "k": "leg",
+   "e": "📄",
+   "t": "…ha l'assicurazione sulla vita intestata a te",
+   "id": "m-ha-l-assicurazione-sulla-vita-intestat"
   }
  ]
 }

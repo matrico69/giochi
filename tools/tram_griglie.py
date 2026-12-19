@@ -19,6 +19,16 @@ PIEDI, TESTA = .90, .07   # linee della guida (frazione della casella)
 
 # come DISEGNARE certe carte (Gemini rifiuta armi puntate, sangue, nudo): descrizione buffa ma riconoscibile
 VISTA = {
+    'i-totti-il-giorno-del-suo-ultimo-derby': 'un calciatore capitano con la maglia giallorossa numero 10 e la fascia al braccio, commosso, che saluta con la mano (gente qualunque, non un ritratto)',
+    'i-sinner-sul-match-point-della-finale-di': 'un giovane tennista coi capelli rossi ricci in completo bianco, concentratissimo, pronto a servire con la pallina in mano (gente qualunque, non un ritratto)',
+    'i-il-pilota-ferrari-che-sta-per-vincere': 'un pilota in tuta rossa col casco sotto il braccio che alza il pugno, emozionato',
+    'c-una-fan-che-si-accampa-14-ore-davanti': 'una ragazza fan con sacco a pelo arrotolato sotto il braccio, braccialetti luminosi e un cartello ULTIMO TI AMO, sguardo spiritato',
+    'c-chi-ti-chiede-ci-sei-stasera-e-poi-non': 'un tipo in pigiama e ciabatte che guarda il telefono facendo finta di niente, sorrisetto colpevole',
+    'c-chi-mette-gli-audio-a-tutto-volume-sul': "un tipo che tiene il telefono vicino all'orecchio a volume altissimo, con onde sonore enormi che escono dal telefono",
+    'i-un-cieco-che-oggi-dopo-l-operazione-ve': "un uomo che si toglie la benda dagli occhi e guarda il mondo a bocca aperta, meravigliato, con un bastone bianco nell'altra mano",
+    'i-l-unico-sopravvissuto-di-un-incidente': 'un uomo spettinato e impolverato, coi vestiti strappati e una valigia ammaccata in mano, che cammina sorridendo',
+    'i-il-chirurgo-che-tra-un-ora-deve-operar': "un chirurgo in camice verde e mascherina abbassata che guarda l'orologio, con il bisturi in mano",
+    'c-uno-che-ha-avvelenato-il-gatto-del-vic': 'un vecchio arcigno in vestaglia che porge una ciotolina con un teschio disegnato sopra, ghigno cattivo (niente gatto morto)',
     # ⭐ stile ribaltone (19/12): VIP disegnati come gente qualunque, niente ritratti
     'i-sinner-la-sera-prima-della-finale-degl': 'un giovane tennista coi capelli rossi ricci, in tuta, con la racchetta in spalla e un trofeo che sogna sopra la testa (non un ritratto di una persona vera)',
     'i-geolier-il-giorno-del-suo-primo-concer': 'un giovane rapper con felpa larga, catenina e microfono, emozionato davanti a uno stadio (non un ritratto di una persona vera)',
@@ -108,7 +118,16 @@ Regole per OGNI casella:
 - un adulto occupa tutta l'altezza tra le due linee; bambini, animali e oggetti in proporzione più piccoli;
 - in piedi, di fronte o di tre quarti, niente pavimento, niente ombre per terra, niente scenario, niente scritte (tranne quelle indicate);
 - SFONDO TRASPARENTE. Se non puoi, sfondo MAGENTA pieno #FF00FF (mai bianco, mai a scacchi).
-Niente sangue, niente armi puntate, niente nudo: tutto comico e allusivo."""
+Niente sangue, niente armi puntate, niente nudo: tutto comico e allusivo.
+
+ERRORI DA NON RIFARE (sono già successi):
+- personaggi SEDUTI o dietro un tavolo/letto/banco: venivano senza gambe o col mobile tagliato → tutti IN PIEDI, gambe e scarpe visibili;
+- oggetti appoggiati sul nulla (un portatile, una torta): gli oggetti si tengono IN MANO, niente supporti;
+- mani o pezzi di altri personaggi che entrano nella casella (es. una mano che indica): ogni casella ha SOLO il suo soggetto;
+- veli, foulard o copricapi non richiesti: niente sulla testa se la descrizione non lo dice;
+- personaggi in ginocchio o piegati che finiscono più in alto degli altri: tutti con i piedi sulla linea verde;
+- figure che toccano o superano il bordo della casella: lascia sempre aria intorno;
+- facce di persone famose vere: disegna SEMPRE gente qualunque, anche se la descrizione nomina un VIP."""
 
 def guida():
     im = Image.new('RGB', (CELLA * N, CELLA * N), 'white')
@@ -153,7 +172,11 @@ def main():
     dove = os.path.join(R, 'griglie-nuove.json')
     vecchio = json.load(open(dove)) if os.path.exists(dove) else {'griglie': []}
     griglie = [g for g in vecchio.get('griglie', []) if any(i in tutte for i in g['ids'])]
-    gia = {i for g in griglie for i in g['ids']}
+    caricate = {int(f[8:10]) for f in os.listdir(os.path.join(R, 'originali2')) if f.startswith('griglia-')} if os.path.isdir(os.path.join(R, 'originali2')) else set()
+    griglie = [g for g in griglie if g.get('n') in caricate]
+    try: bocciate = {i for i, v in json.load(open(os.path.join(R, 'provino.json')))['voti'].items() if v.get('v') == 'no'}
+    except Exception: bocciate = set()
+    gia = {i for g in griglie for i in g['ids']} | bocciate
     # carte nuove: prima le normali (innocenti poi cattivi), poi le 🔞 in griglie a parte
     resto = [c for k in ('innocenti', 'cattivi') for c in d[k] if c['id'] not in gia]
     for gruppo in ([c for c in resto if not c.get('a')], [c for c in resto if c.get('a')]):

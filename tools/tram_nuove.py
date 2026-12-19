@@ -165,6 +165,9 @@ INN = """
 ⚽|Totti, il giorno del suo ultimo derby
 🎾|Sinner, sul match point della finale di Wimbledon
 🏎️|Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni
+👁️|Un cieco che oggi, dopo l'operazione, vede per la prima volta
+✈️|L'unico sopravvissuto di un incidente aereo, che sta tornando a casa a piedi
+🩺|Il chirurgo che tra un'ora deve operare tua madre
 """
 
 CAT = """
@@ -315,6 +318,7 @@ CAT = """
 🎤|Una fan che si accampa 14 ore davanti al palco di Ultimo
 🙄|Chi ti chiede "ci sei stasera?" e poi non si presenta
 🔊|Chi mette gli audio a tutto volume sul treno
+🐈|Uno che ha avvelenato il gatto del vicino perché miagolava
 """
 
 MOD = """
@@ -720,6 +724,8 @@ con|🌊|…se muore, l'Italia non vince più gli Europei
 # ✅ scelte di Marco dalle bozze (19/12)
 con|🇮🇹|…se muore, l'Italia non va ai Mondiali per altri 12 anni
 leg|🏆|…ha i biglietti per la finale di Champions, e te li regala
+rib|⏳|…ha comunque 3 giorni di vita
+leg|📄|…ha l'assicurazione sulla vita intestata a te
 """
 
 def slug(t, p):
