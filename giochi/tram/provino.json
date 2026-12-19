@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:29:22.307Z",
+ "aggiornato": "2026-12-19T15:29:27.219Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -71,6 +71,11 @@
    "t": "Una fan che ha fatto 14 ore di fila per stare in transenna da Ultimo",
    "tipo": "innocenti",
    "nota": "nei cattivi"
+  },
+  "i-un-raccattapalle-che-ha-passato-l-asci": {
+   "v": "no",
+   "t": "Un raccattapalle che ha passato l'asciugamano a Sinner in finale a Wimbledon",
+   "tipo": "innocenti"
   }
  }
 }
