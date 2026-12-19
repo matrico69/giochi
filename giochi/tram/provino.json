@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:32:03.612Z",
+ "aggiornato": "2026-12-19T15:32:16.190Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -243,10 +243,14 @@
    "tipo": "cattivi"
   },
   "c-uno-che-ha-comprato-tutti-i-biglietti": {
-   "v": "cambia",
+   "v": "no",
    "t": "Uno che ha comprato tutti i biglietti di Ultimo per rivenderli al triplo",
-   "tipo": "cattivi",
-   "nota": "ti"
+   "tipo": "cattivi"
+  },
+  "c-uno-che-chiama-la-d-urso-per-raccontar": {
+   "v": "no",
+   "t": "Uno che chiama la d'Urso per raccontare in diretta gli affari dei vicini",
+   "tipo": "cattivi"
   }
  }
 }
