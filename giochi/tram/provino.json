@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:29:32.895Z",
+ "aggiornato": "2026-12-19T15:29:37.606Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -80,6 +80,11 @@
   "i-un-concorrente-di-masterchef-che-ha-fa": {
    "v": "no",
    "t": "Un concorrente di MasterChef che ha fatto commuovere Cannavacciuolo",
+   "tipo": "innocenti"
+  },
+  "i-una-nonna-che-non-si-e-mai-persa-una-p": {
+   "v": "no",
+   "t": "Una nonna che non si è mai persa una puntata di C'è posta per te",
    "tipo": "innocenti"
   }
  }
