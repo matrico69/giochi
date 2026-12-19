@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:39.654Z",
+ "aggiornato": "2026-12-19T15:31:47.924Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -220,6 +220,21 @@
   "c-uno-che-al-concerto-di-vasco-filma-tut": {
    "v": "no",
    "t": "Uno che al concerto di Vasco filma tutto col tablet alzato davanti a te",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-ha-rigato-la-lamborghini-di-le": {
+   "v": "no",
+   "t": "Uno che ha rigato la Lamborghini di Leão per invidia",
+   "tipo": "cattivi"
+  },
+  "c-uno-chef-che-mette-la-panna-nella-carb": {
+   "v": "no",
+   "t": "Uno chef che mette la panna nella carbonara davanti a Cracco",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-fa-i-video-falsi-di-gerry-scot": {
+   "v": "no",
+   "t": "Uno che fa i video falsi di Gerry Scotti per vendere integratori",
    "tipo": "cattivi"
   }
  }
