@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T14:01:30.084Z",
+ "aggiornato": "2026-12-19T14:01:54.204Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -72,6 +72,12 @@
    "nota": "c'è una mano che lo indica, si puo fare a meno",
    "img": "302x304",
    "quando": "2026-12-19T14:01:27.582Z"
+  },
+  "c-un-hacker-che-ha-bloccato-i-computer-d": {
+   "v": "tagliata",
+   "nota": "non ha gambe e il pc è posato sul nulla",
+   "img": "284x273",
+   "quando": "2026-12-19T14:01:51.702Z"
   }
  }
 }
