@@ -5,7 +5,7 @@
 //  binario e UN CATTIVO su quello degli avversari (2 carte per binario, 18/12 Marco), poi ogni
 //  membro attacca un MODIFICATORE su qualsiasi carta (anche avversaria), max 4 per carta. Arringa a voce a
 //  turni, il giudice muove la LEVA dal telefono (si vede in diretta sulla TV) e alla fine la
-//  tira fino in fondo: il tram investe un binario, 💀 a ogni membro di quella squadra.
+//  tira fino in fondo: il tram investe un binario, una 💀 moneta morta a ogni membro di quella squadra.
 //  Vince chi prende meno 💀 (i punti in classifica = round in cui ti sei salvato).
 //  Modi: 🔄 giudice a turno (squadre rimescolate ogni round) · ⚖️ giudice fisso (squadre fisse,
 //  giudice = un giocatore o il game master).
@@ -26,6 +26,8 @@ const caso = a => a[Math.floor(Math.random() * a.length)];
 const STOP = Symbol('stop');
 const IMG = new URL('img/', import.meta.url).href;
 const IMG2 = new URL('img2/', import.meta.url).href;
+// 💀 i gettoni dei morti si chiamano 'monete morte' (Marco, 19/12)
+const mm = n => n === 1 ? '1 moneta morta' : `${n} monete morte`;
 // rimpicciolisce la scritta di una carta finché ci sta (min 10 px); usata anche da tram-griglie.html
 export function stringiNome(n) {
   if (!n.isConnected || !n.clientHeight) return;
@@ -53,7 +55,7 @@ export default {
   corto: 'Tram',
   icona: '🚋',
   colore: '#FF6F7D',
-  descrizione: 'Il dilemma del tram, ma a squadre: innocenti sul tuo binario, cattivi su quello degli altri, modificatori assurdi ovunque. Convinci il giudice a investire gli altri. Vince chi ha meno 💀.',
+  descrizione: 'Il dilemma del tram, ma a squadre: innocenti sul tuo binario, cattivi su quello degli altri, modificatori assurdi ovunque. Convinci il giudice a investire gli altri. Vince chi ha meno monete morte 💀.',
   collegamento: true,
   minGiocatori: 3,
   timerProprio: true,
@@ -221,7 +223,7 @@ export default {
           ${seg('Mazzo', adulti ? 1 : 0, [[0, '😇 Normale'], [1, '🔞 Anche adulti']])}
           ${seg('Carte con voi', conVoi ? 1 : 0, [[1, '🙋 Sì'], [0, 'No']])}
         </div>
-        <p class="tm-warn">${okk ? (modo === 'fisso' ? 'Tocca un giocatore per spostarlo: 🔴 → 🔵 → ⚖️' : 'Vince chi prende meno 💀') : modo === 'turno' ? '⚠️ Servono almeno 3 telefoni' : '⚠️ Serve almeno un telefono per squadra e un giudice (o il game master)'}</p>
+        <p class="tm-warn">${okk ? (modo === 'fisso' ? 'Tocca un giocatore per spostarlo: 🔴 → 🔵 → ⚖️' : 'Vince chi prende meno monete morte 💀') : modo === 'turno' ? '⚠️ Servono almeno 3 telefoni' : '⚠️ Serve almeno un telefono per squadra e un giudice (o il game master)'}</p>
         <div class="tm-row">${modo === 'fisso' ? '<button class="btn panna" data-a="mischia">🔀 Mischia</button>' : ''}<button class="btn big menta" data-a="via" ${okk ? '' : 'disabled'}>▶ Inizia</button></div>
       </div></div>`;
       const S = ctx.stage;
@@ -261,7 +263,7 @@ export default {
         ordineG = [];
         if (modo === 'turno') { for (let g = 0; g < giri; g++) ordineG.push(...shuffle(tutti().map(p => p.id))); totRound = ordineG.length; }
         else totRound = nRound;
-        await ctx.intermezzo('via', { titolo: 'Il Trauma del Tram', sottotitolo: 'Chi prende meno 💀 vince' }); ok();
+        await ctx.intermezzo('via', { titolo: 'Il Trauma del Tram', sottotitolo: 'Chi prende meno monete morte 💀 vince' }); ok();
         for (r = 1; r <= totRound; r++) { await round(); ok(); }
         fine();
       } catch (e) { if (e !== STOP) { console.error(e); if (vivo) fine(); } }
@@ -289,25 +291,21 @@ export default {
       leva = 0; levaMax = [0, 0]; parla = null;
       fase = 'intro';
       await ctx.intermezzo('round', { titolo: `Round ${r} di ${totRound}`, sottotitolo: `⚖️ ${nomeG()} guida il tram` }); ok();
-      for (const p of tutti()) aspetta(p.id, p.id === giudice?.id ? { title: 'Sei il GIUDICE ⚖️', text: 'Guarda i binari che si riempiono…', emoji: '⚖️' } : { title: `Sei nei ${SQ[squadra.get(p.id)]?.nome}`, text: 'Aspetta il tuo turno', emoji: SQ[squadra.get(p.id)]?.emoji || '🚋' });
+      for (const p of tutti()) aspetta(p.id, p.id === giudice?.id ? { title: 'Sei il GIUDICE ⚖️', text: 'Guarda i binari che si riempiono…', emoji: '⚖️' } : { title: `Sei nei ${SQ[squadra.get(p.id)]?.nome}`, text: 'Si gioca a turno: aspetta il tuo', emoji: SQ[squadra.get(p.id)]?.emoji || '🚋' });
 
       // ruoli nella squadra (girano a ogni round)
       const ruoli = [0, 1].map(s => {
         const m = membri(s).filter(conTel);
         const n = m.length; if (!n) return { inn: null, cat: null, mod: [] };
         const inn = m[r % n], cat = m[(r + 1) % n];
-        // modificatori: tutti quelli della squadra (max 4), prima chi non ha scelto le carte
-        const mod = [...m.filter(p => p !== inn && p !== cat), ...m.filter(p => p === inn || p === cat)].slice(0, 4);   // ognuno gioca 1 carta dalla sua mano
+        // modificatori: a turno, fino a 3 per squadra, prima chi non ha scelto le carte
+        const mod = [...m.filter(p => p !== inn && p !== cat), ...m.filter(p => p === inn || p === cat)].slice(0, 3);   // ognuno gioca 1 carta dalla sua mano
         return { inn, cat, mod };
       });
       disegna();
 
-      // 1) INNOCENTI sul proprio binario
-      await faseScelta('inn', ruoli); ok();
-      // 2) CATTIVI sul binario degli altri
-      await faseScelta('cat', ruoli); ok();
-      // 3) MODIFICATORI dove vuoi
-      await faseMod(ruoli); ok();
+      // 1-3) A TURNO: innocenti, cattivi, poi i modificatori, una carta per squadra alla volta
+      await turni(ruoli); ok();
       // 4) ARRINGHE
       await arringhe(); ok();
       // 5) LA LEVA
@@ -316,78 +314,80 @@ export default {
       await giornale(s); ok();
     }
 
-    async function faseScelta(tipo, ruoli) {
+    // 🔁 A TURNO (19/12, Marco: 'ogni turno per squadra si gioca una carta'): le squadre si alternano,
+    // una carta per volta (prima gli innocenti, poi i cattivi, poi i modificatori), e ognuno vede le mosse degli altri
+    async function turni(ruoli) {
+      const ordine = [r % 2, 1 - r % 2];
+      for (const tipo of ['inn', 'cat']) for (const s of ordine) { await turnoScelta(tipo, s, ruoli[s][tipo]); ok(); }
+      const giri = Math.max(...[0, 1].map(s => ruoli[s].mod.length));
+      for (let j = 0; j < giri; j++) for (const s of ordine) { const p = ruoli[s].mod[j]; if (p) { await turnoMod(s, p, j, ruoli); ok(); } }
+    }
+    function attesaAltri(chi, testo) {
+      for (const q of tutti()) if (q.id !== chi?.id) aspetta(q.id, { title: chi ? `Tocca a ${chi.name}` : 'Aspetta…', text: testo, emoji: '⏳' });
+    }
+
+    async function turnoScelta(tipo, s, p) {
       fase = tipo; k++;
       const att = new Map();
-      for (const s of [0, 1]) {
-        const p = ruoli[s][tipo]; if (!p) continue;
-        const carte = mano(tipo === 'inn' ? 'innocenti' : 'cattivi', 4, p.id);
+      const carte = mano(tipo === 'inn' ? 'innocenti' : 'cattivi', 4, p?.id);
+      const cosa = tipo === 'inn' ? `un INNOCENTE da salvare sul binario ${SQ[s].emoji}` : `un CATTIVO per il binario ${SQ[1 - s].emoji} degli avversari`;
+      if (p) {
         att.set(p.id, { s, carte });
         manda(p.id, 'scegli', { tipo, k, carte: carte.map(c => ({ ...pubCarta({ ...c, mods: [] }) })), dove: tipo === 'inn' ? `sul TUO binario ${SQ[s].emoji}` : `sul binario degli AVVERSARI ${SQ[1 - s].emoji}` });
       }
-      banner(tipo === 'inn' ? '😇 Ogni squadra sceglie un INNOCENTE da mettere sul suo binario' : '😈 Ogni squadra piazza un CATTIVO sul binario degli avversari', att);
-      ctx.setControls([{ id: 'next', label: 'Basta, si va avanti', icon: '⏭️', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
+      attesaAltri(p, `Sceglie ${tipo === 'inn' ? 'un innocente 😇' : 'un cattivo 😈'}`);
+      banner(`${SQ[s].emoji} ${esc(SQ[s].nome)}${p ? ` · <b>${esc(p.name)}</b>` : ''} sceglie ${cosa}`, att);
+      ctx.setControls([{ id: 'next', label: 'Salta il turno', icon: '⏭️', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
       const ris = await raccogli(att, 40); ok();
-      for (const s of [0, 1]) {
-        const p = ruoli[s][tipo];
-        const info = p && att.get(p.id);
-        const carte = info ? info.carte : mano(tipo === 'inn' ? 'innocenti' : 'cattivi', 1);
-        const i = info && ris.has(p.id) ? Math.max(0, Math.min(carte.length - 1, +ris.get(p.id) || 0)) : Math.floor(Math.random() * carte.length);
-        const c = { ...carte[i], mods: [], da: p?.id };
-        segnaVista(tipo === 'inn' ? 'innocenti' : 'cattivi', c);
-        const dove = tipo === 'inn' ? s : 1 - s;
-        binari[dove][tipo === 'inn' ? 0 : 1] = c;
-        // rullo di tamburi + carta che cade
-        banner(tipo === 'inn' ? `${SQ[s].emoji} ${esc(SQ[s].nome)} salvano…` : `${SQ[s].emoji} ${esc(SQ[s].nome)} piazzano sul binario di ${esc(SQ[1 - s].nome)}…`);
-        for (let t = 0; t < 6; t++) { sfx.tickSu?.(t / 6); await attendi(140); }
-        disegna(); ok();
-        const el = ctx.stage.querySelector(`.tm-bin.t${dove} .tm-c[data-i="${tipo === 'inn' ? 0 : 1}"]`);
-        el?.classList.add('entra', tipo);
-        tipo === 'inn' ? sfx.correct() : sfx.buzzer();
-        await attendi(1900); ok();
-      }
+      const i = p && ris.has(p.id) ? Math.max(0, Math.min(carte.length - 1, +ris.get(p.id) || 0)) : Math.floor(Math.random() * carte.length);
+      const c = { ...carte[i], mods: [], da: p?.id };
+      segnaVista(tipo === 'inn' ? 'innocenti' : 'cattivi', c);
+      const dove = tipo === 'inn' ? s : 1 - s;
+      binari[dove][tipo === 'inn' ? 0 : 1] = c;
+      banner(tipo === 'inn' ? `${SQ[s].emoji} ${esc(SQ[s].nome)} salvano…` : `${SQ[s].emoji} ${esc(SQ[s].nome)} piazzano sul binario di ${esc(SQ[1 - s].nome)}…`);
+      for (let t = 0; t < 6; t++) { sfx.tickSu?.(t / 6); await attendi(140); }
+      disegna(); ok();
+      const el = ctx.stage.querySelector(`.tm-bin.t${dove} .tm-c[data-i="${tipo === 'inn' ? 0 : 1}"]`);
+      el?.classList.add('entra', tipo);
+      tipo === 'inn' ? sfx.correct() : sfx.buzzer();
+      await attendi(1900); ok();
     }
 
-    async function faseMod(ruoli) {
+    const carta2 = b => binari[Math.floor(b / 2)]?.[b % 2];
+    const libera = b => { const c = carta2(b); return c && c.mods.length < MAX_MOD; };
+    const bers = () => binari.flatMap((b, s) => b.map((c, i) => c && ({ b: s * 2 + i, s, t: c.t, e: c.e, tipo: c.tipo, n: c.mods.length, max: MAX_MOD })).filter(Boolean));
+    async function turnoMod(s, p, j, ruoli) {
       fase = 'mod'; k++;
+      if (!bers().some(x => x.n < MAX_MOD)) return;   // tutte piene
       const att = new Map();
-      const bers = () => binari.flatMap((b, s) => b.map((c, i) => c && ({ b: s * 2 + i, s, t: c.t, e: c.e, tipo: c.tipo, n: c.mods.length, max: MAX_MOD })).filter(Boolean));
-      const carta2 = b => binari[Math.floor(b / 2)]?.[b % 2];
-      const libera = b => { const c = carta2(b); return c && c.mods.length < MAX_MOD; };
-      for (const s of [0, 1]) for (const p of ruoli[s].mod) {
-        if (att.has(p.id)) continue;
-        const carte = riempi(p.id);
-        att.set(p.id, { s, carte });
-        manda(p.id, 'mod', { k, mano: true, mods: carte.map(c => ({ t: c.t, e: c.e, k: c.k || '' })), bianca: !bianca.has(p.id), bers: bers(), sq: s, nomi: SQ.map(x => ({ nome: x.nome, emoji: x.emoji })) });
-      }
-      banner('🏷️ MODIFICATORI: attaccateli su qualsiasi carta, anche degli avversari (max 4 per carta)!', att);
-      ctx.setControls([{ id: 'next', label: 'Basta, si va avanti', icon: '⏭️', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
+      const carte = riempi(p.id);
+      att.set(p.id, { s, carte });
+      manda(p.id, 'mod', { k, mano: true, mods: carte.map(c => ({ t: c.t, e: c.e, k: c.k || '' })), bianca: !bianca.has(p.id), bers: bers(), sq: s, nomi: SQ.map(x => ({ nome: x.nome, emoji: x.emoji })) });
+      attesaAltri(p, 'Gioca un modificatore 🏷️');
+      const tot = Math.max(ruoli[0].mod.length, ruoli[1].mod.length);
+      banner(`🏷️ ${SQ[s].emoji} ${esc(SQ[s].nome)} · <b>${esc(p.name)}</b> attacca un modificatore <small>(${j + 1}/${tot})</small>`, att);
+      ctx.setControls([{ id: 'next', label: 'Salta il turno', icon: '⏭️', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
       const ris = await raccogli(att, 50); ok();
-      banner('🏷️ Arrivano i modificatori…');
-      for (const [pid, info] of att) {
-        const v = ris.get(pid);
-        let m, b;
-        if (v) {
-          if (v.w && !bianca.has(pid)) { m = { t: '…' + String(v.w).replace(/^[.…\s]+/, '').slice(0, 70), e: '✍️', da: pid, scritto: true }; bianca.add(pid); }
-          else {
-            const i = Math.max(0, Math.min(info.carte.length - 1, +v.i || 0));
-            m = { ...info.carte[i], da: pid };
-            info.carte.splice(i, 1);   // giocata: esce dalla mano, le altre restano
-          }
-          b = Math.max(0, Math.min(3, +v.b || 0));
-        } else continue;   // non ha giocato (Avanti): la mano resta com'è
-        // carta già piena (4 modificatori): va sulla carta più vicina con posto
-        if (!libera(b)) b = [b ^ 1, info.s * 2, info.s * 2 + 1, 0, 1, 2, 3].find(libera) ?? -1;
-        if (b < 0) continue;
-        if (!m.scritto) segnaVista('modificatori', m.orig ? { ...m, t: m.orig } : m);
-        const c = carta2(b);
-        c.mods.push(m);
-        disegna(); ok();
-        const el = ctx.stage.querySelector(`.tm-bin.t${Math.floor(b / 2)} .tm-c[data-i="${b % 2}"] .tm-mod:last-child`);
-        el?.classList.add('sciaf');
-        sfx.pop(); sfx.whoosh?.();
-        await attendi(1700); ok();
+      const v = ris.get(p.id);
+      if (!v) return;   // ha saltato: la mano resta com'è
+      let m, b;
+      if (v.w && !bianca.has(p.id)) { m = { t: '…' + String(v.w).replace(/^[.…\s]+/, '').slice(0, 70), e: '✍️', da: p.id, scritto: true }; bianca.add(p.id); }
+      else {
+        const i = Math.max(0, Math.min(carte.length - 1, +v.i || 0));
+        m = { ...carte[i], da: p.id };
+        carte.splice(i, 1);   // giocata: esce dalla mano, le altre restano
       }
+      b = Math.max(0, Math.min(3, +v.b || 0));
+      // carta già piena (4 modificatori): va sulla carta più vicina con posto
+      if (!libera(b)) b = [b ^ 1, s * 2, s * 2 + 1, 0, 1, 2, 3].find(libera) ?? -1;
+      if (b < 0) return;
+      if (!m.scritto) segnaVista('modificatori', m.orig ? { ...m, t: m.orig } : m);
+      carta2(b).mods.push(m);
+      disegna(); ok();
+      const el = ctx.stage.querySelector(`.tm-bin.t${Math.floor(b / 2)} .tm-c[data-i="${b % 2}"] .tm-mod:last-child`);
+      el?.classList.add('sciaf');
+      sfx.pop(); sfx.whoosh?.();
+      await attendi(1700); ok();
     }
 
     async function arringhe() {
@@ -518,7 +518,7 @@ export default {
       const gioc = ctx.players().filter(p => morti.has(p.id) || salvi.has(p.id));
       if (gioc.length) {
         const min = Math.min(...gioc.map(p => morti.get(p.id) || 0));
-        if (gioc.length > 2) gioc.filter(p => (morti.get(p.id) || 0) === min).forEach(p => ctx.medaglia(p.id, { emoji: '😇', nome: 'Santo', desc: `Solo ${min} 💀 in tutta la partita` }));
+        if (gioc.length > 2) gioc.filter(p => (morti.get(p.id) || 0) === min).forEach(p => ctx.medaglia(p.id, { emoji: '😇', nome: 'Santo', desc: `Solo ${mm(min)} 💀 in tutta la partita` }));
       }
       const top = Math.max(0, ...uccisiInn.values());
       if (top >= 2) for (const [pid, n] of uccisiInn) if (n === top) ctx.medaglia(pid, { emoji: '🔪', nome: 'Serial killer', desc: `Da giudice ha investito ${n} innocenti` });
