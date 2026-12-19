@@ -875,6 +875,262 @@
   "c-uno-che-ha-avvelenato-il-gatto-del-vic": {
    "w": 161,
    "h": 303
+  },
+  "i-il-medico-che-sta-per-trovare-la-cura": {
+   "w": 208,
+   "h": 299
+  },
+  "i-una-neonata-che-diventera-la-prima-don": {
+   "w": 180,
+   "h": 255
+  },
+  "i-l-astronauta-che-domani-deve-deviare-l": {
+   "w": 190,
+   "h": 301
+  },
+  "i-un-bambino-che-salvera-l-umanita-ma-an": {
+   "w": 170,
+   "h": 272
+  },
+  "i-l-ultimo-panda-della-terra": {
+   "w": 214,
+   "h": 272
+  },
+  "i-una-suora-che-ha-cresciuto-300-orfani": {
+   "w": 172,
+   "h": 298
+  },
+  "i-una-vecchina-che-ha-appena-vinto-2-mil": {
+   "w": 240,
+   "h": 292
+  },
+  "i-un-chirurgo-che-sta-andando-a-operare": {
+   "w": 170,
+   "h": 304
+  },
+  "i-l-unico-idraulico-che-risponde-il-15-a": {
+   "w": 182,
+   "h": 306
+  },
+  "i-la-tua-anima-gemella-non-l-avete-ancor": {
+   "w": 155,
+   "h": 304
+  },
+  "i-uno-che-ha-trovato-il-tuo-portafoglio": {
+   "w": 219,
+   "h": 296
+  },
+  "i-la-scienziata-che-ha-inventato-la-pizz": {
+   "w": 214,
+   "h": 301
+  },
+  "i-l-apicoltore-che-tiene-in-vita-le-ulti": {
+   "w": 263,
+   "h": 304
+  },
+  "i-il-pilota-che-ha-appena-fatto-atterrar": {
+   "w": 181,
+   "h": 308
+  },
+  "i-un-donatore-di-sangue-raro-l-unico-com": {
+   "w": 188,
+   "h": 298
+  },
+  "i-la-ragazzina-che-ha-convinto-il-mondo": {
+   "w": 226,
+   "h": 310
+  },
+  "i-l-unico-che-conosce-i-sei-numeri-del-p": {
+   "w": 208,
+   "h": 297
+  },
+  "i-l-ingegnere-che-tiene-in-orbita-tutti": {
+   "w": 253,
+   "h": 302
+  },
+  "i-un-nonno-che-ha-105-anni-e-non-ha-mai": {
+   "w": 226,
+   "h": 290
+  },
+  "i-un-cane-che-ha-appena-trovato-tre-bamb": {
+   "w": 228,
+   "h": 224
+  },
+  "i-sinner-la-sera-prima-della-finale-degl": {
+   "w": 263,
+   "h": 315
+  },
+  "i-leclerc-all-ultimo-giro-del-gran-premi": {
+   "w": 200,
+   "h": 302
+  },
+  "i-un-pulcino-appena-nato": {
+   "w": 147,
+   "h": 230
+  },
+  "i-il-soccorritore-che-ha-tirato-fuori-di": {
+   "w": 197,
+   "h": 310
+  },
+  "i-totti-il-giorno-del-suo-ultimo-derby": {
+   "w": 189,
+   "h": 299
+  },
+  "i-sinner-sul-match-point-della-finale-di": {
+   "w": 257,
+   "h": 296
+  },
+  "i-il-pilota-ferrari-che-sta-per-vincere": {
+   "w": 197,
+   "h": 302
+  },
+  "i-un-cieco-che-oggi-dopo-l-operazione-ve": {
+   "w": 216,
+   "h": 298
+  },
+  "i-l-unico-sopravvissuto-di-un-incidente": {
+   "w": 185,
+   "h": 305
+  },
+  "i-il-chirurgo-che-tra-un-ora-deve-operar": {
+   "w": 171,
+   "h": 301
+  },
+  "c-un-bagarino-che-rivende-i-biglietti-di": {
+   "w": 228,
+   "h": 304
+  },
+  "c-uno-che-spoilera-il-vincitore-di-sanre": {
+   "w": 265,
+   "h": 294
+  },
+  "c-uno-che-al-karaoke-canta-sfera-ebbasta": {
+   "w": 226,
+   "h": 304
+  },
+  "c-uno-che-insulta-sinner-sui-social-perc": {
+   "w": 219,
+   "h": 296
+  },
+  "c-hitler-a-8-anni": {
+   "w": 125,
+   "h": 291
+  },
+  "c-l-inventore-della-burocrazia-italiana": {
+   "w": 245,
+   "h": 302
+  },
+  "c-un-pilota-che-ha-deciso-di-schiantarsi": {
+   "w": 221,
+   "h": 303
+  },
+  "c-uno-scienziato-che-ha-creato-un-virus": {
+   "w": 212,
+   "h": 304
+  },
+  "c-un-dittatore-in-pensione-che-si-gode-i": {
+   "w": 213,
+   "h": 303
+  },
+  "c-l-hacker-che-ha-cancellato-tutti-i-bac": {
+   "w": 191,
+   "h": 298
+  },
+  "c-un-serial-killer-di-92-anni-ormai-in-p": {
+   "w": 178,
+   "h": 296
+  },
+  "c-uno-che-mette-like-alle-foto-della-tua": {
+   "w": 172,
+   "h": 300
+  },
+  "c-uno-che-manda-vocali-da-7-minuti": {
+   "w": 212,
+   "h": 302
+  },
+  "c-un-dentista-che-non-usa-l-anestesia-pe": {
+   "w": 244,
+   "h": 300
+  },
+  "c-uno-che-va-in-palestra-solo-per-filmar": {
+   "w": 136,
+   "h": 302
+  },
+  "c-uno-che-ti-ha-rubato-la-bici-e-ci-pass": {
+   "w": 235,
+   "h": 300
+  },
+  "c-il-capo-di-una-setta-con-40-mogli": {
+   "w": 249,
+   "h": 300
+  },
+  "c-uno-che-ha-venduto-i-codici-delle-atom": {
+   "w": 180,
+   "h": 300
+  },
+  "c-uno-che-ha-dato-fuoco-a-un-parco-nazio": {
+   "w": 230,
+   "h": 301
+  },
+  "c-uno-che-ha-staccato-gli-allarmi-antinc": {
+   "w": 251,
+   "h": 299
+  },
+  "c-uno-che-vende-farmaci-falsi-ai-malati": {
+   "w": 235,
+   "h": 298
+  },
+  "c-un-bracconiere-che-ha-ucciso-l-ultimo": {
+   "w": 222,
+   "h": 303
+  },
+  "c-uno-che-si-e-comprato-tutti-i-bigliett": {
+   "w": 180,
+   "h": 301
+  },
+  "c-un-terrorista-che-ha-appena-piazzato-u": {
+   "w": 236,
+   "h": 294
+  },
+  "c-uno-che-clona-i-cani-degli-altri-e-li": {
+   "w": 247,
+   "h": 300
+  },
+  "c-uno-che-ha-venduto-il-tuo-account-del": {
+   "w": 184,
+   "h": 297
+  },
+  "c-l-evasore-fiscale-piu-grande-d-italia": {
+   "w": 266,
+   "h": 303
+  },
+  "c-un-padrone-di-casa-che-affitta-un-s-2": {
+   "w": 245,
+   "h": 300
+  },
+  "c-uno-che-chiama-l-ambulanza-per-farsi-p": {
+   "w": 202,
+   "h": 298
+  },
+  "c-il-piromane-che-ha-bruciato-la-casa-di": {
+   "w": 195,
+   "h": 297
+  },
+  "c-l-inventore-della-pizza-con-l-ananas": {
+   "w": 287,
+   "h": 310
+  },
+  "c-uno-che-legge-e-non-risponde-da-47-gio": {
+   "w": 265,
+   "h": 299
+  },
+  "c-uno-che-butta-la-spazzatura-dal-finest": {
+   "w": 218,
+   "h": 301
+  },
+  "c-una-fan-che-si-accampa-14-ore-davanti": {
+   "w": 250,
+   "h": 311
   }
  },
  "sfondi": [
@@ -1230,6 +1486,90 @@
     "c-uno-che-ha-avvelenato-il-gatto-del-vic"
    ],
    "tagliate": []
+  },
+  "griglia-15": {
+   "ok": [
+    "i-il-medico-che-sta-per-trovare-la-cura",
+    "i-una-neonata-che-diventera-la-prima-don",
+    "i-l-astronauta-che-domani-deve-deviare-l",
+    "i-un-bambino-che-salvera-l-umanita-ma-an",
+    "i-l-ultimo-panda-della-terra",
+    "i-una-suora-che-ha-cresciuto-300-orfani",
+    "i-una-vecchina-che-ha-appena-vinto-2-mil",
+    "i-un-chirurgo-che-sta-andando-a-operare",
+    "i-l-unico-idraulico-che-risponde-il-15-a",
+    "i-la-tua-anima-gemella-non-l-avete-ancor",
+    "i-uno-che-ha-trovato-il-tuo-portafoglio",
+    "i-la-scienziata-che-ha-inventato-la-pizz",
+    "i-l-apicoltore-che-tiene-in-vita-le-ulti",
+    "i-il-pilota-che-ha-appena-fatto-atterrar",
+    "i-un-donatore-di-sangue-raro-l-unico-com",
+    "i-la-ragazzina-che-ha-convinto-il-mondo"
+   ],
+   "tagliate": []
+  },
+  "griglia-16": {
+   "ok": [
+    "i-l-unico-che-conosce-i-sei-numeri-del-p",
+    "i-l-ingegnere-che-tiene-in-orbita-tutti",
+    "i-un-nonno-che-ha-105-anni-e-non-ha-mai",
+    "i-un-cane-che-ha-appena-trovato-tre-bamb",
+    "i-sinner-la-sera-prima-della-finale-degl",
+    "i-leclerc-all-ultimo-giro-del-gran-premi",
+    "i-un-pulcino-appena-nato",
+    "i-il-soccorritore-che-ha-tirato-fuori-di",
+    "i-totti-il-giorno-del-suo-ultimo-derby",
+    "i-sinner-sul-match-point-della-finale-di",
+    "i-il-pilota-ferrari-che-sta-per-vincere",
+    "i-un-cieco-che-oggi-dopo-l-operazione-ve",
+    "i-l-unico-sopravvissuto-di-un-incidente",
+    "i-il-chirurgo-che-tra-un-ora-deve-operar",
+    "c-un-bagarino-che-rivende-i-biglietti-di",
+    "c-uno-che-spoilera-il-vincitore-di-sanre"
+   ],
+   "tagliate": []
+  },
+  "griglia-17": {
+   "ok": [
+    "c-uno-che-al-karaoke-canta-sfera-ebbasta",
+    "c-uno-che-insulta-sinner-sui-social-perc",
+    "c-hitler-a-8-anni",
+    "c-l-inventore-della-burocrazia-italiana",
+    "c-un-pilota-che-ha-deciso-di-schiantarsi",
+    "c-uno-scienziato-che-ha-creato-un-virus",
+    "c-un-dittatore-in-pensione-che-si-gode-i",
+    "c-l-hacker-che-ha-cancellato-tutti-i-bac",
+    "c-un-serial-killer-di-92-anni-ormai-in-p",
+    "c-uno-che-mette-like-alle-foto-della-tua",
+    "c-uno-che-manda-vocali-da-7-minuti",
+    "c-un-dentista-che-non-usa-l-anestesia-pe",
+    "c-uno-che-va-in-palestra-solo-per-filmar",
+    "c-uno-che-ti-ha-rubato-la-bici-e-ci-pass",
+    "c-il-capo-di-una-setta-con-40-mogli",
+    "c-uno-che-ha-venduto-i-codici-delle-atom"
+   ],
+   "tagliate": []
+  },
+  "griglia-18": {
+   "ok": [
+    "c-uno-che-ha-dato-fuoco-a-un-parco-nazio",
+    "c-uno-che-ha-staccato-gli-allarmi-antinc",
+    "c-uno-che-vende-farmaci-falsi-ai-malati",
+    "c-un-bracconiere-che-ha-ucciso-l-ultimo",
+    "c-uno-che-si-e-comprato-tutti-i-bigliett",
+    "c-un-terrorista-che-ha-appena-piazzato-u",
+    "c-uno-che-clona-i-cani-degli-altri-e-li",
+    "c-uno-che-ha-venduto-il-tuo-account-del",
+    "c-l-evasore-fiscale-piu-grande-d-italia",
+    "c-un-padrone-di-casa-che-affitta-un-s-2",
+    "c-uno-che-chiama-l-ambulanza-per-farsi-p",
+    "c-il-piromane-che-ha-bruciato-la-casa-di",
+    "c-l-inventore-della-pizza-con-l-ananas",
+    "c-uno-che-legge-e-non-risponde-da-47-gio",
+    "c-uno-che-butta-la-spazzatura-dal-finest",
+    "c-una-fan-che-si-accampa-14-ore-davanti"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -1254,8 +1594,11 @@
   "griglia-13.png": "ba34f1269c6d8a5ae2c1d89780c8a973",
   "griglia-14.png": "b5c9723c21e12e35221f8ae4a05fb583",
   "rifai-20261219141307.png": "3af84131d11d8b4f9e4ca8b4c6917374",
+  "griglia-19.png": "d74c3709cef9c3dfb932e5a8dd3a050e",
+  "griglia-15.png": "312fa959982cfe49db73f30168d37add",
+  "griglia-16.png": "84f877c6b5ce8821568cef00173da77f",
   "griglia-17.png": "a6e229a1b990e6350d6b6f4ccfedf3f4",
-  "griglia-19.png": "d74c3709cef9c3dfb932e5a8dd3a050e"
+  "griglia-18.png": "bf86bc0d0f36d5d7cd78f4367a9f0e1f"
  },
  "lati": {
   "sfondo-1": 1280,
@@ -1279,10 +1622,13 @@
   "griglia-13": 2048,
   "griglia-14": 2048,
   "rifai-20261219141307": 2048,
+  "griglia-19": 2048,
+  "griglia-15": 2048,
+  "griglia-16": 2048,
   "griglia-17": 2048,
-  "griglia-19": 2048
+  "griglia-18": 2048
  },
  "versione": 2,
  "controllo": "controllo.webp",
- "aggiornato": "2026-12-19T15:51:27+00:00"
+ "aggiornato": "2026-12-19T15:52:32+00:00"
 }
