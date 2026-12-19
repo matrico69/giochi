@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:57:41.393Z",
+ "aggiornato": "2026-12-19T13:58:00.980Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -18,6 +18,12 @@
    "nota": "il banco è tagliato",
    "img": "285x274",
    "quando": "2026-12-19T13:57:38.891Z"
+  },
+  "i-un-bibliotecario-che-legge-le-fiabe-ai": {
+   "v": "tagliata",
+   "nota": "il nonno non ha le gambe",
+   "img": "292x303",
+   "quando": "2026-12-19T13:57:58.479Z"
   }
  }
 }
