@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🚋 Provino delle carte del Tram</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚋</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    /* 🚋 PROVINO (19/12/2026): Marco approva le carte nuove del Trauma del Tram.
+       Legge giochi/tram/carte-nuove.json, salva i voti in giochi/tram/provino.json
+       (con la chiave GitHub dello Studio; senza chiave restano in questo browser). */
+    body { margin: 0; background: #FFF6E9; color: #2A2433; font-family: var(--font); }
+    header { position: sticky; top: 0; z-index: 5; background: #2A2433; color: #fff; padding: 10px 12px 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    header h1 { margin: 0 0 6px; font: 700 22px var(--font-title); }
+    .riga { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .tab, .fil { border: 0; border-radius: 999px; padding: 7px 12px; font: 800 14px var(--font); background: rgba(255,255,255,.12); color: #fff; }
+    .tab.on { background: #FFD85C; color: #2A2433; }
+    .fil { font-size: 12.5px; padding: 5px 10px; }
+    .fil.on { background: #fff; color: #2A2433; }
+    .stato { font-size: 12.5px; opacity: .85; margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .barra { height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); margin-top: 6px; overflow: hidden; }
+    .barra i { display: block; height: 100%; background: linear-gradient(90deg, #6BD49A, #FFD85C); }
+    main { padding: 10px 10px 120px; max-width: 760px; margin: 0 auto; }
+    .c { display: grid; grid-template-columns: 42px 1fr; gap: 4px 10px; align-items: center; background: #fff; border-radius: 16px; padding: 10px 10px 8px; margin: 8px 0; box-shadow: 0 3px 0 #EADBC6; border: 3px solid transparent; }
+    .c .e { font-size: 30px; line-height: 1.3; text-align: center; }
+    .c .t { font: 800 16.5px/1.25 var(--font); }
+    .c .t small { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #EEE; margin-right: 6px; vertical-align: 2px; }
+    .c .t .a18 { background: #962A5A; color: #fff; }
+    .c .b { grid-column: 1 / -1; display: flex; gap: 6px; }
+    .c .b button { flex: 1; border: 0; border-radius: 12px; padding: 9px 0; font: 800 15px var(--font); background: #F4EDE2; color: #2A2433; }
+    .c.si { border-color: #6BD49A; } .c.si .b .si { background: #6BD49A; color: #fff; }
+    .c.no { border-color: #FF7B7B; opacity: .6; } .c.no .b .no { background: #FF7B7B; color: #fff; }
+    .c.cambia { border-color: #FFB347; } .c.cambia .b .ca { background: #FFB347; color: #fff; }
+    .c textarea { grid-column: 1 / -1; width: 100%; box-sizing: border-box; border: 2px solid #FFB347; border-radius: 10px; padding: 8px; font: 600 15px var(--font); min-height: 54px; }
+    /* tipi dei modificatori (come nel gioco) */
+    .k-rib small { background: #FFD85C !important; } .k-con small { background: #FFA06E !important; }
+    .k-leg small { background: #FF96C8 !important; } .k-num small { background: #8CD2FF !important; } .k-spi small { background: #962A5A !important; color: #fff; }
+    .nuova { background: #fff; border-radius: 16px; padding: 12px; margin: 14px 0; box-shadow: 0 3px 0 #EADBC6; }
+    .nuova h3 { margin: 0 0 8px; font: 700 18px var(--font-title); }
+    .nuova textarea { width: 100%; box-sizing: border-box; border: 2px solid #E5D7C3; border-radius: 10px; padding: 8px; font: 600 15px var(--font); min-height: 60px; }
+    .nuova .riga button { border: 0; border-radius: 12px; padding: 9px 14px; font: 800 14px var(--font); background: #F4EDE2; }
+    .nuova .riga button.on { background: #2A2433; color: #fff; }
+    #salva { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 9; background: #2A2433; color: #fff; border-radius: 999px; padding: 10px 18px; font: 800 14px var(--font); box-shadow: 0 6px 20px rgba(0,0,0,.3); white-space: nowrap; }
+    #salva.ok { background: #2F9E62; } #salva.err { background: #C0392B; }
+    .avviso { background: #FFF0C2; border-radius: 14px; padding: 10px 12px; margin: 10px 0; font-weight: 700; font-size: 14px; }
+    .avviso a { color: #2A2433; }
+    .vuoto { text-align: center; opacity: .6; padding: 40px 0; font-weight: 800; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🚋 Provino carte del Tram</h1>
+  <div class="riga" id="tabs"></div>
+  <div class="riga" id="filtri" style="margin-top:6px"></div>
+  <div class="stato" id="stato"></div>
+  <div class="barra"><i id="barra"></i></div>
+</header>
+<main id="main"></main>
+<div id="salva">…</div>
+<script type="module">
+import * as GH from './js/github.js';
+
+const FILE = 'giochi/tram/provino.json';
+const LOCALE = 'caciara-provino-tram';
+const TIPI = { innocenti: '😇 Innocenti', cattivi: '😈 Cattivi', modificatori: '🏷️ Modificatori' };
+const KM = { rib: '🔀 ribaltone', con: '💣 conseguenza', leg: '💗 legame', num: '✖️ numero', spi: '🔞 spinto' };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let carte = { innocenti: [], cattivi: [], modificatori: [] };
+let voti = {};                    // id → {v: 'si'|'no'|'cambia'|'nuova', nota?, t, tipo}
+let aperta = null;                // carta col ✏️ aperta: resta in lista mentre scrivi
+let tab = 'innocenti', filtro = 'davedere', ghOk = false, sporco = false, tSalva = 0;
+
+const salva = document.getElementById('salva');
+const avvisa = (t, c = '') => { salva.textContent = t; salva.className = c; };
+
+async function avvio() {
+  carte = await (await fetch('giochi/tram/carte-nuove.json', { cache: 'no-store' })).json();
+  try { voti = JSON.parse(localStorage.getItem(LOCALE) || '{}'); } catch { voti = {}; }
+  const v = GH.token() ? await GH.verifica() : { ok: false };
+  ghOk = !!v.ok;
+  if (ghOk) {
+    try { const su = await GH.leggiJSON(FILE); if (su?.voti) voti = { ...su.voti, ...voti }; } catch { }
+  } else {
+    try { const su = await (await fetch(FILE, { cache: 'no-store' })).json(); if (su?.voti) voti = { ...su.voti, ...voti }; } catch { }
+  }
+  avvisa(ghOk ? '✅ Si salva da solo su GitHub' : '💾 Salvato in questo browser', ghOk ? 'ok' : '');
+  disegna();
+}
+
+function conta(k) {
+  const l = carte[k], n = l.length;
+  const c = { si: 0, no: 0, cambia: 0 };
+  for (const x of l) { const v = voti[x.id]?.v; if (c[v] !== undefined) c[v]++; }
+  return { n, ...c, fatte: c.si + c.no + c.cambia };
+}
+
+function disegna() {
+  document.getElementById('tabs').innerHTML = Object.entries(TIPI).map(([k, t]) => { const c = conta(k); return `<button class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${t} ${c.fatte}/${c.n}</button>`; }).join('');
+  document.getElementById('filtri').innerHTML = [['davedere', '👀 Da vedere'], ['tutte', 'Tutte'], ['si', '✅'], ['no', '❌'], ['cambia', '✏️']].map(([f, t]) => `<button class="fil ${f === filtro ? 'on' : ''}" data-f="${f}">${t}</button>`).join('');
+  const c = conta(tab), tot = ['innocenti', 'cattivi', 'modificatori'].reduce((a, k) => a + conta(k).fatte, 0), totN = ['innocenti', 'cattivi', 'modificatori'].reduce((a, k) => a + carte[k].length, 0);
+  document.getElementById('stato').innerHTML = `<span>✅ ${c.si}</span><span>❌ ${c.no}</span><span>✏️ ${c.cambia}</span><span>· in tutto ${tot}/${totN} viste</span>`;
+  document.getElementById('barra').style.width = (100 * tot / totN) + '%';
+  const lista = carte[tab].filter(x => { const v = voti[x.id]?.v; return x.id === aperta || filtro === 'tutte' || (filtro === 'davedere' ? !v : v === filtro); });
+  const main = document.getElementById('main');
+  main.innerHTML = `${ghOk ? '' : `<div class="avviso">Senza la chiave dello Studio i voti restano solo in questo browser. Aprilo dove hai lo <a href="studio.html">🎛️ Studio</a>, oppure <button id="chiave" class="fil on" style="color:#2A2433">🔑 incolla qui la chiave</button> (la stessa dello Studio).</div>`}
+    ${lista.map(riga).join('') || `<div class="vuoto">${filtro === 'davedere' ? '🎉 Viste tutte! Passa alla prossima scheda.' : 'Niente qui.'}</div>`}
+    <div class="nuova"><h3>💡 Proponi una carta tua</h3>
+      <div class="riga" style="margin-bottom:8px">${Object.entries(TIPI).map(([k, t]) => `<button data-nt="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <textarea id="nt" placeholder="${tab === 'modificatori' ? '…es. ha appena rubato il portafoglio al giudice' : 'es. Un vigile che fa le multe ai passeggini'}"></textarea>
+      <div class="riga" style="margin-top:8px"><button id="ntok" class="on">➕ Aggiungi</button><span style="font-size:13px;opacity:.7">${Object.values(voti).filter(v => v.v === 'nuova').length} proposte tue</span></div>
+    </div>`;
+}
+
+function riga(x) {
+  const v = voti[x.id] || {};
+  const mod = tab === 'modificatori';
+  const testo = esc(x.t).replaceAll('{G}', '<b style="color:#C2588E">MARCO</b>');
+  return `<div class="c ${v.v || ''} ${mod ? 'k-' + x.k : ''}" data-id="${x.id}">
+    <div class="e">${x.e}</div>
+    <div class="t">${mod ? `<small>${KM[x.k] || x.k}</small>` : ''}${x.a && !(mod && x.k === 'spi') ? '<small class="a18">🔞</small>' : ''}${testo}</div>
+    <div class="b"><button class="si">✅ Tienila</button><button class="no">❌ Via</button><button class="ca">✏️ Cambia</button></div>
+    ${v.v === 'cambia' ? `<textarea placeholder="Cosa cambieresti? (es. più cattiva, più corta, cambia il finale…)">${esc(v.nota || '')}</textarea>` : ''}
+  </div>`;
+}
+
+function vota(id, v, nota) {
+  const x = carte[tab].find(c => c.id === id);
+  if (!x) return;
+  if (voti[id]?.v === v && nota === undefined) delete voti[id];          // ritocco = togli il voto
+  else voti[id] = { v, t: x.t, tipo: tab, ...(nota !== undefined ? { nota } : voti[id]?.nota ? { nota: voti[id].nota } : {}) };
+  cambiato();
+}
+function cambiato() {
+  try { localStorage.setItem(LOCALE, JSON.stringify(voti)); } catch { }
+  sporco = true; avvisa('✏️ Modifiche da salvare…');
+  clearTimeout(tSalva); tSalva = setTimeout(manda, 2500);
+}
+async function manda() {
+  if (!sporco) return;
+  if (!ghOk) { sporco = false; avvisa('💾 Salvato in questo browser'); return; }
+  avvisa('⏳ Salvo su GitHub…');
+  try {
+    const su = (await GH.leggiJSON(FILE)) || {};
+    const tutti = { ...(su.voti || {}), ...voti };
+    for (const id of Object.keys(su.voti || {})) if (!(id in voti) && !id.startsWith('nuova-')) delete tutti[id];
+    await GH.scrivi(FILE, { aggiornato: new Date().toISOString(), voti: tutti }, '🚋 Provino carte del Tram');
+    voti = tutti; sporco = false;
+    try { localStorage.setItem(LOCALE, JSON.stringify(voti)); } catch { }
+    avvisa('✅ Salvato su GitHub', 'ok');
+  } catch (e) { avvisa('⚠️ Non salvato, riprovo…', 'err'); clearTimeout(tSalva); tSalva = setTimeout(manda, 6000); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  aperta = null;
+  if (b.dataset.t) { tab = b.dataset.t; disegna(); scrollTo(0, 0); return; }
+  if (b.dataset.f) { filtro = b.dataset.f; disegna(); scrollTo(0, 0); return; }
+  if (b.dataset.nt) { tab = b.dataset.nt; disegna(); return; }
+  if (b.id === 'chiave') {
+    const t = prompt('Incolla la chiave GitHub dello Studio (inizia con github_pat_…)');
+    if (t) { GH.salvaToken(t); avvio(); }
+    return;
+  }
+  if (b.id === 'ntok') {
+    const t = document.getElementById('nt').value.trim();
+    if (t.length < 4) return;
+    voti['nuova-' + Date.now()] = { v: 'nuova', tipo: tab, t };
+    cambiato(); disegna(); return;
+  }
+  const c = b.closest('.c');
+  if (!c) return;
+  const id = c.dataset.id;
+  const v = b.classList.contains('si') ? 'si' : b.classList.contains('no') ? 'no' : 'cambia';
+  vota(id, v);
+  // nella lista "da vedere" la carta votata sparisce; per ✏️ resta aperta per scrivere
+  if (v === 'cambia' && voti[id]) { aperta = id; disegna(); document.querySelector(`.c[data-id="${id}"] textarea`)?.focus(); }
+  else if (filtro === 'davedere') { c.style.transition = '.25s'; c.style.opacity = '0'; c.style.transform = `translateX(${v === 'si' ? 60 : -60}px)`; setTimeout(disegna, 230); }
+  else disegna();
+});
+document.addEventListener('input', e => {
+  const c = e.target.closest('.c');
+  if (!c || e.target.tagName !== 'TEXTAREA') return;
+  const id = c.dataset.id;
+  if (voti[id]) { voti[id].nota = e.target.value; cambiato(); }
+});
+window.addEventListener('pagehide', () => { if (sporco) manda(); });
+avvio();
+</script>
+</body>
+</html>

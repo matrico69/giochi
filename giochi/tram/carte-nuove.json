@@ -1,0 +1,2822 @@
+{
+ "innocenti": [
+  {
+   "e": "👶",
+   "t": "Un neonato al suo primo giorno di vita",
+   "id": "i-un-neonato-al-suo-primo-giorno-di-vita"
+  },
+  {
+   "e": "🚒",
+   "t": "Un pompiere che ha appena tirato fuori una famiglia da un incendio",
+   "id": "i-un-pompiere-che-ha-appena-tirato-fuori"
+  },
+  {
+   "e": "👰",
+   "t": "Una sposa all'uscita dalla chiesa, col riso ancora nei capelli",
+   "id": "i-una-sposa-all-uscita-dalla-chiesa-col"
+  },
+  {
+   "e": "🔬",
+   "t": "Una ricercatrice a un passo dalla cura per l'Alzheimer",
+   "id": "i-una-ricercatrice-a-un-passo-dalla-cura"
+  },
+  {
+   "e": "🧒",
+   "t": "Un orfano che è appena stato adottato",
+   "id": "i-un-orfano-che-e-appena-stato-adottato"
+  },
+  {
+   "e": "🦮",
+   "t": "Un ragazzo cieco col suo cane guida",
+   "id": "i-un-ragazzo-cieco-col-suo-cane-guida"
+  },
+  {
+   "e": "🍎",
+   "t": "Una maestra d'asilo con tutta la classe in gita",
+   "id": "i-una-maestra-d-asilo-con-tutta-la-class"
+  },
+  {
+   "e": "👨‍👧",
+   "t": "Un padre che fa tre lavori per pagare l'università ai figli",
+   "id": "i-un-padre-che-fa-tre-lavori-per-pagare"
+  },
+  {
+   "e": "👵",
+   "t": "Una nonna che porta le lasagne al pranzo della domenica",
+   "id": "i-una-nonna-che-porta-le-lasagne-al-pran"
+  },
+  {
+   "e": "🩺",
+   "t": "Un'infermiera alla fine di un turno di 36 ore",
+   "id": "i-un-infermiera-alla-fine-di-un-turno-di"
+  },
+  {
+   "e": "🎂",
+   "t": "Un bambino che va alla sua festa di compleanno, ma non è venuto nessuno",
+   "id": "i-un-bambino-che-va-alla-sua-festa-di-co"
+  },
+  {
+   "e": "🧑‍🦽",
+   "t": "Un ragazzo in carrozzina che ha appena vinto le Paralimpiadi",
+   "id": "i-un-ragazzo-in-carrozzina-che-ha-appena"
+  },
+  {
+   "e": "🐕",
+   "t": "Un cane che aspetta alla stazione il padrone che non tornerà più",
+   "id": "i-un-cane-che-aspetta-alla-stazione-il-p"
+  },
+  {
+   "e": "🎻",
+   "t": "Un violinista di strada che suona per pagarsi le cure della madre",
+   "id": "i-un-violinista-di-strada-che-suona-per"
+  },
+  {
+   "e": "🙏",
+   "t": "Una suora che ha passato 50 anni in un lebbrosario",
+   "id": "i-una-suora-che-ha-passato-50-anni-in-un"
+  },
+  {
+   "e": "🧑‍🍳",
+   "t": "Il pizzaiolo che regala la pizza ai senzatetto ogni sera",
+   "id": "i-il-pizzaiolo-che-regala-la-pizza-ai-se"
+  },
+  {
+   "e": "📚",
+   "t": "Una bambina che ha appena imparato a leggere",
+   "id": "i-una-bambina-che-ha-appena-imparato-a-l"
+  },
+  {
+   "e": "🎖️",
+   "t": "Un reduce di guerra di 98 anni con tutte le medaglie",
+   "id": "i-un-reduce-di-guerra-di-98-anni-con-tut"
+  },
+  {
+   "e": "🫶",
+   "t": "Un donatore di midollo in viaggio verso l'ospedale",
+   "id": "i-un-donatore-di-midollo-in-viaggio-vers"
+  },
+  {
+   "e": "🚑",
+   "t": "Un soccorritore che corre col defibrillatore in mano",
+   "id": "i-un-soccorritore-che-corre-col-defibril"
+  },
+  {
+   "e": "🎓",
+   "t": "Uno studente che domani discute la tesi, primo laureato della famiglia",
+   "id": "i-uno-studente-che-domani-discute-la-tes"
+  },
+  {
+   "e": "🧓",
+   "t": "Un nonno che sta insegnando al nipote ad andare in bici",
+   "id": "i-un-nonno-che-sta-insegnando-al-nipote"
+  },
+  {
+   "e": "🤰",
+   "t": "Una donna incinta di nove mesi, con le acque appena rotte",
+   "id": "i-una-donna-incinta-di-nove-mesi-con-le"
+  },
+  {
+   "e": "🐣",
+   "t": "Un bambino con il pulcino che ha appena salvato",
+   "id": "i-un-bambino-con-il-pulcino-che-ha-appen"
+  },
+  {
+   "e": "🎄",
+   "t": "Un volontario vestito da Babbo Natale per i bambini dell'ospedale",
+   "id": "i-un-volontario-vestito-da-babbo-natale"
+  },
+  {
+   "e": "🧹",
+   "t": "Una bidella che conosce il nome di ogni bambino della scuola",
+   "id": "i-una-bidella-che-conosce-il-nome-di-ogn"
+  },
+  {
+   "e": "🧑‍🏫",
+   "t": "Un professore che ha pagato di tasca sua la gita a tutta la classe",
+   "id": "i-un-professore-che-ha-pagato-di-tasca-s"
+  },
+  {
+   "e": "🏥",
+   "t": "Un chirurgo che ha appena separato due gemelle siamesi",
+   "id": "i-un-chirurgo-che-ha-appena-separato-due"
+  },
+  {
+   "e": "🩸",
+   "t": "Un ragazzo alla sua centesima donazione di sangue",
+   "id": "i-un-ragazzo-alla-sua-centesima-donazion"
+  },
+  {
+   "e": "🎁",
+   "t": "Un bambino che ha regalato il suo unico giocattolo a un amico",
+   "id": "i-un-bambino-che-ha-regalato-il-suo-unic"
+  },
+  {
+   "e": "🐼",
+   "t": "L'ultimo cucciolo di panda nato in Europa",
+   "id": "i-l-ultimo-cucciolo-di-panda-nato-in-eur"
+  },
+  {
+   "e": "🧑‍🌾",
+   "t": "Un contadino che regala la frutta all'orfanotrofio",
+   "id": "i-un-contadino-che-regala-la-frutta-all"
+  },
+  {
+   "e": "💌",
+   "t": "Una vedova che rilegge le lettere del marito",
+   "id": "i-una-vedova-che-rilegge-le-lettere-del"
+  },
+  {
+   "e": "🚸",
+   "t": "Un vigile che ogni mattina fa attraversare i bambini",
+   "id": "i-un-vigile-che-ogni-mattina-fa-attraver"
+  },
+  {
+   "e": "🧑‍🚀",
+   "t": "Un'astronauta appena tornata da sei mesi nello spazio",
+   "id": "i-un-astronauta-appena-tornata-da-sei-me"
+  },
+  {
+   "e": "🎤",
+   "t": "Una bambina che ha appena vinto lo Zecchino d'Oro",
+   "id": "i-una-bambina-che-ha-appena-vinto-lo-zec"
+  },
+  {
+   "e": "🧯",
+   "t": "Un vigile del fuoco con un gattino in braccio",
+   "id": "i-un-vigile-del-fuoco-con-un-gattino-in"
+  },
+  {
+   "e": "⛪",
+   "t": "Un prete che ha nascosto una famiglia durante la guerra",
+   "id": "i-un-prete-che-ha-nascosto-una-famiglia"
+  },
+  {
+   "e": "🫂",
+   "t": "Una psicologa che risponde al telefono antisuicidio di notte",
+   "id": "i-una-psicologa-che-risponde-al-telefono"
+  },
+  {
+   "e": "🦺",
+   "t": "Un operaio che ha trovato un portafoglio e lo ha riportato",
+   "id": "i-un-operaio-che-ha-trovato-un-portafogl"
+  },
+  {
+   "e": "🐶",
+   "t": "Un cucciolo appena salvato dal canile",
+   "id": "i-un-cucciolo-appena-salvato-dal-canile"
+  },
+  {
+   "e": "🧑‍🦯",
+   "t": "Un nonno cieco che si fa leggere il giornale dalla nipote",
+   "id": "i-un-nonno-cieco-che-si-fa-leggere-il-gi"
+  },
+  {
+   "e": "🥖",
+   "t": "Il fornaio che si alza alle 3 da quarant'anni",
+   "id": "i-il-fornaio-che-si-alza-alle-3-da-quara"
+  },
+  {
+   "e": "💉",
+   "t": "Il medico che ha inventato un vaccino senza brevettarlo",
+   "id": "i-il-medico-che-ha-inventato-un-vaccino"
+  },
+  {
+   "e": "🛟",
+   "t": "Un bagnino che ha salvato 200 persone in carriera",
+   "id": "i-un-bagnino-che-ha-salvato-200-persone"
+  },
+  {
+   "e": "👩‍👦",
+   "t": "Una mamma single al primo colloquio di lavoro da anni",
+   "id": "i-una-mamma-single-al-primo-colloquio-di"
+  },
+  {
+   "e": "🎨",
+   "t": "Un bambino che ha disegnato un ritratto per la sua maestra",
+   "id": "i-un-bambino-che-ha-disegnato-un-ritratt"
+  },
+  {
+   "e": "🏃",
+   "t": "Un ragazzo con le stampelle che finisce la sua prima maratona",
+   "id": "i-un-ragazzo-con-le-stampelle-che-finisc"
+  },
+  {
+   "e": "🧸",
+   "t": "Una bambina che dorme ancora col suo orsetto",
+   "id": "i-una-bambina-che-dorme-ancora-col-suo-o"
+  },
+  {
+   "e": "🍼",
+   "t": "Due genitori che portano a casa il primo figlio dall'ospedale",
+   "id": "i-due-genitori-che-portano-a-casa-il-pri"
+  },
+  {
+   "e": "🌱",
+   "t": "Una ragazza che ha piantato 10.000 alberi",
+   "id": "i-una-ragazza-che-ha-piantato-10-000-alb"
+  },
+  {
+   "e": "🧓",
+   "t": "Una coppia di anziani al loro 70° anniversario di matrimonio",
+   "id": "i-una-coppia-di-anziani-al-loro-70-anniv"
+  },
+  {
+   "e": "🐴",
+   "t": "Un ragazzo autistico che parla solo col suo cavallo",
+   "id": "i-un-ragazzo-autistico-che-parla-solo-co"
+  },
+  {
+   "e": "👨‍⚕️",
+   "t": "Un medico di Emergency appena tornato a casa",
+   "id": "i-un-medico-di-emergency-appena-tornato"
+  },
+  {
+   "e": "🎒",
+   "t": "Un bambino al primo giorno di scuola, con lo zaino più grande di lui",
+   "id": "i-un-bambino-al-primo-giorno-di-scuola-c"
+  },
+  {
+   "e": "🤲",
+   "t": "Un uomo che ha dato un rene a uno sconosciuto",
+   "id": "i-un-uomo-che-ha-dato-un-rene-a-uno-scon"
+  },
+  {
+   "e": "🕯️",
+   "t": "Una ragazza che veglia la nonna in ospedale da una settimana",
+   "id": "i-una-ragazza-che-veglia-la-nonna-in-osp"
+  },
+  {
+   "e": "🏫",
+   "t": "Una maestra in pensione che fa ripetizioni gratis",
+   "id": "i-una-maestra-in-pensione-che-fa-ripetiz"
+  },
+  {
+   "e": "🐧",
+   "t": "Un pinguino che porta un sassolino alla sua compagna",
+   "id": "i-un-pinguino-che-porta-un-sassolino-all"
+  },
+  {
+   "e": "👩‍🔬",
+   "t": "Una studentessa che ha vinto una borsa di studio a Harvard",
+   "id": "i-una-studentessa-che-ha-vinto-una-borsa"
+  },
+  {
+   "e": "🎈",
+   "t": "Un clown che fa ridere i bambini in oncologia",
+   "id": "i-un-clown-che-fa-ridere-i-bambini-in-on"
+  },
+  {
+   "e": "🧑‍🍼",
+   "t": "Un papà che si alza ogni notte per il biberon",
+   "id": "i-un-papa-che-si-alza-ogni-notte-per-il"
+  },
+  {
+   "e": "🚌",
+   "t": "Un autista di scuolabus che conosce i compleanni di tutti",
+   "id": "i-un-autista-di-scuolabus-che-conosce-i"
+  },
+  {
+   "e": "🙋",
+   "t": "Il tuo migliore amico, quello che c'è sempre",
+   "id": "i-il-tuo-migliore-amico-quello-che-c-e-s"
+  },
+  {
+   "e": "🎹",
+   "t": "Un bambino prodigio al suo primo concerto",
+   "id": "i-un-bambino-prodigio-al-suo-primo-conce"
+  },
+  {
+   "e": "🧑‍🦳",
+   "t": "Una nonna che ha appena imparato a fare le videochiamate",
+   "id": "i-una-nonna-che-ha-appena-imparato-a-far"
+  },
+  {
+   "e": "⚽",
+   "t": "Un bambino che ha appena segnato il suo primo gol",
+   "id": "i-un-bambino-che-ha-appena-segnato-il-su"
+  },
+  {
+   "e": "🐾",
+   "t": "Una volontaria che sfama tutti i gatti del quartiere",
+   "id": "i-una-volontaria-che-sfama-tutti-i-gatti"
+  },
+  {
+   "e": "🦸",
+   "t": "Un ragazzo che ha fermato un borseggiatore sul tram",
+   "id": "i-un-ragazzo-che-ha-fermato-un-borseggia"
+  },
+  {
+   "e": "📖",
+   "t": "Un bibliotecario che legge le fiabe ai bambini il sabato",
+   "id": "i-un-bibliotecario-che-legge-le-fiabe-ai"
+  },
+  {
+   "e": "🍲",
+   "t": "Una cuoca della mensa dei poveri",
+   "id": "i-una-cuoca-della-mensa-dei-poveri"
+  },
+  {
+   "e": "🧑‍💼",
+   "t": "Un rider che consegna sotto la pioggia per mantenere la sorella",
+   "id": "i-un-rider-che-consegna-sotto-la-pioggia"
+  },
+  {
+   "e": "🤝",
+   "t": "Un mediatore che ha appena fermato una guerra",
+   "id": "i-un-mediatore-che-ha-appena-fermato-una"
+  },
+  {
+   "e": "🏅",
+   "t": "Una ginnasta di 16 anni alla vigilia delle Olimpiadi",
+   "id": "i-una-ginnasta-di-16-anni-alla-vigilia-d"
+  },
+  {
+   "e": "🏡",
+   "t": "Una famiglia che ha appena comprato la sua prima casa",
+   "id": "i-una-famiglia-che-ha-appena-comprato-la"
+  },
+  {
+   "e": "👪",
+   "t": "Una famiglia in vacanza, la prima dopo cinque anni",
+   "id": "i-una-famiglia-in-vacanza-la-prima-dopo"
+  },
+  {
+   "e": "💐",
+   "t": "Un ragazzo che porta i fiori sulla tomba della madre ogni domenica",
+   "id": "i-un-ragazzo-che-porta-i-fiori-sulla-tom"
+  },
+  {
+   "e": "🧒",
+   "t": "Un bambino che crede ancora a Babbo Natale",
+   "id": "i-un-bambino-che-crede-ancora-a-babbo-na"
+  },
+  {
+   "e": "🎭",
+   "t": "Un attore anziano alla sua ultima recita",
+   "id": "i-un-attore-anziano-alla-sua-ultima-reci"
+  },
+  {
+   "e": "🚴",
+   "t": "Un postino in bicicletta che fa le consegne in montagna",
+   "id": "i-un-postino-in-bicicletta-che-fa-le-con"
+  },
+  {
+   "e": "🦉",
+   "t": "Un vecchio maestro di scacchi che insegna nel carcere minorile",
+   "id": "i-un-vecchio-maestro-di-scacchi-che-inse"
+  },
+  {
+   "e": "🫀",
+   "t": "Un cardiochirurgo con un cuore da trapianto nella borsa frigo",
+   "id": "i-un-cardiochirurgo-con-un-cuore-da-trap"
+  },
+  {
+   "e": "🐟",
+   "t": "Un bambino che libera il pesce appena pescato",
+   "id": "i-un-bambino-che-libera-il-pesce-appena"
+  },
+  {
+   "e": "🥇",
+   "t": "Una campionessa olimpica che ha donato la medaglia all'ospedale",
+   "id": "i-una-campionessa-olimpica-che-ha-donato"
+  },
+  {
+   "e": "🌍",
+   "t": "Un ragazzo di 15 anni che pulisce le spiagge da solo",
+   "id": "i-un-ragazzo-di-15-anni-che-pulisce-le-s"
+  },
+  {
+   "e": "📯",
+   "t": "Un trombettista della banda del paese",
+   "id": "i-un-trombettista-della-banda-del-paese"
+  },
+  {
+   "e": "🧕",
+   "t": "Una nonna che cuce coperte per i senzatetto",
+   "id": "i-una-nonna-che-cuce-coperte-per-i-senza"
+  },
+  {
+   "e": "🙇",
+   "t": "Un cameriere che lavora con un sorriso a fine turno",
+   "id": "i-un-cameriere-che-lavora-con-un-sorriso"
+  },
+  {
+   "e": "💒",
+   "t": "Due fidanzati di 85 anni appena sposati",
+   "id": "i-due-fidanzati-di-85-anni-appena-sposat"
+  },
+  {
+   "e": "🧑‍🎄",
+   "t": "Un bambino che scrive la letterina a Babbo Natale per i genitori",
+   "id": "i-un-bambino-che-scrive-la-letterina-a-b"
+  },
+  {
+   "e": "🐈",
+   "t": "Il gatto della biblioteca comunale",
+   "id": "i-il-gatto-della-biblioteca-comunale"
+  },
+  {
+   "e": "🐢",
+   "t": "Una tartaruga di 150 anni",
+   "id": "i-una-tartaruga-di-150-anni"
+  },
+  {
+   "e": "🧑‍🔧",
+   "t": "Il meccanico che ti ripara la macchina e non ti fa pagare",
+   "id": "i-il-meccanico-che-ti-ripara-la-macchina"
+  },
+  {
+   "e": "🚂",
+   "t": "Un ferroviere al suo ultimo giorno prima della pensione",
+   "id": "i-un-ferroviere-al-suo-ultimo-giorno-pri"
+  },
+  {
+   "e": "🧑‍⚖️",
+   "t": "Un'avvocata che difende gratis chi non può pagare",
+   "id": "i-un-avvocata-che-difende-gratis-chi-non"
+  },
+  {
+   "e": "🎪",
+   "t": "Una trapezista che lavora senza rete",
+   "id": "i-una-trapezista-che-lavora-senza-rete"
+  },
+  {
+   "e": "🍦",
+   "t": "Un gelataio che regala il cono ai bambini tristi",
+   "id": "i-un-gelataio-che-regala-il-cono-ai-bamb"
+  },
+  {
+   "e": "👨‍👩‍👧‍👦",
+   "t": "Una coppia che ha adottato quattro fratellini insieme",
+   "id": "i-una-coppia-che-ha-adottato-quattro-fra"
+  },
+  {
+   "e": "🧑‍🎤",
+   "t": "Un cantante di Sanremo che dona tutto il cachet in beneficenza",
+   "id": "i-un-cantante-di-sanremo-che-dona-tutto"
+  },
+  {
+   "e": "🏟️",
+   "t": "Un calciatore di Serie A che va a trovare i bambini malati senza telecamere",
+   "id": "i-un-calciatore-di-serie-a-che-va-a-trov"
+  }
+ ],
+ "cattivi": [
+  {
+   "e": "📞",
+   "t": "Un truffatore che svuota i conti delle vecchiette al telefono",
+   "id": "c-un-truffatore-che-svuota-i-conti-delle"
+  },
+  {
+   "e": "🐕",
+   "t": "Uno che abbandona il cane in autostrada prima delle vacanze",
+   "id": "c-uno-che-abbandona-il-cane-in-autostrad"
+  },
+  {
+   "e": "🔪",
+   "t": "Un chirurgo che opera ubriaco",
+   "id": "c-un-chirurgo-che-opera-ubriaco"
+  },
+  {
+   "e": "💍",
+   "t": "Un uomo che ha sposato la moglie solo per l'assicurazione sulla vita",
+   "id": "c-un-uomo-che-ha-sposato-la-moglie-solo"
+  },
+  {
+   "e": "🎗️",
+   "t": "Un'influencer che finge un tumore per raccogliere donazioni",
+   "id": "c-un-influencer-che-finge-un-tumore-per"
+  },
+  {
+   "e": "🔫",
+   "t": "Un sicario in pausa pranzo",
+   "id": "c-un-sicario-in-pausa-pranzo"
+  },
+  {
+   "e": "🧊",
+   "t": "Un trafficante d'organi con la borsa frigo ancora piena",
+   "id": "c-un-trafficante-d-organi-con-la-borsa-f"
+  },
+  {
+   "e": "📸",
+   "t": "Il tuo ex che gira le tue foto private nel gruppo del calcetto",
+   "id": "c-il-tuo-ex-che-gira-le-tue-foto-private"
+  },
+  {
+   "e": "🐘",
+   "t": "Un bracconiere con una zanna d'avorio in mano",
+   "id": "c-un-bracconiere-con-una-zanna-d-avorio"
+  },
+  {
+   "e": "⛪",
+   "t": "Uno che ruba le offerte in chiesa",
+   "id": "c-uno-che-ruba-le-offerte-in-chiesa"
+  },
+  {
+   "e": "🍺",
+   "t": "Un pirata della strada che ha investito qualcuno ed è scappato",
+   "id": "c-un-pirata-della-strada-che-ha-investit"
+  },
+  {
+   "e": "🏦",
+   "t": "Un banchiere che ha fatto fallire i risparmi di migliaia di famiglie",
+   "id": "c-un-banchiere-che-ha-fatto-fallire-i-ri"
+  },
+  {
+   "e": "💊",
+   "t": "Uno spacciatore fuori da una scuola media",
+   "id": "c-uno-spacciatore-fuori-da-una-scuola-me"
+  },
+  {
+   "e": "🧑‍💼",
+   "t": "Il capo che ti ha licenziato con un messaggio la vigilia di Natale",
+   "id": "c-il-capo-che-ti-ha-licenziato-con-un-me"
+  },
+  {
+   "e": "🪧",
+   "t": "Un neonazista con la testa rasata e un tatuaggio di cui si pentirà",
+   "id": "c-un-neonazista-con-la-testa-rasata-e-un"
+  },
+  {
+   "e": "🏚️",
+   "t": "Un padrone di casa che affitta un sottoscala a 900 € al mese",
+   "id": "c-un-padrone-di-casa-che-affitta-un-sott"
+  },
+  {
+   "e": "🐈",
+   "t": "Uno che lancia i gattini dal cavalcavia per i video",
+   "id": "c-uno-che-lancia-i-gattini-dal-cavalcavi"
+  },
+  {
+   "e": "🎰",
+   "t": "Un usuraio che si è preso la casa a una famiglia",
+   "id": "c-un-usuraio-che-si-e-preso-la-casa-a-un"
+  },
+  {
+   "e": "🧑‍⚕️",
+   "t": "Un finto medico che vende cure miracolose contro il cancro",
+   "id": "c-un-finto-medico-che-vende-cure-miracol"
+  },
+  {
+   "e": "🏭",
+   "t": "Il padrone di una fabbrica che scarica veleni nel fiume",
+   "id": "c-il-padrone-di-una-fabbrica-che-scarica"
+  },
+  {
+   "e": "🕵️",
+   "t": "Uno stalker che conosce i tuoi orari meglio di tua madre",
+   "id": "c-uno-stalker-che-conosce-i-tuoi-orari-m"
+  },
+  {
+   "e": "💼",
+   "t": "Un politico che ha rubato i soldi della ricostruzione dopo il terremoto",
+   "id": "c-un-politico-che-ha-rubato-i-soldi-dell"
+  },
+  {
+   "e": "🧑‍🏫",
+   "t": "Un professore che boccia apposta chi non gli sta simpatico",
+   "id": "c-un-professore-che-boccia-apposta-chi-n"
+  },
+  {
+   "e": "🥊",
+   "t": "Uno che picchia la fidanzata e poi posta \"tvb amore mio\"",
+   "id": "c-uno-che-picchia-la-fidanzata-e-poi-pos"
+  },
+  {
+   "e": "🦮",
+   "t": "Uno che si finge cieco per saltare la fila",
+   "id": "c-uno-che-si-finge-cieco-per-saltare-la"
+  },
+  {
+   "e": "🗑️",
+   "t": "Uno che scarica l'amianto nel bosco",
+   "id": "c-uno-che-scarica-l-amianto-nel-bosco"
+  },
+  {
+   "e": "💸",
+   "t": "Un evasore fiscale con tre yacht intestati alla nonna",
+   "id": "c-un-evasore-fiscale-con-tre-yacht-intes"
+  },
+  {
+   "e": "🎣",
+   "t": "Un truffatore che fa phishing con finti messaggi delle Poste",
+   "id": "c-un-truffatore-che-fa-phishing-con-fint"
+  },
+  {
+   "e": "🔥",
+   "t": "Un piromane che ha bruciato un bosco per noia",
+   "id": "c-un-piromane-che-ha-bruciato-un-bosco-p"
+  },
+  {
+   "e": "🐶",
+   "t": "Un allevatore di cani che li tiene in gabbia per tutta la vita",
+   "id": "c-un-allevatore-di-cani-che-li-tiene-in"
+  },
+  {
+   "e": "🎓",
+   "t": "Uno che ha comprato la laurea e ora fa il medico",
+   "id": "c-uno-che-ha-comprato-la-laurea-e-ora-fa"
+  },
+  {
+   "e": "👔",
+   "t": "Un manager che ha licenziato 300 persone e si è dato un bonus",
+   "id": "c-un-manager-che-ha-licenziato-300-perso"
+  },
+  {
+   "e": "🧾",
+   "t": "Un commercialista che ruba ai suoi clienti anziani",
+   "id": "c-un-commercialista-che-ruba-ai-suoi-cli"
+  },
+  {
+   "e": "🚗",
+   "t": "Uno che parcheggia sul posto dei disabili \"solo un attimo\"",
+   "id": "c-uno-che-parcheggia-sul-posto-dei-disab"
+  },
+  {
+   "e": "👻",
+   "t": "Uno che ha ghostato la fidanzata dopo che lei è rimasta incinta",
+   "id": "c-uno-che-ha-ghostato-la-fidanzata-dopo"
+  },
+  {
+   "e": "🎮",
+   "t": "Uno che insulta i bambini online per sentirsi forte",
+   "id": "c-uno-che-insulta-i-bambini-online-per-s"
+  },
+  {
+   "e": "🐒",
+   "t": "Un circo che tiene le scimmie incatenate",
+   "id": "c-un-circo-che-tiene-le-scimmie-incatena"
+  },
+  {
+   "e": "📰",
+   "t": "Un giornalista che inventa notizie per far licenziare la gente",
+   "id": "c-un-giornalista-che-inventa-notizie-per"
+  },
+  {
+   "e": "🧙",
+   "t": "Un finto mago che spilla soldi alle vedove",
+   "id": "c-un-finto-mago-che-spilla-soldi-alle-ve"
+  },
+  {
+   "e": "🍷",
+   "t": "Un sommelier che riempie le bottiglie da 500 € col vino del discount",
+   "id": "c-un-sommelier-che-riempie-le-bottiglie"
+  },
+  {
+   "e": "💉",
+   "t": "Uno che vende vaccini falsi",
+   "id": "c-uno-che-vende-vaccini-falsi"
+  },
+  {
+   "e": "🏗️",
+   "t": "Un costruttore che ha usato cemento depotenziato in una scuola",
+   "id": "c-un-costruttore-che-ha-usato-cemento-de"
+  },
+  {
+   "e": "🧑‍🍳",
+   "t": "Un ristoratore che serve pesce scaduto e lo chiama \"frollato\"",
+   "id": "c-un-ristoratore-che-serve-pesce-scaduto"
+  },
+  {
+   "e": "🎭",
+   "t": "Un truffatore di matrimoni che ha sposato sei vedove",
+   "id": "c-un-truffatore-di-matrimoni-che-ha-spos"
+  },
+  {
+   "e": "⚖️",
+   "t": "Un giudice corrotto che ha fatto uscire un boss",
+   "id": "c-un-giudice-corrotto-che-ha-fatto-uscir"
+  },
+  {
+   "e": "💀",
+   "t": "Un boss mafioso in latitanza da trent'anni",
+   "id": "c-un-boss-mafioso-in-latitanza-da-trent"
+  },
+  {
+   "e": "🧪",
+   "t": "Uno chef che mette il topicida nel piatto del critico",
+   "id": "c-uno-chef-che-mette-il-topicida-nel-pia"
+  },
+  {
+   "e": "🕶️",
+   "t": "Un trapper che fa dissing a sua madre in un pezzo da disco d'oro",
+   "id": "c-un-trapper-che-fa-dissing-a-sua-madre"
+  },
+  {
+   "e": "📺",
+   "t": "Un tronista che ha tradito in diretta tre corteggiatrici",
+   "id": "c-un-tronista-che-ha-tradito-in-diretta"
+  },
+  {
+   "e": "🎄",
+   "t": "Un influencer che vende un pandoro \"benefico\" e tiene tutto",
+   "id": "c-un-influencer-che-vende-un-pandoro-ben"
+  },
+  {
+   "e": "⚽",
+   "t": "Un calciatore di Serie A che simula il rigore al 95°",
+   "id": "c-un-calciatore-di-serie-a-che-simula-il"
+  },
+  {
+   "e": "🎙️",
+   "t": "Un conduttore che umilia i concorrenti per lo share",
+   "id": "c-un-conduttore-che-umilia-i-concorrenti"
+  },
+  {
+   "e": "🏛️",
+   "t": "Un politico in campagna elettorale che bacia neonati e taglia gli asili",
+   "id": "c-un-politico-in-campagna-elettorale-che"
+  },
+  {
+   "e": "🎤",
+   "t": "Un cantante che fa playback e insulta i fan che non applaudono",
+   "id": "c-un-cantante-che-fa-playback-e-insulta"
+  },
+  {
+   "e": "💄",
+   "t": "Un'influencer che fa la beneficenza solo con la telecamera accesa",
+   "id": "c-un-influencer-che-fa-la-beneficenza-so"
+  },
+  {
+   "e": "🏆",
+   "t": "Il vincitore di un reality che ha bullizzato tutti nella casa",
+   "id": "c-il-vincitore-di-un-reality-che-ha-bull"
+  },
+  {
+   "e": "📱",
+   "t": "Un tiktoker che fa scherzi alle vecchiette per le views",
+   "id": "c-un-tiktoker-che-fa-scherzi-alle-vecchi"
+  },
+  {
+   "e": "🎬",
+   "t": "Un produttore di Hollywood con troppi accordi di riservatezza",
+   "id": "c-un-produttore-di-hollywood-con-troppi"
+  },
+  {
+   "e": "🤑",
+   "t": "Un guru delle criptovalute che è scappato con i soldi di tutti",
+   "id": "c-un-guru-delle-criptovalute-che-e-scapp"
+  },
+  {
+   "e": "🧔",
+   "t": "Un santone che si fa intestare le case dei fedeli",
+   "id": "c-un-santone-che-si-fa-intestare-le-case"
+  },
+  {
+   "e": "🛳️",
+   "t": "Un capitano che abbandona la nave prima dei passeggeri",
+   "id": "c-un-capitano-che-abbandona-la-nave-prim"
+  },
+  {
+   "e": "🏨",
+   "t": "Un hotel che mette le telecamere nelle docce",
+   "id": "c-un-hotel-che-mette-le-telecamere-nelle"
+  },
+  {
+   "e": "🐄",
+   "t": "Un allevatore che riempie le mucche di antibiotici",
+   "id": "c-un-allevatore-che-riempie-le-mucche-di"
+  },
+  {
+   "e": "🧑‍💻",
+   "t": "Un hacker che ha bloccato i computer di un ospedale per un riscatto",
+   "id": "c-un-hacker-che-ha-bloccato-i-computer-d"
+  },
+  {
+   "e": "🎂",
+   "t": "Uno che si è mangiato la torta del compleanno di un bambino",
+   "id": "c-uno-che-si-e-mangiato-la-torta-del-com"
+  },
+  {
+   "e": "🥷",
+   "t": "Un ladro che svaligia le case durante i funerali",
+   "id": "c-un-ladro-che-svaligia-le-case-durante"
+  },
+  {
+   "e": "🎲",
+   "t": "Un genitore che si gioca alle slot i soldi della mensa dei figli",
+   "id": "c-un-genitore-che-si-gioca-alle-slot-i-s"
+  },
+  {
+   "e": "🚑",
+   "t": "Uno che segue le ambulanze per arrivare prima nel traffico",
+   "id": "c-uno-che-segue-le-ambulanze-per-arrivar"
+  },
+  {
+   "e": "🏋️",
+   "t": "Un personal trainer che vende anabolizzanti ai sedicenni",
+   "id": "c-un-personal-trainer-che-vende-anaboliz"
+  },
+  {
+   "e": "🧛",
+   "t": "Un affittuario che non paga da tre anni e non se ne va",
+   "id": "c-un-affittuario-che-non-paga-da-tre-ann"
+  },
+  {
+   "e": "🧱",
+   "t": "Uno che costruisce abusivo sulla spiaggia e poi chiede il condono",
+   "id": "c-uno-che-costruisce-abusivo-sulla-spiag"
+  },
+  {
+   "e": "🎓",
+   "t": "Un barone universitario che fa firmare i suoi articoli agli schiavi dottorandi",
+   "id": "c-un-barone-universitario-che-fa-firmare"
+  },
+  {
+   "e": "🪓",
+   "t": "Un serial killer in libertà vigilata",
+   "id": "c-un-serial-killer-in-liberta-vigilata"
+  },
+  {
+   "e": "🕷️",
+   "t": "Uno che scuoia i gatti randagi per farne colli di pelliccia",
+   "id": "c-uno-che-scuoia-i-gatti-randagi-per-far"
+  },
+  {
+   "e": "🚬",
+   "t": "Un dirigente delle sigarette che dice che fanno bene",
+   "id": "c-un-dirigente-delle-sigarette-che-dice"
+  },
+  {
+   "e": "🧨",
+   "t": "Uno che fa esplodere i petardi nelle cassette delle lettere",
+   "id": "c-uno-che-fa-esplodere-i-petardi-nelle-c"
+  },
+  {
+   "e": "🏢",
+   "t": "Un amministratore di condominio che ha sparito i soldi del tetto",
+   "id": "c-un-amministratore-di-condominio-che-ha"
+  },
+  {
+   "e": "💔",
+   "t": "Uno che fa catfishing alle pensionate e si fa mandare i risparmi",
+   "id": "c-uno-che-fa-catfishing-alle-pensionate"
+  },
+  {
+   "e": "📉",
+   "t": "Uno che ha venduto un mutuo impossibile a una famiglia di pensionati",
+   "id": "c-uno-che-ha-venduto-un-mutuo-impossibil"
+  },
+  {
+   "e": "📷",
+   "t": "Un fotografo che fa \"provini\" solo in camera da letto",
+   "a": true,
+   "id": "c-un-fotografo-che-fa-provini-solo-in-ca"
+  },
+  {
+   "e": "🧑‍🔧",
+   "t": "Il meccanico che ti cambia pezzi che funzionano ancora",
+   "id": "c-il-meccanico-che-ti-cambia-pezzi-che-f"
+  },
+  {
+   "e": "🚓",
+   "t": "Un poliziotto corrotto che fa pagare il pizzo ai negozianti",
+   "id": "c-un-poliziotto-corrotto-che-fa-pagare-i"
+  },
+  {
+   "e": "🧥",
+   "t": "Una sciura in pelliccia che fa la fila davanti alla Caritas per rubare i pacchi",
+   "id": "c-una-sciura-in-pelliccia-che-fa-la-fila"
+  },
+  {
+   "e": "🐍",
+   "t": "Un cognato che ha fregato l'eredità a tutta la famiglia",
+   "id": "c-un-cognato-che-ha-fregato-l-eredita-a"
+  },
+  {
+   "e": "👴",
+   "t": "Un nonno che lascia l'eredità al gatto per fare dispetto ai figli",
+   "id": "c-un-nonno-che-lascia-l-eredita-al-gatto"
+  },
+  {
+   "e": "🎟️",
+   "t": "Un bagarino che ha comprato tutti i biglietti del concerto per rivenderli a 800 €",
+   "id": "c-un-bagarino-che-ha-comprato-tutti-i-bi"
+  },
+  {
+   "e": "🛒",
+   "t": "Uno che apre i pacchi al supermercato e mangia senza pagare",
+   "id": "c-uno-che-apre-i-pacchi-al-supermercato"
+  },
+  {
+   "e": "🔇",
+   "t": "Un vicino che chiama la polizia per una festa di compleanno di un bambino",
+   "id": "c-un-vicino-che-chiama-la-polizia-per-un"
+  },
+  {
+   "e": "🪦",
+   "t": "Un tombarolo che ruba i fiori dai cimiteri e li rivende",
+   "id": "c-un-tombarolo-che-ruba-i-fiori-dai-cimi"
+  },
+  {
+   "e": "📦",
+   "t": "Un corriere che lancia i pacchi fragili dal furgone",
+   "id": "c-un-corriere-che-lancia-i-pacchi-fragil"
+  },
+  {
+   "e": "🧑‍🎓",
+   "t": "Uno che ha copiato la tesi e ora insegna etica",
+   "id": "c-uno-che-ha-copiato-la-tesi-e-ora-inseg"
+  },
+  {
+   "e": "🧑‍🦯",
+   "t": "Uno che ruba il bastone ai ciechi per fare il video \"prank\"",
+   "id": "c-uno-che-ruba-il-bastone-ai-ciechi-per"
+  },
+  {
+   "e": "🏥",
+   "t": "Un primario che fa saltare la fila solo a chi paga in nero",
+   "id": "c-un-primario-che-fa-saltare-la-fila-sol"
+  },
+  {
+   "e": "🪤",
+   "t": "Uno che avvelena i cani del parco con le polpette",
+   "id": "c-uno-che-avvelena-i-cani-del-parco-con"
+  },
+  {
+   "e": "🎭",
+   "t": "Un truffatore che si finge prete per farsi lasciare le eredità",
+   "id": "c-un-truffatore-che-si-finge-prete-per-f"
+  },
+  {
+   "e": "🧯",
+   "t": "Uno che fa scattare l'allarme antincendio negli ospedali per divertimento",
+   "id": "c-uno-che-fa-scattare-l-allarme-antincen"
+  },
+  {
+   "e": "💼",
+   "t": "Un dirigente che ha nascosto che le sue auto prendevano fuoco da sole",
+   "id": "c-un-dirigente-che-ha-nascosto-che-le-su"
+  },
+  {
+   "e": "💒",
+   "t": "Un testimone di nozze che si è portato a letto la sposa la sera prima",
+   "a": true,
+   "id": "c-un-testimone-di-nozze-che-si-e-portato"
+  },
+  {
+   "e": "🍑",
+   "t": "Un massaggiatore con un concetto molto personale di \"lieto fine\"",
+   "a": true,
+   "id": "c-un-massaggiatore-con-un-concetto-molto"
+  },
+  {
+   "e": "👙",
+   "t": "Uno che ha messo una telecamera nel camerino della palestra",
+   "a": true,
+   "id": "c-uno-che-ha-messo-una-telecamera-nel-ca"
+  }
+ ],
+ "modificatori": [
+  {
+   "k": "rib",
+   "e": "👨‍👧",
+   "t": "…è tuo figlio, ma non lo sai ancora",
+   "id": "m-e-tuo-figlio-ma-non-lo-sai-ancora"
+  },
+  {
+   "k": "rib",
+   "e": "👯",
+   "t": "…ha un gemello identico, molto più cattivo, che resterebbe vivo",
+   "id": "m-ha-un-gemello-identico-molto-piu-catti"
+  },
+  {
+   "k": "rib",
+   "e": "🔑",
+   "t": "…è l'unico che conosce la password del conto in Svizzera dove hai tutti i soldi",
+   "id": "m-e-l-unico-che-conosce-la-password-del"
+  },
+  {
+   "k": "rib",
+   "e": "🕰️",
+   "t": "…è stato mandato dal futuro per salvare l'umanità",
+   "id": "m-e-stato-mandato-dal-futuro-per-salvare"
+  },
+  {
+   "k": "rib",
+   "e": "🧬",
+   "t": "…è il tuo donatore di sperma anonimo",
+   "id": "m-e-il-tuo-donatore-di-sperma-anonimo"
+  },
+  {
+   "k": "rib",
+   "e": "🪞",
+   "t": "…è te stesso, tra 40 anni",
+   "id": "m-e-te-stesso-tra-40-anni"
+  },
+  {
+   "k": "rib",
+   "e": "🎭",
+   "t": "…è un attore: in realtà è tutta una candid camera",
+   "id": "m-e-un-attore-in-realta-e-tutta-una-cand"
+  },
+  {
+   "k": "rib",
+   "e": "🧠",
+   "t": "…ha l'intelligenza di un Nobel e il carattere di un criceto",
+   "id": "m-ha-l-intelligenza-di-un-nobel-e-il-car"
+  },
+  {
+   "k": "rib",
+   "e": "😇",
+   "t": "…in una vita precedente era Madre Teresa",
+   "id": "m-in-una-vita-precedente-era-madre-teres"
+  },
+  {
+   "k": "rib",
+   "e": "😈",
+   "t": "…in una vita precedente era un dittatore",
+   "id": "m-in-una-vita-precedente-era-un-dittator"
+  },
+  {
+   "k": "rib",
+   "e": "🤖",
+   "t": "…è un robot così realistico che nessuno se n'è mai accorto",
+   "id": "m-e-un-robot-cosi-realistico-che-nessuno"
+  },
+  {
+   "k": "rib",
+   "e": "🧟",
+   "t": "…è già morto, ma nessuno glielo ha detto",
+   "id": "m-e-gia-morto-ma-nessuno-glielo-ha-detto"
+  },
+  {
+   "k": "rib",
+   "e": "🦸",
+   "t": "…ha un superpotere che ancora non conosce",
+   "id": "m-ha-un-superpotere-che-ancora-non-conos"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍⚖️",
+   "t": "…è stato appena assolto per insufficienza di prove",
+   "id": "m-e-stato-appena-assolto-per-insufficien"
+  },
+  {
+   "k": "rib",
+   "e": "📜",
+   "t": "…ha appena scritto un testamento: lascia tutto a te",
+   "id": "m-ha-appena-scritto-un-testamento-lascia"
+  },
+  {
+   "k": "rib",
+   "e": "📜",
+   "t": "…ha appena scritto un testamento: lascia tutto alla Chiesa di Scientology",
+   "id": "m-ha-appena-scritto-un-testamento-las-2"
+  },
+  {
+   "k": "rib",
+   "e": "💰",
+   "t": "…ha vinto 200 milioni al Superenalotto e non ha ancora ritirato il biglietto",
+   "id": "m-ha-vinto-200-milioni-al-superenalotto"
+  },
+  {
+   "k": "rib",
+   "e": "🗝️",
+   "t": "…è l'unico che sa dov'è sepolto un cadavere. Il tuo.",
+   "id": "m-e-l-unico-che-sa-dov-e-sepolto-un-cada"
+  },
+  {
+   "k": "rib",
+   "e": "🕵️",
+   "t": "…è un agente sotto copertura a un passo dal fermare un attentato",
+   "id": "m-e-un-agente-sotto-copertura-a-un-passo"
+  },
+  {
+   "k": "rib",
+   "e": "👑",
+   "t": "…è il legittimo erede al trono d'Inghilterra",
+   "id": "m-e-il-legittimo-erede-al-trono-d-inghil"
+  },
+  {
+   "k": "rib",
+   "e": "🎰",
+   "t": "…ha già prenotato, pagato e non rimborsabile un viaggio alle Maldive per te",
+   "id": "m-ha-gia-prenotato-pagato-e-non-rimborsa"
+  },
+  {
+   "k": "rib",
+   "e": "🩻",
+   "t": "…ha nello stomaco la chiave di casa tua",
+   "id": "m-ha-nello-stomaco-la-chiave-di-casa-tua"
+  },
+  {
+   "k": "rib",
+   "e": "📱",
+   "t": "…ha in mano il tuo telefono sbloccato",
+   "id": "m-ha-in-mano-il-tuo-telefono-sbloccato"
+  },
+  {
+   "k": "rib",
+   "e": "🧳",
+   "t": "…ha in valigia la tua nonna, che hai perso all'aeroporto",
+   "id": "m-ha-in-valigia-la-tua-nonna-che-hai-per"
+  },
+  {
+   "k": "rib",
+   "e": "🎯",
+   "t": "…ha una mira infallibile e ce l'ha con te",
+   "id": "m-ha-una-mira-infallibile-e-ce-l-ha-con"
+  },
+  {
+   "k": "rib",
+   "e": "🐉",
+   "t": "…è il vero padre di tutti i draghi",
+   "id": "m-e-il-vero-padre-di-tutti-i-draghi"
+  },
+  {
+   "k": "rib",
+   "e": "🌱",
+   "t": "…è vegano da 20 anni e non smette di ricordarlo",
+   "id": "m-e-vegano-da-20-anni-e-non-smette-di-ri"
+  },
+  {
+   "k": "rib",
+   "e": "🦷",
+   "t": "…ha i denti più bianchi che tu abbia mai visto",
+   "id": "m-ha-i-denti-piu-bianchi-che-tu-abbia-ma"
+  },
+  {
+   "k": "rib",
+   "e": "🎵",
+   "t": "…è l'autore di tutti i tormentoni estivi degli ultimi 10 anni",
+   "id": "m-e-l-autore-di-tutti-i-tormentoni-estiv"
+  },
+  {
+   "k": "rib",
+   "e": "📺",
+   "t": "…è il vincitore del prossimo Grande Fratello",
+   "id": "m-e-il-vincitore-del-prossimo-grande-fra"
+  },
+  {
+   "k": "rib",
+   "e": "🧪",
+   "t": "…ha nel sangue l'unico anticorpo contro la prossima pandemia",
+   "id": "m-ha-nel-sangue-l-unico-anticorpo-contro"
+  },
+  {
+   "k": "rib",
+   "e": "🫀",
+   "t": "…è l'unico donatore compatibile per tua madre",
+   "id": "m-e-l-unico-donatore-compatibile-per-tua"
+  },
+  {
+   "k": "rib",
+   "e": "💼",
+   "t": "…è il tuo nuovo capo, da lunedì",
+   "id": "m-e-il-tuo-nuovo-capo-da-lunedi"
+  },
+  {
+   "k": "rib",
+   "e": "🏠",
+   "t": "…è il tuo nuovo coinquilino, per sempre",
+   "id": "m-e-il-tuo-nuovo-coinquilino-per-sempre"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🍳",
+   "t": "…cucina la carbonara con la panna",
+   "id": "m-cucina-la-carbonara-con-la-panna"
+  },
+  {
+   "k": "rib",
+   "e": "🍍",
+   "t": "…mette l'ananas sulla pizza e ne va fiero",
+   "id": "m-mette-l-ananas-sulla-pizza-e-ne-va-fie"
+  },
+  {
+   "k": "rib",
+   "e": "🎮",
+   "t": "…ha il tuo salvataggio di 300 ore e lo cancella se muore",
+   "id": "m-ha-il-tuo-salvataggio-di-300-ore-e-lo"
+  },
+  {
+   "k": "rib",
+   "e": "📸",
+   "t": "…ha appena fatto la foto perfetta per il tuo profilo",
+   "id": "m-ha-appena-fatto-la-foto-perfetta-per-i"
+  },
+  {
+   "k": "rib",
+   "e": "🦄",
+   "t": "…crede ancora che la Terra sia piatta",
+   "id": "m-crede-ancora-che-la-terra-sia-piatta"
+  },
+  {
+   "k": "rib",
+   "e": "🧙",
+   "t": "…sa i numeri del Lotto di sabato prossimo",
+   "id": "m-sa-i-numeri-del-lotto-di-sabato-prossi"
+  },
+  {
+   "k": "rib",
+   "e": "💊",
+   "t": "…è l'unico farmacista aperto stanotte",
+   "id": "m-e-l-unico-farmacista-aperto-stanotte"
+  },
+  {
+   "k": "rib",
+   "e": "🌍",
+   "t": "…ha appena fermato il riscaldamento globale con un'invenzione",
+   "id": "m-ha-appena-fermato-il-riscaldamento-glo"
+  },
+  {
+   "k": "rib",
+   "e": "🎓",
+   "t": "…ha appena consegnato la tesi sul tuo computer, senza backup",
+   "id": "m-ha-appena-consegnato-la-tesi-sul-tuo-c"
+  },
+  {
+   "k": "rib",
+   "e": "🛰️",
+   "t": "…controlla l'unico satellite che punta un laser sulla tua casa",
+   "id": "m-controlla-l-unico-satellite-che-punta"
+  },
+  {
+   "k": "rib",
+   "e": "🔮",
+   "t": "…ha visto il futuro: e tu non ne esci bene",
+   "id": "m-ha-visto-il-futuro-e-tu-non-ne-esci-be"
+  },
+  {
+   "k": "rib",
+   "e": "🧸",
+   "t": "…è stato il tuo amico immaginario da piccolo",
+   "id": "m-e-stato-il-tuo-amico-immaginario-da-pi"
+  },
+  {
+   "k": "rib",
+   "e": "🐕",
+   "t": "…è il tuo cane, trasformato in umano da una strega",
+   "id": "m-e-il-tuo-cane-trasformato-in-umano-da"
+  },
+  {
+   "k": "rib",
+   "e": "🍕",
+   "t": "…è l'unico che sa la ricetta segreta della pizza più buona del mondo",
+   "id": "m-e-l-unico-che-sa-la-ricetta-segreta-de"
+  },
+  {
+   "k": "rib",
+   "e": "🎤",
+   "t": "…è il fantasma di Freddie Mercury, e canta ancora",
+   "id": "m-e-il-fantasma-di-freddie-mercury-e-can"
+  },
+  {
+   "k": "rib",
+   "e": "🗳️",
+   "t": "…è il voto decisivo per le prossime elezioni",
+   "id": "m-e-il-voto-decisivo-per-le-prossime-ele"
+  },
+  {
+   "k": "rib",
+   "e": "📦",
+   "t": "…ha il pacco Amazon che aspetti da tre settimane",
+   "id": "m-ha-il-pacco-amazon-che-aspetti-da-tre"
+  },
+  {
+   "k": "rib",
+   "e": "🧯",
+   "t": "…è l'unico che ha spento l'incendio di casa tua l'anno scorso",
+   "id": "m-e-l-unico-che-ha-spento-l-incendio-di"
+  },
+  {
+   "k": "rib",
+   "e": "🏆",
+   "t": "…ha già vinto: questa carta non si può investire senza vergogna",
+   "id": "m-ha-gia-vinto-questa-carta-non-si-puo-i"
+  },
+  {
+   "k": "rib",
+   "e": "🤡",
+   "t": "…ha paura dei clown ed è vestito da clown",
+   "id": "m-ha-paura-dei-clown-ed-e-vestito-da-clo"
+  },
+  {
+   "k": "rib",
+   "e": "🍷",
+   "t": "…ha in cantina un vino da 40.000 € che stappa stasera con te",
+   "id": "m-ha-in-cantina-un-vino-da-40-000-che-st"
+  },
+  {
+   "k": "rib",
+   "e": "🌶️",
+   "t": "…sta per scoprire la ricetta del piccante che non brucia",
+   "id": "m-sta-per-scoprire-la-ricetta-del-piccan"
+  },
+  {
+   "k": "rib",
+   "e": "🧾",
+   "t": "…ti deve 500 €, e se muore non li rivedi più",
+   "id": "m-ti-deve-500-e-se-muore-non-li-rivedi-p"
+  },
+  {
+   "k": "rib",
+   "e": "💳",
+   "t": "…ha la tua carta di credito clonata e la usa solo per buone cause",
+   "id": "m-ha-la-tua-carta-di-credito-clonata-e-l"
+  },
+  {
+   "k": "rib",
+   "e": "👽",
+   "t": "…è stato rapito dagli alieni e lo rapiranno di nuovo stanotte",
+   "id": "m-e-stato-rapito-dagli-alieni-e-lo-rapir"
+  },
+  {
+   "k": "rib",
+   "e": "🫣",
+   "t": "…ti ha visto fare una cosa che non deve sapere nessuno",
+   "id": "m-ti-ha-visto-fare-una-cosa-che-non-deve"
+  },
+  {
+   "k": "rib",
+   "e": "📓",
+   "t": "…ha un diario segreto con una pagina su ognuno di voi",
+   "id": "m-ha-un-diario-segreto-con-una-pagina-su"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🏫",
+   "t": "…è la tua professoressa di matematica delle medie",
+   "id": "m-e-la-tua-professoressa-di-matematica-d"
+  },
+  {
+   "k": "rib",
+   "e": "🍼",
+   "t": "…ha appena avuto una figlia, ma non è ancora andato in ospedale a conoscerla",
+   "id": "m-ha-appena-avuto-una-figlia-ma-non-e-an"
+  },
+  {
+   "k": "rib",
+   "e": "🐍",
+   "t": "…è stato morso da un serpente: il siero ce l'ha solo lui",
+   "id": "m-e-stato-morso-da-un-serpente-il-siero"
+  },
+  {
+   "k": "rib",
+   "e": "🦺",
+   "t": "…è l'unico che sa guidare il tram",
+   "id": "m-e-l-unico-che-sa-guidare-il-tram"
+  },
+  {
+   "k": "rib",
+   "e": "🔧",
+   "t": "…è l'unico che sa riparare il freno del tram",
+   "id": "m-e-l-unico-che-sa-riparare-il-freno-del"
+  },
+  {
+   "k": "rib",
+   "e": "🎁",
+   "t": "…ha comprato il regalo di Natale per ognuno di voi",
+   "id": "m-ha-comprato-il-regalo-di-natale-per-og"
+  },
+  {
+   "k": "rib",
+   "e": "🌈",
+   "t": "…è la persona più simpatica che tu abbia mai incontrato",
+   "id": "m-e-la-persona-piu-simpatica-che-tu-abbi"
+  },
+  {
+   "k": "rib",
+   "e": "🥶",
+   "t": "…è appena uscito da 300 anni di ibernazione",
+   "id": "m-e-appena-uscito-da-300-anni-di-ibernaz"
+  },
+  {
+   "k": "rib",
+   "e": "🧭",
+   "t": "…è l'unico che sa la strada per tornare a casa",
+   "id": "m-e-l-unico-che-sa-la-strada-per-tornare"
+  },
+  {
+   "k": "con",
+   "e": "💣",
+   "t": "…ha appena scoperto la cura per il cancro e se la porta nella tomba",
+   "id": "m-ha-appena-scoperto-la-cura-per-il-canc"
+  },
+  {
+   "k": "con",
+   "e": "👻",
+   "t": "…se muore, il suo fantasma infesterà casa tua per sempre",
+   "id": "m-se-muore-il-suo-fantasma-infestera-cas"
+  },
+  {
+   "k": "con",
+   "e": "📰",
+   "t": "…se muore, finisce al TG: \"Il giudice che ha ucciso…\"",
+   "id": "m-se-muore-finisce-al-tg-il-giudice-che"
+  },
+  {
+   "k": "con",
+   "e": "📈",
+   "t": "…se muore, le azioni della sua azienda crollano e tuo padre perde tutto",
+   "id": "m-se-muore-le-azioni-della-sua-azienda-c"
+  },
+  {
+   "k": "con",
+   "e": "⚰️",
+   "t": "…ha già pagato il funerale e sarebbe un peccato sprecarlo",
+   "id": "m-ha-gia-pagato-il-funerale-e-sarebbe-un"
+  },
+  {
+   "k": "con",
+   "e": "📵",
+   "t": "…se muore, si cancella internet per 24 ore",
+   "id": "m-se-muore-si-cancella-internet-per-24-o"
+  },
+  {
+   "k": "con",
+   "e": "🍕",
+   "t": "…se muore, chiude per sempre l'unica pizzeria buona del quartiere",
+   "id": "m-se-muore-chiude-per-sempre-l-unica-piz"
+  },
+  {
+   "k": "con",
+   "e": "🎶",
+   "t": "…se muore, al funerale suonerà la canzone di Gigi D'Alessio a ripetizione",
+   "id": "m-se-muore-al-funerale-suonera-la-canzon"
+  },
+  {
+   "k": "con",
+   "e": "🧑‍⚖️",
+   "t": "…se sopravvive, testimonierà contro di te",
+   "id": "m-se-sopravvive-testimoniera-contro-di-t"
+  },
+  {
+   "k": "con",
+   "e": "🚔",
+   "t": "…se sopravvive, domani lo arrestano lo stesso",
+   "id": "m-se-sopravvive-domani-lo-arrestano-lo-s"
+  },
+  {
+   "k": "con",
+   "e": "💍",
+   "t": "…se sopravvive, chiederà a {G} di sposarlo",
+   "id": "m-se-sopravvive-chiedera-a-g-di-sposarlo"
+  },
+  {
+   "k": "con",
+   "e": "🕊️",
+   "t": "…se muore, la sua vedova erediterà 3 miliardi e ti farà causa",
+   "id": "m-se-muore-la-sua-vedova-ereditera-3-mil"
+  },
+  {
+   "k": "con",
+   "e": "📼",
+   "t": "…se muore, verrà pubblicato un video in cui tu fai una figura terribile",
+   "id": "m-se-muore-verra-pubblicato-un-video-in"
+  },
+  {
+   "k": "con",
+   "e": "🧬",
+   "t": "…se muore, la sua specie si estingue",
+   "id": "m-se-muore-la-sua-specie-si-estingue"
+  },
+  {
+   "k": "con",
+   "e": "🍷",
+   "t": "…se muore, la cantina con 2.000 bottiglie va a un astemio",
+   "id": "m-se-muore-la-cantina-con-2-000-bottigli"
+  },
+  {
+   "k": "con",
+   "e": "🐶",
+   "t": "…se muore, i suoi 14 cani finiscono a casa tua",
+   "id": "m-se-muore-i-suoi-14-cani-finiscono-a-ca"
+  },
+  {
+   "k": "con",
+   "e": "🎂",
+   "t": "…se muore, è oggi il suo compleanno",
+   "id": "m-se-muore-e-oggi-il-suo-compleanno"
+  },
+  {
+   "k": "con",
+   "e": "💌",
+   "t": "…se muore, nessuno leggerà la lettera d'amore che ha in tasca",
+   "id": "m-se-muore-nessuno-leggera-la-lettera-d"
+  },
+  {
+   "k": "con",
+   "e": "🏚️",
+   "t": "…se muore, la sua casa al mare va all'asta a 1 euro",
+   "id": "m-se-muore-la-sua-casa-al-mare-va-all-as"
+  },
+  {
+   "k": "con",
+   "e": "📞",
+   "t": "…se sopravvive, ti chiamerà ogni giorno per ringraziarti",
+   "id": "m-se-sopravvive-ti-chiamera-ogni-giorno"
+  },
+  {
+   "k": "con",
+   "e": "🗳️",
+   "t": "…se sopravvive, si candida a sindaco",
+   "id": "m-se-sopravvive-si-candida-a-sindaco"
+  },
+  {
+   "k": "con",
+   "e": "🧪",
+   "t": "…se sopravvive, finisce l'esperimento che distruggerà la città",
+   "id": "m-se-sopravvive-finisce-l-esperimento-ch"
+  },
+  {
+   "k": "con",
+   "e": "☢️",
+   "t": "…se muore, esplode. In un raggio di 3 km.",
+   "id": "m-se-muore-esplode-in-un-raggio-di-3-km"
+  },
+  {
+   "k": "con",
+   "e": "🎖️",
+   "t": "…se muore, diventa un eroe nazionale e gli intitolano il tram",
+   "id": "m-se-muore-diventa-un-eroe-nazionale-e-g"
+  },
+  {
+   "k": "con",
+   "e": "🧠",
+   "t": "…se muore, il suo cervello verrà caricato in un computer",
+   "id": "m-se-muore-il-suo-cervello-verra-caricat"
+  },
+  {
+   "k": "con",
+   "e": "🦠",
+   "t": "…se muore, libera un virus che aveva in tasca",
+   "id": "m-se-muore-libera-un-virus-che-aveva-in"
+  },
+  {
+   "k": "con",
+   "e": "📚",
+   "t": "…se muore, non finirà mai il settimo libro della sua saga",
+   "id": "m-se-muore-non-finira-mai-il-settimo-lib"
+  },
+  {
+   "k": "con",
+   "e": "🎤",
+   "t": "…se sopravvive, farà un podcast su questa esperienza",
+   "id": "m-se-sopravvive-fara-un-podcast-su-quest"
+  },
+  {
+   "k": "con",
+   "e": "🧾",
+   "t": "…se muore, la sua tassa di successione la paghi tu",
+   "id": "m-se-muore-la-sua-tassa-di-successione-l"
+  },
+  {
+   "k": "con",
+   "e": "🧑‍🍼",
+   "t": "…se muore, i suoi cinque figli finiscono a casa tua",
+   "id": "m-se-muore-i-suoi-cinque-figli-finiscono"
+  },
+  {
+   "k": "con",
+   "e": "💔",
+   "t": "…se muore, {G} non si riprenderà mai più",
+   "id": "m-se-muore-g-non-si-riprendera-mai-piu"
+  },
+  {
+   "k": "con",
+   "e": "🥂",
+   "t": "…se muore, {G} offre da bere a tutti stasera",
+   "id": "m-se-muore-g-offre-da-bere-a-tutti-stase"
+  },
+  {
+   "k": "con",
+   "e": "👼",
+   "t": "…se muore, va dritto in Paradiso: gli fai un favore",
+   "id": "m-se-muore-va-dritto-in-paradiso-gli-fai"
+  },
+  {
+   "k": "con",
+   "e": "🔥",
+   "t": "…se muore, va dritto all'Inferno: e ci resta",
+   "id": "m-se-muore-va-dritto-all-inferno-e-ci-re"
+  },
+  {
+   "k": "con",
+   "e": "🎥",
+   "t": "…se muore, Netflix farà una docuserie su di lui",
+   "id": "m-se-muore-netflix-fara-una-docuserie-su"
+  },
+  {
+   "k": "con",
+   "e": "🏟️",
+   "t": "…se muore, la sua squadra retrocede",
+   "id": "m-se-muore-la-sua-squadra-retrocede"
+  },
+  {
+   "k": "con",
+   "e": "🧊",
+   "t": "…se muore, si scioglie l'ultimo ghiacciaio delle Alpi",
+   "id": "m-se-muore-si-scioglie-l-ultimo-ghiaccia"
+  },
+  {
+   "k": "rib",
+   "e": "🦹",
+   "t": "…è un supereroe in pensione che ha salvato New York nel 2012",
+   "id": "m-e-un-supereroe-in-pensione-che-ha-salv"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🎤",
+   "t": "…ha scritto la canzone che ballerete al tuo matrimonio",
+   "id": "m-ha-scritto-la-canzone-che-ballerete-al"
+  },
+  {
+   "k": "rib",
+   "e": "🎪",
+   "t": "…è scappato dal circo con l'unica tigre bianca d'Europa",
+   "id": "m-e-scappato-dal-circo-con-l-unica-tigre"
+  },
+  {
+   "k": "rib",
+   "e": "🫅",
+   "t": "…è un principe in incognito, e ti lascerebbe metà regno",
+   "id": "m-e-un-principe-in-incognito-e-ti-lascer"
+  },
+  {
+   "k": "rib",
+   "e": "🪙",
+   "t": "…ha in tasca l'unico Bitcoin che vale ancora qualcosa",
+   "id": "m-ha-in-tasca-l-unico-bitcoin-che-vale-a"
+  },
+  {
+   "k": "rib",
+   "e": "📡",
+   "t": "…sta facendo una diretta: lo guardano 2 milioni di persone",
+   "id": "m-sta-facendo-una-diretta-lo-guardano-2"
+  },
+  {
+   "k": "rib",
+   "e": "🎬",
+   "t": "…sta girando un film: questa è la scena finale",
+   "id": "m-sta-girando-un-film-questa-e-la-scena"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🔬",
+   "t": "…ha inventato una pillola che fa dimagrire mangiando pizza",
+   "id": "m-ha-inventato-una-pillola-che-fa-dimagr"
+  },
+  {
+   "k": "rib",
+   "e": "🐣",
+   "t": "…è appena nato, ma ha già 40 anni",
+   "id": "m-e-appena-nato-ma-ha-gia-40-anni"
+  },
+  {
+   "k": "rib",
+   "e": "🕹️",
+   "t": "…è un personaggio di un videogioco: ha ancora 2 vite",
+   "id": "m-e-un-personaggio-di-un-videogioco-ha-a"
+  },
+  {
+   "k": "rib",
+   "e": "🫙",
+   "t": "…ha in mano le ceneri di sua madre, da spargere al mare",
+   "id": "m-ha-in-mano-le-ceneri-di-sua-madre-da-s"
+  },
+  {
+   "k": "rib",
+   "e": "🗿",
+   "t": "…non ha mai detto una bugia in vita sua",
+   "id": "m-non-ha-mai-detto-una-bugia-in-vita-sua"
+  },
+  {
+   "k": "rib",
+   "e": "🦜",
+   "t": "…ha un pappagallo che ripete tutti i tuoi segreti",
+   "id": "m-ha-un-pappagallo-che-ripete-tutti-i-tu"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍✈️",
+   "t": "…è l'unico pilota del volo su cui partite domani",
+   "id": "m-e-l-unico-pilota-del-volo-su-cui-parti"
+  },
+  {
+   "k": "rib",
+   "e": "⛑️",
+   "t": "…è l'unico medico nel raggio di 200 km",
+   "id": "m-e-l-unico-medico-nel-raggio-di-200-km"
+  },
+  {
+   "k": "rib",
+   "e": "🧩",
+   "t": "…ha l'ultimo pezzo del puzzle da 10.000 che fai da tre anni",
+   "id": "m-ha-l-ultimo-pezzo-del-puzzle-da-10-000"
+  },
+  {
+   "k": "rib",
+   "e": "🧀",
+   "t": "…ha l'ultima forma di un formaggio che non esiste più",
+   "id": "m-ha-l-ultima-forma-di-un-formaggio-che"
+  },
+  {
+   "k": "rib",
+   "e": "🪪",
+   "t": "…è stato scambiato per un'altra persona: quella vera è sull'altro binario",
+   "id": "m-e-stato-scambiato-per-un-altra-persona"
+  },
+  {
+   "k": "rib",
+   "e": "🎟️",
+   "t": "…ha in tasca i biglietti per il vostro concerto preferito, per tutti",
+   "id": "m-ha-in-tasca-i-biglietti-per-il-vostro"
+  },
+  {
+   "k": "rib",
+   "e": "🥇",
+   "t": "…domani vince l'oro olimpico per l'Italia",
+   "id": "m-domani-vince-l-oro-olimpico-per-l-ital"
+  },
+  {
+   "k": "rib",
+   "e": "🌋",
+   "t": "…è l'unico che sa fermare l'eruzione del Vesuvio",
+   "id": "m-e-l-unico-che-sa-fermare-l-eruzione-de"
+  },
+  {
+   "k": "rib",
+   "e": "🧘",
+   "t": "…ha raggiunto l'illuminazione cinque minuti fa",
+   "id": "m-ha-raggiunto-l-illuminazione-cinque-mi"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🏭",
+   "t": "…è l'unico che sa fare i panzerotti come quelli di una volta",
+   "id": "m-e-l-unico-che-sa-fare-i-panzerotti-com"
+  },
+  {
+   "k": "rib",
+   "e": "🦖",
+   "t": "…è l'ultimo che si ricorda come si fa a sintonizzare i canali della TV",
+   "id": "m-e-l-ultimo-che-si-ricorda-come-si-fa-a"
+  },
+  {
+   "k": "rib",
+   "e": "🍀",
+   "t": "…porta fortuna: chi lo salva vince al Gratta e Vinci",
+   "id": "m-porta-fortuna-chi-lo-salva-vince-al-gr"
+  },
+  {
+   "k": "rib",
+   "e": "🐈‍⬛",
+   "t": "…porta sfortuna: chi lo salva non vince più niente",
+   "id": "m-porta-sfortuna-chi-lo-salva-non-vince"
+  },
+  {
+   "k": "rib",
+   "e": "🛸",
+   "t": "…è un alieno in incognito venuto a decidere se distruggere la Terra",
+   "id": "m-e-un-alieno-in-incognito-venuto-a-deci"
+  },
+  {
+   "k": "rib",
+   "e": "🫵",
+   "t": "…è il giudice, in un universo parallelo",
+   "id": "m-e-il-giudice-in-un-universo-parallelo"
+  },
+  {
+   "k": "rib",
+   "e": "📖",
+   "t": "…sta scrivendo la tua biografia e non è ancora arrivato alla parte bella",
+   "id": "m-sta-scrivendo-la-tua-biografia-e-non-e"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍💻",
+   "t": "…è l'unico che sa come uscire da Vim",
+   "id": "m-e-l-unico-che-sa-come-uscire-da-vim"
+  },
+  {
+   "k": "rib",
+   "e": "🍝",
+   "t": "…fa il ragù di sua nonna, e la nonna è morta senza dare la ricetta a nessun altro",
+   "id": "m-fa-il-ragu-di-sua-nonna-e-la-nonna-e-m"
+  },
+  {
+   "k": "rib",
+   "e": "🪖",
+   "t": "…è un soldato appena tornato a casa dopo due anni",
+   "id": "m-e-un-soldato-appena-tornato-a-casa-dop"
+  },
+  {
+   "k": "rib",
+   "e": "💼",
+   "t": "…ha in mano la valigetta coi codici nucleari",
+   "id": "m-ha-in-mano-la-valigetta-coi-codici-nuc"
+  },
+  {
+   "k": "rib",
+   "e": "🎻",
+   "t": "…suona il violino del Titanic, quello vero",
+   "id": "m-suona-il-violino-del-titanic-quello-ve"
+  },
+  {
+   "k": "rib",
+   "e": "🐝",
+   "t": "…è l'unico apicoltore rimasto: senza di lui, niente api",
+   "id": "m-e-l-unico-apicoltore-rimasto-senza-di"
+  },
+  {
+   "k": "rib",
+   "e": "🧊",
+   "t": "…ha in frigo l'unico rene compatibile per {G}",
+   "id": "m-ha-in-frigo-l-unico-rene-compatibile-p"
+  },
+  {
+   "k": "rib",
+   "e": "🎨",
+   "t": "…ha appena dipinto il quadro più bello del secolo, ancora umido",
+   "id": "m-ha-appena-dipinto-il-quadro-piu-bello"
+  },
+  {
+   "k": "rib",
+   "e": "⚗️",
+   "t": "…ha in tasca l'elisir dell'eterna giovinezza, una dose sola",
+   "id": "m-ha-in-tasca-l-elisir-dell-eterna-giovi"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🌾",
+   "t": "…è l'ultimo che coltiva il pomodoro San Marzano vero",
+   "id": "m-e-l-ultimo-che-coltiva-il-pomodoro-san"
+  },
+  {
+   "k": "rib",
+   "e": "🛐",
+   "t": "…è un santo, certificato dal Vaticano",
+   "id": "m-e-un-santo-certificato-dal-vaticano"
+  },
+  {
+   "k": "rib",
+   "e": "🧞",
+   "t": "…ha appena liberato un genio e gli restano due desideri",
+   "id": "m-ha-appena-liberato-un-genio-e-gli-rest"
+  },
+  {
+   "k": "rib",
+   "e": "🧑‍🚒",
+   "t": "…ha salvato il giudice da un incendio quando era piccolo",
+   "id": "m-ha-salvato-il-giudice-da-un-incendio-q"
+  },
+  {
+   "k": "rib",
+   "e": "🐋",
+   "t": "…è l'unico che parla la lingua delle balene",
+   "id": "m-e-l-unico-che-parla-la-lingua-delle-ba"
+  },
+  {
+   "k": "rib",
+   "e": "🎁",
+   "t": "…è il Babbo Natale vero",
+   "id": "m-e-il-babbo-natale-vero"
+  },
+  {
+   "k": "rib",
+   "e": "🗺️",
+   "t": "…ha la mappa di un tesoro, e vuole dividerlo con chi lo salva",
+   "id": "m-ha-la-mappa-di-un-tesoro-e-vuole-divid"
+  },
+  {
+   "k": "con",
+   "e": "🧨",
+   "t": "…se muore, scatta una vendetta di famiglia che durerà tre generazioni",
+   "id": "m-se-muore-scatta-una-vendetta-di-famigl"
+  },
+  {
+   "k": "con",
+   "e": "📣",
+   "t": "…se muore, i suoi 2 milioni di follower scopriranno dove abita il giudice",
+   "id": "m-se-muore-i-suoi-2-milioni-di-follower"
+  },
+  {
+   "k": "con",
+   "e": "🪦",
+   "t": "…se muore, sulla sua lapide ci sarà scritto il nome del giudice",
+   "id": "m-se-muore-sulla-sua-lapide-ci-sara-scri"
+  },
+  {
+   "k": "con",
+   "e": "🎶",
+   "t": "…se sopravvive, canterà al tuo matrimonio. Stonato.",
+   "id": "m-se-sopravvive-cantera-al-tuo-matrimoni"
+  },
+  {
+   "k": "con",
+   "e": "🏦",
+   "t": "…se muore, la banca ti cancella il mutuo",
+   "id": "m-se-muore-la-banca-ti-cancella-il-mutuo"
+  },
+  {
+   "k": "con",
+   "e": "🧘",
+   "t": "…se sopravvive, ti perdonerà e te lo ricorderà ogni giorno",
+   "id": "m-se-sopravvive-ti-perdonera-e-te-lo-ric"
+  },
+  {
+   "k": "con",
+   "e": "🍽️",
+   "t": "…se sopravvive, vi offre una cena stellata a tutti",
+   "id": "m-se-sopravvive-vi-offre-una-cena-stella"
+  },
+  {
+   "k": "con",
+   "e": "🤳",
+   "t": "…se sopravvive, posterà un selfie col tram con scritto \"mai stato così vivo\"",
+   "id": "m-se-sopravvive-postera-un-selfie-col-tr"
+  },
+  {
+   "k": "con",
+   "e": "⚖️",
+   "t": "…se muore, il suo avvocato è il più cattivo d'Italia",
+   "id": "m-se-muore-il-suo-avvocato-e-il-piu-catt"
+  },
+  {
+   "k": "con",
+   "e": "🧹",
+   "t": "…se muore, chi pulisce il casino che lascia sei tu",
+   "id": "m-se-muore-chi-pulisce-il-casino-che-las"
+  },
+  {
+   "k": "con",
+   "e": "🔔",
+   "t": "…se muore, le campane della città suoneranno per tre giorni",
+   "id": "m-se-muore-le-campane-della-citta-suoner"
+  },
+  {
+   "k": "con",
+   "e": "🌑",
+   "t": "…se muore, si spegne il sole. Solo per un'ora, ma lo stesso.",
+   "id": "m-se-muore-si-spegne-il-sole-solo-per-un"
+  },
+  {
+   "k": "con",
+   "e": "💤",
+   "t": "…se sopravvive, dormirà a casa tua per \"riprendersi dallo shock\"",
+   "id": "m-se-sopravvive-dormira-a-casa-tua-per-r"
+  },
+  {
+   "k": "con",
+   "e": "💒",
+   "t": "…se sopravvive, si sposa con chi l'ha salvato",
+   "id": "m-se-sopravvive-si-sposa-con-chi-l-ha-sa"
+  },
+  {
+   "k": "con",
+   "e": "🛑",
+   "t": "…se muore, il tram si ferma da solo e non uccide più nessuno",
+   "id": "m-se-muore-il-tram-si-ferma-da-solo-e-no"
+  },
+  {
+   "k": "con",
+   "e": "🥘",
+   "t": "…se muore, alla veglia ci saranno 400 arancini gratis",
+   "id": "m-se-muore-alla-veglia-ci-saranno-400-ar"
+  },
+  {
+   "k": "con",
+   "e": "🎉",
+   "t": "…se muore, la sua famiglia farà festa: lo odiavano tutti",
+   "id": "m-se-muore-la-sua-famiglia-fara-festa-lo"
+  },
+  {
+   "k": "con",
+   "e": "📩",
+   "t": "…se muore, verrà spedita la mail programmata con tutti i suoi segreti",
+   "id": "m-se-muore-verra-spedita-la-mail-program"
+  },
+  {
+   "k": "con",
+   "e": "🗞️",
+   "t": "…se sopravvive, il giudice diventa un eroe sui giornali",
+   "id": "m-se-sopravvive-il-giudice-diventa-un-er"
+  },
+  {
+   "k": "con",
+   "e": "🧔",
+   "t": "…se sopravvive, si fa crescere la barba fino a terra in segno di gratitudine",
+   "id": "m-se-sopravvive-si-fa-crescere-la-barba"
+  },
+  {
+   "k": "con",
+   "e": "🏖️",
+   "t": "…se muore, la sua villa al mare diventa un ostello per tutti voi",
+   "id": "m-se-muore-la-sua-villa-al-mare-diventa"
+  },
+  {
+   "k": "con",
+   "e": "🎯",
+   "t": "…se sopravvive, dedicherà il resto della vita a cercare il giudice",
+   "id": "m-se-sopravvive-dedichera-il-resto-della"
+  },
+  {
+   "k": "con",
+   "e": "🐕",
+   "t": "…se muore, il suo cane lo aspetterà al binario per sempre",
+   "id": "m-se-muore-il-suo-cane-lo-aspettera-al-b"
+  },
+  {
+   "k": "con",
+   "e": "💸",
+   "t": "…se muore, i suoi debiti passano al primo che lo nomina",
+   "id": "m-se-muore-i-suoi-debiti-passano-al-prim"
+  },
+  {
+   "k": "num",
+   "e": "🧑‍🤝‍🧑",
+   "t": "…è con il suo gemello cattivo, legati insieme",
+   "id": "m-e-con-il-suo-gemello-cattivo-legati-in"
+  },
+  {
+   "k": "num",
+   "e": "🚢",
+   "t": "…è con tutto l'equipaggio di una nave da crociera",
+   "id": "m-e-con-tutto-l-equipaggio-di-una-nave-d"
+  },
+  {
+   "k": "num",
+   "e": "🦆",
+   "t": "…è con mamma papera e i suoi 9 anatroccoli",
+   "id": "m-e-con-mamma-papera-e-i-suoi-9-anatrocc"
+  },
+  {
+   "k": "num",
+   "e": "🎒",
+   "t": "…è con tutti gli Scout del gruppo Roma 12",
+   "id": "m-e-con-tutti-gli-scout-del-gruppo-roma"
+  },
+  {
+   "k": "num",
+   "e": "🐝",
+   "t": "…ha in mano un alveare con 50.000 api",
+   "id": "m-ha-in-mano-un-alveare-con-50-000-api"
+  },
+  {
+   "k": "num",
+   "e": "🧑‍🎤",
+   "t": "…è con la sua band, e il batterista è appena entrato",
+   "id": "m-e-con-la-sua-band-e-il-batterista-e-ap"
+  },
+  {
+   "k": "num",
+   "e": "🎓",
+   "t": "…è con tutti i laureandi della sessione di luglio",
+   "id": "m-e-con-tutti-i-laureandi-della-sessione"
+  },
+  {
+   "k": "num",
+   "e": "⛪",
+   "t": "…è con tutto il coro della parrocchia",
+   "id": "m-e-con-tutto-il-coro-della-parrocchia"
+  },
+  {
+   "k": "num",
+   "e": "🛵",
+   "t": "…è con tutti i rider di Milano, in sciopero",
+   "id": "m-e-con-tutti-i-rider-di-milano-in-sciop"
+  },
+  {
+   "k": "num",
+   "e": "🧓",
+   "t": "…è con le sue sei sorelle, tutte suore",
+   "id": "m-e-con-le-sue-sei-sorelle-tutte-suore"
+  },
+  {
+   "k": "leg",
+   "e": "🎤",
+   "t": "…canta al karaoke insieme a {G} ogni venerdì",
+   "id": "m-canta-al-karaoke-insieme-a-g-ogni-vene"
+  },
+  {
+   "k": "leg",
+   "e": "🧳",
+   "t": "…è partito in Erasmus con {G} e sa tutto",
+   "id": "m-e-partito-in-erasmus-con-g-e-sa-tutto"
+  },
+  {
+   "k": "leg",
+   "e": "🍕",
+   "t": "…mangia la pizza con l'ananas insieme a {G} di nascosto",
+   "id": "m-mangia-la-pizza-con-l-ananas-insieme-a"
+  },
+  {
+   "k": "leg",
+   "e": "🗝️",
+   "t": "…ha le chiavi di casa di {G}",
+   "id": "m-ha-le-chiavi-di-casa-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "📷",
+   "t": "…ha fatto da fotografo al matrimonio dei genitori di {G}",
+   "id": "m-ha-fatto-da-fotografo-al-matrimonio-de"
+  },
+  {
+   "k": "leg",
+   "e": "🫂",
+   "t": "…ha consolato {G} dopo l'ultima rottura",
+   "id": "m-ha-consolato-g-dopo-l-ultima-rottura"
+  },
+  {
+   "k": "leg",
+   "e": "🎲",
+   "t": "…ha perso a poker contro {G} la sua macchina",
+   "id": "m-ha-perso-a-poker-contro-g-la-sua-macch"
+  },
+  {
+   "k": "leg",
+   "e": "🧑‍🤝‍🧑",
+   "t": "…è il gemello separato alla nascita di {G}",
+   "id": "m-e-il-gemello-separato-alla-nascita-di"
+  },
+  {
+   "k": "leg",
+   "e": "🎒",
+   "t": "…era il compagno di banco di {G} alle medie",
+   "id": "m-era-il-compagno-di-banco-di-g-alle-med"
+  },
+  {
+   "k": "leg",
+   "e": "🍻",
+   "t": "…ha visto {G} ubriaco al punto da non riconoscersi",
+   "id": "m-ha-visto-g-ubriaco-al-punto-da-non-ric"
+  },
+  {
+   "k": "leg",
+   "e": "📞",
+   "t": "…è il primo numero nelle chiamate recenti di {G}",
+   "id": "m-e-il-primo-numero-nelle-chiamate-recen"
+  },
+  {
+   "k": "leg",
+   "e": "🙈",
+   "t": "…ha letto il diario di {G} da bambino",
+   "id": "m-ha-letto-il-diario-di-g-da-bambino"
+  },
+  {
+   "k": "leg",
+   "e": "💐",
+   "t": "…ha mandato fiori anonimi a {G} per un anno",
+   "id": "m-ha-mandato-fiori-anonimi-a-g-per-un-an",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "🔥",
+   "t": "…ha fatto cose con {G} in una cabina armadio a una festa",
+   "id": "m-ha-fatto-cose-con-g-in-una-cabina-arma",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "🛁",
+   "t": "…ha fatto il bagno con {G} in una vasca idromassaggio dell'albergo",
+   "id": "m-ha-fatto-il-bagno-con-g-in-una-vasca-i",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "😏",
+   "t": "…ha il numero di {G} salvato come \"da non chiamare quando sono ubriaco\"",
+   "id": "m-ha-il-numero-di-g-salvato-come-da-non",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍒",
+   "t": "…ha appena scritto \"sei sveglio?\" a sette persone diverse",
+   "id": "m-ha-appena-scritto-sei-sveglio-a-sette",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🩱",
+   "t": "…è uscito di casa in fretta, senza biancheria",
+   "id": "m-e-uscito-di-casa-in-fretta-senza-bianc",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍸",
+   "t": "…si ubriaca e bacia chiunque, il giudice compreso",
+   "id": "m-si-ubriaca-e-bacia-chiunque-il-giudice",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🧲",
+   "t": "…ha un'attrazione fisica fortissima per i controllori del tram",
+   "id": "m-ha-un-attrazione-fisica-fortissima-per",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "⛓️‍💥",
+   "t": "…ha la safe word \"tram\"",
+   "id": "m-ha-la-safe-word-tram",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🛏️",
+   "t": "…ha consumato tre letti quest'anno",
+   "id": "m-ha-consumato-tre-letti-quest-anno",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🎭",
+   "t": "…va alle feste in maschera solo per il dopo-festa",
+   "id": "m-va-alle-feste-in-maschera-solo-per-il",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "💅",
+   "t": "…ha un profilo segreto dove vende foto dei suoi piedi",
+   "id": "m-ha-un-profilo-segreto-dove-vende-foto",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🫣",
+   "t": "…ha appena fatto sesso in un camerino di Zara",
+   "id": "m-ha-appena-fatto-sesso-in-un-camerino-d",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🥒",
+   "t": "…ha il frigo pieno di verdure che non usa per cucinare",
+   "id": "m-ha-il-frigo-pieno-di-verdure-che-non-u",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "💦",
+   "t": "…ha appena finito di correre, e non era una maratona",
+   "id": "m-ha-appena-finito-di-correre-e-non-era",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍯",
+   "t": "…ha appena scoperto il tantra e vuole provarlo con tutti",
+   "id": "m-ha-appena-scoperto-il-tantra-e-vuole-p",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🚗",
+   "t": "…ha i sedili della macchina che si reclinano da soli, per comodità",
+   "id": "m-ha-i-sedili-della-macchina-che-si-recl",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "👠",
+   "t": "…ha nell'armadio stivali alti fino all'anca, non suoi",
+   "id": "m-ha-nell-armadio-stivali-alti-fino-all",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🎥",
+   "t": "…ha registrato tutto quello che è successo ieri sera",
+   "id": "m-ha-registrato-tutto-quello-che-e-succe",
+   "a": true
+  },
+  {
+   "k": "con",
+   "e": "🚫",
+   "t": "…se sopravvive, apre un profilo OnlyFans",
+   "id": "m-se-sopravvive-apre-un-profilo-onlyfans",
+   "a": true
+  },
+  {
+   "k": "con",
+   "e": "🍑",
+   "t": "…se sopravvive, ti chiederà un massaggio ai piedi ogni settimana",
+   "id": "m-se-sopravvive-ti-chiedera-un-massaggio",
+   "a": true
+  },
+  {
+   "k": "num",
+   "e": "5️⃣",
+   "t": "…sono in cinque, tutti identici",
+   "id": "m-sono-in-cinque-tutti-identici"
+  },
+  {
+   "k": "num",
+   "e": "💯",
+   "t": "…sono in cento, tutti in fila sui binari",
+   "id": "m-sono-in-cento-tutti-in-fila-sui-binari"
+  },
+  {
+   "k": "num",
+   "e": "👯‍♀️",
+   "t": "…sono due gemelli siamesi: o tutti e due o nessuno",
+   "id": "m-sono-due-gemelli-siamesi-o-tutti-e-due"
+  },
+  {
+   "k": "num",
+   "e": "🧑‍🤝‍🧑",
+   "t": "…si porta dietro tutta la famiglia, nonni compresi",
+   "id": "m-si-porta-dietro-tutta-la-famiglia-nonn"
+  },
+  {
+   "k": "num",
+   "e": "🚌",
+   "t": "…è su un pullman con 40 pensionati in gita",
+   "id": "m-e-su-un-pullman-con-40-pensionati-in-g"
+  },
+  {
+   "k": "num",
+   "e": "🏫",
+   "t": "…è in mezzo a una classe intera in gita",
+   "id": "m-e-in-mezzo-a-una-classe-intera-in-gita"
+  },
+  {
+   "k": "num",
+   "e": "🐑",
+   "t": "…ha con sé un gregge di 300 pecore",
+   "id": "m-ha-con-se-un-gregge-di-300-pecore"
+  },
+  {
+   "k": "num",
+   "e": "🎻",
+   "t": "…è con tutta l'orchestra della Scala",
+   "id": "m-e-con-tutta-l-orchestra-della-scala"
+  },
+  {
+   "k": "num",
+   "e": "⚽",
+   "t": "…è con tutta la sua squadra di calcetto",
+   "id": "m-e-con-tutta-la-sua-squadra-di-calcetto"
+  },
+  {
+   "k": "num",
+   "e": "🍼",
+   "t": "…ha in braccio due gemelli appena nati",
+   "id": "m-ha-in-braccio-due-gemelli-appena-nati"
+  },
+  {
+   "k": "num",
+   "e": "🎳",
+   "t": "…è con la squadra di bowling del giovedì",
+   "id": "m-e-con-la-squadra-di-bowling-del-gioved"
+  },
+  {
+   "k": "num",
+   "e": "🧑‍🦳",
+   "t": "…è con tutto l'ospizio in gita",
+   "id": "m-e-con-tutto-l-ospizio-in-gita"
+  },
+  {
+   "k": "num",
+   "e": "🐈",
+   "t": "…ha in braccio 12 gattini",
+   "id": "m-ha-in-braccio-12-gattini"
+  },
+  {
+   "k": "num",
+   "e": "👨‍👩‍👧‍👦",
+   "t": "…è con i suoi otto figli, tutti con lo stesso nome",
+   "id": "m-e-con-i-suoi-otto-figli-tutti-con-lo-s"
+  },
+  {
+   "k": "num",
+   "e": "🥳",
+   "t": "…è con tutti gli invitati del suo addio al celibato",
+   "id": "m-e-con-tutti-gli-invitati-del-suo-addio",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "💗",
+   "t": "…è il motivo per cui {G} va in terapia",
+   "id": "m-e-il-motivo-per-cui-g-va-in-terapia"
+  },
+  {
+   "k": "leg",
+   "e": "💔",
+   "t": "…è l'ex di {G}, quello di cui non si parla",
+   "id": "m-e-l-ex-di-g-quello-di-cui-non-si-parla"
+  },
+  {
+   "k": "leg",
+   "e": "💘",
+   "t": "…è la cotta segreta di {G}",
+   "id": "m-e-la-cotta-segreta-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "👨‍👩‍👦",
+   "t": "…è il genitore di {G}",
+   "id": "m-e-il-genitore-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "🧑‍🤝‍🧑",
+   "t": "…è il migliore amico di {G} dalle elementari",
+   "id": "m-e-il-migliore-amico-di-g-dalle-element"
+  },
+  {
+   "k": "leg",
+   "e": "🎂",
+   "t": "…ha organizzato la festa a sorpresa di {G} per stasera",
+   "id": "m-ha-organizzato-la-festa-a-sorpresa-di"
+  },
+  {
+   "k": "leg",
+   "e": "💸",
+   "t": "…ha prestato 2.000 € a {G} e non li ha mai rivisti",
+   "id": "m-ha-prestato-2-000-a-g-e-non-li-ha-mai"
+  },
+  {
+   "k": "leg",
+   "e": "📱",
+   "t": "…ha 300 screenshot delle chat di {G}",
+   "id": "m-ha-300-screenshot-delle-chat-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "🤫",
+   "t": "…sa cosa ha fatto {G} l'estate scorsa",
+   "id": "m-sa-cosa-ha-fatto-g-l-estate-scorsa"
+  },
+  {
+   "k": "leg",
+   "e": "🏠",
+   "t": "…vive in affitto a casa di {G} e non paga da mesi",
+   "id": "m-vive-in-affitto-a-casa-di-g-e-non-paga"
+  },
+  {
+   "k": "leg",
+   "e": "👶",
+   "t": "…è stato il babysitter di {G}, e ha delle foto",
+   "id": "m-e-stato-il-babysitter-di-g-e-ha-delle"
+  },
+  {
+   "k": "leg",
+   "e": "🎓",
+   "t": "…ha scritto la tesi a {G}",
+   "id": "m-ha-scritto-la-tesi-a-g"
+  },
+  {
+   "k": "leg",
+   "e": "🧓",
+   "t": "…è la nonna di {G}, quella che fa le polpette",
+   "id": "m-e-la-nonna-di-g-quella-che-fa-le-polpe"
+  },
+  {
+   "k": "leg",
+   "e": "🧑‍🏫",
+   "t": "…ha bocciato {G} tre volte",
+   "id": "m-ha-bocciato-g-tre-volte"
+  },
+  {
+   "k": "leg",
+   "e": "🚗",
+   "t": "…ha distrutto la macchina di {G} e non ha pagato",
+   "id": "m-ha-distrutto-la-macchina-di-g-e-non-ha"
+  },
+  {
+   "k": "leg",
+   "e": "🐕",
+   "t": "…è il cane di {G}",
+   "id": "m-e-il-cane-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "🧑‍⚕️",
+   "t": "…è il dentista di {G}: ha visto cose",
+   "id": "m-e-il-dentista-di-g-ha-visto-cose"
+  },
+  {
+   "k": "leg",
+   "e": "💒",
+   "t": "…sarà il testimone di nozze di {G}",
+   "id": "m-sara-il-testimone-di-nozze-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "🍝",
+   "t": "…è l'unico che fa ridere {G} a crepapelle",
+   "id": "m-e-l-unico-che-fa-ridere-g-a-crepapelle"
+  },
+  {
+   "k": "leg",
+   "e": "🎮",
+   "t": "…gioca in coppia con {G} da 10 anni",
+   "id": "m-gioca-in-coppia-con-g-da-10-anni"
+  },
+  {
+   "k": "leg",
+   "e": "📸",
+   "t": "…ha le foto del primo bacio di {G}",
+   "id": "m-ha-le-foto-del-primo-bacio-di-g"
+  },
+  {
+   "k": "leg",
+   "e": "🥷",
+   "t": "…ha rubato il fidanzato a {G}",
+   "id": "m-ha-rubato-il-fidanzato-a-g"
+  },
+  {
+   "k": "leg",
+   "e": "😍",
+   "t": "…stanotte ha dormito con {G}",
+   "id": "m-stanotte-ha-dormito-con-g",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "💋",
+   "t": "…ha baciato {G} a capodanno, e non solo",
+   "id": "m-ha-baciato-g-a-capodanno-e-non-solo",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "🛏️",
+   "t": "…è l'amante segreto di {G}",
+   "id": "m-e-l-amante-segreto-di-g",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "👀",
+   "t": "…ha visto {G} nudo per sbaglio, e non se l'è dimenticato",
+   "id": "m-ha-visto-g-nudo-per-sbaglio-e-non-se-l",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "🍆",
+   "t": "…ha mandato a {G} una foto che {G} non ha più dimenticato",
+   "id": "m-ha-mandato-a-g-una-foto-che-g-non-ha-p",
+   "a": true
+  },
+  {
+   "k": "leg",
+   "e": "📹",
+   "t": "…ha un video di {G} che vale più di questa partita",
+   "id": "m-ha-un-video-di-g-che-vale-piu-di-quest",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "⛓️",
+   "t": "…è legato ai binari nudo, con le manette pelose",
+   "id": "m-e-legato-ai-binari-nudo-con-le-manette",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "❤️‍🔥",
+   "t": "…sta tornando dal suo primo appuntamento su Tinder, andato MOLTO bene",
+   "id": "m-sta-tornando-dal-suo-primo-appuntament",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🩲",
+   "t": "…è in mutande, e non sono sue",
+   "id": "m-e-in-mutande-e-non-sono-sue",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍑",
+   "t": "…ha appena perso la verginità e voleva dirlo a tutti",
+   "id": "m-ha-appena-perso-la-verginita-e-voleva",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🛏️",
+   "t": "…ha un letto con lo specchio sul soffitto",
+   "id": "m-ha-un-letto-con-lo-specchio-sul-soffit",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🧴",
+   "t": "…ha nella borsa un litro di olio da massaggio e nessuna spiegazione",
+   "id": "m-ha-nella-borsa-un-litro-di-olio-da-mas",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "📲",
+   "t": "…ha 47 match su Tinder in attesa di risposta",
+   "id": "m-ha-47-match-su-tinder-in-attesa-di-ris",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🎀",
+   "t": "…indossa sotto i vestiti un completino di pizzo rosso",
+   "id": "m-indossa-sotto-i-vestiti-un-completino",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🔥",
+   "t": "…è il protagonista di un video molto visto su un sito molto noto",
+   "id": "m-e-il-protagonista-di-un-video-molto-vi",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "💋",
+   "t": "…bacia così bene che il giudice se lo ricorderà per sempre",
+   "id": "m-bacia-cosi-bene-che-il-giudice-se-lo-r",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍌",
+   "t": "…ha un talento nascosto che ha fatto piangere di gioia tre persone",
+   "id": "m-ha-un-talento-nascosto-che-ha-fatto-pi",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🛁",
+   "t": "…è appena uscito da una vasca con altre tre persone",
+   "id": "m-e-appena-uscito-da-una-vasca-con-altre",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🔞",
+   "t": "…ha lo schermo del telefono pieno di notifiche che è meglio non leggere",
+   "id": "m-ha-lo-schermo-del-telefono-pieno-di-no",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🫦",
+   "t": "…ha appena fatto una proposta indecente al giudice",
+   "id": "m-ha-appena-fatto-una-proposta-indecente",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍾",
+   "t": "…stasera ha in programma una cosa a quattro e tre sono già pronti",
+   "id": "m-stasera-ha-in-programma-una-cosa-a-qua",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🧸",
+   "t": "…ha una collezione di \"giocattoli\" che non sono per bambini",
+   "id": "m-ha-una-collezione-di-giocattoli-che-no",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🌶️",
+   "t": "…ha scritto un romanzo erotico ispirato al giudice",
+   "id": "m-ha-scritto-un-romanzo-erotico-ispirato",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "📺",
+   "t": "…è stato eliminato da Temptation Island per eccesso di tentazione",
+   "id": "m-e-stato-eliminato-da-temptation-island",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🚿",
+   "t": "…canta sotto la doccia, ma non da solo",
+   "id": "m-canta-sotto-la-doccia-ma-non-da-solo",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "👅",
+   "t": "…sa fare il nodo al gambo della ciliegia con la lingua",
+   "id": "m-sa-fare-il-nodo-al-gambo-della-ciliegi",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🧦",
+   "t": "…fa l'amore con i calzini addosso",
+   "id": "m-fa-l-amore-con-i-calzini-addosso",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "📞",
+   "t": "…ha fatto una telefonata erotica al numero sbagliato: tua madre",
+   "id": "m-ha-fatto-una-telefonata-erotica-al-num",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "💃",
+   "t": "…ha appena finito un addio al nubilato con lo spogliarellista",
+   "id": "m-ha-appena-finito-un-addio-al-nubilato",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🦶",
+   "t": "…ha una passione per i piedi, soprattutto i tuoi",
+   "id": "m-ha-una-passione-per-i-piedi-soprattutt",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🔐",
+   "t": "…ha una stanza rossa in casa e la chiave al collo",
+   "id": "m-ha-una-stanza-rossa-in-casa-e-la-chiav",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🍫",
+   "t": "…ha spalmato la Nutella dove non si dovrebbe",
+   "id": "m-ha-spalmato-la-nutella-dove-non-si-dov",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "📷",
+   "t": "…ha appena mandato un nudo al gruppo della famiglia per sbaglio",
+   "id": "m-ha-appena-mandato-un-nudo-al-gruppo-de",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🥵",
+   "t": "…è eccitato, e si vede",
+   "id": "m-e-eccitato-e-si-vede",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "🌙",
+   "t": "…stanotte ha fatto un sogno erotico sul giudice",
+   "id": "m-stanotte-ha-fatto-un-sogno-erotico-sul",
+   "a": true
+  },
+  {
+   "k": "spi",
+   "e": "👗",
+   "t": "…si è appena rivestito al contrario",
+   "id": "m-si-e-appena-rivestito-al-contrario",
+   "a": true
+  }
+ ]
+}

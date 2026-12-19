@@ -57,7 +57,14 @@ export default {
     css();
     document.body.classList.add('tm-on');
     const { esc, sfx, renderBust, renderAvatar } = ctx;
-    const DATI = await ctx.loadJSON('carte.json');
+    // carte nuove (19/12, nere e spinte) se ci sono, senza quelle bocciate nel provino
+    let DATI;
+    try { DATI = await ctx.loadJSON('carte-nuove.json'); } catch { DATI = await ctx.loadJSON('carte.json'); }
+    try {
+      const pv = await ctx.loadJSON('provino.json');
+      const no = c => pv?.voti?.[c.id]?.v === 'no';
+      for (const k of ['innocenti', 'cattivi', 'modificatori']) DATI[k] = DATI[k].filter(c => !no(c));
+    } catch { }
     let FOTO = { carte: new Set(), sfondi: 0 };
     try { const e = await ctx.loadJSON('img/elenco.json'); FOTO = { carte: new Set(e.carte || []), sfondi: +e.sfondi || 0 }; } catch { }
     const SQ = nomiSquadre();
@@ -80,6 +87,8 @@ export default {
     const morti = new Map(), salvi = new Map(), uccisiInn = new Map(), rimonte = new Map(), bianca = new Set();
     const giornali = [], ultimo = new Map();
     const mazzi = {};
+    const MANO = 6;                     // 🃏 modificatori in mano a ogni giocatore (19/12, come il gioco vero)
+    const mani = new Map();             // pid → [modificatori]
 
     const tutti = () => ctx.players().filter(conTel);
     const membri = s => ctx.players().filter(p => squadra.get(p.id) === s);
@@ -92,6 +101,19 @@ export default {
       const chiave = { innocenti: 'tram-inn', cattivi: 'tram-cat', modificatori: 'tram-mod' }[tipo];
       if (!mazzi[tipo]?.length) mazzi[tipo] = mescolaNuovi(chiave, DATI[tipo].filter(c => adulti || !c.a));
       return { ...mazzi[tipo].shift() };
+    }
+    // {G} nei modificatori 'legame' = nome di un altro giocatore della serata
+    function conNome(m, pid) {
+      if (!m.t.includes('{G}')) return m;
+      const altri = ctx.players().filter(p => p.id !== pid);
+      const g = caso(altri.length ? altri : ctx.players());
+      return { ...m, t: m.t.replaceAll('{G}', MAIU(g?.name || 'qualcuno')), orig: m.t };
+    }
+    function riempi(pid) {
+      const m = mani.get(pid) || [];
+      while (m.length < MANO) m.push(conNome(pesca('modificatori'), pid));
+      mani.set(pid, m);
+      return m;
     }
     const segnaVista = (tipo, c) => { if (!c.player) visto({ innocenti: 'tram-inn', cattivi: 'tram-cat', modificatori: 'tram-mod' }[tipo], c.t); };
     // ogni tanto una carta col personaggio di un giocatore della serata
@@ -257,7 +279,7 @@ export default {
         const n = m.length; if (!n) return { inn: null, cat: null, mod: [] };
         const inn = m[r % n], cat = m[(r + 1) % n];
         // modificatori: tutti quelli della squadra (max 4), prima chi non ha scelto le carte
-        const mod = [...m.filter(p => p !== inn && p !== cat), ...m.filter(p => p === inn || p === cat)].slice(0, 4);
+        const mod = [...m.filter(p => p !== inn && p !== cat), ...m.filter(p => p === inn || p === cat)].slice(0, 4);   // ognuno gioca 1 carta dalla sua mano
         return { inn, cat, mod };
       });
       disegna();
@@ -281,7 +303,7 @@ export default {
       const att = new Map();
       for (const s of [0, 1]) {
         const p = ruoli[s][tipo]; if (!p) continue;
-        const carte = mano(tipo === 'inn' ? 'innocenti' : 'cattivi', 3, p.id);
+        const carte = mano(tipo === 'inn' ? 'innocenti' : 'cattivi', 4, p.id);
         att.set(p.id, { s, carte });
         manda(p.id, 'scegli', { tipo, k, carte: carte.map(c => ({ ...pubCarta({ ...c, mods: [] }) })), dove: tipo === 'inn' ? `sul TUO binario ${SQ[s].emoji}` : `sul binario degli AVVERSARI ${SQ[1 - s].emoji}` });
       }
@@ -316,9 +338,9 @@ export default {
       const libera = b => { const c = carta2(b); return c && c.mods.length < MAX_MOD; };
       for (const s of [0, 1]) for (const p of ruoli[s].mod) {
         if (att.has(p.id)) continue;
-        const carte = Array.from({ length: 3 }, () => pesca('modificatori'));
+        const carte = riempi(p.id);
         att.set(p.id, { s, carte });
-        manda(p.id, 'mod', { k, mods: carte.map(c => ({ t: c.t, e: c.e })), bianca: !bianca.has(p.id), bers: bers(), sq: s, nomi: SQ.map(x => ({ nome: x.nome, emoji: x.emoji })) });
+        manda(p.id, 'mod', { k, mano: true, mods: carte.map(c => ({ t: c.t, e: c.e, k: c.k || '' })), bianca: !bianca.has(p.id), bers: bers(), sq: s, nomi: SQ.map(x => ({ nome: x.nome, emoji: x.emoji })) });
       }
       banner('🏷️ MODIFICATORI: attaccateli su qualsiasi carta, anche degli avversari (max 4 per carta)!', att);
       ctx.setControls([{ id: 'next', label: 'Basta, si va avanti', icon: '⏭️', style: 'panna' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
@@ -329,16 +351,17 @@ export default {
         let m, b;
         if (v) {
           if (v.w && !bianca.has(pid)) { m = { t: '…' + String(v.w).replace(/^[.…\s]+/, '').slice(0, 70), e: '✍️', da: pid, scritto: true }; bianca.add(pid); }
-          else m = { ...info.carte[Math.max(0, Math.min(2, +v.i || 0))], da: pid };
+          else {
+            const i = Math.max(0, Math.min(info.carte.length - 1, +v.i || 0));
+            m = { ...info.carte[i], da: pid };
+            info.carte.splice(i, 1);   // giocata: esce dalla mano, le altre restano
+          }
           b = Math.max(0, Math.min(3, +v.b || 0));
-        } else {
-          m = { ...caso(info.carte), da: pid };
-          b = info.s * 2; // a caso: sul proprio innocente
-        }
+        } else continue;   // non ha giocato (Avanti): la mano resta com'è
         // carta già piena (4 modificatori): va sulla carta più vicina con posto
         if (!libera(b)) b = [b ^ 1, info.s * 2, info.s * 2 + 1, 0, 1, 2, 3].find(libera) ?? -1;
         if (b < 0) continue;
-        if (!m.scritto) segnaVista('modificatori', m);
+        if (!m.scritto) segnaVista('modificatori', m.orig ? { ...m, t: m.orig } : m);
         const c = carta2(b);
         c.mods.push(m);
         disegna(); ok();
@@ -501,7 +524,7 @@ export default {
       return `<div class="tm-c ${c.tipo}${c.mods.length ? ' con-mod m' + c.mods.length : ''}" data-i="${i}">
         <div class="tm-quadro${sf ? ' sf' : ''}"${sf ? ` style="--sf:url('${sf}')"` : ''}>
           <div class="tm-vis">${visuale(c, 130)}</div>
-          <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod">${m.e} ${esc(m.t)}</div>`).join('')}</div>
+          <div class="tm-mods">${c.mods.map(m => `<div class="tm-mod${m.k ? ' k-' + m.k : ''}">${m.e} ${esc(m.t)}</div>`).join('')}</div>
           <i class="tm-boom">💥</i>
         </div>
         <div class="tm-nome" style="--fs:${n > 44 ? 14 : n > 30 ? 16 : 19}px"><i>${c.tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
@@ -575,7 +598,7 @@ export default {
       }
     }
     setup();
-    window.__tram = { fase: () => fase, leva: () => leva, round: () => r };
+    window.__tram = { fase: () => fase, leva: () => leva, round: () => r, mani: () => Object.fromEntries([...mani].map(([id, m]) => [ctx.player(id)?.name, m.map(c => c.t)])) };
 
     return {
       onAction: azione,
@@ -629,9 +652,9 @@ export default {
       let scelta = null, scritto = '';
       const passo1 = () => {
         root.innerHTML = `<div class="tmp">
-          <h2>🏷️ Scegli un MODIFICATORE</h2>
-          <p class="tmp-nota">Poi decidi su quale carta attaccarlo: anche su quelle degli avversari!</p>
-          <div class="tmp-mods">${d.mods.map((m, i) => `<button class="tmp-mod" data-i="${i}">${m.e} ${esc(m.t)}</button>`).join('')}</div>
+          <h2>🃏 La tua mano: gioca un MODIFICATORE</h2>
+          <p class="tmp-nota">Poi scegli su quale carta attaccarlo, anche degli avversari. ${d.mano ? 'Quelli che non giochi restano in mano.' : ''}</p>
+          <div class="tmp-mods">${d.mods.map((m, i) => `<button class="tmp-mod${m.k ? ' k-' + m.k : ''}" data-i="${i}">${m.e} ${esc(m.t)}</button>`).join('')}</div>
           ${d.bianca ? `<div class="tmp-bianca"><input id="tmp-w" maxlength="70" placeholder="✍️ …oppure scrivilo tu (1 a partita)" autocomplete="off"><button class="btn sm menta" id="tmp-wok">OK</button></div>` : ''}
         </div>`;
         root.querySelectorAll('.tmp-mod').forEach(b => b.onclick = () => { scelta = +b.dataset.i; scritto = ''; api.vibrate(20); passo2(); });
@@ -640,7 +663,7 @@ export default {
       const passo2 = () => {
         const m = scelta >= 0 ? d.mods[scelta] : { e: '✍️', t: '…' + scritto.replace(/^[.…\s]+/, '') };
         root.innerHTML = `<div class="tmp">
-          <div class="tmp-mod on">${m.e} ${esc(m.t)}</div>
+          <div class="tmp-mod on${m.k ? ' k-' + m.k : ''}">${m.e} ${esc(m.t)}</div>
           <h2>Su chi lo attacchi?</h2>
           ${[0, 1].map(s => `<div class="tmp-bers t${s}"><h4>${d.nomi[s].emoji} ${esc(d.nomi[s].nome)}${s === d.sq ? ' (voi)' : ''}</h4>${d.bers.filter(x => x.s === s).map(x => `<button class="tmp-b ${x.tipo}" data-b="${x.b}"${x.n >= (x.max || 4) ? ' disabled' : ''}>${x.e} ${esc(MA(x.t))}${x.n ? ` <small>🏷️${x.n}/${x.max || 4}${x.n >= (x.max || 4) ? ' piena' : ''}</small>` : ''}</button>`).join('')}</div>`).join('')}
           <button class="btn panna" id="tmp-ind">‹ Cambia modificatore</button>

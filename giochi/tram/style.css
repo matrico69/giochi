@@ -183,3 +183,12 @@ body.tm-on #timer { display: none !important; }
 .tmp-guida { position: relative; flex: 1; min-height: 300px; width: 64px; border-radius: 32px; background: linear-gradient(rgba(255,111,125,.5), rgba(255,255,255,.4) 50%, rgba(90,169,255,.5)); border: 3px solid rgba(0,0,0,.15); touch-action: none; }
 .tmp-pomo { --v: 0; position: absolute; left: 50%; top: calc(50% + var(--v) * (50% - 30px)); width: 58px; height: 58px; translate: -50% -50%; border-radius: 50%; background: #E2483D; box-shadow: inset -5px -5px 0 rgba(0,0,0,.2), 0 4px 10px rgba(0,0,0,.3); pointer-events: none; }
 .tmp-leva.decidi .tmp-guida { animation: tm-pulsa .6s infinite alternate; }
+
+/* 🃏 tipi dei modificatori (19/12): colore dell'adesivo */
+.tm-mod.k-con, .tmp-mod.k-con { background: rgba(255,160,110,.96); color: #4A1C00; }
+.tm-mod.k-leg, .tmp-mod.k-leg { background: rgba(255,150,200,.96); color: #4A0028; }
+.tm-mod.k-num, .tmp-mod.k-num { background: rgba(140,210,255,.96); color: #00304A; }
+.tm-mod.k-spi, .tmp-mod.k-spi { background: rgba(150,40,90,.96); color: #fff; }
+.tmp-mod.k-con { box-shadow: 0 4px 0 #C0703C; } .tmp-mod.k-leg { box-shadow: 0 4px 0 #C2588E; }
+.tmp-mod.k-num { box-shadow: 0 4px 0 #4C93BF; } .tmp-mod.k-spi { box-shadow: 0 4px 0 #5E1036; }
+.tm-c.m1 .tm-mod, .tm-c.m2 .tm-mod { -webkit-line-clamp: 3; }
