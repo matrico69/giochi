@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:58:36.670Z",
+ "aggiornato": "2026-12-19T12:58:43.219Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -44,6 +44,11 @@
   "i-un-infermiera-alla-fine-di-un-turno-di": {
    "v": "si",
    "t": "Un'infermiera alla fine di un turno di 36 ore",
+   "tipo": "innocenti"
+  },
+  "i-un-ragazzo-in-carrozzina-che-ha-appena": {
+   "v": "si",
+   "t": "Un ragazzo in carrozzina che ha appena vinto le Paralimpiadi",
    "tipo": "innocenti"
   }
  }
