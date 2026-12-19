@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:07.887Z",
+ "aggiornato": "2026-12-19T15:31:15.648Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -186,6 +186,11 @@
    "v": "cambia",
    "t": "Un bambino che ha ricevuto in regalo la maglia firmata da Totti",
    "tipo": "innocenti"
+  },
+  "nuova-1797694272731": {
+   "v": "nuova",
+   "tipo": "innocenti",
+   "t": "metti totti"
   }
  }
 }
