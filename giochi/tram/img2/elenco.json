@@ -799,6 +799,18 @@
   "c-uno-che-segue-le-ambulanze-per-arrivar": {
    "w": 250,
    "h": 299
+  },
+  "c-chi-ti-chiede-ci-sei-stasera-e-poi-non": {
+   "w": 148,
+   "h": 300
+  },
+  "c-chi-mette-gli-audio-a-tutto-volume-sul": {
+   "w": 249,
+   "h": 299
+  },
+  "c-uno-che-ha-avvelenato-il-gatto-del-vic": {
+   "w": 161,
+   "h": 303
   }
  },
  "sfondi": [
@@ -1125,6 +1137,14 @@
     "c-uno-che-si-e-mangiato-la-torta-del-com"
    ],
    "tagliate": []
+  },
+  "griglia-19": {
+   "ok": [
+    "c-chi-ti-chiede-ci-sei-stasera-e-poi-non",
+    "c-chi-mette-gli-audio-a-tutto-volume-sul",
+    "c-uno-che-ha-avvelenato-il-gatto-del-vic"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -1148,7 +1168,8 @@
   "griglia-12.png": "65e865870de5074da4d3067ad37f227e",
   "griglia-13.png": "ba34f1269c6d8a5ae2c1d89780c8a973",
   "griglia-14.png": "b5c9723c21e12e35221f8ae4a05fb583",
-  "rifai-20261219141307.png": "3af84131d11d8b4f9e4ca8b4c6917374"
+  "rifai-20261219141307.png": "3af84131d11d8b4f9e4ca8b4c6917374",
+  "griglia-19.png": "d74c3709cef9c3dfb932e5a8dd3a050e"
  },
  "lati": {
   "sfondo-1": 1280,
@@ -1171,9 +1192,10 @@
   "griglia-12": 2048,
   "griglia-13": 2048,
   "griglia-14": 2048,
-  "rifai-20261219141307": 2048
+  "rifai-20261219141307": 2048,
+  "griglia-19": 2048
  },
  "versione": 2,
  "controllo": "controllo.webp",
- "aggiornato": "2026-12-19T14:14:50+00:00"
+ "aggiornato": "2026-12-19T15:50:26+00:00"
 }
