@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:31:31.771Z",
+ "aggiornato": "2026-12-19T15:31:39.654Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -210,6 +210,16 @@
   "c-uno-che-al-karaoke-canta-sfera-ebbasta": {
    "v": "si",
    "t": "Uno che al karaoke canta Sfera Ebbasta senza sapere le parole e non molla il microfono",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-si-spaccia-per-il-cugino-di-fe": {
+   "v": "no",
+   "t": "Uno che si spaccia per il cugino di Fedez per entrare gratis nei privé",
+   "tipo": "cattivi"
+  },
+  "c-uno-che-al-concerto-di-vasco-filma-tut": {
+   "v": "no",
+   "t": "Uno che al concerto di Vasco filma tutto col tablet alzato davanti a te",
    "tipo": "cattivi"
   }
  }
