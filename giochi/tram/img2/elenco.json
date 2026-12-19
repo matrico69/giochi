@@ -103,6 +103,70 @@
   "i-l-ultimo-cucciolo-di-panda-nato-in-eur": {
    "w": 192,
    "h": 238
+  },
+  "i-una-vedova-che-rilegge-le-lettere-del": {
+   "w": 160,
+   "h": 288
+  },
+  "i-un-vigile-che-ogni-mattina-fa-attraver": {
+   "w": 294,
+   "h": 298
+  },
+  "i-un-astronauta-appena-tornata-da-sei-me": {
+   "w": 221,
+   "h": 303
+  },
+  "i-una-bambina-che-ha-appena-vinto-lo-zec": {
+   "w": 185,
+   "h": 283
+  },
+  "i-un-vigile-del-fuoco-con-un-gattino-in": {
+   "w": 162,
+   "h": 307
+  },
+  "i-un-prete-che-ha-nascosto-una-famiglia": {
+   "w": 264,
+   "h": 291
+  },
+  "i-una-psicologa-che-risponde-al-telefono": {
+   "w": 173,
+   "h": 298
+  },
+  "i-un-operaio-che-ha-trovato-un-portafogl": {
+   "w": 205,
+   "h": 307
+  },
+  "i-un-cucciolo-appena-salvato-dal-canile": {
+   "w": 198,
+   "h": 250
+  },
+  "i-un-nonno-cieco-che-si-fa-leggere-il-gi": {
+   "w": 242,
+   "h": 289
+  },
+  "i-il-fornaio-che-si-alza-alle-3-da-quara": {
+   "w": 218,
+   "h": 307
+  },
+  "i-il-medico-che-ha-inventato-un-vaccino": {
+   "w": 215,
+   "h": 305
+  },
+  "i-un-bagnino-che-ha-salvato-200-persone": {
+   "w": 184,
+   "h": 306
+  },
+  "i-una-mamma-single-al-primo-colloquio-di": {
+   "w": 212,
+   "h": 303
+  },
+  "i-un-bambino-che-ha-disegnato-un-ritratt": {
+   "w": 150,
+   "h": 286
+  },
+  "i-un-ragazzo-con-le-stampelle-che-finisc": {
+   "w": 191,
+   "h": 302
   }
  },
  "sfondi": [
@@ -189,6 +253,27 @@
     "i-un-ragazzo-alla-sua-centesima-donazion",
     "i-un-contadino-che-regala-la-frutta-all"
    ]
+  },
+  "griglia-03": {
+   "ok": [
+    "i-una-vedova-che-rilegge-le-lettere-del",
+    "i-un-vigile-che-ogni-mattina-fa-attraver",
+    "i-un-astronauta-appena-tornata-da-sei-me",
+    "i-una-bambina-che-ha-appena-vinto-lo-zec",
+    "i-un-vigile-del-fuoco-con-un-gattino-in",
+    "i-un-prete-che-ha-nascosto-una-famiglia",
+    "i-una-psicologa-che-risponde-al-telefono",
+    "i-un-operaio-che-ha-trovato-un-portafogl",
+    "i-un-cucciolo-appena-salvato-dal-canile",
+    "i-un-nonno-cieco-che-si-fa-leggere-il-gi",
+    "i-il-fornaio-che-si-alza-alle-3-da-quara",
+    "i-il-medico-che-ha-inventato-un-vaccino",
+    "i-un-bagnino-che-ha-salvato-200-persone",
+    "i-una-mamma-single-al-primo-colloquio-di",
+    "i-un-bambino-che-ha-disegnato-un-ritratt",
+    "i-un-ragazzo-con-le-stampelle-che-finisc"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -199,8 +284,9 @@
   "sfondo-5.jpg": "563f18c5fd0fd6c953bbafaefa048796",
   "sfondo-6.jpg": "e743d573ad78c93eeac712f196b909b7",
   "griglia-01.png": "d8f3d8e068ceaa1b192f3098372f9e70",
-  "griglia-02.png": "59dbcf51d58e15dc171254ce77c8e623"
+  "griglia-02.png": "59dbcf51d58e15dc171254ce77c8e623",
+  "griglia-03.png": "60dbd7c3c00499906feaf8381a01ba1d"
  },
- "aggiornato": "2026-12-19T13:24:27+00:00",
+ "aggiornato": "2026-12-19T13:25:05+00:00",
  "controllo": "controllo.webp"
 }
