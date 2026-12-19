@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T14:01:00.700Z",
+ "aggiornato": "2026-12-19T14:01:09.959Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -66,6 +66,12 @@
    "img": "262x309",
    "nota": "non ha le gambe e il avolo è tagliato",
    "quando": "2026-12-19T14:00:58.198Z"
+  },
+  "c-un-conduttore-che-umilia-i-concorrenti": {
+   "v": "tagliata",
+   "nota": "",
+   "img": "302x304",
+   "quando": "2026-12-19T14:01:07.458Z"
   }
  }
 }
