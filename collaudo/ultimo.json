@@ -7,10 +7,7 @@
   "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «📊 Sala riunioni»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
   "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🗄️ Sala server»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
   "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🧹 Sgabuzzino»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "tram|grafica|tv: fuori: div.tm-nome «😇 UN PINGUINO CHE PORTA UN SASSOLINO AL»",
-  "tram|grafica|tv: sovrapposti: b «😎😎 Luca»  ⟷  p.tm-salvi «Salvi per miracolo: UN PINGUINO CHE PORT»",
-  "tram|grafica|tv: sovrapposti: p.tm-cit «Il giudice 😎😎 Luca: «Non ho rimpianti,»  ⟷  p.tm-salvi «Salvi per miracolo: UN PINGUINO CHE PORT»",
-  "tram|grafica|tv: sovrapposti: small «sabato # dicembre # · Edizione strao»  ⟷  h# «LA GAZZETTA DEL BIVIO»"
+  "tram|grafica|tv: tagliato: div.tm-mod.k-leg «🍕 …mangia la pizza con l'ananas insieme»"
  ],
- "quando": "2026-12-19T13:34:10"
+ "quando": "2026-12-19T14:05:36"
 }
