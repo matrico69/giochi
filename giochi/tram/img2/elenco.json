@@ -467,6 +467,58 @@
   "c-un-sommelier-che-riempie-le-bottiglie": {
    "w": 229,
    "h": 300
+  },
+  "c-un-giudice-corrotto-che-ha-fatto-uscir": {
+   "w": 270,
+   "h": 298
+  },
+  "c-un-boss-mafioso-in-latitanza-da-trent": {
+   "w": 270,
+   "h": 300
+  },
+  "c-uno-chef-che-mette-il-topicida-nel-pia": {
+   "w": 262,
+   "h": 308
+  },
+  "c-un-trapper-che-fa-dissing-a-sua-madre": {
+   "w": 248,
+   "h": 305
+  },
+  "c-un-influencer-che-vende-un-pandoro-ben": {
+   "w": 268,
+   "h": 298
+  },
+  "c-un-calciatore-di-serie-a-che-simula-il": {
+   "w": 272,
+   "h": 275
+  },
+  "c-un-conduttore-che-umilia-i-concorrenti": {
+   "w": 300,
+   "h": 302
+  },
+  "c-un-politico-in-campagna-elettorale-che": {
+   "w": 260,
+   "h": 298
+  },
+  "c-un-cantante-che-fa-playback-e-insulta": {
+   "w": 242,
+   "h": 302
+  },
+  "c-un-influencer-che-fa-la-beneficenza-so": {
+   "w": 302,
+   "h": 305
+  },
+  "c-il-vincitore-di-un-reality-che-ha-bull": {
+   "w": 242,
+   "h": 305
+  },
+  "c-un-tiktoker-che-fa-scherzi-alle-vecchi": {
+   "w": 302,
+   "h": 280
+  },
+  "c-un-guru-delle-criptovalute-che-e-scapp": {
+   "w": 268,
+   "h": 288
   }
  },
  "sfondi": [
@@ -528,7 +580,10 @@
   "c-uno-che-vende-vaccini-falsi",
   "c-un-costruttore-che-ha-usato-cemento-de",
   "c-un-ristoratore-che-serve-pesce-scaduto",
-  "c-un-truffatore-di-matrimoni-che-ha-spos"
+  "c-un-truffatore-di-matrimoni-che-ha-spos",
+  "c-un-tronista-che-ha-tradito-in-diretta",
+  "c-un-produttore-di-hollywood-con-troppi",
+  "c-un-santone-che-si-fa-intestare-le-case"
  ],
  "griglie": {
   "griglia-01": {
@@ -727,6 +782,28 @@
     "c-un-ristoratore-che-serve-pesce-scaduto",
     "c-un-truffatore-di-matrimoni-che-ha-spos"
    ]
+  },
+  "griglia-10": {
+   "ok": [
+    "c-un-giudice-corrotto-che-ha-fatto-uscir",
+    "c-un-boss-mafioso-in-latitanza-da-trent",
+    "c-uno-chef-che-mette-il-topicida-nel-pia",
+    "c-un-trapper-che-fa-dissing-a-sua-madre",
+    "c-un-influencer-che-vende-un-pandoro-ben",
+    "c-un-calciatore-di-serie-a-che-simula-il",
+    "c-un-conduttore-che-umilia-i-concorrenti",
+    "c-un-politico-in-campagna-elettorale-che",
+    "c-un-cantante-che-fa-playback-e-insulta",
+    "c-un-influencer-che-fa-la-beneficenza-so",
+    "c-il-vincitore-di-un-reality-che-ha-bull",
+    "c-un-tiktoker-che-fa-scherzi-alle-vecchi",
+    "c-un-guru-delle-criptovalute-che-e-scapp"
+   ],
+   "tagliate": [
+    "c-un-tronista-che-ha-tradito-in-diretta",
+    "c-un-produttore-di-hollywood-con-troppi",
+    "c-un-santone-che-si-fa-intestare-le-case"
+   ]
   }
  },
  "fonti": {
@@ -744,8 +821,9 @@
   "griglia-06.png": "bdbf0c2b17c3824305ad384bb6f3e50f",
   "griglia-07.png": "a49413534cf8841ab003a8bb0d8c7e28",
   "griglia-08.png": "4a6f9b3b102949cf37f62ff715474581",
-  "griglia-09.png": "ace948e417c0d989c3e0122cd05d71a2"
+  "griglia-09.png": "ace948e417c0d989c3e0122cd05d71a2",
+  "griglia-10.png": "dd0994c928da9c0afd45ed8d4d094645"
  },
- "aggiornato": "2026-12-19T13:27:56+00:00",
+ "aggiornato": "2026-12-19T13:28:38+00:00",
  "controllo": "controllo.webp"
 }
