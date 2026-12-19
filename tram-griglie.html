@@ -6,6 +6,7 @@
   <title>🎨 Griglie del Tram</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
   <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="giochi/tram/style.css">
   <style>
     /* 🎨 GRIGLIE DEL TRAM (19/12/2026): Marco copia il prompt, lo fa a Gemini, trascina qui
        l'immagine: la pagina la chiama col nome giusto e la carica su GitHub
@@ -38,29 +39,64 @@
     #toast.on { opacity: 1; }
     .controllo img { width: 100%; border-radius: 12px; display: block; }
     .chip { display: inline-block; background: #FDE3E3; color: #8E2A2A; border-radius: 999px; padding: 2px 9px; margin: 2px; font-size: 12.5px; font-weight: 800; }
+    /* 🃏 schede + carte di prova (19/12) */
+    nav.schede { display: flex; gap: 6px; padding: 10px 12px 0; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+    nav.schede button { border: 0; border-radius: 14px 14px 0 0; padding: 10px 16px; font: 800 15px var(--font); background: #EADBC6; color: #2A2433; cursor: pointer; }
+    nav.schede button.on { background: #fff; }
+    main.largo { max-width: 1200px; }
+    .filtri { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filtri .btn2.on { background: #2A2433; color: #fff; }
+    .mock-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 12px;
+      --t0: #FF6F7D; --t1: #5AA9FF; --inn: #4CC46A; --cat: #E2483D; --mod: #FFD85C; }
+    .mock { background: #2E5B3A; border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .mock.s-ok { background: #2F7A52; } .mock.s-male { background: #8E2A2A; } .mock.s-vecchio { background: #8A6A1F; }
+    .mock .scala-c { width: 330px; height: 160px; position: relative; }
+    .mock .scala-c > .tm-c { position: absolute; left: 0; top: 0; zoom: .75; }
+    .mock .info { color: #fff; font-size: 12px; font-weight: 800; opacity: .85; text-align: center; }
+    .mock .bott { display: flex; flex-wrap: nowrap; gap: 3px; justify-content: center; }
+    .mock .bott button { border: 0; border-radius: 10px; padding: 6px 6px; font: 800 12px var(--font); background: rgba(255,255,255,.88); color: #2A2433; cursor: pointer; }
+    .mock .bott button.on { background: #FFD85C; outline: 2px solid #fff; }
+    .mock input { width: 100%; box-sizing: border-box; border: 0; border-radius: 9px; padding: 6px 9px; font: 600 13px var(--font); }
+    .idea textarea { width: 100%; box-sizing: border-box; border: 2px solid #E5D7C3; border-radius: 10px; padding: 8px; font: 600 15px var(--font); min-height: 64px; }
+    .lista-idee { margin: 10px 0 0; padding-left: 20px; line-height: 1.5; font-weight: 600; }
+    #salvo { position: fixed; right: 12px; bottom: 12px; background: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; box-shadow: 0 3px 10px rgba(0,0,0,.15); z-index: 8; }
     @media (max-width: 600px) { .riga { grid-template-columns: 44px 1fr; } .az { grid-column: 1 / -1; } }
   </style>
 </head>
 <body>
 <header>
   <h1>🎨 Griglie del Tram</h1>
-  <p>Copia il prompt → incollalo in Gemini → trascina qui l'immagine. Al nome e al caricamento ci pensa la pagina.</p>
+  <p>Griglie per Gemini, carte di prova da controllare e idee per carte nuove.</p>
 </header>
+<nav class="schede"><button data-scheda="griglie" class="on">🎨 Griglie</button><button data-scheda="carte">🃏 Carte di prova</button><button data-scheda="idee">💡 Idee per carte nuove</button></nav>
 <main id="main">Carico…</main>
+<div id="salvo" hidden></div>
 <div id="toast"></div>
 <input type="file" id="file" accept="image/*" hidden>
 <script type="module">
 import * as GH from './js/github.js';
+import { PG, renderAvatar } from './js/avatar.js';
 
 const DIR = 'giochi/tram/originali2';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
 let G, EL = null, caricati = new Set(), ghOk = false, bersaglio = null;
+let scheda = 'griglie', filtro = 'tutte', CARTE = null, VECCHIE = 0, conMod = false;
+// segni sulle carte di prova: id → {v: ok|tagliata|storta|misura, nota, img (impronta dell'immagine segnata)}
+const F_SEGNI = 'giochi/tram/segni.json', L_SEGNI = 'caciara-tram-segni';
+const F_IDEE = 'giochi/tram/provino.json';
+let segni = {}, idee = {}, sporco = false, tSalva = 0;
+const sfondoCasuale = {};
 
 async function carica() {
   G = await (await fetch('giochi/tram/griglie-nuove.json', { cache: 'no-store' })).json();
   try { EL = await (await fetch('giochi/tram/img2/elenco.json', { cache: 'no-store' })).json(); } catch { EL = null; }
   ghOk = GH.token() ? (await GH.verifica()).ok : false;
+  if (!CARTE) {
+    CARTE = await (await fetch('giochi/tram/carte-nuove.json', { cache: 'no-store' })).json();
+    try { VECCHIE = +(await (await fetch('giochi/tram/img/elenco.json', { cache: 'no-store' })).json()).sfondi || 0; } catch { }
+  }
+  await caricaSegni();
   caricati = new Set();
   if (ghOk) { try { (await GH.elenco(DIR)).forEach(f => caricati.add(f.name.replace(/\.[a-z]+$/i, ''))); } catch { } }
   disegna();
@@ -80,9 +116,18 @@ function statoSfondo(s) {
   if (caricati.has(nome)) return '<span class="attesa">⏳ caricato…</span>';
   return '';
 }
-const tagliate = () => [...new Set(EL?.tagliate || [])];
+// da rifare = quelle scartate dal robot + quelle che hai segnato tu (tagliata/storta/misura) sull'immagine attuale
+const MALE = { tagliata: '✂️ tagliata', storta: '↗️ storta', misura: '📏 misura sbagliata' };
+const impronta = id => EL?.carte?.[id] ? `${EL.carte[id].w}x${EL.carte[id].h}` : '';
+const segnoValido = id => { const g = segni[id]; return g && (!g.img || g.img === impronta(id)); };
+const segnateMale = () => Object.keys(segni).filter(id => !id.startsWith('pg:') && MALE[segni[id].v] && segnoValido(id) && EL?.carte?.[id]);
+const tagliate = () => [...new Set([...(EL?.tagliate || []), ...segnateMale()])];
 
 function disegna() {
+  document.querySelectorAll('[data-scheda]').forEach(b => b.classList.toggle('on', b.dataset.scheda === scheda));
+  document.getElementById('main').classList.toggle('largo', scheda === 'carte');
+  if (scheda === 'carte') return disegnaCarte();
+  if (scheda === 'idee') return disegnaIdee();
   const t = tagliate();
   const fatte = G.griglie.filter(g => EL?.griglie?.['griglia-' + String(g.n).padStart(2, '0')]).length;
   document.getElementById('main').innerHTML = `
@@ -118,7 +163,7 @@ function promptDi(k) {
   if (k[0] === 'g') return G.griglie.find(g => g.n === +k.slice(1)).prompt;
   const ids = tagliate().slice(0, 16);
   return `Griglia 4×4 (16 caselle uguali) di personaggi separati.\n${G.stile}\n\nOrdine: da sinistra a destra, riga per riga dall'alto. Fai ESATTAMENTE questi soggetti, nello stesso ordine:\n`
-    + ids.map((i, j) => `${j + 1}. ${G.desc[i] || i}`).join('\n') + (ids.length < 16 ? `\nLe ultime ${16 - ids.length} caselle restano VUOTE.` : '');
+    + ids.map((i, j) => `${j + 1}. ${G.desc[i] || i}${segni[i]?.v === 'storta' ? ' (dritto, in piedi, frontale)' : ''}${segni[i]?.nota ? ' — ' + segni[i].nota : ''}`).join('\n') + (ids.length < 16 ? `\nLe ultime ${16 - ids.length} caselle restano VUOTE.` : '');
 }
 async function copia(k) {
   const t = promptDi(k);
@@ -145,13 +190,22 @@ async function manda(dove, file) {
     // tolgo eventuali versioni vecchie con un'altra estensione
     if (dove !== 'rifai') for (const e of ['png', 'jpg', 'webp']) if (e !== ext) { try { await GH.cancella(`${DIR}/${nome}.${e}`, 'Tram: tolta versione vecchia'); } catch { } }
     await GH.scrivi(`${DIR}/${nome}.${ext}`, file, `🎨 Tram: ${nome}`);
+    const rifatte = dove === 'rifai' ? tagliate().slice(0, 16) : (G.griglie.find(g => 'griglia-' + String(g.n).padStart(2, '0') === dove)?.ids || []);
+    if (rifatte.some(i => segni[i])) { rifatte.forEach(i => delete segni[i]); salvaSegni(true); }
     caricati.add(nome); toast('✅ ' + nome + ' caricata! Il robot la ritaglia in 1-2 minuti'); disegna();
   } catch (e) { toast('⚠️ Non caricata: ' + (e.dettagli || e.message)); }
 }
 
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-copia],[data-su],#ricarica,#chiave');
+  const b = e.target.closest('[data-copia],[data-su],#ricarica,#chiave,[data-scheda],[data-filtro],[data-segno],[data-sfondo],#conmod,[data-tipo-idea],#manda-idea');
   if (!b) return;
+  if (b.dataset.scheda) { scheda = b.dataset.scheda; disegna(); scrollTo(0, 0); return; }
+  if (b.dataset.filtro) { filtro = b.dataset.filtro; disegna(); return; }
+  if (b.dataset.segno) return segna(b.closest('.mock').dataset.id, b.dataset.segno);
+  if (b.dataset.sfondo) { const id = b.closest('.mock').dataset.id; sfondoCasuale[id] = Math.random(); disegna(); return; }
+  if (b.id === 'conmod') { conMod = !conMod; disegna(); return; }
+  if (b.dataset.tipoIdea) { tipoIdea = b.dataset.tipoIdea; disegnaIdee(); return; }
+  if (b.id === 'manda-idea') return mandaIdea();
   if (b.dataset.copia) return copia(b.dataset.copia);
   if (b.dataset.su) { bersaglio = b.dataset.su; document.getElementById('file').click(); return; }
   if (b.id === 'ricarica') return carica();
@@ -161,7 +215,142 @@ document.getElementById('file').addEventListener('change', e => { const f = e.ta
 document.addEventListener('dragover', e => { const d = e.target.closest('.drop'); if (d) { e.preventDefault(); d.classList.add('su'); } });
 document.addEventListener('dragleave', e => e.target.closest('.drop')?.classList.remove('su'));
 document.addEventListener('drop', e => { const d = e.target.closest('.drop'); if (!d) return; e.preventDefault(); d.classList.remove('su'); manda(d.dataset.su, e.dataTransfer.files[0]); });
-setInterval(() => { if (document.visibilityState === 'visible' && [...caricati].length) carica(); }, 60000);
+// ======================= 🃏 CARTE DI PROVA =======================
+const MAIU = t => String(t).toUpperCase();
+function sfondi() {
+  const abs = u => new URL(u, location.href).href;
+  if (EL?.sfondi?.length) return EL.sfondi.map(x => ({ url: abs('giochi/tram/img2/' + x.file), rot: x.rot }));
+  return Array.from({ length: VECCHIE }, (_, i) => ({ url: abs(`giochi/tram/img/sfondo-${i + 1}.webp`), rot: 0 }));
+}
+function sfondoDi(id) {
+  const l = sfondi(); if (!l.length) return null;
+  if (!(id in sfondoCasuale)) sfondoCasuale[id] = Math.random();
+  return l[Math.floor(sfondoCasuale[id] * l.length)];
+}
+// tutte le carte da controllare: innocenti, cattivi e i nostri personaggi (ogni skin)
+function elencoCarte() {
+  const l = [];
+  for (const c of CARTE.innocenti) l.push({ ...c, tipo: 'inn' });
+  for (const c of CARTE.cattivi) l.push({ ...c, tipo: 'cat' });
+  for (const [pg, p] of Object.entries(PG.personaggi || {}))
+    for (const [sk, x] of Object.entries(p.skin || {})) l.push({ id: `pg:${pg}__${sk}`, t: p.nome + (sk === 'base' ? '' : ' · ' + x.nome), e: '🙂', pg: { pg, skin: sk }, tipo: 'noi' });
+  return l;
+}
+const MOD_PROVA = () => CARTE.modificatori.slice(0, 2);
+function cartaMock(c) {
+  const sf = sfondoDi(c.id);
+  const im = c.id && EL?.carte?.[c.id] ? { url: `giochi/tram/img2/${c.id}.webp?v=${impronta(c.id)}`, h: EL.carte[c.id].h / 300 } : null;
+  const vis = c.pg ? `<div class="tm-pg">${renderAvatar(c.pg, { size: 130 })}</div>`
+    : im ? `<img class="tm-img scala" src="${im.url}" alt="" style="height:${(im.h * 100).toFixed(1)}%">` : `<span class="tm-e">${c.e}</span>`;
+  const mods = conMod ? MOD_PROVA() : [];
+  const tipo = c.tipo === 'cat' ? 'cat' : 'inn';
+  const n = MAIU(c.t).length;
+  return `<div class="tm-c ${tipo}${mods.length ? ' con-mod m' + mods.length : ''}">
+    <div class="tm-quadro${sf ? ' sf' : ''}${sf?.rot ? ' sf2' : ''}"${sf ? ` style="--sf:url('${sf.url}')${sf.rot ? `;--rot:${sf.rot}` : ''}"` : ''}>
+      <div class="tm-vis">${vis}</div>
+      <div class="tm-mods">${mods.map(m => `<div class="tm-mod k-${m.k}">${m.e} ${esc(m.t)}</div>`).join('')}</div>
+    </div>
+    <div class="tm-nome" style="--fs:${n > 44 ? 14 : n > 30 ? 16 : 19}px"><i>${tipo === 'cat' ? '😈' : '😇'}</i>${esc(MAIU(c.t))}</div>
+  </div>`;
+}
+function statoSegno(c) {
+  const g = segni[c.id];
+  if (!g) return '';
+  if (g.v === 'nota') return '';
+  if (!segnoValido(c.id)) return 'vecchio';
+  return g.v === 'ok' ? 'ok' : 'male';
+}
+function disegnaCarte() {
+  const tutte = elencoCarte();
+  const conImg = c => c.pg || EL?.carte?.[c.id];
+  const passa = c => filtro === 'tutte' || (filtro === 'inn' && c.tipo === 'inn') || (filtro === 'cat' && c.tipo === 'cat') || (filtro === 'noi' && c.tipo === 'noi')
+    || (filtro === 'davedere' && conImg(c) && !statoSegno(c)) || (filtro === 'segnate' && ['male', 'vecchio'].includes(statoSegno(c))) || (filtro === 'senza' && !conImg(c));
+  const lista = tutte.filter(passa);
+  const n = f => tutte.filter(c => { const v = filtro; filtro = f; const r = passa(c); filtro = v; return r; }).length;
+  const B = (f, t) => `<button class="btn2 ${filtro === f ? 'on' : ''}" data-filtro="${f}">${t} ${n(f)}</button>`;
+  document.getElementById('main').innerHTML = `
+    <div class="box"><h2>🃏 Carte di prova</h2>
+      <p style="margin:0 0 8px;font-weight:600;opacity:.8">Ogni carta come esce nel gioco, su uno sfondo a caso (🔀 per cambiarlo). Segna quelle che non vanno: le ✂️ ↗️ 📏 finiscono da sole in <b>Da rifare</b> nella scheda Griglie; quelle dei nostri personaggi le sistemo io.</p>
+      <div class="filtri">${B('tutte', 'Tutte')}${B('davedere', '👀 Da controllare')}${B('segnate', '🔴 Segnate')}${B('inn', '😇')}${B('cat', '😈')}${B('noi', '🙋 Noi')}${B('senza', '⬜ Senza disegno')}
+        <button class="btn2 ${conMod ? 'on' : ''}" id="conmod" style="${conMod ? 'background:#2A2433;color:#fff' : ''}">🏷️ Con 2 modificatori</button></div>
+      ${!EL?.carte || !Object.keys(EL.carte).length ? '<div class="avviso">Nessun disegno ritagliato per ora: le carte hanno l\'emoji. Appena carichi le griglie compaiono qui.</div>' : ''}
+    </div>
+    <div class="mock-griglia">${lista.length ? lista.map(c => { const st = statoSegno(c), g = segni[c.id]; return `<div class="mock ${st ? 's-' + st : ''}" data-id="${esc(c.id)}">
+      <div class="scala-c">${cartaMock(c)}</div>
+      <div class="info">${st === 'vecchio' ? '🔄 Rifatta: ricontrolla' : c.pg ? '🙋 personaggio nostro' : conImg(c) ? '' : '⬜ disegno non ancora fatto'}</div>
+      <div class="bott">${[['ok', '✅ Va bene'], ['tagliata', '✂️ Tagliata'], ['storta', '↗️ Storta'], ['misura', '📏 Misura']].map(([v, t]) => `<button data-segno="${v}" class="${g?.v === v && st !== 'vecchio' ? 'on' : ''}">${t}</button>`).join('')}<button data-sfondo="1" title="Cambia sfondo">🔀</button></div>
+      <input data-nota placeholder="Nota (es. troppo piccolo, testa tagliata…)" value="${esc(g?.nota || '')}">
+    </div>`; }).join('') : '<p style="font-weight:700;opacity:.6">Nessuna carta qui.</p>'}</div>`;
+}
+function segna(id, v) {
+  const g = segni[id];
+  if (g?.v === v && segnoValido(id)) delete segni[id];
+  else segni[id] = { v, nota: g?.nota || '', img: id.startsWith('pg:') ? '' : impronta(id), quando: new Date().toISOString() };
+  salvaSegni(); disegna();
+}
+document.addEventListener('input', e => {
+  if (!e.target.matches('[data-nota]')) return;
+  const id = e.target.closest('.mock').dataset.id, t = e.target.value.trim();
+  if (!segni[id]) segni[id] = { v: 'nota', img: id.startsWith('pg:') ? '' : impronta(id) };
+  segni[id].nota = t; segni[id].quando = new Date().toISOString();
+  if (!t && segni[id].v === 'nota') delete segni[id];
+  salvaSegni();
+});
+async function caricaSegni() {
+  let su = null;
+  try { su = ghOk ? await GH.leggiJSON(F_SEGNI) : await (await fetch(F_SEGNI, { cache: 'no-store' })).json(); } catch { }
+  let loc = {}; try { loc = JSON.parse(localStorage.getItem(L_SEGNI) || '{}'); } catch { }
+  segni = { ...(su?.segni || {}), ...(sporco ? segni : loc) };
+  try { idee = ghOk ? ((await GH.leggiJSON(F_IDEE))?.voti || {}) : ((await (await fetch(F_IDEE, { cache: 'no-store' })).json()).voti || {}); } catch { idee = {}; }
+}
+const salvo = t => { const e = document.getElementById('salvo'); e.hidden = !t; e.textContent = t || ''; };
+function salvaSegni(subito) {
+  sporco = true;
+  try { localStorage.setItem(L_SEGNI, JSON.stringify(segni)); } catch { }
+  clearTimeout(tSalva); tSalva = setTimeout(mandaSegni, subito ? 100 : 2500);
+}
+async function mandaSegni() {
+  if (!sporco) return;
+  if (!ghOk) { sporco = false; salvo('💾 Salvato in questo browser (manca la chiave)'); return; }
+  salvo('⏳ Salvo…');
+  try {
+    await GH.scrivi(F_SEGNI, { aggiornato: new Date().toISOString(), segni }, '🃏 Tram: segni sulle carte di prova');
+    sporco = false; try { localStorage.removeItem(L_SEGNI); } catch { }
+    salvo('✅ Salvato'); setTimeout(() => salvo(''), 2000);
+  } catch { salvo('⚠️ Non salvato, riprovo…'); clearTimeout(tSalva); tSalva = setTimeout(mandaSegni, 6000); }
+}
+addEventListener('pagehide', () => { if (sporco) mandaSegni(); });
+
+// ======================= 💡 IDEE PER CARTE NUOVE =======================
+let tipoIdea = 'innocenti';
+const TIPI_IDEA = [['innocenti', '😇 Innocente'], ['cattivi', '😈 Cattivo'], ['modificatori', '🏷️ Modificatore'], ['altro', '💬 Altro / regola']];
+function disegnaIdee() {
+  document.querySelectorAll('[data-scheda]').forEach(b => b.classList.toggle('on', b.dataset.scheda === scheda));
+  const mie = Object.entries(idee).filter(([k, v]) => v.v === 'nuova').sort((a, b) => b[0].localeCompare(a[0]));
+  const bozza = document.getElementById('idea-t')?.value || '';
+  document.getElementById('main').innerHTML = `
+    <div class="box idea"><h2>💡 Idee per carte nuove</h2>
+      <p style="margin:0 0 8px;font-weight:600;opacity:.8">Scrivi l'idea anche abbozzata: la sistemo io (testo nello stile delle altre, disegno nella prossima griglia).</p>
+      <div class="filtri">${TIPI_IDEA.map(([k, t]) => `<button class="btn2 ${tipoIdea === k ? 'on' : ''}" data-tipo-idea="${k}">${t}</button>`).join('')}</div>
+      <textarea id="idea-t" style="margin-top:8px" placeholder="${tipoIdea === 'modificatori' ? 'es. …ha appena vinto al Superenalotto e non l\'ha detto a nessuno' : tipoIdea === 'altro' ? 'es. una regola nuova, un tipo di carta…' : tipoIdea === 'cattivi' ? 'es. Un vigile che multa le ambulanze' : 'es. Una nonna che fa i tortellini per tutto il condominio'}">${esc(bozza)}</textarea>
+      <p style="margin:8px 0 0"><button class="btn2 verde" id="manda-idea">➕ Aggiungi</button></p>
+      ${mie.length ? `<h2 style="margin-top:16px">Le vostre idee (${mie.length})</h2><ol class="lista-idee">${mie.map(([k, v]) => `<li>${{ innocenti: '😇', cattivi: '😈', modificatori: '🏷️' }[v.tipo] || '💬'} ${esc(v.t)}${v.fatta ? ' <span class="ok">✅ aggiunta</span>' : ''}</li>`).join('')}</ol>` : ''}
+    </div>`;
+}
+async function mandaIdea() {
+  const t = document.getElementById('idea-t').value.trim();
+  if (!t) return toast('Scrivi prima l\'idea');
+  const id = 'nuova-' + Date.now(), v = { v: 'nuova', tipo: tipoIdea, t };
+  idee[id] = v; document.getElementById('idea-t').value = ''; disegnaIdee();
+  if (!ghOk) return toast('🔑 Serve la chiave dello Studio per salvarla su GitHub');
+  try {
+    const su = (await GH.leggiJSON(F_IDEE)) || {};
+    await GH.scrivi(F_IDEE, { ...su, aggiornato: new Date().toISOString(), voti: { ...(su.voti || {}), [id]: v } }, '💡 Tram: idea per una carta nuova');
+    toast('✅ Idea salvata!');
+  } catch (e) { toast('⚠️ Non salvata: ' + (e.dettagli || e.message)); }
+}
+
+setInterval(() => { if (document.visibilityState === 'visible' && [...caricati].length && scheda === 'griglie') carica(); }, 60000);
 carica();
 </script>
 </body>

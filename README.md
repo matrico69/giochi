@@ -7,6 +7,10 @@ Niente app da installare, niente account: si entra scansionando un QR.
 - 🎮 **Gioca**: https://matrico69.github.io/giochi/
 - 🎯 **Sistema i busti dei personaggi**: https://matrico69.github.io/giochi/busto.html
 - 🎛️ **Studio suoni, emote speciali e fusioni**: https://matrico69.github.io/giochi/studio.html
+- 🎨 **Tram: griglie per Gemini, carte di prova, idee**: https://matrico69.github.io/giochi/tram-griglie.html
+- 📝 **Tram: provino delle carte**: https://matrico69.github.io/giochi/provino.html
+- 🧪 **Laboratorio** (solo Marco): https://matrico69.github.io/giochi/laboratorio.html
+- 📱 **Telefono**: https://matrico69.github.io/giochi/play.html · 🕹️ **iPad game master**: https://matrico69.github.io/giochi/gm.html
 
 ## 🔊 Suoni personalizzati (Studio)
 Tutto da **studio.html**, scheda 🔊 Suoni. Su ogni suono (emote, emote speciali, fusioni, suoni dei giochi):
