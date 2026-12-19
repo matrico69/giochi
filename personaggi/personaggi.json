@@ -13,6 +13,12 @@
      "nome": "Base",
      "img": "personaggi/anna/base.webp",
      "v": "82d25c9b",
+     "box": [
+      325,
+      144,
+      698,
+      1009
+     ],
      "faccia": [
       496,
       320,
@@ -22,18 +28,18 @@
       "base": "cuori",
       "nome": "Ciao bella!",
       "emoji": "👋"
-     },
-     "box": [
-      325,
-      144,
-      698,
-      1009
-     ]
+     }
     },
     "dramione": {
      "nome": "Dramione",
      "img": "personaggi/anna/dramione.webp",
      "v": "d2d3f65e",
+     "box": [
+      325,
+      144,
+      698,
+      1010
+     ],
      "faccia": [
       496,
       320,
@@ -43,18 +49,18 @@
       "base": "magia",
       "nome": "Expelliarmus!",
       "emoji": "🪄"
-     },
-     "box": [
-      325,
-      144,
-      698,
-      1010
-     ]
+     }
     },
     "hihihihihi": {
      "nome": "Hihihihihi",
      "img": "personaggi/anna/hihihihihi.webp",
      "v": "4b75b27f",
+     "box": [
+      320,
+      127,
+      704,
+      1010
+     ],
      "faccia": [
       496,
       320,
@@ -64,18 +70,18 @@
       "base": "cowboy",
       "nome": "Hihihihihi!",
       "emoji": "🏇"
-     },
-     "box": [
-      320,
-      127,
-      704,
-      1010
-     ]
+     }
     },
     "shalom": {
      "nome": "Shalom",
      "img": "personaggi/anna/shalom.webp",
      "v": "8ada14fe",
+     "box": [
+      321,
+      141,
+      703,
+      1009
+     ],
      "faccia": [
       496,
       320,
@@ -85,18 +91,18 @@
       "base": "regina",
       "nome": "Shalom!",
       "emoji": "🕊️"
-     },
-     "box": [
-      321,
-      141,
-      703,
-      1009
-     ]
+     }
     },
     "tennents": {
      "nome": "Tennent's",
      "img": "personaggi/anna/tennents.webp",
      "v": "9aceccb0",
+     "box": [
+      325,
+      144,
+      698,
+      1009
+     ],
      "faccia": [
       496,
       320,
@@ -106,13 +112,7 @@
       "base": "pollice",
       "nome": "Cin cin!",
       "emoji": "🍺"
-     },
-     "box": [
-      325,
-      144,
-      698,
-      1009
-     ]
+     }
     }
    }
   },
@@ -123,69 +123,69 @@
      "nome": "Base",
      "img": "personaggi/antoniomispiego/base.webp",
      "v": "dc53c871",
-     "faccia": [
-      504,
-      295,
-      240
-     ],
-     "speciale": "spiego",
      "box": [
       332,
       107,
       691,
       1010
-     ]
+     ],
+     "faccia": [
+      504,
+      295,
+      240
+     ],
+     "speciale": "spiego"
     },
     "absolutemispiego": {
      "nome": "Absolute Mi Spiego",
      "img": "personaggi/antoniomispiego/absolutemispiego.webp",
      "v": "af016d15",
-     "faccia": [
-      504,
-      295,
-      240
-     ],
-     "speciale": "absolute",
      "box": [
       332,
       108,
       691,
       1010
-     ]
+     ],
+     "faccia": [
+      504,
+      295,
+      240
+     ],
+     "speciale": "absolute"
     },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
      "img": "personaggi/antoniomispiego/manduriacalcio.webp",
      "v": "8b81c909",
-     "faccia": [
-      506,
-      295,
-      245
-     ],
-     "speciale": "mister",
      "box": [
       333,
       108,
       692,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      295,
+      245
+     ],
+     "speciale": "mister"
     },
     "villaecartone": {
      "nome": "Villa e Cartone",
      "img": "personaggi/antoniomispiego/villaecartone.webp",
      "v": "cdf512dd",
-     "faccia": [
-      504,
-      295,
-      240
-     ],
-     "speciale": "urlo",
      "box": [
       332,
       108,
       691,
       1010
-     ]
+     ],
+     "faccia": [
+      504,
+      295,
+      240
+     ],
+     "speciale": "urlo"
     }
    }
   },
@@ -196,23 +196,29 @@
      "nome": "Base",
      "img": "personaggi/chiara/base.webp",
      "v": "bd935212",
-     "faccia": [
-      506,
-      340,
-      235
-     ],
-     "speciale": "bacio",
      "box": [
       310,
       145,
       714,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      340,
+      235
+     ],
+     "speciale": "bacio"
     },
     "alternative": {
      "nome": "Alternative",
      "img": "personaggi/chiara/alternative.webp",
      "v": "036b55e8",
+     "box": [
+      302,
+      95,
+      722,
+      1009
+     ],
      "faccia": [
       506,
       295,
@@ -222,69 +228,69 @@
       "base": "slay",
       "nome": "Alternative",
       "emoji": "🖤"
-     },
-     "box": [
-      302,
-      95,
-      722,
-      1009
-     ]
+     }
     },
     "bucky": {
      "nome": "Bucky",
      "img": "personaggi/chiara/bucky.webp",
      "v": "2cf2bde6",
-     "faccia": [
-      506,
-      295,
-      245
-     ],
-     "speciale": "soldato",
      "box": [
       302,
       92,
       721,
       1010
-     ]
-    },
-    "demoni": {
-     "nome": "Demoni",
-     "img": "personaggi/chiara/demoni.webp",
-     "v": "60bdbfc6",
+     ],
      "faccia": [
       506,
       295,
       245
      ],
-     "speciale": "demoni",
+     "speciale": "soldato"
+    },
+    "demoni": {
+     "nome": "Demoni",
+     "img": "personaggi/chiara/demoni.webp",
+     "v": "60bdbfc6",
      "box": [
       302,
       96,
       721,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      295,
+      245
+     ],
+     "speciale": "demoni"
     },
     "piastrifan": {
      "nome": "Piastri Fan",
      "img": "personaggi/chiara/piastrifan.webp",
      "v": "c5dc9f01",
-     "faccia": [
-      506,
-      285,
-      245
-     ],
-     "speciale": "piastri",
      "box": [
       296,
       64,
       727,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      285,
+      245
+     ],
+     "speciale": "piastri"
     },
     "spidey": {
      "nome": "Spidey",
      "img": "personaggi/chiara/spidey.webp",
      "v": "0a6ff8b0",
+     "box": [
+      310,
+      146,
+      714,
+      1010
+     ],
      "faccia": [
       506,
       340,
@@ -294,30 +300,24 @@
       "base": "selfie",
       "nome": "I survived NYC",
       "emoji": "🗽"
-     },
-     "box": [
-      310,
-      146,
-      714,
-      1010
-     ]
+     }
     },
     "tennis": {
      "nome": "Tennis",
      "img": "personaggi/chiara/tennis.webp",
      "v": "22ea0a0c",
-     "faccia": [
-      562,
-      295,
-      245
-     ],
-     "speciale": "ace",
      "box": [
       241,
       96,
       782,
       1010
-     ]
+     ],
+     "faccia": [
+      562,
+      295,
+      245
+     ],
+     "speciale": "ace"
     }
    }
   },
@@ -328,56 +328,62 @@
      "nome": "Base",
      "img": "personaggi/fabio/base.webp",
      "v": "c69c2179",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "pollice",
      "box": [
       320,
       70,
       704,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "pollice"
     },
     "banditomillanista": {
      "nome": "Bandito Milanista",
      "img": "personaggi/fabio/banditomillanista.webp",
      "v": "202a7de6",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "curva",
      "box": [
       320,
       70,
       704,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "curva"
     },
     "comodo": {
      "nome": "Comodo",
      "img": "personaggi/fabio/comodo.webp",
      "v": "c970be93",
-     "speciale": {
-      "base": "matcha",
-      "nome": "Comodissimo",
-      "emoji": "🛋️"
-     },
      "box": [
       320,
       77,
       704,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "matcha",
+      "nome": "Comodissimo",
+      "emoji": "🛋️"
+     }
     },
     "forzaasa": {
      "nome": "Forza ASA",
      "img": "personaggi/fabio/forzaasa.webp",
      "v": "f3e494c3",
+     "box": [
+      320,
+      70,
+      704,
+      1009
+     ],
      "faccia": [
       506,
       275,
@@ -387,34 +393,34 @@
       "base": "gol",
       "nome": "Tripla!",
       "emoji": "🏀"
-     },
-     "box": [
-      320,
-      70,
-      704,
-      1009
-     ]
+     }
     },
     "lemmeborrow20": {
      "nome": "Lemme borrow 20$",
      "img": "personaggi/fabio/lemmeborrow20.webp",
      "v": "8bd72cb2",
-     "speciale": {
-      "base": "soldi",
-      "nome": "Mi presti 20$?",
-      "emoji": "💸"
-     },
      "box": [
       219,
       101,
       805,
       1009
-     ]
+     ],
+     "speciale": {
+      "base": "soldi",
+      "nome": "Mi presti 20$?",
+      "emoji": "💸"
+     }
     },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
      "img": "personaggi/fabio/manduriacalcio.webp",
      "v": "bb5fa77d",
+     "box": [
+      319,
+      70,
+      704,
+      1009
+     ],
      "faccia": [
       506,
       275,
@@ -424,13 +430,7 @@
       "base": "gol",
       "nome": "Gol del Manduria",
       "emoji": "⚽"
-     },
-     "box": [
-      319,
-      70,
-      704,
-      1009
-     ]
+     }
     }
    }
   },
@@ -441,6 +441,12 @@
      "nome": "Base",
      "img": "personaggi/franci/base.webp",
      "v": "870e15ed",
+     "box": [
+      301,
+      99,
+      722,
+      1009
+     ],
      "faccia": [
       506,
       290,
@@ -450,18 +456,18 @@
       "base": "piccante",
       "nome": "Leopardata",
       "emoji": "🐆"
-     },
-     "box": [
-      301,
-      99,
-      722,
-      1009
-     ]
+     }
     },
     "ginnasta": {
      "nome": "Ginnasta",
      "img": "personaggi/franci/ginnasta.webp",
      "v": "ee85af1c",
+     "box": [
+      224,
+      39,
+      800,
+      1010
+     ],
      "faccia": [
       460,
       255,
@@ -471,18 +477,18 @@
       "base": "ballo",
       "nome": "Salto mortale",
       "emoji": "🤸"
-     },
-     "box": [
-      224,
-      39,
-      800,
-      1010
-     ]
+     }
     },
     "sainzfan": {
      "nome": "Sainz Fan",
      "img": "personaggi/franci/sainzfan.webp",
      "v": "f4d7e192",
+     "box": [
+      295,
+      64,
+      728,
+      1010
+     ],
      "faccia": [
       506,
       275,
@@ -492,18 +498,18 @@
       "base": "vroom",
       "nome": "Smooth operator",
       "emoji": "🏎️"
-     },
-     "box": [
-      295,
-      64,
-      728,
-      1010
-     ]
+     }
     },
     "spidey": {
      "nome": "Spidey",
      "img": "personaggi/franci/spidey.webp",
      "v": "a6c312fc",
+     "box": [
+      301,
+      107,
+      722,
+      1010
+     ],
      "faccia": [
       506,
       290,
@@ -513,13 +519,7 @@
       "base": "selfie",
       "nome": "I survived NYC",
       "emoji": "🗽"
-     },
-     "box": [
-      301,
-      107,
-      722,
-      1010
-     ]
+     }
     }
    }
   },
@@ -530,54 +530,60 @@
      "nome": "Base",
      "img": "personaggi/fuma/base.webp",
      "v": "35517c76",
-     "speciale": {
-      "base": "bro",
-      "nome": "Bella fra",
-      "emoji": "😎"
-     },
      "box": [
       319,
       71,
       704,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "bro",
+      "nome": "Bella fra",
+      "emoji": "😎"
+     }
     },
     "djdiglielo": {
      "nome": "DJ Diglielo",
      "img": "personaggi/fuma/djdiglielo.webp",
      "v": "c6845682",
-     "speciale": {
-      "base": "disco",
-      "nome": "Diglielo, DJ!",
-      "emoji": "🎧"
-     },
      "box": [
       319,
       73,
       704,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "disco",
+      "nome": "Diglielo, DJ!",
+      "emoji": "🎧"
+     }
     },
     "forzaasa": {
      "nome": "Forza ASA",
      "img": "personaggi/fuma/forzaasa.webp",
      "v": "bf266b37",
-     "speciale": {
-      "base": "gol",
-      "nome": "Schiacciata!",
-      "emoji": "🏀"
-     },
      "box": [
       320,
       72,
       703,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "gol",
+      "nome": "Schiacciata!",
+      "emoji": "🏀"
+     }
     },
     "spiderman": {
      "nome": "Spider-Man",
      "img": "personaggi/fuma/spiderman.webp",
      "v": "6b597dcf",
+     "box": [
+      308,
+      140,
+      715,
+      1010
+     ],
      "faccia": [
       506,
       340,
@@ -587,18 +593,18 @@
       "base": "ninja",
       "nome": "Ragnatela!",
       "emoji": "🕸️"
-     },
-     "box": [
-      308,
-      140,
-      715,
-      1010
-     ]
+     }
     },
     "unocasino": {
      "nome": "Uno casino",
      "img": "personaggi/fuma/unocasino.webp",
      "v": "1ac7c556",
+     "box": [
+      281,
+      72,
+      742,
+      1010
+     ],
      "faccia": [
       506,
       275,
@@ -608,13 +614,7 @@
       "base": "bordello",
       "nome": "Uno casino!",
       "emoji": "🤪"
-     },
-     "box": [
-      281,
-      72,
-      742,
-      1010
-     ]
+     }
     }
    }
   },
@@ -625,57 +625,63 @@
      "nome": "Base",
      "img": "personaggi/gaia/base.webp",
      "v": "9c4ac681",
-     "faccia": [
-      502,
-      280,
-      245
-     ],
-     "speciale": "selfie",
      "box": [
       292,
       96,
       731,
       1010
-     ]
-    },
-    "chescempio": {
-     "nome": "Che Scempio",
-     "img": "personaggi/gaia/chescempio.webp",
-     "v": "6e8a86e2",
-     "faccia": [
-      518,
-      280,
-      245
      ],
-     "speciale": "scempio",
-     "box": [
-      275,
-      97,
-      748,
-      1010
-     ]
-    },
-    "cheerleader": {
-     "nome": "Cheerleader",
-     "img": "personaggi/gaia/cheerleader.webp",
-     "v": "6b3ac8f6",
      "faccia": [
       502,
       280,
       245
      ],
-     "speciale": "pompon",
+     "speciale": "selfie"
+    },
+    "chescempio": {
+     "nome": "Che Scempio",
+     "img": "personaggi/gaia/chescempio.webp",
+     "v": "6e8a86e2",
+     "box": [
+      275,
+      97,
+      748,
+      1010
+     ],
+     "faccia": [
+      518,
+      280,
+      245
+     ],
+     "speciale": "scempio"
+    },
+    "cheerleader": {
+     "nome": "Cheerleader",
+     "img": "personaggi/gaia/cheerleader.webp",
+     "v": "6b3ac8f6",
      "box": [
       262,
       96,
       761,
       1010
-     ]
+     ],
+     "faccia": [
+      502,
+      280,
+      245
+     ],
+     "speciale": "pompon"
     },
     "ginnasta": {
      "nome": "Ginnasta",
      "img": "personaggi/gaia/ginnasta.webp",
      "v": "277d6e70",
+     "box": [
+      332,
+      62,
+      691,
+      1010
+     ],
      "faccia": [
       500,
       280,
@@ -685,52 +691,52 @@
       "base": "ballo",
       "nome": "Volteggio",
       "emoji": "🤸‍♀️"
-     },
-     "box": [
-      332,
-      62,
-      691,
-      1010
-     ]
+     }
     },
     "prom": {
      "nome": "Prom",
      "img": "personaggi/gaia/prom.webp",
      "v": "727d7c97",
-     "faccia": [
-      502,
-      285,
-      245
-     ],
-     "speciale": "ballo",
      "box": [
       292,
       99,
       731,
       1010
-     ]
+     ],
+     "faccia": [
+      502,
+      285,
+      245
+     ],
+     "speciale": "ballo"
     },
     "sherlock": {
      "nome": "Sherlock",
      "img": "personaggi/gaia/sherlock.webp",
      "v": "11835814",
-     "faccia": [
-      560,
-      270,
-      245
-     ],
-     "speciale": "elementare",
      "box": [
       228,
       54,
       795,
       1009
-     ]
+     ],
+     "faccia": [
+      560,
+      270,
+      245
+     ],
+     "speciale": "elementare"
     },
     "wanda": {
      "nome": "Wanda",
      "img": "personaggi/gaia/wanda.webp",
      "v": "82ae3907",
+     "box": [
+      293,
+      72,
+      730,
+      1010
+     ],
      "faccia": [
       502,
       285,
@@ -740,13 +746,7 @@
       "base": "magia",
       "nome": "Magia del caos",
       "emoji": "🔮"
-     },
-     "box": [
-      293,
-      72,
-      730,
-      1010
-     ]
+     }
     }
    }
   },
@@ -757,23 +757,29 @@
      "nome": "Base",
      "img": "personaggi/giulia/base.webp",
      "v": "47b50b49",
-     "faccia": [
-      506,
-      290,
-      245
-     ],
-     "speciale": "slay",
      "box": [
       264,
       80,
       761,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "slay"
     },
     "2468": {
      "nome": "2468",
      "img": "personaggi/giulia/2468.webp",
      "v": "ed11310d",
+     "box": [
+      247,
+      34,
+      777,
+      1010
+     ],
      "faccia": [
       484,
       290,
@@ -783,115 +789,109 @@
       "base": "regina",
       "nome": "American Dream",
       "emoji": "🇺🇸"
-     },
-     "box": [
-      247,
-      34,
-      777,
-      1010
-     ]
+     }
     },
     "bigbabol": {
      "nome": "Big Babol",
      "img": "personaggi/giulia/bigbabol.webp",
      "v": "2b6eb155",
-     "faccia": [
-      506,
-      300,
-      245
-     ],
-     "speciale": "bolla",
      "box": [
       266,
       85,
       758,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      300,
+      245
+     ],
+     "speciale": "bolla"
     },
     "bobbemalle": {
      "nome": "Bobbe Malle",
      "img": "personaggi/giulia/bobbemalle.webp",
      "v": "bdf6ca9e",
-     "faccia": [
-      506,
-      290,
-      245
-     ],
-     "speciale": "reggae",
      "box": [
       261,
       72,
       764,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "reggae"
     },
     "bobbymalen": {
      "nome": "Bobby Malen",
      "img": "personaggi/giulia/bobbymalen.webp",
      "v": "0ed0d22e",
-     "faccia": [
-      506,
-      290,
-      245
-     ],
-     "speciale": "gol",
      "box": [
       260,
       78,
       763,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "gol"
     },
     "loki": {
      "nome": "Loki",
      "img": "personaggi/giulia/loki.webp",
      "v": "1d4bd40a",
-     "faccia": [
-      506,
-      290,
-      245
-     ],
-     "speciale": "inganno",
      "box": [
       263,
       86,
       761,
       1009
-     ]
-    },
-    "norrisfan": {
-     "nome": "Norris Fan",
-     "img": "personaggi/giulia/norrisfan.webp",
-     "v": "3569609a",
+     ],
      "faccia": [
       506,
       290,
       245
      ],
-     "speciale": "papaya",
+     "speciale": "inganno"
+    },
+    "norrisfan": {
+     "nome": "Norris Fan",
+     "img": "personaggi/giulia/norrisfan.webp",
+     "v": "3569609a",
      "box": [
       264,
       64,
       760,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      290,
+      245
+     ],
+     "speciale": "papaya"
     },
     "regina": {
      "nome": "Regina",
      "img": "personaggi/giulia/regina.webp",
      "v": "4ac4ad4d",
-     "faccia": [
-      482,
-      290,
-      250
-     ],
-     "speciale": "regina",
      "box": [
       180,
       39,
       843,
       1009
-     ]
+     ],
+     "faccia": [
+      482,
+      290,
+      250
+     ],
+     "speciale": "regina"
     }
    }
   },
@@ -902,6 +902,12 @@
      "nome": "Base",
      "img": "personaggi/luca/base.webp",
      "v": "c62571ee",
+     "box": [
+      321,
+      73,
+      701,
+      1010
+     ],
      "faccia": [
       506,
       275,
@@ -912,120 +918,120 @@
       "nome": "Ci sta",
       "emoji": "🤙",
       "anim": "gesto"
-     },
-     "box": [
-      321,
-      73,
-      701,
-      1010
-     ]
+     }
     },
     "bollito": {
      "nome": "Bollito",
      "img": "personaggi/luca/bollito.webp",
      "v": "51fbaee6",
-     "faccia": [
-      506,
-      275,
-      240
-     ],
-     "speciale": "bollito",
      "box": [
       321,
       73,
       701,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      240
+     ],
+     "speciale": "bollito"
     },
     "bordello": {
      "nome": "Bordello",
      "img": "personaggi/luca/bordello.webp",
      "v": "4f07157d",
-     "faccia": [
-      506,
-      275,
-      240
-     ],
-     "speciale": "bordello",
      "box": [
       285,
       73,
       738,
       1009
-     ]
-    },
-    "bossetti": {
-     "nome": "Bossetti",
-     "img": "personaggi/luca/bossetti.webp",
-     "v": "58ceaade",
+     ],
      "faccia": [
       506,
       275,
       240
      ],
-     "speciale": "coccole",
+     "speciale": "bordello"
+    },
+    "bossetti": {
+     "nome": "Bossetti",
+     "img": "personaggi/luca/bossetti.webp",
+     "v": "58ceaade",
      "box": [
       321,
       73,
       701,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      240
+     ],
+     "speciale": "coccole"
     },
     "performativo": {
      "nome": "Performativo",
      "img": "personaggi/luca/performativo.webp",
      "v": "29b9b652",
-     "faccia": [
-      538,
-      275,
-      240
-     ],
-     "speciale": "matcha",
      "box": [
       290,
       73,
       733,
       1010
-     ]
+     ],
+     "faccia": [
+      538,
+      275,
+      240
+     ],
+     "speciale": "matcha"
     },
     "thor": {
      "nome": "Thor",
      "img": "personaggi/luca/thor.webp",
      "v": "63a3ef87",
-     "faccia": [
-      540,
-      275,
-      240
-     ],
-     "speciale": "martello",
      "box": [
       171,
       72,
       853,
       1010
-     ]
+     ],
+     "faccia": [
+      540,
+      275,
+      240
+     ],
+     "speciale": "martello"
     },
     "vampirobollito": {
      "nome": "Vampiro Bollito",
      "img": "personaggi/luca/vampirobollito.webp",
      "v": "5fb2cc03",
-     "faccia": [
-      508,
-      280,
-      240
-     ],
-     "speciale": "morso",
      "box": [
       237,
       73,
       787,
       1010
-     ]
+     ],
+     "faccia": [
+      508,
+      280,
+      240
+     ],
+     "speciale": "morso"
     },
     "visinobianco": {
      "nome": "Visino Bianco",
      "img": "personaggi/luca/visinobianco.webp",
      "v": "89172bbb",
+     "box": [
+      321,
+      73,
+      701,
+      1010
+     ],
      "faccia": [
       506,
       280,
@@ -1035,13 +1041,7 @@
       "base": "bro",
       "nome": "Tutto in nero",
       "emoji": "🖤"
-     },
-     "box": [
-      321,
-      73,
-      701,
-      1010
-     ]
+     }
     }
    }
   },
@@ -1052,40 +1052,46 @@
      "nome": "Base",
      "img": "personaggi/marco/base.webp",
      "v": "ff6ebea0",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "cowboy",
      "box": [
       293,
       62,
       729,
       1010
-     ]
-    },
-    "cuoco": {
-     "nome": "Cuoco",
-     "img": "personaggi/marco/cuoco.webp",
-     "v": "3feeea62",
+     ],
      "faccia": [
       506,
       275,
       245
      ],
-     "speciale": "grigliata",
+     "speciale": "cowboy"
+    },
+    "cuoco": {
+     "nome": "Cuoco",
+     "img": "personaggi/marco/cuoco.webp",
+     "v": "3feeea62",
      "box": [
       199,
       62,
       824,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "grigliata"
     },
     "ilre": {
      "nome": "Il Re",
      "img": "personaggi/marco/ilre.webp",
      "v": "a6f12692",
+     "box": [
+      256,
+      31,
+      768,
+      1010
+     ],
      "faccia": [
       490,
       255,
@@ -1094,114 +1100,108 @@
      "speciale": {
       "base": "corona",
       "nome": "Inchino reale"
-     },
-     "box": [
-      256,
-      31,
-      768,
-      1010
-     ]
+     }
     },
     "manduriacalcio": {
      "nome": "Manduria Calcio",
      "img": "personaggi/marco/manduriacalcio.webp",
      "v": "7b656821",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "manduria",
      "box": [
       294,
       62,
       730,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "manduria"
     },
     "maranza": {
      "nome": "Maranza",
      "img": "personaggi/marco/maranza.webp",
      "v": "58af42b8",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "bro",
      "box": [
       293,
       62,
       729,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "bro"
     },
     "marinabeach": {
      "nome": "Marina Beach",
      "img": "personaggi/marco/marinabeach.webp",
      "v": "8f7dc66a",
-     "speciale": {
-      "base": "disco",
-      "nome": "Serata al Marina",
-      "emoji": "🏖️"
-     },
      "box": [
       294,
       56,
       730,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "disco",
+      "nome": "Serata al Marina",
+      "emoji": "🏖️"
+     }
     },
     "peperoncino": {
      "nome": "Peperoncino",
      "img": "personaggi/marco/peperoncino.webp",
      "v": "88b26628",
-     "faccia": [
-      512,
-      275,
-      245
-     ],
-     "speciale": "piccante",
      "box": [
       316,
       28,
       708,
       1010
-     ]
+     ],
+     "faccia": [
+      512,
+      275,
+      245
+     ],
+     "speciale": "piccante"
     },
     "pilota": {
      "nome": "Pilota",
      "img": "personaggi/marco/pilota.webp",
      "v": "175800bb",
-     "faccia": [
-      506,
-      280,
-      240
-     ],
-     "speciale": "vroom",
      "box": [
       324,
       73,
       699,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      280,
+      240
+     ],
+     "speciale": "vroom"
     },
     "tonystark": {
      "nome": "Tony Stark",
      "img": "personaggi/marco/tonystark.webp",
      "v": "0b577034",
-     "faccia": [
-      506,
-      275,
-      245
-     ],
-     "speciale": "reattore",
      "box": [
       293,
       62,
       729,
       1010
-     ]
+     ],
+     "faccia": [
+      506,
+      275,
+      245
+     ],
+     "speciale": "reattore"
     }
    }
   },
@@ -1212,71 +1212,77 @@
      "nome": "Base",
      "img": "personaggi/ottini/base.webp",
      "v": "78d4a3b6",
-     "speciale": {
-      "base": "pollice",
-      "nome": "Tranqui",
-      "emoji": "🙌"
-     },
      "box": [
       325,
       75,
       697,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "pollice",
+      "nome": "Tranqui",
+      "emoji": "🙌"
+     }
     },
     "batman": {
      "nome": "Batman",
      "img": "personaggi/ottini/batman.webp",
      "v": "890e8958",
-     "faccia": [
-      492,
-      275,
-      245
-     ],
-     "speciale": "batman",
      "box": [
       290,
       69,
       735,
       1010
-     ]
+     ],
+     "faccia": [
+      492,
+      275,
+      245
+     ],
+     "speciale": "batman"
     },
     "bdsm": {
      "nome": "Bdsm",
      "img": "personaggi/ottini/bdsm.webp",
      "v": "6b0f2fd1",
-     "speciale": {
-      "base": "cowboy",
-      "nome": "Lazo!",
-      "emoji": "🪢"
-     },
      "box": [
       327,
       79,
       697,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "cowboy",
+      "nome": "Lazo!",
+      "emoji": "🪢"
+     }
     },
     "giuliocesare": {
      "nome": "Giulio Cesare",
      "img": "personaggi/ottini/giuliocesare.webp",
      "v": "7a3d67fa",
-     "speciale": {
-      "base": "corona",
-      "nome": "Veni, vidi, vici",
-      "emoji": "🏛️"
-     },
      "box": [
       287,
       76,
       737,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "corona",
+      "nome": "Veni, vidi, vici",
+      "emoji": "🏛️"
+     }
     },
     "ludopatico": {
      "nome": "Ludopatico",
      "img": "personaggi/ottini/ludopatico.webp",
      "v": "5e924d72",
+     "box": [
+      265,
+      76,
+      758,
+      1010
+     ],
      "faccia": [
       542,
       275,
@@ -1286,18 +1292,18 @@
       "base": "soldi",
       "nome": "Gratta e vinci",
       "emoji": "🎰"
-     },
-     "box": [
-      265,
-      76,
-      758,
-      1010
-     ]
+     }
     },
     "marioroggiero": {
      "nome": "Mario Roggiero",
      "img": "personaggi/ottini/marioroggiero.webp",
      "v": "246ee92e",
+     "box": [
+      306,
+      76,
+      718,
+      1010
+     ],
      "faccia": [
       528,
       275,
@@ -1307,18 +1313,18 @@
       "base": "spiego",
       "nome": "Giacca e cravatta",
       "emoji": "👔"
-     },
-     "box": [
-      306,
-      76,
-      718,
-      1010
-     ]
+     }
     },
     "salisbury": {
      "nome": "Salisbury",
      "img": "personaggi/ottini/salisbury.webp",
      "v": "52be00b3",
+     "box": [
+      280,
+      76,
+      743,
+      1009
+     ],
      "faccia": [
       550,
       275,
@@ -1328,45 +1334,39 @@
       "base": "ace",
       "nome": "Ace!",
       "emoji": "🎾"
-     },
-     "box": [
-      280,
-      76,
-      743,
-      1009
-     ]
+     }
     },
     "sbrr": {
      "nome": "SB*RR*",
      "img": "personaggi/ottini/sbrr.webp",
      "v": "12e598f2",
-     "speciale": {
-      "base": "bordello",
-      "nome": "Linguaccia",
-      "emoji": "😜"
-     },
      "box": [
       325,
       73,
       697,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "bordello",
+      "nome": "Linguaccia",
+      "emoji": "😜"
+     }
     },
     "vannacci": {
      "nome": "Vannacci",
      "img": "personaggi/ottini/vannacci.webp",
      "v": "1bb94d17",
-     "speciale": {
-      "base": "mister",
-      "nome": "Attenti!",
-      "emoji": "🫡"
-     },
      "box": [
       328,
       76,
       695,
       1010
-     ]
+     ],
+     "speciale": {
+      "base": "mister",
+      "nome": "Attenti!",
+      "emoji": "🫡"
+     }
     }
    }
   }
