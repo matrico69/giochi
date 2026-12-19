@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:59:48.518Z",
+ "aggiornato": "2026-12-19T14:00:52.011Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -54,6 +54,12 @@
    "img": "279x267",
    "nota": "non c'è il tavolo",
    "quando": "2026-12-19T13:59:46.016Z"
+  },
+  "c-un-boss-mafioso-in-latitanza-da-trent": {
+   "v": "tagliata",
+   "nota": "non ha le gambe",
+   "img": "272x300",
+   "quando": "2026-12-19T14:00:49.509Z"
   }
  }
 }
