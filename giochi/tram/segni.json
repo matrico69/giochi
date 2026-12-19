@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T13:58:35.993Z",
+ "aggiornato": "2026-12-19T13:59:02.109Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
@@ -36,6 +36,12 @@
    "nota": "il bambiuno è troppo in alto",
    "img": "239x262",
    "quando": "2026-12-19T13:58:33.492Z"
+  },
+  "c-un-influencer-che-finge-un-tumore-per": {
+   "v": "tagliata",
+   "nota": "non ha le gambe e ha il velo",
+   "img": "278x288",
+   "quando": "2026-12-19T13:58:59.608Z"
   }
  }
 }
