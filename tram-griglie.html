@@ -69,7 +69,8 @@ async function carica() {
 function statoGriglia(g) {
   const nome = 'griglia-' + String(g.n).padStart(2, '0');
   const e = EL?.griglie?.[nome];
-  if (e) return e.tagliate?.length ? `<span class="male">🔴 ${e.tagliate.length} da rifare</span>` : `<span class="ok">✅ ${e.ok.length} carte pronte</span>`;
+  const piccola = EL?.lati?.[nome] && EL.lati[nome] < 1200 ? `<br><span class="attesa">⚠️ miniatura da ${EL.lati[nome]} px: viene sgranata</span>` : '';
+  if (e) return (e.tagliate?.length ? `<span class="male">🔴 ${e.tagliate.length} da rifare</span>` : `<span class="ok">✅ ${e.ok.length} carte pronte</span>`) + piccola;
   if (caricati.has(nome)) return '<span class="attesa">⏳ caricata, il robot sta ritagliando…</span>';
   return '';
 }
@@ -90,7 +91,7 @@ function disegna() {
       <ol class="passi">
         <li>Apri una chat NUOVA di Gemini e usa sempre quella.</li>
         <li>Scarica questi due file e allegali al primo messaggio: <a class="btn2" href="giochi/tram/kit/guida-4x4.png" download="guida-4x4.png">📐 Guida</a> <a class="btn2" href="giochi/tram/kit/stile.png" download="stile.png">🎨 Stile</a></li>
-        <li>Per ogni griglia: <b>📋 Copia prompt</b>, incollalo in Gemini <b>con la guida allegata di nuovo</b>, scarica l'immagine e trascinala nella sua riga (o toccala per sceglierla).</li>
+        <li>Per ogni griglia: <b>📋 Copia prompt</b>, incollalo in Gemini <b>con la guida allegata di nuovo</b>, poi apri l'immagine e premi <b>⬇️ Scarica</b> (a grandezza piena: NON trascinarla direttamente dalla chat, se no arriva la miniatura da 512 px) e trascina il file scaricato nella sua riga.</li>
       </ol>
     </div>
     <div class="box"><h2>2️⃣ Sfondi (${G.sfondi.length})</h2>
@@ -128,6 +129,11 @@ async function copia(k) {
 async function manda(dove, file) {
   if (!ghOk) return toast('🔑 Prima incolla la chiave dello Studio');
   if (!file || !file.type.startsWith('image/')) return toast('Non è un\'immagine');
+  // la miniatura (trascinata dalla pagina di Gemini) è 512 px: le carte vengono sgranate
+  try {
+    const bm = await createImageBitmap(file);
+    if (Math.min(bm.width, bm.height) < 1000 && !confirm(`Questa immagine è piccola (${bm.width}×${bm.height}): è la miniatura.\nIn Gemini apri l'immagine e usa ⬇️ Scarica (grandezza piena, 2048 px), poi trascina il file scaricato.\n\nCaricarla lo stesso?`)) return;
+  } catch { }
   const ext = (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
   let nome = dove;
   if (dove === 'rifai') {

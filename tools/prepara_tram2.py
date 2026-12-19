@@ -29,6 +29,7 @@ ALTO = 300           # altezza di un adulto
 MAX_H, MAX_W = 340, 480
 FORMA = 2.75         # larghezza/altezza del riquadro della carta
 ROT = .80            # dove sta la rotaia nello sfondo tagliato
+VERSIONE = 2         # cambiandola il robot rifà tutte le immagini (19/12: taglio più preciso)
 
 def md5(f): return hashlib.md5(open(f, 'rb').read()).hexdigest()
 
@@ -60,7 +61,7 @@ def alfa(im):
     return a
 
 def pezzi_griglia(a):
-    """→ lista di 16 voci: None (vuota) o (bbox, tocca_bordo) per casella."""
+    """→ lista di 16 voci: None (vuota) o (bbox, tagliata) per casella."""
     H, W = a.shape[:2]
     pieno = a[..., 3] > 40
     lab, n = ndimage.label(ndimage.binary_dilation(pieno, iterations=3))
@@ -70,18 +71,22 @@ def pezzi_griglia(a):
     minimo = cw * ch * .002
     for i, sl in enumerate(ogg, 1):
         if sl is None: continue
-        area = (lab[sl] == i).sum()
+        vero = pieno[sl] & (lab[sl] == i)          # pixel veri (senza la dilatazione)
+        area = vero.sum()
         if area < minimo: continue
-        y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
-        cy, cx = ndimage.center_of_mass(lab[sl] == i)
-        c = min(N - 1, int((x0 + cx) / cw)) + N * min(N - 1, int((y0 + cy) / ch))
-        celle[c].append((x0, y0, x1, y1, area))
+        ys, xs = np.nonzero(vero)
+        y0, y1 = sl[0].start + ys.min(), sl[0].start + ys.max() + 1
+        x0, x1 = sl[1].start + xs.min(), sl[1].start + xs.max() + 1
+        c = min(N - 1, int(((x0 + x1) / 2) / cw)) + N * min(N - 1, int(((y0 + y1) / 2) / ch))
+        celle[c].append((x0, y0, x1, y1))
+    soglia = max(3, int(cw * .03))                 # quanti pixel pieni sul bordo = soggetto tagliato
     out = []
     for c in celle:
         if not c: out.append(None); continue
         x0 = min(p[0] for p in c); y0 = min(p[1] for p in c); x1 = max(p[2] for p in c); y1 = max(p[3] for p in c)
-        tocca = x0 <= 3 or y0 <= 3 or x1 >= W - 3 or y1 >= H - 3
-        out.append(((x0, y0, x1, y1), tocca))
+        taglio = ((y0 <= 0 and pieno[0, x0:x1].sum() >= soglia) or (y1 >= H and pieno[H - 1, x0:x1].sum() >= soglia)
+                  or (x0 <= 0 and pieno[y0:y1, 0].sum() >= soglia) or (x1 >= W and pieno[y0:y1, W - 1].sum() >= soglia))
+        out.append(((x0, y0, x1, y1), bool(taglio)))
     return out
 
 def salva_carta(a, bbox, scala, id_):
@@ -183,8 +188,10 @@ def main():
     nomi = {**{i: t for g in G['griglie'] for i, t in zip(g['ids'], g['nomi'])}}
     dove = os.path.join(OUT, 'elenco.json')
     el = json.load(open(dove)) if os.path.exists(dove) else {}
-    for k, v in (('carte', {}), ('sfondi', []), ('tagliate', []), ('griglie', {}), ('fonti', {})):
+    for k, v in (('carte', {}), ('sfondi', []), ('tagliate', []), ('griglie', {}), ('fonti', {}), ('lati', {})):
         el.setdefault(k, v)
+    if el.get('versione') != VERSIONE:
+        el['fonti'] = {}; el['versione'] = VERSIONE
     tutti = sorted(glob.glob(os.path.join(SRC, '*.*')))
     cambiati = 0
     for f in tutti:
@@ -193,6 +200,8 @@ def main():
         if ext.lower() not in ('.png', '.jpg', '.jpeg', '.webp'): continue
         h = md5(f)
         if el['fonti'].get(base) == h: continue
+        try: el['lati'][nome] = min(Image.open(f).size)   # la pagina avvisa se è la miniatura (512)
+        except Exception: pass
         try:
             m = re.match(r'griglia-(\d+)$', nome)
             if m:
