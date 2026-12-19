@@ -47,6 +47,62 @@
   "i-un-cane-che-aspetta-alla-stazione-il-p": {
    "w": 190,
    "h": 268
+  },
+  "i-una-bambina-che-ha-appena-imparato-a-l": {
+   "w": 238,
+   "h": 274
+  },
+  "i-un-reduce-di-guerra-di-98-anni-con-tut": {
+   "w": 169,
+   "h": 297
+  },
+  "i-un-donatore-di-midollo-in-viaggio-vers": {
+   "w": 177,
+   "h": 300
+  },
+  "i-un-soccorritore-che-corre-col-defibril": {
+   "w": 236,
+   "h": 300
+  },
+  "i-uno-studente-che-domani-discute-la-tes": {
+   "w": 185,
+   "h": 303
+  },
+  "i-un-nonno-che-sta-insegnando-al-nipote": {
+   "w": 241,
+   "h": 295
+  },
+  "i-una-donna-incinta-di-nove-mesi-con-le": {
+   "w": 174,
+   "h": 308
+  },
+  "i-un-bambino-con-il-pulcino-che-ha-appen": {
+   "w": 156,
+   "h": 285
+  },
+  "i-un-volontario-vestito-da-babbo-natale": {
+   "w": 262,
+   "h": 305
+  },
+  "i-una-bidella-che-conosce-il-nome-di-ogn": {
+   "w": 223,
+   "h": 305
+  },
+  "i-un-professore-che-ha-pagato-di-tasca-s": {
+   "w": 195,
+   "h": 305
+  },
+  "i-un-chirurgo-che-ha-appena-separato-due": {
+   "w": 192,
+   "h": 305
+  },
+  "i-un-bambino-che-ha-regalato-il-suo-unic": {
+   "w": 254,
+   "h": 256
+  },
+  "i-l-ultimo-cucciolo-di-panda-nato-in-eur": {
+   "w": 192,
+   "h": 238
   }
  },
  "sfondi": [
@@ -85,7 +141,9 @@
   "i-un-pompiere-che-ha-appena-tirato-fuori",
   "i-un-violinista-di-strada-che-suona-per",
   "i-una-suora-che-ha-passato-50-anni-in-un",
-  "i-il-pizzaiolo-che-regala-la-pizza-ai-se"
+  "i-il-pizzaiolo-che-regala-la-pizza-ai-se",
+  "i-un-ragazzo-alla-sua-centesima-donazion",
+  "i-un-contadino-che-regala-la-frutta-all"
  ],
  "griglie": {
   "griglia-01": {
@@ -109,6 +167,28 @@
     "i-una-suora-che-ha-passato-50-anni-in-un",
     "i-il-pizzaiolo-che-regala-la-pizza-ai-se"
    ]
+  },
+  "griglia-02": {
+   "ok": [
+    "i-una-bambina-che-ha-appena-imparato-a-l",
+    "i-un-reduce-di-guerra-di-98-anni-con-tut",
+    "i-un-donatore-di-midollo-in-viaggio-vers",
+    "i-un-soccorritore-che-corre-col-defibril",
+    "i-uno-studente-che-domani-discute-la-tes",
+    "i-un-nonno-che-sta-insegnando-al-nipote",
+    "i-una-donna-incinta-di-nove-mesi-con-le",
+    "i-un-bambino-con-il-pulcino-che-ha-appen",
+    "i-un-volontario-vestito-da-babbo-natale",
+    "i-una-bidella-che-conosce-il-nome-di-ogn",
+    "i-un-professore-che-ha-pagato-di-tasca-s",
+    "i-un-chirurgo-che-ha-appena-separato-due",
+    "i-un-bambino-che-ha-regalato-il-suo-unic",
+    "i-l-ultimo-cucciolo-di-panda-nato-in-eur"
+   ],
+   "tagliate": [
+    "i-un-ragazzo-alla-sua-centesima-donazion",
+    "i-un-contadino-che-regala-la-frutta-all"
+   ]
   }
  },
  "fonti": {
@@ -118,8 +198,9 @@
   "sfondo-4.jpg": "a6bd4d136ae2a391a79f8ac22405e0ca",
   "sfondo-5.jpg": "563f18c5fd0fd6c953bbafaefa048796",
   "sfondo-6.jpg": "e743d573ad78c93eeac712f196b909b7",
-  "griglia-01.png": "d8f3d8e068ceaa1b192f3098372f9e70"
+  "griglia-01.png": "d8f3d8e068ceaa1b192f3098372f9e70",
+  "griglia-02.png": "59dbcf51d58e15dc171254ce77c8e623"
  },
- "aggiornato": "2026-12-19T13:23:14+00:00",
+ "aggiornato": "2026-12-19T13:24:27+00:00",
  "controllo": "controllo.webp"
 }
