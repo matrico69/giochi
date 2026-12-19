@@ -1,11 +1,17 @@
 {
- "aggiornato": "2026-12-19T13:56:48.831Z",
+ "aggiornato": "2026-12-19T13:57:17.159Z",
  "segni": {
   "i-una-vedova-che-rilegge-le-lettere-del": {
    "v": "nota",
    "img": "159x288",
    "nota": "è seduta sul niente",
    "quando": "2026-12-19T13:56:46.329Z"
+  },
+  "i-una-ragazza-che-veglia-la-nonna-in-osp": {
+   "v": "tagliata",
+   "nota": "",
+   "img": "280x267",
+   "quando": "2026-12-19T13:57:14.657Z"
   }
  }
 }
