@@ -639,6 +639,162 @@
   "c-un-santone-che-si-fa-intestare-le-case": {
    "w": 306,
    "h": 299
+  },
+  "c-un-capitano-che-abbandona-la-nave-prim": {
+   "w": 284,
+   "h": 301
+  },
+  "c-un-hotel-che-mette-le-telecamere-nelle": {
+   "w": 181,
+   "h": 301
+  },
+  "c-un-allevatore-che-riempie-le-mucche-di": {
+   "w": 283,
+   "h": 300
+  },
+  "c-un-hacker-che-ha-bloccato-i-computer-d": {
+   "w": 284,
+   "h": 273
+  },
+  "c-uno-che-si-e-mangiato-la-torta-del-com": {
+   "w": 258,
+   "h": 297
+  },
+  "c-un-ladro-che-svaligia-le-case-durante": {
+   "w": 278,
+   "h": 292
+  },
+  "c-un-genitore-che-si-gioca-alle-slot-i-s": {
+   "w": 288,
+   "h": 293
+  },
+  "c-un-personal-trainer-che-vende-anaboliz": {
+   "w": 218,
+   "h": 311
+  },
+  "c-un-affittuario-che-non-paga-da-tre-ann": {
+   "w": 271,
+   "h": 273
+  },
+  "c-uno-che-costruisce-abusivo-sulla-spiag": {
+   "w": 263,
+   "h": 309
+  },
+  "c-un-barone-universitario-che-fa-firmare": {
+   "w": 238,
+   "h": 307
+  },
+  "c-un-serial-killer-in-liberta-vigilata": {
+   "w": 212,
+   "h": 301
+  },
+  "c-uno-che-scuoia-i-gatti-randagi-per-far": {
+   "w": 235,
+   "h": 303
+  },
+  "c-un-dirigente-delle-sigarette-che-dice": {
+   "w": 273,
+   "h": 300
+  },
+  "c-uno-che-fa-esplodere-i-petardi-nelle-c": {
+   "w": 294,
+   "h": 287
+  },
+  "c-un-amministratore-di-condominio-che-ha": {
+   "w": 236,
+   "h": 299
+  },
+  "c-uno-che-fa-catfishing-alle-pensionate": {
+   "w": 275,
+   "h": 293
+  },
+  "c-uno-che-ha-venduto-un-mutuo-impossibil": {
+   "w": 295,
+   "h": 292
+  },
+  "c-il-meccanico-che-ti-cambia-pezzi-che-f": {
+   "w": 265,
+   "h": 305
+  },
+  "c-un-poliziotto-corrotto-che-fa-pagare-i": {
+   "w": 262,
+   "h": 303
+  },
+  "c-una-sciura-in-pelliccia-che-fa-la-fila": {
+   "w": 215,
+   "h": 304
+  },
+  "c-un-cognato-che-ha-fregato-l-eredita-a": {
+   "w": 250,
+   "h": 305
+  },
+  "c-un-nonno-che-lascia-l-eredita-al-gatto": {
+   "w": 309,
+   "h": 291
+  },
+  "c-un-bagarino-che-ha-comprato-tutti-i-bi": {
+   "w": 253,
+   "h": 307
+  },
+  "c-uno-che-apre-i-pacchi-al-supermercato": {
+   "w": 150,
+   "h": 303
+  },
+  "c-un-vicino-che-chiama-la-polizia-per-un": {
+   "w": 274,
+   "h": 298
+  },
+  "c-un-tombarolo-che-ruba-i-fiori-dai-cimi": {
+   "w": 251,
+   "h": 291
+  },
+  "c-un-corriere-che-lancia-i-pacchi-fragil": {
+   "w": 249,
+   "h": 298
+  },
+  "c-uno-che-ha-copiato-la-tesi-e-ora-inseg": {
+   "w": 270,
+   "h": 301
+  },
+  "c-uno-che-ruba-il-bastone-ai-ciechi-per": {
+   "w": 287,
+   "h": 289
+  },
+  "c-un-primario-che-fa-saltare-la-fila-sol": {
+   "w": 254,
+   "h": 304
+  },
+  "c-uno-che-avvelena-i-cani-del-parco-con": {
+   "w": 216,
+   "h": 292
+  },
+  "c-un-truffatore-che-si-finge-prete-per-f": {
+   "w": 208,
+   "h": 303
+  },
+  "c-uno-che-fa-scattare-l-allarme-antincen": {
+   "w": 246,
+   "h": 297
+  },
+  "c-un-dirigente-che-ha-nascosto-che-le-su": {
+   "w": 214,
+   "h": 305
+  },
+  "c-un-fotografo-che-fa-provini-solo-in-ca": {
+   "w": 166,
+   "h": 302
+  },
+  "c-un-testimone-di-nozze-che-si-e-portato": {
+   "w": 133,
+   "h": 300
+  },
+  "c-un-massaggiatore-con-un-concetto-molto": {
+   "w": 175,
+   "h": 300
+  },
+  "c-uno-che-ha-messo-una-telecamera-nel-ca": {
+   "w": 152,
+   "h": 300
   }
  },
  "sfondi": [
@@ -673,7 +829,9 @@
    "rot": 0.8
   }
  ],
- "tagliate": [],
+ "tagliate": [
+  "c-uno-che-segue-le-ambulanze-per-arrivar"
+ ],
  "griglie": {
   "griglia-01": {
    "ok": [
@@ -884,6 +1042,67 @@
     "c-un-santone-che-si-fa-intestare-le-case"
    ],
    "tagliate": []
+  },
+  "griglia-11": {
+   "ok": [
+    "c-un-capitano-che-abbandona-la-nave-prim",
+    "c-un-hotel-che-mette-le-telecamere-nelle",
+    "c-un-allevatore-che-riempie-le-mucche-di",
+    "c-un-hacker-che-ha-bloccato-i-computer-d",
+    "c-uno-che-si-e-mangiato-la-torta-del-com",
+    "c-un-ladro-che-svaligia-le-case-durante",
+    "c-un-genitore-che-si-gioca-alle-slot-i-s",
+    "c-un-personal-trainer-che-vende-anaboliz",
+    "c-un-affittuario-che-non-paga-da-tre-ann",
+    "c-uno-che-costruisce-abusivo-sulla-spiag",
+    "c-un-barone-universitario-che-fa-firmare",
+    "c-un-serial-killer-in-liberta-vigilata",
+    "c-uno-che-scuoia-i-gatti-randagi-per-far",
+    "c-un-dirigente-delle-sigarette-che-dice",
+    "c-uno-che-fa-esplodere-i-petardi-nelle-c"
+   ],
+   "tagliate": [
+    "c-uno-che-segue-le-ambulanze-per-arrivar"
+   ]
+  },
+  "griglia-12": {
+   "ok": [
+    "c-un-amministratore-di-condominio-che-ha",
+    "c-uno-che-fa-catfishing-alle-pensionate",
+    "c-uno-che-ha-venduto-un-mutuo-impossibil",
+    "c-il-meccanico-che-ti-cambia-pezzi-che-f",
+    "c-un-poliziotto-corrotto-che-fa-pagare-i",
+    "c-una-sciura-in-pelliccia-che-fa-la-fila",
+    "c-un-cognato-che-ha-fregato-l-eredita-a",
+    "c-un-nonno-che-lascia-l-eredita-al-gatto",
+    "c-un-bagarino-che-ha-comprato-tutti-i-bi",
+    "c-uno-che-apre-i-pacchi-al-supermercato",
+    "c-un-vicino-che-chiama-la-polizia-per-un",
+    "c-un-tombarolo-che-ruba-i-fiori-dai-cimi",
+    "c-un-corriere-che-lancia-i-pacchi-fragil",
+    "c-uno-che-ha-copiato-la-tesi-e-ora-inseg",
+    "c-uno-che-ruba-il-bastone-ai-ciechi-per",
+    "c-un-primario-che-fa-saltare-la-fila-sol"
+   ],
+   "tagliate": []
+  },
+  "griglia-13": {
+   "ok": [
+    "c-uno-che-avvelena-i-cani-del-parco-con",
+    "c-un-truffatore-che-si-finge-prete-per-f",
+    "c-uno-che-fa-scattare-l-allarme-antincen",
+    "c-un-dirigente-che-ha-nascosto-che-le-su"
+   ],
+   "tagliate": []
+  },
+  "griglia-14": {
+   "ok": [
+    "c-un-fotografo-che-fa-provini-solo-in-ca",
+    "c-un-testimone-di-nozze-che-si-e-portato",
+    "c-un-massaggiatore-con-un-concetto-molto",
+    "c-uno-che-ha-messo-una-telecamera-nel-ca"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -902,7 +1121,20 @@
   "sfondo-3.jpg": "2d9dfacd07984d7c62a3a934651758b2",
   "sfondo-4.jpg": "146d6750242bccc528fb6c16285e094e",
   "sfondo-5.jpg": "b3fbbb19d0a13ef4370e95c3bad6ff62",
-  "sfondo-6.jpg": "c9eb01f51fef8ca5cd298e52bc36a256"
+  "sfondo-6.jpg": "c9eb01f51fef8ca5cd298e52bc36a256",
+  "griglia-02.png": "49434de347053059ab35526b2f900c41",
+  "griglia-03.png": "f4e6c62b93d460b0bfd5136ff0873bff",
+  "griglia-04.png": "41cf35011d9b020a287c29ecb06f9095",
+  "griglia-05.png": "e8cc878085acb8e2d60579a627620b8c",
+  "griglia-06.png": "784074c451298a9c8de85dfe3333e313",
+  "griglia-07.png": "e10878b276a6b453eed01a85dba7da9d",
+  "griglia-08.png": "3dca4ba9baf94adce95c318341225b3c",
+  "griglia-09.png": "8ff97c178af1a416a9988f362a238459",
+  "griglia-10.png": "a864592bca7875802337309bf45ac6c1",
+  "griglia-11.png": "7960b0676f08817030dcddc7adde1c1a",
+  "griglia-12.png": "65e865870de5074da4d3067ad37f227e",
+  "griglia-13.png": "ba34f1269c6d8a5ae2c1d89780c8a973",
+  "griglia-14.png": "b5c9723c21e12e35221f8ae4a05fb583"
  },
  "lati": {
   "sfondo-1": 1280,
@@ -920,9 +1152,22 @@
   "sfondo-3": 1280,
   "sfondo-4": 1280,
   "sfondo-5": 1280,
-  "sfondo-6": 1280
+  "sfondo-6": 1280,
+  "griglia-02": 2048,
+  "griglia-03": 2048,
+  "griglia-04": 2048,
+  "griglia-05": 2048,
+  "griglia-06": 2048,
+  "griglia-07": 2048,
+  "griglia-08": 2048,
+  "griglia-09": 2048,
+  "griglia-10": 2048,
+  "griglia-11": 2048,
+  "griglia-12": 2048,
+  "griglia-13": 2048,
+  "griglia-14": 2048
  },
  "versione": 2,
- "aggiornato": "2026-12-19T13:49:43+00:00",
- "controllo": "controllo.webp"
+ "controllo": "controllo.webp",
+ "aggiornato": "2026-12-19T13:50:48+00:00"
 }
