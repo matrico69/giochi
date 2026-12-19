@@ -129,8 +129,8 @@
    "h": 312
   },
   "i-una-vedova-che-rilegge-le-lettere-del": {
-   "w": 159,
-   "h": 288
+   "w": 149,
+   "h": 291
   },
   "i-un-vigile-che-ogni-mattina-fa-attraver": {
    "w": 294,
@@ -225,12 +225,12 @@
    "h": 306
   },
   "i-una-ragazza-che-veglia-la-nonna-in-osp": {
-   "w": 280,
-   "h": 267
+   "w": 295,
+   "h": 274
   },
   "i-una-maestra-in-pensione-che-fa-ripetiz": {
-   "w": 285,
-   "h": 274
+   "w": 231,
+   "h": 291
   },
   "i-un-pinguino-che-porta-un-sassolino-all": {
    "w": 292,
@@ -277,8 +277,8 @@
    "h": 303
   },
   "i-un-bibliotecario-che-legge-le-fiabe-ai": {
-   "w": 292,
-   "h": 303
+   "w": 238,
+   "h": 307
   },
   "i-una-cuoca-della-mensa-dei-poveri": {
    "w": 233,
@@ -321,8 +321,8 @@
    "h": 306
   },
   "i-un-vecchio-maestro-di-scacchi-che-inse": {
-   "w": 301,
-   "h": 268
+   "w": 280,
+   "h": 297
   },
   "i-un-cardiochirurgo-con-un-cuore-da-trap": {
    "w": 219,
@@ -357,8 +357,8 @@
    "h": 294
   },
   "i-un-bambino-che-scrive-la-letterina-a-b": {
-   "w": 239,
-   "h": 262
+   "w": 144,
+   "h": 289
   },
   "i-il-gatto-della-biblioteca-comunale": {
    "w": 192,
@@ -417,8 +417,8 @@
    "h": 296
   },
   "c-un-influencer-che-finge-un-tumore-per": {
-   "w": 278,
-   "h": 288
+   "w": 240,
+   "h": 293
   },
   "c-un-sicario-in-pausa-pranzo": {
    "w": 185,
@@ -529,8 +529,8 @@
    "h": 300
   },
   "c-un-commercialista-che-ruba-ai-suoi-cli": {
-   "w": 279,
-   "h": 291
+   "w": 155,
+   "h": 301
   },
   "c-uno-che-parcheggia-sul-posto-dei-disab": {
    "w": 273,
@@ -541,8 +541,8 @@
    "h": 291
   },
   "c-uno-che-insulta-i-bambini-online-per-s": {
-   "w": 279,
-   "h": 267
+   "w": 228,
+   "h": 303
   },
   "c-un-circo-che-tiene-le-scimmie-incatena": {
    "w": 262,
@@ -581,12 +581,12 @@
    "h": 298
   },
   "c-un-boss-mafioso-in-latitanza-da-trent": {
-   "w": 272,
-   "h": 300
+   "w": 185,
+   "h": 302
   },
   "c-uno-chef-che-mette-il-topicida-nel-pia": {
-   "w": 262,
-   "h": 309
+   "w": 199,
+   "h": 308
   },
   "c-un-trapper-che-fa-dissing-a-sua-madre": {
    "w": 245,
@@ -605,8 +605,8 @@
    "h": 278
   },
   "c-un-conduttore-che-umilia-i-concorrenti": {
-   "w": 302,
-   "h": 304
+   "w": 196,
+   "h": 303
   },
   "c-un-politico-in-campagna-elettorale-che": {
    "w": 258,
@@ -653,12 +653,12 @@
    "h": 300
   },
   "c-un-hacker-che-ha-bloccato-i-computer-d": {
-   "w": 284,
-   "h": 273
+   "w": 193,
+   "h": 300
   },
   "c-uno-che-si-e-mangiato-la-torta-del-com": {
-   "w": 258,
-   "h": 297
+   "w": 195,
+   "h": 302
   },
   "c-un-ladro-che-svaligia-le-case-durante": {
    "w": 278,
@@ -795,6 +795,10 @@
   "c-uno-che-ha-messo-una-telecamera-nel-ca": {
    "w": 152,
    "h": 300
+  },
+  "c-uno-che-segue-le-ambulanze-per-arrivar": {
+   "w": 250,
+   "h": 299
   }
  },
  "sfondi": [
@@ -829,9 +833,7 @@
    "rot": 0.8
   }
  ],
- "tagliate": [
-  "c-uno-che-segue-le-ambulanze-per-arrivar"
- ],
+ "tagliate": [],
  "griglie": {
   "griglia-01": {
    "ok": [
@@ -1103,6 +1105,26 @@
     "c-uno-che-ha-messo-una-telecamera-nel-ca"
    ],
    "tagliate": []
+  },
+  "rifai-20261219141307": {
+   "ok": [
+    "c-uno-che-segue-le-ambulanze-per-arrivar",
+    "i-una-vedova-che-rilegge-le-lettere-del",
+    "i-una-ragazza-che-veglia-la-nonna-in-osp",
+    "i-una-maestra-in-pensione-che-fa-ripetiz",
+    "i-un-bibliotecario-che-legge-le-fiabe-ai",
+    "i-un-vecchio-maestro-di-scacchi-che-inse",
+    "i-un-bambino-che-scrive-la-letterina-a-b",
+    "c-un-influencer-che-finge-un-tumore-per",
+    "c-un-commercialista-che-ruba-ai-suoi-cli",
+    "c-uno-che-insulta-i-bambini-online-per-s",
+    "c-un-boss-mafioso-in-latitanza-da-trent",
+    "c-uno-chef-che-mette-il-topicida-nel-pia",
+    "c-un-conduttore-che-umilia-i-concorrenti",
+    "c-un-hacker-che-ha-bloccato-i-computer-d",
+    "c-uno-che-si-e-mangiato-la-torta-del-com"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -1122,19 +1144,11 @@
   "sfondo-4.jpg": "146d6750242bccc528fb6c16285e094e",
   "sfondo-5.jpg": "b3fbbb19d0a13ef4370e95c3bad6ff62",
   "sfondo-6.jpg": "c9eb01f51fef8ca5cd298e52bc36a256",
-  "griglia-02.png": "49434de347053059ab35526b2f900c41",
-  "griglia-03.png": "f4e6c62b93d460b0bfd5136ff0873bff",
-  "griglia-04.png": "41cf35011d9b020a287c29ecb06f9095",
-  "griglia-05.png": "e8cc878085acb8e2d60579a627620b8c",
-  "griglia-06.png": "784074c451298a9c8de85dfe3333e313",
-  "griglia-07.png": "e10878b276a6b453eed01a85dba7da9d",
-  "griglia-08.png": "3dca4ba9baf94adce95c318341225b3c",
-  "griglia-09.png": "8ff97c178af1a416a9988f362a238459",
-  "griglia-10.png": "a864592bca7875802337309bf45ac6c1",
   "griglia-11.png": "7960b0676f08817030dcddc7adde1c1a",
   "griglia-12.png": "65e865870de5074da4d3067ad37f227e",
   "griglia-13.png": "ba34f1269c6d8a5ae2c1d89780c8a973",
-  "griglia-14.png": "b5c9723c21e12e35221f8ae4a05fb583"
+  "griglia-14.png": "b5c9723c21e12e35221f8ae4a05fb583",
+  "rifai-20261219141307.png": "3af84131d11d8b4f9e4ca8b4c6917374"
  },
  "lati": {
   "sfondo-1": 1280,
@@ -1153,21 +1167,13 @@
   "sfondo-4": 1280,
   "sfondo-5": 1280,
   "sfondo-6": 1280,
-  "griglia-02": 2048,
-  "griglia-03": 2048,
-  "griglia-04": 2048,
-  "griglia-05": 2048,
-  "griglia-06": 2048,
-  "griglia-07": 2048,
-  "griglia-08": 2048,
-  "griglia-09": 2048,
-  "griglia-10": 2048,
   "griglia-11": 2048,
   "griglia-12": 2048,
   "griglia-13": 2048,
-  "griglia-14": 2048
+  "griglia-14": 2048,
+  "rifai-20261219141307": 2048
  },
  "versione": 2,
  "controllo": "controllo.webp",
- "aggiornato": "2026-12-19T13:50:48+00:00"
+ "aggiornato": "2026-12-19T14:14:50+00:00"
 }
