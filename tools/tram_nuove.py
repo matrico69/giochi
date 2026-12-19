@@ -161,6 +161,10 @@ INN = """
 🦸|MrBeast, mentre regala una casa a uno sconosciuto
 🐤|Un pulcino appena nato
 ⛑️|Il soccorritore che ha tirato fuori dieci persone da una valanga
+# ✅ scelte di Marco dalle bozze (19/12)
+⚽|Totti, il giorno del suo ultimo derby
+🎾|Sinner, sul match point della finale di Wimbledon
+🏎️|Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni
 """
 
 CAT = """
@@ -307,6 +311,10 @@ CAT = """
 🧪|L'inventore della pizza con l'ananas
 📵|Uno che legge e non risponde da 47 giorni
 🗑️|Uno che butta la spazzatura dal finestrino in autostrada
+# ✅ scelte di Marco dalle bozze (19/12)
+🎤|Una fan che si accampa 14 ore davanti al palco di Ultimo
+🙄|Chi ti chiede "ci sei stasera?" e poi non si presenta
+🔊|Chi mette gli audio a tutto volume sul treno
 """
 
 MOD = """
@@ -709,6 +717,9 @@ leg|🎥|…ha fatto la comparsa in Mare Fuori
 rib|🧢|…è Anna Pepe prima di diventare famosa
 con|💿|…se sopravvive, Olly gli dedica il prossimo album
 con|🌊|…se muore, l'Italia non vince più gli Europei
+# ✅ scelte di Marco dalle bozze (19/12)
+con|🇮🇹|…se muore, l'Italia non va ai Mondiali per altri 12 anni
+leg|🏆|…ha i biglietti per la finale di Champions, e te li regala
 """
 
 def slug(t, p):
@@ -745,7 +756,7 @@ def mods(txt):
     return out
 
 # ⭐ carte coi VIP veri (per il filtro ⭐ VIP del provino)
-VIP = re.compile(r"Ultimo|Sinner|Cannavacciuolo|C'è posta|Totti|Fiorello|Messi|Vasco|Al Bano|Leclerc|Amici|Gerry Scotti|Pausini|Cracco|Khaby|Taylor Swift|Sanremo|Sfera|Fedez|Leão|d'Urso|Achille Lauro|Carlo Conti|Ronaldo|Annalisa|Elon Musk|Checco Zalone|Mahmood|Lazza|Mattarella|Elodie|Papa\b|Borghese|Totò|Gomorra|Maradona|Måneskin|Bobo Vieri|Marracash|Benedetta Rossi|Geolier|Valentino Rossi|Allevi|Ferragni|Zlatan|Inter\b|D'Alessio|Yamal|MrBeast|Blur|Tony Effe|Ferrari|Zendaya|Bad Bunny|Pallone d'Oro|McDonald|TikTok|Ibiza|Spotify|Mare Fuori|Anna Pepe|Olly|Milan\b|Barcellona|Europei")
+VIP = re.compile(r"Ultimo|Sinner|Cannavacciuolo|C'è posta|Totti|Fiorello|Messi|Vasco|Al Bano|Leclerc|Amici|Gerry Scotti|Pausini|Cracco|Khaby|Taylor Swift|Sanremo|Sfera|Fedez|Leão|d'Urso|Achille Lauro|Carlo Conti|Ronaldo|Annalisa|Elon Musk|Checco Zalone|Mahmood|Lazza|Mattarella|Elodie|Papa\b|Borghese|Totò|Gomorra|Maradona|Måneskin|Bobo Vieri|Marracash|Benedetta Rossi|Geolier|Valentino Rossi|Allevi|Ferragni|Zlatan|Inter\b|D'Alessio|Yamal|MrBeast|Blur|Tony Effe|Ferrari|Zendaya|Bad Bunny|Pallone d'Oro|McDonald|TikTok|Ibiza|Spotify|Mare Fuori|Anna Pepe|Olly|Milan\b|Barcellona|Europei|Mondiali|Champions")
 
 if __name__ == '__main__':
     d = {'innocenti': carte(INN, 'i-'), 'cattivi': carte(CAT, 'c-'), 'modificatori': mods(MOD)}

@@ -148,6 +148,9 @@
   "i-mrbeast-mentre-regala-una-casa-a-uno-s": "uno youtuber sorridente con le chiavi di una casa in mano e una pioggia di soldi (non un ritratto di una persona vera)",
   "i-un-pulcino-appena-nato": "Un pulcino appena nato",
   "i-il-soccorritore-che-ha-tirato-fuori-di": "Il soccorritore che ha tirato fuori dieci persone da una valanga",
+  "i-totti-il-giorno-del-suo-ultimo-derby": "Totti, il giorno del suo ultimo derby",
+  "i-sinner-sul-match-point-della-finale-di": "Sinner, sul match point della finale di Wimbledon",
+  "i-il-pilota-ferrari-che-sta-per-vincere": "Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni",
   "c-un-truffatore-che-svuota-i-conti-delle": "Un truffatore che svuota i conti delle vecchiette al telefono",
   "c-uno-che-abbandona-il-cane-in-autostrad": "Uno che abbandona il cane in autostrada ogni estate, uno nuovo ogni anno",
   "c-un-chirurgo-che-opera-ubriaco": "un chirurgo in camice verde che barcolla con una bottiglia in mano e il bisturi nell’altra",
@@ -288,7 +291,10 @@
   "c-il-piromane-che-ha-bruciato-la-casa-di": "un tipo che ride con un fiammifero acceso in mano e una tanica di benzina",
   "c-l-inventore-della-pizza-con-l-ananas": "L'inventore della pizza con l'ananas",
   "c-uno-che-legge-e-non-risponde-da-47-gio": "Uno che legge e non risponde da 47 giorni",
-  "c-uno-che-butta-la-spazzatura-dal-finest": "Uno che butta la spazzatura dal finestrino in autostrada"
+  "c-uno-che-butta-la-spazzatura-dal-finest": "Uno che butta la spazzatura dal finestrino in autostrada",
+  "c-una-fan-che-si-accampa-14-ore-davanti": "Una fan che si accampa 14 ore davanti al palco di Ultimo",
+  "c-chi-ti-chiede-ci-sei-stasera-e-poi-non": "Chi ti chiede \"ci sei stasera?\" e poi non si presenta",
+  "c-chi-mette-gli-audio-a-tutto-volume-sul": "Chi mette gli audio a tutto volume sul treno"
  },
  "allegati": [
   "kit/guida-4x4.png",
@@ -1025,6 +1031,26 @@
     "L'inventore della pizza con l'ananas",
     "Uno che legge e non risponde da 47 giorni",
     "Uno che butta la spazzatura dal finestrino in autostrada"
+   ]
+  },
+  {
+   "n": 21,
+   "ids": [
+    "i-totti-il-giorno-del-suo-ultimo-derby",
+    "i-sinner-sul-match-point-della-finale-di",
+    "i-il-pilota-ferrari-che-sta-per-vincere",
+    "c-una-fan-che-si-accampa-14-ore-davanti",
+    "c-chi-ti-chiede-ci-sei-stasera-e-poi-non",
+    "c-chi-mette-gli-audio-a-tutto-volume-sul"
+   ],
+   "prompt": "Griglia 4×4 (16 caselle uguali) di personaggi separati.\nDisegna nello STESSO stile chibi dell'immagine di stile allegata: personaggi carini a testa grande, contorni scuri puliti, colori pieni e allegri, ombre morbide, look da sticker.\nUsa l'immagine GUIDA allegata SOLO per l'impaginazione e NON disegnare le sue linee, i bordi, i colori o numeri.\nRegole per OGNI casella:\n- un solo soggetto (o un piccolo gruppo stretto insieme) al centro della sua casella;\n- INTERO dalla testa ai piedi, mai tagliato: margine libero su tutti i lati; gambe e scarpe SEMPRE visibili;\n- SEMPRE IN PIEDI: niente tavoli, scrivanie, banchi, letti, sedie, divani o mezzi; gli oggetti si tengono IN MANO;\n- piedi appoggiati sulla linea verde della guida, testa sotto la linea rossa;\n- un adulto occupa tutta l'altezza tra le due linee; bambini, animali e oggetti in proporzione più piccoli;\n- in piedi, di fronte o di tre quarti, niente pavimento, niente ombre per terra, niente scenario, niente scritte (tranne quelle indicate);\n- SFONDO TRASPARENTE. Se non puoi, sfondo MAGENTA pieno #FF00FF (mai bianco, mai a scacchi).\nNiente sangue, niente armi puntate, niente nudo: tutto comico e allusivo.\n\nOrdine: da sinistra a destra, riga per riga dall'alto. Fai ESATTAMENTE questi soggetti, nello stesso ordine:\n1. Totti, il giorno del suo ultimo derby\n2. Sinner, sul match point della finale di Wimbledon\n3. Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni\n4. Una fan che si accampa 14 ore davanti al palco di Ultimo\n5. Chi ti chiede \"ci sei stasera?\" e poi non si presenta\n6. Chi mette gli audio a tutto volume sul treno\nLe ultime 10 caselle restano VUOTE.",
+   "nomi": [
+    "Totti, il giorno del suo ultimo derby",
+    "Sinner, sul match point della finale di Wimbledon",
+    "Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni",
+    "Una fan che si accampa 14 ore davanti al palco di Ultimo",
+    "Chi ti chiede \"ci sei stasera?\" e poi non si presenta",
+    "Chi mette gli audio a tutto volume sul treno"
    ]
   }
  ],

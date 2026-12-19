@@ -749,6 +749,24 @@
    "e": "⛑️",
    "t": "Il soccorritore che ha tirato fuori dieci persone da una valanga",
    "id": "i-il-soccorritore-che-ha-tirato-fuori-di"
+  },
+  {
+   "e": "⚽",
+   "t": "Totti, il giorno del suo ultimo derby",
+   "id": "i-totti-il-giorno-del-suo-ultimo-derby",
+   "vip": true
+  },
+  {
+   "e": "🎾",
+   "t": "Sinner, sul match point della finale di Wimbledon",
+   "id": "i-sinner-sul-match-point-della-finale-di",
+   "vip": true
+  },
+  {
+   "e": "🏎️",
+   "t": "Il pilota Ferrari che sta per vincere il Mondiale dopo 20 anni",
+   "id": "i-il-pilota-ferrari-che-sta-per-vincere",
+   "vip": true
   }
  ],
  "cattivi": [
@@ -1421,7 +1439,8 @@
   {
    "e": "🎟️",
    "t": "Uno che si è comprato tutti i biglietti della finale di Champions per non farci andare nessuno",
-   "id": "c-uno-che-si-e-comprato-tutti-i-bigliett"
+   "id": "c-uno-che-si-e-comprato-tutti-i-bigliett",
+   "vip": true
   },
   {
    "e": "💣",
@@ -1477,6 +1496,22 @@
    "e": "🗑️",
    "t": "Uno che butta la spazzatura dal finestrino in autostrada",
    "id": "c-uno-che-butta-la-spazzatura-dal-finest"
+  },
+  {
+   "e": "🎤",
+   "t": "Una fan che si accampa 14 ore davanti al palco di Ultimo",
+   "id": "c-una-fan-che-si-accampa-14-ore-davanti",
+   "vip": true
+  },
+  {
+   "e": "🙄",
+   "t": "Chi ti chiede \"ci sei stasera?\" e poi non si presenta",
+   "id": "c-chi-ti-chiede-ci-sei-stasera-e-poi-non"
+  },
+  {
+   "e": "🔊",
+   "t": "Chi mette gli audio a tutto volume sul treno",
+   "id": "c-chi-mette-gli-audio-a-tutto-volume-sul"
   }
  ],
  "modificatori": [
@@ -3992,6 +4027,20 @@
    "e": "🌊",
    "t": "…se muore, l'Italia non vince più gli Europei",
    "id": "m-se-muore-l-italia-non-vince-piu-gli-eu",
+   "vip": true
+  },
+  {
+   "k": "con",
+   "e": "🇮🇹",
+   "t": "…se muore, l'Italia non va ai Mondiali per altri 12 anni",
+   "id": "m-se-muore-l-italia-non-va-ai-mondiali-p",
+   "vip": true
+  },
+  {
+   "k": "leg",
+   "e": "🏆",
+   "t": "…ha i biglietti per la finale di Champions, e te li regala",
+   "id": "m-ha-i-biglietti-per-la-finale-di-champi",
    "vip": true
   }
  ]

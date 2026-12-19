@@ -67,10 +67,10 @@
    "tipo": "innocenti"
   },
   "i-una-fan-che-ha-fatto-14-ore-di-fila-pe": {
-   "v": "cambia",
+   "v": "no",
    "t": "Una fan che ha fatto 14 ore di fila per stare in transenna da Ultimo",
    "tipo": "innocenti",
-   "nota": "nei cattivi"
+   "nota": "nei cattivi → rifatta (19/12)"
   },
   "i-un-raccattapalle-che-ha-passato-l-asci": {
    "v": "no",
@@ -183,14 +183,16 @@
    "tipo": "innocenti"
   },
   "i-un-bambino-che-ha-ricevuto-in-regalo-l": {
-   "v": "cambia",
+   "v": "no",
    "t": "Un bambino che ha ricevuto in regalo la maglia firmata da Totti",
-   "tipo": "innocenti"
+   "tipo": "innocenti",
+   "nota": "→ rifatta (19/12)"
   },
   "nuova-1797694272731": {
    "v": "nuova",
    "tipo": "innocenti",
-   "t": "metti totti"
+   "t": "metti totti",
+   "fatta": true
   },
   "c-un-bagarino-che-rivende-i-biglietti-di": {
    "v": "si",
