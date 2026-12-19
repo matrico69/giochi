@@ -1,5 +1,54 @@
 {
- "carte": {},
+ "carte": {
+  "i-un-neonato-al-suo-primo-giorno-di-vita": {
+   "w": 202,
+   "h": 232
+  },
+  "i-una-sposa-all-uscita-dalla-chiesa-col": {
+   "w": 205,
+   "h": 298
+  },
+  "i-una-ricercatrice-a-un-passo-dalla-cura": {
+   "w": 190,
+   "h": 295
+  },
+  "i-un-orfano-che-e-appena-stato-adottato": {
+   "w": 212,
+   "h": 272
+  },
+  "i-un-ragazzo-cieco-col-suo-cane-guida": {
+   "w": 270,
+   "h": 300
+  },
+  "i-una-maestra-d-asilo-con-tutta-la-class": {
+   "w": 278,
+   "h": 302
+  },
+  "i-un-padre-che-fa-tre-lavori-per-pagare": {
+   "w": 252,
+   "h": 308
+  },
+  "i-una-nonna-che-porta-le-lasagne-al-pran": {
+   "w": 202,
+   "h": 308
+  },
+  "i-un-infermiera-alla-fine-di-un-turno-di": {
+   "w": 175,
+   "h": 308
+  },
+  "i-un-bambino-che-va-alla-sua-festa-di-co": {
+   "w": 168,
+   "h": 300
+  },
+  "i-un-ragazzo-in-carrozzina-che-ha-appena": {
+   "w": 220,
+   "h": 308
+  },
+  "i-un-cane-che-aspetta-alla-stazione-il-p": {
+   "w": 190,
+   "h": 268
+  }
+ },
  "sfondi": [
   {
    "n": 1,
@@ -32,15 +81,45 @@
    "rot": 0.801
   }
  ],
- "tagliate": [],
- "griglie": {},
+ "tagliate": [
+  "i-un-pompiere-che-ha-appena-tirato-fuori",
+  "i-un-violinista-di-strada-che-suona-per",
+  "i-una-suora-che-ha-passato-50-anni-in-un",
+  "i-il-pizzaiolo-che-regala-la-pizza-ai-se"
+ ],
+ "griglie": {
+  "griglia-01": {
+   "ok": [
+    "i-un-neonato-al-suo-primo-giorno-di-vita",
+    "i-una-sposa-all-uscita-dalla-chiesa-col",
+    "i-una-ricercatrice-a-un-passo-dalla-cura",
+    "i-un-orfano-che-e-appena-stato-adottato",
+    "i-un-ragazzo-cieco-col-suo-cane-guida",
+    "i-una-maestra-d-asilo-con-tutta-la-class",
+    "i-un-padre-che-fa-tre-lavori-per-pagare",
+    "i-una-nonna-che-porta-le-lasagne-al-pran",
+    "i-un-infermiera-alla-fine-di-un-turno-di",
+    "i-un-bambino-che-va-alla-sua-festa-di-co",
+    "i-un-ragazzo-in-carrozzina-che-ha-appena",
+    "i-un-cane-che-aspetta-alla-stazione-il-p"
+   ],
+   "tagliate": [
+    "i-un-pompiere-che-ha-appena-tirato-fuori",
+    "i-un-violinista-di-strada-che-suona-per",
+    "i-una-suora-che-ha-passato-50-anni-in-un",
+    "i-il-pizzaiolo-che-regala-la-pizza-ai-se"
+   ]
+  }
+ },
  "fonti": {
   "sfondo-1.jpg": "582ee394c59024ce7dcdd29563b7e02f",
   "sfondo-2.jpg": "7b5b6acb8c6ea55f59d91094eee4db92",
   "sfondo-3.jpg": "b2c17213a2dd9be2ff4cd2b8d6b77e9a",
   "sfondo-4.jpg": "a6bd4d136ae2a391a79f8ac22405e0ca",
   "sfondo-5.jpg": "563f18c5fd0fd6c953bbafaefa048796",
-  "sfondo-6.jpg": "e743d573ad78c93eeac712f196b909b7"
+  "sfondo-6.jpg": "e743d573ad78c93eeac712f196b909b7",
+  "griglia-01.png": "d8f3d8e068ceaa1b192f3098372f9e70"
  },
- "aggiornato": "2026-12-19T13:22:14+00:00"
+ "aggiornato": "2026-12-19T13:23:14+00:00",
+ "controllo": "controllo.webp"
 }
