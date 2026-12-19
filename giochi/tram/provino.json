@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:29:27.219Z",
+ "aggiornato": "2026-12-19T15:29:32.895Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -75,6 +75,11 @@
   "i-un-raccattapalle-che-ha-passato-l-asci": {
    "v": "no",
    "t": "Un raccattapalle che ha passato l'asciugamano a Sinner in finale a Wimbledon",
+   "tipo": "innocenti"
+  },
+  "i-un-concorrente-di-masterchef-che-ha-fa": {
+   "v": "no",
+   "t": "Un concorrente di MasterChef che ha fatto commuovere Cannavacciuolo",
    "tipo": "innocenti"
   }
  }
