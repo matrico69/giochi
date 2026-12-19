@@ -1,8 +1,11 @@
 {
  "firme": [
-  "fuga|grafica|tv: sovrapposti: span.fu-da «🌍»  ⟷  span «🚀»",
-  "tram|grafica|tv: sovrapposti: div.tm-nome.stretto «😇 UNA RAGAZZA CHE VEGLIA LA NONNA IN OS»  ⟷  div.tm-nome.stretto «😇 UNA RAGAZZA CHE HA PIANTATO #.# AL»",
-  "tram|grafica|tv: tagliato: div.tm-nome «😇 UNA RAGAZZA CHE VEGLIA LA NONNA IN OS»"
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «☕ Cucinetta»  ⟷  p ««Slide in sala riunioni col CEO.»»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🐛 Nascondere un bug enorme»  ⟷  span.e «🎨»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🌆 Terrazzo»  ⟷  p ««Slide in sala riunioni col CEO.»»",
+  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🧹 Sgabuzzino»  ⟷  p ««Slide in sala riunioni col CEO.»»",
+  "pavimento|grafica|tel#: sovrapposti: b «#»  ⟷  span «Àèìòù Ñandú #»",
+  "sarabanda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «🔒»"
  ],
- "quando": "2026-12-19T15:53:49"
+ "quando": "2026-12-19T16:53:41"
 }
