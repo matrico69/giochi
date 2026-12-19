@@ -2,7 +2,9 @@
 # ============================================================
 #  🚋 CARTE NUOVE DEL TRAUMA DEL TRAM (19/12/2026, richiesta di Marco:
 #  'più simile al gioco vero, nero e spinto; innocenti innocenti e cattivi
-#  cattivi fino alla fine; tanti modificatori fighi; VIP per tipo').
+#  cattivi fino alla fine; tanti modificatori fighi'). VIP VERI sì (Marco, 19/12),
+#  ma solo per scherzo: mai accusati di reati o cose sessuali; i cattivi restano
+#  gente comune (il VIP è la vittima o il contesto).
 #  Scrive giochi/tram/carte-nuove.json (il gioco usa ancora carte.json
 #  finché Marco non approva tutto dalla pagina di provino).
 #  Righe: 'emoji|testo' (|18 in fondo = 🔞). Modificatori: 'tipo|emoji|testo'.
@@ -113,6 +115,21 @@ INN = """
 👨‍👩‍👧‍👦|Una coppia che ha adottato quattro fratellini in una volta
 🧑‍🎤|Un cantante di Sanremo che dona tutto il cachet in beneficenza
 🏟️|Un calciatore di Serie A che va a trovare i bimbi malati, lontano dalle telecamere
+🎤|Una fan che ha fatto 14 ore di fila per stare in transenna da Ultimo
+🎾|Un raccattapalle che ha passato l'asciugamano a Sinner in finale a Wimbledon
+🍝|Un concorrente di MasterChef che ha fatto commuovere Cannavacciuolo
+📺|Una nonna che non si è mai persa una puntata di C'è posta per te
+⚽|Un bambino che ha ricevuto in regalo la maglia firmata da Totti
+☕|Un barista che da dieci anni fa il caffè a Fiorello ogni mattina
+🏆|Un tifoso argentino che ha pianto per un mese quando Messi ha vinto il Mondiale
+🎸|Uno studente che suona Vasco in metro per pagarsi l'università
+👵|Una vecchietta che vota Al Bano a ogni Sanremo dal 1984
+🏎️|Un meccanico della Ferrari che piange a ogni vittoria di Leclerc
+💃|Una ballerina scartata da Amici che ci riprova ogni anno
+🚕|Un tassista che ha portato Gerry Scotti e non ha voluto i soldi
+🎶|Un ragazzo giapponese che ha imparato l'italiano con le canzoni di Laura Pausini
+🧑‍🍳|Una cuoca di paese che ha battuto Cracco in una sfida di tortellini
+📸|Un fan che ha incontrato Khaby Lame e ha fatto il suo gesto, senza dire una parola
 """
 
 CAT = """
@@ -216,6 +233,18 @@ CAT = """
 💒|Un testimone di nozze che si è portato a letto la sposa la sera prima|18
 🍑|Un massaggiatore con un concetto molto personale di "lieto fine"|18
 👙|Uno che ha messo una telecamera nel camerino della palestra|18
+🎟️|Un bagarino che rivende i biglietti di Taylor Swift a 3000 euro
+🖊️|Uno che vende autografi falsi di Messi su Vinted
+📣|Uno che spoilera il vincitore di Sanremo prima della finale
+🎤|Uno che al karaoke canta Sfera Ebbasta senza sapere le parole e non molla il microfono
+🕶️|Uno che si spaccia per il cugino di Fedez per entrare gratis nei privé
+📱|Uno che al concerto di Vasco filma tutto col tablet alzato davanti a te
+🍳|Uno chef che mette la panna nella carbonara davanti a Cracco
+🔑|Uno che ha rigato la Lamborghini di Leão per invidia
+🤖|Uno che fa i video falsi di Gerry Scotti per vendere integratori
+💬|Uno che insulta Sinner sui social perché gli ha fatto perdere la schedina
+📺|Uno che chiama la d'Urso per raccontare in diretta gli affari dei vicini
+🎫|Uno che ha comprato tutti i biglietti di Ultimo per rivenderli al triplo
 """
 
 MOD = """
@@ -296,7 +325,7 @@ con|📈|…se muore, la sua azienda crolla in borsa e tuo padre perde tutto
 con|⚰️|…ha già pagato il suo funerale: sarebbe un peccato sprecarlo
 con|📵|…se muore, si cancella internet per 24 ore
 con|🍕|…se muore, chiude per sempre l'unica pizzeria buona del quartiere
-con|🎶|…se muore, al funerale suoneranno i neomelodici a ripetizione
+con|🎶|…se muore, al funerale suoneranno Gigi D'Alessio a ripetizione
 con|🧑‍⚖️|…se sopravvive, testimonierà contro di te
 con|🚔|…se sopravvive, domani lo arrestano lo stesso
 con|💍|…se sopravvive, chiederà a {G} di sposarlo
@@ -511,6 +540,43 @@ spi|📷|…ha appena mandato un nudo al gruppo della famiglia per sbaglio|18
 spi|🥵|…è eccitato, e si vede|18
 spi|🌙|…stanotte ha fatto un sogno erotico sul giudice|18
 spi|👗|…si è appena rivestito al contrario|18
+leg|📱|…ha il numero di telefono di Sinner
+leg|🧔|…è il sosia perfetto di Gerry Scotti
+rib|🎟️|…ha i biglietti in prima fila per Ultimo e, se sopravvive, te li regala
+leg|🍝|…è l'unico che conosce la carbonara approvata da Cannavacciuolo
+leg|👗|…è lo stilista di Achille Lauro
+rib|🎤|…è appena stato invitato a Sanremo da Carlo Conti
+leg|💪|…è il personal trainer di Cristiano Ronaldo
+rib|💰|…ha appena vinto un milione da Gerry Scotti
+leg|✍️|…ha scritto la canzone che Annalisa porterà a Sanremo
+leg|🤷|…è il migliore amico di Khaby Lame
+con|🎙️|…se muore, Fiorello ci farà una battuta in diretta domani mattina
+leg|🎸|…è il fan numero uno di Vasco e ha visto 400 concerti
+con|🚀|…se muore, Elon Musk compra il binario e lo chiama come lui
+leg|🤝|…una volta ha stretto la mano a Totti e da allora non se la lava
+leg|🎬|…ha fatto la comparsa nell'ultimo film di Checco Zalone
+con|🕺|…se sopravvive, canta 'Tuta gold' di Mahmood sul binario
+leg|📝|…è il ghostwriter di Lazza
+leg|🎩|…è il sosia di Mattarella e lo mandano alle cerimonie noiose
+leg|💃|…ha insegnato a ballare a Elodie
+leg|🏓|…è l'unico al mondo che ha battuto Sinner a ping pong
+con|📺|…se muore, Barbara d'Urso ci fa tre puntate
+leg|⛪|…ha cucinato per il Papa
+con|🍽️|…stasera ha la cena con Alessandro Borghese: se muore, il ristorante prende 0
+leg|🎭|…è il pronipote di Totò
+leg|🔫|…ha fatto la comparsa in Gomorra
+leg|🍕|…ha la pizzeria dove mangiava Maradona
+leg|🏫|…era in classe con Damiano dei Måneskin
+rib|⚽|…ha battuto Bobo Vieri al fantacalcio
+leg|🧠|…è l'unico ad aver capito un testo di Marracash
+leg|🥧|…conosce l'ingrediente segreto di Benedetta Rossi
+con|🎶|…se muore, Geolier gli dedica una canzone
+leg|🏁|…ha fatto da autista a Valentino Rossi
+leg|🎹|…ha suonato il pianoforte con Allevi
+rib|👑|…ha appena vinto il Festival di Sanremo
+con|📸|…se muore, la Ferragni fa una storia triste con lui
+leg|🦁|…ha fatto da controfigura a Zlatan
+rib|🏆|…domani gioca la finale di Champions con l'Inter
 """
 
 def slug(t, p):
