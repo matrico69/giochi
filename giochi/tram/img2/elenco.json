@@ -1,0 +1,20 @@
+{
+ "carte": {},
+ "sfondi": [
+  {
+   "n": 1,
+   "file": "sfondo-1.webp",
+   "rot": 0.8
+  }
+ ],
+ "tagliate": [],
+ "griglie": {},
+ "fonti": {
+  "sfondo-1.jpg": "ed462923406cd7574bb336c0c5f57f07"
+ },
+ "lati": {
+  "sfondo-1": 1280
+ },
+ "versione": 2,
+ "aggiornato": "2026-12-19T13:47:42+00:00"
+}
