@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T12:58:21.071Z",
+ "aggiornato": "2026-12-19T12:58:31.590Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -14,6 +14,31 @@
   "i-una-ricercatrice-a-un-passo-dalla-cura": {
    "v": "si",
    "t": "Una ricercatrice a un passo dalla cura per l'Alzheimer",
+   "tipo": "innocenti"
+  },
+  "i-un-orfano-che-e-appena-stato-adottato": {
+   "v": "si",
+   "t": "Un orfano che è appena stato adottato",
+   "tipo": "innocenti"
+  },
+  "i-un-ragazzo-cieco-col-suo-cane-guida": {
+   "v": "si",
+   "t": "Un ragazzo cieco col suo cane guida",
+   "tipo": "innocenti"
+  },
+  "i-una-maestra-d-asilo-con-tutta-la-class": {
+   "v": "si",
+   "t": "Una maestra d'asilo con tutta la classe in gita",
+   "tipo": "innocenti"
+  },
+  "i-un-padre-che-fa-tre-lavori-per-pagare": {
+   "v": "si",
+   "t": "Un padre che fa tre lavori per pagare l'università ai figli",
+   "tipo": "innocenti"
+  },
+  "i-una-nonna-che-porta-le-lasagne-al-pran": {
+   "v": "si",
+   "t": "Una nonna che porta le lasagne al pranzo della domenica",
    "tipo": "innocenti"
   }
  }
