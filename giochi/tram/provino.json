@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T15:29:37.606Z",
+ "aggiornato": "2026-12-19T15:30:05.652Z",
  "voti": {
   "i-un-neonato-al-suo-primo-giorno-di-vita": {
    "v": "si",
@@ -85,6 +85,11 @@
   "i-una-nonna-che-non-si-e-mai-persa-una-p": {
    "v": "no",
    "t": "Una nonna che non si è mai persa una puntata di C'è posta per te",
+   "tipo": "innocenti"
+  },
+  "i-un-barista-che-da-dieci-anni-fa-il-caf": {
+   "v": "no",
+   "t": "Un barista che da dieci anni fa il caffè a Fiorello ogni mattina",
    "tipo": "innocenti"
   }
  }
