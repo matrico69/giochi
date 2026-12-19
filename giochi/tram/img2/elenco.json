@@ -579,6 +579,22 @@
   "c-un-dirigente-che-ha-nascosto-che-le-su": {
    "w": 217,
    "h": 306
+  },
+  "c-un-fotografo-che-fa-provini-solo-in-ca": {
+   "w": 172,
+   "h": 303
+  },
+  "c-un-testimone-di-nozze-che-si-e-portato": {
+   "w": 144,
+   "h": 300
+  },
+  "c-un-massaggiatore-con-un-concetto-molto": {
+   "w": 182,
+   "h": 300
+  },
+  "c-uno-che-ha-messo-una-telecamera-nel-ca": {
+   "w": 159,
+   "h": 300
   }
  },
  "sfondi": [
@@ -900,6 +916,15 @@
     "c-un-dirigente-che-ha-nascosto-che-le-su"
    ],
    "tagliate": []
+  },
+  "griglia-14": {
+   "ok": [
+    "c-un-fotografo-che-fa-provini-solo-in-ca",
+    "c-un-testimone-di-nozze-che-si-e-portato",
+    "c-un-massaggiatore-con-un-concetto-molto",
+    "c-uno-che-ha-messo-una-telecamera-nel-ca"
+   ],
+   "tagliate": []
   }
  },
  "fonti": {
@@ -920,8 +945,9 @@
   "griglia-09.png": "ace948e417c0d989c3e0122cd05d71a2",
   "griglia-10.png": "dd0994c928da9c0afd45ed8d4d094645",
   "griglia-12.png": "626eb45be4f64f097af6af023b03b54d",
-  "griglia-13.png": "cc0b3a3fd817b8dd980ebe7b91a510c2"
+  "griglia-13.png": "cc0b3a3fd817b8dd980ebe7b91a510c2",
+  "griglia-14.png": "370c676e3dd057a22ca38ff138422441"
  },
- "aggiornato": "2026-12-19T13:30:34+00:00",
+ "aggiornato": "2026-12-19T13:31:29+00:00",
  "controllo": "controllo.webp"
 }
