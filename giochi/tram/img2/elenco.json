@@ -371,6 +371,102 @@
   "c-un-pirata-della-strada-che-ha-investit": {
    "w": 312,
    "h": 281
+  },
+  "c-uno-spacciatore-fuori-da-una-scuola-me": {
+   "w": 198,
+   "h": 302
+  },
+  "c-il-capo-che-ti-ha-licenziato-con-un-me": {
+   "w": 196,
+   "h": 302
+  },
+  "c-un-neonazista-con-la-testa-rasata-e-un": {
+   "w": 146,
+   "h": 300
+  },
+  "c-un-padrone-di-casa-che-affitta-un-sott": {
+   "w": 248,
+   "h": 300
+  },
+  "c-uno-che-lancia-i-gattini-dal-cavalcavi": {
+   "w": 255,
+   "h": 288
+  },
+  "c-un-usuraio-che-si-e-preso-la-casa-a-un": {
+   "w": 255,
+   "h": 302
+  },
+  "c-un-finto-medico-che-vende-cure-miracol": {
+   "w": 198,
+   "h": 300
+  },
+  "c-il-padrone-di-una-fabbrica-che-scarica": {
+   "w": 253,
+   "h": 302
+  },
+  "c-uno-stalker-che-conosce-i-tuoi-orari-m": {
+   "w": 203,
+   "h": 300
+  },
+  "c-un-politico-che-ha-rubato-i-soldi-dell": {
+   "w": 228,
+   "h": 300
+  },
+  "c-un-professore-che-boccia-apposta-chi-n": {
+   "w": 213,
+   "h": 302
+  },
+  "c-uno-che-picchia-la-fidanzata-e-poi-pos": {
+   "w": 191,
+   "h": 295
+  },
+  "c-un-piromane-che-ha-bruciato-un-bosco-p": {
+   "w": 188,
+   "h": 303
+  },
+  "c-un-allevatore-di-cani-che-li-tiene-in": {
+   "w": 249,
+   "h": 303
+  },
+  "c-uno-che-ha-comprato-la-laurea-e-ora-fa": {
+   "w": 234,
+   "h": 297
+  },
+  "c-un-manager-che-ha-licenziato-300-perso": {
+   "w": 269,
+   "h": 300
+  },
+  "c-un-commercialista-che-ruba-ai-suoi-cli": {
+   "w": 282,
+   "h": 295
+  },
+  "c-uno-che-parcheggia-sul-posto-dei-disab": {
+   "w": 277,
+   "h": 300
+  },
+  "c-uno-che-ha-ghostato-la-fidanzata-dopo": {
+   "w": 226,
+   "h": 292
+  },
+  "c-uno-che-insulta-i-bambini-online-per-s": {
+   "w": 285,
+   "h": 269
+  },
+  "c-un-circo-che-tiene-le-scimmie-incatena": {
+   "w": 267,
+   "h": 310
+  },
+  "c-un-giornalista-che-inventa-notizie-per": {
+   "w": 239,
+   "h": 305
+  },
+  "c-un-finto-mago-che-spilla-soldi-alle-ve": {
+   "w": 292,
+   "h": 315
+  },
+  "c-un-sommelier-che-riempie-le-bottiglie": {
+   "w": 229,
+   "h": 300
   }
  },
  "sfondi": [
@@ -424,7 +520,15 @@
   "i-un-ferroviere-al-suo-ultimo-giorno-pri",
   "i-un-avvocata-che-difende-gratis-chi-non",
   "i-un-gelataio-che-regala-il-cono-ai-bamb",
-  "c-un-banchiere-che-ha-fatto-fallire-i-ri"
+  "c-un-banchiere-che-ha-fatto-fallire-i-ri",
+  "c-uno-che-si-finge-cieco-per-saltare-la",
+  "c-uno-che-scarica-l-amianto-nel-bosco",
+  "c-un-evasore-fiscale-con-tre-yacht-intes",
+  "c-un-truffatore-che-fa-phishing-con-fint",
+  "c-uno-che-vende-vaccini-falsi",
+  "c-un-costruttore-che-ha-usato-cemento-de",
+  "c-un-ristoratore-che-serve-pesce-scaduto",
+  "c-un-truffatore-di-matrimoni-che-ha-spos"
  ],
  "griglie": {
   "griglia-01": {
@@ -579,6 +683,50 @@
     "i-un-gelataio-che-regala-il-cono-ai-bamb",
     "c-un-banchiere-che-ha-fatto-fallire-i-ri"
    ]
+  },
+  "griglia-08": {
+   "ok": [
+    "c-uno-spacciatore-fuori-da-una-scuola-me",
+    "c-il-capo-che-ti-ha-licenziato-con-un-me",
+    "c-un-neonazista-con-la-testa-rasata-e-un",
+    "c-un-padrone-di-casa-che-affitta-un-sott",
+    "c-uno-che-lancia-i-gattini-dal-cavalcavi",
+    "c-un-usuraio-che-si-e-preso-la-casa-a-un",
+    "c-un-finto-medico-che-vende-cure-miracol",
+    "c-il-padrone-di-una-fabbrica-che-scarica",
+    "c-uno-stalker-che-conosce-i-tuoi-orari-m",
+    "c-un-politico-che-ha-rubato-i-soldi-dell",
+    "c-un-professore-che-boccia-apposta-chi-n",
+    "c-uno-che-picchia-la-fidanzata-e-poi-pos"
+   ],
+   "tagliate": [
+    "c-uno-che-si-finge-cieco-per-saltare-la",
+    "c-uno-che-scarica-l-amianto-nel-bosco",
+    "c-un-evasore-fiscale-con-tre-yacht-intes",
+    "c-un-truffatore-che-fa-phishing-con-fint"
+   ]
+  },
+  "griglia-09": {
+   "ok": [
+    "c-un-piromane-che-ha-bruciato-un-bosco-p",
+    "c-un-allevatore-di-cani-che-li-tiene-in",
+    "c-uno-che-ha-comprato-la-laurea-e-ora-fa",
+    "c-un-manager-che-ha-licenziato-300-perso",
+    "c-un-commercialista-che-ruba-ai-suoi-cli",
+    "c-uno-che-parcheggia-sul-posto-dei-disab",
+    "c-uno-che-ha-ghostato-la-fidanzata-dopo",
+    "c-uno-che-insulta-i-bambini-online-per-s",
+    "c-un-circo-che-tiene-le-scimmie-incatena",
+    "c-un-giornalista-che-inventa-notizie-per",
+    "c-un-finto-mago-che-spilla-soldi-alle-ve",
+    "c-un-sommelier-che-riempie-le-bottiglie"
+   ],
+   "tagliate": [
+    "c-uno-che-vende-vaccini-falsi",
+    "c-un-costruttore-che-ha-usato-cemento-de",
+    "c-un-ristoratore-che-serve-pesce-scaduto",
+    "c-un-truffatore-di-matrimoni-che-ha-spos"
+   ]
   }
  },
  "fonti": {
@@ -594,8 +742,10 @@
   "griglia-04.png": "1cf3d326a983b56e93511c6928b59b02",
   "griglia-05.png": "75138e9e9b37d54b53bc066d80651272",
   "griglia-06.png": "bdbf0c2b17c3824305ad384bb6f3e50f",
-  "griglia-07.png": "a49413534cf8841ab003a8bb0d8c7e28"
+  "griglia-07.png": "a49413534cf8841ab003a8bb0d8c7e28",
+  "griglia-08.png": "4a6f9b3b102949cf37f62ff715474581",
+  "griglia-09.png": "ace948e417c0d989c3e0122cd05d71a2"
  },
- "aggiornato": "2026-12-19T13:27:15+00:00",
+ "aggiornato": "2026-12-19T13:27:56+00:00",
  "controllo": "controllo.webp"
 }
