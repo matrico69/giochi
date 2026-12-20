@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797798291955,
+ "aggiornato": 1797798302817,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -155,10 +155,17 @@
     "u-demoni",
     "t-diavolo",
     "b-inferno",
-    "b-sangue"
+    "b-sangue",
+    "a-angioletto",
+    "a-vampirino",
+    "a-fantasmino",
+    "a-ufo",
+    "a-scheletro",
+    "a-fenice2",
+    "a-robottino"
    ],
    "indossa": {
-    "animale": "a-diavoletto",
+    "animale": "a-robottino",
     "tema": "h-olimpo",
     "cornice": "f-inferno",
     "nome": "n-demone",
