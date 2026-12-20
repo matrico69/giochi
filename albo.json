@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771057752,
+ "aggiornato": 1797771069106,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -22,10 +22,19 @@
    "possiede": [
     "a-draghetto",
     "a-alieno",
-    "a-aquila"
+    "a-aquila",
+    "h-reale",
+    "h-olografico",
+    "h-stelleoro",
+    "h-diamante",
+    "h-aurorareale",
+    "h-trono",
+    "h-cielo-oro",
+    "h-olimpo"
    ],
    "indossa": {
-    "animale": "a-aquila"
+    "animale": "a-aquila",
+    "tema": "h-olimpo"
    },
    "serie": 0,
    "serieMax": 1,
