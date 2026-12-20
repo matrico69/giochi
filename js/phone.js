@@ -230,7 +230,7 @@ const TIPI = { scatola: '🎁 Scatole a sorpresa', animale: '🐾 Animali da com
 const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><i><b>${esc(me?.name || 'Nome')}</b></i></span>`
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}">1</span>`
+  : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}"><b>1</b></span>`
   : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}">${o.e}</i></span>`
   : `<span class="e">${o.e}</span>`;

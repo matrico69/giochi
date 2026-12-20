@@ -435,12 +435,12 @@ input { font: inherit; }
 .cornice-vapor { --cor: conic-gradient(#FF71CE, #01CDFE, #05FFA1, #B967FF, #FFFB96, #FF71CE); --cor-glow: rgba(185,103,255,.65); --cor-anim: cor-gira 4s linear infinite; }
 .cornice-aurora { --cor: conic-gradient(#00F5A0, #00D9F5, #7B2FF7, #00F5A0, #B5FFD9, #00F5A0); --cor-glow: rgba(0,245,160,.6); --cor-anim: cor-aurora 5s ease-in-out infinite; }
 .cornice-stellata { --cor: conic-gradient(#0B1D51, #1E3A8A, #FFD23C, #0B1D51, #3B5BDB, #FFE58A, #0B1D51); --cor-glow: rgba(255,210,60,.5); --cor-anim: cor-gira 12s linear infinite; }
-.cornice-radar { --cor: conic-gradient(rgba(61,220,151,0) 0 270deg, #3DDC97 330deg, #CFFFE6 360deg); --cor-glow: rgba(61,220,151,.6); --cor-anim: cor-gira 1.6s linear infinite; }
+.cornice-radar { --cor: conic-gradient(#0E4A33 0 270deg, #3DDC97 330deg, #CFFFE6 360deg); --cor-glow: rgba(61,220,151,.6); --cor-anim: cor-gira 1.6s linear infinite; }
 .cornice-ape { --cor: repeating-conic-gradient(#FFC800 0 20deg, #1A1A1A 20deg 40deg); --cor-glow: rgba(255,200,0,.45); --cor-anim: cor-scatti 3s steps(9) infinite; }
 @keyframes cor-aurora { 0%, 100% { transform: rotate(0); filter: hue-rotate(0); } 50% { transform: rotate(180deg); filter: hue-rotate(60deg) brightness(1.2); } }
 .nome-orosa { --nome: linear-gradient(90deg, #F7C6B5, #B76E79, #FFE4D9, #B76E79); }
 .nome-oceano { --nome: linear-gradient(90deg, #00B4D8, #90E0EF, #0077B6, #00B4D8); --nome-anim: nome-scorri 3.5s linear infinite; }
-.nome-lava { --nome: linear-gradient(90deg, #FF3D00, #3A0000, #FFB300, #FF3D00); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,61,0,.7)); }
+.nome-lava { --nome: linear-gradient(90deg, #FF3D00, #D42A00, #FFB300, #FF3D00); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,61,0,.7)); }
 .nome-vapor { --nome: linear-gradient(90deg, #FF71CE, #01CDFE, #05FFA1, #B967FF, #FF71CE); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-aurora { --nome: linear-gradient(90deg, #00F5A0, #00D9F5, #7B2FF7, #00F5A0); --nome-anim: nome-scorri 4s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(0,245,160,.6)); }
 .nome-glitch { --nome: linear-gradient(90deg, #00FFF0, #FF00C8, #FFFFFF, #00FFF0); --nome-anim: nome-glitch 2s steps(1) infinite; }
@@ -503,7 +503,7 @@ input { font: inherit; }
 .cornice-acciaio { --cor: conic-gradient(#5F6B7A, #E6EBF2, #8A96A6, #FFFFFF, #5F6B7A); --cor-glow: rgba(200,215,235,.65); --cor-anim: cor-brilla 3s ease-in-out infinite; }
 .nome-corsaro { --nome: linear-gradient(90deg, #C9A227, #FFF2B8, #8B1E1E, #C9A227); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-astronauta { --nome: linear-gradient(90deg, #4FC3FF, #FFFFFF, #B98BFF, #4FC3FF); --nome-anim: nome-scorri 2.5s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(79,195,255,.8)); }
-.nome-vampiro { --nome: linear-gradient(90deg, #FF2D2D, #8B0000, #FF5E5E, #8B0000); --nome-anim: nome-scorri 3.5s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,0,0,.6)); }
+.nome-vampiro { --nome: linear-gradient(90deg, #FF2D2D, #D4142E, #FF5E5E, #D4142E); --nome-anim: nome-scorri 3.5s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,0,0,.6)); }
 .nome-eroe { --nome: linear-gradient(90deg, #E5394F, #FFD25C, #3F7BFF, #E5394F); --nome-anim: nome-scorri 2s linear infinite; }
 .nome-campione { --nome: linear-gradient(90deg, #FFE58A, #FFFFFF, #E0A800, #FFE58A); --nome-anim: nome-scorri 1.8s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,210,92,.9)); }
 .nome-collezionista { --nome: linear-gradient(90deg, #5ED6A8, #4FA8FF, #B98BFF, #FFD25C, #5ED6A8); --nome-anim: nome-scorri 3s linear infinite; }
@@ -543,7 +543,7 @@ input { font: inherit; }
 .nome-matrix { --nome: linear-gradient(180deg, #CFFFE0, #00FF66 45%, #00A040); --nome-anim: nome-glitch 2.4s steps(1) infinite; --nome-ombra: drop-shadow(0 0 6px rgba(0,255,102,.9)); }
 .nome-fenice { --nome: linear-gradient(0deg, #B3122E, #FF3D3D, #FF9A3D, #FFE066, #FF9A3D, #B3122E); --nome-anim: nome-scorri 1.8s linear infinite; --nome-ombra: drop-shadow(0 -2px 6px rgba(255,120,40,.95)); }
 .nome-diamante { --nome: linear-gradient(100deg, #9BD9F5, #FFFFFF 30%, #C9A8FF 50%, #FFFFFF 70%, #9BD9F5); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(200,240,255,1)); }
-.nome-neonreale { --nome: linear-gradient(90deg, #FF2E93, #FFE066, #00FF9C, #2BD9FF, #B967FF, #FF2E93); --nome-anim: nome-scorri 1s linear infinite; --nome-ombra: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px rgba(255,46,147,.9)); }
+.nome-neonreale { --nome: linear-gradient(90deg, #FF2E93, #FFE066, #00FF9C, #2BD9FF, #B967FF, #FF2E93); --nome-anim: nome-scorri 2s linear infinite; --nome-ombra: drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 8px rgba(255,46,147,.8)); }
 
 .mossa-vortice { --mossa: mo-vortice 3.2s ease-in-out infinite; }
 @keyframes mo-vortice { 0%, 40%, 100% { transform: rotate(0) scale(1); } 60% { transform: rotate(540deg) scale(.7); } 75% { transform: rotate(720deg) scale(1.15); } 85% { transform: rotate(720deg) scale(1); } }
@@ -576,7 +576,7 @@ input { font: inherit; }
 .nome-zaffiro { --nome: linear-gradient(90deg, #1B3FB5, #7FA6FF, #FFFFFF, #2E6BFF, #1B3FB5); --nome-anim: nome-scorri 2.6s linear infinite; }
 .nome-caramello { --nome: linear-gradient(180deg, #FFE0A3, #E0902E 60%, #A35A12); }
 .nome-pistacchio { --nome: linear-gradient(180deg, #E6F7C0, #A8D55E 60%, #6E9A2A); }
-.nome-tigre { --nome: repeating-linear-gradient(110deg, #FFB347 0 22px, #FF8A1F 22px 30px, #3A2208 30px 33px); --nome-anim: nome-scorri 6s linear infinite; }
+.nome-tigre { --nome: linear-gradient(105deg, #FFB347 0 14%, #C05200 14% 18%, #FF9A2E 18% 38%, #C05200 38% 42%, #FFB347 42% 62%, #C05200 62% 66%, #FF9A2E 66% 86%, #C05200 86% 90%, #FFB347 90%); --nome-anim: nome-scorri 6s linear infinite; }
 .nome-bubble { --nome: linear-gradient(90deg, #FF9DD2, #B8E8FF, #FFD1F0, #FF9DD2); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-notte { --nome: linear-gradient(90deg, #3A2A9E, #7FA6FF, #FFF6C8, #7FA6FF, #3A2A9E); --nome-anim: nome-scorri 4s linear infinite; }
 
@@ -608,7 +608,7 @@ input { font: inherit; }
 @keyframes cor-portale { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.08); filter: hue-rotate(90deg) brightness(1.3); } 100% { transform: rotate(360deg) scale(1); } }
 .nome-plasma { --nome: linear-gradient(90deg, #2BD9FF, #FFFFFF, #B967FF, #FFFFFF, #2BD9FF); --nome-anim: nome-plasma .9s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(43,217,255,1)); }
 @keyframes nome-plasma { 0% { background-position: 0 0; } 50% { background-position: 120% 0; } 52% { background-position: 30% 0; } 100% { background-position: 200% 0; } }
-.nome-eclissi { --nome: linear-gradient(90deg, #111, #111 40%, #FFE066 48%, #FFFFFF 50%, #FFE066 52%, #111 60%, #111); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,214,90,.95)); }
+.nome-eclissi { --nome: linear-gradient(90deg, #111, #111 40%, #FFE066 48%, #FFFFFF 50%, #FFE066 52%, #111 60%, #111); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 1.2px #FFE066) drop-shadow(0 0 1.2px #FFE066) drop-shadow(0 0 7px rgba(255,214,90,.9)); }
 .nome-cosmo { --nome: linear-gradient(90deg, #7B2FF7, #2BD9FF, #FFFFFF, #FF2E93, #7B2FF7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(123,47,247,.95)); }
 .mossa-meteora { --mossa: mo-meteora 3.4s ease-in infinite; }
 @keyframes mo-meteora { 0%, 55% { transform: none; opacity: 1; } 70% { transform: translate(18px, -24px) rotate(25deg) scale(.7); opacity: 0; } 71% { transform: translate(-18px, -30px) scale(.7); opacity: 0; } 88% { transform: translateY(4px) scale(1.12, .9); opacity: 1; } 100% { transform: none; } }
@@ -650,13 +650,13 @@ input { font: inherit; }
 .nome-pesca { --nome: linear-gradient(90deg, #FFB38A, #FFE0C2, #FF8F6B); --nome-anim: nome-scorri 4s linear infinite; }
 .nome-alba { --nome: linear-gradient(90deg, #FF8F6B, #FFD25C, #8FD1FF, #FF8F6B); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-cyber { --nome: linear-gradient(90deg, #FF00C8, #00FFF0, #FFE600, #FF00C8); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(0,255,240,.8)); }
-.nome-vulcano { --nome: linear-gradient(90deg, #FFB300, #FF3D00, #7A0A00, #FFB300); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,61,0,.8)); }
+.nome-vulcano { --nome: linear-gradient(90deg, #FFB300, #FF3D00, #E0301E, #FFB300); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,61,0,.8)); }
 .nome-perla { --nome: linear-gradient(90deg, #FFFFFF, #F3E8FF, #E2F6FF, #FFFFFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,255,255,.9)); }
 .nome-autunno { --nome: linear-gradient(90deg, #B3541E, #FFB347, #7A3B0F); --nome-anim: nome-scorri 4s linear infinite; }
 .nome-abisso { --nome: linear-gradient(90deg, #0096C7, #90E0EF, #C77DFF, #0096C7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(0,150,199,.8)); }
 .nome-fortuna { --nome: linear-gradient(90deg, #FFD23C, #FF3D3D, #FFD23C); --nome-anim: nome-scorri 4s linear infinite; }
 .nome-pastello { --nome: linear-gradient(90deg, #FFB3B3, #FFE0A3, #B8F2C8, #B3D9FF, #D9C2FF, #FFB3B3); --nome-anim: nome-scorri 3s linear infinite; }
-.nome-cioccolato { --nome: linear-gradient(90deg, #D9A066, #7A4A24, #D9A066); --nome-anim: nome-scorri 4s linear infinite; }
+.nome-cioccolato { --nome: linear-gradient(90deg, #E8B47A, #B07444, #E8B47A); --nome-anim: nome-scorri 4s linear infinite; }
 .nome-menta2 { --nome: linear-gradient(90deg, #B8FFD9, #5ED6A8, #2E9E4F); --nome-anim: nome-scorri 4s linear infinite; }
 .nome-pop { --nome: linear-gradient(90deg, #FFE600, #FF2E93, #00B4FF, #FFE600); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-infinito { --nome: linear-gradient(90deg, #FFFFFF, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFFFFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,240,200,1)); }

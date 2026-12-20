@@ -217,7 +217,7 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .wr-tasti .btn { flex: 1; text-decoration: none; }
 
 /* 🛍️ anteprime nel negozio (classi del look in theme.css) */
-.ng-cor { position: relative; width: 46px; height: 46px; display: grid; place-items: center; margin: 2px 0 4px; }
+.ng-cor { position: relative; width: 46px; height: 46px; display: grid; place-items: center; margin: 2px 0 4px; border-radius: 50%; background: radial-gradient(circle closest-side, #2A1840 calc(100% - 6px), transparent calc(100% - 5px)); }   /* fondo scuro come la TV: le cornici bianche/pastello prima non si vedevano */
 .ng-cor::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--cor);
   -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); animation: var(--cor-anim, none); }
 .ng-cor::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 10px 2px var(--cor-glow, transparent); z-index: -1; }
@@ -276,6 +276,8 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 /* anteprima sfondo podio, scatole, collezioni, statistiche */
 .ng-pod { width: 58px; height: 46px; margin: 2px 0 4px; border-radius: 12px 12px 4px 4px; position: relative; overflow: hidden; background: var(--pod); box-shadow: 0 0 10px 1px var(--pod-glow, transparent); display: grid; place-items: center; font-family: var(--font-title, inherit); font-size: 22px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 .ng-pod::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); }
+/* il numero sta SOPRA il motivo (prima i pois/le righe lo coprivano); ombra forte per i podi chiari */
+.ng-pod b, .ng-o .ng-pod b { position: relative; z-index: 1; font-size: inherit; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 8px rgba(42,24,64,.45); }
 .ng-o.raro { background: linear-gradient(160deg, #F3E8FF, #E2F6FF); box-shadow: 0 0 0 2px #B98BFF, 0 3px 0 #EADCF9; }
 .ng-o.raro.bloccato, .ng-o.premio.bloccato { opacity: .55; }   /* NIENTE filter: su iPhone Safari le carte sparivano o uscivano tagliate */
 .ng-o.premio { background: linear-gradient(160deg, #FFF6D6, #FFFDF4); box-shadow: 0 0 0 2px #FFD25C, 0 3px 0 #EADCF9; }
