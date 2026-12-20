@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797798316608,
+ "aggiornato": 1797798325507,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -172,12 +172,21 @@
     "f-cosmico2",
     "f-samurai",
     "f-oro2",
-    "f-arcobaleno27"
+    "f-arcobaleno27",
+    "n-angelico",
+    "n-cyber7",
+    "n-ghiaccio2",
+    "n-vampiro2",
+    "n-tossico7",
+    "n-reale2",
+    "n-cosmico2",
+    "n-samurai",
+    "n-oro2",
+    "n-arcobaleno2"
    ],
    "indossa": {
     "animale": "a-robottino",
     "tema": "h-olimpo",
-    "nome": "n-demone",
     "mossa": "m-trono",
     "podio": "p-trono2",
     "titolo": "t-goat",
