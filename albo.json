@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797781140516,
+ "aggiornato": 1797796434838,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -171,6 +171,28 @@
    "titoloLibero": "figa",
    "fumettoLibero": "sus",
    "sudoku": true
+  },
+  "juj": {
+   "nome": "juj",
+   "avatar": {
+    "pg": "giulia",
+    "skin": "bigbabol"
+   },
+   "pid": "P8w9njxts",
+   "telefoni": [
+    "P8w9njxts"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
   }
  },
  "serate": [
