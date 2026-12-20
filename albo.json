@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797770832516,
+ "aggiornato": 1797771057752,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -19,8 +19,14 @@
    "punti": 1,
    "medaglie": {},
    "monete": 650,
-   "possiede": [],
-   "indossa": {},
+   "possiede": [
+    "a-draghetto",
+    "a-alieno",
+    "a-aquila"
+   ],
+   "indossa": {
+    "animale": "a-aquila"
+   },
    "serie": 0,
    "serieMax": 1,
    "emoteTot": 7,
