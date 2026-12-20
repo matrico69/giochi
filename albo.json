@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797796498991,
+ "aggiornato": 1797796552652,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -194,7 +194,8 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "sudoku": true
+   "sudoku": true,
+   "emoteTot": 12
   }
  },
  "serate": [
@@ -445,6 +446,24 @@
    "emotePreferite": {
     "Pf3v4oed8": {
      "speciale": 2
+    }
+   },
+   "fusioni": []
+  },
+  {
+   "id": "2026-12-20-pqfo",
+   "inizio": 1797796545554,
+   "ultima": 1797796547650,
+   "partite": [],
+   "emote": {
+    "P8w9njxts": 12
+   },
+   "emotePreferite": {
+    "P8w9njxts": {
+     "esulta": 3,
+     "speciale": 4,
+     "ride": 2,
+     "applausi": 3
     }
    },
    "fusioni": []
