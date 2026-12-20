@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797797917291,
+ "aggiornato": 1797797922553,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -165,7 +165,7 @@
     "mossa": "m-trono",
     "podio": "p-trono2",
     "titolo": "t-goat",
-    "sfondo": "b-fuoco",
+    "sfondo": "b-inferno",
     "aura": "u-demoni",
     "festa": "e-oro"
    },
