@@ -214,7 +214,7 @@ function playerHello(peerId, msg) {
     if (p.peer && p.peer !== peerId) S.peers.delete(p.peer);
     p.name = clean(msg.name) || p.name; p.avatar = normalizzaAvatar(msg.avatar || p.avatar);
   }
-  p.lab = !!msg.lab;   // 🧪 telefono del laboratorio: non finisce nell'albo
+  p.lab = !!msg.lab; p.labTu = msg.lab === 'tu';   // 🧪 telefono del laboratorio: non finisce nell'albo
   const wasOff = !p.connected;
   p.peer = peerId; p.connected = true;
   S.peers.set(peerId, { kind: 'player', pid: p.id });
@@ -337,7 +337,10 @@ function mandaPortafoglio(p) { if (p?.peer) net?.send(p.peer, { t: 'portafoglio'
 // i comandi admin si sbloccano solo rimettendo il PIN sul telefono (il pid da solo non basta: è scritto in albo.json)
 const CREATORI = new Set(['Pf3v4oed8']);
 const adminSbloccato = new Set();   // peerId che hanno rimesso il PIN in questa sessione della TV
+// 🧪 nel laboratorio (TV con ?lab) il telefono 'tu' vede il pannello 🛠️, ma lo sblocca solo col PIN dell'account del creatore
+const adminLab = p => !!p && p.lab && p.labTu && new URLSearchParams(location.search).has('lab');
 function eCreatore(p) {
+  if (adminLab(p)) return true;
   if (!p || p.local || p.lab) return false;
   const g = voce(p.id);
   return !!g && CREATORI.has(g.pid) && !!g.pin;
@@ -373,7 +376,7 @@ function annuncio(testo, da) {
 async function comandoAdmin(p, m) {
   if (!eCreatore(p)) return;
   if (m.cmd === 'sblocca') {
-    const ok = await controllaPin(p.id, String(m.pin || ''));
+    const ok = await controllaPin(adminLab(p) ? [...CREATORI][0] : p.id, String(m.pin || ''));
     if (ok) adminSbloccato.add(p.peer);
     net.send(p.peer, { t: 'admin-sblocco', ok });
     return mandaAdmin();
