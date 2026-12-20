@@ -1030,6 +1030,11 @@
    "base": "corona",
    "nome": "Veni, vidi, vici",
    "emoji": "🏛️"
-  }
+  },
+  "faccia": [
+   534,
+   275,
+   245
+  ]
  }
 }
