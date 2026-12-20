@@ -234,6 +234,7 @@ function onMessage(m) {
 //  💰 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
 // ------------------------------------------------------------
 let borsa = null, tabNg = 'negozio', stats = null;
+const ORDINE_LIV = { comune: 0, raro: 1, epico: 2, leggendario: 3, creatore: 4 };
 const LIV = { comune: 'Comune', raro: 'Raro', epico: 'Epico', leggendario: 'Leggendario', creatore: 'Creatore' };
 const TIPI = { scatola: '🎁 Scatole a sorpresa', animale: '🐾 Animali da compagnia', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
 // anteprima dell'oggetto (stesse classi della TV, da theme.css)
@@ -279,7 +280,7 @@ function disegnaNegozio() {
     // 🛍️ negozio: solo quello che NON hai ancora (le scatole si consumano, restano) · 👗 guardaroba: quello che hai
     const visibile = o => guard ? b.possiede.includes(o.id) && o.tipo !== 'scatola' : (o.tipo === 'scatola' || !b.possiede.includes(o.id));
     corpo = Object.entries(TIPI).map(([t, nome]) => {
-      const lista = b.negozio.filter(o => o.tipo === t && visibile(o)).sort((x, y) => !!x.solo - !!y.solo);   // 👑 gli esclusivi del creatore SEMPRE in fondo alla categoria
+      const lista = b.negozio.filter(o => o.tipo === t && visibile(o)).sort((x, y) => (ORDINE_LIV[x.liv] ?? 0) - (ORDINE_LIV[y.liv] ?? 0) || (x.prezzo || 0) - (y.prezzo || 0));   // dal più comune al più raro (poi per prezzo); gli esclusivi del creatore SEMPRE in fondo
       return lista.length ? `<h3>${nome}</h3><div class="ng-griglia">${lista.map(carta).join('')}</div>` : '';
     }).join('') || `<div class="st-vuoto">${guard ? 'Il guardaroba è vuoto: compra qualcosa nel negozio! 🛍️' : 'Hai comprato tutto! 🎉'}</div>`;
   } else if (tabNg === 'collezioni') {
