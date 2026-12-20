@@ -839,3 +839,21 @@ input { font: inherit; }
 .sfondo-matrix { --sfondo: linear-gradient(180deg, #003D1A, #00D45C, #003D1A, #00D45C, #003D1A); --sfondo-anim: sfondo-muovi 2s linear infinite; }
 .sfondo-tramonto { --sfondo: linear-gradient(180deg, #FFD08A, #FF8F6B, #C94F9A, #5B3BA8, #FFD08A); --sfondo-anim: sfondo-muovi 6s linear infinite; }
 @keyframes sfondo-muovi { to { background-position: 100% 100%; } }
+
+/* 🎨 sfondi nuovi (dicembre 2026) */
+.sfondo-caramella { --sfondo: linear-gradient(135deg, #FFD1E8, #FFFFFF, #FF9CCB, #FFFFFF, #FFD1E8); --sfondo-anim: sfondo-muovi 4s linear infinite; }
+.sfondo-foresta { --sfondo: linear-gradient(160deg, #0B3D1E, #2E8B3E, #9BD46B, #2E8B3E, #0B3D1E); --sfondo-anim: sfondo-muovi 5s linear infinite; }
+.sfondo-ghiaccio { --sfondo: linear-gradient(160deg, #FFFFFF, #BDEBFF, #7CC8F5, #BDEBFF, #FFFFFF); --sfondo-anim: sfondo-muovi 4s linear infinite; }
+.sfondo-lava { --sfondo: linear-gradient(180deg, #2B0A05, #D9340E, #FFB000, #D9340E, #2B0A05); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.sfondo-notte { --sfondo: linear-gradient(160deg, #060B2B, #1B2A6B, #4B3A9E, #1B2A6B, #060B2B); --sfondo-anim: sfondo-muovi 6s linear infinite; }
+.sfondo-pesca { --sfondo: linear-gradient(135deg, #FFE0C2, #FFB38A, #FF8F7A, #FFB38A, #FFE0C2); --sfondo-anim: sfondo-muovi 5s linear infinite; }
+.sfondo-menta { --sfondo: linear-gradient(135deg, #D8FFF0, #7DE8C0, #3CC49A, #7DE8C0, #D8FFF0); --sfondo-anim: sfondo-muovi 5s linear infinite; }
+.sfondo-limone { --sfondo: linear-gradient(135deg, #FFFBC2, #FFE94D, #F5C800, #FFE94D, #FFFBC2); --sfondo-anim: sfondo-muovi 4s linear infinite; }
+.sfondo-viola { --sfondo: linear-gradient(135deg, #3A0F6B, #8E3FD9, #E58BFF, #8E3FD9, #3A0F6B); --sfondo-anim: sfondo-muovi 3.5s linear infinite; }
+.sfondo-sabbia { --sfondo: linear-gradient(160deg, #FFE9B0, #F0C078, #D99A4A, #F0C078, #FFE9B0); --sfondo-anim: sfondo-muovi 6s linear infinite; }
+/* 😈 demoniaco (creatore) */
+.sfondo-inferno { --sfondo: linear-gradient(180deg, #120000, #7A0A0A, #FF3B0F, #7A0A0A, #120000); --sfondo-anim: sfondo-muovi 2s linear infinite; }
+.sfondo-sangue { --sfondo: linear-gradient(135deg, #2A0006, #B3001B, #2A0006, #E0102E, #2A0006); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-inferno { --cor: conic-gradient(#120000, #FF2A0F, #FFB000, #8B0000, #120000, #FF2A0F, #120000); --cor-glow: rgba(255,40,10,.95); --cor-anim: cor-dragone 1.4s ease-in-out infinite; }
+.nome-demone { --nome: linear-gradient(90deg, #FF1A1A, #FF8A00, #FF1A1A, #8B0000, #FF1A1A); --nome-anim: nome-plasma 1.2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,20,20,1)); }
+.aura-demoni { --aura-e: '😈'; --aura-d: 2.6s; }

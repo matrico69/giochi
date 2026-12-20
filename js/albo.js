@@ -346,7 +346,7 @@ export const NEGOZIO = [
   N('ciliegia', '🍒', 'Nome ciliegia', 60), N('mare', '⛵', 'Nome marinaio', 70), N('elettrico', '⚡', 'Nome elettrico', 150), N('bosco', '🍄', 'Nome bosco incantato', 90),
   N('deserto', '🌵', 'Nome deserto', 60), N('pinguino', '🐧', 'Nome polo nord', 80), N('fumo', '🌫️', 'Nome nebbia', 90), { ...N('cristallo', '🔮', 'Nome di cristallo', 0), raro: true },
   M('pollo', '🐔', 'Danza del pollo', 80), M('pugile', '🥊', 'Pugile', 110), M('surf', '🏄', 'Surfista', 100), M('gatto', '🐈', 'Stiracchiata', 70),
-  M('lampo', '💡', 'Idea geniale', 90), M('altalena2', '🪁', 'Aquilone', 90), { ...M('stella', '🌟', 'Stella cadente', 0), raro: true }, T('patatina', '🍟', 'Patatina fritta', 30),
+  M('lampo', '💡', 'Idea geniale', 90), M('altalena2', '🪁', 'Aquilone', 90), { ...M('stella', '🌟', 'Stella cadente', 0), raro: true }, { ...T('patatina', '🍟', 'Patatina fritta', 0), raro: true },
   T('spaghetto', '🍝', 'Spaghetto scotto', 30), T('calzino', '🧦', 'Calzino spaiato', 30), T('ascensore', '🛗', 'Musica da ascensore', 40), T('wifi', '📶', 'Senza Wi-Fi', 40),
   T('ciabatta', '🩴', 'Ciabatta volante', 40), T('motorino', '🛵', 'Motorino truccato', 50), T('tifoso2', '📣', 'Ultrà del divano', 50), T('nonna', '👵', 'Nonna sprint', 60),
   T('parcheggio', '🅿️', 'Re del parcheggio', 50), T('selfie', '🤳', 'Selfie compulsivo', 50), T('meme', '😂', 'Meme vivente', 60), T('narratore', '📖', 'Narratore', 70),
@@ -402,10 +402,26 @@ export const NEGOZIO = [
   // ✨ aure (particelle attorno al busto), 🎆 festa sul podio, 🎨 sfondo del cerchio, 💬 fumetti, 👑 firma nelle foto
   ...[['scintille', '✨', 'Scintille'], ['petali', '🌸', 'Pioggia di petali'], ['neve', '❄️', 'Neve'], ['fulmini', '⚡', 'Fulmini'], ['note', '🎵', 'Note musicali'], ['fiamme', '🔥', 'Fiammelle'], ['cuori', '💖', 'Cuoricini'], ['stelle', '⭐', 'Stelle']].map(([id, e, n]) => ({ id: 'u-' + id, tipo: 'aura', e, nome: 'Aura: ' + n, prezzo: 0, css: id, solo: true })),
   ...[['fuochi', '💥', 'Fuochi d\'artificio'], ['oro', '💰', 'Pioggia d\'oro'], ['coriandoli', '🎊', 'Coriandoli'], ['cuori', '💖', 'Cuori in volo']].map(([id, e, n]) => ({ id: 'e-' + id, tipo: 'festa', e, nome: n, prezzo: 0, css: id, solo: true })),
-  ...[['aurora', '🌈', 'Aurora'], ['fuoco', '🔥', 'Fuoco'], ['oceano', '🌊', 'Oceano'], ['galassia', '🌌', 'Galassia'], ['oro', '🏅', 'Oro liquido'], ['arcobaleno', '🦄', 'Arcobaleno'], ['matrix', '🟩', 'Matrix'], ['tramonto', '🌇', 'Tramonto']].map(([id, e, n]) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: 0, css: id, solo: true })),
+  ...[['aurora', '🌈', 'Aurora'], ['fuoco', '🔥', 'Fuoco'], ['oceano', '🌊', 'Oceano'], ['galassia', '🌌', 'Galassia'], ['oro', '🏅', 'Oro liquido'], ['arcobaleno', '🦄', 'Arcobaleno'], ['matrix', '🟩', 'Matrix'], ['tramonto', '🌇', 'Tramonto']].map(([id, e, n], i) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: [60, 70, 70, 90, 120, 100, 90, 70][i] || 80, css: id })),
   ...[['pizza', 'Chi perde paga la pizza 🍕'], ['vinco', 'Oggi vinco io 😎'], ['perdere', 'Pronti a perdere? 😈'], ['rispetto', 'Rispettate il creatore 👑'], ['silenzio', 'Silenzio, si gioca! 🤫'], ['fatto', 'Questo gioco l\'ho fatto io 🛠️']].map(([id, frase]) => ({ id: 'x-' + id, tipo: 'fumetto', e: '💬', nome: frase.replace(/\s*\S+$/, ''), frase, prezzo: 0, solo: true })),
   { id: 'x-libero', tipo: 'fumetto', e: '✍️', nome: 'Fumetto a piacere', frase: 'Ciao a tutti!', libero: true, prezzo: 0, solo: true },
-  ...[['corona', '👑', 'Corona'], ['cilindro', '🎩', 'Cilindro'], ['cappellino', '🧢', 'Cappellino']].map(([id, e, n]) => ({ id: 'g-' + id, tipo: 'firma', e, nome: n + ' nelle foto', prezzo: 0, css: id, solo: true })),
+  // 🎨 sfondi nuovi per tutti (dicembre 2026)
+  ...[['caramella', '🍬', 'Caramella', 60], ['foresta', '🌲', 'Foresta', 70], ['ghiaccio', '🧊', 'Ghiaccio', 70], ['lava', '🌋', 'Lava', 90], ['notte', '🌙', 'Notte stellata', 80], ['pesca', '🍑', 'Pesca', 60], ['menta', '🍃', 'Menta', 60], ['limone', '🍋', 'Limone', 60], ['viola', '🔮', 'Magia viola', 100], ['sabbia', '🏜️', 'Deserto', 70]].map(([id, e, n, pr]) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: pr, css: id })),
+  // 😈 stile demoniaco, solo creatore
+  { ...C('inferno', '😈', 'Cornice infernale', 0), solo: true }, { ...N('demone', '😈', 'Nome demoniaco', 0), solo: true },
+  { ...T('redemoni', '😈', 'Re dei Demoni', 0), solo: true }, { ...T('diavolo', '👹', 'Il Diavolo in persona', 0), solo: true },
+  { id: 'u-demoni', tipo: 'aura', e: '😈', nome: 'Aura: Diavoletti', prezzo: 0, css: 'demoni', solo: true },
+  { id: 'b-inferno', tipo: 'sfondo', e: '🔥', nome: 'Sfondo Inferno', prezzo: 0, css: 'inferno', solo: true },
+  { id: 'b-sangue', tipo: 'sfondo', e: '🩸', nome: 'Sfondo Sangue', prezzo: 0, css: 'sangue', solo: true },
+  { ...AN('diavoletto', '👹', 'Diavoletto', 0, 'fluttua'), solo: true },
+  // 🐱 gattini di altre razze
+  { ...AN('gatto-nero', '🐈‍⬛', 'Gattino nero', 55), }, { ...AN('gatto-tigrato', '🐈', 'Gattino tigrato', 55) },
+  { ...AN('gatto-rosso', '🐱', 'Gattino rosso', 55), tinta: 'hue-rotate(-22deg) saturate(1.8)' },
+  { ...AN('gatto-grigio', '🐱', 'Gattino grigio', 55), tinta: 'grayscale(1)' },
+  { ...AN('gatto-bianco', '🐱', 'Gattino bianco', 60), tinta: 'grayscale(1) brightness(1.6)' },
+  { ...AN('gatto-siamese', '🐱', 'Gattino siamese', 60), tinta: 'sepia(.8) brightness(.85)' },
+  { ...AN('gatto-blu', '🐱', 'Gattino blu', 60), tinta: 'hue-rotate(150deg) saturate(1.6)' },
+  { ...AN('gatto-rosa', '😺', 'Gattino felice', 55) },
   { ...AN('mutaforma', '🦄', 'Animale mutaforma', 0, 'salta'), solo: true, cicla: ['🐶', '🐱', '🦊', '🐼', '🐸', '🐙', '🦁', '🐧', '🦄', '🐲'] },
   { ...T('libero', '✍️', 'Titolo a piacere', 0), solo: true, libero: true },
 ];
@@ -549,11 +565,10 @@ export function indossa(p, id) {
 export function look(pid) {
   const g = voce(pid); if (!g) return {};
   const i = g.indossa || {}, l = {};
-  for (const t of ['cornice', 'nome', 'mossa', 'podio', 'aura', 'festa', 'sfondo', 'firma']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
-  if (i.firma) { const o = oggetto(i.firma); if (o) l.firmaE = o.e; }
+  for (const t of ['cornice', 'nome', 'mossa', 'podio', 'aura', 'festa', 'sfondo']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
   if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = o.libero ? (g.titoloLibero ? `✍️ ${g.titoloLibero}` : `${o.e} Il Boss`) : `${o.e} ${o.nome}`; }
   if (i.fumetto) { const o = oggetto(i.fumetto); if (o) l.fumetto = o.libero ? (g.fumettoLibero || o.frase) : o.frase; }
-  if (i.animale) { const o = oggetto(i.animale); if (o) l.animale = { e: o.e, anim: o.anim || 'salta', ...(o.cicla ? { cicla: o.cicla } : {}) }; }
+  if (i.animale) { const o = oggetto(i.animale); if (o) l.animale = { e: o.e, anim: o.anim || 'salta', ...(o.cicla ? { cicla: o.cicla } : {}), ...(o.tinta ? { tinta: o.tinta } : {}) }; }
   const set = SET.find(st => st.pezzi.every(id => Object.values(i).includes(id)));
   if (set) { l.set = set.id; if (l.titolo) l.titolo = `✨ ${l.titolo} ✨`; }
   return l;

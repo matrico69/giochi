@@ -245,12 +245,11 @@ const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.c
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}"><b>1</b></span>`
   : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}"${o.cicla ? ` data-cicla="${o.cicla.join(' ')}"` : ''}>${o.e}</i></span>`
+  : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}"${o.cicla ? ` data-cicla="${o.cicla.join(' ')}"` : ''}${o.tinta ? ` style="filter:${o.tinta}"` : ''}>${o.e}</i></span>`
   : o.tipo === 'aura' ? `<span class="ng-aura"><span class="aura aura-${o.css}"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>🙂</b></span>`
   : o.tipo === 'sfondo' ? `<span class="ng-sfo sfondo-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'fumetto' ? `<span class="ng-fum"><i>${esc(o.libero ? (admin?.lista?.find(g => g.io)?.testi?.fumetto || o.frase) : o.frase)}</i></span>`
   : o.tipo === 'festa' ? `<span class="ng-festa"><span class="festa festa-${o.css}"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>${o.e}</b></span>`
-  : o.tipo === 'firma' ? `<span class="ng-firma"><i>${o.e}</i><b>🙂</b></span>`
   : `<span class="e">${o.e}</span>`;
 // 📱 tema del telefono: si ricorda anche prima di collegarsi
 function applicaTemaTel(css) {

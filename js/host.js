@@ -211,6 +211,7 @@ function onMessage(peerId, msg) {
   }
 }
 
+const corto = n => { const a = Array.from(String(n)); return a.length > 9 ? a.slice(0, 8).join('') + '…' : a.join(''); };   // nomi lunghi accorciati sulla TV
 const clean = s => String(s || '').trim().slice(0, 12);
 
 function playerHello(peerId, msg) {
@@ -340,7 +341,7 @@ function sendScreen(pid, msg) {
   if (p?.peer) net?.send(p.peer, msg);
 }
 // 🐾 animale + ✨ aura + 💬 fumetto (negozio): pezzi HTML condivisi tra lobby, barra punti e podio
-const petTag = (a, titolo) => a ? `<i class="pet pet-${a.anim}"${a.cicla ? ` data-cicla="${a.cicla.join(' ')}"` : ''}${titolo ? ` title="${titolo}"` : ''}>${a.e}</i>` : '';
+const petTag = (a, titolo) => a ? `<i class="pet pet-${a.anim}"${a.cicla ? ` data-cicla="${a.cicla.join(' ')}"` : ''}${a.tinta ? ` style="filter:${a.tinta} drop-shadow(0 3px 3px rgba(0,0,0,.35))"` : ''}${titolo ? ` title="${titolo}"` : ''}>${a.e}</i>` : '';
 const auraTag = l => l.aura ? `<span class="aura aura-${l.aura}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>` : '';
 const fumettoTag = l => l.fumetto ? `<div class="fumetto">${esc(l.fumetto)}</div>` : '';
 // 🦄 animale mutaforma: cambia faccia ogni 2,5 secondi
@@ -415,8 +416,8 @@ async function comandoAdmin(p, m) {
     case 'nuovo-codice': nuovoCodice(); return;
     case 'musica-mia': musica.impostaMia(!!m.on); toast(m.on ? `🎵 Musica di ${esc(p.name)}: quella del gioco si spegne` : '🎮 Torna la musica del gioco'); break;
     // nuovi comandi (dicembre 2026): sempre niente punti né vantaggi in partita
-    case 'regalo': if (q && !q.local) { const o = regalaOggetto(q); if (o) { toast(`🎁 ${esc(q.name)} riceve ${o.e} ${esc(o.nome)}!`); sfx.fanfare(); mandaPortafoglio(q); if (q.peer) net.send(q.peer, { t: 'negozio-esito', ok: true, msg: `🎁 Regalo del creatore: ${o.e} ${o.nome}!` }); } else toast(`🎁 ${esc(q.name)} ha già tutto!`); } break;
-    case 'monete-tutti': { const n = Math.max(0, Math.min(500, Number(m.n) || 50)); for (const x of playersList()) if (!x.local) { const g = scheda(x); g.monete = (g.monete || 0) + n; mandaPortafoglio(x); } salvaAlbo(); sfx.fanfare(); confetti({ count: 120 }); toast(`💰 +${n} a tutti, offre ${esc(p.name)}!`); break; }
+    case 'regalo': if (q && !q.local) { const o = regalaOggetto(q); if (o) { mandaPortafoglio(q); if (q.peer) net.send(q.peer, { t: 'negozio-esito', ok: true, msg: `🎁 Regalo del creatore: ${o.e} ${o.nome}!` }); } } break;
+    case 'monete-tutti': { const n = Math.max(0, Math.min(500, Number(m.n) || 50)); for (const x of playersList()) if (!x.local) { const g = scheda(x); g.monete = (g.monete || 0) + n; mandaPortafoglio(x); } salvaAlbo(); break; }
     case 'suono': if (SUONI_ADMIN.includes(m.s)) { audio.unlock?.(); m.s === 'applausi' || m.s === 'ride' ? sfx.emote(m.s) : sfx.speciale(m.s); } return;
     case 'pioggia': pioggia(String(m.e || '🎉')); return;
     case 'pausa': if (S.screen === 'game') setPaused(!S.paused); break;
@@ -641,7 +642,7 @@ function renderPlayers(newId) {
     const lk = look(p.id);
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${p.spett ? 'spett' : ''} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
       ${auraTag(lk)}<div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${petTag(lk.animale, 'animale da compagnia')}${fumettoTag(lk)}
-      <div class="nm"><span>${esc(p.name)}</span></div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
+      <div class="nm"><span>${esc(corto(p.name))}</span></div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}${p.spett ? '<div class="tag spett-tag" title="spettatore">👀</div>' : ''}
       ${p.id === S.capo && !gmCollegato() ? '<div class="corona" title="capo lobby">👑</div>' : ''}
@@ -728,7 +729,7 @@ async function showTorneo({ titolo = 'Classifica del torneo', nuovi = null } = {
     <h2>🏆 ${esc(titolo)}</h2>
     <p class="tsub">${S.torneo.partite.length ? S.torneo.partite.map(g => g.icona).join(' ') + ` · ${S.torneo.partite.length} ${S.torneo.partite.length === 1 ? 'partita' : 'partite'}` : 'Nessuna partita ancora'}</p>
     <div class="rows">${rows.map((r, i) => `<div class="brow" style="animation-delay:${i * .07}s;--pc:${COLORI[r.p.avatar?.colore] || '#B98BFF'}">
-      <div class="pos">${i + 1}</div>${renderBust(r.p.avatar, { size: 70 })}<div class="nm">${esc(r.p.name)}${r.vinte ? ` <small>🥇×${r.vinte}</small>` : ''}</div>
+      <div class="pos">${i + 1}</div>${renderBust(r.p.avatar, { size: 70 })}<div class="nm">${esc(corto(r.p.name))}${r.vinte ? ` <small>🥇×${r.vinte}</small>` : ''}</div>
       <div class="bar"><i data-w="${(r.punti / max) * 100}"></i></div><div class="pt">${r.punti}</div>${nuovi ? `<div class="gain">${nuovi[r.p.id] ? '+' + nuovi[r.p.id] : ''}</div>` : ''}</div>`).join('')}</div>
     <div class="press-next">Avanti: <b>SPAZIO</b> o dal game master</div>
   </div>`);
@@ -1116,7 +1117,7 @@ function renderScorebar(marks = {}) {
       e = el(`<div class="sb pop-in" data-id="${p.id}"><span class="av">${renderBust(p.avatar, { size: 62 })}</span><div class="col"><span class="n"></span><span class="s"></span></div></div>`);
       bar.appendChild(e);
     }
-    e.querySelector('.n').innerHTML = `<span>${esc(p.name)}</span>`;   // span: il colore del nome sta sul figlio, l'ombra sul padre (Safari)
+    e.querySelector('.n').innerHTML = `<span>${esc(corto(p.name))}</span>`;   // span: il colore del nome sta sul figlio, l'ombra sul padre (Safari)
     const lk = look(p.id);
     const cl = classiLook(lk);
     e.className = (e.className.replace(/\b(cornice|nome|mossa|sfondo)-\S+/g, '').trim() + ' ' + cl).trim();
@@ -1327,7 +1328,7 @@ function showScores({ title = 'Classifica', wait = true } = {}) {
   const box = openOverlay('scores', `<div class="board card">
     <h2>🏆 ${esc(title)}</h2>
     <div class="rows">${list.map((p, i) => `<div class="brow" style="animation-delay:${i * .07}s;--pc:${COLORI[p.avatar?.colore] || '#B98BFF'}">
-      <div class="pos">${i + 1}</div>${renderBust(p.avatar, { size: 70 })}<div class="nm">${esc(p.name)}</div>
+      <div class="pos">${i + 1}</div>${renderBust(p.avatar, { size: 70 })}<div class="nm">${esc(corto(p.name))}</div>
       <div class="bar"><i data-w="${(p.score / max) * 100}"></i></div><div class="pt">${p.score}</div></div>`).join('')}</div>
     <div class="press-next">Avanti: <b>SPAZIO</b> o dal game master</div>
   </div>`);
@@ -1345,7 +1346,7 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const [a, b, c] = list;
   const podioDi = p => { const c = look(p.id).podio; return c ? 'podio-' + c : ''; };
   const festaDi = p => { const c = look(p.id).festa; return c ? `<div class="festa festa-${c}" aria-hidden="true">${'<i></i>'.repeat(9)}</div>` : ''; };   // 🎆 festa sul podio (negozio, creatore)
-  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}">${festaDi(p)}<div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${petTag(look(p.id).animale)}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk"><span>${n}</span></div></div>` : `<div class="step ${cls}"></div>`;
+  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}">${festaDi(p)}<div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${petTag(look(p.id).animale)}</div><div class="nm">${esc(corto(p.name))}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk"><span>${n}</span></div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
@@ -1761,7 +1762,7 @@ window.caciara = { S, startGame, lobby, addPoints, timer, podium, intermezzo, ac
 window.caciara.regalaMonete = (pid, n) => {
   const p = S.players.get(pid); if (!p) return null;
   const g = scheda(p); g.monete = Math.max(0, (g.monete || 0) + (Number(n) || 0)); salvaAlbo();
-  mandaPortafoglio(p); toast(`💰 ${n > 0 ? '+' : ''}${n} a ${p.name}`);
+  mandaPortafoglio(p);
   return g.monete;
 };
 window.caciara.azzeraPin = pid => { azzeraPin(pid); return true; };

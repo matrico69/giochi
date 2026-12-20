@@ -233,7 +233,7 @@ export async function fotoRicordo() {
   const size = gente.length <= 3 ? 520 : gente.length <= 6 ? 420 : 300;
   const posa = (p, i) => {
     const l = look(p.id);
-    return `<div class="fo-p" style="--i:${i}; --s:${size}px">${l.firmaE ? `<i class="fo-firma">${l.firmaE}</i>` : ''}${H.renderAvatar(p.avatar, { size, emote: POSE[(i * 7 + p.name.length) % POSE.length] })}<b class="fo-n ${l.nome ? 'nome-' + l.nome : ''}">${esc(p.name)}</b>${l.titolo ? `<small>${esc(l.titolo)}</small>` : ''}</div>`;
+    return `<div class="fo-p" style="--i:${i}; --s:${size}px">${H.renderAvatar(p.avatar, { size, emote: POSE[(i * 7 + p.name.length) % POSE.length] })}<b class="fo-n ${l.nome ? 'nome-' + l.nome : ''}">${esc(p.name)}</b>${l.titolo ? `<small>${esc(l.titolo)}</small>` : ''}</div>`;
   };
   const data = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const o = H.openOverlay('foto', `<div class="foto"><div class="fo-cornice"><div class="fo-set">
@@ -278,8 +278,6 @@ async function inviaFoto(gente, data) {
       const p = lista[i], av = normalizzaAvatar(p.avatar), s = av?.pg && pgSkin(av);
       const x = x0 + i * passo;
       if (s) { const img = await caricaImg(new URL('../' + s.img + (s.v ? '?v=' + s.v : ''), import.meta.url).href); if (img) g.drawImage(img, x - h / 2, yPiedi - h, h, h); }
-      const fir = look(p.id).firmaE;   // 👑 firma del creatore sopra la testa
-      if (fir) { g.font = font(Math.round(h * .17)); g.textAlign = 'center'; g.fillText(fir, x, yPiedi - h * .83); }
       g.font = font(Math.max(34, Math.round(h / 16))); g.textAlign = 'center'; g.lineWidth = 8; g.strokeStyle = 'rgba(30,10,50,.75)'; g.strokeText(p.name, x, yPiedi + 6); g.fillStyle = '#fff'; g.fillText(p.name, x, yPiedi + 6);
     }
   }
