@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771103366,
+ "aggiornato": 1797771124127,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -76,14 +76,24 @@
     "m-fulmine",
     "m-levita2",
     "m-imperatore",
-    "m-cometa"
+    "m-cometa",
+    "p-creatore",
+    "p-supernova",
+    "p-matrix",
+    "p-trono",
+    "p-eclissi",
+    "p-arcobalenoreale",
+    "p-infinito",
+    "p-trono2",
+    "p-mondo"
    ],
    "indossa": {
     "animale": "a-aquila",
     "tema": "h-olimpo",
     "cornice": "f-mondo",
     "nome": "n-mondo",
-    "mossa": "m-cometa"
+    "mossa": "m-cometa",
+    "podio": "p-mondo"
    },
    "serie": 0,
    "serieMax": 1,
