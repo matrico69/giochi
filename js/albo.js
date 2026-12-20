@@ -551,7 +551,7 @@ export const classiLook = l => [...['cornice', 'nome', 'mossa'].filter(t => l[t]
 export function portafoglio(pid, creatore = false) {
   const g = voce(pid) || { monete: 0, possiede: [], indossa: {} };
   return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: creatore ? NEGOZIO : NEGOZIO.filter(o => !o.solo), collezioni: COLLEZIONI, set: SET,
-    imprese: voce(pid) ? IMPRESE.map(im => ({ id: im.id, e: im.e, nome: im.nome, ob: im.ob, val: Math.min(im.ob, im.val(g)), premio: premioImpresa(im.id)?.id })) : [], creatore };
+    sudoku: !!(g.sudoku && g.pin), imprese: voce(pid) ? IMPRESE.map(im => ({ id: im.id, e: im.e, nome: im.nome, ob: im.ob, val: Math.min(im.ob, im.val(g)), premio: premioImpresa(im.id)?.id })) : [], creatore };
 }
 
 // ---------- 📊 statistiche personali (telefono) ----------
@@ -608,6 +608,9 @@ async function hashPin(pid, pin) {
 }
 // x = chiave o pid; il sale è il telefono principale della voce (non cambia se cambia il nome)
 export const haPin = x => !!voce(x)?.pin;
+// 🧩 sudoku da spettatore: lo accende/spegne l'admin per un giocatore col PIN (serve il PIN, se no chiunque col suo nome lo avrebbe)
+export const haSudoku = x => { const g = voce(x); return !!(g?.sudoku && g.pin); };
+export function impostaSudoku(x, on) { const g = voce(x); if (!g || LAB.has(x)) return; if (on) g.sudoku = true; else delete g.sudoku; salvaAlbo(); }
 export async function impostaPin(p, pin) { const g = scheda(p); g.pin = await hashPin(g.pid, pin); salvaAlbo(); }
 export async function controllaPin(x, pin) { const g = voce(x); return !!g?.pin && g.pin === await hashPin(g.pid, pin); }
 export function azzeraPin(x) { const g = voce(x); if (g?.pin) { delete g.pin; salvaAlbo(); } }

@@ -10,6 +10,7 @@ import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, confetti, botton
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
+import { apriSudoku, chiudiSudoku } from './sudoku.js';
 // 🐞 gli errori del telefono vanno alla TV, che li scrive nelle segnalazioni automatiche (non nel laboratorio)
 ascoltaErrori(e => { if (!postoLab) room?.send({ t: 'errore', ...e, vista: lastScreen ? [lastScreen.game, lastScreen.sub || lastScreen.view].filter(Boolean).join('/') : '', ua: navigator.userAgent.slice(0, 200) }); });
 
@@ -176,6 +177,7 @@ function onMessage(m) {
     case 'you':
       me = m.player; if (m.sp) spTv = m.sp; drawHeader(); disegnaSpeciale();
       if (spettDopo === undefined) spett = !!me?.spett;
+      aggiornaSudoku();
       if (!joined) { joined = true; screen('p-main'); }
       disegnaCapo();
       break;
@@ -191,8 +193,8 @@ function onMessage(m) {
       render(m);
       break;
     case 'capo': capo = m; disegnaCapo(); break;
-    case 'spett-stato': spett = !!m.on; spettDopo = m.dopo; aggiornaPillola(); break;
-    case 'portafoglio': borsa = m; disegnaBorsa(); applicaTemaTel(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
+    case 'spett-stato': spett = !!m.on; spettDopo = m.dopo; aggiornaPillola(); aggiornaSudoku(); break;
+    case 'portafoglio': borsa = m; aggiornaSudoku(); disegnaBorsa(); applicaTemaTel(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
     case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
     case 'impresa': vibrate([60, 40, 60, 40, 160]); conferma({ e: '🎯', titolo: 'Impresa completata!', testo: m.lista.map(o => `${o.e} ${o.nome}`).join(', ') + ' è nel tuo armadio: aprilo dal 🛍️ e indossalo!', si: 'Evvai!', no: 'Dopo' }).then(ok => ok && apriNegozio('negozio')); break;
     case 'stats': stats = m.dati || false; if (!$('#negozio').classList.contains('hidden') && tabNg === 'stats') disegnaNegozio(); break;
@@ -509,6 +511,13 @@ function disegnaVeloPausa(nuova = false) {
 const sonoCapo = () => capo?.attivo && capo.id === pid;
 // 👀 spettatore: la ⚙️ c'è per TUTTI (gialla solo per il capo); nella pillola la voce 👀/🙋
 let spett = false, spettDopo;
+// 🧩 sudoku: solo per chi ha il permesso (dall'admin, arriva col portafoglio) e solo mentre guarda
+function aggiornaSudoku() {
+  const ok = !!borsa?.sudoku && spett && !postoLab;
+  $('#b-sudoku').classList.toggle('hidden', !ok);
+  if (!ok) chiudiSudoku();
+}
+$('#b-sudoku').onclick = () => { sfx.pop(); $('#em-tray').classList.add('hidden'); apriSudoku(); };
 function disegnaCapo() {
   $('#b-capo').classList.toggle('hidden', !joined);
   $('#b-capo').classList.toggle('capobtn', sonoCapo());
@@ -729,7 +738,7 @@ function disegnaAdmin() {
     ${admin.lista.map(g => `<div class="adm-g" data-id="${esc(g.id)}">
       <div class="adm-chi">${renderBust(g.avatar, { size: 44 })}<span><b>${esc(g.name)}${g.capo ? ' 👑' : ''}</b><small>${g.monete} 💰 · ${g.local ? '📺 senza telefono' : g.pin ? '🔑 PIN' : 'niente PIN'}${g.on || g.local ? '' : ' · scollegato'}</small></span></div>
       <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>${g.local ? '' : '<button data-a="regalo">🎁</button>'}
-      ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
+      ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin && !g.local ? `<button data-a="sudoku" class="${g.sudoku ? 'on' : ''}">🧩${g.sudoku ? ' sì' : ''}</button>` : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
     </div>`;
   d.querySelector('.adm-box').onclick = async e => {
     const b = e.target.closest('[data-a]'); if (!b) return;
