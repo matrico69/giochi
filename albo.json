@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771124127,
+ "aggiornato": 1797771141937,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -85,7 +85,33 @@
     "p-arcobalenoreale",
     "p-infinito",
     "p-trono2",
-    "p-mondo"
+    "p-mondo",
+    "t-creatore",
+    "t-boss",
+    "t-dio",
+    "t-admin",
+    "t-viva",
+    "t-mente",
+    "t-designer",
+    "t-imperatore",
+    "t-goat",
+    "t-futuro",
+    "t-padrone",
+    "t-codice",
+    "t-architetto",
+    "t-rederere",
+    "t-fondatore",
+    "t-mrcaciara",
+    "t-onnipotente",
+    "t-incognito",
+    "t-sviluppatore",
+    "t-sommo",
+    "t-padreterno",
+    "t-bigboss",
+    "t-caciaraverse",
+    "t-patch",
+    "t-fuorilegge",
+    "t-mastermind"
    ],
    "indossa": {
     "animale": "a-aquila",
@@ -93,7 +119,8 @@
     "cornice": "f-mondo",
     "nome": "n-mondo",
     "mossa": "m-cometa",
-    "podio": "p-mondo"
+    "podio": "p-mondo",
+    "titolo": "t-mastermind"
    },
    "serie": 0,
    "serieMax": 1,
