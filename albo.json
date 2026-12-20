@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771879185,
+ "aggiornato": 1797771897477,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -115,7 +115,8 @@
     "t-fuorilegge",
     "t-mastermind",
     "t-astrologo",
-    "a-mutaforma"
+    "a-mutaforma",
+    "t-libero"
    ],
    "indossa": {
     "animale": "a-mutaforma",
@@ -124,7 +125,7 @@
     "nome": "n-infinito",
     "mossa": "m-trono",
     "podio": "p-trono2",
-    "titolo": "t-astrologo"
+    "titolo": "t-libero"
    },
    "serie": 0,
    "serieMax": 1,
