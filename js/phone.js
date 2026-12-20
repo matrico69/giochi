@@ -170,7 +170,9 @@ function onMessage(m) {
       localStorage.removeItem('caciara-admin-pin'); store.setItem('caciara-ha-pin', pid); document.querySelector('.profilo-modale')?.remove(); toast('🔑 PIN cambiato!', 2200); vibrate([30, 30, 30]); break;
     case 'nome-preso': nomePreso(m); break;
     case 'admin': admin = m; $('#b-admin').classList.remove('hidden');
-      { const ricordato = !postoLab && localStorage.getItem('caciara-admin-pin'); if (!m.sbloccato && ricordato && !pinAdminProvato) { pinAdminProvato = ricordato; room?.send({ t: 'admin', cmd: 'sblocca', pin: ricordato }); } }   // il telefono si ricorda il PIN: sblocca da solo if (document.querySelector('.admin-modale')) disegnaAdmin(); break;
+      { const ricordato = !postoLab && localStorage.getItem('caciara-admin-pin'); if (!m.sbloccato && ricordato && !pinAdminProvato) { pinAdminProvato = ricordato; room?.send({ t: 'admin', cmd: 'sblocca', pin: ricordato }); } }   // il telefono si ricorda il PIN: sblocca da solo
+      if (document.querySelector('.admin-modale')) disegnaAdmin();
+      break;
     case 'admin-sblocco': if (!m.ok) { localStorage.removeItem('caciara-admin-pin'); pinAdminProvato = null; padAdmin?.reset('PIN sbagliato', true); } else { if (pinAdminProvato) localStorage.setItem('caciara-admin-pin', pinAdminProvato); pinAdminProvato = null; toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
     case 'pin-chiedi':
       if (postoLab) break;
