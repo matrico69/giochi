@@ -1,11 +1,9 @@
 {
  "firme": [
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «☕ Cucinetta»  ⟷  p ««Slide in sala riunioni col CEO.»»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🐛 Nascondere un bug enorme»  ⟷  span.e «🎨»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🌆 Terrazzo»  ⟷  p ««Slide in sala riunioni col CEO.»»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🧹 Sgabuzzino»  ⟷  p ««Slide in sala riunioni col CEO.»»",
-  "pavimento|grafica|tel#: sovrapposti: b «#»  ⟷  span «Àèìòù Ñandú #»",
+  "onda|grafica|tv: sovrapposti: b «« QUANDO IL WIFI SALTA »»  ⟷  i «+#»",
+  "onda|grafica|tv: sovrapposti: i «+#»  ⟷  i «+#»",
+  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «+#»",
   "sarabanda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «🔒»"
  ],
- "quando": "2026-12-19T16:53:41"
+ "quando": "2026-12-20T03:54:52"
 }
