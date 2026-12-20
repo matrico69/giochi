@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797798995008,
+ "aggiornato": 1797799005666,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -232,7 +232,7 @@
     "aura": "u-fiamme",
     "sfondo": "b-vampiro2",
     "nome": "n-eclissi",
-    "cornice": "f-sole"
+    "cornice": "f-angelico"
    },
    "serie": 0,
    "serieMax": 1,
