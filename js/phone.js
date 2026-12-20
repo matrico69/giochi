@@ -128,7 +128,7 @@ function connect() {
 }
 
 function hello() {
-  room.send({ t: 'hello', pid, name: profile.name, avatar: profile.avatar, lab: !!postoLab });
+  room.send({ t: 'hello', pid, name: profile.name, avatar: profile.avatar, lab: postoLab === 'tu' ? 'tu' : !!postoLab });
 }
 
 // ------------------------------------------------------------
