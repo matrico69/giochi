@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797796921458,
+ "aggiornato": 1797796928797,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -188,7 +188,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 7550,
+   "monete": 7410,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -202,12 +202,13 @@
     "m-sbadiglio",
     "m-freddo",
     "m-batticuore",
-    "m-headbang"
+    "m-headbang",
+    "m-disco"
    ],
    "indossa": {
     "nome": "n-astronauta",
     "cornice": "f-vampiro",
-    "mossa": "m-headbang",
+    "mossa": "m-disco",
     "animale": "a-gattino",
     "tema": "h-stelline"
    },
