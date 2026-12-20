@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797796674581,
+ "aggiornato": 1797796684402,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -188,14 +188,16 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 3050,
+   "monete": 2900,
    "possiede": [
     "n-tigre",
-    "f-rubino"
+    "f-rubino",
+    "m-trottola"
    ],
    "indossa": {
     "nome": "n-tigre",
-    "cornice": "f-rubino"
+    "cornice": "f-rubino",
+    "mossa": "m-trottola"
    },
    "serie": 0,
    "serieMax": 0,
