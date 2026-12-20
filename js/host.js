@@ -13,7 +13,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche, haSudoku, impostaSudoku } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped, fotoRicordo } from './serata.js';
 import { ascoltaErrori } from './errori.js';
 import * as GH from './github.js';
@@ -344,7 +344,7 @@ function eCreatore(p) {
 }
 const adminOk = p => eCreatore(p) && adminSbloccato.has(p.peer);
 function listaAdmin() {
-  return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
+  return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), sudoku: haSudoku(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
 }
 function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato(), musicaMia: musica.mia, schermo: S.screen, pausa: !!S.paused, emoteMute: !!S.emoteMute, overlay: !!S.overlay } : { t: 'admin', sbloccato: false }); }
 const SUONI_ADMIN = ['fanfara', 'applausi', 'ride', 'trombone', 'boom', 'tuono', 'stadio', 'magia', 'disco', 'mistero', 'razzo', 'fantasma'];
@@ -384,6 +384,7 @@ async function comandoAdmin(p, m) {
     case 'monete': if (q) window.caciara.regalaMonete(q.id, Math.max(-1000, Math.min(1000, Number(m.n) || 0))); break;
     case 'azzera-pin': if (q) { azzeraPin(q.id); toast(`🔑 PIN di ${esc(q.name)} azzerato`); if (q.peer) net.send(q.peer, { t: 'pin-chiedi', azzerato: true }); } break;
     case 'rimuovi': if (q && q.id !== p.id) removePlayer(q.id); break;
+    case 'sudoku': if (q && !q.local && haPin(q.id)) { impostaSudoku(q.id, !haSudoku(q.id)); mandaPortafoglio(q); } break;   // 🧩 solo sul telefono di chi lo riceve
     case 'capo': if (q && !gmCollegato()) { setCapo(q.id); toast(`👑 ${esc(q.name)} è il nuovo capo lobby`); } break;
     case 'annuncio': { const t = String(m.testo || '').trim().slice(0, 80); if (t) annuncio(t, p.name); break; }
     case 'coriandoli': sfx.fanfare(); confetti({ count: 260 }); break;

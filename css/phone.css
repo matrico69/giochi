@@ -446,3 +446,57 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .phead .me { min-width: 84px; }
 .phead { gap: 8px; }
 @media (max-width: 400px) { .phead { gap: 6px; padding-right: 8px; } .phead .fsbtn { width: 34px; height: 34px; font-size: 18px; } .phead .score { font-size: 1em; padding: .12em .55em; } }
+
+/* ============================================================
+   🧩 SUDOKU (solo per chi ha il permesso, in modalità spettatore)
+   ============================================================ */
+.sudokubtn { background: linear-gradient(135deg, #C9F2E2, #D9C8FF); }
+.phead:has(#b-sudoku:not(.hidden)) { gap: 6px; padding-right: 8px; }
+.phead:has(#b-sudoku:not(.hidden)) #b-fs { display: none; }
+.phead:has(#b-sudoku:not(.hidden)) .fsbtn { width: 34px; height: 34px; font-size: 18px; }
+#sudoku { position: fixed; inset: 0; z-index: 70; background: var(--tt-base, var(--card)); display: flex; justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px); animation: fade-in .2s both; }
+#sudoku.hidden { display: none; }
+.sdk-box { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.sdk-top { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 4px; box-shadow: 0 4px 0 #EADBC6; }
+.sdk-top b { flex: 1; font-family: var(--font-title); font-size: 1.15em; padding-left: 8px; }
+.sdk-x { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--card-2); color: var(--ink); font: 800 18px Nunito, system-ui, sans-serif; display: grid; place-items: center; }
+.sdk-info { display: flex; gap: 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#sdk-err { color: #D9443F; }
+.sdk-griglia { --bordo: #2A1840; width: min(100%, 58vh); aspect-ratio: 1; margin: 0 auto; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);
+  background: #fff; border: 3px solid var(--bordo); border-radius: 14px; overflow: hidden; box-shadow: 0 5px 0 #EADBC6; }
+.sdk-c { border: 0; border-right: 1px solid #D9CCE6; border-bottom: 1px solid #D9CCE6; background: #fff; padding: 0; min-width: 0; min-height: 0;
+  font: 800 min(7vw, 4.2vh) Nunito, system-ui, sans-serif; color: #6B4BD6; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.sdk-c:nth-child(9n) { border-right: 0; }
+.sdk-c:nth-child(n+73) { border-bottom: 0; }
+.sdk-c.bd-r { border-right: 2.5px solid var(--bordo); }
+.sdk-c.bd-b { border-bottom: 2.5px solid var(--bordo); }
+.sdk-c.fissa { color: var(--ink); }
+.sdk-c.vede { background: #F4EEFF; }
+.sdk-c.uguale { background: #E2D4FF; }
+.sdk-c.sel { background: #FFE58A; }
+.sdk-c.sbagliata { color: #D9443F; background: #FFE1E1; }
+.sdk-c.sel.sbagliata { background: #FFC9B0; }
+.sdk-note { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); padding: 1px; }
+.sdk-note i { font: 700 min(2.6vw, 1.5vh) Nunito, system-ui, sans-serif; font-style: normal; color: #8C7AA8; display: grid; place-items: center; line-height: 1; }
+.sdk-tasti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sdk-tasti button { border: 0; border-radius: 16px; background: #fff; color: var(--ink); padding: 6px 0; font: 800 13px Nunito, system-ui, sans-serif; box-shadow: 0 3px 0 #EADBC6; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sdk-tasti button span { font-size: 22px; line-height: 1.1; }
+.sdk-tasti button.on { background: #FFE58A; box-shadow: 0 3px 0 #E0B83A; }
+.sdk-num { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.sdk-num button { border: 0; border-radius: 14px; background: #fff; color: #6B4BD6; aspect-ratio: .78; font: 800 min(7.5vw, 34px) Nunito, system-ui, sans-serif; box-shadow: 0 3px 0 #EADBC6; padding: 0; }
+.sdk-num button.uguale { background: #E2D4FF; }
+.sdk-num button.finito { opacity: .25; }
+.sdk-menu { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.sdk-menu h2 { margin: 0 0 6px; }
+.sdk-logo { font-size: 72px; line-height: 1; }
+.sdk-liv { width: min(100%, 320px); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sdk-liv small { font-size: .7em; opacity: .75; }
+.sdk-facile { background: var(--menta); } .sdk-medio { background: var(--giallo); } .sdk-difficile { background: #FF9A7A; }
+.sdk-fatti { color: var(--ink-soft); margin: 4px 0 0; }
+.sdk-fine { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(42,24,64,.45); border-radius: 20px; animation: fade-in .3s both; }
+.sdk-fine-box { background: #fff; border-radius: 26px; padding: 22px; text-align: center; display: flex; flex-direction: column; gap: 10px; width: min(88%, 320px); box-shadow: 0 6px 0 #EADBC6; }
+.sdk-fine-box h2 { margin: 0; font-size: 2em; }
+.sdk-fine-box p { margin: 0; font-weight: 800; }
+.sdk-rec { color: #C98A00; }
+.adm-az button.on { background: #C9F2E2; box-shadow: inset 0 0 0 2px var(--menta); }
