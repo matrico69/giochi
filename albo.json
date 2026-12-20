@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771191945,
+ "aggiornato": 1797771198141,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -119,7 +119,7 @@
     "cornice": "f-infinito",
     "nome": "n-infinito",
     "mossa": "m-trono",
-    "podio": "p-mondo",
+    "podio": "p-trono2",
     "titolo": "t-mastermind"
    },
    "serie": 0,
