@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797772057163,
+ "aggiornato": 1797772067202,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -159,7 +159,7 @@
     "titolo": "t-goat",
     "sfondo": "b-tramonto",
     "fumetto": "x-libero",
-    "aura": "u-stelle",
+    "aura": "u-fiamme",
     "festa": "e-cuori",
     "firma": "g-cappellino"
    },
