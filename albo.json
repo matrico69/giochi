@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797798370133,
+ "aggiornato": 1797798386561,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -223,7 +223,7 @@
     "b-samurai"
    ],
    "indossa": {
-    "animale": "a-robottino",
+    "animale": "a-scheletro",
     "tema": "h-olimpo",
     "mossa": "m-trono",
     "podio": "p-trono2",
