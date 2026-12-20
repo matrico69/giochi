@@ -109,7 +109,7 @@ input { font: inherit; }
 }
 .btn:hover { filter: brightness(1.05); }
 .btn:active, .btn.pressed { transform: translateY(5px); box-shadow: 0 1px 0 var(--cd), 0 4px 8px -4px rgba(0,0,0,.4); }
-.btn[disabled] { filter: grayscale(.7) brightness(.85); opacity: .6; pointer-events: none; }
+.btn[disabled] { opacity: .5; pointer-events: none; }   /* niente filter: su Safari tagliava i bottoni (Inizia) */
 .btn.rosa   { --c: var(--rosa);   --cd: #C8557F; }
 .btn.menta  { --c: var(--menta);  --cd: #2E9C74; }
 .btn.cielo  { --c: var(--cielo);  --cd: #2F78C4; }

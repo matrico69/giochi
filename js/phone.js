@@ -285,20 +285,20 @@ function disegnaNegozio() {
     }).join('') || `<div class="st-vuoto">${guard ? 'Il guardaroba è vuoto: compra qualcosa nel negozio! 🛍️' : 'Hai comprato tutto! 🎉'}</div>`;
   } else if (tabNg === 'collezioni') {
     const nomeDi = id => { const o = b.negozio.find(x => x.id === id); return o ? `${o.e} ${o.nome}` : id; };
-    corpo = `<h3>🏆 Collezioni</h3><p class="ng-sub">Completa una collezione e il premio arriva da solo (non si compra!).</p>
+    corpo = `<h3>🏆 Collezioni</h3>
     ${(b.collezioni || []).map(c => {
       const ha = c.pezzi.filter(id => b.possiede.includes(id)).length, fatta = b.possiede.includes(c.premio);
       return `<div class="ng-col ${fatta ? 'fatta' : ''}"><div class="tt"><span>${c.e}</span>${esc(c.nome)}<small>${fatta ? '✅ Completa' : `${ha}/${c.pezzi.length}`}</small></div>
         <div class="pezzi">${c.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div>
         <div class="premio">🏆 Premio: ${esc(nomeDi(c.premio))}</div></div>`;
     }).join('')}
-    <h3>🎭 Set a tema</h3><p class="ng-sub">Indossa tutti e 4 i pezzi insieme: sulla TV brilli e il titolo prende le ✨.</p>
+    <h3>🎭 Set a tema</h3>
     ${(b.set || []).map(st => {
       const ha = st.pezzi.filter(id => b.possiede.includes(id)).length, su = st.pezzi.every(id => Object.values(b.indossa).includes(id));
       return `<div class="ng-col set ${su ? 'fatta' : ''}"><div class="tt"><span>${st.e}</span>${esc(st.nome)}<small>${su ? '✨ Indossato!' : `${ha}/${st.pezzi.length}`}</small></div>
         <div class="pezzi">${st.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div></div>`;
     }).join('')}
-    <h3>🎯 Imprese</h3><p class="ng-sub">Si completano giocando: il premio arriva da solo nel tuo armadio.</p>
+    <h3>🎯 Imprese</h3>
     ${(b.imprese || []).map(im => {
       const fatta = im.val >= im.ob;
       return `<div class="ng-imp ${fatta ? 'fatta' : ''}"><span>${im.e}</span><div><b>${esc(im.nome)}</b><div class="barra"><i style="width:${Math.round(im.val / im.ob * 100)}%"></i></div><small>${fatta ? '✅ Fatto · ' : `${im.val}/${im.ob} · `}🎁 ${esc(nomeDi(im.premio))}</small></div></div>`;
@@ -803,7 +803,7 @@ let pinScelto = null, pinPad = null;
 function chiSei(profili) {
   screen('p-chi');
   const box = $('#p-chi');
-  box.innerHTML = `<h1 class="ptitle">Chi sei? 👀</h1><p class="hint">Hai già giocato da un altro telefono? Tocca la tua faccia e metti il tuo PIN: ritrovi monete e look.</p>
+  box.innerHTML = `<h1 class="ptitle">Chi sei? 👀</h1>
     <div class="chi-grid">${profili.map(g => `<button class="cvp-c" data-id="${esc(g.id)}">${renderBust(g.avatar, { size: 64 })}<b>${esc(g.nome)}</b><small>${g.monete} 💰</small></button>`).join('')}</div>
     <button class="btn big menta stick" id="b-nuovo">🙋 Sono nuovo</button>`;
   box.querySelectorAll('.chi-grid .cvp-c').forEach(b => b.onclick = () => {
