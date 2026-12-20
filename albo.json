@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771897477,
+ "aggiornato": 1797771908725,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -116,7 +116,22 @@
     "t-mastermind",
     "t-astrologo",
     "a-mutaforma",
-    "t-libero"
+    "t-libero",
+    "b-aurora",
+    "b-fuoco",
+    "b-oceano",
+    "b-galassia",
+    "b-oro",
+    "b-arcobaleno",
+    "b-matrix",
+    "b-tramonto",
+    "x-pizza",
+    "x-vinco",
+    "x-perdere",
+    "x-rispetto",
+    "x-silenzio",
+    "x-fatto",
+    "x-libero"
    ],
    "indossa": {
     "animale": "a-mutaforma",
@@ -125,7 +140,9 @@
     "nome": "n-infinito",
     "mossa": "m-trono",
     "podio": "p-trono2",
-    "titolo": "t-libero"
+    "titolo": "t-libero",
+    "sfondo": "b-tramonto",
+    "fumetto": "x-libero"
    },
    "serie": 0,
    "serieMax": 1,
