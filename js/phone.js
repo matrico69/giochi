@@ -266,7 +266,7 @@ function disegnaNegozio() {
   const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [], collezioni: [] };
   const box = $('#negozio .ng-box');
   const scroll = box.scrollTop;
-  const tabs = `<div class="ng-tabs">${[['negozio', '🛍️ Negozio'], ['guardaroba', '👗 Guardaroba'], ['collezioni', '🏆 Collezioni'], ['stats', '📊 Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${k === tabNg ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="ng-tabs">${[['negozio', '🛍️ Negozio'], ['guardaroba', '👗 Guardaroba'], ['collezioni', '🏆 Collezioni'], ['stats', '📊 Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${k === tabNg ? 'on' : ''}"><i>${l.split(' ')[0]}</i>${l.split(' ')[1]}</button>`).join('')}</div>`;
   let corpo = '';
   if (tabNg === 'negozio' || tabNg === 'guardaroba') {
     const guard = tabNg === 'guardaroba';
