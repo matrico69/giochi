@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797796434838,
+ "aggiornato": 1797796445614,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -192,7 +192,8 @@
    "possiede": [],
    "indossa": {},
    "serie": 0,
-   "serieMax": 0
+   "serieMax": 0,
+   "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662"
   }
  },
  "serate": [
