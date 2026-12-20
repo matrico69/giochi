@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1797796786065,
+ "aggiornato": 1797796798259,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
     "pg": "ottini",
-    "skin": "vannacci"
+    "skin": "base"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
@@ -163,7 +163,7 @@
    },
    "serie": 0,
    "serieMax": 1,
-   "emoteTot": 12,
+   "emoteTot": 13,
    "vintePer": {
     "mimo": 1
    },
@@ -464,11 +464,11 @@
   {
    "id": "2026-12-20-pqfo",
    "inizio": 1797796545554,
-   "ultima": 1797796781063,
+   "ultima": 1797796799825,
    "partite": [],
    "emote": {
     "P8w9njxts": 13,
-    "Pf3v4oed8": 2
+    "Pf3v4oed8": 3
    },
    "emotePreferite": {
     "P8w9njxts": {
@@ -478,7 +478,7 @@
      "applausi": 3
     },
     "Pf3v4oed8": {
-     "speciale": 2
+     "speciale": 3
     }
    },
    "fusioni": []
