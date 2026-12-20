@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797798341600,
+ "aggiornato": 1797798347802,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -189,7 +189,10 @@
     "t-vampiro2",
     "t-tossico",
     "t-oro2",
-    "t-arcobaleno2"
+    "t-arcobaleno2",
+    "t-c0",
+    "t-reale2",
+    "u-angelico"
    ],
    "indossa": {
     "animale": "a-robottino",
@@ -197,8 +200,8 @@
     "mossa": "m-trono",
     "podio": "p-trono2",
     "sfondo": "b-inferno",
-    "aura": "u-demoni",
-    "festa": "e-oro"
+    "festa": "e-oro",
+    "titolo": "t-reale2"
    },
    "serie": 0,
    "serieMax": 1,
