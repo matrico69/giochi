@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771141937,
+ "aggiornato": 1797771169152,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -114,7 +114,7 @@
     "t-mastermind"
    ],
    "indossa": {
-    "animale": "a-aquila",
+    "animale": "a-draghetto",
     "tema": "h-olimpo",
     "cornice": "f-mondo",
     "nome": "n-mondo",
