@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771859985,
+ "aggiornato": 1797771879185,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -114,10 +114,11 @@
     "t-patch",
     "t-fuorilegge",
     "t-mastermind",
-    "t-astrologo"
+    "t-astrologo",
+    "a-mutaforma"
    ],
    "indossa": {
-    "animale": "a-draghetto",
+    "animale": "a-mutaforma",
     "tema": "h-olimpo",
     "cornice": "f-infinito",
     "nome": "n-infinito",
