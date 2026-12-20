@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797797121418,
+ "aggiornato": 1797797765350,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -147,10 +147,11 @@
     "e-cuori",
     "g-corona",
     "g-cilindro",
-    "g-cappellino"
+    "g-cappellino",
+    "a-diavoletto"
    ],
    "indossa": {
-    "animale": "a-mutaforma",
+    "animale": "a-diavoletto",
     "tema": "h-olimpo",
     "cornice": "f-infinito",
     "nome": "n-infinito",
@@ -188,7 +189,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 5520,
+   "monete": 5920,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -216,11 +217,13 @@
     "t-unicorno",
     "t-campione",
     "t-drago",
-    "a-ape"
+    "a-ape",
+    "f-fuoco",
+    "n-pistacchio"
    ],
    "indossa": {
-    "nome": "n-astronauta",
-    "cornice": "f-vampiro",
+    "nome": "n-pistacchio",
+    "cornice": "f-corsaro",
     "mossa": "m-fantasma",
     "animale": "a-ape",
     "tema": "h-stelline",
