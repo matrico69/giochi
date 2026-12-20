@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797797850460,
+ "aggiornato": 1797797858045,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -226,13 +226,15 @@
     "t-drago",
     "a-ape",
     "f-fuoco",
-    "n-pistacchio"
+    "n-pistacchio",
+    "m-saluto",
+    "a-gatto-rosso"
    ],
    "indossa": {
     "nome": "n-pistacchio",
     "cornice": "f-corsaro",
-    "mossa": "m-fantasma",
-    "animale": "a-ape",
+    "mossa": "m-saluto",
+    "animale": "a-gatto-rosso",
     "tema": "h-stelline",
     "podio": "p-fiamme",
     "titolo": "t-patatina"
