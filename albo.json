@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797797802992,
+ "aggiornato": 1797797807186,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -149,13 +149,14 @@
     "g-cilindro",
     "g-cappellino",
     "a-diavoletto",
-    "f-inferno"
+    "f-inferno",
+    "n-demone"
    ],
    "indossa": {
     "animale": "a-diavoletto",
     "tema": "h-olimpo",
     "cornice": "f-inferno",
-    "nome": "n-infinito",
+    "nome": "n-demone",
     "mossa": "m-trono",
     "podio": "p-trono2",
     "titolo": "t-goat",
