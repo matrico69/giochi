@@ -857,3 +857,77 @@ input { font: inherit; }
 .cornice-inferno { --cor: conic-gradient(#120000, #FF2A0F, #FFB000, #8B0000, #120000, #FF2A0F, #120000); --cor-glow: rgba(255,40,10,.95); --cor-anim: cor-dragone 1.4s ease-in-out infinite; }
 .nome-demone { --nome: linear-gradient(90deg, #FF1A1A, #FF8A00, #FF1A1A, #8B0000, #FF1A1A); --nome-anim: nome-plasma 1.2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,20,20,1)); }
 .aura-demoni { --aura-e: '😈'; --aura-d: 2.6s; }
+
+/* settima ondata */
+.cornice-sherbet { --cor: conic-gradient(#FF9CCB, #FFE066, #7DE8C0, #FFE066, #FF9CCB); --cor-glow: #FFE066; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-vulcano7 { --cor: conic-gradient(#3A0A00, #FF5A1F, #FFC947, #FF5A1F, #3A0A00); --cor-glow: #FF5A1F; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-lagoon { --cor: conic-gradient(#00C2B8, #6FE3FF, #FFFFFF, #6FE3FF, #00C2B8); --cor-glow: #6FE3FF; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-viola2 { --cor: conic-gradient(#4B1D8F, #B35CFF, #F2C6FF, #B35CFF, #4B1D8F); --cor-glow: #B35CFF; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-limonata { --cor: conic-gradient(#FFF176, #FFD500, #9BE15D, #FFD500, #FFF176); --cor-glow: #FFD500; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-carbone7 { --cor: conic-gradient(#111111, #555555, #BBBBBB, #555555, #111111); --cor-glow: #555555; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-corallo { --cor: conic-gradient(#FF6F61, #FFB3A7, #FFE0D6, #FFB3A7, #FF6F61); --cor-glow: #FFB3A7; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-neve2 { --cor: conic-gradient(#FFFFFF, #9BD7FF, #4A86D9, #9BD7FF, #FFFFFF); --cor-glow: #9BD7FF; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-miele { --cor: conic-gradient(#FFB300, #FFE082, #C77700, #FFE082, #FFB300); --cor-glow: #FFE082; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-lampone { --cor: conic-gradient(#C2185B, #FF6FA3, #FFD1E3, #FF6FA3, #C2185B); --cor-glow: #FF6FA3; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-bosco27 { --cor: conic-gradient(#0B3D1E, #3E9B4F, #A8E063, #3E9B4F, #0B3D1E); --cor-glow: #3E9B4F; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.cornice-tramonto2 { --cor: conic-gradient(#FF7E5F, #FEB47B, #6A3FA0, #FEB47B, #FF7E5F); --cor-glow: #FEB47B; --cor-anim: cor-dragone 3s ease-in-out infinite; }
+.nome-sherbet { --nome: linear-gradient(90deg, #FF9CCB, #FFE066, #7DE8C0); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-vulcano7 { --nome: linear-gradient(90deg, #FF3B0F, #FFC947, #FF3B0F); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-lagoon { --nome: linear-gradient(90deg, #00C2B8, #6FE3FF, #00C2B8); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-viola2 { --nome: linear-gradient(90deg, #6A2FD0, #E58BFF, #6A2FD0); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-limonata { --nome: linear-gradient(90deg, #F5C800, #9BE15D, #F5C800); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-corallo { --nome: linear-gradient(90deg, #FF6F61, #FFD1C7, #FF6F61); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-miele { --nome: linear-gradient(90deg, #C77700, #FFD54F, #C77700); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-lampone { --nome: linear-gradient(90deg, #C2185B, #FF8FB8, #C2185B); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-bosco2 { --nome: linear-gradient(90deg, #1F7A33, #A8E063, #1F7A33); --nome-anim: nome-plasma 3s linear infinite; }
+.nome-tramonto2 { --nome: linear-gradient(90deg, #FF7E5F, #B06AF0, #FF7E5F); --nome-anim: nome-plasma 3s linear infinite; }
+.sfondo-arancia { --sfondo: linear-gradient(135deg, #FFE0B2, #FF9800, #E65100, #FF9800, #FFE0B2); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.sfondo-uva { --sfondo: linear-gradient(135deg, #EDD1FF, #9B4DDB, #4A148C, #9B4DDB, #EDD1FF); --sfondo-anim: sfondo-muovi 4s linear infinite; }
+.sfondo-anguria { --sfondo: linear-gradient(135deg, #FF8A9B, #E6395B, #2E8B3E, #E6395B, #FF8A9B); --sfondo-anim: sfondo-muovi 5s linear infinite; }
+.sfondo-cielo { --sfondo: linear-gradient(135deg, #E1F5FF, #7CC8F5, #FFFFFF, #7CC8F5, #E1F5FF); --sfondo-anim: sfondo-muovi 6s linear infinite; }
+.sfondo-rosa { --sfondo: linear-gradient(135deg, #FFE4F0, #FF9CCB, #FFFFFF, #FF9CCB, #FFE4F0); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.sfondo-cioccolato { --sfondo: linear-gradient(135deg, #3E2118, #8B5A3C, #3E2118, #8B5A3C, #3E2118); --sfondo-anim: sfondo-muovi 4s linear infinite; }
+.sfondo-mare { --sfondo: linear-gradient(135deg, #D9FBFF, #00B8D4, #01579B, #00B8D4, #D9FBFF); --sfondo-anim: sfondo-muovi 5s linear infinite; }
+.sfondo-prato { --sfondo: linear-gradient(135deg, #E6FFC9, #8BD34D, #2E7D32, #8BD34D, #E6FFC9); --sfondo-anim: sfondo-muovi 6s linear infinite; }
+.sfondo-cenere { --sfondo: linear-gradient(135deg, #F0F0F0, #9E9E9E, #424242, #9E9E9E, #F0F0F0); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.sfondo-rubino { --sfondo: linear-gradient(135deg, #FFD0D8, #D81B3C, #6A0A1E, #D81B3C, #FFD0D8); --sfondo-anim: sfondo-muovi 4s linear infinite; }
+.cornice-angelico { --cor: conic-gradient(#FFFFFF, #FFE680, #BFE9FF, #FFE680, #FFFFFF, #BFE9FF, #FFFFFF); --cor-glow: #FFE680; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-angelico { --nome: linear-gradient(90deg, #FFFFFF, #FFE680, #BFE9FF, #FFE680); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #FFE680); }
+.aura-angelico { --aura-e: '🕊️'; --aura-d: 3s; }
+.sfondo-angelico { --sfondo: linear-gradient(135deg, #FFF5C2, #FFD54F, #FFF5C2, #FFE680, #FFF5C2); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-cyber7 { --cor: conic-gradient(#00F0FF, #FF2BD6, #7A5CFF, #FF2BD6, #00F0FF, #7A5CFF, #00F0FF); --cor-glow: #FF2BD6; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-cyber7 { --nome: linear-gradient(90deg, #00F0FF, #FF2BD6, #7A5CFF, #FF2BD6); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #FF2BD6); }
+.aura-cyber { --aura-e: '💾'; --aura-d: 3s; }
+.sfondo-cyber { --sfondo: linear-gradient(135deg, #031B2B, #00F0FF, #031B2B, #FF2BD6, #031B2B); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-ghiaccio2 { --cor: conic-gradient(#FFFFFF, #7CD4FF, #1E6FD9, #7CD4FF, #FFFFFF, #1E6FD9, #FFFFFF); --cor-glow: #7CD4FF; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-ghiaccio2 { --nome: linear-gradient(90deg, #FFFFFF, #7CD4FF, #1E6FD9, #7CD4FF); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #7CD4FF); }
+.aura-ghiaccio2 { --aura-e: '🧊'; --aura-d: 3s; }
+.sfondo-ghiaccio2 { --sfondo: linear-gradient(135deg, #0B2A55, #7CD4FF, #0B2A55, #7CD4FF, #0B2A55); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-vampiro2 { --cor: conic-gradient(#1A0000, #C4001F, #FFFFFF, #C4001F, #1A0000, #FFFFFF, #1A0000); --cor-glow: #C4001F; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-vampiro2 { --nome: linear-gradient(90deg, #1A0000, #C4001F, #FFFFFF, #C4001F); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #C4001F); }
+.aura-vampiro2 { --aura-e: '🦇'; --aura-d: 3s; }
+.sfondo-vampiro2 { --sfondo: linear-gradient(135deg, #1A0008, #C4001F, #1A0008, #C4001F, #1A0008); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-tossico7 { --cor: conic-gradient(#0E1A00, #9DFF00, #F6FF00, #9DFF00, #0E1A00, #F6FF00, #0E1A00); --cor-glow: #9DFF00; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-tossico7 { --nome: linear-gradient(90deg, #0E1A00, #9DFF00, #F6FF00, #9DFF00); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #9DFF00); }
+.aura-tossico { --aura-e: '☣️'; --aura-d: 3s; }
+.sfondo-tossico { --sfondo: linear-gradient(135deg, #0B1A00, #9DFF00, #0B1A00, #9DFF00, #0B1A00); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-reale2 { --cor: conic-gradient(#3B0B7A, #FFD54F, #B35CFF, #FFD54F, #3B0B7A, #B35CFF, #3B0B7A); --cor-glow: #FFD54F; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-reale2 { --nome: linear-gradient(90deg, #3B0B7A, #FFD54F, #B35CFF, #FFD54F); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #FFD54F); }
+.aura-reale2 { --aura-e: '💎'; --aura-d: 3s; }
+.sfondo-reale2 { --sfondo: linear-gradient(135deg, #2A0758, #FFD54F, #2A0758, #FFD54F, #2A0758); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-cosmico2 { --cor: conic-gradient(#0A0033, #6A3DFF, #00E0FF, #6A3DFF, #0A0033, #00E0FF, #0A0033); --cor-glow: #6A3DFF; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-cosmico2 { --nome: linear-gradient(90deg, #0A0033, #6A3DFF, #00E0FF, #6A3DFF); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #6A3DFF); }
+.aura-cosmico2 { --aura-e: '🪐'; --aura-d: 3s; }
+.sfondo-cosmico2 { --sfondo: linear-gradient(135deg, #07002A, #6A3DFF, #07002A, #6A3DFF, #07002A); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-samurai { --cor: conic-gradient(#0A0A0A, #D10000, #FFFFFF, #D10000, #0A0A0A, #FFFFFF, #0A0A0A); --cor-glow: #D10000; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-samurai { --nome: linear-gradient(90deg, #FFFFFF, #D10000, #FFFFFF, #D10000); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #D10000); }
+.aura-samurai { --aura-e: '🌸'; --aura-d: 3s; }
+.sfondo-samurai { --sfondo: linear-gradient(135deg, #150000, #D10000, #150000, #D10000, #150000); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-oro2 { --cor: conic-gradient(#6B4A00, #FFD700, #FFF6B0, #FFD700, #6B4A00, #FFF6B0, #6B4A00); --cor-glow: #FFD700; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-oro2 { --nome: linear-gradient(90deg, #6B4A00, #FFD700, #FFF6B0, #FFD700); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #FFD700); }
+.aura-oro2 { --aura-e: '💰'; --aura-d: 3s; }
+.sfondo-oro2 { --sfondo: linear-gradient(135deg, #4A3200, #FFD700, #4A3200, #FFD700, #4A3200); --sfondo-anim: sfondo-muovi 3s linear infinite; }
+.cornice-arcobaleno27 { --cor: conic-gradient(#FF3B6B, #FFD93B, #3BD5FF, #FFD93B, #FF3B6B, #3BD5FF, #FF3B6B); --cor-glow: #FFD93B; --cor-anim: cor-dragone 1.8s ease-in-out infinite; }
+.nome-arcobaleno2 { --nome: linear-gradient(90deg, #FF3B6B, #FFD93B, #3BD5FF, #FFD93B); --nome-anim: nome-plasma 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 6px #FFD93B); }
+.aura-arcobaleno2 { --aura-e: '🦄'; --aura-d: 3s; }
+.sfondo-arcobaleno2 { --sfondo: linear-gradient(135deg, #2A1060, #FF9CCB, #2A1060, #FFD93B, #2A1060); --sfondo-anim: sfondo-muovi 3s linear infinite; }
