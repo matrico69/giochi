@@ -1404,7 +1404,8 @@ async function startGame(id, { rivincita = false } = {}) {
   applicaSpettatori();
   S.selected = id; S.ultimoGioco = id;
   chiudiVetrina(true);
-  musica.suona(suonaInGioco(id) ? id : null);   // Sarabanda e DJ Guerra hanno già la loro musica
+  // la musica suona solo nella presentazione, poi sfuma e tace quando parte il gioco vero (niente loop durante la partita)
+  musica.suona(!rivincita && suonaInGioco(id) ? id : null);
   closeOverlay(); $$('.popover').forEach(x => x.remove());
   show('game');
   const stage = $('#stage');
@@ -1430,6 +1431,7 @@ async function startGame(id, { rivincita = false } = {}) {
   const questa = S.current;
   await sleep(2800);
   if (S.current !== questa) return;
+  musica.suona(null);   // parte il gioco: la musica sfuma
   stage.innerHTML = '';
 
   const ctx = makeCtx(meta, { rivincita });
