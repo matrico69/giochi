@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797770788133,
+ "aggiornato": 1797770832516,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -23,7 +23,7 @@
    "indossa": {},
    "serie": 0,
    "serieMax": 1,
-   "emoteTot": 6,
+   "emoteTot": 7,
    "vintePer": {
     "mimo": 1
    },
@@ -189,14 +189,14 @@
   {
    "id": "2026-12-20-6s41",
    "inizio": 1797767499979,
-   "ultima": 1797770391096,
+   "ultima": 1797770827514,
    "partite": [],
    "emote": {
-    "Pf3v4oed8": 4
+    "Pf3v4oed8": 5
    },
    "emotePreferite": {
     "Pf3v4oed8": {
-     "speciale": 4
+     "speciale": 5
     }
    },
    "fusioni": []
