@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771352259,
+ "aggiornato": 1797771765832,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -130,7 +130,8 @@
     "mimo": 1
    },
    "sudoku": true,
-   "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6"
+   "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
+   "titoloLibero": "figa"
   }
  },
  "serate": [
