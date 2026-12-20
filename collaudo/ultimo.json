@@ -1,9 +1,34 @@
 {
  "firme": [
-  "onda|grafica|tv: sovrapposti: b «« QUANDO IL WIFI SALTA »»  ⟷  i «+#»",
-  "onda|grafica|tv: sovrapposti: i «+#»  ⟷  i «+#»",
-  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «+#»",
-  "sarabanda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «🔒»"
+  "bomba|grafica|tv: largo: span «MMMMMMMMMMMM»",
+  "bomba|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "bomba|grafica|tv: sovrapposti: span «WWWWWWWWWWWW»  ⟷  span «Àèìòù Ñandú»",
+  "buzzer|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "caso-chiuso|grafica|tv: largo: span «MMMMMMMMMMMM»",
+  "caso-chiuso|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "caso-chiuso|grafica|tv: sovrapposti: span «WWWWWWWWWWWW»  ⟷  span «Àèìòù Ñandú»",
+  "cinque-secondi|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "dj-guerra|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "family-feud|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "fuga|grafica|tv: largo: span «MMMMMMMMMMMM»",
+  "fuga|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "fuga|grafica|tv: sovrapposti: span «WWWWWWWWWWWW»  ⟷  span «Bartolomeooo»",
+  "impostore|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "indovina-chi|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "meme|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "mimo|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "montagna|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "onda|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "party|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "passaparola|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "pavimento|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "prezzo|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "quiz-lampo|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "sarabanda|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "spie|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "tabu|grafica|tv: largo: span «WWWWWWWWWWWW»",
+  "tabu|grafica|tv: sovrapposti: div.tb-sec «#»  ⟷  div.tb-lab «SECONDI»",
+  "tram|grafica|tv: largo: span «WWWWWWWWWWWW»"
  ],
- "quando": "2026-12-20T03:54:52"
+ "quando": "2026-12-20T12:22:00"
 }
