@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771921176,
+ "aggiornato": 1797772008316,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,15 +12,16 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 3,
+   "partite": 4,
    "vittorie": 1,
    "podi": 2,
    "ultimi": 0,
-   "punti": 1,
+   "punti": 3,
    "medaglie": {
-    "Dito più veloce": 1
+    "Dito più veloce": 2,
+    "Cervellone": 1
    },
-   "monete": 2910,
+   "monete": 2925,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -375,6 +376,50 @@
    },
    "fusioni": [],
    "chiusa": true
+  },
+  {
+   "id": "2026-12-20-41ei",
+   "inizio": 1797772008316,
+   "ultima": 1797772008316,
+   "partite": [
+    {
+     "id": "buzzer",
+     "nome": "Buzzer",
+     "icona": "🔔",
+     "quando": 1797772008316,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "sbrr"
+       },
+       "punti": 2,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🧠",
+       "nome": "Cervellone"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "⚡",
+       "nome": "Dito più veloce"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 15
+     }
+    }
+   ],
+   "emote": {},
+   "emotePreferite": {},
+   "fusioni": []
   }
  ],
  "record": {
@@ -389,6 +434,18 @@
    "gioco": "Il Mimo",
    "icona": "🤐",
    "quando": 1797600969805
+  },
+  "punti:buzzer": {
+   "valore": 2,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "ottini",
+    "skin": "sbrr"
+   },
+   "gioco": "Buzzer",
+   "icona": "🔔",
+   "quando": 1797772008316
   }
  }
 }
