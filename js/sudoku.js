@@ -76,19 +76,22 @@ export function chiudiSudoku() {
   ferma(); salva();
   d.classList.add('hidden');
 }
+// 😀 le emote restano a portata di mano: apre lo stesso vassoio del telefono (sta sopra il sudoku)
+const apriEmote = () => document.getElementById('b-em')?.click();
 function ferma() { if (inizio && P) { P.tempo = tempoOra(); inizio = 0; } clearInterval(timer); timer = null; }
 
 function menu() {
   ferma();
   const b = $('#sudoku .sdk-box');
   const rec = dati.record || {};
-  b.innerHTML = `<div class="sdk-top"><b>🧩 Sudoku</b><button class="sdk-x" data-a="x" aria-label="Chiudi">✕</button></div>
+  b.innerHTML = `<div class="sdk-top"><b>🧩 Sudoku</b><button class="sdk-x" data-a="emote" aria-label="Emote">😀</button><button class="sdk-x" data-a="x" aria-label="Chiudi">✕</button></div>
     <div class="sdk-menu"><div class="sdk-logo">🧩</div><h2>Che sudoku facciamo?</h2>
     ${Object.entries(LIVELLI).map(([k, l]) => `<button class="btn big sdk-liv sdk-${k}" data-l="${k}"><span>${l.e} ${l.nome}</span>${rec[k] ? `<small>🏆 ${mmss(rec[k])}</small>` : ''}</button>`).join('')}
     ${dati.fatti ? `<p class="sdk-fatti">Sudoku finiti: <b>${dati.fatti}</b></p>` : ''}</div>`;
   b.onclick = e => {
     const t = e.target.closest('[data-a],[data-l]'); if (!t) return;
     sfx.pop(); vibrate(10);
+    if (t.dataset.a === 'emote') return apriEmote();
     if (t.dataset.a === 'x') return chiudiSudoku();
     b.innerHTML = '<div class="sdk-menu"><div class="spinner"></div></div>';
     // lascio disegnare lo spinner prima di generare
@@ -100,7 +103,7 @@ function gioca() {
   const b = $('#sudoku .sdk-box');
   const l = LIVELLI[P.livello];
   b.innerHTML = `<div class="sdk-top"><button class="sdk-x" data-a="menu" aria-label="Nuovo sudoku">☰</button><b>${l.e} ${l.nome}</b>
-      <span class="sdk-info"><span id="sdk-err"></span><span id="sdk-t">0:00</span></span><button class="sdk-x" data-a="x" aria-label="Chiudi">✕</button></div>
+      <span class="sdk-info"><span id="sdk-err"></span><span id="sdk-t">0:00</span></span><button class="sdk-x" data-a="emote" aria-label="Emote">😀</button><button class="sdk-x" data-a="x" aria-label="Chiudi">✕</button></div>
     <div class="sdk-griglia" id="sdk-g">${P.val.map((_, i) => `<button class="sdk-c" data-i="${i}"></button>`).join('')}</div>
     <div class="sdk-tasti"><button data-a="annulla"><span>↩️</span>Annulla</button><button data-a="cancella"><span>⌫</span>Cancella</button>
       <button data-a="matita" id="sdk-matita"><span>✏️</span>Note</button><button data-a="aiuto"><span>💡</span>Aiuto</button></div>
@@ -112,6 +115,7 @@ function gioca() {
     if (n) return metti(+n.dataset.n);
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
     sfx.pop();
+    if (a === 'emote') return apriEmote();
     if (a === 'x') return chiudiSudoku();
     if (a === 'menu') { salva(); return menu(); }
     if (a === 'matita') { matita = !matita; vibrate(10); return disegna(); }
