@@ -166,8 +166,8 @@ function onMessage(m) {
     case 'admin-sblocco': if (!m.ok) padAdmin?.reset('PIN sbagliato', true); else { toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
     case 'pin-chiedi':
       if (postoLab) break;
-      if (m.azzerato) store.setItem('caciara-ha-pin', '');
-      else if (store.getItem('caciara-ha-pin') === pid) break;   // questo telefono il PIN l'ha già messo: non si richiede
+      // la TV è la fonte: se dice che il PIN non c'è (azzerato o albo perso), si richiede anche se il telefono se lo ricordava
+      store.setItem('caciara-ha-pin', '');
       scegliPin(m.azzerato); break;
     case 'pin-salvato': store.setItem('caciara-ha-pin', pid); toast('🔑 PIN salvato! Su un altro telefono tocca la tua faccia e mettilo', 3200); sfx.join?.(); break;
     case 'emote-stato':
