@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797797807186,
+ "aggiornato": 1797797836023,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -150,7 +150,12 @@
     "g-cappellino",
     "a-diavoletto",
     "f-inferno",
-    "n-demone"
+    "n-demone",
+    "t-redemoni",
+    "u-demoni",
+    "t-diavolo",
+    "b-inferno",
+    "b-sangue"
    ],
    "indossa": {
     "animale": "a-diavoletto",
@@ -159,9 +164,9 @@
     "nome": "n-demone",
     "mossa": "m-trono",
     "podio": "p-trono2",
-    "titolo": "t-goat",
-    "sfondo": "b-oro",
-    "aura": "u-fiamme",
+    "titolo": "t-diavolo",
+    "sfondo": "b-sangue",
+    "aura": "u-demoni",
     "festa": "e-oro"
    },
    "serie": 0,
