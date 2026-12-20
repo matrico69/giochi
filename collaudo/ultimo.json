@@ -1,36 +1,11 @@
 {
  "firme": [
-  "bomba|grafica|tv: largo: span «MMMMMMMMMMMM»",
-  "bomba|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "bomba|grafica|tv: sovrapposti: span «WWWWWWWWWWWW»  ⟷  span «😎😎 Luca»",
-  "buzzer|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "caso-chiuso|grafica|tv: largo: span «MMMMMMMMMMMM»",
-  "caso-chiuso|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "caso-chiuso|grafica|tv: sovrapposti: span «WWWWWWWWWWWW»  ⟷  span «Bartolomeooo»",
-  "cinque-secondi|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "dj-guerra|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "family-feud|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "fuga|grafica|tv: largo: span «MMMMMMMMMMMM»",
-  "fuga|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "fuga|grafica|tv: sovrapposti: span «WWWWWWWWWWWW»  ⟷  span «Àèìòù Ñandú»",
-  "impostore|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "indovina-chi|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "meme|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "mimo|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "montagna|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "onda|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "onda|grafica|tv: sovrapposti: b «« io il lunedì mattina »»  ⟷  i «+#»",
-  "onda|grafica|tv: sovrapposti: i «+#»  ⟷  i «+#»",
-  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «+#»",
-  "party|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "passaparola|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "pavimento|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "prezzo|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "quiz-lampo|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "sarabanda|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "spie|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "tabu|grafica|tv: largo: span «WWWWWWWWWWWW»",
-  "tram|grafica|tv: largo: span «WWWWWWWWWWWW»"
+  "bomba|grafica|tv: largo: span «WWWWWWWW…»",
+  "caso-chiuso|grafica|tv: largo: span «WWWWWWWW…»",
+  "caso-chiuso|grafica|tv: sovrapposti: small «# indizi»  ⟷  span.avatar.bust.pg",
+  "fuga|grafica|tv: largo: span «WWWWWWWW…»",
+  "meme|grafica|tv: largo: span «WWWWWWWW…»",
+  "tabu|grafica|tv: sovrapposti: div.tb-sec «#»  ⟷  div.tb-lab «SECONDI»"
  ],
- "quando": "2026-12-20T13:56:18"
+ "quando": "2026-12-20T21:00:45"
 }
