@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797796661416,
+ "aggiornato": 1797796669826,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -189,8 +189,12 @@
    "punti": 0,
    "medaglie": {},
    "monete": 3200,
-   "possiede": [],
-   "indossa": {},
+   "possiede": [
+    "n-tigre"
+   ],
+   "indossa": {
+    "nome": "n-tigre"
+   },
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
