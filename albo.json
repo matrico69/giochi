@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1797767504982,
+ "aggiornato": 1797767514412,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
     "pg": "ottini",
-    "skin": "bdsm"
+    "skin": "sbrr"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
@@ -23,7 +23,7 @@
    "indossa": {},
    "serie": 0,
    "serieMax": 1,
-   "emoteTot": 3,
+   "emoteTot": 4,
    "vintePer": {
     "mimo": 1
    }
@@ -188,14 +188,14 @@
   {
    "id": "2026-12-20-6s41",
    "inizio": 1797767499979,
-   "ultima": 1797767499979,
+   "ultima": 1797767509410,
    "partite": [],
    "emote": {
-    "Pf3v4oed8": 1
+    "Pf3v4oed8": 2
    },
    "emotePreferite": {
     "Pf3v4oed8": {
-     "speciale": 1
+     "speciale": 2
     }
    },
    "fusioni": []
