@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797798386561,
+ "aggiornato": 1797798397948,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -230,7 +230,8 @@
     "festa": "e-oro",
     "titolo": "t-c7",
     "aura": "u-arcobaleno2",
-    "sfondo": "b-samurai"
+    "sfondo": "b-samurai",
+    "cornice": "f-vampiro2"
    },
    "serie": 0,
    "serieMax": 1,
