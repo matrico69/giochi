@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797796961187,
+ "aggiornato": 1797796972512,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -188,7 +188,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 7030,
+   "monete": 7000,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -206,7 +206,8 @@
     "m-disco",
     "m-fantasma",
     "p-oro",
-    "p-fiamme"
+    "p-fiamme",
+    "t-patatina"
    ],
    "indossa": {
     "nome": "n-astronauta",
@@ -214,7 +215,8 @@
     "mossa": "m-fantasma",
     "animale": "a-gattino",
     "tema": "h-stelline",
-    "podio": "p-fiamme"
+    "podio": "p-fiamme",
+    "titolo": "t-patatina"
    },
    "serie": 0,
    "serieMax": 0,
