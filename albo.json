@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797771301775,
+ "aggiornato": 1797771324807,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -18,7 +18,7 @@
    "ultimi": 0,
    "punti": 1,
    "medaglie": {},
-   "monete": 650,
+   "monete": 2500,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -111,7 +111,8 @@
     "t-caciaraverse",
     "t-patch",
     "t-fuorilegge",
-    "t-mastermind"
+    "t-mastermind",
+    "t-astrologo"
    ],
    "indossa": {
     "animale": "a-draghetto",
@@ -120,7 +121,7 @@
     "nome": "n-infinito",
     "mossa": "m-trono",
     "podio": "p-trono2",
-    "titolo": "t-goat"
+    "titolo": "t-astrologo"
    },
    "serie": 0,
    "serieMax": 1,
@@ -128,7 +129,7 @@
    "vintePer": {
     "mimo": 1
    },
-   "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6"
+   "sudoku": true
   }
  },
  "serate": [
