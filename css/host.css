@@ -593,3 +593,26 @@ html:not(.tv-touch) #s-title .fs-titolo { display: none; }
 /* toast durante la partita: in basso a sinistra sopra la barra punti, non sopra i titoli dei giochi (collaudo 18/12) */
 body:has(#s-game:not(.hidden)) .toasts { left: calc(24px * var(--scale, 1)); top: auto; bottom: calc(136px * var(--scale, 1)); transform: none; align-items: flex-start; }
 body:has(#s-game:not(.hidden)) .toast { font-size: calc(15px * var(--scale, 1)); opacity: .92; }
+
+/* ============================================================
+   👑 sesta ondata del creatore: aura, festa sul podio, sfondo del cerchio, fumetto
+   ============================================================ */
+.pl > .aura { left: -22px; right: -22px; top: -16px; bottom: 36px; }
+.sb .av { position: relative; }
+.sb .av > .aura { left: -12px; right: -12px; top: -10px; bottom: 0; }
+.sb .aura i { font-size: 12px; }
+.step { position: relative; }
+.step > .festa { inset: -90px -30px 0; }
+/* sfondo animato dietro il personaggio (il busto è un cerchio con --bg: qui lo sostituiamo) */
+.pl[class*="sfondo-"] .avatar.pg.bust .pgb, .sb[class*="sfondo-"] .avatar.pg.bust .pgb { background: var(--sfondo) !important; background-size: var(--sfondo-size, 300% 300%) !important; animation: var(--sfondo-anim, none); }
+/* 💬 fumetto sopra la testa, ogni tanto */
+.pl .fumetto { position: absolute; bottom: calc(100% + 6px); left: 50%; width: max-content; max-width: 190px; padding: 7px 12px; border-radius: 16px; background: #fff; color: #2A1840; font-size: 15px; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,.35); opacity: 0; transform: translateX(-50%) scale(.6); transform-origin: 50% 100%; animation: fumetto 18s ease-in-out infinite; z-index: 7; pointer-events: none; }
+.pl .fumetto::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -7px; border: 7px solid transparent; border-top-color: #fff; }
+@keyframes fumetto { 0%, 100% { opacity: 0; transform: translateX(-50%) scale(.6); } 2.5% { opacity: 1; transform: translateX(-50%) scale(1.06); } 4%, 20% { opacity: 1; transform: translateX(-50%) scale(1); } 23% { opacity: 0; transform: translateX(-50%) scale(.8); } }
+/* 👑 firma nella foto ricordo */
+.fo-p { position: relative; }
+.fo-firma { position: absolute; top: calc(var(--s, 300px) * .02); left: 50%; translate: -50% 0; font-style: normal; font-size: calc(var(--s, 300px) * .17); line-height: 1.3; z-index: 3; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+
+.pl > .aura i { font-size: 22px; }
+.pl > .aura i:nth-child(2), .pl > .aura i:nth-child(4) { font-size: 17px; }
+.pl > .aura i:nth-child(6) { font-size: 19px; }

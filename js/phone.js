@@ -236,14 +236,19 @@ function onMessage(m) {
 let borsa = null, tabNg = 'negozio', stats = null;
 const ORDINE_LIV = { comune: 0, raro: 1, epico: 2, leggendario: 3, creatore: 4 };
 const LIV = { comune: 'Comune', raro: 'Raro', epico: 'Epico', leggendario: 'Leggendario', creatore: 'Creatore' };
-const TIPI = { scatola: '🎁 Scatole a sorpresa', animale: '🐾 Animali da compagnia', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome' };
+const TIPI = { scatola: '🎁 Scatole a sorpresa', animale: '🐾 Animali da compagnia', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome', aura: '✨ Aure attorno al busto', sfondo: '🎨 Sfondo del cerchio', fumetto: '💬 Fumetti in lobby', festa: '🎆 Festa sul podio', firma: '👑 Firma nelle foto' };
 // anteprima dell'oggetto (stesse classi della TV, da theme.css)
 const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><i><b>${esc(me?.name || 'Nome')}</b></i></span>`
   : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
   : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}"><b>1</b></span>`
   : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}">${o.e}</i></span>`
+  : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}"${o.cicla ? ` data-cicla="${o.cicla.join(' ')}"` : ''}>${o.e}</i></span>`
+  : o.tipo === 'aura' ? `<span class="ng-aura"><span class="aura aura-${o.css}"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>🙂</b></span>`
+  : o.tipo === 'sfondo' ? `<span class="ng-sfo sfondo-${o.css}"><i>${o.e}</i></span>`
+  : o.tipo === 'fumetto' ? `<span class="ng-fum"><i>${esc(o.libero ? (admin?.lista?.find(g => g.io)?.testi?.fumetto || o.frase) : o.frase)}</i></span>`
+  : o.tipo === 'festa' ? `<span class="ng-festa"><span class="festa festa-${o.css}"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>${o.e}</b></span>`
+  : o.tipo === 'firma' ? `<span class="ng-firma"><i>${o.e}</i><b>🙂</b></span>`
   : `<span class="e">${o.e}</span>`;
 // 📱 tema del telefono: si ricorda anche prima di collegarsi
 function applicaTemaTel(css) {
@@ -731,6 +736,7 @@ function disegnaAdmin() {
   }
   padAdmin = null;
   const testo = d.querySelector('#adm-testo')?.value || '';
+  const testoTit = d.querySelector('#adm-titolo')?.value, testoFum = d.querySelector('#adm-fumetto')?.value, mioT = admin.lista.find(g => g.io)?.testi || {};
   const scroll = d.querySelector('.adm-box')?.scrollTop || 0, giaAperto = !!d.querySelector('.adm-box');
   d.innerHTML = `<div class="fus-box adm-box${giaAperto ? ' senza-anim' : ''}"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
     <div class="adm-sez">📣 Annuncio sulla TV</div>
@@ -744,6 +750,9 @@ function disegnaAdmin() {
       : `<button class="btn panna" data-a="slot">🎰 Gioco a caso</button><button class="btn panna" data-a="foto-ricordo">📸 Foto ricordo</button><button class="btn panna" data-a="wrapped">🎁 Wrapped</button>`}
       <button class="btn panna" data-a="tema">🎨 Cambia tema</button><button class="btn panna" data-a="emote-mute">${admin.emoteMute ? '🔔 Audio emote' : '🔕 Zitti le emote'}</button></div>
     <div class="adm-riga"><button class="btn giallo" data-a="monete-tutti">💰 +50 a tutti</button><button class="btn panna" data-a="aggiorna">🔄 Aggiorna tutti</button><button class="btn panna" data-a="nuovo-codice">🔑 Nuovo codice</button></div>
+    <div class="adm-sez">✍️ Il tuo titolo e il tuo fumetto</div>
+    <div class="adm-ann"><input id="adm-titolo" maxlength="30" placeholder="Titolo sotto il nome" value="${esc(testoTit ?? mioT.titolo ?? '')}"><button class="btn giallo" data-a="testo-titolo">Salva</button></div>
+    <div class="adm-ann"><input id="adm-fumetto" maxlength="60" placeholder="Frase del fumetto in lobby" value="${esc(testoFum ?? mioT.fumetto ?? '')}"><button class="btn giallo" data-a="testo-fumetto">Salva</button></div>
     <div class="adm-sez">🎵 La tua musica</div>
     <div class="adm-riga">${admin.musicaMia
       ? `<button class="btn panna" data-a="musica-gioco">🎮 Rimetti la musica del gioco</button><button class="btn panna" data-a="apri-music">🍎 Apri Apple Music</button>`
@@ -764,6 +773,7 @@ function disegnaAdmin() {
     if (a === 'musica-gioco') { room?.send({ t: 'admin', cmd: 'musica-mia', on: false }); return; }
     if (a === 'apri-music') { location.href = 'music://'; return; }
     if (a === 'annuncio') { const t = d.querySelector('#adm-testo').value.trim(); if (!t) return; room?.send({ t: 'admin', cmd: 'annuncio', testo: t }); d.querySelector('#adm-testo').value = ''; return toast('📣 Mandato sulla TV', 1500); }
+    if (a === 'testo-titolo' || a === 'testo-fumetto') { const q = a === 'testo-titolo' ? 'titolo' : 'fumetto', t = d.querySelector(q === 'titolo' ? '#adm-titolo' : '#adm-fumetto').value.trim(); room?.send({ t: 'admin', cmd: 'testo-libero', quale: q, testo: t }); return toast(t ? '✍️ Salvato: mettilo dal 🛍️ (Guardaroba)' : '✍️ Svuotato', 1800); }
     if (a === 'pioggia') return room?.send({ t: 'admin', cmd: 'pioggia', e: b.dataset.e });
     if (a === 'suono') return room?.send({ t: 'admin', cmd: 'suono', s: b.dataset.s });
     if (a === 'lobby' && !(await conferma({ e: '🏠', titolo: 'Chiudere la partita e tornare alla lobby?', si: 'Sì, alla lobby' }))) return;

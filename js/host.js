@@ -13,7 +13,7 @@ import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullsc
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
-import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche, haSudoku, impostaSudoku } from './albo.js';
+import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche, haSudoku, impostaSudoku, impostaTestoLibero, testiLiberi } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped, fotoRicordo } from './serata.js';
 import { ascoltaErrori } from './errori.js';
 import * as GH from './github.js';
@@ -339,6 +339,12 @@ function sendScreen(pid, msg) {
   const p = S.players.get(pid);
   if (p?.peer) net?.send(p.peer, msg);
 }
+// 🐾 animale + ✨ aura + 💬 fumetto (negozio): pezzi HTML condivisi tra lobby, barra punti e podio
+const petTag = (a, titolo) => a ? `<i class="pet pet-${a.anim}"${a.cicla ? ` data-cicla="${a.cicla.join(' ')}"` : ''}${titolo ? ` title="${titolo}"` : ''}>${a.e}</i>` : '';
+const auraTag = l => l.aura ? `<span class="aura aura-${l.aura}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>` : '';
+const fumettoTag = l => l.fumetto ? `<div class="fumetto">${esc(l.fumetto)}</div>` : '';
+// 🦄 animale mutaforma: cambia faccia ogni 2,5 secondi
+setInterval(() => document.querySelectorAll('.pet[data-cicla]').forEach(x => { const L = x.dataset.cicla.split(' '); x.textContent = L[(L.indexOf(x.textContent) + 1) % L.length]; }), 2500);
 function mandaPortafoglio(p) { if (p?.peer) net?.send(p.peer, { t: 'portafoglio', ...portafoglio(p.id, eCreatore(p)) }); }
 
 // ------------------------------------------------------------
@@ -360,7 +366,7 @@ function eCreatore(p) {
 }
 const adminOk = p => eCreatore(p) && adminSbloccato.has(p.peer);
 function listaAdmin() {
-  return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), sudoku: haSudoku(p.id), capo: p.id === S.capo, io: eCreatore(p) }));
+  return playersList().map(p => ({ id: p.id, name: p.name, avatar: p.avatar, local: !!p.local, on: !!p.connected, monete: portafoglio(p.id).monete, pin: haPin(p.id), sudoku: haSudoku(p.id), capo: p.id === S.capo, io: eCreatore(p), testi: eCreatore(p) ? testiLiberi(p.id) : undefined }));
 }
 function mandaAdmin() { for (const p of playersList()) if (p.peer && eCreatore(p)) net.send(p.peer, adminOk(p) ? { t: 'admin', sbloccato: true, lista: listaAdmin(), gm: gmCollegato(), musicaMia: musica.mia, schermo: S.screen, pausa: !!S.paused, emoteMute: !!S.emoteMute, overlay: !!S.overlay } : { t: 'admin', sbloccato: false }); }
 const SUONI_ADMIN = ['fanfara', 'applausi', 'ride', 'trombone', 'boom', 'tuono', 'stadio', 'magia', 'disco', 'mistero', 'razzo', 'fantasma'];
@@ -402,6 +408,7 @@ async function comandoAdmin(p, m) {
     case 'rimuovi': if (q && q.id !== p.id) removePlayer(q.id); break;
     case 'sudoku': if (q && !q.local && haPin(q.id)) { impostaSudoku(q.id, !haSudoku(q.id)); mandaPortafoglio(q); } break;   // 🧩 solo sul telefono di chi lo riceve
     case 'capo': if (q && !gmCollegato()) { setCapo(q.id); toast(`👑 ${esc(q.name)} è il nuovo capo lobby`); } break;
+    case 'testo-libero': if (impostaTestoLibero(p, m.quale, m.testo)) { toast(`✍️ ${m.quale === 'titolo' ? 'Titolo' : 'Fumetto'} aggiornato`); mandaPortafoglio(p); renderPlayers(); renderScorebar(); } break;
     case 'annuncio': { const t = String(m.testo || '').trim().slice(0, 80); if (t) annuncio(t, p.name); break; }
     case 'coriandoli': sfx.fanfare(); confetti({ count: 260 }); break;
     case 'aggiorna': aggiornaTutti(); return;
@@ -633,7 +640,7 @@ function renderPlayers(newId) {
     const col = COLORI[p.avatar?.colore] || '#B98BFF';
     const lk = look(p.id);
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${p.spett ? 'spett' : ''} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
-      <div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${lk.animale ? `<i class="pet pet-${lk.animale.anim}" title="animale da compagnia">${lk.animale.e}</i>` : ''}
+      ${auraTag(lk)}<div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${petTag(lk.animale, 'animale da compagnia')}${fumettoTag(lk)}
       <div class="nm"><span>${esc(p.name)}</span></div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}${p.spett ? '<div class="tag spett-tag" title="spettatore">👀</div>' : ''}
@@ -1112,10 +1119,13 @@ function renderScorebar(marks = {}) {
     e.querySelector('.n').innerHTML = `<span>${esc(p.name)}</span>`;   // span: il colore del nome sta sul figlio, l'ombra sul padre (Safari)
     const lk = look(p.id);
     const cl = classiLook(lk);
-    e.className = (e.className.replace(/\b(cornice|nome|mossa)-\S+/g, '').trim() + ' ' + cl).trim();
+    e.className = (e.className.replace(/\b(cornice|nome|mossa|sfondo)-\S+/g, '').trim() + ' ' + cl).trim();
     // 🐾 animale da compagnia accanto al busto
-    const petHtml = lk.animale ? `<i class="pet pet-${lk.animale.anim}">${lk.animale.e}</i>` : '';
-    if ((e.querySelector('.pet')?.outerHTML || '') !== petHtml) { e.querySelector('.pet')?.remove(); if (petHtml) e.querySelector('.av').insertAdjacentHTML('afterend', petHtml); }
+    const petKey = lk.animale ? [lk.animale.anim, lk.animale.cicla ? 'c' : lk.animale.e].join('|') : '';
+    if ((e.dataset.petKey || '') !== petKey) { e.dataset.petKey = petKey; e.querySelector('.pet')?.remove(); if (lk.animale) e.querySelector('.av').insertAdjacentHTML('afterend', petTag(lk.animale)); }
+    // ✨ aura attorno al busto
+    const auraKey = lk.aura || '';
+    if ((e.dataset.auraKey || '') !== auraKey) { e.dataset.auraKey = auraKey; e.querySelector('.aura')?.remove(); if (lk.aura) e.querySelector('.av').insertAdjacentHTML('beforeend', auraTag(lk)); }
     e.classList.toggle('spett', !!p.spett);
     if (p.spett) e.querySelector('.s').textContent = '👀 guarda'; else countTo(e.querySelector('.s'), p.score);
     e.classList.toggle('off', !p.connected);
@@ -1334,7 +1344,8 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const list = [...pt.keys()].sort((x, y) => pt.get(y) - pt.get(x));
   const [a, b, c] = list;
   const podioDi = p => { const c = look(p.id).podio; return c ? 'podio-' + c : ''; };
-  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}"><div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${look(p.id).animale ? `<i class="pet pet-${look(p.id).animale.anim}">${look(p.id).animale.e}</i>` : ''}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk"><span>${n}</span></div></div>` : `<div class="step ${cls}"></div>`;
+  const festaDi = p => { const c = look(p.id).festa; return c ? `<div class="festa festa-${c}" aria-hidden="true">${'<i></i>'.repeat(9)}</div>` : ''; };   // 🎆 festa sul podio (negozio, creatore)
+  const step = (p, cls, n) => p ? `<div class="step ${cls} ${podioDi(p)}">${festaDi(p)}<div class="pd-av">${renderAvatar(p.avatar, { size: 190, emote: n === 1 ? 'esulta' : n === 2 ? 'saluta' : 'ride' })}${petTag(look(p.id).animale)}</div><div class="nm">${esc(p.name)}</div><div class="pt">${pt.get(p)} ${pt.get(p) === 1 && unita === 'punti' ? 'punto' : unita}</div>${monete?.get(p.id) ? `<div class="mo">+${monete.get(p.id)} 💰</div>` : ''}<div class="blk"><span>${n}</span></div></div>` : `<div class="step ${cls}"></div>`;
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';

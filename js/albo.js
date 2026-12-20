@@ -398,6 +398,16 @@ export const NEGOZIO = [
   { ...T('fuorilegge', '🤠', 'Fuorilegge del codice', 0), solo: true }, { ...T('mastermind', '🧩', 'Mastermind', 0), solo: true }, { ...P('mondo', '🌍', 'Podio del mondo', 0), solo: true }, { ...TT('olimpo', '🏛️', 'Monte Olimpo', 0), solo: true },
   // 👑 🐾 animali del creatore
   { ...AN('draghetto', '🐲', 'Draghetto reale', 0, 'fluttua'), solo: true }, { ...AN('aquila', '🦅', 'Aquila imperiale', 0, 'vola'), solo: true }, { ...AN('alieno', '👽', 'Alieno domestico', 0, 'fluttua'), solo: true },
+  // 👑 sesta ondata del creatore (dicembre 2026): tipi NUOVI, solo estetica
+  // ✨ aure (particelle attorno al busto), 🎆 festa sul podio, 🎨 sfondo del cerchio, 💬 fumetti, 👑 firma nelle foto
+  ...[['scintille', '✨', 'Scintille'], ['petali', '🌸', 'Pioggia di petali'], ['neve', '❄️', 'Neve'], ['fulmini', '⚡', 'Fulmini'], ['note', '🎵', 'Note musicali'], ['fiamme', '🔥', 'Fiammelle'], ['cuori', '💖', 'Cuoricini'], ['stelle', '⭐', 'Stelle']].map(([id, e, n]) => ({ id: 'u-' + id, tipo: 'aura', e, nome: 'Aura: ' + n, prezzo: 0, css: id, solo: true })),
+  ...[['fuochi', '💥', 'Fuochi d\'artificio'], ['oro', '💰', 'Pioggia d\'oro'], ['coriandoli', '🎊', 'Coriandoli'], ['cuori', '💖', 'Cuori in volo']].map(([id, e, n]) => ({ id: 'e-' + id, tipo: 'festa', e, nome: n, prezzo: 0, css: id, solo: true })),
+  ...[['aurora', '🌈', 'Aurora'], ['fuoco', '🔥', 'Fuoco'], ['oceano', '🌊', 'Oceano'], ['galassia', '🌌', 'Galassia'], ['oro', '🏅', 'Oro liquido'], ['arcobaleno', '🦄', 'Arcobaleno'], ['matrix', '🟩', 'Matrix'], ['tramonto', '🌇', 'Tramonto']].map(([id, e, n]) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: 0, css: id, solo: true })),
+  ...[['pizza', 'Chi perde paga la pizza 🍕'], ['vinco', 'Oggi vinco io 😎'], ['perdere', 'Pronti a perdere? 😈'], ['rispetto', 'Rispettate il creatore 👑'], ['silenzio', 'Silenzio, si gioca! 🤫'], ['fatto', 'Questo gioco l\'ho fatto io 🛠️']].map(([id, frase]) => ({ id: 'x-' + id, tipo: 'fumetto', e: '💬', nome: frase.replace(/\s*\S+$/, ''), frase, prezzo: 0, solo: true })),
+  { id: 'x-libero', tipo: 'fumetto', e: '✍️', nome: 'Fumetto a piacere (lo scrivi dal 🛠️)', frase: 'Ciao a tutti!', libero: true, prezzo: 0, solo: true },
+  ...[['corona', '👑', 'Corona'], ['cilindro', '🎩', 'Cilindro'], ['cappellino', '🧢', 'Cappellino']].map(([id, e, n]) => ({ id: 'g-' + id, tipo: 'firma', e, nome: n + ' nelle foto', prezzo: 0, css: id, solo: true })),
+  { ...AN('mutaforma', '🦄', 'Animale mutaforma', 0, 'salta'), solo: true, cicla: ['🐶', '🐱', '🦊', '🐼', '🐸', '🐙', '🦁', '🐧', '🦄', '🐲'] },
+  { ...T('libero', '✍️', 'Titolo a piacere (lo scrivi dal 🛠️)', 0), solo: true, libero: true },
 ];
 // 💎 RARITÀ A LIVELLI (dicembre 2026): comune · raro · epico · leggendario (+ creatore per gli esclusivi)
 // leggendario = solo dalle scatole (raro: true); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
@@ -539,15 +549,17 @@ export function indossa(p, id) {
 export function look(pid) {
   const g = voce(pid); if (!g) return {};
   const i = g.indossa || {}, l = {};
-  for (const t of ['cornice', 'nome', 'mossa', 'podio']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
-  if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = `${o.e} ${o.nome}`; }
-  if (i.animale) { const o = oggetto(i.animale); if (o) l.animale = { e: o.e, anim: o.anim || 'salta' }; }
+  for (const t of ['cornice', 'nome', 'mossa', 'podio', 'aura', 'festa', 'sfondo', 'firma']) if (i[t]) { const c = oggetto(i[t])?.css; if (c) l[t] = c; }
+  if (i.firma) { const o = oggetto(i.firma); if (o) l.firmaE = o.e; }
+  if (i.titolo) { const o = oggetto(i.titolo); if (o) l.titolo = o.libero ? (g.titoloLibero ? `✍️ ${g.titoloLibero}` : `${o.e} Il Boss`) : `${o.e} ${o.nome}`; }
+  if (i.fumetto) { const o = oggetto(i.fumetto); if (o) l.fumetto = o.libero ? (g.fumettoLibero || o.frase) : o.frase; }
+  if (i.animale) { const o = oggetto(i.animale); if (o) l.animale = { e: o.e, anim: o.anim || 'salta', ...(o.cicla ? { cicla: o.cicla } : {}) }; }
   const set = SET.find(st => st.pezzi.every(id => Object.values(i).includes(id)));
   if (set) { l.set = set.id; if (l.titolo) l.titolo = `✨ ${l.titolo} ✨`; }
   return l;
 }
 // classi da mettere sulla riga del giocatore (lobby .pl, barra .sb)
-export const classiLook = l => [...['cornice', 'nome', 'mossa'].filter(t => l[t]).map(t => `${t}-${l[t]}`), l.set ? 'set-on set-' + l.set : ''].join(' ').trim();
+export const classiLook = l => [...['cornice', 'nome', 'mossa', 'sfondo'].filter(t => l[t]).map(t => `${t}-${l[t]}`), l.set ? 'set-on set-' + l.set : ''].join(' ').trim();
 export function portafoglio(pid, creatore = false) {
   const g = voce(pid) || { monete: 0, possiede: [], indossa: {} };
   return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: creatore ? NEGOZIO : NEGOZIO.filter(o => !o.solo), collezioni: COLLEZIONI, set: SET,
@@ -620,3 +632,13 @@ export function profiliConPin() {
     .sort((a, b) => (b[1].partite || 0) - (a[1].partite || 0)).slice(0, 40)
     .map(([k, g]) => ({ id: k, pid: g.pid, nome: g.nome, avatar: g.avatar, monete: g.monete || 0 }));
 }
+
+// ✍️ titolo e fumetto scritti dal creatore (pannello 🛠️): restano nella sua voce, max 30 / 60 lettere
+export function impostaTestoLibero(p, quale, testo) {
+  const g = scheda(p), t = String(testo || '').replace(/\s+/g, ' ').trim();
+  if (quale === 'titolo') g.titoloLibero = t.slice(0, 30);
+  else if (quale === 'fumetto') g.fumettoLibero = t.slice(0, 60);
+  else return false;
+  salvaAlbo(); return true;
+}
+export const testiLiberi = pid => { const g = voce(pid) || {}; return { titolo: g.titoloLibero || '', fumetto: g.fumettoLibero || '' }; };

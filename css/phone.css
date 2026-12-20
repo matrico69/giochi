@@ -511,3 +511,19 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 
 .adm-box.senza-anim { animation: none; }
 .ng-tabs button i { font-style: normal; font-size: 18px; line-height: 1.1; }
+
+/* 👑 sesta ondata del creatore: anteprime nel negozio */
+.ng-aura, .ng-festa, .ng-firma { position: relative; display: grid; place-items: center; width: 56px; height: 46px; margin: 2px 0 4px; }
+.ng-aura b, .ng-festa b, .ng-firma b { font-size: 28px; font-weight: 400; line-height: 1.3; }
+.ng-aura .aura { left: -4px; right: -4px; top: -2px; bottom: 0; }
+.ng-aura .aura i { font-size: 12px; }
+.ng-festa { overflow: hidden; border-radius: 12px; background: #2A1840; }
+.ng-festa .festa { inset: 0; } .ng-festa .festa i { font-size: 16px; --y: 6%; }
+.ng-festa b { position: relative; z-index: 1; font-size: 22px; opacity: .55; }
+.ng-sfo { width: 46px; height: 46px; margin: 2px 0 4px; border-radius: 50%; display: grid; place-items: center; background: var(--sfondo); background-size: var(--sfondo-size, 300% 300%); animation: var(--sfondo-anim, none); box-shadow: inset 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,.2); }
+.ng-sfo i { font-style: normal; font-size: 22px; line-height: 1.3; }
+.ng-fum { display: grid; place-items: center; min-height: 46px; width: 100%; margin: 2px 0 4px; }
+.ng-fum i { position: relative; font-style: normal; background: #fff; border: 2px solid #EADCF9; border-radius: 12px; padding: 4px 7px; font-size: 11px; font-weight: 900; line-height: 1.15; max-width: 100%; }
+.ng-firma i { position: absolute; top: -4px; font-style: normal; font-size: 22px; line-height: 1.3; z-index: 1; }
+.ng-firma b { margin-top: 12px; }
+.ng-aura { overflow: hidden; border-radius: 12px; }
