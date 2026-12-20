@@ -404,10 +404,13 @@
 .pl .bub, .sb .av { position: relative; }
 /* cornice = anello DIETRO l'avatar, un po' più grande; il bagliore sta in ::after (la maschera dell'anello lo taglierebbe) */
 [class*="cornice-"] > .bub::before, .sb[class*="cornice-"] .av::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -1; background: var(--cor);
-  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); animation: var(--cor-anim, none); }
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px)); animation: var(--cor-anim, none); }
+/* ↑ anello più spesso verso l'interno (la parte in più sta sotto l'avatar): quando la cornice pulsa/si ingrandisce non resta più il buco scuro tra busto e anello */
 [class*="cornice-"] > .bub::after, .sb[class*="cornice-"] .av::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -2; box-shadow: 0 0 18px 4px var(--cor-glow, transparent); pointer-events: none; }
 /* colore del nome */
-.pl[class*="nome-"] .nm, .sb[class*="nome-"] .n { background: var(--nome); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 900; opacity: 1; animation: var(--nome-anim, none); filter: var(--nome-ombra, drop-shadow(0 2px 0 rgba(0,0,0,.55))); text-shadow: none; }
+/* SAFARI: filter e background-clip:text MAI sullo stesso elemento (la scritta spariva): l'ombra sul padre, il colore sullo <span> */
+.pl[class*="nome-"] .nm, .sb[class*="nome-"] .n { font-weight: 900; opacity: 1; filter: var(--nome-ombra, drop-shadow(0 2px 0 rgba(0,0,0,.55))); text-shadow: none; }
+.pl[class*="nome-"] .nm > span, .sb[class*="nome-"] .n > span { background: var(--nome); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* movenza del busto (lobby e barra punti) */
 .pl[class*="mossa-"] > .bub, .sb[class*="mossa-"] .av { animation: var(--mossa, none); }
 
@@ -518,6 +521,9 @@
 .step[class*="podio-"] .blk { position: relative; overflow: hidden; background: var(--pod) !important; box-shadow: inset 0 10px 0 rgba(255,255,255,.25), 0 0 46px 6px var(--pod-glow, transparent); }
 .step[class*="podio-"] .blk::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); pointer-events: none; transform-origin: top; }
 .step[class*="podio-"] .blk { isolation: isolate; }
+/* il numero SOPRA il motivo del gradino (prima pois/righe/arcobaleno lo coprivano) + ombra per i gradini chiari */
+.step .blk > span { position: relative; z-index: 1; }
+.step[class*="podio-"] .blk > span { text-shadow: 0 5px 0 rgba(0,0,0,.25), 0 0 18px rgba(42,24,64,.5); }
 
 /* 📸 foto ricordo */
 .foto { position: absolute; inset: 0; display: grid; place-items: center; }
