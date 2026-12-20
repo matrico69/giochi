@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797799066997,
+ "aggiornato": 1797799075552,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -230,7 +230,7 @@
     "festa": "e-oro",
     "titolo": "t-goat",
     "aura": "u-demoni",
-    "sfondo": "b-sangue",
+    "sfondo": "b-inferno",
     "nome": "n-eclissi",
     "cornice": "f-vampiro2"
    },
