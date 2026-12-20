@@ -104,6 +104,16 @@ function onMessage(peerId, msg) {
     }
     case 'pin-entra': return pinEntra(peerId, msg);
     case 'admin': { const p = who && S.players.get(who.pid); if (p) comandoAdmin(p, msg); return; }
+    case 'pin-cambia': {   // 🔑 dal profilo: se c'è già un PIN serve quello vecchio
+      const p = who && S.players.get(who.pid);
+      if (!p || p.lab || !/^\d{4}$/.test(String(msg.nuovo))) return;
+      (async () => {
+        if (haPin(p.id) && !(await controllaPin(p.id, String(msg.vecchio || '')))) return net.send(peerId, { t: 'pin-cambia-esito', ok: false });
+        await impostaPin(p, String(msg.nuovo)); adminSbloccato.delete(p.peer);
+        net.send(peerId, { t: 'pin-cambia-esito', ok: true }); mandaPortafoglio(p); mandaAdmin();
+      })();
+      return;
+    }
     case 'pin-imposta': {
       const p = who && S.players.get(who.pid);
       if (!p || !/^\d{4}$/.test(String(msg.pin))) return;
@@ -113,7 +123,10 @@ function onMessage(peerId, msg) {
     case 'profile': {
       const p = who && S.players.get(who.pid);
       if (!p) return;
-      p.name = clean(msg.name) || p.name; p.avatar = normalizzaAvatar(msg.avatar || p.avatar);
+      const nuovo = clean(msg.name) || p.name;
+      if (nuovo !== p.name && !p.lab) { const k = chiaveNome(nuovo), g = albo().giocatori[k]; if (g && g.pin && chiaveDi(p.id) !== k) return net.send(peerId, { t: 'profilo-no', nome: nuovo }); }   // quel nome è di un altro col PIN
+      p.name = nuovo; p.avatar = normalizzaAvatar(msg.avatar || p.avatar);
+      if (!p.local && !p.lab) { scheda(p); salvaAlbo(); mandaPortafoglio(p); }
       renderPlayers(); renderScorebar(); save(); gmSync(); sendYou(p);
       return;
     }

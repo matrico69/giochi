@@ -134,9 +134,10 @@ function hello() {
 // ------------------------------------------------------------
 //  3. profilo / avatar
 // ------------------------------------------------------------
+let nomePrima = null;
 function editProfile(first) {
   screen('p-profile');
-  $('#prof-title').textContent = first ? 'Scegli chi sei' : 'Cambia personaggio';
+  $('#prof-title').textContent = first ? 'Scegli chi sei' : 'Cambia nome o personaggio';
   $('#b-join').textContent = first ? 'Entra! 🎉' : 'Salva ✓';
   creator = mountCreator($('#creator'), { avatar: profile?.avatar, name: profile?.name || '' });
   $('#b-join').onclick = () => {
@@ -146,7 +147,7 @@ function editProfile(first) {
     store.setItem('caciara-profilo', JSON.stringify(profile));
     sfx.join(); vibrate(30);
     if (first || !joined) hello();
-    else { room.send({ t: 'profile', name: profile.name, avatar: profile.avatar }); me = { ...me, ...profile }; drawHeader(); screen('p-main'); if (lastScreen) render(lastScreen); }
+    else { nomePrima = me?.name; room.send({ t: 'profile', name: profile.name, avatar: profile.avatar }); me = { ...me, ...profile }; drawHeader(); screen('p-main'); if (lastScreen) render(lastScreen); }
   };
 }
 
@@ -161,6 +162,12 @@ function onMessage(m) {
       chiSei(m.profili);
       break;
     case 'pin-esito': esitoPin(m); break;
+    case 'profilo-no':   // quel nome è di un altro giocatore col PIN: torno al nome di prima
+      if (nomePrima) { profile.name = nomePrima; store.setItem('caciara-profilo', JSON.stringify(profile)); me = { ...me, name: nomePrima }; room.send({ t: 'profile', name: nomePrima, avatar: profile.avatar }); drawHeader(); }
+      toast(`😬 ${m.nome} è già di un altro (ha il PIN)`, 3200); break;
+    case 'pin-cambia-esito':
+      if (!m.ok) { padProfilo?.reset('PIN sbagliato', true); break; }
+      store.setItem('caciara-ha-pin', pid); document.querySelector('.profilo-modale')?.remove(); toast('🔑 PIN cambiato!', 2200); vibrate([30, 30, 30]); break;
     case 'nome-preso': nomePreso(m); break;
     case 'admin': admin = m; $('#b-admin').classList.remove('hidden'); if (document.querySelector('.admin-modale')) disegnaAdmin(); break;
     case 'admin-sblocco': if (!m.ok) padAdmin?.reset('PIN sbagliato', true); else { toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
@@ -824,8 +831,8 @@ function esitoPin(m) {
   hello();
 }
 // scegli il PIN (due volte); "Più tardi" non lo richiede fino al prossimo avvio
-function scegliPin(azzerato) {
-  if (sessionStorage.getItem('caciara-pin-dopo') && !azzerato) return;
+function scegliPin(azzerato, forza) {
+  if (sessionStorage.getItem('caciara-pin-dopo') && !azzerato && !forza) return;
   document.querySelector('.pin-modale')?.remove();
   const d = document.createElement('div');
   d.className = 'fus-chiede pin-modale';
@@ -844,3 +851,50 @@ function scegliPin(azzerato) {
 
 // ------------------------------------------------------------
 if (code.length === 4) connect(); else askCode();
+
+
+// ------------------------------------------------------------
+//  👤 Profilo: tocca il cerchio con l'avatar → nome, PIN, esci
+// ------------------------------------------------------------
+let padProfilo = null;
+$('#me-av').parentElement.style.cursor = 'pointer';
+$('#me-av').parentElement.onclick = () => { if (joined && me) { sfx.pop(); apriProfilo(); } };
+function apriProfilo() {
+  document.querySelector('.profilo-modale')?.remove();
+  const haPin = !!borsa?.pin;
+  const d = document.createElement('div');
+  d.className = 'fus-chiede profilo-modale';
+  d.innerHTML = `<div class="fus-box"><div class="pr-av">${renderBust(me.avatar, { size: 96 })}</div><h2>${esc(me.name)}</h2>
+    <div class="pr-btn"><button class="btn panna" data-a="nome">✏️ Cambia nome o personaggio</button>
+    <button class="btn panna" data-a="pin">🔑 ${haPin ? 'Cambia PIN' : 'Scegli il PIN'}</button>
+    <button class="btn corallo" data-a="esci">🚪 Esci (logout)</button>
+    <button class="btn panna" data-a="chiudi">Chiudi</button></div></div>`;
+  document.body.appendChild(d);
+  d.onclick = e => {
+    const a = e.target.closest('button')?.dataset.a; if (!a) { if (e.target === d) d.remove(); return; }
+    sfx.pop();
+    if (a === 'chiudi') return d.remove();
+    if (a === 'nome') { d.remove(); return editProfile(false); }
+    if (a === 'pin') return haPin ? cambiaPin(d) : (d.remove(), scegliPin(false, true));
+    if (a === 'esci') {
+      if (!haPin) return toast('🔑 Prima scegli un PIN, se no perdi monete e look', 3200);
+      if (!confirm(`Esci da ${me.name}? Per rientrare servirà il PIN.`)) return;
+      const st = isLocal ? sessionStorage : localStorage;
+      for (const k of ['caciara-profilo', 'caciara-pid', 'caciara-ha-pin']) st.removeItem(k);
+      sessionStorage.removeItem('caciara-pin-dopo'); location.reload();
+    }
+  };
+}
+// cambia PIN: prima quello vecchio, poi il nuovo due volte
+function cambiaPin(d) {
+  let vecchio = null, nuovo = null;
+  d.querySelector('.fus-box').innerHTML = `<div class="fus-e">🔑</div><h2>Cambia PIN</h2><p class="pin-sub">Metti il PIN di adesso</p><div class="pin-box"></div><button class="btn panna" id="pr-no">Annulla</button>`;
+  const sub = d.querySelector('.pin-sub');
+  padProfilo = tastierino(d.querySelector('.pin-box'), pin => {
+    if (!vecchio) { vecchio = pin; sub.textContent = 'Scegli il PIN nuovo'; return padProfilo.reset(); }
+    if (!nuovo) { nuovo = pin; sub.textContent = 'Rimettilo per conferma'; return padProfilo.reset(); }
+    if (pin !== nuovo) { nuovo = null; sub.textContent = 'Non coincidono: rimetti il PIN nuovo'; return padProfilo.reset('I due PIN erano diversi', true); }
+    room?.send({ t: 'pin-cambia', vecchio, nuovo });
+  });
+  d.querySelector('#pr-no').onclick = () => d.remove();
+}

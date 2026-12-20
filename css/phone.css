@@ -502,3 +502,9 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .sdk-fine-box p { margin: 0; font-weight: 800; }
 .sdk-rec { color: #C98A00; }
 .adm-az button.on { background: #C9F2E2; box-shadow: inset 0 0 0 2px var(--menta); }
+
+/* 👤 profilo (tocca l'avatar in alto) */
+.profilo-modale .fus-box { max-height: 94vh; overflow-y: auto; }
+.profilo-modale .pr-av { display: flex; justify-content: center; }
+.profilo-modale .pr-btn { display: grid; gap: 10px; margin-top: 14px; }
+.profilo-modale #pr-no { margin-top: 12px; }

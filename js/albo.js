@@ -551,7 +551,7 @@ export const classiLook = l => [...['cornice', 'nome', 'mossa'].filter(t => l[t]
 export function portafoglio(pid, creatore = false) {
   const g = voce(pid) || { monete: 0, possiede: [], indossa: {} };
   return { monete: g.monete || 0, possiede: g.possiede || [], indossa: g.indossa || {}, negozio: creatore ? NEGOZIO : NEGOZIO.filter(o => !o.solo), collezioni: COLLEZIONI, set: SET,
-    sudoku: !!(g.sudoku && g.pin), imprese: voce(pid) ? IMPRESE.map(im => ({ id: im.id, e: im.e, nome: im.nome, ob: im.ob, val: Math.min(im.ob, im.val(g)), premio: premioImpresa(im.id)?.id })) : [], creatore };
+    sudoku: !!(g.sudoku && g.pin), pin: !!g.pin, imprese: voce(pid) ? IMPRESE.map(im => ({ id: im.id, e: im.e, nome: im.nome, ob: im.ob, val: Math.min(im.ob, im.val(g)), premio: premioImpresa(im.id)?.id })) : [], creatore };
 }
 
 // ---------- 📊 statistiche personali (telefono) ----------
