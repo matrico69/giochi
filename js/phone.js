@@ -167,10 +167,11 @@ function onMessage(m) {
       toast(`😬 ${m.nome} è già di un altro (ha il PIN)`, 3200); break;
     case 'pin-cambia-esito':
       if (!m.ok) { padProfilo?.reset('PIN sbagliato', true); break; }
-      store.setItem('caciara-ha-pin', pid); document.querySelector('.profilo-modale')?.remove(); toast('🔑 PIN cambiato!', 2200); vibrate([30, 30, 30]); break;
+      localStorage.removeItem('caciara-admin-pin'); store.setItem('caciara-ha-pin', pid); document.querySelector('.profilo-modale')?.remove(); toast('🔑 PIN cambiato!', 2200); vibrate([30, 30, 30]); break;
     case 'nome-preso': nomePreso(m); break;
-    case 'admin': admin = m; $('#b-admin').classList.remove('hidden'); if (document.querySelector('.admin-modale')) disegnaAdmin(); break;
-    case 'admin-sblocco': if (!m.ok) padAdmin?.reset('PIN sbagliato', true); else { toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
+    case 'admin': admin = m; $('#b-admin').classList.remove('hidden');
+      { const ricordato = !postoLab && localStorage.getItem('caciara-admin-pin'); if (!m.sbloccato && ricordato && !pinAdminProvato) { pinAdminProvato = ricordato; room?.send({ t: 'admin', cmd: 'sblocca', pin: ricordato }); } }   // il telefono si ricorda il PIN: sblocca da solo if (document.querySelector('.admin-modale')) disegnaAdmin(); break;
+    case 'admin-sblocco': if (!m.ok) { localStorage.removeItem('caciara-admin-pin'); pinAdminProvato = null; padAdmin?.reset('PIN sbagliato', true); } else { if (pinAdminProvato) localStorage.setItem('caciara-admin-pin', pinAdminProvato); pinAdminProvato = null; toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
     case 'pin-chiedi':
       if (postoLab) break;
       // la TV è la fonte: se dice che il PIN non c'è (azzerato o albo perso), si richiede anche se il telefono se lo ricordava
@@ -264,17 +265,23 @@ function disegnaNegozio() {
   const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [], collezioni: [] };
   const box = $('#negozio .ng-box');
   const scroll = box.scrollTop;
-  const tabs = `<div class="ng-tabs">${[['negozio', '🛍️ Negozio'], ['collezioni', '🏆 Collezioni'], ['stats', '📊 Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${k === tabNg ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="ng-tabs">${[['negozio', '🛍️ Negozio'], ['guardaroba', '👗 Guardaroba'], ['collezioni', '🏆 Collezioni'], ['stats', '📊 Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${k === tabNg ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let corpo = '';
-  if (tabNg === 'negozio') {
-    corpo = `<p class="ng-sub">Le monete si vincono giocando: 5 a partita, 20/12/8 per il podio, 5 per ogni medaglia. Quello che compri si vede sulla TV! Tocca una cosa tua per metterla o toglierla.</p>
-    ${Object.entries(TIPI).map(([t, nome]) => `<h3>${nome}</h3><div class="ng-griglia">${b.negozio.filter(o => o.tipo === t).sort((x, y) => !!x.solo - !!y.solo).map(o => {   // 👑 gli esclusivi del creatore SEMPRE in fondo alla categoria (sort stabile: il resto resta nell'ordine di albo.js)
+  if (tabNg === 'negozio' || tabNg === 'guardaroba') {
+    const guard = tabNg === 'guardaroba';
+    const carta = o => {
       const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
       const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.impresa ? '🎯 Premio impresa' : o.prezzo + ' 💰';
       const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', o.impresa && 'impresa', (o.raro || o.premio || o.impresa) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !o.impresa && !puoi && 'caro'].filter(Boolean).join(' ');
       const lv = LIV[o.liv];
       return `<button class="ng-o ${cls} liv-${o.liv || 'comune'}" data-o="${o.id}">${lv && o.tipo !== 'scatola' ? `<em class="ng-liv">${lv}</em>` : ''}${anteprima(o)}<b>${esc(o.nome)}</b><small>${nota}</small></button>`;
-    }).join('')}</div>`).join('')}`;
+    };
+    // 🛍️ negozio: solo quello che NON hai ancora (le scatole si consumano, restano) · 👗 guardaroba: quello che hai
+    const visibile = o => guard ? b.possiede.includes(o.id) && o.tipo !== 'scatola' : (o.tipo === 'scatola' || !b.possiede.includes(o.id));
+    corpo = Object.entries(TIPI).map(([t, nome]) => {
+      const lista = b.negozio.filter(o => o.tipo === t && visibile(o)).sort((x, y) => !!x.solo - !!y.solo);   // 👑 gli esclusivi del creatore SEMPRE in fondo alla categoria
+      return lista.length ? `<h3>${nome}</h3><div class="ng-griglia">${lista.map(carta).join('')}</div>` : '';
+    }).join('') || `<div class="st-vuoto">${guard ? 'Il guardaroba è vuoto: compra qualcosa nel negozio! 🛍️' : 'Hai comprato tutto! 🎉'}</div>`;
   } else if (tabNg === 'collezioni') {
     const nomeDi = id => { const o = b.negozio.find(x => x.id === id); return o ? `${o.e} ${o.nome}` : id; };
     corpo = `<h3>🏆 Collezioni</h3><p class="ng-sub">Completa una collezione e il premio arriva da solo (non si compra!).</p>
@@ -313,7 +320,7 @@ function disegnaNegozio() {
         ${st.giochi.length > 1 ? riga('🎲', 'I tuoi giochi', st.giochi.map(g => `${g.icona} ${g.n}`).join('  ')) : ''}`;
     }
   }
-  box.innerHTML = `<div class="ng-top"><h2>${tabNg === 'stats' ? '📊 Tu' : tabNg === 'collezioni' ? '🏆 Collezioni' : '🛍️ Negozio'}</h2><span class="ng-mon">${b.monete} 💰</span><button class="btn round panna" id="ng-x">✕</button></div>${tabs}${corpo}`;
+  box.innerHTML = `<div class="ng-top"><h2>${tabNg === 'stats' ? '📊 Tu' : tabNg === 'collezioni' ? '🏆 Collezioni' : tabNg === 'guardaroba' ? '👗 Guardaroba' : '🛍️ Negozio'}</h2><span class="ng-mon">${b.monete} 💰</span><button class="btn round panna" id="ng-x">✕</button></div>${tabs}${corpo}`;
   box.scrollTop = scroll;
   $('#ng-x').onclick = () => $('#negozio').classList.add('hidden');
   box.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => { sfx.click(); tabNg = x.dataset.tab; box.scrollTop = 0; if (tabNg === 'stats') room?.send({ t: 'stats' }); disegnaNegozio(); box.scrollTop = 0; });
@@ -702,7 +709,7 @@ function votoCapo(m) {
 // ------------------------------------------------------------
 //  👑 pannello del creatore (solo Marco: la TV lo manda solo a lui). Niente vantaggi in partita.
 // ------------------------------------------------------------
-let admin = null, padAdmin = null;
+let admin = null, padAdmin = null, pinAdminProvato = null;
 $('#b-admin').onclick = () => { sfx.pop(); apriAdmin(); };
 function apriAdmin() {
   document.querySelector('.admin-modale')?.remove();
@@ -717,20 +724,19 @@ function disegnaAdmin() {
   if (!admin.sbloccato) {   // prima volta in questa serata: rimetti il PIN
     if (d.querySelector('.adm-pin')) return;
     d.innerHTML = `<div class="fus-box adm-pin"><div class="fus-e">🛠️</div><h2>Pannello del creatore</h2><p>Rimetti il tuo PIN per sbloccarlo</p><div class="pin-box"></div><button class="btn panna" id="adm-no">Annulla</button></div>`;
-    padAdmin = tastierino(d.querySelector('.pin-box'), pin => room?.send({ t: 'admin', cmd: 'sblocca', pin }));
+    padAdmin = tastierino(d.querySelector('.pin-box'), pin => { pinAdminProvato = pin; room?.send({ t: 'admin', cmd: 'sblocca', pin }); });
     d.querySelector('#adm-no').onclick = () => d.remove();
     return;
   }
   padAdmin = null;
   const testo = d.querySelector('#adm-testo')?.value || '';
-  d.innerHTML = `<div class="fus-box adm-box"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
+  const scroll = d.querySelector('.adm-box')?.scrollTop || 0, giaAperto = !!d.querySelector('.adm-box');
+  d.innerHTML = `<div class="fus-box adm-box${giaAperto ? ' senza-anim' : ''}"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
     <div class="adm-sez">📣 Annuncio sulla TV</div>
     <div class="adm-ann"><input id="adm-testo" maxlength="80" placeholder="Scrivi un messaggio…" value="${esc(testo)}"><button class="btn giallo" data-a="annuncio">Manda</button></div>
     <div class="adm-sez">🎉 Effetti sulla TV</div>
     <div class="adm-riga"><button class="btn panna" data-a="coriandoli">🎉 Coriandoli</button></div>
     <div class="adm-emo">${['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'].map(e => `<button data-a="pioggia" data-e="${e}">${e}</button>`).join('')}</div>
-    <div class="adm-sez">🔊 Suoni sulla TV</div>
-    <div class="adm-suoni">${[['fanfara', '🎺', 'Fanfara'], ['applausi', '👏', 'Applausi'], ['ride', '😂', 'Risate'], ['trombone', '📯', 'Che sfiga'], ['boom', '💥', 'Boom'], ['tuono', '⛈️', 'Tuono'], ['stadio', '🏟️', 'Stadio'], ['magia', '🪄', 'Magia'], ['disco', '🪩', 'Disco'], ['mistero', '🕵️', 'Mistero'], ['razzo', '🚀', 'Razzo'], ['fantasma', '👻', 'Fantasma']].map(([s, e, n]) => `<button data-a="suono" data-s="${s}"><span>${e}</span>${n}</button>`).join('')}</div>
     <div class="adm-sez">🎮 Serata</div>
     <div class="adm-riga">${admin.schermo === 'game'
       ? `<button class="btn panna" data-a="pausa">${admin.pausa ? '▶️ Riprendi' : '⏸️ Pausa'}</button><button class="btn panna" data-a="lobby">🏠 Torna alla lobby</button>`
@@ -747,6 +753,7 @@ function disegnaAdmin() {
       <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>${g.local ? '' : '<button data-a="regalo">🎁</button>'}
       ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin && !g.local ? `<button data-a="sudoku" class="${g.sudoku ? 'on' : ''}">🧩${g.sudoku ? ' sì' : ''}</button>` : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
     </div>`;
+  if (giaAperto) d.querySelector('.adm-box').scrollTop = scroll;
   d.querySelector('.adm-box').onclick = async e => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a, id = b.closest('[data-id]')?.dataset.id;

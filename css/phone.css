@@ -284,7 +284,7 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .ng-o.box .e { font-size: 40px; animation: ng-box 2.2s ease-in-out infinite; display: inline-block; }
 @keyframes ng-box { 0%, 70%, 100% { transform: none; } 75% { transform: rotate(-12deg); } 80% { transform: rotate(10deg); } 85% { transform: rotate(-6deg); } 90% { transform: none; } }
 .ng-tabs { display: flex; gap: 6px; margin: 6px 0 4px; }
-.ng-tabs button { flex: 1; border: 0; border-radius: 14px; padding: 9px 4px; font: 800 14px Nunito, system-ui, sans-serif; background: #F1E6FF; color: #5B4A75; }
+.ng-tabs button { flex: 1; border: 0; border-radius: 14px; padding: 9px 2px; font: 800 12.5px Nunito, system-ui, sans-serif; background: #F1E6FF; color: #5B4A75; }
 .ng-tabs button.on { background: #2A1840; color: #fff; }
 .ng-col { background: #fff; border-radius: 18px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 3px 0 #EADCF9; }
 .ng-col.fatta { background: linear-gradient(160deg, #FFF6D6, #FFFDF4); box-shadow: 0 0 0 2px #FFD25C; }
@@ -508,3 +508,5 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .profilo-modale .pr-av { display: flex; justify-content: center; }
 .profilo-modale .pr-btn { display: grid; gap: 10px; margin-top: 14px; }
 .profilo-modale #pr-no { margin-top: 12px; }
+
+.adm-box.senza-anim { animation: none; }

@@ -10,7 +10,7 @@
 //    la copia salvata (e intanto si aggiorna)
 //  - "🔄 Aggiorna" (fetch con cache:'reload') → sempre dalla rete
 // ============================================================
-const CACHE = 'caciara-1';
+const CACHE = 'caciara-2';
 const ATTESA = 2500;
 
 self.addEventListener('install', () => self.skipWaiting());
