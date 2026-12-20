@@ -254,7 +254,9 @@ body.phone::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,
 .adm-top { display: flex; align-items: center; justify-content: space-between; }
 .adm-top h2 { margin: 0; }
 .adm-sez { margin: 14px 0 6px; font-weight: 900; font-size: 1.05em; }
-.adm-ann { display: flex; gap: 8px; }
+.adm-ann { display: flex; gap: 8px; align-items: center; }
+.adm-ann + .adm-ann { margin-top: 14px; }   /* il bottone ha l'ombra sotto: senza spazio due righe si accavallano */
+.adm-ann .btn { font-size: .85em; padding: 8px 14px; flex: none; }
 .adm-ann input { flex: 1; min-width: 0; font: 700 16px Nunito, system-ui, sans-serif; padding: 10px 12px; border-radius: 14px; border: 2px solid #EADBC6; background: #fff; }
 .adm-riga { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .adm-riga .btn { font-size: .85em; padding: 8px 12px; }

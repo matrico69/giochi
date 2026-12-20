@@ -404,10 +404,10 @@ export const NEGOZIO = [
   ...[['fuochi', '💥', 'Fuochi d\'artificio'], ['oro', '💰', 'Pioggia d\'oro'], ['coriandoli', '🎊', 'Coriandoli'], ['cuori', '💖', 'Cuori in volo']].map(([id, e, n]) => ({ id: 'e-' + id, tipo: 'festa', e, nome: n, prezzo: 0, css: id, solo: true })),
   ...[['aurora', '🌈', 'Aurora'], ['fuoco', '🔥', 'Fuoco'], ['oceano', '🌊', 'Oceano'], ['galassia', '🌌', 'Galassia'], ['oro', '🏅', 'Oro liquido'], ['arcobaleno', '🦄', 'Arcobaleno'], ['matrix', '🟩', 'Matrix'], ['tramonto', '🌇', 'Tramonto']].map(([id, e, n]) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: 0, css: id, solo: true })),
   ...[['pizza', 'Chi perde paga la pizza 🍕'], ['vinco', 'Oggi vinco io 😎'], ['perdere', 'Pronti a perdere? 😈'], ['rispetto', 'Rispettate il creatore 👑'], ['silenzio', 'Silenzio, si gioca! 🤫'], ['fatto', 'Questo gioco l\'ho fatto io 🛠️']].map(([id, frase]) => ({ id: 'x-' + id, tipo: 'fumetto', e: '💬', nome: frase.replace(/\s*\S+$/, ''), frase, prezzo: 0, solo: true })),
-  { id: 'x-libero', tipo: 'fumetto', e: '✍️', nome: 'Fumetto a piacere (lo scrivi dal 🛠️)', frase: 'Ciao a tutti!', libero: true, prezzo: 0, solo: true },
+  { id: 'x-libero', tipo: 'fumetto', e: '✍️', nome: 'Fumetto a piacere', frase: 'Ciao a tutti!', libero: true, prezzo: 0, solo: true },
   ...[['corona', '👑', 'Corona'], ['cilindro', '🎩', 'Cilindro'], ['cappellino', '🧢', 'Cappellino']].map(([id, e, n]) => ({ id: 'g-' + id, tipo: 'firma', e, nome: n + ' nelle foto', prezzo: 0, css: id, solo: true })),
   { ...AN('mutaforma', '🦄', 'Animale mutaforma', 0, 'salta'), solo: true, cicla: ['🐶', '🐱', '🦊', '🐼', '🐸', '🐙', '🦁', '🐧', '🦄', '🐲'] },
-  { ...T('libero', '✍️', 'Titolo a piacere (lo scrivi dal 🛠️)', 0), solo: true, libero: true },
+  { ...T('libero', '✍️', 'Titolo a piacere', 0), solo: true, libero: true },
 ];
 // 💎 RARITÀ A LIVELLI (dicembre 2026): comune · raro · epico · leggendario (+ creatore per gli esclusivi)
 // leggendario = solo dalle scatole (raro: true); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
