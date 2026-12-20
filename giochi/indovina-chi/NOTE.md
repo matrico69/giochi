@@ -1,0 +1,3 @@
+# Note per Claude: indovina-chi
+
+- `indovina-chi`: Indovina Chi stile "Chi sono?" (TV `.ich-`, telefono `.icp-`): immagine sul telefono in fronte, la vedono gli altri; domande sì/no a voce; il GM segna `ok:<pid>` (+1). Fasi impostazioni (fonti: categorie emoji di immagini.json, personaggi CACIARA, foto; i mostrini sono stati tolti) → assegna (iPad: `sel:<pid>` → griglia `img:<i>` con miniature, `caso1`, `rimescola`, `nome:<pid>` con `chiedi` per dare un nome alle foto) → gioco (telefono: velo "Non guardare!", tocca → 3 s → immagine; tocca = copre; TV: carte "?" e turno `turno`, tempo) → fine-round (svela tutti). Foto in IndexedDB `caciara-chisono` (Mac, iPad `{foto:true}`, telefoni vista 'foto'). Controlli GM possono avere `img` (miniatura nel bottone, nuovo in gm.js).

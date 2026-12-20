@@ -1,0 +1,3 @@
+# Note per Claude: tabu
+
+- `tabu`: Tabù a squadre (Rossi/Blu, nomi in parole.json). Parole sempre in MAIUSCOLO (convertite al caricamento). Suono `sfx.bip`. Sull iPad durante il voto: conteggi e nomi per voto. Esito voto ~5 s sulla TV. Fasi squadre → pronto → gioco → voto/esito → fineturno → fine. Chi descrive vede la carta sul telefono (Indovinata/Passo), i compagni "Indovina!", gli avversari la carta + tasto BIP. BIP ferma il tempo e fa votare tutti i telefoni (parità = niente penalità; il GM può decidere subito); la carta bippata si scarta sempre. TV: solo timer, punteggi squadre, parole indovinate. Punti in classifica: ±100 a ogni membro della squadra. GM vede la carta con `setQuestion({titolo, testo, vietate})`.

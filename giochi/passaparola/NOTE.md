@@ -1,0 +1,3 @@
+# Note per Claude: passaparola
+
+- `passaparola`: ruota alfabeto, solo TV + GM. Modalità da solo / 1 contro 1 a turni (punteggio del primo in piccolo), categorie multi-selezione dal GM (domande.json → categorie → lettere). Layout (dicembre 2026, da segnalazioni): ruota al centro esatto (CX 800), dentro SOLO categoria + timer grande + barra (niente lettera), giocatore a sinistra e definizione a destra alla stessa altezza; niente colonna Pubblico (doppione della barra punti, le emote volano lì). Colori: giusta verde, sbagliata rossa, passata GIALLA, attuale bianca con bordo/alone blu. Dopo un errore il riquadro mostra solo la risposta in MAIUSCOLO.

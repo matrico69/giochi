@@ -1,0 +1,3 @@
+# Note per Claude: buzzer
+
+- `buzzer`: app buzzer "libera" per inventare giochi (TV `.bz-`, telefono `.bzp-`). Modi `primo` (vince il primo, gli altri "troppo tardi"; Sbagliato = escluso dal giro e riapre agli altri) e `ordine` (fila con distacchi +0,19 s; Sbagliato = passa al prossimo, 🎤 su chi risponde). Ordine = arrivo all'host (performance.now). Telefono: pulsante gigante col colore del giocatore, manda `{a:'buzz'}` su pointerdown. GM: Giusto (+punti, scelta 1/2/3/5/10, riapre dopo 2,2 s), Sbagliato, Riapri, Apri/Chiudi, Modalità. Tasti Mac: spazio riapri, G giusto, X sbagliato, C chiudi/apri, M modalità. Medaglie Cervellone e Dito più veloce.

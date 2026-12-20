@@ -22,6 +22,7 @@ on:
       - '!giochi/tram/img2/**'
       - '!giochi/tram/kit/**'
       - '!giochi/*/PROMPT*'
+      - '!giochi/*/NOTE.md'
   schedule:
     - cron: '17 2 * * 0'
   workflow_dispatch:
