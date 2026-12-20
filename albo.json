@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1797769802399,
+ "aggiornato": 1797770238641,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -26,7 +26,8 @@
    "emoteTot": 5,
    "vintePer": {
     "mimo": 1
-   }
+   },
+   "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6"
   }
  },
  "serate": [
