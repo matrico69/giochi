@@ -206,7 +206,7 @@ function onMessage(peerId, msg) {
       } else net.send(peerId, { t: 'gm-bad' });
       return;
     case 'gm':
-      if (who?.kind === 'gm') handleGM(msg);
+      if (who?.kind === 'gm') msg.cmd === 'file' ? pezzoFile(peerId, msg) : handleGM(msg);
       return;
   }
 }
@@ -1543,6 +1543,21 @@ function makeCtx(meta, { rivincita = false } = {}) {
 // ------------------------------------------------------------
 //  Game master (iPad)
 // ------------------------------------------------------------
+// file mandati dall'iPad (controllo con `file: true`): arrivano a pezzi, uno alla volta, e finiscono in handlers.onFile([File…])
+let invioFile = null;
+function pezzoFile(peerId, m) {
+  if (!S.current?.handlers?.onFile || !Array.isArray(m.nomi) || m.nomi.length > 60) return;
+  if (invioFile?.id !== m.invio) invioFile = { id: m.invio, file: m.nomi.map(() => []), finito: false };
+  const v = invioFile;
+  if (v.file[m.f] && typeof m.dati === 'string' && m.dati.length < 400000) v.file[m.f][m.i] = Uint8Array.from(atob(m.dati), c => c.charCodeAt(0));
+  net.send(peerId, { t: 'gm-file-ok', invio: m.invio, k: m.k });
+  if (m.ultimo && !v.finito) {
+    v.finito = true;
+    const files = v.file.map((p, i) => new File(p, String(m.nomi[i])));
+    invioFile = { id: m.invio, file: [], finito: true };
+    try { S.current.handlers.onFile(files); } catch (e) { console.error(e); }
+  }
+}
 function handleGM(m) {
   switch (m.cmd) {
     case 'points': addPoints(m.pid, Number(m.delta) || 0); break;

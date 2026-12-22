@@ -2,7 +2,8 @@
 //  IL QUIZ DI FABIO 🎙️ (22/12/2026, richiesta di Marco)
 //  Sette stage, ogni concorrente ha le SUE domande sulla materia
 //  in cui è ferrato. Fabio presenta dal pannello game master:
-//  legge, vede le risposte, fa partire il tempo e dà GIUSTA/SBAGLIATA.
+//  legge, vede le risposte, fa partire il tempo e segna tutto lui.
+//  I concorrenti rispondono a VOCE: il telefono serve solo per le emote.
 //  Le domande arrivano da un foglio Excel caricato sulla TV
 //  (foglio.js) e restano in quel browser: MAI nel repo, è pubblico.
 //  Ogni set si gioca una volta sola.
@@ -47,10 +48,10 @@ export default {
     ctx.ricorda(() => ({ abito }));
 
     let vivo = true, fase = 'impostazioni', attesa = null, set = null, avvisi = [], errore = '';
-    let conc = [], stato = null, ora = null, guadagno = 0, scelto = 0, sicuro = false, schermo = null;
+    let conc = [], stato = null, ora = null, guadagno = 0, scelto = 0, sicuro = false;
     const url = new Map();
 
-    // ---------------- eventi: tocchi di Fabio e dei telefoni ----------------
+    // ---------------- eventi: i tocchi di Fabio ----------------
     const evento = () => new Promise(r => { attesa = r; });
     const manda = e => { const r = attesa; attesa = null; r?.(e); };
     const $ = s => ctx.stage.querySelector(s);
@@ -137,7 +138,7 @@ export default {
         <div class="st-des">
           <h1 class="st-logo">Il Quiz di Fabio</h1>
           ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c.pid ? '' : 'vuoto'}">${c.pid ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${c.pid ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>`
-            : '<div class="st-carica">📄<b>Carica il foglio con le domande</b><small>Scegli insieme il file .xlsx e le foto, oppure uno .zip</small></div>'}
+            : '<div class="st-carica">📄<b>Mancano le domande</b><small>Fabio le carica dal suo iPad: foglio e foto insieme</small></div>'}
           ${errore ? `<p class="st-avviso no">⚠️ ${esc(errore)}</p>` : ''}
           ${giocato() ? '<p class="st-avviso no">🔒 Questo set è già stato giocato: serve un foglio nuovo</p>' : ''}
           ${avvisi.length ? `<div class="st-avviso">${avvisi.slice(0, 4).map(a => `<div>⚠️ ${esc(a)}</div>`).join('')}${avvisi.length > 4 ? `<div>…e altri ${avvisi.length - 4}</div>` : ''}</div>` : ''}
@@ -147,8 +148,11 @@ export default {
             <button class="btn big giallo" data-az="via" ${pronto() ? '' : 'disabled'}>${ripresa() ? '▶️ Riprendi' : '🎙️ Si comincia'}</button></div>
         </div></div>`;
       ctx.stage.querySelectorAll('[data-az]').forEach(b => b.onclick = () => azione(b.dataset.az));
-      ctx.setInfo(!set ? 'Carica il foglio dalla TV, oppure usa il set di prova' : giocato() ? 'Set già giocato: serve un foglio nuovo' : 'Controlla chi è chi, poi si comincia');
+      ctx.setInfo(!set ? 'Carica il foglio con le foto, oppure usa il set di prova' : giocato() ? 'Set già giocato: serve un foglio nuovo' : 'Controlla chi è chi, poi si comincia');
+      // gli avvisi del foglio li legge anche Fabio, che è l'unico a poterlo correggere
+      if (errore || avvisi.length) ctx.setQuestion({ titolo: 'Controllo del foglio', testo: errore ? `⚠️ ${errore}` : 'Da sistemare, se serve:', elenco: avvisi.map(t => ({ t })) });
       ctx.setControls([
+        { id: 'file', label: set && !set.dati.prova ? 'Cambia foglio' : 'Carica foglio e foto', icon: '📂', style: 'cielo', file: true },
         pronto() && { id: 'via', label: ripresa() ? 'Riprendi il quiz' : 'Si comincia', icon: '🎙️', style: 'giallo' },
         ...conc.map((c, i) => ({ id: 'a:' + i, label: `${c.nome}: ${nomeDi(c) || 'chi è?'}`, icon: c.pid ? '📱' : '❓', style: 'panna' })),
         { id: 'abito', label: 'Cambia vestito', icon: '👔', style: 'panna' },
@@ -167,9 +171,9 @@ export default {
     const puntiDi = c => ctx.player(c.pid)?.score || 0;
     const fatto = (c, n) => stato.fatti[c.nome]?.[n];
     const daFare = c => STAGE.filter(n => c.stage[n] && fatto(c, n) === undefined);
-    // il prossimo consigliato: stage per stage, a rotazione tra i concorrenti
+    // si gioca un concorrente alla volta, dal primo all'ultimo stage (Fabio può comunque scegliere altro)
     function prossimo() {
-      for (const n of STAGE) for (const c of inGioco()) if (c.stage[n] && fatto(c, n) === undefined) return { c, n };
+      for (const c of inGioco()) for (const n of STAGE) if (c.stage[n] && fatto(c, n) === undefined) return { c, n };
       return null;
     }
     // si salva solo dal tabellone: se la TV si ricarica a metà stage, quello stage ricomincia da capo
@@ -197,7 +201,7 @@ export default {
 
     // ---------------- tabellone: concorrenti × stage ----------------
     async function tabellone() {
-      fase = 'tabellone'; ora = null; schermo = null; sicuro = false;
+      fase = 'tabellone'; ora = null; sicuro = false;
       ctx.timer.stop(); ctx.setQuestion(null); salva();
       const pross = prossimo(); if (pross) scelto = conc.indexOf(pross.c);
       ctx.phoneWait(null, { title: 'Il Quiz di Fabio 🎙️', text: 'Guarda la TV 📺', emoji: '🎙️' });
@@ -210,7 +214,7 @@ export default {
               ${STAGE.map(n => { const f = fatto(k, n); return `<i class="${f !== undefined ? (f < 0 ? 'meno' : f ? 'si' : 'zero') : !k.stage[n] ? 'no' : k === pross?.c && n === pross.n ? 'pross' : ''}">${f !== undefined ? segno(f) : ''}</i>`; }).join('')}<em>${puntiDi(k)}</em></div>`).join('')}
           </div><div class="st-fabio">${fabio('idle')}</div></div>`;
         const restano = lista.reduce((s, k) => s + daFare(k).length, 0);
-        ctx.setInfo(pross ? `Prossimo: ${pross.c.nome}, stage ${pross.n} · ${pross.c.stage[pross.n].titolo}` : 'Tutti gli stage sono finiti: si va in finale!');
+        ctx.setInfo(pross ? `Prossimo: ${pross.c.nome} (${pross.c.categoria || '?'}), stage ${pross.n} · ${pross.c.stage[pross.n].titolo}` : 'Tutti gli stage sono finiti: si va in finale!');
         comandi([
           pross && { id: 'vai', label: `${pross.c.nome} · stage ${pross.n}`, icon: '▶️', style: 'giallo' },
           !pross && { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'giallo' },
@@ -231,17 +235,17 @@ export default {
     // ---------------- uno stage di un concorrente ----------------
     async function stage(c, n) {
       const s = c.stage[n], p = ctx.player(c.pid);
-      fase = 'stage'; ora = { c, n, s }; guadagno = 0; schermo = null;
-      ctx.setInfo(`${c.nome} · stage ${n} · ${s.titolo}`); ctx.setControls([]);
+      fase = 'stage'; ora = { c, n, s }; guadagno = 0;
+      ctx.setInfo(`${c.nome} · ${c.categoria || ''} · stage ${n} · ${s.titolo}`); ctx.setControls([]);
       sfx.fanfare();
       ctx.stage.innerHTML = `<div class="st st-intro ${n === 7 ? 'mastro' : ''}"><div class="st-fabio-g">${fabio('saluta', 400)}</div>
-        <div class="st-tit"><span>${n === 7 ? '🏧 ' : ''}STAGE ${n}</span><h1>${esc(s.titolo)}</h1><div class="st-chi">${renderBust(p.avatar, { size: 110 })}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span></div></div></div>`;
+        <div class="st-tit"><span>${n === 7 ? '🏧 ' : ''}STAGE ${n}</span><h1>${esc(s.titolo)}</h1><div class="st-chi">${renderBust(p.avatar, { size: 110 })}<span><b>${esc(c.nome)}</b><small>${esc((c.categoria || '').toUpperCase())}</small></span></div></div></div>`;
       ctx.phoneWait(null, { title: `Tocca a ${c.nome}`, text: 'Guarda la TV 📺', emoji: '🎙️' });
-      ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: s.titolo, emoji: '🎙️' });
+      ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: `${c.categoria || s.titolo} · rispondi a voce 🎤`, emoji: '🎙️' });
       await ctx.sleep(3600); if (!vivo) return;
       const FAI = { opzioni, indizi, foto: secca, buchi, elenco, mastro };
       for (const [i, q] of s.q.entries()) {
-        ora.i = i; ora.k = `${c.nome}-${n}-${i}`;
+        ora.i = i;
         await FAI[q.t](q); if (!vivo) return;
       }
       (stato.fatti[c.nome] ||= {})[n] = guadagno;
@@ -250,12 +254,11 @@ export default {
     // cornice comune: concorrente, titolo dello stage, quanto vale, Fabio nell'angolo
     function scena(corpo, { vale = '', classe = '' } = {}) {
       const { c, n, s, i } = ora, p = ctx.player(c.pid);
-      ctx.stage.innerHTML = `<div class="st ${classe}"><div class="st-testa">${renderBust(p.avatar, { size: 76 })}<b>${esc(c.nome)}</b><span class="st-stage">${n} · ${esc(s.titolo)}</span>${s.q.length > 1 ? `<span>${i + 1} di ${s.q.length}</span>` : ''}<span class="st-vale">${vale}</span></div>
+      ctx.stage.innerHTML = `<div class="st ${classe}"><div class="st-testa">${renderBust(p.avatar, { size: 76 })}<div class="st-nome"><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></div><span class="st-stage">${n} · ${esc(s.titolo)}</span>${s.q.length > 1 ? `<span>${i + 1} di ${s.q.length}</span>` : ''}<span class="st-vale">${vale}</span></div>
         <div class="st-corpo">${corpo}</div><div class="st-fabio">${fabio('idle')}</div></div>`;
     }
     const vale = t => { const v = $('.st-vale'); if (v) v.textContent = t; };
-    const alTelefono = (view, data) => { schermo = { view, data }; ctx.sendTo(ora.c.pid, view, data); };
-    const altTelefono = (title, text, emoji) => { schermo = null; ctx.phoneWait(ora.c.pid, { title, text, emoji }); };
+    const altTelefono = (title, text, emoji) => ctx.phoneWait(ora.c.pid, { title, text, emoji });
     function dai(n) { if (!n) return; guadagno += n; ctx.addPoints(ora.c.pid, n); }
     const cmdTempo = sec => sec > 0 && !ctx.timer.total && { id: 'tempo', label: `Via al tempo · ${sec} s`, icon: '⏱️', style: 'cielo' };
     // Avanti fa partire il tempo se non è ancora partito
@@ -276,13 +279,12 @@ export default {
       for (;;) { const e = await evento(); if (!vivo || e.id === 'next' || e.id === 'avanti') return; comune(e.id); }
     }
 
-    // 1) quattro opzioni: sceglie dal telefono (o la tocca Fabio), Fabio scopre
+    // 1) quattro opzioni: il concorrente dice la lettera, Fabio la segna e poi scopre
     async function opzioni(q) {
       const P = set.dati.punti[q.p], o = mescola([q.r, ...q.s]), giusta = o.indexOf(q.r);
       let scelta = -1;
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d)}</h2><div class="st-opz">${o.map((x, i) => `<div class="o${i}"><b>${LETTERE[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>`, { vale: `⭐ ${P.si}`, classe: q.foto ? 'con-fig' : '' });
       ctx.setQuestion({ titolo: `${ora.c.nome} · ${ora.s.titolo}`, testo: q.d, risposte: o, corretta: giusta, nota: q.n });
-      alTelefono('scegli', { k: ora.k, d: q.d, o });
       for (;;) {
         comandi([
           scelta >= 0 && { id: 'scopri', label: `Scopri (ha detto ${LETTERE[scelta]})`, icon: '🥁', style: 'giallo' },
@@ -295,7 +297,7 @@ export default {
         if (comune(e.id, P.sec)) continue;
         if (e.id === 'scopri' && scelta >= 0) break;
         if (e.id === 'niente') break;
-        const i = e.d?.a === 'scegli' && e.d.k === ora.k ? e.d.i : /^o:\d$/.test(e.id) ? +e.id.slice(2) : -1;
+        const i = /^o:\d$/.test(e.id) ? +e.id.slice(2) : -1;
         if (!(i in o)) continue;
         scelta = i; sfx.pop(); ctx.timer.pause();
         ctx.stage.querySelectorAll('.st-opz > div').forEach((x, j) => x.classList.toggle('scelta', j === i));
@@ -394,10 +396,10 @@ export default {
       while (dette.length < TOT) {
         ctx.setQuestion({ titolo: `Dinne 10 · ${dette.length} di ${TOT}`, testo: q.d, nota: q.n });
         comandi([
-          ...valide.map((x, i) => ({ id: 'v:' + i, label: x, icon: dette.includes(x) ? '✅' : '⬜', style: dette.includes(x) ? 'menta' : 'panna' })),
           { id: 'altra', label: 'Altra risposta buona', icon: '➕', chiedi: 'Che cosa ha detto?' },
           { id: 'errore', label: 'Sbagliata', icon: '❌', style: 'corallo' }, cmdTempo(P.sec),
           { id: 'fine', label: 'Finito', icon: '🏁', style: 'giallo' },
+          ...valide.map((x, i) => ({ id: 'v:' + i, label: x, icon: dette.includes(x) ? '✅' : '⬜', style: dette.includes(x) ? 'menta' : 'panna' })),
         ]);
         const e = await evento(); if (!vivo) return;
         if (e.id === 'next' && tempoDaPartire(P.sec)) e.id = 'tempo';
@@ -428,19 +430,17 @@ export default {
     // 7) zona Mastromat: tre domande, se ne scelgono due
     async function mastro(q) {
       const PT = set.dati.punti, usate = [];
-      const base = ora.k;
       for (let giro = 1; giro <= 2; giro++) {
         let l = null;
-        ctx.timer.stop(); ora.k = `${base}-${giro}`;
+        ctx.timer.stop();
         const liberi = Object.keys(LIVELLI).filter(x => !usate.includes(x));
         scena(`<h2 class="st-dom">${giro === 1 ? 'Scegli la prima domanda' : 'Scegli la seconda domanda'}</h2><div class="st-porte">${Object.entries(LIVELLI).map(([k, x]) => `<div class="${k} ${usate.includes(k) ? 'usata' : ''}"><h3>${x.nome}</h3><p><b>✅ ${segno(PT[k].si)}</b><b>❌ ${segno(PT[k].no)}</b></p></div>`).join('')}</div>`, { vale: '🏧', classe: 'mastro' });
         ctx.setQuestion(null);
-        ctx.setInfo(`${ora.c.nome} sceglie la domanda ${giro} di 2 (dal telefono, o la tocchi tu)`);
+        ctx.setInfo(`${ora.c.nome} sceglie la domanda ${giro} di 2 a voce: toccala tu`);
         comandi(liberi.map(k => ({ id: 'l:' + k, label: `${LIVELLI[k].nome} ${segno(PT[k].si)} / ${segno(PT[k].no)}`, icon: LIVELLI[k].e })));
-        alTelefono('porte', { k: ora.k, l: liberi.map(k => ({ id: k, nome: LIVELLI[k].nome, si: PT[k].si, no: PT[k].no })) });
         while (!l) {
           const e = await evento(); if (!vivo) return;
-          const x = e.d?.a === 'porta' && e.d.k === ora.k ? e.d.l : String(e.id || '').startsWith('l:') ? e.id.slice(2) : null;
+          const x = String(e.id || '').startsWith('l:') ? e.id.slice(2) : null;
           if (liberi.includes(x)) l = x;
         }
         usate.push(l); sfx.whoosh();
@@ -526,43 +526,17 @@ export default {
     const tGm = setInterval(() => { if (ctx.gm !== cera) { cera = ctx.gm; if (fase === 'impostazioni') impostazioni(); } }, 1000);
     return {
       onAction: azione,
-      onInput(p, d) { if (ora && p.id === ora.c.pid && d) manda({ id: '', d }); },
+      onFile: carica,              // file mandati dall'iPad di Fabio
       onTimerEnd() {},
       onPlayerJoin(p) {
         if (fase === 'impostazioni') { if (set) { const v = conc.map(c => c.pid); usa(set); conc.forEach((c, i) => { if (v[i] && !conc.some(k => k !== c && k.pid === v[i])) c.pid = v[i]; }); } return impostazioni(); }
-        if (ora && p.id === ora.c.pid && schermo) ctx.sendTo(p.id, schermo.view, schermo.data);
-        else ctx.phoneWait(p.id, { title: 'Il Quiz di Fabio 🎙️', text: 'Guarda la TV 📺', emoji: '🎙️' });
+        ctx.phoneWait(p.id, { title: 'Il Quiz di Fabio 🎙️', text: 'Guarda la TV 📺', emoji: '🎙️' });
       },
       destroy() {
         vivo = false; attesa = null; clearInterval(tGm);
         document.removeEventListener('dragover', sopra); document.removeEventListener('drop', molla);
         url.forEach(u => URL.revokeObjectURL(u));
       },
-    };
-  },
-
-  // ----------------------------------------------------------
-  //  TELEFONO (solo il concorrente di turno)
-  // ----------------------------------------------------------
-  phone(view, d, api) {
-    css();
-    const { root, esc } = api;
-    let scelta = null, mandato = false;
-    api.vibrate(120);
-    if (view === 'scegli') root.innerHTML = `<div class="stp"><h2>${esc(d.d)}</h2><div class="stp-o">${d.o.map((x, i) => `<button class="o${i}" data-i="${i}"><b>${LETTERE[i]}</b><span>${esc(x)}</span></button>`).join('')}</div><button class="btn big giallo stp-ok" disabled>Scegli una risposta</button></div>`;
-    else if (view === 'porte') root.innerHTML = `<div class="stp"><div class="stp-m">🏧<h2>Zona Mastromat</h2></div><div class="stp-p">${d.l.map((x, i) => `<button class="${x.id}" data-i="${i}"><b>${x.nome}</b><span>✅ ${segno(x.si)}</span><span>❌ ${segno(x.no)}</span></button>`).join('')}</div><button class="btn big giallo stp-ok" disabled>Scegli la domanda</button></div>`;
-    else return;
-    const ok = root.querySelector('.stp-ok');
-    root.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
-      if (mandato) return;
-      scelta = +b.dataset.i; api.vibrate(15);
-      root.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', x === b));
-      ok.disabled = false; ok.textContent = view === 'scegli' ? `Confermo la ${LETTERE[scelta]}` : `Vado con la ${d.l[scelta].nome}`;
-    });
-    ok.onclick = () => {
-      if (mandato || scelta === null) return;
-      mandato = true; ok.disabled = true; api.sfx.pop();
-      api.send(view === 'scegli' ? { a: 'scegli', k: d.k, i: scelta } : { a: 'porta', k: d.k, l: d.l[scelta].id });
     };
   },
 };

@@ -37,7 +37,7 @@
 .st-r > em { font: 700 40px var(--font-title); font-style: normal; text-align: center; color: #FFD25C; }
 .st-chi { display: flex; align-items: center; gap: 12px; min-width: 0; } .st-chi > span:last-child { min-width: 0; }
 .st-chi b, .st-chi small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.st-chi b { font: 700 28px var(--font-title); } .st-chi small { font-size: 18px; opacity: .75; }
+.st-chi b { font: 700 28px var(--font-title); } .st-chi small { font-size: 20px; color: #FFD25C; }
 
 /* presentazione dello stage */
 #stage > .st-intro { flex-direction: row; align-items: center; justify-content: center; gap: 60px; }
@@ -46,12 +46,12 @@
 .st-tit { max-width: 900px; animation: pop-in .5s .3s both; }
 .st-tit > span { display: inline-block; padding: 6px 26px; border-radius: 99px; background: #FFD25C; color: #4A3300; font: 700 36px var(--font-title); }
 .st-tit h1 { font-family: var(--font-title); font-size: 92px; line-height: 1.05; margin: 16px 0 24px; }
-.st-tit .st-chi b { font-size: 48px; } .st-tit .st-chi small { font-size: 28px; }
+.st-tit .st-chi b { font-size: 48px; } .st-tit .st-chi small { font: 700 40px var(--font-title); opacity: 1; color: #FFD25C; white-space: normal; }
 #stage > .st.mastro::before { content: ''; position: absolute; inset: 0 -2000px -400px; z-index: -1; background: radial-gradient(circle at 50% 30%, rgba(38,160,110,.5), transparent 60%); pointer-events: none; }
 
 /* domande */
 .st-testa { display: flex; align-items: center; gap: 14px; min-height: 80px; margin-right: 150px; font-size: 26px; font-weight: 800; }
-.st-testa > b { font: 700 38px var(--font-title); white-space: nowrap; }
+.st-nome { line-height: 1.1; white-space: nowrap; } .st-nome b, .st-nome small { display: block; } .st-nome b { font: 700 36px/1.1 var(--font-title); } .st-nome small { color: #FFD25C; font-size: 22px; }
 .st-testa > span:not(.avatar) { padding: 6px 20px; border-radius: 99px; background: rgba(255,255,255,.12); white-space: nowrap; }
 .st-testa > .st-vale { margin-left: auto; background: var(--card) !important; color: #4A3300; } .st-testa > .st-vale:empty { display: none; }
 .st-corpo { flex: 1; min-height: 0; margin-right: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
@@ -108,14 +108,3 @@
 .st-duello { display: flex; align-items: center; gap: 40px; } .st-duello > i { font: 700 90px var(--font-title); color: #FF8FB8; }
 .st-carta { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 300px; padding: 30px; border-radius: 40px; background: rgba(255,255,255,.12); animation: pop-in .5s both; }
 .st-carta b { font: 700 48px var(--font-title); } .st-carta > span:last-child { font-size: 32px; font-weight: 800; }
-
-/* ============ TELEFONO (.stp) ============ */
-.stp { display: flex; flex-direction: column; gap: 14px; width: 100%; color: var(--ink); }
-.stp h2 { margin: 0; font: 700 22px/1.25 var(--font-title); text-align: center; }
-.stp-m { text-align: center; font-size: 52px; line-height: 1.2; } .stp-m h2 { font-size: 28px; }
-.stp-o, .stp-p { display: grid; gap: 10px; }
-.stp-o button, .stp-p button { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border: 0; border-radius: 20px; font: 700 19px/1.2 var(--font-title); color: #2A1840; text-align: left; }
-.stp-o b { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,.45); }
-.stp-p button { min-height: 84px; justify-content: space-between; font-size: 22px; } .stp-p b { flex: 1; }
-.stp button.on { box-shadow: 0 0 0 5px #2A1840; }
-.stp-ok { width: 100%; }

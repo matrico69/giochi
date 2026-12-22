@@ -74,88 +74,88 @@ export const PUNTI_BASE = {
 };
 const TITOLI = { 1: 'Domande secche', 2: 'Stage speciale', 3: 'Dinne 10', 4: 'Stage speciale', 5: 'Stage speciale', 6: 'Articolo del passato', 7: 'Zona Mastromat' };
 
-// righe come oggetti, leggendo le colonne dal titolo (così si possono spostare)
-function tabella(righe = []) {
-  const i = righe.findIndex(r => norm(r?.[0]) === 'concorrente' || norm(r?.[0]) === 'cosa');
-  if (i < 0) return [];
-  const testa = righe[i].map(norm);
-  return righe.slice(i + 1).map((r, k) => ({ riga: i + k + 2, get: n => testo(r?.[testa.findIndex(t => t.startsWith(n))]), voci: testa.map((t, j) => /^(voce|sbagliata) \d/.test(t) ? testo(r?.[j]) : '').filter(Boolean) }))
-    .filter(r => r.get('concorrente') || r.get('cosa'));
+const TIPI = { indizi: 'indizi', foto: 'foto', completa: 'buchi', '4 opzioni': 'opzioni' };   // 'Altro' = gioco nuovo, raccontato a parole: va costruito
+
+// una pagina = un concorrente. Si legge dalle etichette della colonna A, divise per stage;
+// le celle da B in poi sono quelle che scrive Fabio
+function scheda(righe) {
+  const zone = { 0: [] }; let z = 0;
+  for (const r of righe) {
+    const a = testo(r?.[0]), m = /^stage (\d)/i.exec(a);
+    if (m) { z = +m[1]; zone[z] = []; } else if (a) zone[z].push({ e: norm(a), v: (r || []).slice(1).map(testo) });
+  }
+  return { get: (n, k, col = 0) => (zone[n] || []).find(r => r.e.startsWith(k))?.v[col] || '', righe: (n, k) => (zone[n] || []).filter(r => k.test(r.e)).map(r => r.v) };
 }
 
 export function daFogli(fogli) {
-  const trova = k => fogli[Object.keys(fogli).find(n => norm(n).includes(k))];
-  const avvisi = [], nomi = new Map();
-  const esempio = n => norm(n).startsWith('esempio');
-  if (!trova('concorrenti')) throw new Error('non è il foglio del quiz: manca la pagina "Concorrenti"');
-  for (const r of tabella(trova('concorrenti'))) {
-    const nome = r.get('concorrente'); if (esempio(nome)) continue;
-    nomi.set(norm(nome), { nome, categoria: r.get('categoria'), stage: {} });
-  }
-  // aggiunge una domanda allo stage di un concorrente; gli avvisi non dicono MAI la risposta
-  const metti = (pagina, r, n, titolo, q) => {
-    const chi = r.get('concorrente'); if (esempio(chi)) return;
-    const c = nomi.get(norm(chi));
-    if (!c) return avvisi.push(`${pagina}, riga ${r.riga}: "${chi}" non è nella pagina Concorrenti`);
-    if (typeof q === 'string') return avvisi.push(`${pagina}, riga ${r.riga} (${c.nome}): ${q}`);
-    const s = c.stage[n] ||= { titolo: TITOLI[n], q: [] };
-    if (titolo) s.titolo = titolo;
-    s.q.push(q);
-  };
-  const buchi = v => v.map(x => { const i = x.indexOf('='); return i < 0 ? { e: '', r: x } : { e: testo(x.slice(0, i)), r: testo(x.slice(i + 1)) }; }).filter(x => x.r);
+  const avvisi = [], concorrenti = [];
+  for (const [pagina, righe] of Object.entries(fogli)) {
+    if (norm(pagina).startsWith('esempio')) continue;
+    const s = scheda(righe), nome = s.get(0, 'nome');
+    if (!righe.some(r => /^stage 1/i.test(r?.[0] || ''))) continue;      // Leggimi, Punti
+    const quante = [1, 2, 3, 4, 5, 6, 7].some(n => s.righe(n, /./).some(v => v.some(Boolean)));
+    if (!nome) { if (quante) avvisi.push(`Pagina "${pagina}": manca il nome del concorrente`); continue; }
+    const c = { nome, categoria: s.get(0, 'argomento'), stage: {} };
+    // gli avvisi non dicono MAI domande o risposte: Marco carica il foglio e gioca
+    const no = (n, x) => avvisi.push(`${nome}, stage ${n}: ${x}`);
+    const metti = (n, q, titolo) => { (c.stage[n] ||= { titolo: titolo || TITOLI[n], q: [] }).q.push(q); };
 
-  for (const r of tabella(trova('secche'))) {
-    const d = r.get('domanda'), g = r.get('giusta');
-    metti('Domande secche', r, 1, '', !d || !g ? 'manca la domanda o la risposta giusta' : r.voci.length !== 3 ? 'servono 3 risposte sbagliate' : { t: 'opzioni', p: 'secche', d, r: g, s: r.voci, n: r.get('curiosita') });
-  }
-  for (const r of tabella(trova('speciali'))) {
-    const n = +r.get('stage'), tipo = norm(r.get('tipo')), d = r.get('domanda'), g = r.get('risposta');
-    const base = { d, r: g, foto: r.get('foto o'), fotoSol: r.get('foto soluzione'), n: r.get('curiosita') };
-    let q = 'il tipo deve essere INDIZI, FOTO, BUCHI o OPZIONI';
-    if (![2, 4, 5].includes(n)) q = 'lo stage deve essere 2, 4 o 5';
-    else if (tipo === 'indizi') q = g && r.voci.length ? { ...base, t: 'indizi', p: 'indizi', v: r.voci } : 'mancano gli indizi o la risposta';
-    else if (tipo === 'foto') q = g && base.foto ? { ...base, t: 'foto', p: 'foto' } : 'mancano la foto o la risposta';
-    else if (tipo === 'buchi') q = buchi(r.voci).length ? { ...base, t: 'buchi', p: 'buchi', v: buchi(r.voci) } : 'mancano le cose da completare (Voce 1, Voce 2…)';
-    else if (tipo === 'opzioni') q = g && r.voci.length === 3 ? { ...base, t: 'opzioni', p: 'secche', s: r.voci } : 'servono la risposta e 3 sbagliate in Voce 1, 2, 3';
-    metti('Speciali', r, [2, 4, 5].includes(n) ? n : 2, r.get('titolo'), q);
-  }
-  for (const r of tabella(trova('articolo'))) {
-    const t = r.get('testo'), foto = r.get('foto'), parti = [...t.matchAll(/\[([^\]]+)\]/g)].map(m => ({ e: '', r: testo(m[1]) }));
-    const v = t ? parti : buchi(r.voci);
-    metti('Articolo', r, 6, '', v.length && (t || foto) ? { t: 'buchi', p: 'articolo', d: r.get('domanda') || 'Riempi le parti oscurate', foto, fotoSol: r.get('foto soluzione'), testo: t, titolo: r.get('titolo'), v, n: r.get('curiosita') } : 'serve la foto con le Voci, oppure il testo con le [parole nascoste]');
-  }
-  const mastro = new Map();
-  for (const r of tabella(trova('mastromat'))) {
-    const chi = r.get('concorrente'), l = norm(r.get('livello')), d = r.get('domanda'), g = r.get('risposta');
-    if (esempio(chi)) continue;
-    if (!['facile', 'media', 'difficile'].includes(l) || !d || !g) { metti('Mastromat', r, 7, '', 'servono livello (facile, media, difficile), domanda e risposta'); continue; }
-    if (!mastro.has(norm(chi))) mastro.set(norm(chi), { r, v: {} });
-    mastro.get(norm(chi)).v[l] = { d, r: g, n: r.get('curiosita') };
-  }
-  for (const { r, v } of mastro.values()) metti('Mastromat', r, 7, '', Object.keys(v).length === 3 ? { t: 'mastro', v } : 'servono tutte e tre: facile, media e difficile');
+    s.righe(1, /^domanda \d/).forEach((v, i) => {
+      if (!v.slice(0, 5).some(Boolean)) return;
+      const [d, r, ...x] = v, sb = x.slice(0, 3).filter(Boolean);
+      if (!d || !r || sb.length < 3) return no(1, `la domanda ${i + 1} è incompleta (domanda, giusta e 3 sbagliate)`);
+      metti(1, { t: 'opzioni', p: 'secche', d, r, s: sb, n: x[3] || '' });
+    });
 
-  // "Dinne 10": una colonna per concorrente (nome, consegna, poi le risposte in giù)
-  const dieci = trova('dinne') || [], iN = dieci.findIndex(r => norm(r?.[0]) === 'concorrente');
-  if (iN >= 0) dieci[iN].forEach((nome, c) => {
-    if (!c || !nome || esempio(nome)) return;
-    const col = dieci.slice(iN + 1).map(r => testo(r?.[c])), d = col[0], v = col.slice(1).filter(Boolean);
-    if (!d && !v.length) return;
-    metti('Dinne 10', { riga: iN + 1, get: () => nome }, 3, '', d && v.length >= 10 ? { t: 'elenco', p: 'dieci', d, v } : 'servono la consegna e almeno 10 risposte valide');
-  });
+    for (const n of [2, 4, 5]) {
+      const lista = s.righe(n, /^\d+$/), t = TIPI[norm(s.get(n, 'tipo'))], titolo = s.get(n, 'titolo');
+      if (norm(s.get(n, 'tipo')) === 'altro' || (!t && s.get(n, 'come funziona'))) { no(n, 'gioco nuovo, ancora da costruire'); continue; }
+      // prima domanda nelle colonne B-C, seconda (se c'è) nelle D-E
+      [0, 2].forEach((k, i) => {
+        const d = s.get(n, 'domanda', k), r = s.get(n, 'risposta', k), foto = s.get(n, 'foto', k);
+        const v = lista.map(x => [x[k] || '', x[k + 1] || '']).filter(x => x[0] || x[1]);
+        if (!d && !r && !foto && !v.length) return;
+        const quale = `la ${i ? 'seconda' : 'prima'} domanda`;
+        if (!t) { if (!i) no(n, 'scegli il tipo di gioco'); return; }
+        const q = { t, p: t === 'opzioni' ? 'secche' : t, d, r, foto, fotoSol: s.get(n, 'soluzione', k), n: s.get(n, 'curiosita', k) };
+        if (t !== 'buchi' && !r) return no(n, `${quale} non ha la risposta`);
+        if (t === 'foto' && !foto) return no(n, `${quale} non ha la foto`);
+        if (t === 'indizi') { q.v = v.map(x => x[0]).filter(Boolean); if (!q.v.length) return no(n, `${quale} non ha gli indizi`); }
+        if (t === 'opzioni') { q.s = v.map(x => x[0]).filter(Boolean).slice(0, 3); if (q.s.length < 3) return no(n, `${quale} ha meno di 3 risposte sbagliate`); }
+        if (t === 'buchi') { q.v = v.filter(x => x[1]).map(x => ({ e: x[0], r: x[1] })); if (!q.v.length) return no(n, `${quale} non ha le risposte da completare`); }
+        metti(n, q, titolo);
+      });
+    }
+
+    const d3 = s.get(3, 'richiesta'), v3 = [...new Set(s.righe(3, /^risposte/).flat().filter(Boolean))];
+    if (d3 || v3.length) { if (d3 && v3.length >= 10) metti(3, { t: 'elenco', p: 'dieci', d: d3, v: v3 }); else no(3, 'servono la richiesta e almeno 10 risposte valide'); }
+
+    const foto = s.get(6, 'foto'), scritto = s.get(6, 'testo');
+    const v6 = scritto ? [...scritto.matchAll(/\[([^\]]+)\]/g)].map(m => ({ e: '', r: testo(m[1]) })) : s.righe(6, /^\d+$/).filter(x => x[1]).map(x => ({ e: x[0], r: x[1] }));
+    if (foto || scritto || v6.length) {
+      if (v6.length && (foto || scritto)) metti(6, { t: 'buchi', p: 'articolo', d: 'Riempi le parti oscurate', foto, fotoSol: s.get(6, 'soluzione'), testo: scritto, titolo: s.get(6, 'titolo'), v: v6, n: s.get(6, 'curiosita') });
+      else no(6, 'servono la foto e le parole nascoste, oppure il testo con le [parole nascoste]');
+    }
+
+    const m = {};
+    for (const l of ['facile', 'media', 'difficile']) { const d = s.get(7, l), r = s.get(7, l, 1); if (d && r) m[l] = { d, r, n: s.get(7, l, 2) }; }
+    if (Object.keys(m).length === 3) metti(7, { t: 'mastro', v: m });
+    else if (Object.keys(m).length) no(7, 'servono tutte e tre le domande: facile, media, difficile');
+
+    if (!c.categoria) avvisi.push(`${nome}: manca l'argomento`);
+    const manca = [1, 2, 3, 4, 5, 6, 7].filter(n => !c.stage[n]);
+    if (manca.length) avvisi.push(`${nome}: ${manca.length === 7 ? 'domande ancora da scrivere' : `${manca.length === 1 ? 'manca lo stage' : 'mancano gli stage'} ${manca.join(', ')}`}`);
+    concorrenti.push(c);
+  }
+  if (!concorrenti.length) throw new Error('non trovo nessun concorrente: usa il foglio di Fabio e scrivi almeno un nome');
 
   const punti = structuredClone(PUNTI_BASE);
-  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'buchi': 'buchi', 'dinne 10': 'dieci', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
-  const num = (s, base) => s === '' || !Number.isFinite(+s.replace(',', '.')) ? base : Math.round(+s.replace(',', '.'));
-  for (const r of tabella(trova('punti'))) {
-    const p = punti[VOCI[norm(r.get('cosa'))]]; if (!p) continue;
-    p.si = num(r.get('se giusta'), p.si); p.no = num(r.get('se sbagliata'), p.no); p.sec = Math.max(0, num(r.get('secondi'), p.sec));
+  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'completa': 'buchi', 'dinne 10': 'dieci', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
+  const num = (x, base) => { const n = parseFloat(String(x ?? '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n) : base; };
+  for (const r of fogli[Object.keys(fogli).find(n => norm(n) === 'punti')] || []) {
+    const p = punti[VOCI[norm(r?.[0])]]; if (!p) continue;
+    p.si = num(r[1], p.si); p.no = num(r[2], p.no); p.sec = Math.max(0, num(r[3], p.sec));
   }
-  const concorrenti = [...nomi.values()];
-  for (const c of concorrenti) {
-    const manca = [1, 2, 3, 4, 5, 6, 7].filter(n => !c.stage[n]);
-    if (manca.length) avvisi.push(`${c.nome}: ${manca.length === 1 ? 'manca lo stage' : 'mancano gli stage'} ${manca.join(', ')}`);
-  }
-  if (!concorrenti.length) throw new Error('nella pagina Concorrenti non c\'è nessuno');
   return { dati: { concorrenti, punti }, avvisi };
 }
 

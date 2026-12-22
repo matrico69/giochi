@@ -146,3 +146,8 @@ small.lento { color: #FFC93C; }
   .prow .nm { flex: 1; min-width: 0; font-size: 15px; }
   .prow .pm { min-width: 46px; width: 46px; padding-inline: 0; }
 }
+/* tanti comandi (es. le risposte del Dinne 10): più piccoli, per vederli senza scorrere troppo */
+@media (min-width: 761px) { .ctl-grid.tanti { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+.ctl-grid.tanti .btn { font-size: .85em; padding: 8px 6px; line-height: 1.15; }
+/* iPad in verticale: i nomi dei giocatori ci stanno interi */
+@media (min-width: 481px) and (max-width: 900px) { .prow { gap: 6px; } .prow .pos { display: none; } .prow .pm { width: 48px; } .prow .sc { min-width: 48px; } }

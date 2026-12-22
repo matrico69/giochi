@@ -48,6 +48,7 @@ function connect() {
       if (m.t === 'gm-ok') { ok = true; screen('g-panel'); $('#g-dot').classList.remove('off'); sfx.join(); }
       else if (m.t === 'gm-bad') { ok = false; room.close(); login('PIN sbagliato'); }
       else if (m.t === 'gm-state') { st = m.state; draw(); }
+      else if (m.t === 'gm-file-ok') fileOk?.(m);
       else if (m.t === 'aggiorna') ricaricaTutto();
       else if (m.t === 'trasloco') {
         const u = new URL(location.href); u.searchParams.set('c', m.code); if (pin) u.searchParams.set('pin', pin);
@@ -59,6 +60,32 @@ function connect() {
 }
 
 const cmd = (c, extra = {}) => { vibrate(15); sfx.click(); room?.send({ t: 'gm', cmd: c, ...extra }); };
+// 📂 manda file alla TV a pezzi: il prossimo parte quando la TV conferma il precedente (regge anche la rete lenta)
+let fileOk = null, inviando = false;
+async function mandaFile(files) {
+  if (inviando || !files.length) return;
+  if (files.reduce((s, f) => s + f.size, 0) > 80e6) return toast('⚠️ Troppo pesanti: massimo 80 MB in tutto', 4000);
+  inviando = true;
+  const invio = Date.now(), nomi = files.map(f => f.name), PEZZO = 180000;
+  const lista = files.flatMap((f, n) => Array.from({ length: Math.max(1, Math.ceil(f.size / PEZZO)) }, (_, i) => ({ f: n, i })));
+  try {
+    for (const [k, p] of lista.entries()) {
+      const b = new Uint8Array(await files[p.f].slice(p.i * PEZZO, (p.i + 1) * PEZZO).arrayBuffer());
+      let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+      const msg = { t: 'gm', cmd: 'file', invio, nomi, ...p, k, dati: btoa(s), ultimo: k === lista.length - 1 };
+      let ok = false;
+      for (let giro = 0; giro < 5 && !ok; giro++) ok = await new Promise(si => {
+        const t = setTimeout(() => si(false), 8000);
+        fileOk = m => { if (m.invio === invio && m.k === k) { clearTimeout(t); si(true); } };
+        room?.send(msg);
+      });
+      if (!ok) throw new Error('la TV non risponde');
+      if (k % 8 === 0) toast(`📂 Invio alla TV… ${Math.round((k + 1) / lista.length * 100)}%`, 1500);
+    }
+    toast('✅ Inviati alla TV', 2000);
+  } catch (e) { toast('⚠️ Invio non riuscito: riprova', 4000); }
+  inviando = false; fileOk = null;
+}
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 // ------------------------------------------------------------
@@ -118,7 +145,7 @@ function drawGame() {
     const ctl = (g.controls || []).filter(x => x.id !== 'next');
     c.innerHTML = `${st.rivincita ? `<button class="btn big giallo" id="b-riv" style="width:100%;margin-bottom:10px">🔁 Rivincita · ${st.rivincita.icona} ${esc(st.rivincita.nome)}</button>` : ''}<h3>${g.icona} ${esc(g.nome)}</h3>
       ${g.info ? `<p class="info">${esc(g.info)}</p>` : ''}
-      <div class="ctl-grid">${ctl.map(x => `<button class="btn ${x.style || 'panna'} ${x.img ? 'con-img' : ''}" data-a="${esc(x.id)}">${x.img ? `<img class="ctl-img" src="${esc(x.img)}" alt="">` : (x.icon || '')} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
+      <div class="ctl-grid ${ctl.length > 14 ? 'tanti' : ''}">${ctl.map(x => `<button class="btn ${x.style || 'panna'} ${x.img ? 'con-img' : ''}" data-a="${esc(x.id)}">${x.img ? `<img class="ctl-img" src="${esc(x.img)}" alt="">` : (x.icon || '')} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
     if ($('#b-riv')) $('#b-riv').onclick = () => cmd('rivincita');
     c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
@@ -132,6 +159,12 @@ function drawGame() {
             try { const ft = await preparaFoto(f); cmd('foto', { id: x.id, ...ft }); } catch (e) { toast('Foto non valida'); }
           }
         };
+        inp.click();
+        return;
+      }
+      if (x?.file) {                         // il gioco accetta file qualsiasi (es. il foglio del quiz)
+        const inp = Object.assign(document.createElement('input'), { type: 'file', multiple: true });
+        inp.onchange = () => mandaFile([...inp.files]);
         inp.click();
         return;
       }
