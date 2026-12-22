@@ -1093,7 +1093,8 @@ const timer = {
 function addPoints(pid, n, { silent } = {}) {
   const p = S.players.get(pid);
   if (!p || !n) return;
-  p.score = Math.max(0, p.score + n);
+  // sotto zero solo nei giochi che lo prevedono (puntiNegativi: Il Quiz di Fabio)
+  p.score = S.current?.meta.puntiNegativi ? p.score + n : Math.max(0, p.score + n);
   save(); sendYou(p); gmSync();
   renderScorebar();
   if (!silent) {

@@ -21,7 +21,13 @@ body.gm { overflow: auto; font-size: 16px; }
 .ghead .cdot.off { background: var(--corallo); box-shadow: 0 0 0 4px #FF7A6B33; animation: pulse .8s infinite; }
 
 .ggrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
-@media (max-width: 760px) { .ggrid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .ggrid { grid-template-columns: minmax(0, 1fr); } }
+/* game master dal telefono (Fabio): intestazione su una riga sola che scorre di lato */
+@media (max-width: 480px) {
+  .ghead { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ghead > * { flex: none; }
+  .ghead .cdot { order: -1; }
+}
 .col { display: flex; flex-direction: column; gap: 16px; }
 .gcard { background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.1); border-radius: 24px; padding: 16px 18px 18px; }
 .gcard h3 { font-size: 1.3em; margin-bottom: 12px; }
@@ -133,3 +139,10 @@ small.lento { color: #FFC93C; }
 .qgrid .g-0 { background: #FF6F7D; } .qgrid .g-1 { background: #5AA9FF; }
 .qgrid .g-n { background: #E9DCC4; color: #4A3E30; } .qgrid .g-x { background: #1E1A26; }
 .qgrid .ok { opacity: .35; text-decoration: line-through; }
+/* telefono: più posto al nome del giocatore */
+@media (max-width: 480px) {
+  .prow { gap: 6px; padding-inline: 8px; }
+  .prow .pos { display: none; }
+  .prow .nm { flex: 1; min-width: 0; font-size: 15px; }
+  .prow .pm { min-width: 46px; width: 46px; padding-inline: 0; }
+}

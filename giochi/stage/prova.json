@@ -1,0 +1,40 @@
+{
+  "prova": true,
+  "concorrenti": [
+    { "nome": "PROVA 1", "categoria": "Cucina italiana", "stage": {
+      "1": { "titolo": "Domande secche", "q": [
+        { "t": "opzioni", "p": "secche", "d": "Quale formaggio va nella carbonara?", "r": "Pecorino romano", "s": ["Gorgonzola", "Mozzarella", "Stracchino"], "n": "Niente panna, mai." },
+        { "t": "opzioni", "p": "secche", "d": "Di quale città è il pesto di basilico?", "r": "Genova", "s": ["Bari", "Torino", "Trieste"] } ] },
+      "2": { "titolo": "Indovina il piatto", "q": [
+        { "t": "indizi", "p": "indizi", "d": "Che piatto è?", "r": "Tiramisù", "v": ["Uova", "Zucchero", "Cacao", "Caffè", "Mascarpone", "Savoiardi"] } ] },
+      "3": { "titolo": "Dinne 10", "q": [
+        { "t": "elenco", "p": "dieci", "d": "Dimmi 10 formati di pasta", "v": ["Spaghetti", "Penne", "Rigatoni", "Fusilli", "Farfalle", "Orecchiette", "Linguine", "Bucatini", "Tagliatelle", "Pappardelle", "Paccheri", "Trofie", "Conchiglie", "Ziti", "Lasagne", "Mezze maniche"] } ] },
+      "4": { "titolo": "Completa il menù", "q": [
+        { "t": "buchi", "p": "buchi", "d": "Completa il menù romano", "v": [ { "e": "Pasta con pecorino e pepe", "r": "Cacio e pepe" }, { "e": "Carciofi fritti interi", "r": "Alla giudia" }, { "e": "Vitello, prosciutto e salvia", "r": "Saltimbocca" } ] } ] },
+      "5": { "titolo": "Dove siamo?", "q": [
+        { "t": "foto", "p": "foto", "d": "In che città siamo?", "r": "Napoli", "foto": "emoji:🍕🌋🌊" } ] },
+      "6": { "titolo": "Articolo del passato", "q": [
+        { "t": "buchi", "p": "articolo", "d": "Riempi le parti oscurate", "titolo": "La pizza è patrimonio dell'umanità", "testo": "L'arte del [pizzaiuolo] napoletano entra nella lista dell'[UNESCO]. La festa parte da [Napoli], dove nel 1889 fu dedicata alla regina la pizza [Margherita].", "v": [ { "e": "", "r": "pizzaiuolo" }, { "e": "", "r": "UNESCO" }, { "e": "", "r": "Napoli" }, { "e": "", "r": "Margherita" } ] } ] },
+      "7": { "titolo": "Zona Mastromat", "q": [ { "t": "mastro", "v": {
+        "facile": { "d": "Con quale cereale si fa la polenta?", "r": "Mais" },
+        "media": { "d": "In che regione è nata la 'nduja?", "r": "Calabria" },
+        "difficile": { "d": "Qual è il vitigno del Barolo?", "r": "Nebbiolo" } } } ] } } },
+    { "nome": "PROVA 2", "categoria": "Spazio", "stage": {
+      "1": { "titolo": "Domande secche", "q": [
+        { "t": "opzioni", "p": "secche", "d": "Qual è il pianeta più grande del Sistema Solare?", "r": "Giove", "s": ["Saturno", "Nettuno", "Terra"] } ] },
+      "2": { "titolo": "Indovina il pianeta", "q": [
+        { "t": "indizi", "p": "indizi", "d": "Che pianeta è?", "r": "Marte", "v": ["È roccioso", "Ha due lune", "Ha il vulcano più alto", "È il quarto dal Sole", "È rosso"] } ] },
+      "3": { "titolo": "Dinne 10", "q": [
+        { "t": "elenco", "p": "dieci", "d": "Dimmi 10 corpi del Sistema Solare", "v": ["Sole", "Mercurio", "Venere", "Terra", "Marte", "Giove", "Saturno", "Urano", "Nettuno", "Plutone", "Luna", "Europa", "Titano", "Io", "Ganimede", "Cerere"] } ] },
+      "4": { "titolo": "Completa la missione", "q": [
+        { "t": "buchi", "p": "buchi", "d": "Completa l'equipaggio di Apollo 11", "v": [ { "e": "Primo sulla Luna", "r": "Neil Armstrong" }, { "e": "Secondo sulla Luna", "r": "Buzz Aldrin" }, { "e": "Rimasto in orbita", "r": "Michael Collins" } ] } ] },
+      "5": { "titolo": "Che cos'è?", "q": [
+        { "t": "foto", "p": "foto", "d": "Che cosa sta succedendo?", "r": "Eclissi di Sole", "foto": "emoji:🌞🌑🌍" } ] },
+      "6": { "titolo": "Articolo del passato", "q": [
+        { "t": "buchi", "p": "articolo", "d": "Riempi le parti oscurate", "titolo": "L'uomo è sulla Luna", "testo": "Il [20 luglio] 1969 il modulo [Eagle] tocca il suolo lunare nel Mare della [Tranquillità].", "v": [ { "e": "", "r": "20 luglio" }, { "e": "", "r": "Eagle" }, { "e": "", "r": "Tranquillità" } ] } ] },
+      "7": { "titolo": "Zona Mastromat", "q": [ { "t": "mastro", "v": {
+        "facile": { "d": "Come si chiama la nostra galassia?", "r": "Via Lattea" },
+        "media": { "d": "Chi è stato il primo uomo nello spazio?", "r": "Jurij Gagarin" },
+        "difficile": { "d": "Come si chiama la luna più grande di Saturno?", "r": "Titano" } } } ] } } }
+  ]
+}

@@ -1,0 +1,10 @@
+# Note per Claude: stage (Il Quiz di Fabio)
+
+- `stage`: quiz a 7 stage presentato da Fabio (22/12/2026, richiesta di Marco). TV `.st-`, telefono `.stp-`. Fabio sta sul pannello game master (anche dal telefono) e NON tra i giocatori; sulla TV c'è il suo personaggio `fabio` (vestito a scelta). Ogni concorrente ha le SUE domande.
+- 🔒 DOMANDE MAI NEL REPO (è pubblico, i concorrenti le leggerebbero): si caricano sulla TV da un `.xlsx` + foto, o uno `.zip` (`foglio.js`, lettore scritto a mano, niente librerie) e restano in IndexedDB `caciara-stage`. Nel repo c'è solo `prova.json` (set finto, rigiocabile). Gli avvisi del caricamento non dicono mai le risposte: Marco gioca.
+- Ogni set si gioca UNA volta (regola di Marco): alla fine l'impronta delle domande va in localStorage `caciara-stage-giocati`; per rigiocare serve un foglio nuovo. Partita interrotta = `caciara-stage` (fatti, punti, chi) → tasto Riprendi; si salva solo dal tabellone, lo stage a metà ricomincia da capo.
+- Foglio: pagine Concorrenti, 1 Domande secche, 2-4-5 Speciali, 3 Dinne 10 (una COLONNA a testa), 6 Articolo, 7 Mastromat, Punti. Colonne lette dal titolo; le righe ESEMPIO si saltano.
+- Tipi di domanda (`q.t`): opzioni, indizi (il valore cala a ogni indizio), foto (anche audio/video), buchi (tabellone, articolo con [parole]), elenco, mastro. Gli stage 2, 4, 5 cambiano da concorrente a concorrente: si sceglie il tipo nel foglio. Tipo nuovo = funzione in `FAI` + lettura in `daFogli`.
+- Punti PROVVISORI (`PUNTI_BASE`, o pagina Punti del foglio) tranne Mastromat: facile +10/−30, media +20/−20, difficile +30/−10. `puntiNegativi: true` nel game.js = addPoints può andare sotto zero (solo qui).
+- Tutti i comandi sono `segreto: true` e senza GM collegato non si va avanti: il capo lobby gioca e non deve vedere le risposte.
+- FINALE DA DECIDERE: ci vanno i due migliori (pari merito: sceglie Fabio). Per ora TV con i due finalisti, Fabio la conduce a voce e tocca chi vince (se era dietro passa davanti di 1 punto). Le regole vere vanno in `finale()`.
