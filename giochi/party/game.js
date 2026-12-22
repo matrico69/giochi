@@ -2186,14 +2186,25 @@ export default {
       document.body.appendChild(fs);
       pulizia.push(() => fs.remove());
       const verticale = () => innerHeight > innerWidth;
-      const ridim = () => fs.classList.toggle('vert', verticale());
-      ridim(); addEventListener('resize', ridim); pulizia.push(() => removeEventListener('resize', ridim));
+      // iPhone non lascia bloccare la rotazione: se lo schermo si gira da solo, giriamo il disegno al contrario
+      // (90° − angolo dello schermo), così i comandi restano FERMI rispetto al telefono, nei due versi
+      let giro = 90, dito = null;
+      const ridim = () => {
+        const v = verticale(), ang = ((Number(window.orientation ?? screen.orientation?.angle) || 0) + 360) % 360;
+        const telefono = (ang % 180 === 0) === v;                    // tablet/computer coi gradi contati dal lato lungo: solo dritto
+        const nuovo = telefono ? 90 - ang : v ? 90 : 0;
+        if (nuovo !== giro) dito = null;                             // le coordinate del dito cambiano: si ricomincia
+        giro = nuovo; fs.classList.toggle('vert', v); fs.style.setProperty('--giro', giro + 'deg');
+      };
+      ridim();
+      addEventListener('resize', ridim); addEventListener('orientationchange', ridim); screen.orientation?.addEventListener?.('change', ridim);
+      pulizia.push(() => { removeEventListener('resize', ridim); removeEventListener('orientationchange', ridim); screen.orientation?.removeEventListener?.('change', ridim); });
       bloccaGesti(fs);
       const ruota = fs.querySelector('.ruota'), sterzo = fs.querySelector('.ptp-vsterzo');
-      let x = 0, dito = null, finto = false, g = 0, f = 0, inviato = '', raf;
+      let x = 0, finto = false, g = 0, f = 0, inviato = '', raf;
       const cl = v => Math.max(-1, Math.min(1, v));
       // si trascina di lato in tutta la metà sinistra: conta quanto ci si sposta da dove si è appoggiato il dito
-      const lungo = e => verticale() ? e.clientY : e.clientX;       // il lato lungo del disegno
+      const lungo = e => giro === 90 ? e.clientY : giro === -90 ? -e.clientY : giro === 0 ? e.clientX : -e.clientX;       // il lato lungo del disegno
       const corsa = () => Math.max(60, Math.min(110, ruota.offsetWidth * .5));   // spostamento per lo sterzo pieno
       sterzo.addEventListener('pointerdown', e => { e.preventDefault(); if (dito) return; dito = { id: e.pointerId, p0: lungo(e), v0: x }; try { sterzo.setPointerCapture(e.pointerId); } catch (z) {} });
       sterzo.addEventListener('pointermove', e => { if (dito?.id === e.pointerId) x = cl(dito.v0 + (lungo(e) - dito.p0) / corsa()); });
