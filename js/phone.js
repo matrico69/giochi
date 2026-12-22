@@ -254,10 +254,19 @@ const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.c
 // 📱 tema del telefono: si ricorda anche prima di collegarsi
 function applicaTemaTel(css) {
   if (css === undefined) { const id = borsa?.indossa?.tema; css = id ? (borsa.negozio.find(o => o.id === id)?.css || '') : ''; try { store.setItem('caciara-tematel', css); } catch (e) {} }
+  if (css ? document.body.classList.contains('tematel-' + css) : !/tematel-/.test(document.body.className)) return;   // è già quello: non si tocca
   [...document.body.classList].filter(c => c.startsWith('tematel-')).forEach(c => document.body.classList.remove(c));
   if (css) document.body.classList.add('tematel-' + css);
 }
 try { applicaTemaTel(store.getItem('caciara-tematel') || ''); } catch (e) {}
+// iPhone: tornando nell'app lo sfondo animato a volte resta congelato → si fa ripartire
+function ripartiTema() {
+  if (document.hidden) return;
+  document.body.classList.add('tt-riparti'); void getComputedStyle(document.getElementById('tt-sfondo'), '::before').animationName;
+  requestAnimationFrame(() => document.body.classList.remove('tt-riparti'));
+}
+document.addEventListener('visibilitychange', ripartiTema);
+window.addEventListener('pageshow', e => { if (e.persisted) ripartiTema(); });
 function disegnaBorsa() {
   const n = borsa?.monete ?? 0;
   document.querySelectorAll('.borsa-n').forEach(x => x.textContent = `${n} 💰`);

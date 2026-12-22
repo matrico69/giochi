@@ -24,7 +24,8 @@ body.pt-on #timer { display: none !important; }
 .pt-c:not(.normale) { background: var(--c); }
 .pt-c.start, .pt-c.fine { width: 78px; height: 78px; margin: -39px 0 0 -39px; font-size: 40px; background: #FFD25C; box-shadow: 0 6px 0 #C27F00, 0 0 0 6px rgba(255,210,92,.3); }
 .pt-c.fine { animation: pulse 1.6s ease-in-out infinite; }
-.pt-pedina { position: absolute; z-index: 10; transform: translate(-50%, -100%); transition: left .22s ease-out, top .22s ease-out; filter: drop-shadow(0 6px 6px rgba(0,0,0,.4)); pointer-events: none; }
+/* transform-origin: il punto left/top è ai PIEDI della pedina (0 0 dopo il translate); 0 -50% = il suo centro. Senza, rotate e scale la buttavano fuori dalla casella */
+.pt-pedina { position: absolute; z-index: 10; transform: translate(-50%, -100%); transform-origin: 0 0; transition: left .22s ease-out, top .22s ease-out; filter: drop-shadow(0 6px 6px rgba(0,0,0,.4)); pointer-events: none; }
 .pt-pedina .intero { display: block; } .pt-pedina .busto { display: none; }
 .pt-pedina.folla .intero { display: none; } .pt-pedina.folla .busto { display: block; }
 .pt-pedina.folla .busto > * { border-radius: 50%; box-shadow: 0 0 0 3px #FFF6E8; }
@@ -388,7 +389,8 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .pt-strada .bordo { stroke: var(--edge); stroke-width: 58; opacity: .9; }
 .pt-strada .base { stroke: var(--road); stroke-width: 46; }
 .pt-strada .matt { stroke: var(--road2); stroke-width: 40; stroke-dasharray: 26 5; stroke-linecap: butt; }
-.pt-strada .sc { stroke: var(--giallo); stroke-width: 10; stroke-dasharray: 4 16; opacity: .95; filter: drop-shadow(0 0 8px rgba(255,210,92,.8)); animation: pt-scorre 1s linear infinite; }
+.pt-strada .scb { stroke: rgba(42,24,64,.55); stroke-width: 20; }
+.pt-strada .sc { stroke: var(--giallo); stroke-width: 10; stroke-dasharray: 4 16; animation: pt-scorre 1s linear infinite; }   /* niente filter: ridisegnato a ogni fotogramma faceva scattare la linea */
 @keyframes pt-scorre { to { stroke-dashoffset: -40; } }
 .pt-strada .sct { font-size: 40px; text-anchor: middle; dominant-baseline: middle; }
 .pt-c.normale { background: var(--tile); color: var(--tile-ink); }
@@ -420,15 +422,16 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .pt-pedina.primo::after { content: '👑'; position: absolute; left: 50%; top: -34px; translate: -50% 0; font-size: 40px; line-height: 1.3; padding: .2em; margin: -.2em; animation: pt-corona 1.6s ease-in-out infinite; }
 .pt-pedina.folla.primo::after, .pt-pedina.sq.primo::after { top: -38px; font-size: 30px; }
 @keyframes pt-corona { 0%,100% { rotate: -8deg; } 50% { rotate: 8deg; translate: -50% -4px; } }
-.pt-pedina.volo { transition: left 1s ease-in-out, top 1s cubic-bezier(.3,-.6,.6,1) !important; }
-.pt-pedina.fx-razzo { animation: pt-razzo 1s cubic-bezier(.3,1.4,.5,1); }
+.pt-pedina:is(.fx-razzo, .fx-spin, .fx-volo) { transform-origin: 0 -50%; }
+.pt-pedina.fx-razzo { animation: pt-razzo 1s ease-in-out; }
 @keyframes pt-razzo { 0% { translate: 0 0; } 35% { translate: 0 -90px; rotate: -12deg; } 70% { translate: 0 -40px; rotate: 6deg; } 100% { translate: 0 0; } }
 .pt-pedina.fx-lumaca { animation: pt-lumaca 1.4s ease-in-out; }
 @keyframes pt-lumaca { 0%,100% { scale: 1 1; } 30% { scale: 1.25 .7; } 60% { scale: .9 1.1; } }
 .pt-pedina.fx-spin { animation: pt-spin .9s ease-in-out; }
 @keyframes pt-spin { to { rotate: 360deg; } }
-.pt-pedina.fx-trema, .pt-pedina.fx-scivola { animation: shake .35s 3; }
-.pt-pedina.fx-scivola { rotate: -25deg; transition: rotate .3s; }
+.pt-pedina.fx-trema, .pt-pedina.fx-scivola { animation: pt-scuoti .35s 3; }   /* mai `shake` qui: usa transform e cancella il translate(-50%, -100%) */
+@keyframes pt-scuoti { 0%,100% { translate: 0 0; } 20%,60% { translate: -8px 0; } 40%,80% { translate: 8px 0; } }
+.pt-pedina.fx-scivola { rotate: -25deg; }
 .pt-pedina.fx-lucchetto::before { content: '🔒'; position: absolute; left: 50%; top: 40%; translate: -50% -50%; font-size: 70px; line-height: 1.3; padding: .1em; z-index: 2; animation: pop-in .5s cubic-bezier(.2,1.6,.4,1) both; }
 .pt-pedina.fx-ufo { animation: pt-ufo 1.6s ease-in forwards; }
 @keyframes pt-ufo { 0% { translate: 0 0; opacity: 1; } 60% { translate: 0 -260px; opacity: 1; scale: .6; } 100% { translate: 0 -400px; opacity: 0; scale: .2; } }

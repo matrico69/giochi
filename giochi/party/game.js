@@ -311,14 +311,36 @@ export default {
       const p = P(u.membri[0]);
       return `<div class="pt-pedina" data-id="${u.id}"><div class="intero">${renderAvatar(p?.avatar, { size: 128 })}</div><div class="busto">${renderBust(p?.avatar, { size: 46 })}</div></div>`;
     }
+    // ⚡ la linea della scorciatoia: tra tante curve sceglie quella che NON passa sotto le altre caselle (la più corta tra quelle libere)
+    function puntoCurva([p, q, r, s], t) {
+      const k = 1 - t, f = i => k * k * k * p[i] + 3 * k * k * t * q[i] + 3 * k * t * t * r[i] + t * t * t * s[i];
+      return [f(0), f(1)];
+    }
+    function curvaScorciatoia(a, b) {
+      const P1 = XY[a], P2 = XY[b], dx = P2[0] - P1[0], dy = P2[1] - P1[1], l = Math.hypot(dx, dy) || 1;
+      const ux = dx / l, uy = dy / l, H = [-260, -200, -150, -110, -70, -35, 0, 35, 70, 110, 150, 200, 260], S = [0, .15, .35];
+      let best = null, voto = -Infinity;
+      for (const h1 of H) for (const h2 of H) for (const s of S) {
+        const c = [P1, [P1[0] + ux * l * s - uy * h1, P1[1] + uy * l * s + ux * h1], [P2[0] - ux * l * s - uy * h2, P2[1] - uy * l * s + ux * h2], P2].map(q => q.map(Math.round));
+        let libero = Infinity, lung = 0, prec = P1;
+        for (let i = 1; i <= 30; i++) {
+          const q = puntoCurva(c, i / 30);
+          lung += Math.hypot(q[0] - prec[0], q[1] - prec[1]); prec = q;
+          if (q[0] < 25 || q[0] > 1575 || q[1] < 110 || q[1] > 755) libero = Math.min(libero, 0);
+          XY.forEach((z, k) => { if (k !== a && k !== b) libero = Math.min(libero, Math.hypot(z[0] - q[0], z[1] - q[1])); });
+        }
+        const v = Math.min(libero, 50) * 40 - lung;   // 50 px dal centro = casella (29) + bordo + linea
+        if (v > voto) { voto = v; best = c; }
+      }
+      return best;
+    }
     function disegnaTabellone(testa = '') {
       const n = caselle.length - 1;
       const pr = percorso(n); XY = pr.xy;
       STRADA = pr.strada.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
       const sc = [...scorciatoie].map(([a, b]) => {
-        const [x1, y1] = XY[a], [x2, y2] = XY[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
-        const cx = Math.max(40, Math.min(1560, mx - dy / l * 110)), cy = Math.max(140, Math.min(740, my + dx / l * 110));
-        return `<path class="sc" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"/><text class="sct" x="${(mx + cx) / 2}" y="${(my + cy) / 2}">⚡</text>`;
+        const c = curvaScorciatoia(a, b), d = `M${c[0].join(' ')} C${c.slice(1).map(q => q.join(' ')).join(' ')}`, m = puntoCurva(c, .5);
+        return `<path class="scb" d="${d}"/><path class="sc" d="${d}"/><text class="sct" x="${m[0]}" y="${m[1]}">⚡</text>`;
       }).join('');
       let sf = document.getElementById('pt-sfondo');
       if (!sf) { sf = document.createElement('div'); sf.id = 'pt-sfondo'; document.body.insertBefore(sf, document.getElementById('app')); }
@@ -337,7 +359,13 @@ export default {
       piazzaPedine(false);
     }
     const pedina = id => ctx.stage.querySelector(`.pt-pedina[data-id="${id}"]`);
-    function fx(id, cls, ms = 900) { const el = pedina(id); if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
+    // una sola animazione per volta su ogni pedina: due insieme si pestavano i piedi e il timer della vecchia tagliava la nuova
+    const FX = ['salto', 'fx-razzo', 'fx-lumaca', 'fx-spin', 'fx-trema', 'fx-scivola', 'fx-lucchetto', 'fx-ufo', 'fx-atterra', 'fx-volo'];
+    function fx(id, cls, ms = 900) {
+      const el = pedina(id); if (!el) return;
+      clearTimeout(el._fx); el.classList.remove(...FX); void el.offsetWidth; el.classList.add(cls);
+      el._fx = setTimeout(() => el.classList.remove(cls), ms);
+    }
     function colpisci(k) { const c = ctx.stage.querySelector(`.pt-c[data-k="${k}"]`); if (!c) return; c.classList.remove('colpita'); void c.offsetWidth; c.classList.add('colpita'); }
     function segnaBucce() {
       ctx.stage.querySelectorAll('.pt-banana').forEach(x => x.remove());
@@ -355,13 +383,21 @@ export default {
       const tx = Math.max(1600 - 1600 * s, Math.min(0, 800 - x * s)), ty = Math.max(H - H * s, Math.min(0, H * .58 - y * s));
       m.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     }
+    let cammina = null;   // chi si sta muovendo: resta intero e al centro della casella, senza spostare chi c'è già
     function piazzaPedine(anim = true) {
       const per = {};
-      for (const u of unita) { const k = pos.get(u.id) || 0; (per[k] ||= []).push(u.id); }
+      for (const u of unita) { if (u.id === cammina) continue; const k = pos.get(u.id) || 0; (per[k] ||= []).push(u.id); }
       // corona sul primo (solo se è da solo davanti)
       const ord = [...unita].sort((a, b) => (pos.get(b.id) || 0) - (pos.get(a.id) || 0));
       const primo = ord[0] && (pos.get(ord[0].id) || 0) > 0 && (!ord[1] || pos.get(ord[0].id) > pos.get(ord[1].id)) ? ord[0].id : null;
       ctx.stage.querySelectorAll('.pt-pedina').forEach(el => el.classList.toggle('primo', el.dataset.id === primo));
+      const mosso = cammina && pedina(cammina);
+      if (mosso) {
+        const [x, y] = XY[Math.min(pos.get(cammina) || 0, XY.length - 1)], sq = U(cammina)?.sq;
+        mosso.classList.remove('folla');
+        mosso.style.transition = anim ? '' : 'none';
+        mosso.style.left = `${sq ? Math.max(120, Math.min(1480, x)) : x}px`; mosso.style.top = `${sq ? y - 22 : y + 18}px`; mosso.style.zIndex = 100;
+      }
       // fino a 2 sulla stessa casella: personaggi interi, in piedi sulla casella, uno accanto all'altro;
       // da 3 in su: busti in file ordinate SOPRA la casella. Le squadre: pillole una sopra l'altra.
       for (const [k, ids] of Object.entries(per)) ids.forEach((id, j) => {
@@ -397,6 +433,8 @@ export default {
     const arrivato = () => unita.find(u => (pos.get(u.id) || 0) >= caselle.length - 1);
     async function muovi(u, passi, opz = {}) {
       const n = caselle.length - 1, dir = Math.sign(passi);
+      cammina = u.id;
+      try {
       for (let i = 0; i < Math.abs(passi); i++) {
         const nuovo = Math.max(0, Math.min(n, (pos.get(u.id) || 0) + dir));
         if (nuovo === pos.get(u.id)) break;
@@ -417,6 +455,8 @@ export default {
           break;
         }
       }
+      } finally { cammina = null; }
+      piazzaPedine(true);   // arrivato: si sistema con chi c'è già
     }
     // tutti insieme (eventi): mai oltre la penultima casella
     function spostaTutti(d) {
@@ -666,8 +706,8 @@ export default {
       evento(c.e, `${esc(u.name)}: ${c.nome}`, c.col);
       await attendi(1100);
       const chi = chiTira(u) || u.membri[0];
-      if (t === 'avanti') { sfx.correct(); fx(u.id, 'fx-razzo', 1000); await attendi(500); await muovi(u, 3); }
-      else if (t === 'indietro') { sfx.wrong(); ctx.emote(chi, 'triste', 1500); fx(u.id, 'fx-lumaca', 1400); await attendi(700); await muovi(u, -3, { lento: true }); }
+      if (t === 'avanti') { sfx.correct(); fx(u.id, 'fx-razzo', 1000); await attendi(1000); await muovi(u, 3); }
+      else if (t === 'indietro') { sfx.wrong(); ctx.emote(chi, 'triste', 1500); fx(u.id, 'fx-lumaca', 1400); await attendi(1400); await muovi(u, -3, { lento: true }); }
       else if (t === 'ancora') { inquadra(null); const v = await ritira(u); evento('🎲', `${esc(u.name)} tira ancora: ${FACCE[v]} ${v}!`, c.col); await attendi(900); await muovi(u, v); if (!arrivato() && caselle[pos.get(u.id)] !== 'ancora') await effetto(u); }
       else if (t === 'scambio') {
         const altri = unita.filter(q => q.id !== u.id);
@@ -816,13 +856,16 @@ export default {
         const a = pos.get(u.id);
         fx(u.id, 'fx-volo', 1200);
         pos.set(u.id, j); puntiU(u, j - a);
-        const el = pedina(u.id); el?.classList.add('volo');
-        piazzaPedine(true);
-        setTimeout(() => el?.classList.remove('volo'), 1300);
+        // la pedina vola seguendo la linea ⚡ (piedi 18 px sotto il centro della casella, squadre 22 sopra)
+        const el = pedina(u.id), c = curvaScorciatoia(k, j), giu = u.sq ? -22 : 18;
+        piazzaPedine(false);
+        if (el) el.style.zIndex = 100;
+        el?.animate(Array.from({ length: 21 }, (_, i) => { const [x, y] = puntoCurva(c, i / 20); return { left: `${x}px`, top: `${y + giu}px` }; }), { duration: 1100, easing: 'ease-in-out' });
         inquadra(j);
         sfx.correct();
         evento('⚡', `Scorciatoia riuscita! ${esc(u.name)} salta alla casella ${j}`, '#5ED6A8');
         await attendi(1600);
+        piazzaPedine(true);
       }
     }
     async function finePartita(u) {

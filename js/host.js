@@ -1272,7 +1272,9 @@ function mostraFusione(f, lista) {
 function emojiVolante(box, emoji) {
   if (!box) return;
   const f = el(`<span class="em-vola" style="--x:${Math.round(Math.random() * 40 - 20)}px">${emoji}</span>`);
+  box.querySelectorAll('.em-vola').forEach(x => x.remove());
   box.appendChild(f); setTimeout(() => f.remove(), 1900);
+  box.classList.add('con-emo'); clearTimeout(box._emo); box._emo = setTimeout(() => box.classList.remove('con-emo'), 2300);
 }
 function setEmoteMute(v) {
   S.emoteMute = v;
