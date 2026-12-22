@@ -171,6 +171,7 @@ export default {
     const puntiDi = c => ctx.player(c.pid)?.score || 0;
     const fatto = (c, n) => stato.fatti[c.nome]?.[n];
     const daFare = c => STAGE.filter(n => c.stage[n] && fatto(c, n) === undefined);
+    const finito = c => !!stato.fatti[c.nome] && !daFare(c).length;
     // si gioca un concorrente alla volta, dal primo all'ultimo stage (Fabio può comunque scegliere altro)
     function prossimo() {
       for (const c of inGioco()) for (const n of STAGE) if (c.stage[n] && fatto(c, n) === undefined) return { c, n };
@@ -195,7 +196,9 @@ export default {
       while (vivo) {
         const x = await tabellone(); if (!vivo) return;
         if (x === 'finale') return finale();
-        await stage(x.c, x.n);
+        if (x === 'classifica') { await classifica(null); continue; }
+        await stage(x.c, x.n); if (!vivo) return;
+        if (finito(x.c)) { salva(); await classifica(x.c); }
       }
     }
 
@@ -220,6 +223,7 @@ export default {
           !pross && { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'giallo' },
           ...(pross ? lista.map(k => ({ id: 'c:' + conc.indexOf(k), label: k.nome, icon: k === c ? '👉' : '👤', style: k === c ? 'cielo' : 'panna' })) : []),
           ...daFare(c).map(n => ({ id: 's:' + n, label: `${n} · ${c.stage[n].titolo}`, icon: '🎯' })),
+          lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
           pross && stato && Object.keys(stato.fatti).length && { id: 'finale', label: sicuro ? `Sicuro? ${restano === 1 ? 'Manca 1 stage' : `Mancano ${restano} stage`}` : 'Finale adesso', icon: '🏆', style: sicuro ? 'corallo' : 'panna' },
         ]);
         const e = await evento(); if (!vivo) return;
@@ -227,9 +231,53 @@ export default {
         if (pross && (k === 'vai' || k === 'next')) return pross;
         if (k === 'finale' || (k === 'next' && !pross)) { if (!pross || sicuro) return 'finale'; sicuro = true; continue; }
         sicuro = false;
+        if (k === 'classifica' && lista.some(finito)) return 'classifica';
         if (k === 'c' && lista.includes(conc[+v])) scelto = +v;
         if (k === 's' && daFare(c).includes(+v)) return { c, n: +v };
       }
+    }
+
+    // ---------------- classifica: a fine di ogni concorrente ----------------
+    // Come nel calcio: i posti restano fermi, le righe salgono e scendono. I primi due posti sono la zona finale
+    // (a pari punti col secondo si allarga). Chi arriva entra in fondo, conta i punti e poi sale al suo posto.
+    async function classifica(nuovo) {
+      fase = 'classifica'; ora = null; ctx.timer.stop(); ctx.setQuestion(null); ctx.setControls([]);
+      const perPunti = (a, b) => puntiDi(b) - puntiDi(a);
+      const dopo = inGioco().filter(finito).sort(perPunti), prima = dopo.filter(c => c !== nuovo);
+      const mancano = inGioco().filter(c => !finito(c)), tot = dopo.length + mancano.length;
+      const inizio = nuovo ? [...prima, nuovo, ...mancano] : [...dopo, ...mancano], fine = [...dopo, ...mancano];
+      const secondo = dopo[1] ? puntiDi(dopo[1]) : -Infinity;
+      const zona = Math.min(tot, Math.max(2, dopo.filter(c => puntiDi(c) >= secondo).length));
+      const nZona = dopo.length < 2 ? Math.min(2, tot) : zona;
+      const passo = Math.min(84, 620 / tot);
+      ctx.stage.innerHTML = `<div class="st st-class" style="--passo:${passo}px"><h1 class="st-logo piccolo">Classifica</h1>
+        <div class="st-posti" style="height:${passo * tot}px">
+          ${fine.map((_, i) => `<div class="st-posto ${i < nZona ? 'zona' : ''}" style="top:${i * passo}px"><b>${i + 1}</b></div>`).join('')}
+          <div class="st-zona" style="height:${nZona * passo}px"><span>🏆 FINALE</span></div>
+          ${inizio.map((c, i) => `<div class="st-riga-c ${finito(c) ? '' : 'attesa'} ${c === nuovo ? 'nuovo' : ''}" data-c="${conc.indexOf(c)}" style="transform:translateY(${i * passo}px)">${renderBust(ctx.player(c.pid).avatar, { size: 58 })}<span class="st-chi"><span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span></span><em>${!finito(c) ? '–' : c === nuovo ? 0 : puntiDi(c)}</em></div>`).join('')}
+        </div><div class="st-fabio">${fabio('idle')}</div></div>`;
+      const riga = c => $(`.st-riga-c[data-c="${conc.indexOf(c)}"]`);
+      ctx.setInfo(nuovo ? `Classifica dopo ${nuovo.nome}` : 'Classifica');
+      sfx.whoosh();
+      if (nuovo) {
+        const p = puntiDi(nuovo), em = riga(nuovo).querySelector('em');
+        await ctx.sleep(1100); if (!vivo) return;
+        for (let i = 1; i <= 20; i++) { em.textContent = Math.round(p * i / 20); if (i % 4 === 0) sfx.click(); await ctx.sleep(60); if (!vivo) return; }
+        await ctx.sleep(500); if (!vivo) return;
+        fine.forEach((c, i) => { riga(c).style.transform = `translateY(${i * passo}px)`; });
+        if (dopo.indexOf(nuovo) < prima.length) sfx.whoosh();
+        await ctx.sleep(1300); if (!vivo) return;
+      }
+      $('.st-class').classList.add('accesa');
+      dopo.forEach((c, i) => riga(c).classList.toggle('dentro', i < nZona));
+      if (nuovo) {
+        const su = dopo.indexOf(nuovo) < nZona;
+        su ? sfx.fanfare() : sfx.pop(); if (su) ctx.confetti?.();
+        umore(su ? 'esulta' : 'saluta');
+      }
+      dopo.forEach((c, i) => ctx.phoneWait(c.pid, { title: i < nZona ? 'Sei in zona finale! 🏆' : `Sei ${i + 1}° in classifica`, text: `${puntiDi(c)} punti`, emoji: i < nZona ? '🤩' : '📊' }));
+      comandi([{ id: 'avanti', label: 'Si va avanti', icon: '▶️', style: 'giallo' }]);
+      for (;;) { const e = await evento(); if (!vivo || e.id === 'avanti' || e.id === 'next') return; }
     }
 
     // ---------------- uno stage di un concorrente ----------------
@@ -460,7 +508,9 @@ export default {
     // ============================================================
     async function finale() {
       fase = 'finale'; ctx.setControls([]); ctx.setQuestion(null); salva();
-      const cl = inGioco().sort((a, b) => puntiDi(b) - puntiDi(a));
+      // chi non ha ancora giocato non entra in finale con i suoi 0 punti
+      const haGiocato = inGioco().filter(c => stato.fatti[c.nome]);
+      const cl = (haGiocato.length >= 2 ? haGiocato : inGioco()).sort((a, b) => puntiDi(b) - puntiDi(a));
       if (cl.length >= 2) {
         await ctx.intermezzo('classifica', { titolo: 'I finalisti', sottotitolo: 'I due migliori si sfidano' }); if (!vivo) return;
         // pari merito al secondo posto: decide Fabio

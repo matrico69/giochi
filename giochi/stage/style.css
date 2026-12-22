@@ -108,3 +108,23 @@
 .st-duello { display: flex; align-items: center; gap: 40px; } .st-duello > i { font: 700 90px var(--font-title); color: #FF8FB8; }
 .st-carta { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 300px; padding: 30px; border-radius: 40px; background: rgba(255,255,255,.12); animation: pop-in .5s both; }
 .st-carta b { font: 700 48px var(--font-title); } .st-carta > span:last-child { font-size: 32px; font-weight: 800; }
+
+/* classifica a fine di ogni concorrente: posti fermi, righe che si muovono, primi due = zona finale */
+#stage > .st-class { align-items: center; padding-right: 290px; }
+.st-posti { position: relative; width: 100%; margin: auto 0; }
+.st-posto, .st-riga-c { position: absolute; left: 0; right: 0; height: calc(var(--passo) - 8px); border-radius: 22px; }
+.st-posto { background: rgba(255,255,255,.07); display: flex; align-items: center; }
+.st-posto b { width: 84px; text-align: center; font: 700 36px var(--font-title); }
+.st-riga-c { left: 84px; top: 0; display: flex; align-items: center; gap: 16px; padding-right: 230px; transition: transform 1.1s cubic-bezier(.5,0,.2,1), opacity .4s; }
+.st-riga-c .st-chi { flex: 1; } .st-riga-c .st-chi b { line-height: 1.1; }
+.st-riga-c em { min-width: 110px; text-align: right; font: 700 44px var(--font-title); font-style: normal; }
+.st-riga-c.attesa { opacity: .4; }
+.st-riga-c.nuovo { z-index: 2; background: rgba(255,210,92,.95); color: #2A1840; box-shadow: 0 8px 22px rgba(0,0,0,.35); animation: st-arriva .6s .3s backwards; }
+.st-riga-c.nuovo small { color: #6B4A00; }
+@keyframes st-arriva { from { opacity: 0; } }
+.st-zona { position: absolute; top: -4px; left: -8px; right: -8px; border-radius: 28px; border: 4px solid rgba(94,214,168,.35); transition: border-color .5s, box-shadow .5s; pointer-events: none; z-index: 3; }
+.st-zona span { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); padding: 8px 18px; border-radius: 99px; background: #2FA876; font: 700 26px var(--font-title); opacity: .5; transition: opacity .5s; }
+.accesa .st-zona { border-color: #5ED6A8; animation: st-luce 1.8s ease-in-out infinite; } .accesa .st-zona span { opacity: 1; }
+.accesa .st-posto.zona { background: linear-gradient(90deg, #2FA876, rgba(47,168,118,.35)); }
+.accesa .st-riga-c.nuovo.dentro { background: none; color: #fff; box-shadow: none; } .accesa .st-riga-c.nuovo.dentro small { color: #FFD25C; }
+@keyframes st-luce { 0%, 100% { box-shadow: 0 0 14px rgba(94,214,168,.4); } 50% { box-shadow: 0 0 46px rgba(94,214,168,.95); } }
