@@ -57,13 +57,19 @@
 .st-corpo { flex: 1; min-height: 0; margin-right: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
 .st-dom { margin: 0; font-family: var(--font-title); font-size: 42px; line-height: 1.2; text-align: center; text-wrap: balance; }
 .st-dom.grande { font-size: 50px; }
-.st-opz { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.st-opz > div { display: flex; align-items: center; gap: 18px; min-height: 104px; padding: 12px 22px; border-radius: 28px; font: 700 32px/1.15 var(--font-title); color: #2A1840; transition: transform .3s, opacity .3s; }
-.st-opz b { flex: none; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; background: rgba(255,255,255,.45); }
-.o0 { background: var(--r0); } .o1 { background: var(--r1); } .o2 { background: var(--r2); } .o3 { background: var(--r3); }
-.st-opz .scelta { box-shadow: 0 0 0 7px #fff; transform: scale(1.03); }
-.st-opz .spenta { opacity: .3; } .st-opz .sbagliata { background: #C93F4E; color: #fff; }
-.st-opz .giusta { background: #2FA876; color: #fff; box-shadow: 0 0 0 7px #fff; animation: st-batte .5s 2; }
+.st-opz { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+/* quattro carte uguali affiancate sotto la domanda (Marco: niente stile Kahoot, non una sotto l'altra) */
+.st-opz > div { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 210px; padding: 20px 16px; border-radius: 28px; background: var(--card); color: var(--ink); font: 700 34px/1.15 var(--font-title); text-align: center; transition: transform .3s, opacity .3s, background .3s; }
+.st-opz span { margin: auto 0; max-width: 100%; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 18; }
+.st-opz.medie > div { font-size: 31px; } .st-opz.piccole > div { font-size: 28px; } .st.opz-foto .st-opz.piccole > div { font-size: 24px; }
+.st-opz b { flex: none; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: rgba(42,24,64,.1); font-size: 28px; }
+.st.opz-foto .st-fig img, .st.opz-foto .st-fig video { max-height: 270px; } .st.opz-foto .st-fig.finta { min-height: 200px; width: 420px; font-size: 90px; }
+.st.opz-foto.zoom .st-fig img, .st.opz-foto.zoom .st-fig video { max-height: 740px; }
+.st.opz-foto .st-opz { margin-top: 0; } .st.opz-foto .st-opz > div { min-height: 160px; padding: 14px; gap: 8px; }
+.st-opz .scelta { background: #FFD25C; transform: scale(1.03); }
+.st-opz .spenta { opacity: .35; } .st-opz .sbagliata { background: #C93F4E; color: #fff; }
+.st-opz .giusta { background: #2FA876; color: #fff; animation: st-batte .5s 2; }
+.st-opz .giusta b, .st-opz .sbagliata b { background: rgba(255,255,255,.25); }
 
 .st-ind { width: 100%; display: grid; gap: 12px; } .st-ind.due { grid-template-columns: 1fr 1fr; }
 .st-ind > div, .st-dieci > div, .st-voci > div { min-width: 0; display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 8px 20px; border-radius: 24px; background: rgba(255,255,255,.1); font: 700 32px/1.15 var(--font-title); }

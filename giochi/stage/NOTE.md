@@ -11,3 +11,4 @@
 - Tutti i comandi sono `segreto: true` e senza GM collegato non si va avanti: il capo lobby gioca e non deve vedere le risposte.
 - FINALE DA DECIDERE: ci vanno i due migliori (pari merito: sceglie Fabio). Per ora TV con i due finalisti, Fabio la conduce a voce e tocca chi vince (se era dietro passa davanti di 1 punto). Le regole vere vanno in `finale()`.
 - 📊 CLASSIFICA a fine di ogni concorrente (Marco: al posto del podio): `classifica(nuovo)`, posti fermi e righe che si muovono; i primi due posti = zona finale illuminata (a pari punti col secondo si allarga); in fondo, spento, chi deve ancora giocare. Fabio la può riaprire dal tabellone. Il podio resta solo dopo la finale.
+- Domande secche: quattro carte UGUALI affiancate su una riga sotto la domanda (Marco: niente stile Kahoot, niente colori diversi, non una sotto l'altra). Gialla = quella detta, poi verde/rossa. Risposte lunghe → `.medie`/`.piccole`.

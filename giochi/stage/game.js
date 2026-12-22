@@ -331,7 +331,8 @@ export default {
     async function opzioni(q) {
       const P = set.dati.punti[q.p], o = mescola([q.r, ...q.s]), giusta = o.indexOf(q.r);
       let scelta = -1;
-      scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d)}</h2><div class="st-opz">${o.map((x, i) => `<div class="o${i}"><b>${LETTERE[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>`, { vale: `⭐ ${P.si}`, classe: q.foto ? 'con-fig' : '' });
+      const lunga = Math.max(...o.map(x => x.length));
+      scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d)}</h2><div class="st-opz ${lunga > 60 ? 'piccole' : lunga > 26 ? 'medie' : ''}">${o.map((x, i) => `<div><b>${LETTERE[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>`, { vale: `⭐ ${P.si}`, classe: q.foto ? 'opz-foto' : '' });
       ctx.setQuestion({ titolo: `${ora.c.nome} · ${ora.s.titolo}`, testo: q.d, risposte: o, corretta: giusta, nota: q.n });
       for (;;) {
         comandi([
