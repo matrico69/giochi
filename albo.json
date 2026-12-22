@@ -1,27 +1,27 @@
 {
  "v": 2,
- "aggiornato": 1797975657819,
+ "aggiornato": 1797976195486,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
     "pg": "ottini",
-    "skin": "batman"
+    "skin": "salisbury"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 4,
-   "vittorie": 1,
-   "podi": 2,
+   "partite": 5,
+   "vittorie": 2,
+   "podi": 3,
    "ultimi": 0,
-   "punti": 3,
+   "punti": 188,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1
    },
-   "monete": 2925,
+   "monete": 2950,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -234,11 +234,12 @@
     "nome": "n-eclissi",
     "cornice": "f-vampiro2"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 1,
    "emoteTot": 16,
    "vintePer": {
-    "mimo": 1
+    "mimo": 1,
+    "stage": 1
    },
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "titoloLibero": "figa",
@@ -584,6 +585,75 @@
     }
    },
    "fusioni": []
+  },
+  {
+   "id": "2026-12-22-lpbu",
+   "inizio": 1797976195485,
+   "ultima": 1797976195485,
+   "partite": [
+    {
+     "id": "stage",
+     "nome": "Il Quiz di Fabio",
+     "icona": "🎙️",
+     "quando": 1797976195485,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "salisbury"
+       },
+       "punti": 185,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Py4avfpjh",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "anna",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "Pbghxlvdf",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "forzaasa"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "Puojlg50h",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pf3v4oed8": 25,
+      "Py4avfpjh": 17,
+      "Pbghxlvdf": 17,
+      "Puojlg50h": 17
+     }
+    }
+   ],
+   "emote": {},
+   "emotePreferite": {},
+   "fusioni": []
   }
  ],
  "record": {
@@ -610,6 +680,18 @@
    "gioco": "Buzzer",
    "icona": "🔔",
    "quando": 1797772008316
+  },
+  "punti:stage": {
+   "valore": 185,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "ottini",
+    "skin": "salisbury"
+   },
+   "gioco": "Il Quiz di Fabio",
+   "icona": "🎙️",
+   "quando": 1797976195485
   }
  }
 }
