@@ -32,6 +32,7 @@
 .ej-tocca b { display: block; font-family: var(--font-title); font-size: 60px; line-height: 1.15; white-space: nowrap; }
 .ej-mie { display: flex; gap: 10px; margin-top: 6px; }
 .ej-mie span { font-weight: 800; font-size: 20px; padding: 4px 14px; border-radius: 99px; background: #FFD25C; color: #4A3300; }
+.ej-mie em { font-style: normal; font-weight: 800; font-size: 26px; padding: 4px 18px; border-radius: 99px; background: #FFD25C; color: #4A3300; animation: pop-in .3s both; }
 .ej-mie .atk { background: #FF7A6B; color: #4A0F08; }
 .ej-mie .zero { opacity: .3; }
 .ej-tempo { min-width: 120px; height: 120px; margin-left: 20px; display: grid; place-items: center; border-radius: 50%; font: 700 58px var(--font-title); background: rgba(255,255,255,.12); }
@@ -50,8 +51,10 @@
 .ej-sol p { margin: 14px 0 0; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 32px; font-weight: 800; }
 .ej-sol.si p span { padding: 6px 20px; border-radius: 99px; background: #2FA876; }
 .ej-sol.si p .meno { background: #C93F4E; }
-.ej-no { min-height: 46px; display: flex; gap: 10px; justify-content: center; }
-.ej-no span { font-size: 21px; font-weight: 800; padding: 6px 16px; border-radius: 99px; background: rgba(255,94,94,.2); white-space: nowrap; }
+.ej-ordine { min-height: 64px; display: flex; gap: 12px; justify-content: center; align-items: center; }
+.ej-ordine span { border-radius: 50%; opacity: .75; transition: all .3s; }
+.ej-ordine .ora { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 5px #FFD25C; }
+.ej-ordine .fatto { opacity: .25; }
 
 /* ============ TELEFONO (.ejp-) ============ */
 .ejp { display: flex; flex-direction: column; gap: 12px; padding: 4px 4px calc(env(safe-area-inset-bottom) + 20px); }
@@ -62,8 +65,9 @@
 .ejp-e { display: flex; gap: 10px; }
 .ejp-e span { flex: 1; height: 96px; display: grid; place-items: center; font-size: 56px; line-height: 1.3; border-radius: 24px; background: #fff; box-shadow: 0 4px 0 #EADBC6; color: var(--ink); }
 .ejp-e .no { font: 700 40px var(--font-title); opacity: .4; }
-.ejp-t { width: 100%; box-sizing: border-box; font: 700 1.35em var(--font-title); text-align: center; text-transform: uppercase; padding: 14px 10px; border-radius: 20px; border: 3px solid #EADBC6; background: #fff; color: #3A2E4A; }
-.ejp-t:focus { outline: none; border-color: #FF8FB8; }
+.ejp-voce { text-align: center; padding: 14px 10px; border-radius: 24px; background: #fff; box-shadow: 0 4px 0 #EADBC6; color: var(--ink); }
+.ejp-voce b { display: block; font: 700 1.9em var(--font-title); line-height: 1.15; }
+.ejp-voce span { font-weight: 800; font-size: 1.1em; }
 .ejp-carte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ejp-carte button { border: 0; border-radius: 20px; padding: 10px 6px; font-family: var(--font); color: #4A3300; background: #FFE59E; box-shadow: 0 4px 0 #D9B24A; }
 .ejp-carte [data-c="atk"] { color: #4A0F08; background: #FFC3BB; box-shadow: 0 4px 0 #D9786C; }
@@ -78,4 +82,3 @@
 .ejp-riv button > span:last-child { flex: 1; min-width: 0; text-align: left; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ejp-riv small { display: block; font-size: .85em; opacity: .7; }
 .ejp-riv button.on { border-color: #FF5E4C; background: #FFE4E0; }
-.ejp-passo { align-self: center; border: 0; background: none; padding: 10px 24px; font: 800 1.05em var(--font); color: inherit; opacity: .75; }

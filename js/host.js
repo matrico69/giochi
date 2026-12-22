@@ -594,7 +594,7 @@ function renderGames(dir = 0) {
       <div class="art"><i>${g.icona || '🎲'}</i></div>
       <div class="info"><h3 class="${(g.corto || g.nome).length > 11 ? 'lungo' : ''}">${esc(g.corto || g.nome)}</h3>
         <div class="chips">${g.presto ? '<span class="chip">🔒 Presto</span>' :
-          `<span class="chip">${g.collegamento ? '📱 Telefoni' : '📺 Solo TV'}</span><span class="chip">👥 ${g.minGiocatori || 1}+</span>`}</div></div>
+          `<span class="chip">${g.collegamento ? '📱 Telefoni' : '📺 Solo TV'}</span><span class="chip">👥 ${g.minGiocatori || 1}+</span>${g.serveGm ? '<span class="chip">🎛️ GM</span>' : ''}`}</div></div>
     </button>`);
     if (!g.presto) {
       card.onclick = () => selectGame(g.id);
@@ -682,7 +682,7 @@ function removePlayer(pid) {
 
 function canStart(id = S.selected) {
   const g = S.games.find(x => x.id === id);
-  if (!g) return false;
+  if (!g || (g.serveGm && !gmCollegato())) return false;   // giochi col game master obbligatorio (Emoji)
   const n = giocatori().filter(p => g.collegamento ? !p.local : true).length;
   return n >= (g.minGiocatori || 1);
 }
@@ -785,7 +785,7 @@ function riempiVetrina(g, dir = 0) {
   inn.innerHTML = `<div class="vt-sx ${dir ? 'cambio' : ''}" style="--dir:${dir}">
       <div class="vt-ic">${g.icona || '🎲'}</div>
       <h2 class="vt-nome">${esc(g.nome)}</h2>
-      <div class="vt-chips"><span>${g.collegamento ? '📱 Coi telefoni' : '📺 Solo TV'}</span><span>👥 ${g.minGiocatori || 1}+ giocatori</span></div>
+      <div class="vt-chips"><span>${g.collegamento ? '📱 Coi telefoni' : '📺 Solo TV'}</span><span>👥 ${g.minGiocatori || 1}+ giocatori</span>${g.serveGm ? '<span>🎛️ Serve il game master</span>' : ''}</div>
     </div>
     <div class="vt-dx ${dir ? 'cambio' : ''}" style="--dir:${dir}">
       <p class="vt-desc">${esc(g.descrizione || '')}</p>
