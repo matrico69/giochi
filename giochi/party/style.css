@@ -618,17 +618,18 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .pt-disco.botta > .avatar { animation: pt-botta .3s; }
 @keyframes pt-botta { 40% { scale: 1.18; box-shadow: 0 0 0 9px #fff, 0 0 30px #FFD25C; } }
 
-/* telefono: volante — controller a tutto schermo, sempre in orizzontale (girato di 90° se lo schermo è verticale) */
+/* telefono: volante — controller a tutto schermo, sempre in orizzontale e fermo (girato di 90° se lo schermo è verticale) */
 .ptp-volfs { position: fixed; inset: 0; z-index: 45; background: linear-gradient(160deg, #FFF8EE, #F3E6FF); overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
-.ptp-volin { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100vh; translate: -50% -50%; rotate: var(--giro, 0deg); transition: rotate .35s;
-  display: flex; align-items: stretch; gap: 14px; padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 14px); box-sizing: border-box; }
-.ptp-volfs.vert .ptp-volin { width: 100vh; height: 100vw; padding: 14px calc(env(safe-area-inset-top) + 12px); }
-.ptp-vped { flex: 0 0 27%; border: 0; border-radius: 30px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: translate .05s; }
+.ptp-volin { position: absolute; inset: 0; display: flex; align-items: stretch; gap: 14px; box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 14px); }
+.ptp-volfs.vert .ptp-volin { inset: auto; left: 50%; top: 50%; width: 100vh; width: 100dvh; height: 100vw; translate: -50% -50%; rotate: 90deg;
+  padding: 14px calc(env(safe-area-inset-bottom) + 14px) 22px calc(env(safe-area-inset-top) + 14px); }
+.ptp-vped { flex: 0 0 24%; min-width: 0; border: 0; border-radius: 30px; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: translate .05s; }
 .ptp-vped span { font-size: 46px; line-height: 1.3; } .ptp-vped b { font-size: 22px; font-weight: 900; letter-spacing: .04em; }
 .ptp-vped.gas { background: linear-gradient(#8CF0B8, #3FBF7F); box-shadow: 0 8px 0 #2B8F5C; color: #1E4D35; }
 .ptp-vped.freno { background: linear-gradient(#FF9C9C, #E8505A); box-shadow: 0 8px 0 #A3283A; color: #fff; }
 .ptp-vped.giu { translate: 0 6px; box-shadow: 0 2px 0 rgba(0,0,0,.3); filter: brightness(1.08); }
-.ptp-vmezzo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; }
+.ptp-vsterzo { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; touch-action: none; }
 .ptp-vauto { display: flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 4px var(--c), 0 3px 0 rgba(0,0,0,.08); font-size: 16px; }
 .ptp-vauto .pt-minicar { width: 36px; height: 20px; }
 .ptp-volante { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; touch-action: none; }
@@ -636,6 +637,4 @@ body:has(#stage > .pt-board) #pt-sfondo { opacity: .95; }
 .ptp-volante .raggio { position: absolute; left: 50%; top: 50%; width: 50%; height: 12px; margin-top: -6px; background: #2E2A3A; border-radius: 6px; transform-origin: 0 50%; }
 .ptp-volante .r1 { rotate: 180deg; } .ptp-volante .r2 { rotate: 0deg; } .ptp-volante .r3 { rotate: 90deg; }
 .ptp-volante .mozzo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 36%; aspect-ratio: 1; border-radius: 50%; background: var(--c); display: grid; place-items: center; font-style: normal; font-size: 26px; line-height: 1.3; box-shadow: inset 0 0 0 4px #2E2A3A; }
-.ptp-vmezzo .ptp-jcentra { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 0 #EADBC6; font-size: 20px; line-height: 1.3; }
-.ptp-vmezzo .ptp-perm { position: absolute; bottom: 0; left: 50%; translate: -50% 0; font-size: 13px; padding: 8px 12px; z-index: 2; }
 

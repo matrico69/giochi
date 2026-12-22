@@ -366,6 +366,8 @@ export default {
   // ----------------------------------------------------------
   //  TELEFONO
   // ----------------------------------------------------------
+  phoneFine() { const T = window.__dj; T?.stop?.(); if (T) T.stop = null; },   // uscita dal gioco: ferma timer e anteprime
+
   phone(view, d, api) {
     css();
     const root = api.root, esc = api.esc;

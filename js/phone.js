@@ -226,7 +226,7 @@ function onMessage(m) {
     case 'full':
       screen('p-conn'); $('#conn-msg').textContent = 'La stanza è piena 😢'; break;
     case 'kicked':
-      joined = false; room.close(); screen('p-conn');
+      joined = false; chiudiModulo(); room.close(); screen('p-conn');
       $('#conn-msg').innerHTML = 'Sei stato tolto dalla partita.<br><br><button class="btn panna" onclick="location.reload()">Rientra</button>';
       break;
   }
@@ -398,8 +398,23 @@ function infoAttesa(info) {
   if (p?.esito) return `<div class="attesa-info">${pr}</div>`;
   return `<div class="attesa-info"><div class="ai-chip">${info.spett ? '<span>👀 Spettatore</span>' : `<span>🏅 ${info.pos}° di ${info.tot}</span><span>⭐ ${info.punti} ${info.punti === 1 ? 'punto' : 'punti'}</span>`}<span class="borsa-n">${borsa?.monete ?? 0} 💰</span></div>${pr}</div>`;
 }
+// dito appoggiato sullo schermo: se la stessa vista viene ridisegnata tra quando si tocca e quando si alza
+// il dito, il bottone toccato sparisce e il tocco va perso. Si aspetta che il dito si alzi (max 350 ms).
+let ditiGiu = 0, ditoSu = null;
+const contaDita = e => { ditiGiu = e.touches.length; if (!ditiGiu) setTimeout(() => ditoSu?.(), 30); };   // 30 ms: prima arriva il click
+for (const t of ['touchstart', 'touchend', 'touchcancel']) document.addEventListener(t, contaDita, { capture: true, passive: true });
+let attesaDito = null;     // una sola attesa per tutte le schermate arrivate intanto: poi si disegna solo l'ultima
+const aspettaDito = () => attesaDito ||= new Promise(ok => { const fine = () => { clearTimeout(t); ditoSu = attesaDito = null; ditiGiu = 0; ok(); }, t = setTimeout(fine, 350); ditoSu = fine; });
+let moduloAperto = null;   // gioco disegnato adesso sul telefono
+// uscendo da un gioco si spegne quello che ha lasciato acceso (controller a tutto schermo, timer, sensori)
+function chiudiModulo(tranne = null) {
+  if (moduloAperto && moduloAperto !== tranne) { try { moduloAperto.phoneFine?.(); } catch (e) { console.error(e); } }
+  moduloAperto = tranne;
+}
 async function render(m) {
   const view = $('#view');
+  if (m.view !== 'game') chiudiModulo();
+  else if (ditiGiu && ultimaVistaGioco === m.game + '|' + m.sub) { await aspettaDito(); if (lastScreen !== m) return; }
   view.className = 'v-' + m.view;
   if (m.view === 'lobby') {
     view.innerHTML = `<div class="lobby-p">
@@ -436,6 +451,8 @@ async function render(m) {
       const scrollPrima = stessaVista ? [...view.querySelectorAll('*')].filter(e => e.scrollTop > 0 && typeof e.className === 'string' && e.className.trim())
         .map(e => ({ sel: '.' + e.className.trim().split(/\s+/).join('.'), top: e.scrollTop })) : [];
       ultimaVistaGioco = m.game + '|' + m.sub;
+      chiudiModulo(mod);
+      ditiGiu = 0;   // se il bottone toccato sparisce, il suo 'touchend' non arriva più qui
       view.innerHTML = '';
       // ora (sull'orologio della TV) in cui questa schermata è comparsa qui: con l'ora del tocco la TV calcola
       // il tempo di reazione VERO, senza contare i ritardi della rete (coi dati non si è più penalizzati)

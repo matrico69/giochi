@@ -79,12 +79,12 @@ const MINIGIOCHI = {
   incassa: { nome: 'Incassa o boom', e: '💰', regole: 'Il bottino sale sempre più in fretta… ma prima o poi la cassaforte esplode! Tocca INCASSA per tenerti quello che c\'è. Chi aspetta troppo prende zero. 3 giri.', durata: 0 },
   simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
   // 🎮 il telefono è il controller (inclinazione o dito)
-  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Gira il telefono in orizzontale: è il tuo volante! Ruotalo come un volante per sterzare, GAS a destra e FRENO a sinistra. 3 giri: sull\'erba si rallenta!', durata: 50 },
+  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Telefono in orizzontale: a sinistra trascini il volante col dito, a destra hai FRENO e GAS. 3 giri: sull\'erba si rallenta!', durata: 50 },
   tiro: { nome: 'Tiro alle papere', e: '🦆', regole: 'Inclina il telefono per muovere il tuo mirino sulla TV e tocca SPARA! 🦆 +1 · 🎯 +3 · 💣 −2. 30 secondi.', durata: 30 },
   labirinto: { nome: 'Labirinto', e: '🌀', regole: 'Inclina il telefono per far rotolare la tua pallina nel labirinto sulla TV. Il primo che arriva alla 🏁 vince!', durata: 50 },
-  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Telefono in orizzontale come un volante, GAS e FRENO (anche retromarcia). Spingi gli altri fuori dall\'arena, che si restringe! Vince l\'ultimo in pista.', durata: 50 },
+  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Telefono in orizzontale: a sinistra il volante col dito, a destra FRENO (anche retromarcia) e GAS. Spingi gli altri fuori dall\'arena, che si restringe! Vince l\'ultimo in pista.', durata: 50 },
 };
-const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'auto', 'tiro', 'labirinto', 'scontri'];
+const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'tiro', 'labirinto'];
 const BONUS = [3, 2, 1];
 
 export default {
@@ -1435,7 +1435,7 @@ export default {
     const chipAuto = (p, txt) => `<span class="pt-jc auto" data-id="${p.id}" style="--c:${colore(p)}"><em class="pt-minicar"></em>${renderBust(p.avatar, { size: 34 })}<b>${esc(p.name)}</b><i>${txt}</i></span>`;
     // semaforo da F1: 5 luci che si accendono, poi si spengono = VIA (intanto ognuno guarda il suo colore)
     async function semaforo(box) {
-      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><div class="gira"><span>📱</span><b>GIRATE IL TELEFONO IN ORIZZONTALE</b><small>🛑 freno a sinistra · 🚀 gas a destra · sterzate ruotandolo come un volante</small></div><p>🎨 Guarda il colore della tua auto sul telefono!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
+      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><div class="gira"><span>📱</span><b>GIRATE IL TELEFONO IN ORIZZONTALE</b><small>volante a sinistra, col dito · 🛑 freno e 🚀 gas a destra</small></div><p>🎨 Guarda il colore della tua auto sul telefono!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
       const f1 = box.querySelector('.pt-f1');
       await attendi(2600);
       for (const l of f1.querySelectorAll('.luci i')) { l.classList.add('on'); sfx.tick(); await attendi(650); }
@@ -1926,6 +1926,9 @@ export default {
   // ----------------------------------------------------------
   //  TELEFONO
   // ----------------------------------------------------------
+  // chiamata dal telefono quando si esce dal gioco: toglie controller, timer e sensori rimasti accesi
+  phoneFine() { const T = window.__pt; T?.stop?.(); if (T) T.stop = null; },
+
   phone(view, d, api) {
     css();
     const root = api.root, esc = api.esc;
@@ -2035,6 +2038,8 @@ export default {
         if (giaMandato !== true) api.send({ a: 'tira' });
       };
       root.querySelector('.ptp-dadone').onclick = () => { chiediMovimento(); tira(); };
+      ascoltaScosse(() => tira(), 12);
+      tastoMovimento(root.querySelector('.ptp-dado'));
     } else if (view === 'duello-scegli') {
       root.innerHTML = `<div class="ptp ptp-duel"><p class="ptp-t">⚔️ Duello!</p><h1>Chi vuoi sfidare?</h1><p>Chi vince il minigioco avanza di 3, chi perde torna indietro di 3</p>
         <div class="ptp-rivali">${d.rivali.map(r => `<button data-id="${esc(r.id)}">${api.renderBust ? api.renderBust(r.avatar, { size: 52 }) : ''}<b>${esc(r.nome)}</b><small>casella ${r.casella}</small></button>`).join('')}</div></div>`;
@@ -2046,8 +2051,6 @@ export default {
         <button data-s="corta" class="sco"><span>⚡</span><b>Scorciatoia</b><small>Salti alla casella ${d.a}… ma 1 volta su 3 c'è il 🐊 e torni indietro di 3!</small></button></div>`;
       api.vibrate([80, 40, 80]);
       root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { api.vibrate(30); api.send({ a: 'bivio', s: b.dataset.s }); root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-big">${b.dataset.s === 'corta' ? '⚡' : '🛣️'}</div><h1>${b.dataset.s === 'corta' ? 'Scorciatoia!' : 'Strada sicura'}</h1><p>Guarda la TV 📺</p></div>`; });
-      ascoltaScosse(() => tira(), 12);
-      tastoMovimento(root.querySelector('.ptp-dado'));
     } else if (view === 'tirato') {
       root.innerHTML = `<div class="ptp ptp-msg"><div class="ptp-num">${d.v}</div><h1>Hai fatto ${d.v}!</h1>${d.bonus ? `<p>+${d.bonus} bonus = <b>${d.v + d.bonus}</b> passi</p>` : ''}<p>Guarda la tua pedina sulla TV 📺</p></div>`;
     } else if (view === 'mg-intro') {
@@ -2164,77 +2167,55 @@ export default {
       T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; };   // per i robot del collaudo
       pulizia.push(() => { T.joyDito = null; });
     } else if (view === 'mg-volante') {
-      // 🏎️ CONTROLLER IN ORIZZONTALE (segnalazione 17/12, Marco: 'voglio proprio che i comandi siano in orizzontale').
-      // Il controller copre tutto lo schermo (fuori dal root, sopra l'header) ed è SEMPRE disegnato in orizzontale:
-      // se lo schermo è in verticale (blocco rotazione acceso) lo giriamo noi di 90°, dal lato giusto secondo la
-      // gravità. FRENO a sinistra, volante al centro, GAS a destra. Si sterza RUOTANDO il telefono (angolo della
-      // gravità rispetto all'orizzontale vera) o trascinando il volante col dito.
-      root.innerHTML = `<div class="ptp ptp-vol-attesa"><p class="ptp-t">📱↔️ Gira il telefono!</p></div>`;
+      // 🏎️ CONTROLLER IN ORIZZONTALE, SEMPRE FERMO (Marco, 22/12): volante a SINISTRA mosso SOLO col dito,
+      // FRENO e GAS tutti e due a DESTRA. Niente sensori: inclinare o girare il telefono non cambia nulla.
+      // Copre tutto lo schermo (fuori dal root, sopra l'header); con lo schermo in verticale è disegnato
+      // girato di 90°, sempre dallo stesso lato.
+      root.innerHTML = `<div class="ptp ptp-vol-attesa"></div>`;
       const fs = document.createElement('div');
       fs.className = 'ptp-volfs';
       fs.style.setProperty('--c', d.col);
       fs.innerHTML = `<div class="ptp-volin">
-        <button class="ptp-vped freno"><span>🛑</span><b>FRENO</b></button>
-        <div class="ptp-vmezzo">
+        <div class="ptp-vsterzo">
           <div class="ptp-vauto"><em class="pt-minicar"></em><b>${esc(d.nomeCol)}</b></div>
           <div class="ptp-volante"><div class="ruota"><i class="raggio r1"></i><i class="raggio r2"></i><i class="raggio r3"></i><i class="mozzo">${d.e}</i></div></div>
-          <button class="ptp-jcentra" title="Dritto">🎯</button>
         </div>
+        <button class="ptp-vped freno"><span>🛑</span><b>FRENO</b></button>
         <button class="ptp-vped gas"><span>🚀</span><b>GAS</b></button>
       </div>`;
       document.body.appendChild(fs);
       pulizia.push(() => fs.remove());
-      const iOSg = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const verticale = () => innerHeight > innerWidth;
-      let giro = 90;                                                // gradi di rotazione del disegno (se lo schermo è verticale)
-      const orienta = () => fs.style.setProperty('--giro', verticale() ? giro + 'deg' : '0deg');
-      fs.classList.toggle('vert', verticale()); orienta();
-      const ridim = () => { fs.classList.toggle('vert', verticale()); orienta(); };
-      addEventListener('resize', ridim); pulizia.push(() => removeEventListener('resize', ridim));
-      const ruota = fs.querySelector('.ruota'), vol = fs.querySelector('.ptp-volante');
-      let x = 0, th0 = null, dito = null, g = 0, f = 0, inviato = '', raf, ultimoA = null;
-      const cl = v => Math.max(-1, Math.min(1, v));
-      const mot = e => {
-        const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
-        if (Math.hypot(a.x, a.y) < 3.5) return;                     // telefono steso: niente sterzo
-        ultimoA = a;
-        const oriz = Math.abs(a.x) > Math.abs(a.y) * 1.2;
-        if (oriz && verticale()) {
-          // da che lato è girato? 'giù' = gravità (iPhone la dà già verso il basso, Android al contrario)
-          const giuX = iOSg ? a.x : -a.x;
-          const nuovo = giuX > 0 ? 90 : -90;
-          if (nuovo !== giro) { giro = nuovo; orienta(); }
-        }
-        if (!oriz) { if (!dito) x *= .6; return; }                  // non in orizzontale: dritto
-        const th = Math.atan2(a.y, a.x);
-        const rif = th0 ?? (a.x > 0 ? 0 : Math.PI);
-        let dd = th - rif; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
-        const zm = 4 * Math.PI / 180, v = Math.abs(dd) < zm ? 0 : dd - Math.sign(dd) * zm;   // zona morta di 4°
-        if (!dito) x = x * .55 + cl(v / (34 * Math.PI / 180)) * .45;
-      };
-      addEventListener('devicemotion', mot); pulizia.push(() => removeEventListener('devicemotion', mot));
-      fs.querySelector('.ptp-jcentra').addEventListener('pointerdown', ev => { ev.preventDefault(); th0 = ultimoA && Math.abs(ultimoA.x) > Math.abs(ultimoA.y) * 1.2 ? Math.atan2(ultimoA.y, ultimoA.x) : null; x = 0; api.vibrate(15); });
+      const ridim = () => fs.classList.toggle('vert', verticale());
+      ridim(); addEventListener('resize', ridim); pulizia.push(() => removeEventListener('resize', ridim));
       bloccaGesti(fs);
-      // volante col dito: si trascina di lato (lungo il lato lungo del disegno, anche quando è girato)
-      const lungo = e => { const gi = verticale() ? giro : 0; return gi === 90 ? e.clientY : gi === -90 ? -e.clientY : e.clientX; };
-      vol.addEventListener('pointerdown', e => { e.preventDefault(); dito = { x0: lungo(e), v0: x }; try { vol.setPointerCapture(e.pointerId); } catch (z) {} });
-      vol.addEventListener('pointermove', e => { if (dito) x = cl(dito.v0 + (lungo(e) - dito.x0) / (Math.max(vol.clientWidth, vol.clientHeight) * .45)); });
-      const lascia = () => { if (dito) { dito = null; x = 0; } };
-      vol.addEventListener('pointerup', lascia); vol.addEventListener('pointercancel', lascia);
+      const ruota = fs.querySelector('.ruota'), sterzo = fs.querySelector('.ptp-vsterzo');
+      let x = 0, dito = null, finto = false, g = 0, f = 0, inviato = '', raf;
+      const cl = v => Math.max(-1, Math.min(1, v));
+      // si trascina di lato in tutta la metà sinistra: conta quanto ci si sposta da dove si è appoggiato il dito
+      const lungo = e => verticale() ? e.clientY : e.clientX;       // il lato lungo del disegno
+      const corsa = () => Math.max(60, Math.min(110, ruota.offsetWidth * .5));   // spostamento per lo sterzo pieno
+      sterzo.addEventListener('pointerdown', e => { e.preventDefault(); if (dito) return; dito = { id: e.pointerId, p0: lungo(e), v0: x }; try { sterzo.setPointerCapture(e.pointerId); } catch (z) {} });
+      sterzo.addEventListener('pointermove', e => { if (dito?.id === e.pointerId) x = cl(dito.v0 + (lungo(e) - dito.p0) / corsa()); });
+      const lascia = e => { if (dito?.id === e.pointerId) dito = null; };
+      for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) sterzo.addEventListener(t, lascia);
       const pedale = (b, su) => {
         const on = ev => { ev.preventDefault(); su(1); b.classList.add('giu'); api.vibrate(10); manda(true); try { b.setPointerCapture(ev.pointerId); } catch (z) {} };
         const off = () => { su(0); b.classList.remove('giu'); manda(true); };
         b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
-        b.addEventListener('contextmenu', e => e.preventDefault());
       };
       pedale(fs.querySelector('.gas'), v => { g = v; });
       pedale(fs.querySelector('.freno'), v => { f = v; });
       const manda = forza => { const m = `${x.toFixed(2)},${g},${f}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: 0, g, f, t: 0 }); } };
       const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, g: 0, f: 0, t: 0 }); });
-      const disegna = () => { ruota.style.transform = `rotate(${x * 90}deg)`; raf = requestAnimationFrame(disegna); };
+      let prima = performance.now();
+      const disegna = () => {
+        const ora = performance.now(), dt = ora - prima; prima = ora;
+        if (!dito && !finto && x) x = Math.abs(x) < .03 ? 0 : x * Math.exp(-dt / 45);   // lasciato: torna dritto in ~0,15 s
+        ruota.style.transform = `rotate(${x * 90}deg)`; raf = requestAnimationFrame(disegna);
+      };
       raf = requestAnimationFrame(disegna); pulizia.push(() => cancelAnimationFrame(raf));
-      tastoMovimento(fs.querySelector('.ptp-vmezzo'));
-      T.volFinto = (sx, sg, sf) => { if (sx != null) { dito = dito || { x0: 0, v0: 0 }; x = cl(sx); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
+      T.volFinto = (sx, sg, sf) => { if (sx != null) { finto = true; x = cl(sx); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
       pulizia.push(() => { T.volFinto = null; });
     } else if (view === 'mg-frittata') {
       // 🍳 lancetta avanti e indietro: tocca nel verde

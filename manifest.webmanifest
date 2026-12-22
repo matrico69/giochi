@@ -3,6 +3,7 @@
   "short_name": "Caciara",
   "start_url": "play.html",
   "display": "fullscreen",
+  "orientation": "portrait",
   "background_color": "#FFF7EC",
   "theme_color": "#FFF7EC",
   "icons": [

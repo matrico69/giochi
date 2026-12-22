@@ -1,6 +1,8 @@
 /* ============================================================
    phone.css — controller sul telefono (tema chiaro color panna)
    ============================================================ */
+/* niente zoom col doppio tocco: su iPhone si mangiava i tocchi veloci */
+html:has(body.phone), body.phone, body.phone :where(button, #view) { touch-action: manipulation; }
 body.phone {
   color: var(--ink);
   background:

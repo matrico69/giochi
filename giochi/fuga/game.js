@@ -453,6 +453,8 @@ export default {
   // ----------------------------------------------------------
   //  TELEFONO
   // ----------------------------------------------------------
+  phoneFine() { ALL?.stop(); ALL = null; },   // uscita dal gioco: spegne il sensore delle scosse
+
   phone(view, d, api) {
     css();
     const root = api.root, esc = api.esc;
