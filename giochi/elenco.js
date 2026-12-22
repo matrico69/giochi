@@ -26,4 +26,5 @@ export default [
   'onda',
   'mimo',
   'tram',
+  'emoji',
 ];

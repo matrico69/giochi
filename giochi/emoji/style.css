@@ -1,0 +1,81 @@
+/* ============ INDOVINA L'EMOJI — TV (.ej-) ============ */
+#stage > .ej { position: absolute; inset: 0; padding: 34px 44px 24px; display: flex; flex-direction: column; align-items: center; color: #fff; }
+.ej-setup { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.ej-trio { display: flex; gap: 18px; }
+.ej-trio span { width: 130px; height: 130px; display: grid; place-items: center; font-size: 78px; line-height: 1.3; border-radius: 32px; background: var(--card); box-shadow: 0 8px 0 rgba(0,0,0,.22); animation: ej-dondola 3s ease-in-out infinite; }
+.ej-trio span:nth-child(2) { animation-delay: .3s; } .ej-trio span:nth-child(3) { animation-delay: .6s; }
+@keyframes ej-dondola { 50% { transform: translateY(-10px) rotate(-3deg); } }
+.ej-logo { font-family: var(--font-title); font-size: 84px; line-height: 1.1; margin: 0; color: #FFB3D0; text-shadow: 0 6px 0 #A63E6C; }
+.ej-row { display: flex; gap: 16px; }
+.ej-box { background: rgba(255,255,255,.08); border-radius: 24px; padding: 14px 20px; }
+.ej-box h3 { margin: 0 0 10px; font-size: 22px; }
+.ej-seg { display: flex; gap: 8px; justify-content: center; }
+.ej-seg button { border: 0; border-radius: 16px; padding: 12px 20px; font: 800 20px var(--font); background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+.ej-seg button.on { background: #FF8FB8; color: #4A1029; box-shadow: 0 4px 0 #A63E6C; }
+
+.ej-testa { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 28px; min-height: 62px; }
+.ej-testa span { padding: 8px 24px; border-radius: 99px; background: rgba(255,255,255,.1); }
+.ej-testa span:empty { display: none; }
+.ej-testa .ej-cat { font-family: var(--font-title); font-size: 36px; background: #FF8FB8; color: #4A1029; }
+.ej-carte { display: flex; gap: 34px; margin-top: 26px; }
+.ej-carta { position: relative; width: 270px; height: 270px; border-radius: 52px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 5px rgba(255,255,255,.18); display: grid; place-items: center; }
+.ej-carta > * { grid-area: 1 / 1; }
+.ej-carta i { font: 700 120px var(--font-title); color: rgba(255,255,255,.3); }
+.ej-carta span { font-size: 168px; line-height: 1.3; opacity: 0; }
+.ej-carta.su { background: var(--card); box-shadow: 0 12px 0 rgba(0,0,0,.22); animation: ej-gira .55s cubic-bezier(.3,1.5,.5,1) both; }
+.ej-carta.su i { opacity: 0; } .ej-carta.su span { opacity: 1; }
+@keyframes ej-gira { from { transform: rotateY(90deg) scale(.8); } }
+
+.ej-centro { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+.ej-tocca { display: flex; align-items: center; gap: 26px; animation: pop-in .4s both; }
+.ej-tocca small { display: block; font-size: 24px; font-weight: 800; opacity: .75; }
+.ej-tocca b { display: block; font-family: var(--font-title); font-size: 60px; line-height: 1.15; white-space: nowrap; }
+.ej-mie { display: flex; gap: 10px; margin-top: 6px; }
+.ej-mie span { font-weight: 800; font-size: 20px; padding: 4px 14px; border-radius: 99px; background: #FFD25C; color: #4A3300; }
+.ej-mie .atk { background: #FF7A6B; color: #4A0F08; }
+.ej-mie .zero { opacity: .3; }
+.ej-tempo { min-width: 120px; height: 120px; margin-left: 20px; display: grid; place-items: center; border-radius: 50%; font: 700 58px var(--font-title); background: rgba(255,255,255,.12); }
+.ej-tempo.poco { background: #FF5E5E; animation: ej-batte 1s infinite; }
+@keyframes ej-batte { 20% { transform: scale(1.12); } }
+.ej-dice { max-width: 1300px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 50px 22px; border-radius: 40px; background: rgba(255,255,255,.12); text-align: center; animation: pop-in .4s both; transition: background .3s; }
+.ej-dice > b { font-family: var(--font-title); font-size: 58px; line-height: 1.15; }
+.ej-dice small { font-size: 26px; font-weight: 800; }
+.ej-chi { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 800; }
+.ej-chi em { font-style: normal; padding: 4px 18px; border-radius: 99px; background: #FFD25C; color: #4A3300; animation: pop-in .4s .5s both; }
+.ej-chi em.atk { background: #FF7A6B; color: #4A0F08; }
+.ej-dice.si { background: #2FA876; } .ej-dice.no { background: #C93F4E; animation: ej-scuote .4s; }
+@keyframes ej-scuote { 25% { transform: translateX(-14px); } 75% { transform: translateX(14px); } }
+.ej-sol { text-align: center; animation: pop-in .5s both; }
+.ej-sol > b { display: block; max-width: 1400px; font-family: var(--font-title); font-size: 82px; line-height: 1.1; color: #FFD25C; text-shadow: 0 5px 0 rgba(0,0,0,.3); }
+.ej-sol p { margin: 14px 0 0; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 32px; font-weight: 800; }
+.ej-sol.si p span { padding: 6px 20px; border-radius: 99px; background: #2FA876; }
+.ej-sol.si p .meno { background: #C93F4E; }
+.ej-no { min-height: 46px; display: flex; gap: 10px; justify-content: center; }
+.ej-no span { font-size: 21px; font-weight: 800; padding: 6px 16px; border-radius: 99px; background: rgba(255,94,94,.2); white-space: nowrap; }
+
+/* ============ TELEFONO (.ejp-) ============ */
+.ejp { display: flex; flex-direction: column; gap: 12px; padding: 4px 4px calc(env(safe-area-inset-bottom) + 20px); }
+.ejp > * { flex-shrink: 0; }
+.ejp-su { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+.ejp-su span { padding: 6px 16px; border-radius: 99px; background: #FF8FB8; color: #4A1029; }
+.ejp-su b { padding: 6px 14px; border-radius: 99px; background: #FFF3D1; color: #4A3300; }
+.ejp-e { display: flex; gap: 10px; }
+.ejp-e span { flex: 1; height: 96px; display: grid; place-items: center; font-size: 56px; line-height: 1.3; border-radius: 24px; background: #fff; box-shadow: 0 4px 0 #EADBC6; color: var(--ink); }
+.ejp-e .no { font: 700 40px var(--font-title); opacity: .4; }
+.ejp-t { width: 100%; box-sizing: border-box; font: 700 1.35em var(--font-title); text-align: center; text-transform: uppercase; padding: 14px 10px; border-radius: 20px; border: 3px solid #EADBC6; background: #fff; color: #3A2E4A; }
+.ejp-t:focus { outline: none; border-color: #FF8FB8; }
+.ejp-carte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ejp-carte button { border: 0; border-radius: 20px; padding: 10px 6px; font-family: var(--font); color: #4A3300; background: #FFE59E; box-shadow: 0 4px 0 #D9B24A; }
+.ejp-carte [data-c="atk"] { color: #4A0F08; background: #FFC3BB; box-shadow: 0 4px 0 #D9786C; }
+.ejp-carte b { display: block; font: 700 1.2em var(--font-title); }
+.ejp-carte small { font-weight: 800; font-size: .85em; opacity: .75; }
+.ejp-carte button.on { outline: 4px solid var(--ink); outline-offset: -4px; background: #FFC93C; }
+.ejp-carte [data-c="atk"].on { background: #FF7A6B; }
+.ejp-carte button:disabled { opacity: .35; }
+.ejp-riv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ejp-riv[hidden] { display: none; }
+.ejp-riv button { min-width: 0; display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 3px solid transparent; border-radius: 18px; background: #fff; font: 800 .95em var(--font); color: var(--ink); }
+.ejp-riv button > span:last-child { flex: 1; min-width: 0; text-align: left; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ejp-riv small { display: block; font-size: .85em; opacity: .7; }
+.ejp-riv button.on { border-color: #FF5E4C; background: #FFE4E0; }
+.ejp-passo { align-self: center; border: 0; background: none; padding: 10px 24px; font: 800 1.05em var(--font); color: inherit; opacity: .75; }

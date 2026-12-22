@@ -1,0 +1,7 @@
+# Note per Claude: emoji
+
+- `emoji`: Indovina l'Emoji (22/12/2026, richiesta di Marco). TV `.ej-`, telefono `.ejp-`. Ogni indovinello ha 3 emoji (dalla più vaga alla più chiara), se ne scopre UNA a turno e a ogni turno risponde UN giocatore, scrivendo sul telefono (o passa). Turni = max(3, giocatori): tutti hanno un tentativo, comincia ogni volta un altro. Punti 3/2/1 con 1/2/3 emoji scoperte.
+- Carte (1/2/3 a testa, base 2): `x2` raddoppia se giusta (se sbagli niente penalità); `atk` se giusta = punti normali + −1 a chi scegli, se sbagliata −1 a te. Una sola per risposta, consumata anche se sbagli. I punti non vanno sotto 0 (addPoints).
+- Senza giudice: `risposte.js` `giusta(testo, voce)` perdona accenti, articoli, errori di battitura (0/1/2 secondo la lunghezza), sottotitoli. Il capo lobby gioca e non vede mai la soluzione; il GM la vede con setQuestion. Dopo la soluzione va avanti da solo in 6,5 s (o Avanti).
+- `indovinelli.json`: categorie film, serie, cartoni, canzoni, modi; voce = `{ e: [3 emoji], titolo, anche: [altri nomi validi], chiavi: [inizi di parola che bastano, per i modi di dire] }`. Aggiungendo titoli: solo cose che conoscono tutti, niente emoji Unicode ≥ 14-15, e controllare che un titolo non valga come risposta di un altro.
+- Input: `{a:'dico', k, t, carta, chi}`, `{a:'passo', k}`; `k` = `numero-turno` (scarta i tocchi in ritardo). Impostazioni ricordate per la rivincita.

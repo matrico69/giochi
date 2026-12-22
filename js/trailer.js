@@ -25,6 +25,7 @@ const COPIONI = {
   onda: { e: ['📡', '🎯', '🌡️', '🔮', '🤔', '🎚️'], w: ['UN INDIZIO', 'GIRA LA LANCETTA', 'FREDDO ↔ CALDO', 'CENTRO!'] },
   spie: { e: ['🕵️', '🗺️', '💀', '🔴', '🔵', '🤫'], w: ['UNA PAROLA', 'UN NUMERO', 'NON L\'ASSASSINO!', 'TROVA I TUOI AGENTI'] },
   pavimento: { e: ['🟦', '📸', '⏱️', '⚔️', '🏆', '🗺️'], w: ['SCEGLI IL RIVALE', 'COSA VEDI?', 'PASSO!', 'IL PAVIMENTO È MIO'] },
+  emoji: { e: ['🎬', '🤔', '🦖', '🍿', '⚔️', '🤩'], w: ['TRE EMOJI', 'CHE FILM È?', '2X', 'ATTACCA!'] },
   'indovina-chi': { e: ['🤔', '❓', '🙈', '📱', '🦁', '🍕'], w: ['CHI SONO?', 'SÌ O NO?', 'IN FRONTE', 'INDOVINA!'] },
   buzzer: { e: ['🔔', '⚡', '👆', '🎤', '🥇', '⏱️'], w: ['PREMI!', 'PRIMO!', 'TROPPO TARDI', 'INVENTA TU'] },
   meme: { e: ['🖼️', '😂', '🃏', '🏆', '🤣', '📸'], w: ['CHE MEME?', 'LA DIDASCALIA GIUSTA', 'VOTA!', 'RIDI'] },

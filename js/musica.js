@@ -33,6 +33,7 @@ export const BRANI = {
   mimo:             { bpm: 104, scala: 'maggiore',  tonica: 5,   prog: [0, 3, 4, 3], lead: 'square',   pad: 'triangle', basso: 'triangle', batt: 'morbida', arp: false, densita: .5,  swing: .2 },
   onda:             { bpm: 88,  scala: 'maggiore',  tonica: 2,   prog: [0, 4, 5, 3], lead: 'sine',     pad: 'triangle', basso: 'sine',     batt: 'morbida', arp: true,  densita: .4,  swing: .1 },
   spie:             { bpm: 96,  scala: 'minore',    tonica: -5,  prog: [0, 5, 6, 4], lead: 'triangle', pad: 'sine',     basso: 'triangle', batt: 'morbida', arp: true,  densita: .45, swing: .12 },
+  emoji:            { bpm: 114, scala: 'maggiore',  tonica: -4,  prog: [0, 5, 3, 4], lead: 'square',   pad: 'triangle', basso: 'triangle', batt: 'funky',   arp: true,  densita: .5 },
   pavimento:        { bpm: 128, scala: 'minore',    tonica: 2,   prog: [0, 5, 3, 4], lead: 'sawtooth', pad: 'triangle', basso: 'square',   batt: 'funky',   arp: true,  densita: .6 },
   'indovina-chi':   { bpm: 104, scala: 'pentatonica', tonica: -3, prog: [0, 3, 1, 4], lead: 'triangle', pad: 'sine',   basso: 'triangle', batt: 'morbida', arp: true,  densita: .55, pizz: true },
   buzzer:           { bpm: 132, scala: 'maggiore',  tonica: -8, prog: [0, 4, 3, 4], lead: 'square',   pad: 'triangle', basso: 'square',   batt: 'veloce',  arp: true,  densita: .6 },
