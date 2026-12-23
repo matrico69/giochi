@@ -10,6 +10,7 @@ import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, confetti, botton
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
+import { avvisaAggiornamenti } from './avviso.js';
 import { apriSudoku, chiudiSudoku } from './sudoku.js';
 // 🐞 gli errori del telefono vanno alla TV, che li scrive nelle segnalazioni automatiche (non nel laboratorio)
 ascoltaErrori(e => { if (!postoLab) room?.send({ t: 'errore', ...e, vista: lastScreen ? [lastScreen.game, lastScreen.sub || lastScreen.view].filter(Boolean).join('/') : '', ua: navigator.userAgent.slice(0, 200) }); });
@@ -943,3 +944,13 @@ function cambiaPin(d) {
   });
   d.querySelector('#pr-no').onclick = () => d.remove();
 }
+
+// ✨ avviso quando sul sito c'è una versione nuova: solo dove si mette il codice o in lobby, mai mentre si gioca
+avvisaAggiornamenti({
+  libero: () => {
+    // al centro dello schermo dev'esserci la pagina: se c'è sopra una finestra (PIN, negozio, conferme) si aspetta
+    const pagina = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.pscreen')?.id;
+    return pagina === 'p-code' || (pagina === 'p-main' && lastScreen?.view === 'lobby');
+  },
+  aggiorna: () => ricaricaTutto(),
+});

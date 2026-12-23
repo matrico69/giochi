@@ -146,6 +146,14 @@ input { font: inherit; }
 .toasts { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 1000; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
 .toast { background: var(--card); color: var(--ink); padding: .6em 1.2em; border-radius: 999px; box-shadow: var(--shadow); font-weight: 800; animation: pop-in .4s cubic-bezier(.2,1.4,.4,1) both; display: flex; align-items: center; gap: .5em; }
 .toast .avatar { width: 1.8em; height: 1.8em; }
+/* ---------- avviso "è uscito un aggiornamento" (js/avviso.js) ---------- */
+.avviso-agg { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 990; width: max-content; max-width: min(calc(100vw - 24px), 520px); display: flex; align-items: center; background: var(--card); color: var(--ink); border-radius: 24px; box-shadow: var(--shadow); font-family: var(--font); }
+.avviso-agg button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.avviso-agg .aa-vai { display: grid; gap: 2px; text-align: left; padding: 12px 4px 12px 18px; min-width: 0; }
+.avviso-agg b { font-family: var(--font-title); font-size: 18px; }
+.avviso-agg span { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.avviso-agg em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.avviso-agg .aa-no { flex: none; width: 48px; align-self: stretch; font-size: 18px; color: var(--ink-soft); }
 
 /* ---------- coriandoli ---------- */
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 900; }

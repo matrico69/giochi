@@ -13,6 +13,7 @@ Pubblicata con GitHub Pages dal branch `main`: sito statico, nessun build step, 
 - Repo PUBBLICO: mai PIN, chiavi o segreti nel codice o in `albo.json`.
 - Il creatore (Marco) ha solo estetica e comandi, MAI vantaggi in partita.
 - Tempi morti generosi tra le fasi, niente scritte di spiegazione inutili.
+- A ogni modifica che Marco può vedere nel gioco: in `js/versione.js` alza `V` di 1 e scrivi la novità in `COSA`, nello STESSO push (fa comparire l'avviso ✨ sugli schermi). Prima di dire "è online" controlla che la pubblicazione sia finita (`note/varie.md`).
 - Mai `[skip ci]` nei commit normali (blocca GitHub Pages).
 
 ## Mappa del codice

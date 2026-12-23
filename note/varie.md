@@ -8,6 +8,12 @@
 - Lobby TV (`#b-aggiorna`, `#b-codice`) e iPad (`#g-agg`, `#g-cod`) → cmd `aggiorna` / `nuovo-codice`. `aggiorna`: host manda `{t:'aggiorna'}` a tutti, ognuno chiama `ricaricaTutto()` (ui.js: riscarica con `cache:'reload'` ogni risorsa in `performance` + personaggi.json e le sue webp, poi reload). `nuovo-codice`: host manda `{t:'trasloco', code}`, telefoni/iPad cambiano `?c=` e ricaricano. Dopo questi riavvii la TV va dritta in lobby (`caciara-dritto` in sessionStorage); giocatori e punti restano (sessionStorage).
 - Robot personaggi: `concurrency` + push con riprova (prima falliva se nello stesso momento si pubblicava altro → busti non aggiornati).
 
+## Avviso aggiornamento (23/12)
+- `js/versione.js` (`V` numero, `COSA` novità in poche parole, tra apici singoli) si pubblica insieme alla modifica. `js/avviso.js` ogni 30 s (e quando si torna sulla pagina) lo rilegge dalla rete: se `V` è più alta di quella aperta mostra `.avviso-agg` in alto. Quindi compare solo quando GitHub Pages ha davvero pubblicato.
+- Non ricarica mai da solo. Si vede solo fuori dalle partite: TV titolo/lobby, telefono codice/lobby senza finestre aperte, iPad senza gioco. In lobby il tocco sulla TV aggiorna tutti gli schermi; su telefono e iPad solo quello. ✕ = nascosto fino alla versione dopo. Spento negli iframe (laboratorio, collaudo).
+- L'albo e i robot non toccano `versione.js`: niente avvisi per quelli.
+- Pubblicazione finita? `gh api 'repos/matrico69/giochi/actions/runs?per_page=5' --jq '.workflow_runs[]|[.name,.status,.conclusion,.head_sha[:7]]|@tsv'`: "pages build and deployment" `completed success` sul proprio commit o su uno successivo (`cancelled` = superato da un push dopo).
+
 ## iPad: layout
 Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometro (spostato lì su richiesta).
 

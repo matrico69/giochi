@@ -6,6 +6,7 @@ adattaAuto();
 import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
+import { avvisaAggiornamenti } from './avviso.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto, preparaFoto } from './ui.js';
 
 const params = new URLSearchParams(location.search);
@@ -262,3 +263,5 @@ $('#g-agg').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi,
 $('#g-cod').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad passano da soli al nuovo codice.')) cmd('nuovo-codice'); };
 bottoneSchermoIntero($('#g-fs'), { testo: 'Schermo intero' });
 if (code.length === 4 && pin.length === 4) { login(); connect(); } else login();
+// ✨ avviso quando sul sito c'è una versione nuova: mai durante una partita
+avvisaAggiornamenti({ libero: () => !st || (!st.game && !st.overlay && !st.paused), aggiorna: () => ricaricaTutto() });

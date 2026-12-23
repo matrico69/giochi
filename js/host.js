@@ -16,6 +16,7 @@ import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveS
 import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche, haSudoku, impostaSudoku, impostaTestoLibero, testiLiberi } from './albo.js';
 import { initSerata, slotGiochi, mostraAlbo, wrapped, fotoRicordo } from './serata.js';
 import { ascoltaErrori } from './errori.js';
+import { avvisaAggiornamenti } from './avviso.js';
 import * as GH from './github.js';
 
 const MAX_GIOCATORI = 12;
@@ -1724,6 +1725,8 @@ function nuovoCodice() {
   setTimeout(() => location.reload(), 800);
 }
 $('#b-aggiorna').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi, giochi, grafica) su TV, telefoni e iPad?')) aggiornaTutti(); };
+// ✨ avviso quando sul sito c'è una versione nuova: solo fuori dalle partite, dalla lobby aggiorna anche telefoni e iPad
+avvisaAggiornamenti({ libero: () => !S.overlay && !S.paused && (S.screen === 'lobby' || S.screen === 'title'), aggiorna: () => S.screen === 'lobby' ? aggiornaTutti() : ricaricaTutto() });
 $('#b-codice').onclick = () => { if (confirm('Cambiare il codice della stanza? Telefoni e iPad collegati passano da soli al nuovo codice.')) nuovoCodice(); };
 $('#b-capo').onclick = () => { if (gmCollegato()) return toast('🎛️ C\'è il game master: il capo lobby serve solo senza'); if (!conTelefono().length) return toast('Serve almeno un giocatore col telefono'); avviaVotoCapo(); };
 $('#b-torneo').onclick = () => { if (S.torneo) showTorneo(); else iniziaTorneo(); };
