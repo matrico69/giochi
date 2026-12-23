@@ -11,6 +11,7 @@ import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
 import { avvisaAggiornamenti } from './avviso.js';
+import { schermata, pausaScuro, sveglia } from './scuro.js';
 import { apriSudoku, chiudiSudoku } from './sudoku.js';
 // 🐞 gli errori del telefono vanno alla TV, che li scrive nelle segnalazioni automatiche (non nel laboratorio)
 ascoltaErrori(e => { if (!postoLab) room?.send({ t: 'errore', ...e, vista: lastScreen ? [lastScreen.game, lastScreen.sub || lastScreen.view].filter(Boolean).join('/') : '', ua: navigator.userAgent.slice(0, 200) }); });
@@ -161,9 +162,12 @@ function editProfile(first) {
 // ------------------------------------------------------------
 //  4. messaggi dalla TV
 // ------------------------------------------------------------
+// messaggi che non chiedono niente: gli altri (fusioni, voti, premi, PIN…) riaccendono lo schermo scurito
+const ZITTI = new Set(['screen', 'pausa', 'you', 'portafoglio', 'capo', 'spett-stato', 'emote-stato', 'fusioni', 'admin', 'stats']);
 function onMessage(m) {
+  if (!ZITTI.has(m.t)) sveglia();
   switch (m.t) {
-    case 'pausa': inPausa = !!m.on; disegnaVeloPausa(true); break;
+    case 'pausa': inPausa = !!m.on; disegnaVeloPausa(true); if (!postoLab) pausaScuro(inPausa); break;
     case 'chi-esito':
       if (m.noto || !m.profili?.length) { profile ? hello() : editProfile(true); break; }
       chiSei(m.profili);
@@ -429,6 +433,7 @@ function chiudiModulo(tranne = null) {
 }
 async function render(m) {
   const view = $('#view');
+  if (!postoLab) schermata(m);   // 🔋 prima di tutto: se tocca a te lo schermo scuro si riaccende subito
   if (m.view !== 'game') chiudiModulo();
   else if (ditiGiu && ultimaVistaGioco === m.game + '|' + m.sub) { await aspettaDito(); if (lastScreen !== m) return; }
   view.className = 'v-' + m.view;

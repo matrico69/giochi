@@ -25,8 +25,14 @@ body.phone::before { display: none; }
 :is(#tt-sfondo, .ng-tel)::after { content: ''; position: absolute; inset: 0; background-image: var(--tt-fermo, none); background-size: var(--tt-fermo-size, auto); }
 .tt-riparti #tt-sfondo::before { animation: none; }
 /* 🔋 sotto il velo Pausa (sfocato) o il volante a tutto schermo non si vede niente: le animazioni aspettano */
-body.phone:has(> :is(#velo-pausa, .ptp-volfs)) #tt-sfondo::before,
-body.phone:has(> :is(#velo-pausa, .ptp-volfs)) #p-main * { animation-play-state: paused !important; }
+body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #tt-sfondo::before,
+body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main * { animation-play-state: paused !important; }
+/* 🔋 schermo scuro nelle attese (js/scuro.js) */
+#velo-scuro { position: fixed; inset: 0; z-index: 9999; background: #050308; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 30px; text-align: center; color: #75678A; touch-action: none; animation: fade-in 1.2s both; }
+#velo-scuro b { font: 700 1.5em var(--font-title); }
+#velo-scuro small { font-size: .95em; }
+#velo-scuro.acceso { animation: none; opacity: 0; }
 /* anteprime del negozio: ripartono da zero, se no prendevano i pezzi del tema indossato */
 .ng-tel { --tt-w: 34px; --tt-a: initial; --tt-b: initial; --tt-base: initial; --tt-pat: initial; --tt-size: initial; --tt-anim: initial; --tt-x: initial; --tt-y: initial; --tt-fermo: initial; --tt-fermo-size: initial; }
 .pscreen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
