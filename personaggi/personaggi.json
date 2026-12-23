@@ -1646,5 +1646,13 @@
    "anim": "gloria"
   }
  ],
- "emote": {}
+ "emote": {
+  "arrabbiato": {
+   "label": "Telecamera?",
+   "emoji": "📹"
+  },
+  "applausi": {
+   "emoji": "💋"
+  }
+ }
 }
