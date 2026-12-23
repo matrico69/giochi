@@ -251,8 +251,7 @@ export default {
       const passo = Math.min(84, 620 / tot);
       ctx.stage.innerHTML = `<div class="st st-class" style="--passo:${passo}px"><h1 class="st-logo piccolo">Classifica</h1>
         <div class="st-posti" style="height:${passo * tot}px">
-          ${fine.map((_, i) => `<div class="st-posto ${i < nZona ? 'zona' : ''}" style="top:${i * passo}px"><b>${i + 1}</b></div>`).join('')}
-          <div class="st-zona" style="height:${nZona * passo}px"><span>🏆 FINALE</span></div>
+          ${fine.map((_, i) => `<div class="st-posto ${i < nZona ? 'zona' : ''}" style="top:${i * passo}px"><b>${i + 1}</b>${i < nZona ? '<span>🏆 FINALE</span>' : ''}</div>`).join('')}
           ${inizio.map((c, i) => `<div class="st-riga-c ${finito(c) ? '' : 'attesa'} ${c === nuovo ? 'nuovo' : ''}" data-c="${conc.indexOf(c)}" style="transform:translateY(${i * passo}px)">${renderBust(ctx.player(c.pid).avatar, { size: 58 })}<span class="st-chi"><span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span></span><em>${!finito(c) ? '–' : c === nuovo ? 0 : puntiDi(c)}</em></div>`).join('')}
         </div><div class="st-fabio">${fabio('idle')}</div></div>`;
       const riga = c => $(`.st-riga-c[data-c="${conc.indexOf(c)}"]`);
@@ -406,19 +405,25 @@ export default {
       }
     }
 
-    // 4 e 6) cose da completare: foto con parti nascoste, o articolo col testo oscurato
+    // 4 e 6) cose da completare: foto con parti nascoste, o articolo col testo oscurato.
+    // L'articolo (stage 6) ha il giornale a tutta altezza; alla fine diventa quello intero (`fotoSol`)
     async function buchi(q) {
-      const P = set.dati.punti[q.p], prese = new Set();
+      const P = set.dati.punti[q.p], prese = new Set(), giornale = q.p === 'articolo';
       let k = 0;
-      const art = q.testo ? `<div class="st-art">${q.titolo ? `<h3>${esc(q.titolo)}</h3>` : ''}<p>${q.testo.split(/(\[[^\]]+\])/).map(x => /^\[[^\]]+\]$/.test(x) ? `<mark data-b="${k}">${++k}</mark>` : esc(x)).join('')}</p></div>` : '';
-      scena(`${figura(q.foto)}${art}<div class="st-lato"><h2 class="st-dom">${esc(q.d || 'Completa')}</h2>${art ? '' : `<div class="st-voci">${q.v.map((x, i) => `<div data-b="${i}"><b>${i + 1}</b><span>${x.e ? `<small>${esc(x.e)}</small>` : ''}<em>?</em></span></div>`).join('')}</div>`}</div>`, { vale: `⭐ ${P.si} l'una`, classe: q.foto || art ? 'con-fig' : '' });
+      const lung = (q.testo || '').length;
+      const art = q.testo ? `<div class="st-art ${lung > 420 ? 'fitto' : lung > 220 ? 'medio' : ''}">${q.titolo ? `<h3>${esc(q.titolo)}</h3>` : ''}<p>${q.testo.split(/(\[[^\]]+\])/).map(x => /^\[[^\]]+\]$/.test(x) ? `<mark data-b="${k}">${++k}</mark>` : esc(x)).join('')}</p></div>` : '';
+      const voci = art ? '' : `<div class="st-voci">${q.v.map((x, i) => `<div data-b="${i}"><b>${i + 1}</b><span>${x.e ? `<small>${esc(x.e)}</small>` : ''}<em>?</em></span></div>`).join('')}</div>`;
+      scena(`${art || figura(q.foto)}<div class="st-lato"><h2 class="st-dom">${esc(q.d || 'Completa')}</h2>${voci}</div>`, { vale: `⭐ ${P.si} l'una`, classe: giornale ? 'giornale' : q.foto || art ? 'con-fig' : '' });
+      // la foto intera si carica subito, così alla fine compare senza scatti
+      const intera = giornale && !art && q.fotoSol && indirizzo(q.fotoSol);
+      if (intera) $('.st-fig')?.insertAdjacentHTML('beforeend', `<img class="intera" src="${esc(intera.src)}" alt="">`);
       const mostra = (i, come) => ctx.stage.querySelectorAll(`[data-b="${i}"]`).forEach(b => { b.classList.remove('si', 'no'); if (come) b.classList.add(come); const t = come ? q.v[i].r.toUpperCase() : null; if (b.tagName === 'MARK') b.textContent = t || i + 1; else b.querySelector('em').textContent = t || '?'; });
       for (;;) {
         ctx.setQuestion({ titolo: ora.s.titolo, testo: q.d || 'Completa', elenco: q.v.map((x, i) => ({ t: `${x.e ? x.e + ': ' : ''}${x.r}`, ok: prese.has(i) })), nota: q.n });
         comandi([
           ...q.v.map((x, i) => ({ id: 'b:' + i, label: `${i + 1} · ${x.r}`, icon: prese.has(i) ? '✅' : '⬜', style: prese.has(i) ? 'menta' : 'panna' })),
           { id: 'errore', label: 'Sbagliata', icon: '❌', style: 'corallo' }, cmdTempo(P.sec), ...cmdFigura(),
-          { id: 'fine', label: 'Finito: mostra tutto', icon: '🏁', style: 'giallo' },
+          { id: 'fine', label: intera ? 'Finito: giornale intero' : 'Finito: mostra tutto', icon: '🏁', style: 'giallo' },
         ]);
         const e = await evento(); if (!vivo) return;
         if (e.id === 'next' && tempoDaPartire(P.sec)) e.id = 'tempo';
@@ -431,7 +436,7 @@ export default {
         if (prese.delete(i)) { mostra(i, null); dai(-P.si); } else { prese.add(i); mostra(i, 'si'); dai(P.si); sfx.correct(); umore('esulta'); if (prese.size === q.v.length) break; }
       }
       q.v.forEach((x, i) => prese.has(i) || mostra(i, 'no'));
-      soluzioneFoto(q);
+      if (intera) $('.st-fig')?.classList.add('svelata'); else if (!art) soluzioneFoto(q);
       await conto(prese.size, q.v.length, q.n, prese.size * P.si);
     }
 
@@ -470,7 +475,7 @@ export default {
       ctx.timer.stop(); fermaMedia(); $('.st')?.classList.remove('zoom');
       vale(`${prese} su ${tot} · ⭐ ${segno(n)}`);
       if (prese === tot) { ctx.confetti?.(); sfx.fanfare(); umore('esulta'); } else { sfx.whoosh(); umore('saluta'); }
-      if (nota) $('.st-corpo')?.insertAdjacentHTML('beforeend', `<div class="st-esito nota"><small>${esc(nota)}</small></div>`);
+      if (nota) ($('.giornale .st-lato') || $('.st-corpo'))?.insertAdjacentHTML('beforeend', `<div class="st-esito nota"><small>${esc(nota)}</small></div>`);
       altTelefono(`${prese} su ${tot}`, `${segno(n)} punti`, prese === tot ? '🤩' : '⭐');
       await avanti();
     }
