@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798024736779,
+ "aggiornato": 1798025107810,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,16 +12,16 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 5,
-   "vittorie": 2,
-   "podi": 3,
+   "partite": 6,
+   "vittorie": 3,
+   "podi": 4,
    "ultimi": 0,
-   "punti": 188,
+   "punti": 348,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1
    },
-   "monete": 2950,
+   "monete": 2975,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -220,7 +220,8 @@
     "b-cosmico2",
     "b-arcobaleno2",
     "b-oro2",
-    "b-samurai"
+    "b-samurai",
+    "h-festaiolo"
    ],
    "indossa": {
     "animale": "a-scheletro",
@@ -234,12 +235,12 @@
     "nome": "n-eclissi",
     "cornice": "f-vampiro2"
    },
-   "serie": 1,
-   "serieMax": 1,
+   "serie": 2,
+   "serieMax": 2,
    "emoteTot": 17,
    "vintePer": {
     "mimo": 1,
-    "stage": 1
+    "stage": 2
    },
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "titoloLibero": "figa",
@@ -658,8 +659,68 @@
   {
    "id": "2026-12-23-vk5p",
    "inizio": 1798024350292,
-   "ultima": 1798024350292,
-   "partite": [],
+   "ultima": 1798025107807,
+   "partite": [
+    {
+     "id": "stage",
+     "nome": "Il Quiz di Fabio",
+     "icona": "🎙️",
+     "quando": 1798025107807,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "salisbury"
+       },
+       "punti": 160,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Py4avfpjh",
+       "nome": "Robottino",
+       "avatar": {
+        "pg": "anna",
+        "skin": "base"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "Pbghxlvdf",
+       "nome": "Bip",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "forzaasa"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      },
+      {
+       "pid": "Puojlg50h",
+       "nome": "Tostapane",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 0,
+       "pos": 2,
+       "lab": true
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pf3v4oed8": 25,
+      "Py4avfpjh": 17,
+      "Pbghxlvdf": 17,
+      "Puojlg50h": 17
+     }
+    }
+   ],
    "emote": {
     "Pf3v4oed8": 1
    },
@@ -707,6 +768,16 @@
    "gioco": "Il Quiz di Fabio",
    "icona": "🎙️",
    "quando": 1797976195485
+  },
+  "serie": {
+   "valore": 2,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "ottini",
+    "skin": "salisbury"
+   },
+   "quando": 1798025107809
   }
  }
 }
