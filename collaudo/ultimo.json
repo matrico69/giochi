@@ -4,7 +4,11 @@
   "caso-chiuso|grafica|tv: largo: span «WWWWWWWW…»",
   "fuga|grafica|tv: largo: span «WWWWWWWW…»",
   "fuga|grafica|tv: sovrapposti: span.fu-da «☄️»  ⟷  span «🚀»",
-  "stage|grafica|tv: largo: span «WWWWWWWW…»"
+  "meme|grafica|tv: largo: span «WWWWWWWW…»",
+  "onda|grafica|tv: sovrapposti: b «« QUANDO IL WIFI SALTA »»  ⟷  i «+#»",
+  "onda|grafica|tv: sovrapposti: i «+#»  ⟷  i «+#»",
+  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «+#»",
+  "sarabanda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «🔒»"
  ],
- "quando": "2026-12-23T12:02:18"
+ "quando": "2026-12-23T12:34:14"
 }
