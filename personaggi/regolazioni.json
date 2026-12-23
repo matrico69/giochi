@@ -321,276 +321,6 @@
    245
   ]
  },
- "_fusioni": [
-  {
-   "id": "duello",
-   "skin": [
-    "marco__pilota",
-    "giulia__norrisfan"
-   ],
-   "nome": "Duello in pista",
-   "emoji": "🏁",
-   "suono": "motore",
-   "anim": "sfreccia"
-  },
-  {
-   "id": "papaya",
-   "skin": [
-    "giulia__norrisfan",
-    "chiara__piastrifan"
-   ],
-   "nome": "Papaya power",
-   "emoji": "🧡",
-   "suono": "trombetta",
-   "anim": "tifo"
-  },
-  {
-   "id": "reali",
-   "skin": [
-    "marco__ilre",
-    "giulia__regina"
-   ],
-   "nome": "Coppia reale",
-   "emoji": "👑",
-   "suono": "fanfara",
-   "anim": "regale"
-  },
-  {
-   "id": "avengers",
-   "skin": [
-    "marco__tonystark",
-    "giulia__loki"
-   ],
-   "nome": "Avengers contro Loki",
-   "emoji": "⚡",
-   "suono": "reattore",
-   "anim": "illusione"
-  },
-  {
-   "id": "derby",
-   "skin": [
-    "fabio__banditomillanista",
-    "giulia__bobbymalen"
-   ],
-   "nome": "Derby!",
-   "emoji": "⚽",
-   "suono": "stadio",
-   "anim": "gol"
-  },
-  {
-   "id": "tifo",
-   "skin": [
-    "gaia__cheerleader",
-    "giulia__bobbymalen"
-   ],
-   "nome": "Gol e tifo",
-   "emoji": "📣",
-   "suono": "pompon",
-   "anim": "gol"
-  },
-  {
-   "id": "vampiro",
-   "skin": [
-    "luca__vampirobollito",
-    "gaia__sherlock"
-   ],
-   "nome": "Il caso del vampiro",
-   "emoji": "🔍",
-   "suono": "mistero",
-   "anim": "indaga"
-  },
-  {
-   "id": "grigliata",
-   "skin": [
-    "marco__cuoco",
-    "luca__bollito"
-   ],
-   "nome": "Grigliata bollente",
-   "emoji": "🔥",
-   "suono": "sfrigola",
-   "anim": "sciolto"
-  },
-  {
-   "id": "mister-bomber",
-   "skin": [
-    "antoniomispiego__manduriacalcio",
-    "fabio__manduriacalcio"
-   ],
-   "nome": "Mister e bomber",
-   "emoji": "📋",
-   "suono": "fischio",
-   "anim": "gol"
-  },
-  {
-   "id": "attacco",
-   "skin": [
-    "marco__manduriacalcio",
-    "fabio__manduriacalcio"
-   ],
-   "nome": "Coppia d'attacco",
-   "emoji": "⚽",
-   "suono": "stadio",
-   "anim": "gol"
-  },
-  {
-   "id": "spogliatoio",
-   "skin": [
-    "antoniomispiego__manduriacalcio",
-    "marco__manduriacalcio"
-   ],
-   "nome": "Discorso negli spogliatoi",
-   "emoji": "🏟️",
-   "suono": "curva",
-   "anim": "tifo"
-  },
-  {
-   "id": "tuono-ferro",
-   "skin": [
-    "luca__thor",
-    "marco__tonystark"
-   ],
-   "nome": "Tuono e ferro",
-   "emoji": "⚡",
-   "suono": "tuono",
-   "anim": "esplodi"
-  },
-  {
-   "id": "civil-war",
-   "skin": [
-    "chiara__bucky",
-    "marco__tonystark"
-   ],
-   "nome": "Civil War",
-   "emoji": "🛡️",
-   "suono": "metallo",
-   "anim": "ninja"
-  },
-  {
-   "id": "fratelli",
-   "skin": [
-    "luca__thor",
-    "giulia__loki"
-   ],
-   "nome": "Fratelli di Asgard",
-   "emoji": "🔨",
-   "suono": "tuono",
-   "anim": "illusione"
-  },
-  {
-   "id": "nyc",
-   "skin": [
-    "chiara__spidey",
-    "franci__spidey"
-   ],
-   "nome": "Sopravvissute a NYC",
-   "emoji": "🗽",
-   "suono": "selfie",
-   "anim": "scatto"
-  },
-  {
-   "id": "rossa",
-   "skin": [
-    "marco__pilota",
-    "franci__sainzfan"
-   ],
-   "nome": "Forza Ferrari!",
-   "emoji": "❤️",
-   "suono": "motore",
-   "anim": "tifo"
-  },
-  {
-   "id": "paddock",
-   "skin": [
-    "giulia__norrisfan",
-    "chiara__piastrifan",
-    "franci__sainzfan"
-   ],
-   "nome": "Paddock club",
-   "emoji": "🏁",
-   "suono": "motore",
-   "anim": "sfreccia"
-  },
-  {
-   "id": "duello-magia",
-   "skin": [
-    "anna__dramione",
-    "gaia__wanda"
-   ],
-   "nome": "Duello di magia",
-   "emoji": "✨",
-   "suono": "magia",
-   "anim": "illusione"
-  },
-  {
-   "id": "assemble",
-   "skin": [
-    "marco__tonystark",
-    "luca__thor",
-    "gaia__wanda",
-    "chiara__bucky"
-   ],
-   "nome": "Avengers, uniti!",
-   "emoji": "🛡️",
-   "suono": "fanfara",
-   "anim": "gloria"
-  },
-  {
-   "id": "asa",
-   "skin": [
-    "fabio__forzaasa",
-    "fuma__forzaasa"
-   ],
-   "nome": "Forza ASA!",
-   "emoji": "🏀",
-   "suono": "stadio",
-   "anim": "gol"
-  },
-  {
-   "id": "ginnaste",
-   "skin": [
-    "franci__ginnasta",
-    "gaia__ginnasta"
-   ],
-   "nome": "Squadra di ginnastica",
-   "emoji": "🤸",
-   "suono": "valzer",
-   "anim": "regale"
-  },
-  {
-   "id": "doppio",
-   "skin": [
-    "ottini__salisbury",
-    "chiara__tennis"
-   ],
-   "nome": "Doppio misto",
-   "emoji": "🎾",
-   "suono": "pallina",
-   "anim": "servizio"
-  },
-  {
-   "id": "spiderverse",
-   "skin": [
-    "fuma__spiderman",
-    "chiara__spidey",
-    "franci__spidey"
-   ],
-   "nome": "Spider-verse",
-   "emoji": "🕷️",
-   "suono": "ninja",
-   "anim": "ninja"
-  },
-  {
-   "id": "sogno-americano",
-   "skin": [
-    "giulia__2468",
-    "fabio__lemmeborrow20"
-   ],
-   "nome": "Sogno americano",
-   "emoji": "🗽",
-   "suono": "fanfara",
-   "anim": "gloria"
-  }
- ],
  "antoniomispiego__manduriacalcio": {
   "skin": "Manduria Calcio",
   "speciale": "mister",
@@ -1036,5 +766,284 @@
    275,
    245
   ]
- }
+ },
+ "_emote": {
+  "arrabbiato": {
+   "label": "Telecamera?",
+   "emoji": "📹"
+  },
+  "applausi": {
+   "emoji": "💋"
+  }
+ },
+ "_fusioni": [
+  {
+   "id": "duello",
+   "skin": [
+    "marco__pilota",
+    "giulia__norrisfan"
+   ],
+   "nome": "Duello in pista",
+   "emoji": "🏁",
+   "suono": "motore",
+   "anim": "sfreccia"
+  },
+  {
+   "id": "papaya",
+   "skin": [
+    "giulia__norrisfan",
+    "chiara__piastrifan"
+   ],
+   "nome": "Papaya power",
+   "emoji": "🧡",
+   "suono": "trombetta",
+   "anim": "tifo"
+  },
+  {
+   "id": "reali",
+   "skin": [
+    "marco__ilre",
+    "giulia__regina"
+   ],
+   "nome": "Coppia reale",
+   "emoji": "👑",
+   "suono": "fanfara",
+   "anim": "regale"
+  },
+  {
+   "id": "avengers",
+   "skin": [
+    "marco__tonystark",
+    "giulia__loki"
+   ],
+   "nome": "Avengers contro Loki",
+   "emoji": "⚡",
+   "suono": "reattore",
+   "anim": "illusione"
+  },
+  {
+   "id": "derby",
+   "skin": [
+    "fabio__banditomillanista",
+    "giulia__bobbymalen"
+   ],
+   "nome": "Derby!",
+   "emoji": "⚽",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "tifo",
+   "skin": [
+    "gaia__cheerleader",
+    "giulia__bobbymalen"
+   ],
+   "nome": "Gol e tifo",
+   "emoji": "📣",
+   "suono": "pompon",
+   "anim": "gol"
+  },
+  {
+   "id": "vampiro",
+   "skin": [
+    "luca__vampirobollito",
+    "gaia__sherlock"
+   ],
+   "nome": "Il caso del vampiro",
+   "emoji": "🔍",
+   "suono": "mistero",
+   "anim": "indaga"
+  },
+  {
+   "id": "grigliata",
+   "skin": [
+    "marco__cuoco",
+    "luca__bollito"
+   ],
+   "nome": "Grigliata bollente",
+   "emoji": "🔥",
+   "suono": "sfrigola",
+   "anim": "sciolto"
+  },
+  {
+   "id": "mister-bomber",
+   "skin": [
+    "antoniomispiego__manduriacalcio",
+    "fabio__manduriacalcio"
+   ],
+   "nome": "Mister e bomber",
+   "emoji": "📋",
+   "suono": "fischio",
+   "anim": "gol"
+  },
+  {
+   "id": "attacco",
+   "skin": [
+    "marco__manduriacalcio",
+    "fabio__manduriacalcio"
+   ],
+   "nome": "Coppia d'attacco",
+   "emoji": "⚽",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "spogliatoio",
+   "skin": [
+    "antoniomispiego__manduriacalcio",
+    "marco__manduriacalcio"
+   ],
+   "nome": "Discorso negli spogliatoi",
+   "emoji": "🏟️",
+   "suono": "curva",
+   "anim": "tifo"
+  },
+  {
+   "id": "tuono-ferro",
+   "skin": [
+    "luca__thor",
+    "marco__tonystark"
+   ],
+   "nome": "Tuono e ferro",
+   "emoji": "⚡",
+   "suono": "tuono",
+   "anim": "esplodi"
+  },
+  {
+   "id": "civil-war",
+   "skin": [
+    "chiara__bucky",
+    "marco__tonystark"
+   ],
+   "nome": "Civil War",
+   "emoji": "🛡️",
+   "suono": "metallo",
+   "anim": "ninja"
+  },
+  {
+   "id": "fratelli",
+   "skin": [
+    "luca__thor",
+    "giulia__loki"
+   ],
+   "nome": "Fratelli di Asgard",
+   "emoji": "🔨",
+   "suono": "tuono",
+   "anim": "illusione"
+  },
+  {
+   "id": "nyc",
+   "skin": [
+    "chiara__spidey",
+    "franci__spidey"
+   ],
+   "nome": "Sopravvissute a NYC",
+   "emoji": "🗽",
+   "suono": "selfie",
+   "anim": "scatto"
+  },
+  {
+   "id": "rossa",
+   "skin": [
+    "marco__pilota",
+    "franci__sainzfan"
+   ],
+   "nome": "Forza Ferrari!",
+   "emoji": "❤️",
+   "suono": "motore",
+   "anim": "tifo"
+  },
+  {
+   "id": "paddock",
+   "skin": [
+    "giulia__norrisfan",
+    "chiara__piastrifan",
+    "franci__sainzfan"
+   ],
+   "nome": "Paddock club",
+   "emoji": "🏁",
+   "suono": "motore",
+   "anim": "sfreccia"
+  },
+  {
+   "id": "duello-magia",
+   "skin": [
+    "anna__dramione",
+    "gaia__wanda"
+   ],
+   "nome": "Duello di magia",
+   "emoji": "✨",
+   "suono": "magia",
+   "anim": "illusione"
+  },
+  {
+   "id": "assemble",
+   "skin": [
+    "marco__tonystark",
+    "luca__thor",
+    "gaia__wanda",
+    "chiara__bucky"
+   ],
+   "nome": "Avengers, uniti!",
+   "emoji": "🛡️",
+   "suono": "fanfara",
+   "anim": "gloria"
+  },
+  {
+   "id": "asa",
+   "skin": [
+    "fabio__forzaasa",
+    "fuma__forzaasa"
+   ],
+   "nome": "Forza ASA!",
+   "emoji": "🏀",
+   "suono": "stadio",
+   "anim": "gol"
+  },
+  {
+   "id": "ginnaste",
+   "skin": [
+    "franci__ginnasta",
+    "gaia__ginnasta"
+   ],
+   "nome": "Squadra di ginnastica",
+   "emoji": "🤸",
+   "suono": "valzer",
+   "anim": "regale"
+  },
+  {
+   "id": "doppio",
+   "skin": [
+    "ottini__salisbury",
+    "chiara__tennis"
+   ],
+   "nome": "Doppio misto",
+   "emoji": "🎾",
+   "suono": "pallina",
+   "anim": "servizio"
+  },
+  {
+   "id": "spiderverse",
+   "skin": [
+    "fuma__spiderman",
+    "chiara__spidey",
+    "franci__spidey"
+   ],
+   "nome": "Spider-verse",
+   "emoji": "🕷️",
+   "suono": "ninja",
+   "anim": "ninja"
+  },
+  {
+   "id": "sogno-americano",
+   "skin": [
+    "giulia__2468",
+    "fabio__lemmeborrow20"
+   ],
+   "nome": "Sogno americano",
+   "emoji": "🗽",
+   "suono": "fanfara",
+   "anim": "gloria"
+  }
+ ]
 }
