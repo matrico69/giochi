@@ -6,7 +6,7 @@
 //  I concorrenti rispondono a VOCE: il telefono serve solo per le emote.
 //  Le domande arrivano da un foglio Excel caricato sulla TV
 //  (foglio.js) e restano in quel browser: MAI nel repo, è pubblico.
-//  Ogni set si gioca una volta sola.
+//  Lo stesso set si può rigiocare quante volte si vuole.
 // ============================================================
 
 import { leggiFile, salvaSet, caricaSet, chiaveFile, PUNTI_BASE } from './foglio.js';
@@ -23,7 +23,7 @@ const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const mescola = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 const leggi = (k, base) => { try { return JSON.parse(localStorage.getItem(k)) ?? base; } catch (e) { return base; } };
 const scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error(e); } };
-const K_STATO = 'caciara-stage', K_GIOCATI = 'caciara-stage-giocati';
+const K_STATO = 'caciara-stage';
 
 export default {
   nome: 'Il Quiz di Fabio',
@@ -94,8 +94,6 @@ export default {
     // ============================================================
     //  IMPOSTAZIONI: caricare il foglio, chi è chi
     // ============================================================
-    const giocati = () => leggi(K_GIOCATI, []);
-    const giocato = () => !!set && !set.dati.prova && giocati().includes(set.id);
     const ripresa = () => { const s = leggi(K_STATO, null); return s && set && !set.dati.prova && s.id === set.id && Object.keys(s.fatti).length ? s : null; };
 
     function usa(s) {
@@ -127,7 +125,7 @@ export default {
     async function prova() { avvisi = []; errore = ''; usa({ id: 'prova', dati: { punti: PUNTI_BASE, ...await ctx.loadJSON('prova.json') } }); impostazioni(); }
 
     const inGioco = () => conc.filter(c => c.pid && ctx.player(c.pid));
-    const pronto = () => !!set && !giocato() && inGioco().length > 0;
+    const pronto = () => !!set && inGioco().length > 0;
 
     function impostazioni() {
       if (!vivo) return;
@@ -140,19 +138,20 @@ export default {
           ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c.pid ? '' : 'vuoto'}">${c.pid ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${c.pid ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>`
             : '<div class="st-carica">📄<b>Mancano le domande</b><small>Fabio le carica dal suo iPad: foglio e foto insieme</small></div>'}
           ${errore ? `<p class="st-avviso no">⚠️ ${esc(errore)}</p>` : ''}
-          ${giocato() ? '<p class="st-avviso no">🔒 Questo set è già stato giocato: serve un foglio nuovo</p>' : ''}
           ${avvisi.length ? `<div class="st-avviso">${avvisi.slice(0, 4).map(a => `<div>⚠️ ${esc(a)}</div>`).join('')}${avvisi.length > 4 ? `<div>…e altri ${avvisi.length - 4}</div>` : ''}</div>` : ''}
           ${set && !ctx.gm ? '<p class="st-avviso">🎛️ Fabio deve collegarsi come game master</p>' : ''}
           <div class="st-riga"><button class="btn cielo" data-az="file">📂 ${set ? 'Cambia foglio' : 'Carica il foglio'}</button>
             ${set?.dati.prova ? '' : '<button class="btn panna" data-az="prova">🧪 Set di prova</button>'}
+            ${ripresa() && pronto() ? '<button class="btn panna" data-az="dacapo">🔄 Da capo</button>' : ''}
             <button class="btn big giallo" data-az="via" ${pronto() ? '' : 'disabled'}>${ripresa() ? '▶️ Riprendi' : '🎙️ Si comincia'}</button></div>
         </div></div>`;
       ctx.stage.querySelectorAll('[data-az]').forEach(b => b.onclick = () => azione(b.dataset.az));
-      ctx.setInfo(!set ? 'Carica il foglio con le foto, oppure usa il set di prova' : giocato() ? 'Set già giocato: serve un foglio nuovo' : 'Controlla chi è chi, poi si comincia');
+      ctx.setInfo(!set ? 'Carica il foglio con le foto, oppure usa il set di prova' : 'Controlla chi è chi, poi si comincia');
       // gli avvisi del foglio li legge anche Fabio, che è l'unico a poterlo correggere
       if (errore || avvisi.length) ctx.setQuestion({ titolo: 'Controllo del foglio', testo: errore ? `⚠️ ${errore}` : 'Da sistemare, se serve:', elenco: avvisi.map(t => ({ t })) });
       ctx.setControls([
         { id: 'file', label: set && !set.dati.prova ? 'Cambia foglio' : 'Carica foglio e foto', icon: '📂', style: 'cielo', file: true },
+        pronto() && ripresa() && { id: 'dacapo', label: 'Ricomincia da capo', icon: '🔄', style: 'panna' },
         pronto() && { id: 'via', label: ripresa() ? 'Riprendi il quiz' : 'Si comincia', icon: '🎙️', style: 'giallo' },
         ...conc.map((c, i) => ({ id: 'a:' + i, label: `${c.nome}: ${nomeDi(c) || 'chi è?'}`, icon: c.pid ? '📱' : '❓', style: 'panna' })),
         { id: 'abito', label: 'Cambia vestito', icon: '👔', style: 'panna' },
@@ -541,8 +540,8 @@ export default {
           break;
         }
       }
-      // set bruciato: per rigiocare serve un foglio nuovo
-      if (!set.dati.prova) { scrivi(K_GIOCATI, [...new Set([...giocati(), set.id])]); localStorage.removeItem(K_STATO); }
+      // partita finita: la prossima volta lo stesso set riparte da zero
+      if (!set.dati.prova) localStorage.removeItem(K_STATO);
       chiudi(true);
     }
     const carta = c => `<div class="st-carta">${renderBust(ctx.player(c.pid).avatar, { size: 190 })}<b>${esc(c.nome)}</b><span>⭐ ${puntiDi(c)}</span></div>`;
@@ -553,6 +552,7 @@ export default {
       if (id === 'end') return chiudi(fase !== 'impostazioni');
       if (fase === 'impostazioni') {
         if (id === 'via' || id === 'next') return via();
+        if (id === 'dacapo') { localStorage.removeItem(K_STATO); return via(); }
         if (id === 'file') return scegliFile();
         if (id === 'prova') return prova();
         if (id === 'esci') return chiudi(false);
