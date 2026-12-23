@@ -438,10 +438,11 @@ export default {
     function sbaglio() {
       B.errori++;
       sfx.buzzer?.() || sfx.wrong();
-      ctx.stage.querySelector('.bo-cassa')?.classList.add('scossa');
-      setTimeout(() => ctx.stage.querySelector('.bo-cassa')?.classList.remove('scossa'), 600);
       if (B.errori >= 3) return esplodi();
       aggiorna();
+      // DOPO aggiorna(), che ridisegna tutto: prima la scossa spariva subito e non si vedeva mai
+      ctx.stage.querySelector('.bo-cassa')?.classList.add('scossa');
+      setTimeout(() => ctx.stage.querySelector('.bo-cassa')?.classList.remove('scossa'), 600);
       ctx.sendTo(art.id, 'bomba', { moduli: moduli.map(pubblico), b: B, errore: true });
     }
     function giusto(m) {
@@ -517,6 +518,8 @@ export default {
         case 'via': case 'next': if (fase === 'impostazioni') { round = 0; artIdx = -1; nuovaBomba(); } break;
         case 'boom': esplodi(); break;
         case 'piu': if (fase === 'gioco') resto += 30; break;
+        case 'prova-errore': if (window.__orologio) sbaglio(); break;
+        case 'prova-salvi': if (window.__orologio) salvi(); break;   // solo dal laboratorio (js/momenti.js)
         case 'end': if (fase === 'impostazioni') ctx.end({ podio: false }); else fine(); break;
       }
     }

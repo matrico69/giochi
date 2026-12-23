@@ -790,7 +790,7 @@ export default {
     // ---------- ❓ evento a sorpresa ----------
     async function sorpresa(u) {
       const n = caselle.length - 1, altri = unita.filter(q => q.id !== u.id);
-      const ev = EVENTI[Math.floor(Math.random() * EVENTI.length)];
+      const ev = EVENTI.find(e => e.id === window.__ptEvento) || EVENTI[Math.floor(Math.random() * EVENTI.length)];   // prove: window.__ptEvento = 'alieni'
       inquadra(null);
       colpisci(pos.get(u.id));
       evento(ev.e, ev.t, '#9BE7FF');

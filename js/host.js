@@ -1788,3 +1788,15 @@ window.caciara.regalaMonete = (pid, n) => {
 };
 window.caciara.azzeraPin = pid => { azzeraPin(pid); return true; };
 window.caciara.monete = () => playersList().map(p => ({ id: p.id, nome: p.name, monete: portafoglio(p.id).monete }));
+// 🎬 regia del laboratorio: il podio di un gioco subito, con punti finti
+if (labTV) window.caciara.provaPodio = async id => {
+  const meta = S.games.find(g => g.id === id); if (!meta) return;
+  if (S.current) stopGame();
+  closeOverlay(); show('game'); $('#stage').innerHTML = '';
+  S.selected = id; S.medaglie = new Map(); S.nextWaiters = [];
+  S.current = { meta, handlers: {}, controls: [], info: '', question: null, pron: { scelte: new Map(), fine: 0, esito: null } };
+  $('#app').classList.toggle('senza-punti', !!meta.senzaPunti);
+  giocatori().forEach((p, i) => { p.score = 0; addPoints(p.id, Math.max(1, 12 - i * 3), { silent: true }); });
+  const primo = giocatori()[0]; if (primo) S.medaglie.set(primo.id, [{ emoji: '🧪', nome: 'Medaglia di prova', desc: 'dal laboratorio' }]);
+  await makeCtx(meta).end();
+};

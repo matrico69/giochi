@@ -12,17 +12,24 @@ const caso = a => a[Math.floor(Math.random() * a.length)];
 const prob = p => Math.random() < p;
 
 export function robot(frame, { velocita = 1 } = {}) {
-  const st = { attivo: true, prossimo: 0, occupato: 0, ultimoGen: 0, tenuto: null, viste: new WeakSet() };
+  const st = { attivo: true, prossimo: 0, occupato: 0, ultimoGen: 0, dopo: 0, visto: 0, tenuto: null, viste: new WeakSet() };
+  // il robot vive nel tempo del SUO telefono: se la regia del laboratorio ferma o accelera, lui fa lo stesso
+  const orologio = () => frame.contentWindow.performance.now();
+  const setTimeout = (f, ms) => frame.contentWindow?.setTimeout(f, ms);
   const tick = () => {
     if (!st.attivo) return;
     let doc, win;
     try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) { return; }
     if (!doc?.body || !win) return;
-    const ora = performance.now();
+    const ora = orologio();
+    if (ora < st.visto) st.occupato = st.prossimo = st.dopo = 0;   // telefono ricaricato: il suo orologio riparte da zero
+    st.visto = ora;
+    if (ora < st.dopo) return;
+    st.dopo = ora + 130 / velocita;
     if (ora < st.occupato) return;
     try { passo(doc, win, ora); } catch (e) { /* il robot non deve mai rompere niente */ }
   };
-  const iv = setInterval(tick, Math.round(140 / velocita));
+  const iv = setInterval(tick, 20);
 
   const q = (doc, s) => doc.querySelector(s), qa = (doc, s) => [...doc.querySelectorAll(s)];
   const visibile = el => el && el.isConnected && !el.disabled && el.offsetParent !== null && !el.closest('.hidden,[hidden]');
@@ -30,9 +37,9 @@ export function robot(frame, { velocita = 1 } = {}) {
     const r = el.getBoundingClientRect();
     el.dispatchEvent(new win.PointerEvent(tipo, { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x ?? r.left + r.width / 2, clientY: y ?? r.top + r.height / 2 }));
   };
-  const premi = (win, el) => { evento(win, el, 'pointerdown'); setTimeout(() => { try { evento(win, el, 'pointerup'); el.click(); } catch (e) {} }, 40 + Math.random() * 60); };
-  const tieni = (win, el, ms) => { evento(win, el, 'pointerdown'); st.occupato = performance.now() + ms + 100; setTimeout(() => { try { evento(win, el, 'pointerup'); } catch (e) {} }, ms); };
-  const pausa = (min, max) => { st.occupato = performance.now() + (min + Math.random() * (max - min)) / velocita; };
+  const premi = (win, el) => { evento(win, el, 'pointerdown'); setTimeout(() => { try { if (!el.isConnected) return; evento(win, el, 'pointerup'); el.click(); } catch (e) {} }, 40 + Math.random() * 60); };
+  const tieni = (win, el, ms) => { evento(win, el, 'pointerdown'); st.occupato = orologio() + ms + 100; setTimeout(() => { try { evento(win, el, 'pointerup'); } catch (e) {} }, ms); };
+  const pausa = (min, max) => { st.occupato = orologio() + (min + Math.random() * (max - min)) / velocita; };
 
   function passo(doc, win, ora) {
     // --- finestre che compaiono sopra a tutto ---
@@ -183,10 +190,10 @@ export function robot(frame, { velocita = 1 } = {}) {
     // 📳 scossa finta (dado, corsa, fune…)
     scuoti(ms = 1200) {
       const win = frame.contentWindow; if (!win) return;
-      const t0 = performance.now();
+      const t0 = orologio();
       const i = setInterval(() => {
         try { win.dispatchEvent(new win.DeviceMotionEvent('devicemotion', { acceleration: { x: 12 + Math.random() * 10, y: 4, z: 3 }, accelerationIncludingGravity: { x: 12, y: 13, z: 3 }, interval: 16 })); } catch (e) {}
-        if (performance.now() - t0 > ms) clearInterval(i);
+        if (orologio() - t0 > ms) clearInterval(i);
       }, 120);
     },
   };

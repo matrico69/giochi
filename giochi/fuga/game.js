@@ -221,8 +221,8 @@ export default {
     }
 
     // ---- imprevisti
-    function avviaEvento() {
-      const tipi = S().eventi.filter(e => e !== 'disturbo');
+    function avviaEvento(voluto) {
+      const tipi = voluto ? [voluto] : S().eventi.filter(e => e !== 'disturbo');
       prossimoEvento = ora() + 22000 + Math.random() * 8000 - 6000 * k();
       if (!tipi.length) return;
       const tipo = caso(tipi);
@@ -430,6 +430,8 @@ export default {
           }
           break;
         case 'salta': if (fase === 'gioco') { fatti = obiettivo; settoreFatto(); } break;
+        case 'prova-allarme': if (window.__orologio && !evento) avviaEvento('scuoti'); break;
+        case 'prova-schianto': if (window.__orologio) schianto(); break;   // solo dal laboratorio (js/momenti.js)
         case 'end': if (fase === 'impostazioni') ctx.end({ podio: false }); else { pulisci(); fase = 'fine'; ctx.end(); } break;
       }
     }

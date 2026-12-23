@@ -166,7 +166,7 @@ export default {
       ctx.stage.querySelectorAll('.mo-s').forEach((el, i) => { el.querySelector('.mo-nv').textContent = conta[i] ? `${conta[i]} 🗳️` : ''; el.classList.toggle('vinta', i === k); el.classList.toggle('persa', i !== k); });
       sfx.click?.();
       await attendi(1600);
-      if (fase !== 'esito') return;
+      if (fase !== 'esito' || !ctx.alive) return;
       const delta = applica(eff);
       fort === null ? sfx.pop() : fort ? sfx.correct?.() : sfx.wrong?.();
       ctx.stage.querySelector('.mo-evento').insertAdjacentHTML('beforeend', `<div class="mo-esito ${fort === false ? 'ko' : 'ok'}">${fort === null ? '' : fort ? '🍀 ' : '💀 '}${esc(testo)}<div class="mo-delta">${deltaHtml(delta)}</div></div>`);

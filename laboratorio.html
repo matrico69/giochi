@@ -16,9 +16,9 @@
     #chiuso .card { max-width: 520px; padding: 28px; color: var(--ink); }
     #chiuso h1 { margin: 0 0 8px; font-size: 32px; }
     /* ---------- barra ---------- */
-    #lab { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; padding: 8px 10px 10px; z-index: 1; }
+    #lab { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; gap: 8px; padding: 8px 10px 10px; z-index: 1; }
     header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    header h1 { margin: 0 6px 0 0; font-size: 22px; }
+    header h1 { margin: 0 6px 0 0; font-size: 20px; } header .chip { font-size: 13px; padding: 6px 10px; } header { gap: 7px; }
     .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); font-weight: 800; font-size: 14px; border: 0; color: #fff; cursor: pointer; font-family: var(--font); }
     .chip.on { background: var(--menta); color: #0F4A35; }
     .chip b { font-family: var(--font-title); font-size: 16px; }
@@ -100,6 +100,58 @@
     .mon-b { font: 800 14px/1 Nunito, system-ui, sans-serif; border: 0; border-radius: 12px; padding: 9px 10px; min-width: 52px; cursor: pointer; background: #FFE7A8; color: #2A1840; box-shadow: 0 3px 0 rgba(42,24,64,.18); }
     .mon-b:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(42,24,64,.18); }
     .mon-b.meno { background: #FFC2C2; }
+    /* 🎬 regia */
+    .regia { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .regia .chip.big { background: var(--giallo); color: #2A1840; font-size: 16px; padding: 8px 16px; box-shadow: 0 4px 0 #D9A21E; }
+    .regia .seg-t { display: inline-flex; border-radius: 999px; background: rgba(255,255,255,.1); padding: 3px; }
+    .regia .seg-t button { border: 0; background: none; color: #fff; font: 900 14px var(--font); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .regia .seg-t button.on { background: var(--menta); color: #0F4A35; }
+    .film { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14px; }
+    .film .chip { flex: none; white-space: nowrap; }
+    .tv .box.fermo .etichetta { display: none; }
+    .film input { flex: 1; min-width: 60px; accent-color: var(--giallo); }
+    .film .n { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+    .film button:disabled, .film input:disabled { opacity: .35; }
+    iframe.proiezione { z-index: 1; background: #1C1736; }
+    .corsa { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 12px; white-space: nowrap; padding: 8px 10px 8px 18px; border-radius: 999px; background: #2A1840; color: #fff; font-weight: 900; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+    .corsa button { border: 0; border-radius: 999px; padding: 7px 14px; font: 900 14px var(--font); cursor: pointer; background: #FF6B6B; color: #fff; }
+    .tv .box.pulito { position: fixed; inset: 0; z-index: 50; border-radius: 0; width: 100vw; height: 100vh; max-height: none; aspect-ratio: auto; box-shadow: none; }
+    .tv .box.pulito .etichetta, .tv .box.pulito .corsa { display: none; }
+    .tv .box .tappo { position: absolute; inset: 0; z-index: 4; }
+    .rg-card { width: min(1060px, 100%) !important; height: 90vh; display: grid; grid-template: auto 1fr / 250px 1fr; gap: 12px; overflow: hidden !important; }
+    .rg-card > .riga { grid-column: 1 / -1; margin: 0; flex-wrap: nowrap; }
+    .rg-giochi, .rg-mom { overflow-y: auto; min-height: 0; padding: 2px 4px 8px 2px; }
+    .rg-giochi { display: flex; flex-direction: column; gap: 6px; }
+    .rg-giochi button { flex: none; display: flex; gap: 8px; align-items: center; border: 0; border-radius: 14px; padding: 9px 12px; font: 800 15px var(--font); text-align: left; background: #fff; color: var(--ink); cursor: pointer; }
+    .rg-giochi button.on { background: var(--lilla); color: #fff; }
+    .rg-mom h3 { margin: 14px 0 8px; font-size: 17px; } .rg-mom h3:first-child { margin-top: 0; }
+    .rg-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .rg-g button { display: flex; align-items: center; gap: 9px; border: 0; border-radius: 16px; padding: 12px; font: 800 15px/1.2 var(--font); text-align: left; background: #fff; color: var(--ink); box-shadow: 0 3px 0 #E6D6BF; cursor: pointer; }
+    .rg-g button i { font-style: normal; font-size: 24px; }
+    .rg-g button:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6D6BF; }
+    .rg-solo { width: 100%; }
+    /* 🎮 da solo: il mio telefono grande accanto alla TV, sotto i comandi del game master */
+    #comandi { display: none; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    #comandi button { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; font: 800 14px var(--font); background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
+    #comandi button.av { background: var(--giallo); color: #2A1840; }
+    .solo #comandi { display: flex; }
+    .solo #box-gm { position: absolute; opacity: 0; pointer-events: none; z-index: -1; }
+    .solo main { grid-template-columns: 1fr; padding-right: var(--tu-w); }
+    .solo #comandi, .solo #telefoni { margin-right: var(--tu-w); }
+    .solo .tel.tu:not(.grande) { position: fixed; right: 12px; bottom: 10px; z-index: 2; --ps: var(--tu-ps) !important; }
+    @media (max-width: 700px) {
+      #lab { overflow-y: auto; grid-template-rows: none; align-content: start; }
+      header h1 { font-size: 18px; } header .chip { font-size: 12px; padding: 5px 9px; } header .sp { display: none; }
+      main { grid-template-columns: 1fr; }
+      .film { flex: 1 0 100%; }
+      .rg-card { grid-template: auto auto 1fr / 1fr; } .rg-card h2 { font-size: 21px; }
+      .rg-solo { font-size: 18px; }
+      .rg-giochi { flex-direction: row; overflow-x: auto; }
+      .solo header { display: none; }
+      .solo main, .solo #comandi, .solo #telefoni { padding-right: 0; margin-right: 0; }
+      .solo .tel:not(.tu) { position: absolute; opacity: 0; pointer-events: none; z-index: -1; }
+      .solo .tel.tu:not(.grande) { position: static; margin: 0 auto; }
+    }
     .mon-x { align-self: center; font: 800 16px Nunito, system-ui, sans-serif; border: 0; border-radius: 14px; padding: 10px 24px; background: #EDE3D6; cursor: pointer; }
 </style>
 </head>
@@ -122,10 +174,18 @@
       <button class="chip" id="b-elenco">📋 Segnalazioni</button>
       <button class="chip bug" id="b-segnala">🐞 Segnala <i id="n-err"></i></button>
     </header>
+    <div class="regia">
+      <button class="chip big" id="b-regia">🎬 Prova un momento</button>
+      <span class="seg-t" id="r-vel"><button data-v="0" title="Ferma tutto">⏸</button><button data-v=".25" title="Al rallentatore">🐢</button><button data-v="1" title="Normale">▶️</button><button data-v="8" title="Veloce">⏩</button></span>
+      <span class="film" title="Le schermate passate: torna indietro e falla con calma, la foto">🎞️ <button class="chip" id="f-ind">◀</button><input type="range" id="f-cur" min="0" max="0" value="0"><button class="chip" id="f-ava">▶</button><span class="n" id="f-n">–</span><button class="chip" id="f-vivo">🔴 Dal vivo</button></span>
+      <button class="chip" id="b-pulito" title="Solo la TV, a tutta finestra (Esc o clic per tornare)">📺 Solo TV</button>
+      <button class="chip hidden" id="b-lab">🧪 Torna al laboratorio</button>
+    </div>
     <main>
       <section class="tv"><div class="box" id="box-tv"><span class="etichetta">📺 TV · clic per usarla</span></div></section>
       <section class="gm" id="box-gm"><span class="etichetta">🎛️ iPad · 🔍</span></section>
     </main>
+    <div id="comandi"></div>
     <section class="telefoni" id="telefoni"></section>
   </div>
   <div id="velo" class="hidden"></div>
@@ -145,6 +205,12 @@
     <div class="riga"><button class="btn panna" id="s-annulla">Annulla</button><span class="sp"></span><button class="btn menta big" id="s-invia">📨 Invia</button></div>
   </div></div>
 
+  <!-- 🎬 regia -->
+  <div class="modale hidden" id="m-regia"><div class="card rg-card">
+    <div class="riga"><h2 style="margin:0">🎬 Prova un momento</h2><span class="sp"></span><button class="btn panna sm" id="rg-chiudi">Chiudi</button></div>
+    <div class="rg-giochi" id="rg-giochi"></div><div class="rg-mom" id="rg-mom"></div>
+  </div></div>
+
   <!-- 📋 elenco -->
   <div class="modale hidden" id="m-elenco"><div class="card">
     <div class="riga" style="margin:0 0 8px"><h2 style="margin:0">📋 Le tue segnalazioni</h2><span class="sp"></span><button class="btn panna sm" id="e-chiudi">Chiudi</button></div>
@@ -156,6 +222,7 @@
 import { toast, esc, qrSvg } from './js/ui.js';
 import * as GH from './js/github.js';
 import { robot } from './js/robot.js';
+import { creaRegia } from './js/regia.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
@@ -187,9 +254,16 @@ const disegnaBarra = () => {
 // ======================================================
 //  errori catturati da TV, iPad e telefoni
 // ======================================================
+const regia = creaRegia({
+  tv: () => $('#f-tv'),
+  frames: x => x === 'tu' ? telefoni.find(t => t.tu)?.f : [$('#f-tv'), $('#f-gm'), ...telefoni.map(t => t.f)].filter(Boolean),
+  onStato: () => disegnaRegia(),
+  onPreso: () => telefoni.forEach(t => t.bot(false)),
+});
 const errori = [];
 function spia(frame, chi) {
   frame.addEventListener('load', () => {
+    try { frame.contentWindow.__orologio?.velocita(regia.st.vel); } catch (e) {}   // chi si ricarica prende il tempo della regia
     try {
       const w = frame.contentWindow;
       const metti = msg => { errori.push({ chi, msg: String(msg).slice(0, 600), quando: new Date().toLocaleTimeString('it-IT') }); $('#n-err').textContent = errori.length || ''; };
@@ -209,6 +283,7 @@ const extra = () => imp.online ? '' : '&local=1';
 const aspetta = ms => new Promise(ok => setTimeout(ok, ms));
 
 async function avvia(nuovo) {
+  regia.annulla(); regia.st.foto = []; dalVivo(); $('#lab').classList.remove('solo'); $('#b-lab').classList.add('hidden');
   for (const t of telefoni) t.r?.ferma();
   telefoni = [];
   $('#telefoni').innerHTML = '';
@@ -238,7 +313,7 @@ function mettiGM() {
   if (!imp.gm) { box.insertAdjacentHTML('beforeend', `<div class="senza">🎛️ Niente game master<br><small>Votate il 👑 capo lobby dai telefoni (tasto 👑 in alto)</small></div>`); return; }
   if (box.querySelector('iframe')) return;
   const gm = document.createElement('iframe'); gm.id = 'f-gm';
-  gm.src = `gm.html?c=${codice}&pin=${pin}&local=1`; spia(gm, '🎛️ iPad');   // stesso browser: canale interno, subito
+  gm.src = `gm.html?c=${codice}&pin=${pin}&local=1&lab=gm`; spia(gm, '🎛️ iPad');   // stesso browser: canale interno, subito
   box.appendChild(gm);
 }
 function togliGM() {
@@ -282,7 +357,8 @@ function aggiungiTelefono({ nome, tu = false }) {
   t.r.attivo = !tu;
   const bb = card.querySelector('[data-a="bot"]');
   const aggBot = () => { bb.classList.toggle('on', t.r.attivo); card.querySelector('.n').textContent = `${t.r.attivo ? '🤖' : '🙋'} ${nome}`; };
-  bb.onclick = () => { t.r.attivo = !t.r.attivo; aggBot(); };
+  bb.onclick = () => t.bot(!t.r.attivo);
+  t.bot = on => { t.r.attivo = on; aggBot(); };
   card.querySelector('[data-a="scuoti"]').onclick = () => t.r.scuoti();
   card.querySelector('[data-a="zoom"]').onclick = () => ingrandisci(card);
   aggBot();
@@ -301,6 +377,9 @@ function dimensiona() {
   const ps = Math.min(alt / 780, (innerWidth - 30) / n / 390 * .98);
   $('#telefoni').style.setProperty('--ps', ps.toFixed(3));
   $$('.tel').forEach(c => c.style.setProperty('--ps', ps.toFixed(3)));
+  const stretto = innerWidth <= 700, su = $('#lab main').getBoundingClientRect().top;
+  const tuPs = stretto ? Math.min((innerWidth - 24) / 390, (innerHeight - innerWidth * 9 / 16 - 130) / 780) : Math.max(.3, Math.min(1, (innerHeight - su - 48) / 780, innerWidth * .4 / 390));
+  $('#lab').style.setProperty('--tu-ps', tuPs.toFixed(3)); $('#lab').style.setProperty('--tu-w', Math.round(390 * tuPs + 16) + 'px');
   $('#box-gm').style.setProperty('--gw', Math.round(Math.min(innerWidth * .27, 420)) + 'px');
 }
 addEventListener('resize', dimensiona);
@@ -346,7 +425,106 @@ function finestraMonete() {
 $('#b-monete').onclick = finestraMonete;
 $('#t-online').onclick = () => { imp.online = !imp.online; salvaImp(); disegnaBarra(); avvia(true); };
 $('#b-ricomincia').onclick = () => avvia(true);
-disegnaBarra();
+
+// ======================================================
+//  🎬 REGIA: vai a un momento, ferma il tempo, riguarda le schermate, gioca da solo
+// ======================================================
+let rgGioco = null;
+const S = () => $('#f-tv')?.contentWindow?.caciara?.S;
+function disegnaRegia() {
+  const { vel, foto, guardo } = regia.st, n = foto.length;
+  $('#box-tv').classList.toggle('fermo', !vel || guardo >= 0);   // l'etichetta coprirebbe la foto
+  $$('#r-vel button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === (vel > 1 ? 8 : vel)));
+  const c = $('#f-cur'); c.max = Math.max(0, n - 1); c.disabled = !n; if (guardo < 0) c.value = n - 1;
+  $('#f-n').textContent = n ? `${(guardo < 0 ? n - 1 : guardo) + 1}/${n}` : '–';
+  $('#f-ind').disabled = !n || guardo === 0; $('#f-ava').disabled = guardo < 0 || guardo >= n - 1;
+  $('#f-vivo').classList.toggle('on', guardo < 0);
+}
+// riguardare una schermata: la partita vera intanto resta ferma sotto
+function guarda(i) {
+  const { foto } = regia.st; if (!foto.length) return;
+  i = Math.max(0, Math.min(foto.length - 1, i));
+  if (regia.st.cerca) fermaCorsa();
+  if (regia.st.vel) regia.velocita(0);
+  regia.st.guardo = i;
+  const f = foto[i], metti = (box, c) => { let p = box.querySelector('.proiezione'); if (!c) return p?.remove(); if (!p) { p = document.createElement('iframe'); p.className = 'proiezione'; box.appendChild(p); } regia.proietta(p, c); };
+  metti($('#box-tv'), f.tv);
+  const tu = telefoni.find(t => t.tu); if (tu) metti(tu.card.querySelector('.schermo'), f.tel);
+  $('#f-cur').value = i; disegnaRegia();
+}
+function dalVivo() { regia.st.guardo = -1; $$('.proiezione').forEach(p => p.remove()); disegnaRegia(); }
+$('#f-cur').oninput = e => guarda(Number(e.target.value));
+$('#f-ind').onclick = () => guarda((regia.st.guardo < 0 ? regia.st.foto.length : regia.st.guardo) - 1);
+$('#f-ava').onclick = () => guarda(regia.st.guardo + 1);
+$('#f-vivo').onclick = dalVivo;
+$$('#r-vel button').forEach(b => b.onclick = () => { if (regia.st.cerca) fermaCorsa(); dalVivo(); regia.velocita(Number(b.dataset.v)); });
+// 📺 solo TV, per la foto
+function pulito(on) { $('#box-tv').classList.toggle('pulito', on); $('#box-tv .tappo')?.remove(); if (on) { const t = document.createElement('div'); t.className = 'tappo'; t.onclick = () => pulito(false); $('#box-tv').appendChild(t); document.activeElement?.blur(); window.focus(); } }
+$('#b-pulito').onclick = () => pulito(true);
+addEventListener('keydown', e => { if (e.key === 'Escape') pulito(false); });
+
+const togliCorsa = () => $('#box-tv .corsa')?.remove();
+function fermaCorsa() { regia.annulla(); togliCorsa(); }
+// TV pronta e abbastanza telefoni dentro (aggiunge robot se il gioco ne vuole di più)
+async function pronti(g) {
+  if (g.id === 'stage' && !imp.gm) { imp.gm = true; salvaImp(); disegnaBarra(); mettiGM(); }
+  while (telefoni.length < Math.max(g.min, 2)) { imp.robot++; aggiungiTelefono({ nome: NOMI[(imp.robot - 1) % NOMI.length] }); disegnaBarra(); await aspetta(200); }
+  regia.velocita(1);
+  for (let i = 0; i < 80; i++) { if ([...(S()?.players.values() || [])].filter(p => p.connected && p.peer).length >= telefoni.length) return true; await aspetta(100); }
+  return !!S();
+}
+const botTu = on => { const t = telefoni.find(x => x.tu); if (t) t.bot(on); };
+async function vai(g, m) {
+  $('#m-regia').classList.add('hidden'); fermaCorsa(); dalVivo(); solo(false);
+  $('#box-tv').insertAdjacentHTML('beforeend', `<div class="corsa"><span>⏩ ${m.e} ${esc(m.nome)}…</span><button>Ferma</button></div>`);
+  $('#box-tv .corsa button').onclick = () => { fermaCorsa(); regia.velocita(0); botTu(false); };
+  await pronti(g);
+  const erano = telefoni.map(t => [t, t.r.attivo]); telefoni.forEach(t => t.bot(true));
+  const ok = await regia.vai(g.id, m);
+  erano.forEach(([t, on]) => t.bot(on)); if (ok !== null) togliCorsa();
+  if (ok === false) toast('😕 Questo momento non è uscito stavolta: guarda le schermate nella 🎞️ o riprova', 5000);
+}
+async function daSolo(g, m) {
+  $('#m-regia').classList.add('hidden'); fermaCorsa(); dalVivo();
+  if (!imp.tu) { imp.tu = true; salvaImp(); disegnaBarra(); aggiungiTelefono({ nome: mioNome.toUpperCase().slice(0, 10) + '🧪', tu: true }); }
+  solo(true); await pronti(g);
+  telefoni.forEach(t => t.bot(!t.tu));
+  await regia.gioca(g.id, m);
+}
+function solo(on) { if (grande) ingrandisci(grande); $('#lab').classList.toggle('solo', on); $('#b-lab').classList.toggle('hidden', !on); dimensiona(); }
+$('#b-lab').onclick = () => solo(false);
+// comandi del game master sotto la TV, mentre giochi da solo
+let comFirma = '';
+setInterval(() => {
+  const s = $('#lab').classList.contains('solo') && S(); if (!s) return;
+  const l = s.current?.controls || [], f = s.screen + s.nextWaiters.length + l.map(x => x.id + x.label + x.icon).join();
+  if (f === comFirma) return; comFirma = f;
+  const C = $('#f-tv').contentWindow.caciara;
+  $('#comandi').innerHTML = s.screen !== 'game' ? '' : `<button class="av">Avanti ▶</button>${l.filter(x => !x.file).map((x, i) => `<button data-i="${esc(x.id)}">${x.icon || ''} ${esc(x.label || '')}</button>`).join('')}`;
+  $$('#comandi button').forEach(b => b.onclick = () => { if (b.dataset.i === undefined) return C.next(); const x = l.find(y => y.id === b.dataset.i), v = x.chiedi ? prompt(x.chiedi) : undefined; if (v !== null) C.action(x.id, v); });
+}, 150);
+
+function finestraRegia() {
+  const giochi = (S()?.games || []).filter(g => !g.presto); if (!giochi.length) return toast('⏳ La TV si sta ancora accendendo');
+  rgGioco = giochi.find(g => g.id === rgGioco)?.id || S().current?.meta.id || giochi[0].id;
+  $('#m-regia').classList.remove('hidden');
+  const el = giochi.map(g => ({ id: g.id, nome: g.nome, icona: g.icona, min: g.minGiocatori || 1, senzaPunti: g.senzaPunti })), g = el.find(x => x.id === rgGioco);
+  const y = $('#rg-giochi').scrollTop, x = $('#rg-giochi').scrollLeft;
+  $('#rg-giochi').innerHTML = el.map(k => `<button data-g="${k.id}" class="${k === g ? 'on' : ''}">${k.icona} ${esc(k.nome)}</button>`).join('');
+  $('#rg-giochi').scrollTop = y; $('#rg-giochi').scrollLeft = x;
+  $$('#rg-giochi button').forEach(b => b.onclick = () => { rgGioco = b.dataset.g; $('#rg-mom').scrollTop = 0; finestraRegia(); });
+  const mom = [...regia.momenti(g.id), ...(g.senzaPunti ? [] : [{ e: '🏆', nome: 'Podio', podio: true }])];
+  const gruppi = [...new Set(mom.map(m => m.gruppo || 'Vai subito a…'))];
+  $('#rg-mom').innerHTML = `<button class="btn menta big rg-solo" id="rg-solo">🎮 Gioca da solo coi robot</button>` + gruppi.map(t => `<h3>${esc(t)}</h3><div class="rg-g">${mom.map((m, i) => (m.gruppo || 'Vai subito a…') === t ? `<button data-m="${i}"><i>${m.e}</i>${esc(m.nome)}</button>` : '').join('')}</div>`).join('');
+  $('#rg-solo').onclick = () => daSolo(g);
+  $$('#rg-mom [data-m]').forEach(b => b.onclick = () => { const m = mom[b.dataset.m]; m.gioca ? daSolo(g, m) : vai(g, m); });
+}
+$('#b-regia').onclick = finestraRegia;
+$('#rg-chiudi').onclick = () => $('#m-regia').classList.add('hidden');
+$('#m-regia').onclick = e => { if (e.target.id === 'm-regia') $('#m-regia').classList.add('hidden'); };
+window.__regia = { regia, vai, daSolo, telefoni: () => telefoni, errori, pronti };   // per le prove automatiche
+
+disegnaBarra(); disegnaRegia();
 avvia(false);
 
 // ======================================================
