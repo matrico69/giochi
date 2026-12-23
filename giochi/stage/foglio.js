@@ -133,9 +133,11 @@ export function daFogli(fogli) {
     const foto = s.get(6, 'foto'), scritto = s.get(6, 'testo');
     const v6 = scritto ? [...scritto.matchAll(/\[([^\]]+)\]/g)].map(m => ({ e: '', r: testo(m[1]) })) : s.righe(6, /^\d+$/).filter(x => x[1]).map(x => ({ e: x[0], r: x[1] }));
     if (foto || scritto || v6.length) {
-      if (v6.length && (foto || scritto)) metti(6, { t: 'buchi', p: 'articolo', d: 'Riempi le parti oscurate', foto, fotoSol: s.get(6, 'soluzione'), testo: scritto, titolo: s.get(6, 'titolo'), v: v6, n: s.get(6, 'curiosita') });
-      else no(6, 'servono la foto e le parole nascoste, oppure il testo con le [parole nascoste]');
+      if (v6.length && (foto || scritto)) metti(6, { t: 'buchi', p: 'articolo', d: 'Riempi le parti oscurate', foto, fotoSol: s.get(6, 'foto intera') || s.get(6, 'soluzione'), testo: scritto, titolo: s.get(6, 'titolo'), v: v6, n: s.get(6, 'curiosita') });
+      else no(6, 'servono la foto con le parole coperte e le parole nascoste, oppure il testo con le [parole nascoste]');
     }
+
+    if (foto && !scritto && !s.get(6, 'foto intera') && !s.get(6, 'soluzione')) no(6, 'manca la foto intera del giornale: alla fine si vedranno solo le parole');
 
     const m = {};
     for (const l of ['facile', 'media', 'difficile']) { const d = s.get(7, l), r = s.get(7, l, 1); if (d && r) m[l] = { d, r, n: s.get(7, l, 2) }; }
