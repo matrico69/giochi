@@ -132,7 +132,7 @@ export default {
       fase = 'impostazioni'; ctx.setQuestion(null);
       const nomeDi = c => ctx.player(c.pid)?.name;
       ctx.stage.innerHTML = `<div class="st st-setup">
-        <div class="st-sin"><div class="st-fabio-g">${fabio('saluta', 380)}</div><button class="st-pill" data-az="abito">👔 Cambia vestito</button></div>
+        <div class="st-sin"><div class="st-fabio-g">${fabio('saluta', 380)}</div></div>
         <div class="st-des">
           <h1 class="st-logo">Il Quiz di Fabio</h1>
           ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c.pid ? '' : 'vuoto'}">${c.pid ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${c.pid ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>`
@@ -154,7 +154,7 @@ export default {
         pronto() && ripresa() && { id: 'dacapo', label: 'Ricomincia da capo', icon: '🔄', style: 'panna' },
         pronto() && { id: 'via', label: ripresa() ? 'Riprendi il quiz' : 'Si comincia', icon: '🎙️', style: 'giallo' },
         ...conc.map((c, i) => ({ id: 'a:' + i, label: `${c.nome}: ${nomeDi(c) || 'chi è?'}`, icon: c.pid ? '📱' : '❓', style: 'panna' })),
-        { id: 'abito', label: 'Cambia vestito', icon: '👔', style: 'panna' },
+        { id: 'abito', label: 'Cambia vestito', icon: '👔', style: 'panna', segreto: true },
         !set?.dati.prova && { id: 'prova', label: 'Set di prova', icon: '🧪', style: 'panna' },
         { id: 'esci', label: 'Esci', icon: '🚪', style: 'corallo' },
       ].filter(Boolean));

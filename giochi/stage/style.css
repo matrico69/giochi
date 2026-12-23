@@ -3,7 +3,6 @@
 .st-logo { font-family: var(--font-title); font-size: 84px; line-height: 1.1; margin: 0; color: #FFD25C; text-shadow: 0 6px 0 #A8650F; text-align: center; }
 .st-logo.piccolo { font-size: 56px; }
 .st-fabio { position: absolute; right: 24px; bottom: -6px; width: 250px; height: 250px; pointer-events: none; }
-.st-pill { border: 0; border-radius: 99px; padding: 10px 22px; font: 800 20px var(--font); color: #fff; background: rgba(255,255,255,.14); cursor: pointer; }
 
 /* impostazioni */
 #stage > .st-setup { flex-direction: row; align-items: center; justify-content: center; gap: 50px; }
