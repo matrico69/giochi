@@ -66,12 +66,18 @@ export function confetti({ count = 160, duration = 3500 } = {}) {
 }
 
 // ---------- suoni sintetizzati (niente file audio) ----------
-let actx = null;
+let actx = null, audioDorme = false, tDorme;
 let muted = localStorage.getItem('caciara-muto') === '1';
 export const audio = {
   get muted() { return muted; },
   toggle() { muted = !muted; localStorage.setItem('caciara-muto', muted ? '1' : '0'); return muted; },
-  unlock() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); },
+  unlock() {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended' || audioDorme) { audioDorme = false; actx.resume(); }
+    // 🔋 telefono: l'audio acceso a vuoto consuma batteria. Dopo 10 s senza suoni (il più lungo ne dura 6) si addormenta,
+    // al suono dopo si risveglia da solo. TV e iPad restano come prima (musica, suoni a sorpresa).
+    if (document.body.classList.contains('phone')) { clearTimeout(tDorme); tDorme = setTimeout(() => { audioDorme = true; actx.suspend(); }, 10000); }
+  },
   // lo Studio deve sentire SEMPRE i suoni: il muto della TV (salvato nello stesso browser) non vale lì
   ignoraMuto() { muted = false; },
 };
@@ -411,6 +417,7 @@ export async function keepAwake() {
     }
   } catch (e) {}
 }
+export function lasciaDormire() { try { wakeLock?.release(); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && wakeLock === null && window.__wantAwake) keepAwake(); });
 
 // ---------- schermo intero (Mac, iPad, Android; iPhone: "Aggiungi a Home") ----------

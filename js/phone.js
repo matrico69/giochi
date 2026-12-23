@@ -6,7 +6,7 @@ adattaAuto();
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar, normalizzaAvatar, haPersonaggi } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, confetti, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, lasciaDormire, toast, confetti, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
@@ -46,6 +46,12 @@ function screen(id) { $$('.pscreen').forEach(s => s.classList.toggle('hidden', s
 
 // sblocca audio e schermo sempre acceso al primo tocco
 addEventListener('pointerdown', () => { audio.unlock(); window.__wantAwake = true; keepAwake(); }, { once: true });
+// 🔋 TV spenta o stanza chiusa da 5 minuti: lo schermo può spegnersi da solo. Torna sempre acceso appena
+// ci si ricollega o si tocca il telefono.
+let tSchermo, schermoLibero = false;
+const schermoAcceso = () => { clearTimeout(tSchermo); if (schermoLibero) { schermoLibero = false; window.__wantAwake = true; keepAwake(); } };
+const schermoTraPoco = () => { clearTimeout(tSchermo); tSchermo = setTimeout(() => { schermoLibero = true; window.__wantAwake = false; lasciaDormire(); }, 5 * 60000); };
+addEventListener('pointerdown', () => { if (schermoLibero) { schermoAcceso(); if (!$('#cdot') || $('#cdot').classList.contains('off')) schermoTraPoco(); } });
 
 // ------------------------------------------------------------
 //  1. codice stanza
@@ -111,7 +117,7 @@ function connect() {
       scrivi([`Mi collego alla TV…`, `Rete difficile: provo i <b>ponti di riserva</b>…`, `Ancora un tentativo…`][passo]);
     },
     onOpen() {
-      trovata = true; clearTimeout(giveUp);
+      trovata = true; clearTimeout(giveUp); schermoAcceso();
       $('#cdot').classList.remove('off');
       passi.querySelectorAll('.cps.prova').forEach(el => el.className = 'cps ok');
       // ricollegamento, laboratorio o telefono che ha già il suo PIN: dritto, niente "Chi sei?" né PIN
@@ -119,7 +125,7 @@ function connect() {
       room.send({ t: 'chi', pid });   // 🔑 la TV mi conosce? se no, magari sono uno che ha già giocato da un altro telefono
     },
     onClose() {
-      $('#cdot').classList.add('off');
+      $('#cdot').classList.add('off'); schermoTraPoco();
       if (joined) toast('◌ Riconnessione…', 1500);
     },
     onMessage,

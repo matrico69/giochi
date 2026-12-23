@@ -2000,7 +2000,12 @@ export default {
     // se arrivano dati veri dal sensore, il permesso c'è (Android, o iPhone già autorizzato)
     if (!T.sensoreVivo) {
       T.sensoreVivo = true;
-      addEventListener('devicemotion', e => { if (!T.movOk && (e.acceleration?.x != null || e.accelerationIncludingGravity?.x != null)) { T.movOk = true; T.aggiornaPerm?.(); } });
+      // 🔋 appena si sa, si smette di ascoltare: se no il sensore resta acceso (e consuma) per tutta la serata
+      const prova = e => {
+        if (!T.movOk && (e.acceleration?.x != null || e.accelerationIncludingGravity?.x != null)) { T.movOk = true; T.aggiornaPerm?.(); }
+        if (T.movOk) removeEventListener('devicemotion', prova);
+      };
+      addEventListener('devicemotion', prova);
     }
     // prova silenziosa una volta: su Android/Chrome (che ha la stessa funzione) il permesso arriva
     // subito senza tocco; su iPhone viene rifiutata e basta (si richiede poi dentro un tocco)
@@ -2192,22 +2197,24 @@ export default {
       const pad = root.querySelector('.ptp-jpad'), knob = pad.querySelector('.ptp-knob'), bt = root.querySelector('.ptp-joyb');
       let tx = 0, ty = 0, b0 = null, g0 = 0, dito = null, colpi = 0, inviato = '', raf;
       const cl = v => Math.max(-1, Math.min(1, v));
-      const ori = e => { if (e.gamma == null) return; if (b0 == null) { b0 = e.beta; g0 = d.soloX ? 0 : e.gamma; } tx = cl((e.gamma - g0) / 24); ty = cl((e.beta - b0) / 24); };
+      const ori = e => { if (e.gamma == null) return; if (b0 == null) { b0 = e.beta; g0 = d.soloX ? 0 : e.gamma; } tx = cl((e.gamma - g0) / 24); ty = cl((e.beta - b0) / 24); ridisegna(); };
       addEventListener('deviceorientation', ori); pulizia.push(() => removeEventListener('deviceorientation', ori));
       root.querySelector('.ptp-jcentra').addEventListener('pointerdown', ev => { ev.preventDefault(); b0 = null; api.vibrate(15); });
       bloccaGesti(root.querySelector('.ptp-joy'));
-      const dalDito = e => { const r = pad.getBoundingClientRect(), rr = r.width / 2; let x = (e.clientX - r.left - rr) / rr, y = (e.clientY - r.top - rr) / rr; const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; } dito = [x, d.soloX ? 0 : y]; };
+      const dalDito = e => { const r = pad.getBoundingClientRect(), rr = r.width / 2; let x = (e.clientX - r.left - rr) / rr, y = (e.clientY - r.top - rr) / rr; const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; } dito = [x, d.soloX ? 0 : y]; ridisegna(); };
       pad.addEventListener('pointerdown', e => { e.preventDefault(); dalDito(e); try { pad.setPointerCapture(e.pointerId); } catch (x) {} });
       pad.addEventListener('pointermove', e => { if (dito) dalDito(e); });
-      const lascia = () => { dito = null; }; pad.addEventListener('pointerup', lascia); pad.addEventListener('pointercancel', lascia);
+      const lascia = () => { dito = null; ridisegna(); }; pad.addEventListener('pointerup', lascia); pad.addEventListener('pointercancel', lascia);
       if (bt) bt.addEventListener('pointerdown', e => { e.preventDefault(); colpi++; api.vibrate(25); bt.classList.remove('hit'); void bt.offsetWidth; bt.classList.add('hit'); manda(true); });
       const valori = () => dito || [tx, d.soloX ? 0 : ty];
       const manda = forza => { const [x, y] = valori(), m = `${x.toFixed(2)},${y.toFixed(2)},${colpi}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: +y.toFixed(2), t: colpi }); } };
       const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, t: colpi }); });
-      const disegna = () => { const [x, y] = valori(), mx = (pad.clientWidth - knob.offsetWidth) / 2, my = (pad.clientHeight - knob.offsetHeight) / 2; knob.style.transform = `translate(${x * mx}px, ${y * my}px)`; pad.classList.toggle('tocco', !!dito); raf = requestAnimationFrame(disegna); };
-      raf = requestAnimationFrame(disegna); pulizia.push(() => cancelAnimationFrame(raf));
+      // 🔋 si disegna solo quando qualcosa si muove, non 60 volte al secondo a vuoto
+      const disegna = () => { raf = 0; const [x, y] = valori(), mx = (pad.clientWidth - knob.offsetWidth) / 2, my = (pad.clientHeight - knob.offsetHeight) / 2; knob.style.transform = `translate(${x * mx}px, ${y * my}px)`; pad.classList.toggle('tocco', !!dito); };
+      const ridisegna = () => { raf ||= requestAnimationFrame(disegna); };
+      ridisegna(); addEventListener('resize', ridisegna); pulizia.push(() => { cancelAnimationFrame(raf); removeEventListener('resize', ridisegna); });
       tastoMovimento(root.querySelector('.ptp-joy'));
-      T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; };   // per i robot del collaudo
+      T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; ridisegna(); };   // per i robot del collaudo
       pulizia.push(() => { T.joyDito = null; });
     } else if (view === 'mg-volante') {
       // 🏎️ CONTROLLER IN ORIZZONTALE, SEMPRE FERMO (Marco, 22/12): volante a SINISTRA mosso SOLO col dito,
@@ -2231,12 +2238,13 @@ export default {
       const verticale = () => innerHeight > innerWidth;
       // iPhone non lascia bloccare la rotazione: se lo schermo si gira da solo, giriamo il disegno al contrario
       // (90° − angolo dello schermo), così i comandi restano FERMI rispetto al telefono, nei due versi
-      let giro = 90, dito = null;
+      let giro = 90, dito = null, raf = 0, prima = 0;
+      const ridisegna = () => { if (!raf) { prima = performance.now(); raf = requestAnimationFrame(() => disegna()); } };
       const ridim = () => {
         const v = verticale(), ang = ((Number(window.orientation ?? screen.orientation?.angle) || 0) + 360) % 360;
         const telefono = (ang % 180 === 0) === v;                    // tablet/computer coi gradi contati dal lato lungo: solo dritto
         const nuovo = telefono ? 90 - ang : v ? 90 : 0;
-        if (nuovo !== giro) dito = null;                             // le coordinate del dito cambiano: si ricomincia
+        if (nuovo !== giro) { dito = null; ridisegna(); }                             // le coordinate del dito cambiano: si ricomincia
         giro = nuovo; fs.classList.toggle('vert', v); fs.style.setProperty('--giro', giro + 'deg');
       };
       ridim();
@@ -2244,14 +2252,14 @@ export default {
       pulizia.push(() => { removeEventListener('resize', ridim); removeEventListener('orientationchange', ridim); screen.orientation?.removeEventListener?.('change', ridim); });
       bloccaGesti(fs);
       const ruota = fs.querySelector('.ruota'), sterzo = fs.querySelector('.ptp-vsterzo');
-      let x = 0, finto = false, g = 0, f = 0, inviato = '', raf;
+      let x = 0, finto = false, g = 0, f = 0, inviato = '';
       const cl = v => Math.max(-1, Math.min(1, v));
       // si trascina di lato in tutta la metà sinistra: conta quanto ci si sposta da dove si è appoggiato il dito
       const lungo = e => giro === 90 ? e.clientY : giro === -90 ? -e.clientY : giro === 0 ? e.clientX : -e.clientX;       // il lato lungo del disegno
       const corsa = () => Math.max(60, Math.min(110, ruota.offsetWidth * .5));   // spostamento per lo sterzo pieno
       sterzo.addEventListener('pointerdown', e => { e.preventDefault(); if (dito) return; dito = { id: e.pointerId, p0: lungo(e), v0: x }; try { sterzo.setPointerCapture(e.pointerId); } catch (z) {} });
-      sterzo.addEventListener('pointermove', e => { if (dito?.id === e.pointerId) x = cl(dito.v0 + (lungo(e) - dito.p0) / corsa()); });
-      const lascia = e => { if (dito?.id === e.pointerId) dito = null; };
+      sterzo.addEventListener('pointermove', e => { if (dito?.id === e.pointerId) { x = cl(dito.v0 + (lungo(e) - dito.p0) / corsa()); ridisegna(); } });
+      const lascia = e => { if (dito?.id === e.pointerId) { dito = null; ridisegna(); } };
       for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) sterzo.addEventListener(t, lascia);
       const pedale = (b, su) => {
         const on = ev => { ev.preventDefault(); su(1); b.classList.add('giu'); api.vibrate(10); manda(true); try { b.setPointerCapture(ev.pointerId); } catch (z) {} };
@@ -2262,14 +2270,16 @@ export default {
       pedale(fs.querySelector('.freno'), v => { f = v; });
       const manda = forza => { const m = `${x.toFixed(2)},${g},${f}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: 0, g, f, t: 0 }); } };
       const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, g: 0, f: 0, t: 0 }); });
-      let prima = performance.now();
+      // 🔋 si disegna solo mentre il volante si muove (dito, o ritorno al centro)
       const disegna = () => {
+        raf = 0;
         const ora = performance.now(), dt = ora - prima; prima = ora;
         if (!dito && !finto && x) x = Math.abs(x) < .03 ? 0 : x * Math.exp(-dt / 45);   // lasciato: torna dritto in ~0,15 s
-        ruota.style.transform = `rotate(${x * 90}deg)`; raf = requestAnimationFrame(disegna);
+        ruota.style.transform = `rotate(${x * 90}deg)`;
+        if (!dito && !finto && x) ridisegna();
       };
-      raf = requestAnimationFrame(disegna); pulizia.push(() => cancelAnimationFrame(raf));
-      T.volFinto = (sx, sg, sf) => { if (sx != null) { finto = true; x = cl(sx); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
+      pulizia.push(() => cancelAnimationFrame(raf));
+      T.volFinto = (sx, sg, sf) => { if (sx != null) { finto = true; x = cl(sx); ridisegna(); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
       pulizia.push(() => { T.volFinto = null; });
     } else if (view === 'mg-frittata') {
       // 🍳 lancetta avanti e indietro: tocca nel verde

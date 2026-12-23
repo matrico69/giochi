@@ -24,6 +24,9 @@ body.phone::before { display: none; }
   background-image: var(--tt-pat, radial-gradient(rgba(42,24,64,.06) 1.5px, transparent 1.6px)); background-size: var(--tt-size, 26px 26px); }
 :is(#tt-sfondo, .ng-tel)::after { content: ''; position: absolute; inset: 0; background-image: var(--tt-fermo, none); background-size: var(--tt-fermo-size, auto); }
 .tt-riparti #tt-sfondo::before { animation: none; }
+/* 🔋 sotto il velo Pausa (sfocato) o il volante a tutto schermo non si vede niente: le animazioni aspettano */
+body.phone:has(> :is(#velo-pausa, .ptp-volfs)) #tt-sfondo::before,
+body.phone:has(> :is(#velo-pausa, .ptp-volfs)) #p-main * { animation-play-state: paused !important; }
 /* anteprime del negozio: ripartono da zero, se no prendevano i pezzi del tema indossato */
 .ng-tel { --tt-w: 34px; --tt-a: initial; --tt-b: initial; --tt-base: initial; --tt-pat: initial; --tt-size: initial; --tt-anim: initial; --tt-x: initial; --tt-y: initial; --tt-fermo: initial; --tt-fermo-size: initial; }
 .pscreen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
