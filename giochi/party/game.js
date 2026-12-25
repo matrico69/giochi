@@ -10,9 +10,12 @@
 //  Minigiochi: palloncino (tap), riflessi, corsa (scuoti),
 //  ferma a 7 secondi, patata bollente.
 // ============================================================
+import { NUOVI, NUOVI_DUELLI, creaNuovi, telefonoNuovi } from './nuovi.js';
 function css() {
-  const href = new URL('style.css', import.meta.url).href;
-  if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
+  for (const f of ['style.css', 'nuovi.css']) {
+    const href = new URL(f, import.meta.url).href;
+    if (!document.querySelector(`link[href="${href}"]`)) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href }));
+  }
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const caso = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -44,7 +47,7 @@ const OGGETTI = {
   truccato: { e: '🎯', nome: 'Dado truccato', desc: 'Scegli tu il numero: 1, 2 o 3', col: '#5ED6A8' },
 };
 const SQUADRE = [['🔴', 'Rossi', '#FF5A5F'], ['🔵', 'Blu', '#3E8EF7'], ['🟢', 'Verdi', '#2DBE6C'], ['🟡', 'Gialli', '#F5B800']];
-const DUELLI = ['palloncino', 'calcolo', 'intruso', 'colori', 'riflessi', 'crono', 'memoria', 'scontri', 'tiro'];
+const DUELLI = ['palloncino', 'calcolo', 'intruso', 'colori', 'riflessi', 'crono', 'memoria', 'scontri', 'tiro', ...NUOVI_DUELLI];
 const EVENTI = [
   { id: 'terremoto', e: '🌋', t: 'Terremoto! Tutti indietro di 2' },
   { id: 'vento', e: '⛵', t: 'Vento in poppa! Tutti avanti di 1' },
@@ -83,6 +86,8 @@ const MINIGIOCHI = {
   tiro: { nome: 'Tiro alle papere', e: '🦆', regole: 'Inclina il telefono per muovere il tuo mirino sulla TV e tocca SPARA! 🦆 +1 · 🎯 +3 · 💣 −2. 30 secondi.', durata: 30 },
   labirinto: { nome: 'Labirinto', e: '🌀', regole: 'Inclina il telefono per far rotolare la tua pallina nel labirinto sulla TV. Il primo che arriva alla 🏁 vince!', durata: 50 },
   scontri: { nome: 'Autoscontri', e: '💥', regole: 'Telefono in orizzontale: a sinistra il volante col dito, a destra FRENO (anche retromarcia) e GAS. Spingi gli altri fuori dall\'arena, che si restringe! Vince l\'ultimo in pista.', durata: 50 },
+  // stile Mario Party / Wii Party (25/12): stanno in nuovi.js
+  ...NUOVI,
 };
 const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'tiro', 'labirinto'];
 const BONUS = [3, 2, 1];
@@ -886,7 +891,11 @@ export default {
     // ======================================================
     //  MINIGIOCHI
     // ======================================================
+    let nuoviMg = null;
+    const preparaNuovi = () => creaNuovi({ ctx, vistaMg, tempoBar, hud, chip, aggChip, colore: p => colore(p), ciclo, attendi, orologio, sec1,
+      giocanti: () => giocanti, dati: (...a) => { if (a.length) mgDati = a[0]; return mgDati; } });
     async function eseguiMg(k) {
+      if (NUOVI[k]) return (nuoviMg ||= preparaNuovi())(k);
       const F = { palloncino: mgPalloncino, riflessi: mgRiflessi, corsa: mgCorsa, crono: mgCrono, patata: mgPatata, buca: mgBuca, frittata: mgFrittata, pesca: mgPesca, fermo: mgFermo, conta: mgConta, colori: mgColori, porte: mgPorte, numero: mgNumero, fune: mgFune, gara: mgGara, memoria: mgMemoria, intruso: mgIntruso, calcolo: mgCalcolo, gregge: mgGregge, incassa: mgIncassa, simon: mgSimon, auto: mgAuto, tiro: mgTiro, labirinto: mgLabirinto, scontri: mgScontri };
       return (F[k] || mgSimon)();
     }
@@ -1954,6 +1963,7 @@ export default {
         else if (d.a === 'calcolo' && mgAttuale === 'calcolo') mgDati?.agg?.(p.id, { ok: Number(d.ok) || 0, ko: Number(d.ko) || 0, fine: !!d.fine });
         else if (d.a === 'gregge' && mgAttuale === 'gregge') mgDati?.agg?.(p.id, Math.round(Number(d.k)));
         else if (d.a === 'incassa' && mgAttuale === 'incassa') mgDati?.agg?.(p.id);
+        else if ((d.a === 'dito' || d.a === 'premi') && NUOVI[mgAttuale]) mgDati?.[d.a]?.(p.id, d);
         else if (d.a === 'joy' && mgDati?.joy?.has(p.id)) {
           const j = mgDati.joy.get(p.id), num = (v, a) => Math.max(-a, Math.min(a, Number(v) || 0));
           j.x = num(d.x, 1); j.y = num(d.y, 1); j.g = d.g ? 1 : 0; j.f = d.f ? 1 : 0;
@@ -2216,6 +2226,8 @@ export default {
       tastoMovimento(root.querySelector('.ptp-joy'));
       T.joyDito = (x, y) => { dito = x == null ? null : [x, d.soloX ? 0 : y]; ridisegna(); };   // per i robot del collaudo
       pulizia.push(() => { T.joyDito = null; });
+    } else if (view === 'mg-dito' || view === 'mg-premi') {
+      telefonoNuovi(view, d, api, { root, esc, T, pulizia, bloccaGesti });
     } else if (view === 'mg-volante') {
       // 🏎️ CONTROLLER IN ORIZZONTALE, SEMPRE FERMO (Marco, 22/12): volante a SINISTRA mosso SOLO col dito,
       // FRENO e GAS tutti e due a DESTRA. Niente sensori: inclinare o girare il telefono non cambia nulla.

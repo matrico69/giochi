@@ -25,7 +25,8 @@ const MG = [['palloncino', '🎈', 'Gonfia il palloncino'], ['riflessi', '⚡', 
   ['buca', '🎯', 'Pallina in buca'], ['frittata', '🍳', 'Gira la frittata'], ['pesca', '🎣', 'Pesca'], ['fermo', '🧘', 'Tienilo fermo'], ['conta', '🔢', 'Conta veloce'], ['colori', '🎨', 'Colore giusto'],
   ['porte', '🚪', 'Le tre porte'], ['numero', '🎰', 'Numero unico'], ['fune', '🪢', 'Tiro alla fune'], ['gara', '🏇', 'Corsa delle scommesse'], ['memoria', '🧠', 'Memoria lampo'], ['intruso', '🔍', "Trova l'intruso"],
   ['calcolo', '➕', 'Calcolo lampo'], ['gregge', '🐑', 'Pensa come il gregge'], ['incassa', '💰', 'Incassa o boom'], ['simon', '🧠', 'Sequenza a colori'], ['auto', '🏎️', 'Gran Premio'], ['tiro', '🦆', 'Tiro alle papere'],
-  ['labirinto', '🌀', 'Labirinto'], ['scontri', '💥', 'Autoscontri']];
+  ['labirinto', '🌀', 'Labirinto'], ['scontri', '💥', 'Autoscontri'],
+  ['isole', '🏝️', 'Isole colorate'], ['corda', '🔥', 'La corda infuocata'], ['libro', '📖', 'Il libro gigante'], ['bandiere', '🚩', 'Bandierine'], ['torta', '🎂', 'Torre di torta'], ['zombi', '🧟', 'Acchiappa zombi'], ['cannone', '💣', 'Il cannoniere'], ['canoa', '🛶', 'Canoa in due']];
 const TUTTI = MG.map(x => x[0]);
 const unMg = (k, n = 0) => (w, S) => { S.ricordi.party = { modo: 'minigiochi', nRound: n, attivi: [k], conosciuti: TUTTI }; w.__ptMg = k; };
 const tab = (o = {}) => (w, S) => { S.ricordi.party = { modo: 'tabellone', lunghezza: o.lunghezza || 40, mappa: o.mappa || 'classica', nSquadre: o.squadre || 0, attivi: TUTTI, conosciuti: TUTTI }; w.__ptMg = 'palloncino'; if (o.forza) w.__ptForza = o.forza; if (o.evento) w.__ptEvento = o.evento; };

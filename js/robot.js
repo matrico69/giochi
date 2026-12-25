@@ -85,6 +85,20 @@ export function robot(frame, { velocita = 1 } = {}) {
       const b = q(view, '.ptp-joyb'); if (b && prob(.2)) evento(win, b, 'pointerdown');
       return;
     }
+    // minigiochi di nuovi.js: la TV dice la mossa giusta (__ptAiuto), il robot la fa con un po' di errori
+    const dit = q(view, '.ptp-dito'), pre = q(view, '.ptp-premi');
+    if (dit || pre) {
+      const T = win.__pt, k = Array.from({ length: win.parent.length }, (_, i) => win.parent[i]).map(f => { try { return f.__ptAiuto; } catch (e) { return null; } }).find(Boolean)?.(T.io);
+      if (dit) {
+        if (!T.ditoFinto || prob(.25)) return;
+        st.sbanda = prob(.04) ? Math.random() * 6 : prob(.2) ? null : st.sbanda;
+        if (st.sbanda != null) T.ditoFinto(Math.cos(st.sbanda), Math.sin(st.sbanda)); else if (k) T.ditoFinto(k.x + (Math.random() - .5) * .3, k.y + (Math.random() - .5) * .3);
+        if (k?.spara && prob(.5)) { const b = q(view, '.ptp-dtasto'); if (b) evento(win, b, 'pointerdown'); }
+      } else if (k && prob(.9)) {
+        const b = q(pre, `[data-k="${prob(.97) ? k : 'b'}"]`) || q(pre, 'button'); evento(win, b, 'pointerdown');
+      }
+      return;
+    }
     const arena = q(view, '.ptp-arena');
     if (arena) {
       const b = q(arena, '.buca')?.getBoundingClientRect(); if (!b) return;
