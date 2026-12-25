@@ -2,7 +2,10 @@
  "firme": [
   "bomba|grafica|tv: largo: span «WWWWWWWW…»",
   "caso-chiuso|grafica|tv: largo: span «WWWWWWWW…»",
-  "fuga|grafica|tv: largo: span «WWWWWWWW…»"
+  "family-feud|grafica|tv: sovrapposti: span.pt «#»  ⟷  div.fo-tit «⚡ Faccia a faccia»",
+  "fuga|grafica|tv: largo: span «WWWWWWWW…»",
+  "mimo|grafica|tv: fuori: div.iv-go «Il Mimo»",
+  "pavimento|grafica|tel#: sovrapposti: b «#»  ⟷  span «Àèìòù Ñandú #»"
  ],
- "quando": "2026-12-25T12:25:44"
+ "quando": "2026-12-25T15:51:20"
 }
