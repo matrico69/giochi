@@ -19,9 +19,10 @@
 .pt-iso svg { position: absolute; inset: 0; overflow: visible; }
 .pt-iso .sp { transition: transform .45s ease-in, opacity .45s; transform-origin: 50% 50%; }
 .pt-iso .sp.giu { transform: translateY(34px) scale(.95); opacity: .1; }
-.pt-iso .sotto { fill: color-mix(in srgb, var(--s) 60%, #3A2A20); }
-.pt-iso .sopra { fill: var(--s); stroke: #FFF6E0; stroke-width: 6; stroke-linejoin: round; }
-.pt-iso text { font-size: 46px; text-anchor: middle; dominant-baseline: central; }
+.pt-iso .sotto path { fill: color-mix(in srgb, var(--s) 60%, #3A2A20); }
+.pt-iso .sopra path { fill: var(--s); stroke: var(--s); stroke-width: 1.5; }   /* niente bordi chiari tra gli spicchi (Marco: "linee bianche strane"); 1,5 px del loro colore chiude le fessure */
+.pt-iso .fr { position: absolute; translate: -50% -50%; font-size: 50px; line-height: 0; transition: opacity .45s; }
+.pt-iso .fr.giu { opacity: 0; }
 .pt-isoc { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 300px; height: 166px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #E8CF93; box-shadow: 0 10px 0 #B2935A; z-index: 2; }
 .pt-isoc span { font-size: 90px; line-height: 1.15; }
 .pt-isoc.via { background: var(--s); color: #2A1840; box-shadow: 0 0 0 8px #fff, 0 10px 30px rgba(0,0,0,.4); animation: pop-in .25s both; }

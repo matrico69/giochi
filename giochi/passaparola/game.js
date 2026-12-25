@@ -16,7 +16,7 @@ function css() {
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const etichetta = q => (q.tipo === 'contiene' ? 'Contiene la' : 'Inizia con');
+const etichetta = q => (q.tipo === 'contiene' ? 'Contiene la lettera' : 'Con la lettera');
 const ALFABETO = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'Z'];
 
 // emote del pubblico: sono quelle generali (js/emote.js); la TV le mostra anche nella colonna "Pubblico"

@@ -9,9 +9,9 @@ body.sb-on #timer { display: none !important; }
 .sb-title { font-size: 76px; animation: pop-in .5s cubic-bezier(.2,1.4,.4,1) both; }
 .sb-sub { margin: -10px 0 4px; font-size: 24px; opacity: .75; }
 .sb-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; max-width: 1300px; }
-.sb-cat { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 20px; background: rgba(255,255,255,.07); border: 3px solid rgba(255,255,255,.1); text-align: left;
+.sb-cat { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 20px; background: rgba(255,255,255,.07); border: 3px solid rgba(255,255,255,.1); text-align: left;
   transition: transform .2s cubic-bezier(.2,1.4,.4,1), background .2s; animation: pop-in .4s cubic-bezier(.2,1.4,.4,1) both; }
-.sb-cat .e { font-size: 34px; line-height: 1; }
+.sb-cat .e { flex: none; width: 36px; display: grid; place-items: center; font-size: 34px; line-height: 0; }
 .sb-cat b { font-size: 19px; line-height: 1.15; }
 .sb-cat:hover { transform: translateY(-3px); }
 .sb-cat.on { background: var(--card); color: var(--ink); border-color: var(--lilla); box-shadow: 0 5px 0 #D9C6AE; }

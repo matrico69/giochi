@@ -1,5 +1,5 @@
 // ============================================================
-//  INDOVINA L'EMOJI 🤩 (22/12/2026, richiesta di Marco)
+//  INDOVINA DALL'EMOJI 🤩 (22/12/2026, richiesta di Marco)
 //  Solo col GAME MASTER: si risponde A VOCE e lui segna giusto o
 //  sbagliato (vede la soluzione sull'iPad).
 //  Con la prima emoji rispondono tutti, uno alla volta; se nessuno
@@ -21,7 +21,7 @@ const giro = (lista, x) => lista[(lista.indexOf(x) + 1) % lista.length];
 const QUANTI = [6, 10, 15], SECONDI = [20, 30, 45], CARTE = [1, 2, 3];
 
 export default {
-  nome: 'Indovina l\'Emoji',
+  nome: 'Indovina dall\'Emoji',
   corto: 'Emoji',
   icona: '🤩',
   colore: '#FF8FB8',
@@ -65,7 +65,7 @@ export default {
       const seg = (k, lista, ora, dopo = '') => `<div class="ej-seg">${lista.map(v => `<button class="${v === ora ? 'on' : ''}" data-az="${k}:${v}">${v}${dopo}</button>`).join('')}</div>`;
       ctx.stage.innerHTML = `<div class="ej"><div class="ej-setup">
         <div class="ej-trio">${['🎬', '🤔', '🍿'].map(e => `<span>${e}</span>`).join('')}</div>
-        <h1 class="ej-logo">Indovina l'Emoji</h1>
+        <h1 class="ej-logo">Indovina dall'Emoji</h1>
         <div class="ej-row">
           <div class="ej-box"><h3>Indovinelli</h3>${seg('q', QUANTI, quanti)}</div>
           <div class="ej-box"><h3>Tempo</h3>${seg('s', SECONDI, secondi, ' s')}</div>
@@ -75,7 +75,7 @@ export default {
         <button class="btn big giallo" data-az="via">🤩 Si gioca</button>
       </div></div>`;
       ctx.stage.querySelectorAll('[data-az]').forEach(b => b.onclick = () => azione(b.dataset.az));
-      ctx.setInfo('Indovina l\'Emoji · impostazioni');
+      ctx.setInfo('Indovina dall\'Emoji · impostazioni');
       ctx.setControls([
         { id: 'via', label: 'Si gioca', icon: '🤩', style: 'giallo' },
         { id: 'q:' + giro(QUANTI, quanti), label: `Indovinelli: ${quanti}`, icon: '🔢', style: 'panna' },
@@ -84,7 +84,7 @@ export default {
         ...CAT.map(c => ({ id: 'k:' + c.id, label: `${c.nome}: ${categorie.has(c.id) ? 'sì' : 'no'}`, icon: categorie.has(c.id) ? '✅' : '⬜', style: 'panna' })),
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
       ]);
-      ctx.phoneWait(null, { title: 'Indovina l\'Emoji 🤩', text: 'Si comincia tra poco…', emoji: '🍿' });
+      ctx.phoneWait(null, { title: 'Indovina dall\'Emoji 🤩', text: 'Si comincia tra poco…', emoji: '🍿' });
     }
 
     async function via() {
@@ -93,7 +93,7 @@ export default {
       fase = 'via'; passo++; ctx.setControls([]);
       numero = 0; mazzo = []; carte.clear(); stat.clear();
       inizia = null;
-      await ctx.intermezzo('via', { titolo: 'Indovina l\'Emoji', sottotitolo: 'Una alla volta!' });
+      await ctx.intermezzo('via', { titolo: 'Indovina dall\'Emoji', sottotitolo: 'Una alla volta!' });
       if (vivo) nuovo();
     }
 
@@ -280,7 +280,7 @@ export default {
       },
       onPlayerJoin(p) {
         if (fase === 'turno') mandaTelefono(p);
-        else ctx.phoneWait(p.id, { title: 'Indovina l\'Emoji 🤩', text: 'Guarda la TV 📺', emoji: '🍿' });
+        else ctx.phoneWait(p.id, { title: 'Indovina dall\'Emoji 🤩', text: 'Guarda la TV 📺', emoji: '🍿' });
       },
       onPause(on) { inPausa = !!on; },
       destroy() { vivo = false; passo++; ferma(); },

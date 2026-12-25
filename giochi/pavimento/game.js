@@ -1,3 +1,4 @@
+import { eimg } from '../../js/emoji.js';
 // ============================================================
 //  IL PAVIMENTO 🟦  (stile "The Floor")
 //  Ognuno ha una casella del pavimento con una categoria.
@@ -116,7 +117,7 @@ export default {
         <div class="pv-cats-tit">🗂️ ${DATI.categorie.length} categorie</div>
         <div class="pv-cats"><div class="pv-scorri">${(() => { const l = DATI.categorie.map(c => `<span>${c.emoji} ${esc(c.nome)}</span>`).join(''); return `<div>${l}</div><div aria-hidden="true">${l}</div>`; })()}</div></div>
         <p class="pv-nota">Giudica il game master (o il tasto G sulla TV). Senza game master giudicano i telefoni di chi guarda.</p>
-        <button class="btn big giallo" data-a="via" ${chi.length < 2 ? 'disabled' : ''}>🟦 Si gioca</button>
+        <button class="btn big giallo" data-a="via" ${chi.length < 2 ? 'disabled' : ''} style="display:inline-flex;align-items:center;gap:.5em">${eimg('🟦')}<span>Si gioca</span></button>
       </div></div>`;
       ctx.stage.querySelectorAll('[data-s]').forEach(b => b.onclick = () => azione('s:' + b.dataset.s));
       ctx.stage.querySelector('[data-a="via"]').onclick = () => azione('via');

@@ -27,3 +27,6 @@ Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometr
 
 ## Schermo intero
 `bottoneSchermoIntero(btn)` in ui.js (telefono: bottone '⛶ Schermo intero' `#b-fs2` nella LOBBY, quello nell'header `#b-fs` è nascosto perché schiacciava il nome; GM header): Fullscreen API (anche webkit per iPad); su iPhone, dove non esiste, spiega "Aggiungi alla schermata Home" (meta apple-mobile-web-app-capable, icona.png, manifest.webmanifest).
+
+## Emoji centrate (25/12)
+Sul Mac di Marco le emoji sono disegnate più a destra del loro spazio: nei cerchietti restano storte e prima di una parola si attaccano al testo. Qui (Linux) non si vede. `eimg('🎲')` di `js/emoji.js` le ritaglia ai pixel veri e dà un'immagine da 1em centrata; `eimg('🎲', 'inl')` = dentro una riga di testo, con lo spazio giusto dopo. Usarla per ogni emoji in un cerchio/quadrato o attaccata a una scritta sulla TV. Non usarla dove `js/momenti.js` cerca l'emoji nel testo.

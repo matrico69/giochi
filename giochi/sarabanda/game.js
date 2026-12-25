@@ -1,3 +1,4 @@
+import { eimg } from '../../js/emoji.js';
 // ============================================================
 //  SARABANDA 🎵 — indovina la canzone (canzoni originali da playlist YouTube)
 //  La musica parte dal Mac (player YouTube nascosto) e il titolo
@@ -256,14 +257,14 @@ export default {
       ctx.stage.innerHTML = `<div class="sbg"><div class="sb-setup">
         <h1 class="sb-title">🎵 Sarabanda</h1>
         <div class="sb-row">
-          <button class="sb-modo big ${gioco === 'tutti' ? 'on' : ''}" data-g="tutti">🔔 Tutti contro tutti <small>chi prenota per primo dal telefono</small></button>
-          <button class="sb-modo big ${gioco === 'sfida' ? 'on' : ''}" data-g="sfida">⚔️ 1 contro 1 <small>8 canzoni a testa, 90 secondi</small></button>
+          <button class="sb-modo big ${gioco === 'tutti' ? 'on' : ''}" data-g="tutti"><span>${eimg('🔔', 'inl')}Tutti contro tutti</span> <small>chi prenota per primo dal telefono</small></button>
+          <button class="sb-modo big ${gioco === 'sfida' ? 'on' : ''}" data-g="sfida"><span>${eimg('⚔️', 'inl')}1 contro 1</span> <small>8 canzoni a testa, 90 secondi</small></button>
         </div>
         <p class="sb-sub">Categorie (anche più di una) e come parte la canzone</p>
-        <div class="sb-cats">${CAT.map(c => `<button class="sb-cat ${scelte.has(c.id) ? 'on' : ''}" data-c="${c.id}"><span class="e">${c.emoji}</span><b>${esc(c.nome)}</b></button>`).join('')}</div>
+        <div class="sb-cats">${CAT.map(c => `<button class="sb-cat ${scelte.has(c.id) ? 'on' : ''}" data-c="${c.id}"><span class="e">${eimg(c.emoji)}</span><b>${esc(c.nome)}</b></button>`).join('')}</div>
         <div class="sb-row">
-          <button class="sb-modo ${modo === 'inizio' ? 'on' : ''}" data-m="inizio">⏮️ Dall'inizio</button>
-          <button class="sb-modo ${modo === 'caso' ? 'on' : ''}" data-m="caso">🎲 Da un punto a caso</button>
+          <button class="sb-modo ${modo === 'inizio' ? 'on' : ''}" data-m="inizio">${eimg('⏮️', 'inl')}Dall'inizio</button>
+          <button class="sb-modo ${modo === 'caso' ? 'on' : ''}" data-m="caso">${eimg('🎲', 'inl')}Da un punto a caso</button>
           <button class="btn big menta" data-a="via">▶ Si gioca</button>
         </div>
       </div></div>`;
@@ -914,7 +915,6 @@ export default {
       root.innerHTML = `<div class="sbp">
         <p class="sbp-top">Canzone ${data.n} · la riconosci?</p>
         <button class="sbp-btn" id="sbp-b"><span>🔔</span>PRENOTA</button>
-        <p class="sbp-hint">Premi e rispondi a voce!</p>
       </div>`;
       const b = root.querySelector('#sbp-b');
       b.onclick = () => { b.disabled = true; b.classList.add('premuto'); api.vibrate(80); api.send({ a: 'prenota', n: data.n }); };

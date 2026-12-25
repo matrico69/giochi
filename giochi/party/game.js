@@ -10,6 +10,7 @@
 //  Minigiochi: palloncino (tap), riflessi, corsa (scuoti),
 //  ferma a 7 secondi, patata bollente.
 // ============================================================
+import { eimg } from '../../js/emoji.js';
 import { NUOVI, NUOVI_DUELLI, creaNuovi, telefonoNuovi } from './nuovi.js';
 function css() {
   for (const f of ['style.css', 'nuovi.css']) {
@@ -82,14 +83,15 @@ const MINIGIOCHI = {
   incassa: { nome: 'Incassa o boom', e: '💰', regole: 'Il bottino sale sempre più in fretta… ma prima o poi la cassaforte esplode! Tocca INCASSA per tenerti quello che c\'è. Chi aspetta troppo prende zero. 3 giri.', durata: 0 },
   simon: { nome: 'Sequenza a colori', e: '🧠', regole: 'Guarda la sequenza di colori sulla TV e rifalla sul telefono. Ogni giro è più lunga: chi sbaglia è fuori!', durata: 0 },
   // 🎮 il telefono è il controller (inclinazione o dito)
-  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Telefono in orizzontale: a sinistra trascini il volante col dito, a destra hai FRENO e GAS. 3 giri: sull\'erba si rallenta!', durata: 50 },
-  tiro: { nome: 'Tiro alle papere', e: '🦆', regole: 'Inclina il telefono per muovere il tuo mirino sulla TV e tocca SPARA! 🦆 +1 · 🎯 +3 · 💣 −2. 30 secondi.', durata: 30 },
+  auto: { nome: 'Gran Premio', e: '🏎️', regole: 'Trascina il dito: l\'auto va dove punti! 3 giri, sull\'erba si rallenta.', durata: 50 },
+  tiro: { nome: 'Tiro alle papere', e: '🦆', regole: 'Trascina il dito per muovere il tuo mirino sulla TV e tocca SPARA! 🦆 +1 · 🎯 +3 · 💣 −2. 30 secondi.', durata: 30 },
   labirinto: { nome: 'Labirinto', e: '🌀', regole: 'Inclina il telefono per far rotolare la tua pallina nel labirinto sulla TV. Il primo che arriva alla 🏁 vince!', durata: 50 },
-  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Telefono in orizzontale: a sinistra il volante col dito, a destra FRENO (anche retromarcia) e GAS. Spingi gli altri fuori dall\'arena, che si restringe! Vince l\'ultimo in pista.', durata: 50 },
+  scontri: { nome: 'Autoscontri', e: '💥', regole: 'Trascina il dito: l\'auto va dove punti! Spingi gli altri fuori dall\'arena, che si restringe. Vince l\'ultimo in pista.', durata: 50 },
   // stile Mario Party / Wii Party (25/12): stanno in nuovi.js
   ...NUOVI,
 };
-const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'tiro', 'labirinto'];
+const MOVIMENTO = ['corsa', 'fune', 'buca', 'fermo', 'pesca', 'frittata', 'labirinto'];
+const SEMAFORO = ['auto', 'scontri'];
 const BONUS = [3, 2, 1];
 
 export default {
@@ -173,8 +175,8 @@ export default {
         </div>
         ${modo !== 'tabellone' ? '' : `<div class="pt-box"><h3>Mappa</h3><div class="pt-seg">${Object.entries(MAPPE).map(([k, m]) => `<button class="${mappa === k ? 'on' : ''}" data-mappa="${k}">${m.e} ${esc(m.nome)}</button>`).join('')}</div></div>`}
         <div class="pt-box pt-mgsel"><h3>Minigiochi</h3><div class="pt-seg">${Object.entries(MINIGIOCHI).map(([k, m]) => `<button class="${attivi.has(k) ? 'on' : ''}" data-m="${k}">${m.e} ${esc(m.nome)}</button>`).join('')}</div></div>
-        ${modo !== 'tabellone' ? '' : `<div class="pt-legenda">${Object.entries(CASELLE).filter(([k]) => k !== 'normale').map(([, c]) => `<span style="--c:${c.col}"><b>${c.e}</b>${c.nome}</span>`).join('')}</div>
-          <div class="pt-legenda ogg"><i>🏆 Chi vince un minigioco prende un oggetto:</i>${Object.values(OGGETTI).map(o => `<span style="--c:${o.col}"><b>${o.e}</b>${o.nome}</span>`).join('')}</div>`}
+        ${modo !== 'tabellone' ? '' : `<div class="pt-legenda">${Object.entries(CASELLE).filter(([k]) => k !== 'normale').map(([, c]) => `<span style="--c:${c.col}"><b>${eimg(c.e)}</b>${c.nome}</span>`).join('')}</div>
+          <div class="pt-legenda ogg"><i>🏆 Chi vince un minigioco prende un oggetto:</i>${Object.values(OGGETTI).map(o => `<span style="--c:${o.col}"><b>${eimg(o.e)}</b>${o.nome}</span>`).join('')}</div>`}
         ${n < 2 ? `<p class="pt-warn">Servono almeno 2 giocatori col telefono (ora ${n})</p>` : ''}
         <button class="btn big menta" data-a="via">▶ Si parte!</button>
       </div></div>`;
@@ -312,9 +314,9 @@ export default {
     }
     let XY = [], STRADA = '';
     function pedinaHTML(u) {
-      if (u.sq) return `<div class="pt-pedina sq" data-id="${u.id}" style="--sq:${u.col}"><div class="squadra"><b>${u.e}</b>${u.membri.map(m => P(m) ? renderBust(P(m).avatar, { size: 42 }) : '').join('')}</div></div>`;
+      if (u.sq) return `<div class="pt-pedina sq" data-id="${u.id}" style="--sq:${u.col}"><div class="squadra">${eimg('👑', 'corona')}<b>${eimg(u.e)}</b>${u.membri.map(m => P(m) ? renderBust(P(m).avatar, { size: 42 }) : '').join('')}</div></div>`;
       const p = P(u.membri[0]);
-      return `<div class="pt-pedina" data-id="${u.id}"><div class="intero">${renderAvatar(p?.avatar, { size: 128 })}</div><div class="busto">${renderBust(p?.avatar, { size: 46 })}</div></div>`;
+      return `<div class="pt-pedina" data-id="${u.id}">${eimg('👑', 'corona')}<div class="intero">${renderAvatar(p?.avatar, { size: 128 })}</div><div class="busto">${renderBust(p?.avatar, { size: 46 })}</div></div>`;
     }
     // ⚡ la linea della scorciatoia: tra tante curve sceglie quella che NON passa sotto le altre caselle (la più corta tra quelle libere)
     function puntoCurva([p, q, r, s], t) {
@@ -355,7 +357,7 @@ export default {
           <div class="pt-deco">${DECO.map(([x, y, e, s, r]) => `<span style="left:${x}px;top:${y}px;font-size:${s}px;rotate:${r}deg">${e}</span>`).join('')}</div>
           <svg class="pt-strada" viewBox="0 0 1600 770"><path class="bordo" d="${STRADA}"/><path class="base" d="${STRADA}"/><path class="matt" d="${STRADA}"/>${sc}</svg>
           ${caselle.map((t, i) => { const [x, y] = XY[i], c = CASELLE[t];
-            return `<div class="pt-c ${t} ${i === 0 ? 'start' : i === n ? 'fine' : ''}" data-k="${i}" style="left:${x}px;top:${y}px;${c.col ? `--c:${c.col}` : ''}">${i === 0 ? '🏠' : i === n ? '🏆' : c.e || `<small>${i}</small>`}</div>`; }).join('')}
+            return `<div class="pt-c ${t} ${i === 0 ? 'start' : i === n ? 'fine' : ''}" data-k="${i}" style="left:${x}px;top:${y}px;${c.col ? `--c:${c.col}` : ''}">${i === 0 ? eimg('🏠') : i === n ? eimg('🏆') : c.e ? eimg(c.e) : `<small>${i}</small>`}</div>`; }).join('')}
           ${unita.map(pedinaHTML).join('')}
         </div>
         <div class="pt-testa">${testa}</div>
@@ -601,7 +603,7 @@ export default {
           continue;
         }
         const passi = tiri.get(u.id) + (bU.get(u.id) || 0);
-        testa(`<div class="pt-turno">${u.sq ? `<span class="pt-sqb" style="--sq:${u.col}">${u.e}</span>` : ''}${renderBust(P(chi)?.avatar, { size: 60, emote: 'corre' })}<div><b>${esc(u.name)}</b><span>🎲 ${esc(String(tiri.get(u.id)))}${bU.get(u.id) ? ` + ${bU.get(u.id)} bonus` : ''} = <u>${passi}</u> passi</span></div></div>`);
+        testa(`<div class="pt-turno">${u.sq ? `<span class="pt-sqb" style="--sq:${u.col}">${eimg(u.e)}</span>` : ''}${renderBust(P(chi)?.avatar, { size: 60, emote: 'corre' })}<div><b>${esc(u.name)}</b><span>🎲 ${esc(String(tiri.get(u.id)))}${bU.get(u.id) ? ` + ${bU.get(u.id)} bonus` : ''} = <u>${passi}</u> passi</span></div></div>`);
         ctx.markPlayers(Object.fromEntries(u.membri.map(m => [m, true])));
         inquadra(pos.get(u.id)); await attendi(450);
         await muovi(u, passi);
@@ -764,7 +766,7 @@ export default {
       const salva = giocanti;
       giocanti = [pa, pb];
       let ris = null;
-      try { await conto(); fase = 'mg'; mgAttuale = k; ris = await eseguiMg(k); }
+      try { if (!SEMAFORO.includes(k)) await conto(); fase = 'mg'; mgAttuale = k; ris = await eseguiMg(k); }
       catch (e) { if (e instanceof Stop) throw e; console.error('duello', e); for (const p of [pa, pb]) ctx.sendTo(p.id, 'mg-stop', {}); }
       finally { giocanti = salva; }
       fase = 'movimento';
@@ -878,7 +880,7 @@ export default {
       inquadra(pos.get(u.id));
       sfx.fanfare(); ctx.confetti({ count: 150 });
       u.membri.forEach(m => ctx.emote(m, 'esulta', 4000));
-      testa(`<div class="pt-turno vince">${u.sq ? `<span class="pt-sqb" style="--sq:${u.col}">${u.e}</span>` : renderBust(avatarU(u), { size: 90, emote: 'esulta' })}<div><b>🏆 ${esc(u.name)} ${u.sq ? 'vincono' : 'vince'}!</b><span>Primi al traguardo dopo ${giro} giri</span></div></div>`);
+      testa(`<div class="pt-turno vince">${u.sq ? `<span class="pt-sqb" style="--sq:${u.col}">${eimg(u.e)}</span>` : renderBust(avatarU(u), { size: 90, emote: 'esulta' })}<div><b>🏆 ${esc(u.name)} ${u.sq ? 'vincono' : 'vince'}!</b><span>Primi al traguardo dopo ${giro} giri</span></div></div>`);
       for (const q of giocanti) { const mio = u.membri.includes(q.id); ctx.phoneWait(q.id, { title: mio ? 'Hai vinto! 🏆' : `Vince ${u.name}!`, text: 'Che partita!', emoji: '🏆', mood: mio ? 'felice' : 'triste' }); }
       u.membri.forEach(m => ctx.medaglia(m, { emoji: '🏁', nome: 'Primo al traguardo', desc: `${giro} giri` }));
       const best = Math.max(0, ...vinteMg.values());
@@ -897,7 +899,7 @@ export default {
     async function eseguiMg(k) {
       if (NUOVI[k]) return (nuoviMg ||= preparaNuovi())(k);
       const F = { palloncino: mgPalloncino, riflessi: mgRiflessi, corsa: mgCorsa, crono: mgCrono, patata: mgPatata, buca: mgBuca, frittata: mgFrittata, pesca: mgPesca, fermo: mgFermo, conta: mgConta, colori: mgColori, porte: mgPorte, numero: mgNumero, fune: mgFune, gara: mgGara, memoria: mgMemoria, intruso: mgIntruso, calcolo: mgCalcolo, gregge: mgGregge, incassa: mgIncassa, simon: mgSimon, auto: mgAuto, tiro: mgTiro, labirinto: mgLabirinto, scontri: mgScontri };
-      return (F[k] || mgSimon)();
+      try { return await (F[k] || mgSimon)(); } finally { delete window.__ptAiuto; }
     }
     async function minigioco() {
       if (!mgCoda.length) mgCoda = shuffle([...attivi]);
@@ -921,7 +923,7 @@ export default {
       for (const p of giocanti) ctx.sendTo(p.id, 'mg-intro', { k, nome: m.nome, e: m.e, regole: m.regole, sfida: su ? (su.membri.includes(p.id) ? `👑 Sei il primo: tutti contro di te!` : `👑 Tutti contro ${su.name}!`) : null });
       aggiornaGM();
       await attendi(su ? 9000 : 8000);
-      await conto();
+      if (!SEMAFORO.includes(k)) await conto();   // gran premio e autoscontri hanno già le 5 luci
       fase = 'mg';
       let risultati;
       try { risultati = await eseguiMg(k); }
@@ -936,7 +938,7 @@ export default {
       risultati = (risultati || giocanti.map(p => ({ id: p.id, v: 0, testo: '—', zero: true }))).filter(r => P(r.id));
       await mostraRisultati(m, risultati);
     }
-    const u_bust = u => u.sq ? `<span class="pt-sqb big" style="--sq:${u.col}">${u.e}</span>` : renderBust(avatarU(u), { size: 90, emote: 'arrabbiato' });
+    const u_bust = u => u.sq ? `<span class="pt-sqb big" style="--sq:${u.col}">${eimg(u.e)}</span>` : renderBust(avatarU(u), { size: 90, emote: 'arrabbiato' });
     async function conto() {
       for (const n of [3, 2, 1]) {
         ctx.stage.querySelector('.pt')?.insertAdjacentHTML('beforeend', `<div class="pt-conto"><b>${n}</b></div>`);
@@ -1445,7 +1447,6 @@ export default {
     //  la fisica gira qui sulla TV (con orologio(): la pausa ferma tutto).
     // ======================================================
     const JOY_INFO = {
-      tiro: { e: '🦆', t: 'Inclina per muovere il mirino', tasto: '🔫 SPARA' },
       labirinto: { e: '🌀', t: 'Inclina per far rotolare la pallina' },
     };
     function joyAvvia(k) {
@@ -1475,28 +1476,32 @@ export default {
     const aggChip = (id, txt) => { const c = ctx.stage.querySelector(`.pt-jc[data-id="${id}"] i`); if (c && c.textContent !== txt) c.textContent = txt; };
 
     // ---------- 🏎️ Gran Premio ----------
-    // (14/12, Marco) telefono in ORIZZONTALE come un volante + pedali GAS / FRENO; prima del via la
-    // griglia di partenza dice a ognuno il colore della sua auto (anche sul telefono)
-    const NOMI_COL = { '#FF7A6B': 'ROSSA', '#5ED6A8': 'VERDE', '#63B8FF': 'AZZURRA', '#B98BFF': 'VIOLA', '#FFD25C': 'GIALLA', '#FF8FB8': 'ROSA', '#FFA45C': 'ARANCIONE', '#7FD3E8': 'CELESTE' };
-    function volanteAvvia(k) {
-      const joy = new Map(giocanti.map(p => [p.id, { x: 0, y: 0, g: 0, f: 0, t: 0, fatti: 0 }]));
-      mgDati = { joy };
-      for (const p of giocanti) ctx.sendTo(p.id, 'mg-volante', { k, col: colore(p), nomeCol: NOMI_COL[colore(p)] || '', e: k === 'auto' ? '🏎️' : '💥' });
+    // (25/12, Marco) niente volante né pedali: solo il joystick col dito dei giochi nuovi ('mg-dito').
+    // Si va dove punta il dito; più lo sposti, più vai forte; se lo togli l'auto rallenta da sola.
+    function ditoAvvia(dati) {
+      const joy = new Map(giocanti.map(p => [p.id, { x: 0, y: 0, t: 0, fatti: 0 }]));
+      mgDati = {
+        dito: (id, d) => { const j = joy.get(id); if (!j) return; const x = Number(d.x) || 0, y = Number(d.y) || 0, n = Math.max(1, Math.hypot(x, y)); j.x = x / n; j.y = y / n; },
+        premi: id => { const j = joy.get(id); if (j) j.t++; },
+      };
+      for (const p of giocanti) ctx.sendTo(p.id, 'mg-dito', { io: p.id, col: colore(p), ...dati });
       return joy;
     }
+    const giroAngolo = a => Math.atan2(Math.sin(a), Math.cos(a));
+    const versoPunto = (o, x, y) => { const d = Math.hypot(x - o.x, y - o.y) || 1; return { x: (x - o.x) / d, y: (y - o.y) / d }; };   // per i robot (__ptAiuto)
     const chipAuto = (p, txt) => `<span class="pt-jc auto" data-id="${p.id}" style="--c:${colore(p)}"><em class="pt-minicar"></em>${renderBust(p.avatar, { size: 34 })}<b>${esc(p.name)}</b><i>${txt}</i></span>`;
     // semaforo da F1: 5 luci che si accendono, poi si spengono = VIA (intanto ognuno guarda il suo colore)
     async function semaforo(box) {
-      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><div class="gira"><span>📱</span><b>GIRATE IL TELEFONO IN ORIZZONTALE</b><small>volante a sinistra, col dito · 🛑 freno e 🚀 gas a destra</small></div><p>🎨 Guarda il colore della tua auto sul telefono!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
+      box.insertAdjacentHTML('beforeend', `<div class="pt-f1"><p>🎨 Guarda il colore della tua auto sul telefono!</p><div class="luci">${'<i></i>'.repeat(5)}</div></div>`);
       const f1 = box.querySelector('.pt-f1');
-      await attendi(2600);
+      await attendi(1800);
       for (const l of f1.querySelectorAll('.luci i')) { l.classList.add('on'); sfx.tick(); await attendi(650); }
       await attendi(500 + Math.random() * 700);
       f1.classList.add('via'); f1.querySelector('p').textContent = 'VIA!'; sfx.tock();
       setTimeout(() => f1.remove(), 900);
     }
     async function mgAuto() {
-      const joy = volanteAvvia('auto');
+      const joy = ditoAvvia({ e: '🏎️', testo: 'Vai dove punta il dito!' });
       const W = 1480, H = 580, CX = 740, L = 430, R = 210, TOP = 80, LARGA = 120, GIRI = 3;
       const pts = [];
       const seg = (n, f) => { for (let i = 0; i < n; i++) pts.push(f(i / n)); };
@@ -1521,6 +1526,7 @@ export default {
       const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-car[data-id="${p.id}"]`)]));
       const disegna = () => { for (const [id, c] of car) { const e = elOf.get(id); if (e) { e.style.transform = `translate(${c.x}px, ${c.y}px)`; e.firstElementChild.style.transform = `translate(-50%, -50%) rotate(${c.a}rad)`; } } };
       disegna();
+      window.__ptAiuto = id => { const c = car.get(id); return c ? versoPunto(c, ...pts[(c.idx + 45) % N]) : null; };
       await semaforo(ctx.stage.querySelector('.pt-auto'));
       let hudT = 0;
       await ciclo(MINIGIOCHI.auto.durata, (dt, tr) => {
@@ -1530,12 +1536,11 @@ export default {
           const fuori = dist > LARGA / 2;
           if (c.fine == null) {
             const vmax = fuori ? 150 : 400;
-            if (j.f) c.v -= (c.v > 0 ? 650 : 260) * dt;            // freno, poi retromarcia
-            else if (j.g) c.v += (c.v < 0 ? 650 : 330) * dt;       // gas
-            else c.v -= Math.sign(c.v) * Math.min(Math.abs(c.v), 130 * dt);
-            if (c.v > vmax) c.v = Math.max(vmax, c.v - 520 * dt);
-            c.v = Math.max(-140, c.v);
-            c.a += j.x * 2.7 * dt * lim(Math.abs(c.v) / 220, 0, 1) * Math.sign(c.v);
+            const forza = Math.min(1, Math.hypot(j.x, j.y)), d = forza > .1 ? giroAngolo(Math.atan2(j.y, j.x) - c.a) : 0;
+            c.a += lim(d, -3.6 * dt, 3.6 * dt);
+            // in curva stretta si rallenta un po'; senza dito l'auto si ferma piano
+            const voglio = forza > .1 ? vmax * forza * Math.max(.35, Math.cos(d)) : 0;
+            c.v = c.v < voglio ? Math.min(voglio, c.v + 340 * dt) : Math.max(voglio, c.v - (forza > .1 ? 520 : 260) * dt);
           } else c.v *= Math.pow(.2, dt);
           c.x = lim(c.x + Math.cos(c.a) * c.v * dt, 10, W - 10); c.y = lim(c.y + Math.sin(c.a) * c.v * dt, 10, H - 10);
           let dd = idx - c.idx; if (dd > N / 2) dd -= N; if (dd < -N / 2) dd += N;
@@ -1561,7 +1566,7 @@ export default {
 
     // ---------- 🦆 Tiro alle papere ----------
     async function mgTiro() {
-      const joy = joyAvvia('tiro');
+      const joy = ditoAvvia({ e: '🦆', testo: 'Mira e spara!', tasto: '💥 SPARA' });
       const W = 1480, H = 560, RIGHE = [120, 270, 420];
       vistaMg('🦆 Tiro alle papere!', `${tempoBar()}${hud(giocanti.map(p => chip(p, '0')).join(''))}<div class="pt-jar pt-tiro" style="width:${W}px;height:${H}px"><div class="onde o1"></div><div class="onde o2"></div>
         ${giocanti.map(p => `<div class="pt-mira" data-id="${p.id}" style="--c:${colore(p)}"><i></i>${renderBust(p.avatar, { size: 30 })}</div>`).join('')}</div>`);
@@ -1580,6 +1585,11 @@ export default {
       };
       const scritta = (x, y, t, cl) => { const s = document.createElement('b'); s.className = 'pt-colpo ' + cl; s.textContent = t; s.style.left = x + 'px'; s.style.top = y + 'px'; ar.appendChild(s); setTimeout(() => s.remove(), 900); };
       let hudT = 0;
+      window.__ptAiuto = id => {
+        const m = mira.get(id); if (!m) return null;
+        const b = bersagli.filter(b => b.tipo !== 'bomba' && b.x > 0 && b.x < W).sort((p, q) => Math.hypot(p.x - m.x, p.y - m.y) - Math.hypot(q.x - m.x, q.y - m.y))[0]; if (!b) return { x: 0, y: 0 };
+        const x = b.x + b.v * .25, dd = Math.hypot(x - m.x, b.y - m.y), v = versoPunto(m, x, b.y), k = Math.min(1, dd / 160); return { x: v.x * k, y: v.y * k, spara: dd < 60 };
+      };
       await ciclo(MINIGIOCHI.tiro.durata, (dt, tr) => {
         if (tr >= prossimo && bersagli.length < 9) { nuovo(tr); prossimo = tr + .35 + Math.random() * .5; }
         for (const b of bersagli) { b.x += b.v * dt; b.onda += dt * 5; b.e.style.transform = `translate(${b.x}px, ${b.y + Math.sin(b.onda) * 8}px)`; }
@@ -1673,9 +1683,9 @@ export default {
     }
 
     // ---------- 💥 Autoscontri ----------
-    // autoscontri veri: volante + GAS/FRENO (retromarcia), l'auto va dove punta il muso ma dopo un urto scivola
+    // autoscontri veri: joystick col dito, l'auto va dove punta il muso ma dopo un urto scivola
     async function mgScontri() {
-      const joy = volanteAvvia('scontri');
+      const joy = ditoAvvia({ e: '💥', testo: 'Vai dove punta il dito!' });
       const W = 1480, H = 580, CX = W / 2, CY = H / 2, R0 = 275, RMIN = 140, RP = 30;
       vistaMg('💥 Autoscontri: buttali fuori!', `${tempoBar()}${hud(giocanti.map(p => chipAuto(p, 'in pista')).join(''))}<div class="pt-jar pt-sco" style="width:${W}px;height:${H}px"><div class="pt-ring"></div>
         ${giocanti.map(p => `<div class="pt-disco" data-id="${p.id}" style="--c:${colore(p)}"><i class="muso"></i>${renderBust(p.avatar, { size: 54 })}</div>`).join('')}</div>`);
@@ -1685,6 +1695,11 @@ export default {
       const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-disco[data-id="${p.id}"]`)]));
       const disegna = () => { for (const [id, d] of dis) { const e = elOf.get(id); if (!e || d.fuori != null) continue; e.style.transform = `translate(${d.x}px, ${d.y}px)`; e.firstElementChild.style.transform = `rotate(${d.h}rad)`; } };
       disegna();
+      window.__ptAiuto = id => {
+        const d = dis.get(id); if (!d) return null;
+        if (Math.hypot(d.x - CX, d.y - CY) > Rr - 95) return versoPunto(d, CX, CY);
+        const q = vivi().filter(o => o !== d).sort((a, b) => Math.hypot(a.x - d.x, a.y - d.y) - Math.hypot(b.x - d.x, b.y - d.y))[0]; return q ? versoPunto(d, q.x, q.y) : { x: 0, y: 0 };
+      };
       await semaforo(ctx.stage.querySelector('.pt-sco'));
       let Rr = R0, hudT = 0;
       const vivi = () => [...dis.values()].filter(d => d.fuori == null);
@@ -1695,10 +1710,11 @@ export default {
           const d = dis.get(p.id), j = joy.get(p.id); if (!d || d.fuori != null) continue;
           const fx = Math.cos(d.h), fy = Math.sin(d.h);
           let av = d.vx * fx + d.vy * fy, lat = -d.vx * fy + d.vy * fx;          // velocità in avanti e di lato
-          if (j.f) av -= (av > 0 ? 700 : 300) * dt; else if (j.g) av += (av < 0 ? 700 : 420) * dt; else av -= Math.sign(av) * Math.min(Math.abs(av), 160 * dt);
-          av = lim(av, -170, Math.max(330, av - 300 * dt));                        // dopo una spinta si può andare più forte per un attimo
+          const forza = Math.min(1, Math.hypot(j.x, j.y)), gira = forza > .1 ? giroAngolo(Math.atan2(j.y, j.x) - d.h) : 0;
+          if (forza > .1) av += (av < 0 ? 700 : 460) * dt * forza * Math.max(.15, Math.cos(gira)); else av -= Math.sign(av) * Math.min(Math.abs(av), 200 * dt);
+          av = lim(av, -400, Math.max(330, av - 300 * dt));                        // dopo una spinta si può andare più forte per un attimo
           lat *= Math.max(0, 1 - 3.2 * dt);                                          // le gomme "tengono" piano piano
-          d.h += j.x * 3.1 * dt * lim(Math.abs(av) / 150, .25, 1) * (av < -5 ? -1 : 1);
+          d.h += lim(gira, -4.6 * dt, 4.6 * dt);
           const nx = Math.cos(d.h), ny = Math.sin(d.h);
           d.vx = nx * av - ny * lat; d.vy = ny * av + nx * lat;
           d.x += d.vx * dt; d.y += d.vy * dt;
@@ -1963,10 +1979,10 @@ export default {
         else if (d.a === 'calcolo' && mgAttuale === 'calcolo') mgDati?.agg?.(p.id, { ok: Number(d.ok) || 0, ko: Number(d.ko) || 0, fine: !!d.fine });
         else if (d.a === 'gregge' && mgAttuale === 'gregge') mgDati?.agg?.(p.id, Math.round(Number(d.k)));
         else if (d.a === 'incassa' && mgAttuale === 'incassa') mgDati?.agg?.(p.id);
-        else if ((d.a === 'dito' || d.a === 'premi') && NUOVI[mgAttuale]) mgDati?.[d.a]?.(p.id, d);
+        else if ((d.a === 'dito' || d.a === 'premi')) mgDati?.[d.a]?.(p.id, d);
         else if (d.a === 'joy' && mgDati?.joy?.has(p.id)) {
           const j = mgDati.joy.get(p.id), num = (v, a) => Math.max(-a, Math.min(a, Number(v) || 0));
-          j.x = num(d.x, 1); j.y = num(d.y, 1); j.g = d.g ? 1 : 0; j.f = d.f ? 1 : 0;
+          j.x = num(d.x, 1); j.y = num(d.y, 1); 
           const t = Math.round(Number(d.t) || 0); if (t > j.t) j.t = Math.min(t, j.t + 3);
         }
         else if (d.a === 'simon' && mgAttuale === 'simon') mgDati?.agg?.(p.id, { ok: !!d.ok, ms: Number(d.ms) || 0 });
@@ -2228,71 +2244,6 @@ export default {
       pulizia.push(() => { T.joyDito = null; });
     } else if (view === 'mg-dito' || view === 'mg-premi') {
       telefonoNuovi(view, d, api, { root, esc, T, pulizia, bloccaGesti });
-    } else if (view === 'mg-volante') {
-      // 🏎️ CONTROLLER IN ORIZZONTALE, SEMPRE FERMO (Marco, 22/12): volante a SINISTRA mosso SOLO col dito,
-      // FRENO e GAS tutti e due a DESTRA. Niente sensori: inclinare o girare il telefono non cambia nulla.
-      // Copre tutto lo schermo (fuori dal root, sopra l'header); con lo schermo in verticale è disegnato
-      // girato di 90°, sempre dallo stesso lato.
-      root.innerHTML = `<div class="ptp ptp-vol-attesa"></div>`;
-      const fs = document.createElement('div');
-      fs.className = 'ptp-volfs';
-      fs.style.setProperty('--c', d.col);
-      fs.innerHTML = `<div class="ptp-volin">
-        <div class="ptp-vsterzo">
-          <div class="ptp-vauto"><em class="pt-minicar"></em><b>${esc(d.nomeCol)}</b></div>
-          <div class="ptp-volante"><div class="ruota"><i class="raggio r1"></i><i class="raggio r2"></i><i class="raggio r3"></i><i class="mozzo">${d.e}</i></div></div>
-        </div>
-        <button class="ptp-vped freno"><span>🛑</span><b>FRENO</b></button>
-        <button class="ptp-vped gas"><span>🚀</span><b>GAS</b></button>
-      </div>`;
-      document.body.appendChild(fs);
-      pulizia.push(() => fs.remove());
-      const verticale = () => innerHeight > innerWidth;
-      // iPhone non lascia bloccare la rotazione: se lo schermo si gira da solo, giriamo il disegno al contrario
-      // (90° − angolo dello schermo), così i comandi restano FERMI rispetto al telefono, nei due versi
-      let giro = 90, dito = null, raf = 0, prima = 0;
-      const ridisegna = () => { if (!raf) { prima = performance.now(); raf = requestAnimationFrame(() => disegna()); } };
-      const ridim = () => {
-        const v = verticale(), ang = ((Number(window.orientation ?? screen.orientation?.angle) || 0) + 360) % 360;
-        const telefono = (ang % 180 === 0) === v;                    // tablet/computer coi gradi contati dal lato lungo: solo dritto
-        const nuovo = telefono ? 90 - ang : v ? 90 : 0;
-        if (nuovo !== giro) { dito = null; ridisegna(); }                             // le coordinate del dito cambiano: si ricomincia
-        giro = nuovo; fs.classList.toggle('vert', v); fs.style.setProperty('--giro', giro + 'deg');
-      };
-      ridim();
-      addEventListener('resize', ridim); addEventListener('orientationchange', ridim); screen.orientation?.addEventListener?.('change', ridim);
-      pulizia.push(() => { removeEventListener('resize', ridim); removeEventListener('orientationchange', ridim); screen.orientation?.removeEventListener?.('change', ridim); });
-      bloccaGesti(fs);
-      const ruota = fs.querySelector('.ruota'), sterzo = fs.querySelector('.ptp-vsterzo');
-      let x = 0, finto = false, g = 0, f = 0, inviato = '';
-      const cl = v => Math.max(-1, Math.min(1, v));
-      // si trascina di lato in tutta la metà sinistra: conta quanto ci si sposta da dove si è appoggiato il dito
-      const lungo = e => giro === 90 ? e.clientY : giro === -90 ? -e.clientY : giro === 0 ? e.clientX : -e.clientX;       // il lato lungo del disegno
-      const corsa = () => Math.max(60, Math.min(110, ruota.offsetWidth * .5));   // spostamento per lo sterzo pieno
-      sterzo.addEventListener('pointerdown', e => { e.preventDefault(); if (dito) return; dito = { id: e.pointerId, p0: lungo(e), v0: x }; try { sterzo.setPointerCapture(e.pointerId); } catch (z) {} });
-      sterzo.addEventListener('pointermove', e => { if (dito?.id === e.pointerId) { x = cl(dito.v0 + (lungo(e) - dito.p0) / corsa()); ridisegna(); } });
-      const lascia = e => { if (dito?.id === e.pointerId) { dito = null; ridisegna(); } };
-      for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) sterzo.addEventListener(t, lascia);
-      const pedale = (b, su) => {
-        const on = ev => { ev.preventDefault(); su(1); b.classList.add('giu'); api.vibrate(10); manda(true); try { b.setPointerCapture(ev.pointerId); } catch (z) {} };
-        const off = () => { su(0); b.classList.remove('giu'); manda(true); };
-        b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
-      };
-      pedale(fs.querySelector('.gas'), v => { g = v; });
-      pedale(fs.querySelector('.freno'), v => { f = v; });
-      const manda = forza => { const m = `${x.toFixed(2)},${g},${f}`; if (forza || m !== inviato) { inviato = m; api.send({ a: 'joy', x: +x.toFixed(2), y: 0, g, f, t: 0 }); } };
-      const it = setInterval(() => manda(false), 66); pulizia.push(() => { clearInterval(it); api.send({ a: 'joy', x: 0, y: 0, g: 0, f: 0, t: 0 }); });
-      // 🔋 si disegna solo mentre il volante si muove (dito, o ritorno al centro)
-      const disegna = () => {
-        raf = 0;
-        const ora = performance.now(), dt = ora - prima; prima = ora;
-        if (!dito && !finto && x) x = Math.abs(x) < .03 ? 0 : x * Math.exp(-dt / 45);   // lasciato: torna dritto in ~0,15 s
-        ruota.style.transform = `rotate(${x * 90}deg)`;
-        if (!dito && !finto && x) ridisegna();
-      };
-      pulizia.push(() => cancelAnimationFrame(raf));
-      T.volFinto = (sx, sg, sf) => { if (sx != null) { finto = true; x = cl(sx); ridisegna(); } g = sg ? 1 : 0; f = sf ? 1 : 0; };   // robot del collaudo
-      pulizia.push(() => { T.volFinto = null; });
     } else if (view === 'mg-frittata') {
       // 🍳 lancetta avanti e indietro: tocca nel verde
       root.innerHTML = `<div class="ptp ptp-fritt"><p class="ptp-t">🍳 Lancio <span class="nl">1</span>/${d.lanci}</p><div class="ptp-padella"><span>🍳</span></div>

@@ -6,8 +6,9 @@
 //  Niente sensori: il telefono non si inclina mai.
 //  window.__ptAiuto(id) = la mossa giusta adesso: la leggono SOLO i robot del laboratorio e del collaudo.
 // ============================================================
+import { eimg } from '../../js/emoji.js';
 export const NUOVI = {
-  isole: { nome: 'Isole colorate', e: '🏝️', regole: 'Quando esce un colore, corri lì! Tutto il resto affonda. Trascina il dito per muoverti.', durata: 110 },
+  isole: { nome: 'Isole colorate', e: '🏝️', regole: 'Quando esce un colore, corri lì: tutto il resto affonda! 5 round, un punto ogni volta che ti salvi. Trascina il dito per muoverti.', durata: 60 },
   corda: { nome: 'La corda infuocata', e: '🔥', regole: 'Tocca per saltare la corda di fuoco. Occhio: accelera e rallenta a tradimento! Vince chi resta in piedi.', durata: 50 },
   libro: { nome: 'Il libro gigante', e: '📖', regole: 'La pagina ti cade addosso: mettiti sotto un buco! Trascina il dito per muoverti.', durata: 90 },
   bandiere: { nome: 'Bandierine', e: '🚩', regole: 'Alza la stessa bandiera del capitano, subito! Se fa una finta non toccare niente: chi sbaglia è fuori.', durata: 0 },
@@ -80,24 +81,27 @@ export function creaNuovi(kit) {
   // ======================================================
   const COL = [['ROSSO', '#FF5A5F', '🍓'], ['GIALLO', '#FFD23F', '🍋'], ['VERDE', '#39C46E', '🍀'], ['BLU', '#3E7BFA', '🐳'], ['VIOLA', '#A05CF0', '🍇'], ['ARANCIONE', '#FF9233', '🍊'], ['ROSA', '#FF9BCB', '🌸'], ['BIANCO', '#F7F3EA', '🥥']];
   async function isole() {
-    const W = 1480, H = 600, CX = W / 2, CY = H / 2, RX = 520, RY = 280, F = .36, N = 8;
+    const W = 1480, H = 600, CX = W / 2, CY = H / 2, RX = 520, RY = 280, F = .36, N = 8, ROUND = 5;
     const pt = (a, r) => [CX + Math.cos(a) * RX * r, CY + Math.sin(a) * RY * r];
     const giro8 = Math.PI * 2 / N;
     const spicchio = i => {
       const a = i * giro8, b = a + giro8, [x1, y1] = pt(a, F), [x2, y2] = pt(a, 1), [x3, y3] = pt(b, 1), [x4, y4] = pt(b, F);
       return `M${x1} ${y1}L${x2} ${y2}A${RX} ${RY} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${RX * F} ${RY * F} 0 0 0 ${x1} ${y1}Z`;
     };
-    vistaMg('🏝️ Isole colorate', `${hudVivi()}<div class="pt-jar pt-iso" style="width:${W}px;height:${H}px">
-      <svg viewBox="0 0 ${W} ${H}">${[...Array(N)].map((_, i) => { const [x, y] = pt((i + .5) * giro8, .84); return `<g class="sp" data-i="${i}"><path class="sotto" d="${spicchio(i)}" transform="translate(0 14)"/><path class="sopra" d="${spicchio(i)}"/><text x="${x}" y="${y}">?</text></g>`; }).join('')}</svg>
+    vistaMg('🏝️ Isole colorate', `${hud(G().map(p => chip(p, '0 punti')).join(''))}<div class="pt-jar pt-iso" style="width:${W}px;height:${H}px">
+      <svg viewBox="0 0 ${W} ${H}">${['sotto', 'sopra'].map(q => [...Array(N)].map((_, i) => `<g class="sp ${q}" data-i="${i}"><path d="${spicchio(i)}" ${q === 'sotto' ? 'transform="translate(0 14)"' : ''}/></g>`).join('')).join('')}</svg>${[...Array(N)].map((_, i) => { const [x, y] = pt((i + .5) * giro8, .84); return `<span class="fr" data-i="${i}" style="left:${x}px;top:${y}px"></span>`; }).join('')}
       <div class="pt-isoc"><span>🌴</span></div>${G().map(p => omino(p)).join('')}</div>`);
-    const sp = [...jar().querySelectorAll('.sp')], centro = jar().querySelector('.pt-isoc');
+    const sp = [...jar().querySelectorAll('.sp')], fr = [...jar().querySelectorAll('.fr')], centro = jar().querySelector('.pt-isoc');
+    // nessuno esce: 5 round per tutti, chi cade torna su al round dopo. A pari punti conta chi arriva prima
+    const punti = new Map(G().map(p => [p.id, { ok: 0, ms: 0, qui: 0 }]));
     const m = omini(G(), (i, n) => pt(i / n * Math.PI * 2 + .2, .68));
     tutti('mg-dito', { e: '🏝️', testo: 'Corri sul colore giusto!' });
-    let colori = [], g = 0, stato = 'libero', scade = 1.6, giusto = null, ultimoTic = 0;
+    let colori = [], g = 0, stato = 'libero', scade = 1.6, giusto = null, ultimoTic = 0, conta = Infinity;
     const dipingi = () => {
-      const quanti = g < 2 ? 4 : g < 4 ? 6 : 8, c = mescola(COL).slice(0, quanti);
+      const quanti = [4, 5, 6, 8, 8][g] || 8, c = mescola(COL).slice(0, quanti);
       colori = mescola([...Array(N)].map((_, i) => c[i % quanti]));
-      sp.forEach((s, i) => { s.style.setProperty('--s', colori[i][1]); s.querySelector('text').textContent = colori[i][2]; s.classList.remove('giu'); });
+      sp.forEach(s => { s.style.setProperty('--s', colori[s.dataset.i][1]); s.classList.remove('giu'); });
+      fr.forEach((s, i) => { s.innerHTML = eimg(colori[i][2]); s.classList.remove('giu'); });
     };
     const spicchioDi = o => { let a = Math.atan2((o.y - CY) / RY, (o.x - CX) / RX); if (a < 0) a += Math.PI * 2; return Math.floor(a / giro8) % N; };
     dipingi();
@@ -116,23 +120,28 @@ export function creaNuovi(kit) {
         o.x = CX + u / r * r2 * RX; o.y = CY + v / r * r2 * RY;
       }
       if (stato === 'via') {
+        for (const o of inPiedi(m)) { const q = punti.get(o.id); if (colori[spicchioDi(o)] !== giusto) q.qui = 0; else q.qui ||= tr; }
         const resta = scade - tr; centro.style.setProperty('--t', lim(resta / (scade - centro.da), 0, 1));
         if (tr - ultimoTic > .5) { ultimoTic = tr; sfx.tick(); }
       }
       if (tr >= scade) {
         if (stato === 'libero') {
           stato = 'via'; g++; giusto = uno(colori);
-          centro.da = tr; scade = tr + Math.max(1.75, 3.7 - g * .24);
+          centro.da = tr; scade = tr + [3.4, 3, 2.6, 2.2, 1.9][g - 1];
           centro.className = 'pt-isoc via'; centro.style.setProperty('--s', giusto[1]); centro.innerHTML = `<span>${giusto[2]}</span><b>${giusto[0]}</b>`;
-          titolo(`🏝️ Tutti su ${giusto[0]}!`); sfx.whoosh();
-        } else if (stato === 'via') { stato = 'giu'; scade = tr + 1.5; sp.forEach((s, i) => s.classList.toggle('giu', colori[i] !== giusto)); sfx.tock(); }
-        else { stato = 'libero'; giusto = null; scade = tr + Math.max(.7, 1.4 - g * .05); dipingi(); centro.className = 'pt-isoc'; centro.innerHTML = '<span>🌴</span>'; titolo('🏝️ Pronti…'); }
+          titolo(`🏝️ Round ${g} di ${ROUND}: ${giusto[0]}!`); sfx.whoosh();
+        } else if (stato === 'via') { stato = 'giu'; scade = tr + 1.5; conta = tr + 1.2; for (const s of [...sp, ...fr]) s.classList.toggle('giu', colori[s.dataset.i] !== giusto); sfx.tock(); }
+        else if (g >= ROUND) stato = 'fine';
+        else { stato = 'libero'; giusto = null; scade = tr + 1.5; dipingi();
+          for (const o of m.values()) if (o.fuori != null) { o.fuori = null; o.el.classList.remove('affonda'); [o.x, o.y] = pt(caso(0, Math.PI * 2), .68); o.vx = o.vy = 0; }
+          centro.className = 'pt-isoc'; centro.innerHTML = '<span>🌴</span>'; titolo('🏝️ Pronti…'); }
       }
-      if (stato === 'giu') for (const o of inPiedi(m)) if (colori[spicchioDi(o)] !== giusto) elimina(o, g, 'affonda');
+      if (stato === 'giu') for (const o of inPiedi(m)) if (colori[spicchioDi(o)] !== giusto) { o.fuori = g; o.el.classList.add('affonda'); sfx.buzzer(); scritta(o.x, o.y - 20, '💦'); }
+      if (stato === 'giu' && tr >= conta) { conta = Infinity; for (const o of inPiedi(m)) { const q = punti.get(o.id); q.ok++; q.ms += Math.max(0, q.qui - centro.da); aggChip(o.id, q.ok === 1 ? '1 punto' : `${q.ok} punti`); scritta(o.x, o.y - 40, '+1'); } }
       disegna(m);
-    }, () => inPiedi(m).length <= 1 && stato !== 'via');
-    await attendi(1200);
-    return classificaGiri(m, v => `in acqua al giro ${v}`);
+    }, () => stato === 'fine');
+    await attendi(700);
+    return [...punti].map(([id, q]) => ({ id, v: q.ok ? q.ok * 1e6 - Math.round(q.ms * 1000) : 0, zero: !q.ok, testo: `${q.ok} round su ${ROUND}` })).sort((a, b) => b.v - a.v);
   }
 
   // ======================================================
