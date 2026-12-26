@@ -9,8 +9,8 @@
         { "t": "indizi", "p": "indizi", "d": "Che piatto è?", "r": "Tiramisù", "v": ["Uova", "Zucchero", "Cacao", "Caffè", "Mascarpone", "Savoiardi"] } ] },
       "3": { "titolo": "Dinne 10", "q": [
         { "t": "elenco", "p": "dieci", "d": "Dimmi 10 formati di pasta", "v": ["Spaghetti", "Penne", "Rigatoni", "Fusilli", "Farfalle", "Orecchiette", "Linguine", "Bucatini", "Tagliatelle", "Pappardelle", "Paccheri", "Trofie", "Conchiglie", "Ziti", "Lasagne", "Mezze maniche"] } ] },
-      "4": { "titolo": "Completa il menù", "q": [
-        { "t": "buchi", "p": "buchi", "d": "Completa il menù romano", "v": [ { "e": "Pasta con pecorino e pepe", "r": "Cacio e pepe" }, { "e": "Carciofi fritti interi", "r": "Alla giudia" }, { "e": "Vitello, prosciutto e salvia", "r": "Saltimbocca" } ] } ] },
+      "4": { "titolo": "Completa la strofa", "q": [
+        { "t": "buchi", "p": "strofa", "d": "Completa la filastrocca", "versi": ["Giro giro [tondo],", "casca il [mondo],", "casca la [terra],", "tutti giù per terra!"], "v": [{ "e": "", "r": "tondo" }, { "e": "", "r": "mondo" }, { "e": "", "r": "terra" }] } ] },
       "5": { "titolo": "Dove siamo?", "q": [
         { "t": "foto", "p": "foto", "d": "In che città siamo?", "r": "Napoli", "foto": "emoji:🍕🌋🌊" } ] },
       "6": { "titolo": "Articolo del passato", "q": [
@@ -26,8 +26,9 @@
         { "t": "indizi", "p": "indizi", "d": "Che pianeta è?", "r": "Marte", "v": ["È roccioso", "Ha due lune", "Ha il vulcano più alto", "È il quarto dal Sole", "È rosso"] } ] },
       "3": { "titolo": "Dinne 10", "q": [
         { "t": "elenco", "p": "dieci", "d": "Dimmi 10 corpi del Sistema Solare", "v": ["Sole", "Mercurio", "Venere", "Terra", "Marte", "Giove", "Saturno", "Urano", "Nettuno", "Plutone", "Luna", "Europa", "Titano", "Io", "Ganimede", "Cerere"] } ] },
-      "4": { "titolo": "Completa la missione", "q": [
-        { "t": "buchi", "p": "buchi", "d": "Completa l'equipaggio di Apollo 11", "v": [ { "e": "Primo sulla Luna", "r": "Neil Armstrong" }, { "e": "Secondo sulla Luna", "r": "Buzz Aldrin" }, { "e": "Rimasto in orbita", "r": "Michael Collins" } ] } ] },
+      "4": { "titolo": "Chi l'ha detto?", "q": [
+        { "t": "frase", "p": "frase", "d": "Chi l'ha detto?", "f": "Un piccolo passo per un uomo, un grande balzo per l'umanità", "r": "Neil Armstrong" },
+        { "t": "frase", "p": "frase", "d": "Chi l'ha detto?", "f": "Eppur si muove", "r": "Galileo Galilei" } ] },
       "5": { "titolo": "Che cos'è?", "q": [
         { "t": "foto", "p": "foto", "d": "Che cosa sta succedendo?", "r": "Eclissi di Sole", "foto": "emoji:🌞🌑🌍" } ] },
       "6": { "titolo": "Articolo del passato", "q": [

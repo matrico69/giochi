@@ -289,7 +289,7 @@ export default {
       ctx.phoneWait(null, { title: `Tocca a ${c.nome}`, text: 'Guarda la TV 📺', emoji: '🎙️' });
       ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: `${c.categoria || s.titolo} · rispondi a voce 🎤`, emoji: '🎙️' });
       await ctx.sleep(3600); if (!vivo) return;
-      const FAI = { opzioni, indizi, foto: secca, buchi, elenco, mastro };
+      const FAI = { opzioni, indizi, foto: secca, frase, buchi, elenco, mastro };
       for (const [i, q] of s.q.entries()) {
         ora.i = i;
         await FAI[q.t](q); if (!vivo) return;
@@ -394,6 +394,13 @@ export default {
       soluzioneFoto(q);
       await esito(ok, q.r, q.n, ok ? P.si : P.no);
     }
+    // 4) chi l'ha detto: una frase per volta, risposta a voce (autore, personaggio, opera…)
+    async function frase(q) {
+      const P = set.dati.punti.frase || PUNTI_BASE.frase, l = q.f.length;
+      scena(`<h2 class="st-dom">${esc(q.d)}</h2><blockquote class="st-frase ${l > 260 ? 'fitta' : l > 120 ? 'media' : ''}">${esc(q.f)}</blockquote>`, { vale: `⭐ ${P.si}` });
+      const ok = await giudizio(q, P); if (!vivo) return;
+      await esito(ok, q.r, q.n, ok ? P.si : P.no);
+    }
     async function giudizio(q, P) {
       ctx.setQuestion({ titolo: `Risposta: ${q.r}`, testo: q.d, nota: q.n });
       for (;;) {
@@ -408,12 +415,15 @@ export default {
     // 4 e 6) cose da completare: foto con parti nascoste, o articolo col testo oscurato.
     // L'articolo (stage 6) ha il giornale a tutta altezza; alla fine diventa quello intero (`fotoSol`)
     async function buchi(q) {
-      const P = set.dati.punti[q.p], prese = new Set(), giornale = q.p === 'articolo';
+      const P = set.dati.punti[q.p] || PUNTI_BASE[q.p], prese = new Set(), giornale = q.p === 'articolo';
       let k = 0;
       const lung = (q.testo || '').length;
-      const art = q.testo ? `<div class="st-art ${lung > 420 ? 'fitto' : lung > 220 ? 'medio' : ''}">${q.titolo ? `<h3>${esc(q.titolo)}</h3>` : ''}<p>${q.testo.split(/(\[[^\]]+\])/).map(x => /^\[[^\]]+\]$/.test(x) ? `<mark data-b="${k}">${++k}</mark>` : esc(x)).join('')}</p></div>` : '';
+      const coperte = t => t.split(/(\[[^\]]+\])/).map(x => /^\[[^\]]+\]$/.test(x) ? `<mark data-b="${k}">${++k}</mark>` : esc(x)).join('');
+      // strofa di canzone: un verso per riga (`versi`), con la foto o l'audio accanto se c'è
+      const art = q.versi ? `<div class="st-strofa ${q.versi.length > 6 ? 'fitta' : ''}">${q.versi.map(x => `<p>${coperte(x)}</p>`).join('')}</div>` : q.testo ? `<div class="st-art ${lung > 420 ? 'fitto' : lung > 220 ? 'medio' : ''}">${q.titolo ? `<h3>${esc(q.titolo)}</h3>` : ''}<p>${coperte(q.testo)}</p></div>` : '';
       const voci = art ? '' : `<div class="st-voci">${q.v.map((x, i) => `<div data-b="${i}"><b>${i + 1}</b><span>${x.e ? `<small>${esc(x.e)}</small>` : ''}<em>?</em></span></div>`).join('')}</div>`;
-      scena(`${art || figura(q.foto)}<div class="st-lato"><h2 class="st-dom">${esc(q.d || 'Completa')}</h2>${voci}</div>`, { vale: `⭐ ${P.si} l'una`, classe: giornale ? 'giornale' : q.foto || art ? 'con-fig' : '' });
+      const lato = `<div class="st-lato"><h2 class="st-dom">${esc(q.d || (q.versi ? 'Completa la strofa' : 'Completa'))}</h2>${voci}${q.versi ? figura(q.foto) : ''}</div>`;
+      scena(q.versi ? lato + art : (art || figura(q.foto)) + lato, { vale: `⭐ ${P.si} l'una`, classe: q.versi ? 'strofa' : giornale ? 'giornale' : q.foto || art ? 'con-fig' : '' });
       // la foto intera si carica subito, così alla fine compare senza scatti
       const intera = giornale && !art && q.fotoSol && indirizzo(q.fotoSol);
       if (intera) $('.st-fig')?.insertAdjacentHTML('beforeend', `<img class="intera" src="${esc(intera.src)}" alt="">`);
