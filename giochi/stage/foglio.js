@@ -125,12 +125,12 @@ export function daFogli(fogli) {
     for (const n of sei ? [2, 4, 5, 6] : [2, 4, 5]) {
       const lista = s.righe(n, /^\d+$/), t = TIPI[norm(s.get(n, 'tipo')).replace(/’/g, "'").replace(/\?$/, '')], titolo = s.get(n, 'titolo') || 'Stage speciale', morto = norm(s.get(n, 'tipo')).startsWith("com'e") || norm(s.get(n, 'tipo')).startsWith('com’e');
       if (norm(s.get(n, 'tipo')) === 'altro' || (!t && s.get(n, 'come funziona'))) { no(n, 'gioco nuovo, ancora da costruire'); continue; }
-      // prima domanda nelle colonne B-C, seconda (se c'è) nelle D-E
-      [0, 2].forEach((k, i) => {
+      // prima domanda nelle colonne B-C, seconda e terza (se ci sono) nelle D-E e F-G
+      [0, 2, 4].forEach((k, i) => {
         const d = s.get(n, 'domanda', k), r = s.get(n, 'risposta', k), foto = s.get(n, 'foto', k);
         const v = lista.map(x => [x[k] || '', x[k + 1] || '']).filter(x => x[0] || x[1]);
         if (!r && !foto && !v.length && (!d || t)) return;      // il foglio nuovo ha già tipo e domanda: vuoto = ancora da scrivere
-        const quale = `la ${i ? 'seconda' : 'prima'} domanda`;
+        const quale = `la ${['prima', 'seconda', 'terza'][i]} domanda`;
         if (!t) { if (!i) no(n, 'scegli il tipo di gioco'); return; }
         const q = { t, p: t === 'opzioni' ? 'secche' : t, d, r, foto, fotoSol: s.get(n, 'soluzione', k), n: s.get(n, 'curiosita', k) };
         // una riga = una frase, ognuna è una domanda

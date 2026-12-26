@@ -1,4 +1,4 @@
 // Versione pubblicata: si cambia INSIEME a ogni modifica al gioco (vedi note/varie.md, "Avviso aggiornamento").
 // v = numero che cresce di 1 · cosa = la novità in poche parole (si legge nell'avviso)
-export const V = 10;
-export const COSA = 'Quiz di Fabio: la finale vera, e Fabio sceglie chi gioca dopo';
+export const V = 11;
+export const COSA = 'Quiz di Fabio: fino a tre domande negli stage a scelta';
