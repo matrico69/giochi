@@ -168,3 +168,8 @@
 .strofa .st-fig.finta { min-height: 0; width: auto; padding: 0 40px; justify-self: center; align-self: center; font-size: 60px; }
 .strofa .st-fig img, .strofa .st-fig video { max-height: 190px; }
 .st.strofa.zoom .st-fig img, .st.strofa.zoom .st-fig video { max-height: 740px; }
+
+/* com'è morto: il nome (e la foto, se c'è) */
+.st-frase.morto { padding: 40px 80px; font-size: 64px; } .st-frase.morto::before { content: '💀'; font-size: 44px; line-height: 76px; }
+.viso .st-frase { justify-self: center; max-width: 100%; padding: 54px 44px 34px; font-size: 46px; }
+.st.viso .st-corpo > .st-fig { grid-row: 1 / span 3; } .viso .st-fig img { max-height: 560px; }

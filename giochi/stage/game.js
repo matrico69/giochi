@@ -394,10 +394,11 @@ export default {
       soluzioneFoto(q);
       await esito(ok, q.r, q.n, ok ? P.si : P.no);
     }
-    // 4) chi l'ha detto: una frase per volta, risposta a voce (autore, personaggio, opera…)
+    // 4) chi l'ha detto (e "com'è morto": un personaggio per volta, con la sua foto se un file si chiama come lui): una frase per volta, risposta a voce (autore, personaggio, opera…)
     async function frase(q) {
       const P = set.dati.punti.frase || PUNTI_BASE.frase, l = q.f.length;
-      scena(`<h2 class="st-dom">${esc(q.d)}</h2><blockquote class="st-frase ${l > 260 ? 'fitta' : l > 120 ? 'media' : ''}">${esc(q.f)}</blockquote>`, { vale: `⭐ ${P.si}` });
+      const viso = q.morto && indirizzo(q.f) ? figura(q.f) : '';
+      scena(`${viso}<h2 class="st-dom">${esc(q.d)}</h2><blockquote class="st-frase ${q.morto ? 'morto' : ''} ${l > 260 ? 'fitta' : l > 120 ? 'media' : ''}">${esc(q.morto ? q.f.toUpperCase() : q.f)}</blockquote>`, { vale: `⭐ ${P.si}`, classe: viso ? 'con-fig viso' : '' });
       const ok = await giudizio(q, P); if (!vivo) return;
       await esito(ok, q.r, q.n, ok ? P.si : P.no);
     }

@@ -76,7 +76,7 @@ export const PUNTI_BASE = {
 };
 const TITOLI = { 1: 'Domande secche', 2: 'Stage speciale', 3: 'Dinne 10', 4: 'Stage speciale', 5: 'Stage speciale', 6: 'Articolo del passato', 7: 'Zona Mastromat' };
 
-const TIPI = { indizi: 'indizi', foto: 'foto', completa: 'buchi', '4 opzioni': 'opzioni', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa' };   // 'Altro' = gioco nuovo, raccontato a parole: va costruito
+const TIPI = { indizi: 'indizi', foto: 'foto', completa: 'buchi', '4 opzioni': 'opzioni', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', "com'e morto": 'frase' };   // 'Altro' = gioco nuovo, raccontato a parole: va costruito
 
 // una pagina = un concorrente. Si legge dalle etichette della colonna A, divise per stage;
 // le celle da B in poi sono quelle che scrive Fabio
@@ -109,8 +109,10 @@ export function daFogli(fogli) {
       metti(1, { t: 'opzioni', p: 'secche', d, r, s: sb, n: x[3] || '' });
     });
 
-    for (const n of [2, 4, 5]) {
-      const lista = s.righe(n, /^\d+$/), t = TIPI[norm(s.get(n, 'tipo')).replace(/’/g, "'").replace(/\?$/, '')], titolo = s.get(n, 'titolo');
+    // lo stage 6 di solito è l'articolo; se la pagina ha "Tipo di gioco" anche lì è un gioco a scelta
+    const sei = !!s.get(6, 'tipo');
+    for (const n of sei ? [2, 4, 5, 6] : [2, 4, 5]) {
+      const lista = s.righe(n, /^\d+$/), t = TIPI[norm(s.get(n, 'tipo')).replace(/’/g, "'").replace(/\?$/, '')], titolo = s.get(n, 'titolo') || 'Stage speciale', morto = norm(s.get(n, 'tipo')).startsWith("com'e") || norm(s.get(n, 'tipo')).startsWith('com’e');
       if (norm(s.get(n, 'tipo')) === 'altro' || (!t && s.get(n, 'come funziona'))) { no(n, 'gioco nuovo, ancora da costruire'); continue; }
       // prima domanda nelle colonne B-C, seconda (se c'è) nelle D-E
       [0, 2].forEach((k, i) => {
@@ -123,8 +125,8 @@ export function daFogli(fogli) {
         // una riga = una frase, ognuna è una domanda
         if (t === 'frase') {
           const intere = v.filter(x => x[0] && x[1]);
-          if (intere.length < v.length) no(n, `${v.length - intere.length === 1 ? 'una frase è incompleta' : 'alcune frasi sono incomplete'} (a sinistra la frase, a destra chi l'ha detta)`);
-          intere.forEach(x => metti(n, { t, p: t, d: d || "Chi l'ha detto?", f: x[0], r: x[1], n: '' }, titolo));
+          if (intere.length < v.length) no(n, `${v.length - intere.length === 1 ? 'una frase è incompleta' : 'alcune frasi sono incomplete'} (a sinistra la frase, a destra chi l'ha detta${morto ? ', o com\'è morto' : ''})`);
+          intere.forEach(x => metti(n, { t, p: t, d: d || (morto ? "Com'è morto?" : "Chi l'ha detto?"), f: x[0], r: x[1], n: '', ...(morto && { morto }) }, titolo));
           return;
         }
         // una riga = un verso, le parole da indovinare tra [parentesi quadre]
@@ -146,8 +148,8 @@ export function daFogli(fogli) {
     const d3 = s.get(3, 'richiesta'), v3 = [...new Set(s.righe(3, /^risposte/).flat().filter(Boolean))];
     if (d3 || v3.length) { if (d3 && v3.length >= 10) metti(3, { t: 'elenco', p: 'dieci', d: d3, v: v3 }); else no(3, 'servono la richiesta e almeno 10 risposte valide'); }
 
-    const foto = s.get(6, 'foto'), scritto = s.get(6, 'testo');
-    const v6 = scritto ? [...scritto.matchAll(/\[([^\]]+)\]/g)].map(m => ({ e: '', r: testo(m[1]) })) : s.righe(6, /^\d+$/).filter(x => x[1]).map(x => ({ e: x[0], r: x[1] }));
+    const foto = !sei && s.get(6, 'foto'), scritto = !sei && s.get(6, 'testo');
+    const v6 = scritto ? [...scritto.matchAll(/\[([^\]]+)\]/g)].map(m => ({ e: '', r: testo(m[1]) })) : sei ? [] : s.righe(6, /^\d+$/).filter(x => x[1]).map(x => ({ e: x[0], r: x[1] }));
     if (foto || scritto || v6.length) {
       if (v6.length && (foto || scritto)) metti(6, { t: 'buchi', p: 'articolo', d: 'Riempi le parti oscurate', foto, fotoSol: s.get(6, 'foto intera') || s.get(6, 'soluzione'), testo: scritto, titolo: s.get(6, 'titolo'), v: v6, n: s.get(6, 'curiosita') });
       else no(6, 'servono la foto con le parole coperte e le parole nascoste, oppure il testo con le [parole nascoste]');
