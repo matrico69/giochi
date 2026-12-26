@@ -451,14 +451,14 @@ export default {
       await conto(prese.size, q.v.length, q.n, prese.size * P.si);
     }
 
-    // 3) dinne 10: Fabio tocca quelle che sente
+    // 3) dinne 10 (o quante dice `tot`): Fabio tocca quelle che sente
     async function elenco(q) {
-      const P = set.dati.punti.dieci, dette = [], TOT = 10;
+      const P = set.dati.punti[q.p] || PUNTI_BASE[q.p], dette = [], TOT = q.tot || 10;
       const valide = [...q.v];
       scena(`<h2 class="st-dom">${esc(q.d)}</h2><div class="st-dieci">${Array.from({ length: TOT }, (_, i) => `<div><b>${i + 1}</b><span></span></div>`).join('')}</div>`, { vale: `⭐ ${P.si} l'una` });
       const disegna = () => ctx.stage.querySelectorAll('.st-dieci > div').forEach((r, i) => { r.classList.toggle('su', !!dette[i]); r.querySelector('span').textContent = (dette[i] || '').toUpperCase(); });
       while (dette.length < TOT) {
-        ctx.setQuestion({ titolo: `Dinne 10 · ${dette.length} di ${TOT}`, testo: q.d, nota: q.n });
+        ctx.setQuestion({ titolo: `${ora.s.titolo} · ${dette.length} di ${TOT}`, testo: q.d, nota: q.n });
         comandi([
           { id: 'altra', label: 'Altra risposta buona', icon: '➕', chiedi: 'Che cosa ha detto?' },
           { id: 'errore', label: 'Sbagliata', icon: '❌', style: 'corallo' }, cmdTempo(P.sec),

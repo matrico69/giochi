@@ -68,6 +68,7 @@ export const PUNTI_BASE = {
   buchi: { si: 5, no: 0, sec: 90 },
   frase: { si: 10, no: 0, sec: 30 },
   strofa: { si: 5, no: 0, sec: 90 },
+  lista: { si: 5, no: 0, sec: 60 },
   dieci: { si: 3, no: 0, sec: 90 },
   articolo: { si: 5, no: 0, sec: 90 },
   facile: { si: 10, no: -30, sec: 60 },
@@ -76,7 +77,7 @@ export const PUNTI_BASE = {
 };
 const TITOLI = { 1: 'Domande secche', 2: 'Stage speciale', 3: 'Dinne 10', 4: 'Stage speciale', 5: 'Stage speciale', 6: 'Articolo del passato', 7: 'Zona Mastromat' };
 
-const TIPI = { indizi: 'indizi', foto: 'foto', completa: 'buchi', '4 opzioni': 'opzioni', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', "com'e morto": 'frase' };   // 'Altro' = gioco nuovo, raccontato a parole: va costruito
+const TIPI = { indizi: 'indizi', foto: 'foto', completa: 'buchi', '4 opzioni': 'opzioni', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', "com'e morto": 'frase', lista: 'lista' };   // 'Altro' = gioco nuovo, raccontato a parole: va costruito
 
 // una pagina = un concorrente. Si legge dalle etichette della colonna A, divise per stage;
 // le celle da B in poi sono quelle che scrive Fabio
@@ -129,6 +130,12 @@ export function daFogli(fogli) {
           intere.forEach(x => metti(n, { t, p: t, d: d || (morto ? "Com'è morto?" : "Chi l'ha detto?"), f: x[0], r: x[1], n: '', ...(morto && { morto }) }, titolo));
           return;
         }
+        // "Dimmi 4 …": quante ne servono lo dice il numero nella domanda; valide = tutte le caselle piene
+        if (t === 'lista') {
+          const valide = [...new Set(v.flat().filter(Boolean))], tot = Math.min(10, +(/\d+/.exec(d)?.[0] || 0) || valide.length);
+          if (!d || valide.length < tot) return no(n, `${quale}: servono la richiesta e almeno ${tot || 1} risposte valide`);
+          return metti(n, { t: 'elenco', p: t, d, v: valide, tot, n: q.n }, titolo);
+        }
         // una riga = un verso, le parole da indovinare tra [parentesi quadre]
         if (t === 'strofa') {
           q.t = 'buchi'; q.versi = v.map(x => x[0]).filter(Boolean);
@@ -170,7 +177,7 @@ export function daFogli(fogli) {
   if (!concorrenti.length) throw new Error('non trovo nessun concorrente: usa il foglio di Fabio e scrivi almeno un nome');
 
   const punti = structuredClone(PUNTI_BASE);
-  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'completa': 'buchi', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', 'dinne 10': 'dieci', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
+  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'completa': 'buchi', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', 'lista': 'lista', 'dinne 10': 'dieci', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
   const num = (x, base) => { const n = parseFloat(String(x ?? '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n) : base; };
   for (const r of fogli[Object.keys(fogli).find(n => norm(n) === 'punti')] || []) {
     const p = punti[VOCI[norm(r?.[0])]]; if (!p) continue;
