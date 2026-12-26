@@ -37,5 +37,21 @@
         "facile": { "d": "Come si chiama la nostra galassia?", "r": "Via Lattea" },
         "media": { "d": "Chi è stato il primo uomo nello spazio?", "r": "Jurij Gagarin" },
         "difficile": { "d": "Come si chiama la luna più grande di Saturno?", "r": "Titano" } } } ] } } }
-  ]
+  ],
+  "finale": { "d10": "Dimmi 10 animali della fattoria", "q": [
+    {"d": "Qual è la capitale della Spagna?", "r": "Madrid"},
+    {"d": "Quanti minuti ci sono in due ore?", "r": "120"},
+    {"d": "Di che colore è lo smeraldo?", "r": "Verde"},
+    {"d": "In che mese è Natale?", "r": "Dicembre"},
+    {"d": "Quante zampe ha un ragno?", "r": "8"},
+    {"d": "Chi ha dipinto la Gioconda?", "r": "Leonardo da Vinci"},
+    {"d": "In che regione è Firenze?", "r": "Toscana"},
+    {"d": "Quanto fa 7 per 8?", "r": "56"},
+    {"d": "Qual è il fiume più lungo d'Italia?", "r": "Po"},
+    {"d": "Quale animale fa il miele?", "r": "Ape"},
+    {"d": "In che anno è caduto il muro di Berlino?", "r": "1989"},
+    {"d": "Quale pianeta è chiamato rosso?", "r": "Marte"},
+    {"d": "Quanti giocatori ha una squadra di calcio in campo?", "r": "11"},
+    {"d": "Che lingua si parla in Brasile?", "r": "Portoghese"},
+    {"d": "Qual è il monte più alto del mondo?", "r": "Everest"} ] }
 }

@@ -3,7 +3,8 @@
 //  Sette stage, ogni concorrente ha le SUE domande sulla materia
 //  in cui è ferrato. Fabio presenta dal pannello game master:
 //  legge, vede le risposte, fa partire il tempo e segna tutto lui.
-//  I concorrenti rispondono a VOCE: il telefono serve solo per le emote.
+//  I concorrenti rispondono a VOCE: il telefono serve solo per le emote
+//  (e in finale per scrivere le 15 risposte secche).
 //  Le domande arrivano da un foglio Excel caricato sulla TV
 //  (foglio.js) e restano in quel browser: MAI nel repo, è pubblico.
 //  Lo stesso set si può rigiocare quante volte si vuole.
@@ -48,7 +49,7 @@ export default {
     ctx.ricorda(() => ({ abito }));
 
     let vivo = true, fase = 'impostazioni', attesa = null, set = null, avvisi = [], errore = '';
-    let conc = [], stato = null, ora = null, guadagno = 0, scelto = 0, sicuro = false;
+    let conc = [], stato = null, ora = null, guadagno = 0, fin = null, setScelto = null;
     const url = new Map();
 
     // ---------------- eventi: i tocchi di Fabio ----------------
@@ -124,6 +125,23 @@ export default {
     }
     async function prova() { avvisi = []; errore = ''; usa({ id: 'prova', dati: { punti: PUNTI_BASE, ...await ctx.loadJSON('prova.json') } }); impostazioni(); }
 
+    // chi fa quale set: Fabio tocca il set e poi il giocatore. Se quello ne aveva già un altro, i due si scambiano
+    const chi = c => ctx.player(c.pid)?.name || c.nome;
+    function assegna(c, pid) { const altro = pid && conc.find(k => k !== c && k.pid === pid); if (altro) altro.pid = c.pid; c.pid = pid || null; }
+    function cmdSet(liberi) {
+      const c = liberi.includes(setScelto) ? setScelto : null;
+      if (!c) return liberi.map(k => ({ id: 'a:' + conc.indexOf(k), label: `Set ${k.nome}: ${k.pid && ctx.player(k.pid) ? 'lo fa ' + chi(k) : 'nessuno'}`, icon: k.pid ? '📱' : '❓', style: 'panna' }));
+      return [
+        ...ctx.players().filter(p => !conc.some(k => k.pid === p.id && !liberi.includes(k))).map(p => { const suo = conc.find(k => k.pid === p.id); return { id: 'g:' + p.id, label: `${p.name}${suo && suo !== c ? ` (ora ha ${suo.nome})` : ''}`, icon: suo === c ? '👉' : '👤', style: suo === c ? 'giallo' : 'cielo' }; }),
+        c.pid && { id: 'g:', label: 'Nessuno', icon: '🚫' }, { id: 'set-no', label: 'Indietro', icon: '↩️' },
+      ];
+    }
+    function toccaSet(id, liberi) {
+      if (id.startsWith('a:') && liberi.includes(conc[+id.slice(2)])) { const c = conc[+id.slice(2)]; setScelto = setScelto === c ? null : c; return true; }
+      if (id === 'set-no') { setScelto = null; return true; }
+      if (id.startsWith('g:') && liberi.includes(setScelto)) { const pid = id.slice(2); if (pid && (!ctx.player(pid) || conc.some(k => k.pid === pid && !liberi.includes(k)))) return true; assegna(setScelto, pid); setScelto = null; return true; }
+      return false;
+    }
     const inGioco = () => conc.filter(c => c.pid && ctx.player(c.pid));
     const pronto = () => !!set && inGioco().length > 0;
 
@@ -131,14 +149,15 @@ export default {
       if (!vivo) return;
       fase = 'impostazioni'; ctx.setQuestion(null);
       const nomeDi = c => ctx.player(c.pid)?.name;
+      if (!conc.includes(setScelto)) setScelto = null;
       ctx.stage.innerHTML = `<div class="st st-setup">
         <div class="st-sin"><div class="st-fabio-g">${fabio('saluta', 380)}</div></div>
         <div class="st-des">
           <h1 class="st-logo">Il Quiz di Fabio</h1>
-          ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c.pid ? '' : 'vuoto'}">${c.pid ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${c.pid ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>`
+          ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c === setScelto ? 'scelto' : c.pid && ctx.player(c.pid) ? '' : 'vuoto'}">${c.pid && ctx.player(c.pid) ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${nomeDi(c) ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>${setScelto ? `<div class="st-chi-fa"><b>Chi fa il set ${esc(setScelto.nome)}?</b>${cmdSet(conc).filter(Boolean).map(x => `<button class="btn ${x.style || 'panna'}" data-az="${esc(x.id)}">${x.icon} ${esc(x.label)}</button>`).join('')}</div>` : ''}`
             : '<div class="st-carica">📄<b>Mancano le domande</b><small>Fabio le carica dal suo iPad: foglio e foto insieme</small></div>'}
           ${errore ? `<p class="st-avviso no">⚠️ ${esc(errore)}</p>` : ''}
-          ${avvisi.length ? `<div class="st-avviso">${avvisi.slice(0, 4).map(a => `<div>⚠️ ${esc(a)}</div>`).join('')}${avvisi.length > 4 ? `<div>…e altri ${avvisi.length - 4}</div>` : ''}</div>` : ''}
+          ${avvisi.length && !setScelto ? `<div class="st-avviso">${avvisi.slice(0, 4).map(a => `<div>⚠️ ${esc(a)}</div>`).join('')}${avvisi.length > 4 ? `<div>…e altri ${avvisi.length - 4}</div>` : ''}</div>` : ''}
           ${set && !ctx.gm ? '<p class="st-avviso">🎛️ Fabio deve collegarsi come game master</p>' : ''}
           <div class="st-riga"><button class="btn cielo" data-az="file">📂 ${set ? 'Cambia foglio' : 'Carica il foglio'}</button>
             ${set?.dati.prova ? '' : '<button class="btn panna" data-az="prova">🧪 Set di prova</button>'}
@@ -153,7 +172,7 @@ export default {
         { id: 'file', label: set && !set.dati.prova ? 'Cambia foglio' : 'Carica foglio e foto', icon: '📂', style: 'cielo', file: true },
         pronto() && ripresa() && { id: 'dacapo', label: 'Ricomincia da capo', icon: '🔄', style: 'panna' },
         pronto() && { id: 'via', label: ripresa() ? 'Riprendi il quiz' : 'Si comincia', icon: '🎙️', style: 'giallo' },
-        ...conc.map((c, i) => ({ id: 'a:' + i, label: `${c.nome}: ${nomeDi(c) || 'chi è?'}`, icon: c.pid ? '📱' : '❓', style: 'panna' })),
+        ...cmdSet(conc),
         { id: 'abito', label: 'Cambia vestito', icon: '👔', style: 'panna', segreto: true },
         !set?.dati.prova && { id: 'prova', label: 'Set di prova', icon: '🧪', style: 'panna' },
         { id: 'esci', label: 'Esci', icon: '🚪', style: 'corallo' },
@@ -171,11 +190,9 @@ export default {
     const fatto = (c, n) => stato.fatti[c.nome]?.[n];
     const daFare = c => STAGE.filter(n => c.stage[n] && fatto(c, n) === undefined);
     const finito = c => !!stato.fatti[c.nome] && !daFare(c).length;
-    // si gioca un concorrente alla volta, dal primo all'ultimo stage (Fabio può comunque scegliere altro)
-    function prossimo() {
-      for (const c of inGioco()) for (const n of STAGE) if (c.stage[n] && fatto(c, n) === undefined) return { c, n };
-      return null;
-    }
+    // un concorrente alla volta, tutti i suoi stage di fila; poi Fabio sceglie il prossimo. In finale solo quando hanno giocato tutti
+    const giocabili = () => inGioco().filter(c => STAGE.some(n => c.stage[n]));
+    const inCorso = () => { const c = giocabili().find(k => k.nome === stato.ora); return c && !finito(c) ? c : null; };
     // si salva solo dal tabellone: se la TV si ricarica a metà stage, quello stage ricomincia da capo
     function salva() {
       if (set.dati.prova) return;
@@ -193,46 +210,81 @@ export default {
       if (r) for (const c of inGioco()) ctx.addPoints(c.pid, (r.punti[c.nome] || 0) - puntiDi(c), { silent: true });
       await ctx.intermezzo('via', { titolo: 'Il Quiz di Fabio', sottotitolo: r ? 'Si riprende!' : 'Presenta Fabio' });
       while (vivo) {
-        const x = await tabellone(); if (!vivo) return;
-        if (x === 'finale') return finale();
-        if (x === 'classifica') { await classifica(null); continue; }
-        await stage(x.c, x.n); if (!vivo) return;
-        if (finito(x.c)) { salva(); await classifica(x.c); }
+        const c = inCorso();
+        if (!c) {
+          const x = await scegli(); if (!vivo) return;
+          if (x === 'finale') return finale();
+          if (x === 'classifica') await classifica(null); else stato.ora = x.nome;
+          continue;
+        }
+        const n = await tabellone(c); if (!vivo) return;
+        if (n === 'classifica') { await classifica(null); continue; }
+        if (n === 'cambia') { stato.ora = null; continue; }
+        await stage(c, n); if (!vivo) return;
+        if (finito(c)) { stato.ora = null; salva(); await classifica(c); }
+      }
+    }
+
+    // ---------------- chi è il prossimo: lo sceglie Fabio ----------------
+    async function scegli() {
+      fase = 'scegli'; ora = null; setScelto = null;
+      let scambio = false;
+      ctx.timer.stop(); ctx.setQuestion(null); salva();
+      ctx.phoneWait(null, { title: 'Chi è il prossimo?', text: 'Guarda la TV 📺', emoji: '🎙️' });
+      for (;;) {
+        const lista = giocabili(), restano = lista.filter(c => !finito(c)), tutti = lista.length > 0 && !restano.length;
+        ctx.stage.innerHTML = `<div class="st st-pross"><h1 class="st-logo piccolo">${tutti ? 'Hanno giocato tutti!' : 'Chi è il prossimo?'}</h1>
+          <div class="st-scelta ${lista.length > 4 ? 'tanti' : ''}">${lista.map(c => `<div class="${finito(c) ? 'fatto' : ''}">${renderBust(ctx.player(c.pid).avatar, { size: lista.length > 4 ? 120 : 160 })}<b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small>${finito(c) ? `<em>⭐ ${puntiDi(c)}</em>` : ''}</div>`).join('')}</div>
+          <div class="st-fabio">${fabio(tutti ? 'esulta' : 'idle')}</div></div>`;
+        const vuoti = inGioco().filter(c => !lista.includes(c)).map(chi), senza = ctx.players().filter(p => !conc.some(c => c.pid === p.id)).map(p => p.name);
+        // si può cambiare solo il set di chi non ha ancora cominciato
+        const liberi = conc.filter(c => !stato.fatti[c.nome]);
+        const note = [vuoti.length && `Senza domande nel foglio: ${vuoti.join(', ')}`, senza.length && `Senza un set: ${senza.join(', ')}`].filter(Boolean);
+        ctx.setInfo([scambio ? (setScelto ? `Chi fa il set ${setScelto.nome}?` : 'Tocca il set da cambiare') : tutti ? 'Hanno giocato tutti: si va in finale!' : 'Tocca chi gioca adesso', ...note].join(' · '));
+        comandi(scambio ? [...cmdSet(liberi), !setScelto && { id: 'fatto', label: 'Fatto', icon: '✅', style: 'giallo' }] : [
+          ...restano.map(c => ({ id: 'p:' + conc.indexOf(c), label: `${chi(c)} · ${c.categoria || 'set ' + c.nome}${stato.fatti[c.nome] ? ' (già iniziato)' : ''}`, icon: '🎤', style: 'giallo' })),
+          tutti && { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'giallo' },
+          liberi.length > 0 && { id: 'scambio', label: 'Cambia chi fa quale set', icon: '🔀', style: 'cielo' },
+          lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
+          set.dati.prova && !tutti && { id: 'finale', label: 'Prova: salta alla finale', icon: '🧪' },
+        ]);
+        const e = await evento(); if (!vivo) return;
+        const id = String(e.id || '');
+        if (scambio) { if (id === 'fatto') { scambio = false; setScelto = null; } else if (toccaSet(id, liberi)) sfx.click(); continue; }
+        if (id === 'scambio' && liberi.length) { scambio = true; continue; }
+        if ((id === 'finale' && (tutti || set.dati.prova)) || (id === 'next' && tutti)) return 'finale';
+        if (id === 'classifica' && lista.some(finito)) return 'classifica';
+        if (id === 'next' && restano.length === 1) return restano[0];
+        const c = id.startsWith('p:') && conc[+id.slice(2)];
+        if (c && restano.includes(c)) return c;
       }
     }
 
     // ---------------- tabellone: concorrenti × stage ----------------
-    async function tabellone() {
-      fase = 'tabellone'; ora = null; sicuro = false;
+    async function tabellone(c) {
+      fase = 'tabellone'; ora = null;
       ctx.timer.stop(); ctx.setQuestion(null); salva();
-      const pross = prossimo(); if (pross) scelto = conc.indexOf(pross.c);
       ctx.phoneWait(null, { title: 'Il Quiz di Fabio 🎙️', text: 'Guarda la TV 📺', emoji: '🎙️' });
+      const lista = giocabili(), da = daFare(c), n1 = da[0];
+      ctx.stage.innerHTML = `<div class="st st-tab"><h1 class="st-logo piccolo">Il Quiz di Fabio</h1>
+        <div class="st-griglia ${lista.length > 6 ? 'tanti' : ''}">
+          <div class="st-r testa"><span></span>${STAGE.map(n => `<b>${n}</b>`).join('')}<b>⭐</b></div>
+          ${lista.map(k => `<div class="st-r ${k === c ? 'ora' : ''}"><span class="st-chi">${renderBust(ctx.player(k.pid).avatar, { size: 58 })}<span><b>${esc(chi(k))}</b><small>${esc(k.categoria || '')}</small></span></span>
+            ${STAGE.map(n => { const f = fatto(k, n); return `<i class="${f !== undefined ? (f < 0 ? 'meno' : f ? 'si' : 'zero') : !k.stage[n] ? 'no' : k === c && n === n1 ? 'pross' : ''}">${f !== undefined ? segno(f) : ''}</i>`; }).join('')}<em>${puntiDi(k)}</em></div>`).join('')}
+        </div><div class="st-fabio">${fabio('idle')}</div></div>`;
+      ctx.setInfo(`Gioca ${chi(c)} (${c.categoria || '?'}), stage ${n1} · ${c.stage[n1].titolo}`);
+      comandi([
+        { id: 'vai', label: `${chi(c)} · stage ${n1}`, icon: '▶️', style: 'giallo' },
+        ...da.slice(1).map(n => ({ id: 's:' + n, label: `${n} · ${c.stage[n].titolo}`, icon: '🎯' })),
+        lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
+        { id: 'cambia', label: 'Cambia concorrente', icon: '🔀' },
+      ]);
       for (;;) {
-        const lista = inGioco(), c = conc[scelto]?.pid ? conc[scelto] : lista[0];
-        ctx.stage.innerHTML = `<div class="st st-tab"><h1 class="st-logo piccolo">Il Quiz di Fabio</h1>
-          <div class="st-griglia ${lista.length > 6 ? 'tanti' : ''}">
-            <div class="st-r testa"><span></span>${STAGE.map(n => `<b>${n}</b>`).join('')}<b>⭐</b></div>
-            ${lista.map(k => `<div class="st-r ${k === pross?.c ? 'ora' : ''}"><span class="st-chi">${renderBust(ctx.player(k.pid).avatar, { size: 58 })}<span><b>${esc(k.nome)}</b><small>${esc(k.categoria || '')}</small></span></span>
-              ${STAGE.map(n => { const f = fatto(k, n); return `<i class="${f !== undefined ? (f < 0 ? 'meno' : f ? 'si' : 'zero') : !k.stage[n] ? 'no' : k === pross?.c && n === pross.n ? 'pross' : ''}">${f !== undefined ? segno(f) : ''}</i>`; }).join('')}<em>${puntiDi(k)}</em></div>`).join('')}
-          </div><div class="st-fabio">${fabio('idle')}</div></div>`;
-        const restano = lista.reduce((s, k) => s + daFare(k).length, 0);
-        ctx.setInfo(pross ? `Prossimo: ${pross.c.nome} (${pross.c.categoria || '?'}), stage ${pross.n} · ${pross.c.stage[pross.n].titolo}` : 'Tutti gli stage sono finiti: si va in finale!');
-        comandi([
-          pross && { id: 'vai', label: `${pross.c.nome} · stage ${pross.n}`, icon: '▶️', style: 'giallo' },
-          !pross && { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'giallo' },
-          ...(pross ? lista.map(k => ({ id: 'c:' + conc.indexOf(k), label: k.nome, icon: k === c ? '👉' : '👤', style: k === c ? 'cielo' : 'panna' })) : []),
-          ...daFare(c).map(n => ({ id: 's:' + n, label: `${n} · ${c.stage[n].titolo}`, icon: '🎯' })),
-          lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
-          pross && stato && Object.keys(stato.fatti).length && { id: 'finale', label: sicuro ? `Sicuro? ${restano === 1 ? 'Manca 1 stage' : `Mancano ${restano} stage`}` : 'Finale adesso', icon: '🏆', style: sicuro ? 'corallo' : 'panna' },
-        ]);
         const e = await evento(); if (!vivo) return;
         const [k, v] = String(e.id || '').split(':');
-        if (pross && (k === 'vai' || k === 'next')) return pross;
-        if (k === 'finale' || (k === 'next' && !pross)) { if (!pross || sicuro) return 'finale'; sicuro = true; continue; }
-        sicuro = false;
-        if (k === 'classifica' && lista.some(finito)) return 'classifica';
-        if (k === 'c' && lista.includes(conc[+v])) scelto = +v;
-        if (k === 's' && daFare(c).includes(+v)) return { c, n: +v };
+        if (k === 'vai' || k === 'next') return n1;
+        if (k === 'cambia' || (k === 'classifica' && lista.some(finito))) return k;
+        if (k === 's' && da.includes(+v)) return +v;
       }
     }
 
@@ -242,8 +294,8 @@ export default {
     async function classifica(nuovo) {
       fase = 'classifica'; ora = null; ctx.timer.stop(); ctx.setQuestion(null); ctx.setControls([]);
       const perPunti = (a, b) => puntiDi(b) - puntiDi(a);
-      const dopo = inGioco().filter(finito).sort(perPunti), prima = dopo.filter(c => c !== nuovo);
-      const mancano = inGioco().filter(c => !finito(c)), tot = dopo.length + mancano.length;
+      const dopo = giocabili().filter(finito).sort(perPunti), prima = dopo.filter(c => c !== nuovo);
+      const mancano = giocabili().filter(c => !finito(c)), tot = dopo.length + mancano.length;
       const inizio = nuovo ? [...prima, nuovo, ...mancano] : [...dopo, ...mancano], fine = [...dopo, ...mancano];
       const secondo = dopo[1] ? puntiDi(dopo[1]) : -Infinity;
       const zona = Math.min(tot, Math.max(2, dopo.filter(c => puntiDi(c) >= secondo).length));
@@ -252,10 +304,10 @@ export default {
       ctx.stage.innerHTML = `<div class="st st-class" style="--passo:${passo}px"><h1 class="st-logo piccolo">Classifica</h1>
         <div class="st-posti" style="height:${passo * tot}px">
           ${fine.map((_, i) => `<div class="st-posto ${i < nZona ? 'zona' : ''}" style="top:${i * passo}px"><b>${i + 1}</b>${i < nZona ? '<span>🏆 FINALE</span>' : ''}</div>`).join('')}
-          ${inizio.map((c, i) => `<div class="st-riga-c ${finito(c) ? '' : 'attesa'} ${c === nuovo ? 'nuovo' : ''}" data-c="${conc.indexOf(c)}" style="transform:translateY(${i * passo}px)">${renderBust(ctx.player(c.pid).avatar, { size: 58 })}<span class="st-chi"><span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span></span><em>${!finito(c) ? '–' : c === nuovo ? 0 : puntiDi(c)}</em></div>`).join('')}
+          ${inizio.map((c, i) => `<div class="st-riga-c ${finito(c) ? '' : 'attesa'} ${c === nuovo ? 'nuovo' : ''}" data-c="${conc.indexOf(c)}" style="transform:translateY(${i * passo}px)">${renderBust(ctx.player(c.pid).avatar, { size: 58 })}<span class="st-chi"><span><b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small></span></span><em>${!finito(c) ? '–' : c === nuovo ? 0 : puntiDi(c)}</em></div>`).join('')}
         </div><div class="st-fabio">${fabio('idle')}</div></div>`;
       const riga = c => $(`.st-riga-c[data-c="${conc.indexOf(c)}"]`);
-      ctx.setInfo(nuovo ? `Classifica dopo ${nuovo.nome}` : 'Classifica');
+      ctx.setInfo(nuovo ? `Classifica dopo ${chi(nuovo)}` : 'Classifica');
       sfx.whoosh();
       if (nuovo) {
         const p = puntiDi(nuovo), em = riga(nuovo).querySelector('em');
@@ -282,11 +334,11 @@ export default {
     async function stage(c, n) {
       const s = c.stage[n], p = ctx.player(c.pid);
       fase = 'stage'; ora = { c, n, s }; guadagno = 0;
-      ctx.setInfo(`${c.nome} · ${c.categoria || ''} · stage ${n} · ${s.titolo}`); ctx.setControls([]);
+      ctx.setInfo(`${chi(c)} · ${c.categoria || ''} · stage ${n} · ${s.titolo}`); ctx.setControls([]);
       sfx.fanfare();
       ctx.stage.innerHTML = `<div class="st st-intro ${n === 7 ? 'mastro' : ''}"><div class="st-fabio-g">${fabio('saluta', 400)}</div>
-        <div class="st-tit"><span>${n === 7 ? '🏧 ' : ''}STAGE ${n}</span><h1>${esc(s.titolo)}</h1><div class="st-chi">${renderBust(p.avatar, { size: 110 })}<span><b>${esc(c.nome)}</b><small>${esc((c.categoria || '').toUpperCase())}</small></span></div></div></div>`;
-      ctx.phoneWait(null, { title: `Tocca a ${c.nome}`, text: 'Guarda la TV 📺', emoji: '🎙️' });
+        <div class="st-tit"><span>${n === 7 ? '🏧 ' : ''}STAGE ${n}</span><h1>${esc(s.titolo)}</h1><div class="st-chi">${renderBust(p.avatar, { size: 110 })}<span><b>${esc(chi(c))}</b><small>${esc((c.categoria || '').toUpperCase())}</small></span></div></div></div>`;
+      ctx.phoneWait(null, { title: `Tocca a ${chi(c)}`, text: 'Guarda la TV 📺', emoji: '🎙️' });
       ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: `${c.categoria || s.titolo} · rispondi a voce 🎤`, emoji: '🎙️' });
       await ctx.sleep(3600); if (!vivo) return;
       const FAI = { opzioni, indizi, foto: secca, frase, borsa, buchi, elenco, mastro };
@@ -300,7 +352,7 @@ export default {
     // cornice comune: concorrente, titolo dello stage, quanto vale, Fabio nell'angolo
     function scena(corpo, { vale = '', classe = '' } = {}) {
       const { c, n, s, i } = ora, p = ctx.player(c.pid);
-      ctx.stage.innerHTML = `<div class="st ${classe}"><div class="st-testa">${renderBust(p.avatar, { size: 76 })}<div class="st-nome"><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></div><span class="st-stage">${n} · ${esc(s.titolo)}</span>${s.q.length > 1 ? `<span>${i + 1} di ${s.q.length}</span>` : ''}<span class="st-vale">${vale}</span></div>
+      ctx.stage.innerHTML = `<div class="st ${classe}"><div class="st-testa">${renderBust(p.avatar, { size: 76 })}<div class="st-nome"><b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small></div><span class="st-stage">${n} · ${esc(s.titolo)}</span>${s.q.length > 1 ? `<span>${i + 1} di ${s.q.length}</span>` : ''}<span class="st-vale">${vale}</span></div>
         <div class="st-corpo">${corpo}</div><div class="st-fabio">${fabio('idle')}</div></div>`;
     }
     const vale = t => { const v = $('.st-vale'); if (v) v.textContent = t; };
@@ -331,7 +383,7 @@ export default {
       let scelta = -1;
       const lunga = Math.max(...o.map(x => x.length));
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d)}</h2><div class="st-opz ${lunga > 60 ? 'piccole' : lunga > 26 ? 'medie' : ''}">${o.map((x, i) => `<div><b>${LETTERE[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>`, { vale: `⭐ ${P.si}`, classe: q.foto ? 'opz-foto' : '' });
-      ctx.setQuestion({ titolo: `${ora.c.nome} · ${ora.s.titolo}`, testo: q.d, risposte: o, corretta: giusta, nota: q.n });
+      ctx.setQuestion({ titolo: `${chi(ora.c)} · ${ora.s.titolo}`, testo: q.d, risposte: o, corretta: giusta, nota: q.n });
       for (;;) {
         comandi([
           scelta >= 0 && { id: 'scopri', label: `Scopri (ha detto ${LETTERE[scelta]})`, icon: '🥁', style: 'giallo' },
@@ -539,7 +591,7 @@ export default {
         const liberi = Object.keys(LIVELLI).filter(x => !usate.includes(x));
         scena(`<h2 class="st-dom">${giro === 1 ? 'Scegli la prima domanda' : 'Scegli la seconda domanda'}</h2><div class="st-porte">${Object.entries(LIVELLI).map(([k, x]) => `<div class="${k} ${usate.includes(k) ? 'usata' : ''}"><h3>${x.nome}</h3><p><b>✅ ${segno(PT[k].si)}</b><b>❌ ${segno(PT[k].no)}</b></p></div>`).join('')}</div>`, { vale: '🏧', classe: 'mastro' });
         ctx.setQuestion(null);
-        ctx.setInfo(`${ora.c.nome} sceglie la domanda ${giro} di 2 a voce: toccala tu`);
+        ctx.setInfo(`${chi(ora.c)} sceglie la domanda ${giro} di 2 a voce: toccala tu`);
         comandi(liberi.map(k => ({ id: 'l:' + k, label: `${LIVELLI[k].nome} ${segno(PT[k].si)} / ${segno(PT[k].no)}`, icon: LIVELLI[k].e })));
         while (!l) {
           const e = await evento(); if (!vivo) return;
@@ -549,7 +601,7 @@ export default {
         usate.push(l); sfx.whoosh();
         const d = q.v[l], P = PT[l];
         scena(`<h2 class="st-dom grande">${esc(d.d)}</h2>`, { vale: `${LIVELLI[l].nome} · ${segno(P.si)} / ${segno(P.no)}`, classe: 'mastro' });
-        ctx.setInfo(`${ora.c.nome} · Mastromat ${LIVELLI[l].nome}`);
+        ctx.setInfo(`${chi(ora.c)} · Mastromat ${LIVELLI[l].nome}`);
         altTelefono(LIVELLI[l].nome, 'Rispondi a voce 🎤', '🏧');
         const ok = await giudizio(d, P); if (!vivo) return;
         await esito(ok, d.r, d.n, ok ? P.si : P.no); if (!vivo) return;
@@ -557,49 +609,196 @@ export default {
     }
 
     // ============================================================
-    //  FINALE: ci vanno i due migliori. La sfida NON è ancora decisa:
-    //  per ora la TV mostra i due finalisti, Fabio la conduce a voce
-    //  e tocca chi vince. Quando Marco dice come funziona, va qui.
+    //  FINALE (regole di Marco, 26/12): i due migliori, si riparte da 0 a 0.
+    //  1) dinne 10, una risposta a testa, le risposte le scrive Fabio
+    //  2) 15 domande secche: i due scrivono dal telefono, Fabio decide giusta o sbagliata
     // ============================================================
+    const carta = (c, p = puntiDi(c)) => `<div class="st-carta">${renderBust(ctx.player(c.pid).avatar, { size: 190 })}<b>${esc(chi(c))}</b><span>⭐ ${p}</span></div>`;
+    const puntiF = k => set.dati.punti[k] || PUNTI_BASE[k];
+
     async function finale() {
-      fase = 'finale'; ctx.setControls([]); ctx.setQuestion(null); salva();
-      // chi non ha ancora giocato non entra in finale con i suoi 0 punti
-      const haGiocato = inGioco().filter(c => stato.fatti[c.nome]);
+      fase = 'finale'; ora = null; ctx.setControls([]); ctx.setQuestion(null); salva();
+      const haGiocato = giocabili().filter(finito);
       const cl = (haGiocato.length >= 2 ? haGiocato : inGioco()).sort((a, b) => puntiDi(b) - puntiDi(a));
       if (cl.length >= 2) {
         await ctx.intermezzo('classifica', { titolo: 'I finalisti', sottotitolo: 'I due migliori si sfidano' }); if (!vivo) return;
         // pari merito al secondo posto: decide Fabio
         const taglio = puntiDi(cl[1]);
-        const fin = cl.filter(c => puntiDi(c) > taglio), pari = cl.filter(c => puntiDi(c) === taglio);
-        while (fin.length + pari.length > 2 && fin.length < 2) {
+        const due = cl.filter(c => puntiDi(c) > taglio), pari = cl.filter(c => puntiDi(c) === taglio);
+        while (due.length + pari.length > 2 && due.length < 2) {
           ctx.stage.innerHTML = `<div class="st st-fin"><h1 class="st-logo">Pari merito!</h1><div class="st-duello">${pari.map(c => carta(c)).join('')}</div><div class="st-fabio">${fabio('sorpreso')}</div></div>`;
           ctx.setInfo('Pari merito: chi va in finale?');
-          comandi(pari.map((c, i) => ({ id: 'f:' + i, label: `In finale ${c.nome}`, icon: '🏆' })));
+          comandi(pari.map((c, i) => ({ id: 'f:' + i, label: `In finale ${chi(c)}`, icon: '🏆' })));
           const e = await evento(); if (!vivo) return;
           const c = /^f:\d+$/.test(e.id) && pari[+e.id.slice(2)];
-          if (c) { fin.push(c); pari.splice(pari.indexOf(c), 1); if (fin.length === 2) pari.length = 0; }
+          if (c) { due.push(c); pari.splice(pari.indexOf(c), 1); if (due.length === 2) pari.length = 0; }
         }
-        fin.push(...pari);
+        due.push(...pari);
+        fin = { g: due.map(c => ({ c, p: 0 })) };
         sfx.fanfare();
-        ctx.stage.innerHTML = `<div class="st st-fin"><h1 class="st-logo">La finale</h1><div class="st-duello">${carta(fin[0])}<i>VS</i>${carta(fin[1])}</div><div class="st-fabio">${fabio('esulta')}</div></div>`;
-        ctx.setInfo('Finale: conducila a voce, poi tocca chi ha vinto');
-        ctx.phoneWait(null, { title: 'La finale 🏆', text: `${fin[0].nome} contro ${fin[1].nome}`, emoji: '⚔️' });
-        for (;;) {
-          comandi(fin.map((c, i) => ({ id: 'w:' + i, label: `Vince ${c.nome}`, icon: '🏆', style: 'giallo' })));
-          const e = await evento(); if (!vivo) return;
-          const c = /^w:[01]$/.test(e.id) && fin[+e.id.slice(2)]; if (!c) continue;
-          // chi vince la finale vince il quiz: se era dietro passa davanti di un punto, così il podio è giusto
-          const max = Math.max(...ctx.players().filter(p => p.id !== c.pid).map(p => p.score));
-          if (puntiDi(c) <= max) ctx.addPoints(c.pid, max + 1 - puntiDi(c));
-          ctx.medaglia(c.pid, { emoji: '🎙️', nome: 'Campione di Fabio', desc: 'ha vinto Il Quiz di Fabio' });
-          break;
-        }
+        ctx.stage.innerHTML = `<div class="st st-fin"><h1 class="st-logo">La finale</h1><div class="st-duello">${carta(due[0])}<i>VS</i>${carta(due[1])}</div><div class="st-fabio">${fabio('esulta')}</div></div>`;
+        ctx.setInfo(`Finale: ${chi(due[0])} contro ${chi(due[1])}. Si riparte da 0 a 0`);
+        ctx.phoneWait(null, { title: 'La finale 🏆', text: `${chi(due[0])} contro ${chi(due[1])}`, emoji: '⚔️' });
+        comandi([{ id: 'avanti', label: 'Dinne 10', icon: '▶️', style: 'giallo' }]);
+        for (;;) { const e = await evento(); if (!vivo) return; if (e.id === 'avanti' || e.id === 'next') break; }
+        await finaleDieci(); if (!vivo) return;
+        await finaleSecche(); if (!vivo) return;
+        const c = await vincitore(); if (!vivo) return;
+        // chi vince la finale vince il quiz: se era dietro passa davanti di un punto, così il podio è giusto
+        const max = Math.max(...ctx.players().filter(p => p.id !== c.pid).map(p => p.score));
+        if (puntiDi(c) <= max) ctx.addPoints(c.pid, max + 1 - puntiDi(c));
+        ctx.medaglia(c.pid, { emoji: '🎙️', nome: 'Campione di Fabio', desc: 'ha vinto Il Quiz di Fabio' });
       }
       // partita finita: la prossima volta lo stesso set riparte da zero
       if (!set.dati.prova) localStorage.removeItem(K_STATO);
       chiudi(true);
     }
-    const carta = c => `<div class="st-carta">${renderBust(ctx.player(c.pid).avatar, { size: 190 })}<b>${esc(c.nome)}</b><span>⭐ ${puntiDi(c)}</span></div>`;
+
+    // schermata della finale: i due in alto con i punti, in mezzo a che punto siamo
+    function arena(centro, corpo, { turno = -1, sotto = [], umore: u = 'idle' } = {}) {
+      const lato = i => { const x = fin.g[i]; return `<div class="st-fg ${turno === i ? 'turno' : ''}">${renderBust(ctx.player(x.c.pid).avatar, { size: 84 })}<span><b>${esc(chi(x.c))}</b><small>${sotto[i] || ''}</small></span><em>${x.p}</em></div>`; };
+      ctx.stage.innerHTML = `<div class="st st-ff"><div class="st-fd">${lato(0)}<h2>${centro}</h2>${lato(1)}</div><div class="st-corpo">${corpo}</div><div class="st-fabio">${fabio(u)}</div></div>`;
+    }
+
+    // il turno passa da solo all'altro, ma decide Fabio: può cambiarlo e chiudere quando vuole.
+    // Dopo due giri in cui sbagliano entrambi (4 errori di fila) il pannello glielo segnala soltanto
+    async function finaleDieci() {
+      const P = puntiF('finale10'), TOT = 10, mosse = [];   // { g: chi, t: risposta o null }
+      let d = set.dati.finale?.d10 || '', turno = -1, u = 'idle';
+      for (;;) {
+        const giuste = mosse.filter(m => m.t), piene = giuste.length >= TOT, iniziato = turno >= 0;
+        let errori = 0; while (errori < mosse.length && !mosse.at(-1 - errori).t) errori++;
+        const basta = piene || errori >= 4;
+        fin.g.forEach((x, i) => { x.p = mosse.reduce((n, m) => n + (m.g !== i ? 0 : m.t ? P.si : P.no), 0); });
+        arena('Dinne 10', !iniziato ? '<h1 class="st-logo">Dinne 10</h1>' : `<h2 class="st-dom">${esc(d)}</h2><div class="st-dieci">${Array.from({ length: TOT }, (_, i) => { const m = giuste[i]; return `<div class="${m ? 'su' : ''} ${m && m === mosse.at(-1) ? 'ultima' : ''}">${m ? renderBust(ctx.player(fin.g[m.g].c.pid).avatar, { size: 52 }) : `<b>${i + 1}</b>`}<span>${esc((m?.t || '').toUpperCase())}</span></div>`; }).join('')}</div><div class="st-err">${[0, 1, 2, 3].map(i => `<i class="${i < errori ? 'su' : ''}">✕</i>`).join('')}</div>`, { turno: piene ? -1 : turno, umore: u });
+        const nome = iniziato ? chi(fin.g[turno].c) : '', altro = iniziato ? chi(fin.g[1 - turno].c) : '';
+        ctx.setQuestion({ titolo: `Finale · Dinne 10 · ${giuste.length} di ${TOT}`, testo: d || 'Scrivi tu la richiesta' });
+        ctx.setInfo(!iniziato ? 'Chi comincia?' : piene ? 'Trovate tutte e 10!' : errori >= 4 ? '⚠️ Due giri di errori di fila: puoi chiudere e passare alle domande' : `Tocca a ${nome}`);
+        fin.g.forEach((x, i) => ctx.phoneWait(x.c.pid, turno === i && !piene ? { title: 'Tocca a te!', text: 'Dilla a voce 🎤', emoji: '🎙️' } : { title: 'Dinne 10', text: piene || !iniziato ? 'Guarda la TV 📺' : `Tocca a ${nome}`, emoji: '⚔️' }));
+        const chiudi10 = { id: 'vai', label: 'Fine: si passa alle domande', icon: '🏁', style: basta ? 'giallo' : 'panna' };
+        comandi(!iniziato ? [
+          ...(d ? fin.g.map((x, i) => ({ id: 'inizia:' + i, label: `Comincia ${chi(x.c)}`, icon: '▶️', style: 'giallo' })) : []),
+          { id: 'testo', label: d ? 'Cambia la richiesta' : 'Scrivi la richiesta', icon: '✏️', chiedi: 'Che cosa devono dire? (Dimmi 10…)', valore: d, style: d ? 'panna' : 'giallo' },
+        ] : [
+          basta && chiudi10,
+          !piene && { id: 'ok', label: `GIUSTA: scrivi la risposta di ${nome}`, icon: '✅', style: 'menta', chiedi: `Che cosa ha detto ${nome}?` },
+          !piene && { id: 'no', label: `${nome} sbaglia o non la sa`, icon: '❌', style: 'corallo' },
+          !piene && { id: 'turno', label: `Dai il turno a ${altro}`, icon: '🔀', style: 'cielo' },
+          !piene && cmdTempo(P.sec),
+          mosse.length > 0 && { id: 'annulla', label: "Annulla l'ultima", icon: '↩️' },
+          !basta && chiudi10,
+        ]);
+        const e = await evento(); if (!vivo) return;
+        if (e.id === 'next') e.id = piene ? 'vai' : iniziato && tempoDaPartire(P.sec) ? 'tempo' : '';
+        if (!iniziato) {
+          if (e.id === 'testo') d = String(e.valore || '').trim() || d;
+          const v = /^inizia:([01])$/.exec(e.id); if (v && d) { turno = +v[1]; sfx.whoosh(); }
+          continue;
+        }
+        if (e.id === 'vai') { ctx.timer.stop(); return; }
+        if (e.id === 'annulla' && mosse.length) { turno = mosse.pop().g; u = 'idle'; ctx.timer.stop(); continue; }
+        if (piene || comune(e.id, P.sec)) continue;
+        if (e.id === 'turno') { turno = 1 - turno; u = 'idle'; ctx.timer.stop(); sfx.whoosh(); continue; }
+        const t = e.id === 'ok' ? String(e.valore || '').trim() : null;
+        if (e.id !== 'no' && !t) continue;
+        mosse.push({ g: turno, t }); turno = 1 - turno; ctx.timer.stop();
+        t ? sfx.correct() : sfx.wrong(); u = t ? 'esulta' : 'triste';
+      }
+    }
+
+    async function finaleSecche() {
+      const lista = set.dati.finale?.q || [], tot = lista.length || 15;
+      for (let i = 0; i < tot; i++) {
+        let q = lista[i];
+        // senza domande nel foglio le scrive Fabio al momento
+        while (!q) {
+          arena(`${i + 1} di ${tot}`, `<h1 class="st-logo">Domanda ${i + 1}</h1>`);
+          ctx.setQuestion(null); ctx.setInfo(`Finale: scrivi la domanda ${i + 1}`);
+          fin.g.forEach(x => ctx.phoneWait(x.c.pid, { title: `Domanda ${i + 1}`, text: 'Guarda la TV 📺', emoji: '⚔️' }));
+          comandi([{ id: 'testo', label: `Scrivi la domanda ${i + 1}`, icon: '✏️', style: 'giallo', chiedi: `Domanda ${i + 1}` }, { id: 'basta', label: 'Finisci le domande', icon: '🏁' }]);
+          const e = await evento(); if (!vivo) return;
+          if (e.id === 'basta') return;
+          const t = e.id === 'testo' && String(e.valore || '').trim(); if (t) q = { d: t, r: '' };
+        }
+        if (await domandaScritta(q, `${i + 1} di ${tot}`, `Domanda ${i + 1}`) === 'basta' || !vivo) return;
+      }
+    }
+
+    // i due scrivono dal telefono; sulla TV si vede solo chi ha risposto, le risposte le legge Fabio
+    async function domandaScritta(q, centro, titolo) {
+      const P = puntiF('finaleq'), k = Math.random().toString(36).slice(2), risp = ['', ''], voto = [null, null];
+      let chiuse = false, attendo = false;
+      const manda1 = i => { const c = fin.g[i].c; if (chiuse && !attendo) ctx.phoneWait(c.pid, { title: risp[i] ? risp[i].toUpperCase() : 'Tempo scaduto', text: 'Guarda la TV 📺', emoji: risp[i] ? '🤞' : '⏱️' }); else ctx.sendTo(c.pid, attendo ? 'tempo' : 'scrivi', { k, titolo, d: q.d, mia: risp[i] }); };
+      // allo scadere il telefono manda da solo quello che si stava scrivendo
+      function ferma() {
+        if (chiuse) return;
+        chiuse = attendo = true; ctx.timer.stop();
+        [0, 1].forEach(i => { if (!risp[i]) manda1(i); });
+        setTimeout(() => { if (!vivo || fin.k !== k) return; attendo = false; [0, 1].forEach(manda1); manda({ id: 'agg' }); }, 1300);
+      }
+      Object.assign(fin, { k, ferma, rimanda: pid => { const i = fin.g.findIndex(x => x.c.pid === pid); if (i >= 0) manda1(i); return i >= 0; },
+        scrive(pid, x) {
+          const i = fin.g.findIndex(g => g.c.pid === pid), t = String(x?.t || '').trim().slice(0, 60);
+          if (i < 0 || x.k !== k || !t || (chiuse && !attendo)) return;
+          risp[i] = t; voto[i] = null; sfx.pop(); if (!attendo) manda1(i);
+          if (risp[0] && risp[1]) ctx.timer.stop();
+          manda({ id: 'agg' });
+        } });
+      [0, 1].forEach(manda1); sfx.whoosh();
+      const scopribile = () => !attendo && [0, 1].every(i => risp[i] ? voto[i] !== null : chiuse);
+      let ultima = null;
+      for (;;) {
+        // la TV si ridisegna solo se cambia qualcosa, così non lampeggia
+        const sotto = [0, 1].map(i => risp[i] ? '✅ ha risposto' : chiuse ? '⏱️ niente' : '✍️ scrive…');
+        if (ultima !== sotto.join()) { ultima = sotto.join(); arena(centro, `<h2 class="st-dom grande">${esc(q.d)}</h2>`, { sotto }); }
+        ctx.setQuestion({ titolo: q.r ? `Risposta: ${q.r}` : titolo, testo: q.d, elenco: [0, 1].map(i => ({ t: `${chi(fin.g[i].c)}: ${risp[i] ? risp[i].toUpperCase() : chiuse ? 'niente' : 'sta scrivendo…'}`, ok: voto[i] === true })), nota: q.n });
+        ctx.setInfo(`Finale · ${titolo}`);
+        comandi([
+          scopribile() && { id: 'scopri', label: 'Scopri sulla TV', icon: '🥁', style: 'giallo' },
+          ...[0, 1].flatMap(i => risp[i] ? [
+            { id: `v:${i}:1`, label: `${chi(fin.g[i].c)} GIUSTA: ${risp[i].toUpperCase()}`, icon: '✅', style: voto[i] === true ? 'menta' : 'panna' },
+            { id: `v:${i}:0`, label: `${chi(fin.g[i].c)} SBAGLIATA`, icon: '❌', style: voto[i] === false ? 'corallo' : 'panna' }] : []),
+          !chiuse && !(risp[0] && risp[1]) && cmdTempo(P.sec),
+          !chiuse && !(risp[0] && risp[1]) && { id: 'ferma', label: 'Stop, basta scrivere', icon: '✋' },
+          { id: 'basta', label: 'Finisci le domande', icon: '🏁' },
+        ]);
+        const e = await evento(); if (!vivo) return;
+        if (e.id === 'next') e.id = scopribile() ? 'scopri' : !chiuse && tempoDaPartire(P.sec) ? 'tempo' : '';
+        if (e.id === 'tempo' && (chiuse || (risp[0] && risp[1]))) continue;
+        if (e.id === 'basta') { chiuse = true; attendo = false; fin.k = ''; ctx.timer.stop(); [0, 1].forEach(manda1); return 'basta'; }
+        if (e.id === 'ferma') { ferma(); continue; }
+        const v = /^v:([01]):([01])$/.exec(e.id);
+        if (v && risp[+v[1]]) { voto[+v[1]] = v[2] === '1'; sfx.click(); continue; }
+        if (e.id === 'scopri' && scopribile()) break;
+        comune(e.id, P.sec);
+      }
+      chiuse = true; fin.k = ''; ctx.timer.stop();
+      [0, 1].forEach(i => { const n = !risp[i] ? 0 : voto[i] ? P.si : P.no; fin.g[i].p += n; ctx.phoneWait(fin.g[i].c.pid, { title: voto[i] ? 'GIUSTO! 🎉' : 'Sbagliato 😬', text: n ? `${segno(n)} punti` : 'Guarda la TV 📺', emoji: voto[i] ? '🤩' : '❌' }); });
+      const bene = voto.includes(true);
+      bene ? (sfx.correct(), ctx.confetti?.()) : sfx.wrong();
+      arena(centro, `<h2 class="st-dom">${esc(q.d)}</h2><div class="st-risp">${[0, 1].map(i => `<div class="${voto[i] ? 'si' : 'no'}"><small>${esc(chi(fin.g[i].c))}</small><b>${risp[i] ? esc(risp[i].toUpperCase()) : '—'}</b></div>`).join('')}</div>${q.r ? `<div class="st-esito si"><b>${esc(q.r.toUpperCase())}</b>${q.n ? `<small>${esc(q.n)}</small>` : ''}</div>` : ''}`, { umore: bene ? 'esulta' : 'triste' });
+      comandi([{ id: 'avanti', label: 'Si va avanti', icon: '▶️', style: 'giallo' }]);
+      for (;;) { const e = await evento(); if (!vivo || e.id === 'avanti' || e.id === 'next') return; }
+    }
+
+    async function vincitore() {
+      for (;;) {
+        const [a, b] = fin.g, pari = a.p === b.p, primo = a.p >= b.p ? 0 : 1;
+        ctx.setQuestion(null);
+        ctx.stage.innerHTML = `<div class="st st-fin"><h1 class="st-logo">${pari ? 'Pareggio!' : 'Fine della sfida'}</h1><div class="st-duello">${carta(a.c, a.p)}<i>VS</i>${carta(b.c, b.p)}</div><div class="st-fabio">${fabio(pari ? 'sorpreso' : 'esulta')}</div></div>`;
+        ctx.setInfo(pari ? 'Pareggio: fai una domanda in più, oppure scegli tu' : `Ha vinto ${chi(fin.g[primo].c)}`);
+        ctx.phoneWait(null, { title: 'La finale 🏆', text: 'Guarda la TV 📺', emoji: '🏆' });
+        comandi([
+          pari && { id: 'testo', label: 'Domanda di spareggio', icon: '✏️', style: 'giallo', chiedi: 'Domanda di spareggio' },
+          ...[primo, 1 - primo].map(i => ({ id: 'w:' + i, label: `Vince ${chi(fin.g[i].c)}`, icon: '🏆', style: !pari && i === primo ? 'giallo' : 'panna' })),
+        ]);
+        const e = await evento(); if (!vivo) return;
+        if (e.id === 'next' && !pari) e.id = 'w:' + primo;
+        const v = /^w:([01])$/.exec(e.id); if (v) return fin.g[+v[1]].c;
+        const t = e.id === 'testo' && String(e.valore || '').trim();
+        if (t) { await domandaScritta({ d: t, r: '' }, 'Spareggio', 'Spareggio'); if (!vivo) return; }
+      }
+    }
     function chiudi(podio) { vivo = false; fase = 'fine'; ctx.setControls([]); ctx.setQuestion(null); ctx.end({ podio }); }
 
     function azione(id, valore) {
@@ -612,11 +811,7 @@ export default {
         if (id === 'prova') return prova();
         if (id === 'esci') return chiudi(false);
         if (id === 'abito') abito = SKIN[(SKIN.indexOf(abito) + 1) % SKIN.length] || abito;
-        else if (id.startsWith('a:') && conc[+id.slice(2)]) {
-          // passa al prossimo giocatore ancora libero (poi "chi è?")
-          const c = conc[+id.slice(2)], lib = ctx.players().map(p => p.id).filter(x => x === c.pid || !conc.some(k => k.pid === x));
-          c.pid = [...lib, null][(lib.indexOf(c.pid) + 1) % (lib.length + 1)];
-        } else return;
+        else if (!toccaSet(id, conc)) return;
         sfx.click(); return impostazioni();
       }
       // senza Fabio collegato non si va avanti: un tasto a caso scoprirebbe le risposte
@@ -633,9 +828,11 @@ export default {
     return {
       onAction: azione,
       onFile: carica,              // file mandati dall'iPad di Fabio
-      onTimerEnd() {},
+      onTimerEnd() { if (fin?.k) fin.ferma(); },
+      onInput(p, d) { if (fin?.k && d?.k === fin.k) fin.scrive(p.id, d); },     // solo in finale: le risposte scritte
       onPlayerJoin(p) {
         if (fase === 'impostazioni') { if (set) { const v = conc.map(c => c.pid); usa(set); conc.forEach((c, i) => { if (v[i] && !conc.some(k => k !== c && k.pid === v[i])) c.pid = v[i]; }); } return impostazioni(); }
+        if (fin?.k && fin.rimanda(p.id)) return;
         ctx.phoneWait(p.id, { title: 'Il Quiz di Fabio 🎙️', text: 'Guarda la TV 📺', emoji: '🎙️' });
       },
       destroy() {
@@ -644,5 +841,29 @@ export default {
         url.forEach(u => URL.revokeObjectURL(u));
       },
     };
+  },
+
+  // ----------------------------------------------------------
+  //  TELEFONO: serve solo in finale, per scrivere le risposte
+  // ----------------------------------------------------------
+  phone(view, d, api) {
+    css();
+    const T = (window.__stage ||= {}), manda = t => { T.k = d.k; T.bozza = t; api.send({ k: d.k, t }); };
+    if (T.k !== d.k) { T.k = d.k; T.bozza = ''; }
+    if (view === 'tempo') {           // tempo scaduto: parte da sola la risposta lasciata a metà
+      const t = (api.root.querySelector('#stp-in')?.value || T.bozza || '').trim();
+      if (t) manda(t);
+      api.root.innerHTML = `<div class="stp"><h2>⏱️ STOP!</h2>${t ? `<p class="stp-mia">${api.esc(t.toUpperCase())}</p>` : ''}</div>`;
+      return;
+    }
+    if (d.mia && !T.cambia) {
+      api.root.innerHTML = `<div class="stp"><small>${api.esc(d.titolo)}</small><h2>${api.esc(d.d)}</h2><p class="stp-mia">✅ ${api.esc(d.mia.toUpperCase())}</p><button class="btn panna" id="stp-cambia">✏️ Cambia</button></div>`;
+      api.root.querySelector('#stp-cambia').onclick = () => { T.cambia = true; this.phone(view, d, api); };
+      return;
+    }
+    api.root.innerHTML = `<form class="stp"><small>${api.esc(d.titolo)}</small><h2>${api.esc(d.d)}</h2><input id="stp-in" type="text" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="La tua risposta…" value="${api.esc(T.bozza || d.mia || '')}"><button class="btn big giallo">Invia</button></form>`;
+    const inp = api.root.querySelector('#stp-in');
+    inp.oninput = () => { T.bozza = inp.value; };
+    api.root.querySelector('form').onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); if (!t) return inp.focus(); T.cambia = false; inp.blur(); api.vibrate(40); api.sfx.pop(); manda(t); };
   },
 };

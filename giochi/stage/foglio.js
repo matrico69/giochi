@@ -70,6 +70,8 @@ export const PUNTI_BASE = {
   strofa: { si: 5, no: 0, sec: 90 },
   borsa: { si: 5, no: 0, sec: 20 },
   lista: { si: 5, no: 0, sec: 60 },
+  finale10: { si: 5, no: 0, sec: 20 },
+  finaleq: { si: 10, no: 0, sec: 30 },
   dieci: { si: 3, no: 0, sec: 90 },
   articolo: { si: 5, no: 0, sec: 90 },
   facile: { si: 10, no: -30, sec: 60 },
@@ -92,10 +94,17 @@ function scheda(righe) {
 }
 
 export function daFogli(fogli) {
-  const avvisi = [], concorrenti = [];
+  const avvisi = [], concorrenti = []; let finale = null;
   for (const [pagina, righe] of Object.entries(fogli)) {
     if (norm(pagina).startsWith('esempio')) continue;
     const s = scheda(righe), nome = s.get(0, 'nome');
+    // pagina Finale: la richiesta del dinne 10 e le domande secche (d, risposta per Fabio, curiosità)
+    if (norm(pagina) === 'finale') {
+      finale = { d10: s.get(0, 'richiesta'), q: s.righe(0, /^\d+$/).filter(v => v[0]).slice(0, 15).map(v => ({ d: v[0], r: v[1] || '', n: v[2] || '' })) };
+      if (!finale.d10) avvisi.push('Finale: manca la richiesta del dinne 10 (Fabio la può scrivere al momento)');
+      if (finale.q.length < 15) avvisi.push(finale.q.length ? `Finale: ci sono ${finale.q.length} domande su 15` : 'Finale: mancano le 15 domande (Fabio le può scrivere al momento)');
+      continue;
+    }
     if (!righe.some(r => /^stage 1/i.test(r?.[0] || ''))) continue;      // Leggimi, Punti
     const quante = [1, 2, 3, 4, 5, 6, 7].some(n => s.righe(n, /./).some(v => v.some(Boolean)));
     if (!nome) { if (quante) avvisi.push(`Pagina "${pagina}": manca il nome del concorrente`); continue; }
@@ -185,13 +194,13 @@ export function daFogli(fogli) {
   if (!concorrenti.length) throw new Error('non trovo nessun concorrente: usa il foglio di Fabio e scrivi almeno un nome');
 
   const punti = structuredClone(PUNTI_BASE);
-  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'completa': 'buchi', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', 'lista': 'lista', 'sale o scende': 'borsa', 'dinne 10': 'dieci', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
+  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'completa': 'buchi', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', 'lista': 'lista', 'sale o scende': 'borsa', 'dinne 10': 'dieci', 'finale dinne 10': 'finale10', 'finale domanda': 'finaleq', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
   const num = (x, base) => { const n = parseFloat(String(x ?? '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n) : base; };
   for (const r of fogli[Object.keys(fogli).find(n => norm(n) === 'punti')] || []) {
     const p = punti[VOCI[norm(r?.[0])]]; if (!p) continue;
     p.si = num(r[1], p.si); p.no = num(r[2], p.no); p.sec = Math.max(0, num(r[3], p.sec));
   }
-  return { dati: { concorrenti, punti }, avvisi };
+  return { dati: { concorrenti, punti, finale }, avvisi };
 }
 
 // ---------------- file scelti sulla TV → set di domande ----------------

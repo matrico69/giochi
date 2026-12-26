@@ -187,3 +187,30 @@
 .st-borsa path { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; } .st-borsa path.sale { stroke: #5ED6A8; } .st-borsa path.scende { stroke: #FF7A8A; }
 .st-borsa path.nuovo { stroke-dasharray: 1; animation: st-linea 1.3s ease-in-out both; } @keyframes st-linea { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .st-borsa circle { fill: #FFD25C; stroke: #fff; stroke-width: 4; transition: transform 1.3s ease-in-out; }
+
+/* chi fa quale set, e chi è il prossimo */
+.st-conc button.scelto { background: #FFD25C; color: #2A1840; }
+.st-chi-fa { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; } .st-chi-fa > b { width: 100%; text-align: center; font: 700 28px var(--font-title); } .st-chi-fa .btn { font-size: 20px; padding: 8px 18px; }
+#stage > .st-pross { align-items: center; gap: 30px; }
+.st-scelta { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 22px; max-width: 1240px; }
+.st-scelta > div { width: 270px; padding: 26px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 36px; background: rgba(255,255,255,.13); text-align: center; animation: pop-in .4s both; }
+.st-scelta.tanti > div { padding: 16px 12px; }
+.st-scelta b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 700 36px/1.15 var(--font-title); } .st-scelta small { font-size: 20px; line-height: 1.2; font-weight: 800; color: #FFD25C; } .st-scelta em { font: 700 28px var(--font-title); }
+.st-scelta .fatto { opacity: .45; }
+
+/* finale: i due in alto, sotto il gioco */
+.st-fd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin: 0 150px; } .st-fd h2 { margin: 0; font: 700 40px var(--font-title); color: #FFD25C; white-space: nowrap; }
+.st-fg { min-width: 0; display: flex; align-items: center; gap: 14px; padding: 10px 24px 10px 14px; border-radius: 99px; background: rgba(255,255,255,.12); transition: background .3s; }
+.st-fg span:not(.avatar) { min-width: 0; flex: 1; } .st-fg b, .st-fg small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .st-fg b { font: 700 34px/1.15 var(--font-title); } .st-fg small { font-size: 19px; font-weight: 800; opacity: .85; } .st-fg em { font: 700 52px var(--font-title); }
+.st-fg.turno { background: #FFD25C; color: #2A1840; }
+.st-ff .st-corpo { margin: 0 270px 0 0; } .st-ff .st-dom.grande { font-size: 60px; } .st-ff .st-dieci .avatar { flex: none; margin: -4px 0; }
+.st-err { display: flex; gap: 14px; font: 900 34px var(--font); } .st-err i { font-style: normal; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 18px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.25); } .st-err i.su { background: #C93F4E; color: #fff; }
+.st-risp { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .st-risp > div { min-width: 0; padding: 24px; border-radius: 32px; text-align: center; animation: pop-in .4s both; } .st-risp .si { background: #2FA876; } .st-risp .no { background: #C93F4E; }
+.st-risp small { font-size: 24px; font-weight: 800; } .st-risp b { display: block; overflow-wrap: anywhere; font: 700 44px/1.15 var(--font-title); }
+
+/* telefono, solo in finale */
+.stp { width: 100%; max-width: 440px; margin: auto; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.stp small { font-weight: 900; opacity: .7; } .stp h2 { margin: 0; font: 700 26px/1.2 var(--font-title); }
+.stp input { width: 100%; padding: 16px; border: 3px solid #EADBC6; border-radius: 20px; background: #fff; color: #2A1840; font: 800 22px var(--font); text-align: center; text-transform: uppercase; } .stp input::placeholder { text-transform: none; }
+.stp .btn.big { width: 100%; } .stp-mia { margin: 0; padding: 14px 22px; border-radius: 20px; background: #DDF7EA; color: #1B6B49; font: 700 26px var(--font-title); overflow-wrap: anywhere; }
+.st-ff .st-dieci .su:not(.ultima) { animation: none; }
