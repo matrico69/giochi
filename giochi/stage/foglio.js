@@ -3,6 +3,7 @@
 //  Le domande restano SOLO lì (IndexedDB): il repo è pubblico e i
 //  concorrenti potrebbero leggerle.
 //  File accettati: .xlsx, foto/audio/video, oppure uno .zip con tutto.
+//  Solo foto = si aggiungono (o sostituiscono) al set già caricato.
 // ============================================================
 
 const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -204,26 +205,55 @@ export function daFogli(fogli) {
 }
 
 // ---------------- file scelti sulla TV → set di domande ----------------
-export async function leggiFile(files) {
-  const media = {}; let foglio = null;
+const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', mp4: 'video/mp4', mov: 'video/mp4', webm: 'video/webm' };
+const MANCA_FOTO = 'non trovo il file di una foto';
+// vecchio = il set già sulla TV: serve se arrivano solo le foto, o solo il foglio
+export async function leggiFile(files, vecchio = null) {
+  const nuovi = {}, saltati = []; let foglio = null;
   const prendi = async (nome, dammi) => {
     const corto = nome.split('/').pop();
     if (/^[.~]/.test(corto) || nome.includes('__MACOSX')) return;
-    if (/\.xlsx$/i.test(corto)) foglio = await dammi();
-    else if (/\.zip$/i.test(corto)) for (const [n, f] of await leggiZip(await dammi())) await prendi(n, f);
-    else {
-      const est = corto.split('.').pop().toLowerCase();
-      const mime = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', mp4: 'video/mp4', mov: 'video/mp4', webm: 'video/webm' }[est];
-      if (mime) media[chiaveFile(corto)] = new Blob([await dammi()], { type: mime });
-    }
+    const est = corto.includes('.') ? corto.split('.').pop().toLowerCase() : '';
+    if (est !== 'xlsx' && est !== 'zip' && !MIME[est]) { if (est !== 'txt') saltati.push(corto); return; }
+    let b; try { b = await dammi(); } catch { throw new Error(`non riesco ad aprire “${corto}”: scaricalo di nuovo e riprova`); }
+    if (est === 'xlsx') { try { foglio = await leggiXlsx(b); } catch { throw new Error(`“${corto}” è rovinato: scaricalo di nuovo e riprova`); } }
+    else if (est === 'zip') {
+      let z; try { z = await leggiZip(b); } catch { throw new Error(`“${corto}” non è uno zip intero: scaricalo di nuovo e riprova`); }
+      for (const [n, f] of z) await prendi(n, f);
+    } else nuovi[chiaveFile(corto)] = new Blob([b], { type: MIME[est] });
   };
   for (const f of files) await prendi(f.name, () => f.arrayBuffer());
-  if (!foglio) throw new Error('manca il foglio .xlsx');
-  const { dati, avvisi } = daFogli(await leggiXlsx(foglio));
+
+  const nFoto = Object.keys(nuovi).length;
+  if (!foglio) {
+    const altro = saltati.find(n => /\.(xls|numbers|ods|csv|gsheet)$/i.test(n));
+    if (altro) throw new Error(`“${altro}” non va bene: esporta il foglio in formato Excel .xlsx`);
+    if (!nFoto && saltati.length) throw new Error(`“${saltati[0]}” non va bene: scegli lo .zip, oppure il foglio .xlsx con le foto`);
+    if (!nFoto) throw new Error('qui dentro non c\'è niente da caricare: scegli lo .zip, oppure il foglio .xlsx con le foto');
+    if (!vecchio) throw new Error('hai scelto solo le foto: serve anche il foglio .xlsx (selezionali insieme), oppure lo .zip');
+  }
+  const { dati, avvisi } = foglio ? daFogli(foglio) : { dati: vecchio.dati, avvisi: (vecchio.avvisi || []).filter(a => !a.includes(MANCA_FOTO)) };
+
+  const usate = []; // tutte le foto nominate nel foglio
   for (const c of dati.concorrenti) for (const n in c.stage) for (const q of c.stage[n].q) for (const k of ['foto', 'fotoSol'])
-    if (q[k] && !/^https?:/i.test(q[k]) && !media[chiaveFile(q[k])]) avvisi.push(`${c.nome}, stage ${n}: non trovo il file di una foto (${k === 'foto' ? 'domanda' : 'soluzione'})`);
+    if (q[k] && !/^https?:|^emoji:/i.test(q[k])) usate.push({ c, n, k, id: chiaveFile(q[k]) });
+  const nomi = new Set(usate.map(u => u.id));
+  // file scaricati due volte: "articolo (1).jpg", "articolo-2.jpg", "articolo copia.jpg" valgono come "articolo.jpg"
+  for (const k of Object.keys(nuovi)) {
+    const base = k.replace(/( ?\(\d+\)|[ -]\d+| copia( \d+)?| copy( \d+)?)$/, '');
+    if (!nomi.has(k) && nomi.has(base) && !nuovi[base]) { nuovi[base] = nuovi[k]; delete nuovi[k]; }
+  }
+  const sue = Object.keys(nuovi).filter(k => nomi.has(k)).length;
+  if (!foglio && !sue) throw new Error('queste foto non sono nel foglio: controlla che abbiano lo stesso nome');
+  const media = { ...nuovi };
+  for (const k of nomi) if (!media[k] && vecchio?.media?.[k]) media[k] = vecchio.media[k];
+  for (const { c, n, k, id } of usate) if (!media[id]) avvisi.push(`${c.nome}, stage ${n}: ${MANCA_FOTO} (${k === 'foto' ? 'domanda' : 'soluzione'})`);
+  const heic = saltati.filter(n => /\.hei[cf]$/i.test(n)).length;
+  if (heic) avvisi.push(`${heic === 1 ? 'una foto è' : `${heic} foto sono`} in formato HEIC: serve .jpg o .png`);
+
+  const esito = foglio ? `Foglio caricato: ${dati.concorrenti.length} concorrenti${sue ? `, ${sue} foto` : ''}` : sue === 1 ? 'Foto aggiornata' : `${sue} foto aggiornate`;
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(dati.concorrenti))));
-  return { dati, avvisi, media, id: [...h.slice(0, 8)].map(x => x.toString(16).padStart(2, '0')).join('') };
+  return { set: { dati, avvisi, media, id: [...h.slice(0, 8)].map(x => x.toString(16).padStart(2, '0')).join('') }, esito };
 }
 
 // ---------------- memoria della TV ----------------

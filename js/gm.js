@@ -84,7 +84,7 @@ async function mandaFile(files) {
       if (k % 8 === 0) toast(`📂 Invio alla TV… ${Math.round((k + 1) / lista.length * 100)}%`, 1500);
     }
     toast('✅ Inviati alla TV', 2000);
-  } catch (e) { toast('⚠️ Invio non riuscito: riprova', 4000); }
+  } catch (e) { toast(`⚠️ Invio non riuscito: ${e.message === 'la TV non risponde' ? e.message : 'file non leggibile, scaricalo di nuovo'}`, 5000); }
   inviando = false; fileOk = null;
 }
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -164,9 +164,10 @@ function drawGame() {
         return;
       }
       if (x?.file) {                         // il gioco accetta file qualsiasi (es. il foglio del quiz)
-        const inp = Object.assign(document.createElement('input'), { type: 'file', multiple: true });
-        inp.onchange = () => mandaFile([...inp.files]);
-        inp.click();
+        const inp = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true });
+        inp.onchange = () => { mandaFile([...inp.files]); inp.remove(); };
+        inp.oncancel = () => inp.remove();
+        document.body.append(inp); inp.click();   // fuori dalla pagina Safari può dimenticarselo
         return;
       }
       if (x?.chiedi) {                       // il gioco chiede un testo (es. nome squadra)

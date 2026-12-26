@@ -20,3 +20,4 @@
 - Gli stage a scelta tengono fino a 3 domande (colonne B-C, D-E, F-G).
 - 26/12: tipo "Lista" (Gaia: "Dimmi 4 artisti…") = `elenco` con `tot`, preso dal numero scritto nella domanda (massimo 10; senza numero: tutte le valide). "Completa lo slogan" di Ottini usa il tipo Completa la strofa.
 - 26/12: `borsa` = "Sale o scende" (inventato per Ottini, economia): un caso per riga, a destra "Sale"/"Scende" + il perché. Fabio segna che cosa ha detto, poi la linea del grafico si allunga dalla parte giusta; il grafico cresce di caso in caso con le risposte GIUSTE (non con i punti).
+- 📂 Caricamento (26/12): zip, foglio + foto, cartella trascinata sulla TV. Solo foto = sostituiscono quelle del set già caricato; solo foglio = tiene le foto di prima; "articolo (1).jpg" vale "articolo.jpg". Gli `input` dei file vanno attaccati alla pagina (Safari può perderli se restano fuori).

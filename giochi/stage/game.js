@@ -48,7 +48,7 @@ export default {
     ({ abito = abito } = ctx.ricordo || {});
     ctx.ricorda(() => ({ abito }));
 
-    let vivo = true, fase = 'impostazioni', attesa = null, set = null, avvisi = [], errore = '';
+    let vivo = true, fase = 'impostazioni', attesa = null, set = null, avvisi = [], errore = '', buono = '';
     let conc = [], stato = null, ora = null, guadagno = 0, fin = null, setScelto = null;
     const url = new Map();
 
@@ -109,21 +109,37 @@ export default {
     }
     async function carica(files) {
       if (!files?.length || fase !== 'impostazioni') return;
-      errore = '';
+      errore = buono = '';
       try {
-        const s = await leggiFile(files);
-        await salvaSet(s);
+        const { set: s, esito } = await leggiFile(files, set && !set.dati.prova ? set : await caricaSet());
+        // se la TV non riesce a salvarlo si gioca lo stesso
+        const salvato = await salvaSet(s).then(() => true, e => { console.warn(e); return false; });
         if (!vivo || fase !== 'impostazioni') return;
-        avvisi = s.avvisi; usa(s); sfx.correct();
-      } catch (e) { console.error(e); errore = e.message; sfx.wrong(); }
+        const prima = set?.id === s.id ? conc.map(c => c.pid) : null;
+        avvisi = salvato ? s.avvisi : ['la TV non riesce a salvare il foglio: se ricarichi la pagina va caricato di nuovo', ...s.avvisi];
+        usa(s); if (prima) conc.forEach((c, i) => c.pid = prima[i]);
+        buono = esito; sfx.correct();
+      } catch (e) { console.warn(e); errore = e.message; sfx.wrong(); }
       impostazioni();
     }
     function scegliFile() {
-      const i = Object.assign(document.createElement('input'), { type: 'file', multiple: true, accept: '.xlsx,.zip,image/*,audio/*,video/*' });
-      i.onchange = () => carica([...i.files]);
-      i.click();
+      const i = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true, accept: '.xlsx,.zip,image/*,audio/*,video/*' });
+      i.onchange = () => { carica([...i.files]); i.remove(); };
+      i.oncancel = () => i.remove();
+      document.body.append(i); i.click();   // fuori dalla pagina Safari può dimenticarselo
     }
-    async function prova() { avvisi = []; errore = ''; usa({ id: 'prova', dati: { punti: PUNTI_BASE, ...await ctx.loadJSON('prova.json') } }); impostazioni(); }
+    // file o cartella trascinati sulla TV (il Mac spesso apre lo zip da solo e resta una cartella)
+    async function trascinati(dt) {
+      const voci = [...dt.items].map(x => x.webkitGetAsEntry?.()).filter(Boolean), sciolti = [...dt.files], out = [];
+      const apri = async v => {
+        if (v.isFile) return out.push(await new Promise((si, no) => v.file(si, no)));
+        const r = v.createReader();
+        for (let l; (l = await new Promise((si, no) => r.readEntries(si, no))).length;) for (const x of l) await apri(x);
+      };
+      try { for (const v of voci) await apri(v); } catch (e) { console.warn(e); }
+      carica(out.length ? out : sciolti);
+    }
+    async function prova() { avvisi = []; errore = buono = ''; usa({ id: 'prova', dati: { punti: PUNTI_BASE, ...await ctx.loadJSON('prova.json') } }); impostazioni(); }
 
     // chi fa quale set: Fabio tocca il set e poi il giocatore. Se quello ne aveva già un altro, i due si scambiano
     const chi = c => ctx.player(c.pid)?.name || c.nome;
@@ -155,7 +171,8 @@ export default {
         <div class="st-des">
           <h1 class="st-logo">Il Quiz di Fabio</h1>
           ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c === setScelto ? 'scelto' : c.pid && ctx.player(c.pid) ? '' : 'vuoto'}">${c.pid && ctx.player(c.pid) ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${nomeDi(c) ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>${setScelto ? `<div class="st-chi-fa"><b>Chi fa il set ${esc(setScelto.nome)}?</b>${cmdSet(conc).filter(Boolean).map(x => `<button class="btn ${x.style || 'panna'}" data-az="${esc(x.id)}">${x.icon} ${esc(x.label)}</button>`).join('')}</div>` : ''}`
-            : '<div class="st-carica">📄<b>Mancano le domande</b><small>Fabio le carica dal suo iPad: foglio e foto insieme</small></div>'}
+            : '<div class="st-carica">📄<b>Mancano le domande</b><small>Trascina qui lo zip o la cartella, oppure caricali dal tuo iPad</small></div>'}
+          ${buono && !setScelto ? `<p class="st-avviso si">✅ ${esc(buono)}</p>` : ''}
           ${errore ? `<p class="st-avviso no">⚠️ ${esc(errore)}</p>` : ''}
           ${avvisi.length && !setScelto ? `<div class="st-avviso">${avvisi.slice(0, 4).map(a => `<div>⚠️ ${esc(a)}</div>`).join('')}${avvisi.length > 4 ? `<div>…e altri ${avvisi.length - 4}</div>` : ''}</div>` : ''}
           ${set && !ctx.gm ? '<p class="st-avviso">🎛️ Fabio deve collegarsi come game master</p>' : ''}
@@ -165,7 +182,11 @@ export default {
             <button class="btn big giallo" data-az="via" ${pronto() ? '' : 'disabled'}>${ripresa() ? '▶️ Riprendi' : '🎙️ Si comincia'}</button></div>
         </div></div>`;
       ctx.stage.querySelectorAll('[data-az]').forEach(b => b.onclick = () => azione(b.dataset.az));
-      ctx.setInfo(!set ? 'Carica il foglio con le foto, oppure usa il set di prova' : 'Controlla chi è chi, poi si comincia');
+      const st = $('.st-setup');
+      st.ondragover = e => { e.preventDefault(); st.classList.add('sopra'); };
+      st.ondragleave = () => st.classList.remove('sopra');
+      st.ondrop = e => { e.preventDefault(); trascinati(e.dataTransfer); };
+      ctx.setInfo(buono ? `✅ ${buono}` : !set ? 'Carica il foglio con le foto, oppure usa il set di prova' : 'Controlla chi è chi, poi si comincia');
       // gli avvisi del foglio li legge anche Fabio, che è l'unico a poterlo correggere
       if (errore || avvisi.length) ctx.setQuestion({ titolo: 'Controllo del foglio', testo: errore ? `⚠️ ${errore}` : 'Da sistemare, se serve:', elenco: avvisi.map(t => ({ t })) });
       ctx.setControls([
