@@ -173,3 +173,17 @@
 .st-frase.morto { padding: 40px 80px; font-size: 64px; } .st-frase.morto::before { content: '💀'; font-size: 44px; line-height: 76px; }
 .viso .st-frase { justify-self: center; max-width: 100%; padding: 54px 44px 34px; font-size: 46px; }
 .st.viso .st-corpo > .st-fig { grid-row: 1 / span 3; } .viso .st-fig img { max-height: 560px; }
+
+/* sale o scende: il caso sopra, sotto il grafico tra i due tasti */
+.st-caso { width: 100%; max-width: 1200px; padding: 26px 44px; border-radius: 32px; background: var(--card); color: var(--ink); font: 700 42px/1.25 var(--font-title); text-align: center; text-wrap: balance; animation: pop-in .5s both; }
+.st-caso.lungo { font-size: 34px; }
+.st-borsa { width: 100%; display: grid; grid-template-columns: 210px minmax(0, 1fr) 210px; gap: 20px; align-items: center; }
+.st-borsa > div { display: grid; justify-items: center; gap: 4px; padding: 26px 8px; border-radius: 32px; background: rgba(255,255,255,.12); font: 700 38px var(--font-title); transition: transform .3s, background .3s, opacity .3s; }
+.st-borsa > div b { font-size: 60px; line-height: 1; } .st-borsa [data-v=sale] b { color: #5ED6A8; } .st-borsa [data-v=scende] b { color: #FF7A8A; }
+.st-borsa .scelta { background: #FFD25C; color: #2A1840; transform: scale(1.05); } .st-borsa .scelta b { color: inherit !important; }
+.st-borsa .giusta { background: #2FA876; color: #fff; } .st-borsa .sbagliata { background: #C93F4E; color: #fff; } .st-borsa .giusta b, .st-borsa .sbagliata b { color: #fff !important; } .st-borsa .spenta { opacity: .35; }
+.st-borsa svg { width: 100%; border-radius: 28px; background: rgba(20,14,44,.6); }
+.st-borsa line { stroke: rgba(255,255,255,.1); stroke-width: 2; }
+.st-borsa path { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; } .st-borsa path.sale { stroke: #5ED6A8; } .st-borsa path.scende { stroke: #FF7A8A; }
+.st-borsa path.nuovo { stroke-dasharray: 1; animation: st-linea 1.3s ease-in-out both; } @keyframes st-linea { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.st-borsa circle { fill: #FFD25C; stroke: #fff; stroke-width: 4; transition: transform 1.3s ease-in-out; }

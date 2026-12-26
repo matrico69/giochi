@@ -289,7 +289,7 @@ export default {
       ctx.phoneWait(null, { title: `Tocca a ${c.nome}`, text: 'Guarda la TV 📺', emoji: '🎙️' });
       ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: `${c.categoria || s.titolo} · rispondi a voce 🎤`, emoji: '🎙️' });
       await ctx.sleep(3600); if (!vivo) return;
-      const FAI = { opzioni, indizi, foto: secca, frase, buchi, elenco, mastro };
+      const FAI = { opzioni, indizi, foto: secca, frase, borsa, buchi, elenco, mastro };
       for (const [i, q] of s.q.entries()) {
         ora.i = i;
         await FAI[q.t](q); if (!vivo) return;
@@ -401,6 +401,45 @@ export default {
       scena(`${viso}<h2 class="st-dom">${esc(q.d)}</h2><blockquote class="st-frase ${q.morto ? 'morto' : ''} ${l > 260 ? 'fitta' : l > 120 ? 'media' : ''}">${esc(q.morto ? q.f.toUpperCase() : q.f)}</blockquote>`, { vale: `⭐ ${P.si}`, classe: viso ? 'con-fig viso' : '' });
       const ok = await giudizio(q, P); if (!vivo) return;
       await esito(ok, q.r, q.n, ok ? P.si : P.no);
+    }
+    // sale o scende: Fabio segna che cosa ha detto, poi la linea della Borsa si allunga dalla parte giusta.
+    // Il grafico cresce da una domanda all'altra: i pezzi già disegnati sono le risposte giuste di prima
+    async function borsa(q) {
+      const P = set.dati.punti.borsa || PUNTI_BASE.borsa, tutte = ora.s.q.filter(x => x.t === 'borsa'), qui = tutte.indexOf(q);
+      const W = 1000, H = 330, somme = tutte.reduce((a, x) => [...a, a.at(-1) + (x.r === 'sale' ? 1 : -1)], [0]);
+      const max = Math.max(...somme), min = Math.min(...somme), passo = Math.min(90, (H - 80) / Math.max(1, max - min));
+      const punto = i => [30 + i * (W - 80) / tutte.length, H / 2 + ((max + min) / 2 - somme[i]) * passo];
+      const tratto = (i, cl = '') => { const [a, b] = punto(i), [c, d] = punto(i + 1); return `<path class="${tutte[i].r} ${cl}" pathLength="1" d="M${a} ${b} L${a + (c - a) * .4} ${b + (d - b) * .55} L${a + (c - a) * .6} ${b + (d - b) * .35} L${c} ${d}"/>`; };
+      const [px, py] = punto(qui);
+      scena(`<h2 class="st-dom">${esc(q.d)}</h2><div class="st-caso ${q.f.length > 130 ? 'lungo' : ''}">${esc(q.f)}</div>
+        <div class="st-borsa"><div data-v="sale"><b>▲</b>SALE</div><svg viewBox="0 0 ${W} ${H}">${[1, 2, 3].map(i => `<line x1="0" x2="${W}" y1="${i * H / 4}" y2="${i * H / 4}"/>`).join('')}${tutte.slice(0, qui).map((_, i) => tratto(i)).join('')}<circle cx="${px}" cy="${py}" r="13"/></svg><div data-v="scende"><b>▼</b>SCENDE</div></div>`, { vale: `⭐ ${P.si}` });
+      const tasti = () => ctx.stage.querySelectorAll('.st-borsa [data-v]');
+      ctx.setQuestion({ titolo: `Risposta: ${q.r.toUpperCase()}`, testo: q.f, nota: q.n });
+      let detto = '';
+      for (;;) {
+        comandi([
+          detto && { id: 'scopri', label: `Scopri (ha detto ${detto.toUpperCase()})`, icon: '🥁', style: 'giallo' },
+          { id: 'sale', label: 'Ha detto SALE', icon: detto === 'sale' ? '👉' : '🔼' }, { id: 'scende', label: 'Ha detto SCENDE', icon: detto === 'scende' ? '👉' : '🔽' },
+          cmdTempo(P.sec), !detto && { id: 'niente', label: 'Non risponde', icon: '🤷' },
+        ]);
+        const e = await evento(); if (!vivo) return;
+        if (e.id === 'next') { if (detto) e.id = 'scopri'; else if (tempoDaPartire(P.sec)) e.id = 'tempo'; }
+        if (comune(e.id, P.sec)) continue;
+        if (e.id === 'niente' || (e.id === 'scopri' && detto)) break;
+        if (e.id !== 'sale' && e.id !== 'scende') continue;
+        detto = e.id; sfx.pop(); ctx.timer.pause();
+        tasti().forEach(x => x.classList.toggle('scelta', x.dataset.v === detto));
+        altTelefono(detto.toUpperCase(), 'Sarà giusto?', '🤞');
+      }
+      // la linea parte piano, poi si vede dove va
+      comandi([]);
+      const svg = $('.st-borsa svg'), palla = svg.querySelector('circle'), [nx, ny] = punto(qui + 1);
+      palla.insertAdjacentHTML('beforebegin', tratto(qui, 'nuovo')); sfx.whoosh();
+      palla.style.transform = `translate(${nx - px}px, ${ny - py}px)`;
+      await ctx.sleep(1500); if (!vivo) return;
+      const ok = detto === q.r;
+      tasti().forEach(x => x.classList.add(x.dataset.v === q.r ? 'giusta' : x.dataset.v === detto ? 'sbagliata' : 'spenta'));
+      await esito(ok, '', q.n, ok ? P.si : detto ? P.no : 0);
     }
     async function giudizio(q, P) {
       ctx.setQuestion({ titolo: `Risposta: ${q.r}`, testo: q.d, nota: q.n });
