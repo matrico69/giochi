@@ -505,7 +505,7 @@ setInterval(() => {
 }, 150);
 
 function finestraRegia() {
-  const giochi = (S()?.games || []).filter(g => !g.presto); if (!giochi.length) return toast('⏳ La TV si sta ancora accendendo');
+  const giochi = [...(S()?.games || []), ...(S()?.strumenti || [])].filter(g => !g.presto); if (!giochi.length) return toast('⏳ La TV si sta ancora accendendo');
   rgGioco = giochi.find(g => g.id === rgGioco)?.id || S().current?.meta.id || giochi[0].id;
   $('#m-regia').classList.remove('hidden');
   const el = giochi.map(g => ({ id: g.id, nome: g.nome, icona: g.icona, min: g.minGiocatori || 1, senzaPunti: g.senzaPunti })), g = el.find(x => x.id === rgGioco);

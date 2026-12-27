@@ -184,6 +184,7 @@ function drawGame() {
       <div class="tr-row" style="margin-top:12px"><button class="btn giallo" id="b-slot">🎰 Gioco a caso</button><button class="btn panna" id="b-fotor">📸 Foto</button><button class="btn panna" id="b-wrapped">🎁 Wrapped</button></div>
       <button class="btn big menta" id="b-gstart" ${st.selected && st.screen === 'lobby' ? '' : 'disabled'} style="width:100%;margin-top:12px">▶ Inizia</button>
       ${st.rivincita ? `<button class="btn big giallo" id="b-riv" style="width:100%;margin-top:10px">🔁 Rivincita · ${st.rivincita.icona} ${esc(st.rivincita.nome)}</button>` : ''}
+      ${(st.strumenti || []).map(s => `<button class="btn big lilla" data-str="${s.id}" ${s.ok ? '' : 'disabled'} style="width:100%;margin-top:10px">${s.icona} ${esc(s.nome)}</button>`).join('')}
       <div class="torneo-box ${st.torneo ? 'on' : ''}">${st.torneo ? `
         <div class="tr-h"><b>🏆 Torneo in corso</b><span>${st.torneo.partite.length} ${st.torneo.partite.length === 1 ? 'partita' : 'partite'}</span></div>
         ${st.torneo.partite.length ? `<p class="tr-p">${st.torneo.partite.map(esc).join(' · ')}</p>` : '<p class="tr-p">Le partite che giocate ora si sommano</p>'}
@@ -195,6 +196,7 @@ function drawGame() {
       cmd('torneo', { azione: b.dataset.tr });
     });
     c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => cmd('select', { id: b.dataset.g }));
+    c.querySelectorAll('[data-str]').forEach(b => b.onclick = () => cmd('start', { id: b.dataset.str }));
     $('#b-gstart').onclick = () => cmd('start', { id: st.selected });
     if ($('#b-riv')) $('#b-riv').onclick = () => cmd('rivincita');
     if ($('#b-griglia')) $('#b-griglia').onclick = () => cmd('griglia');

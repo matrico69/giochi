@@ -30,6 +30,7 @@ export default {
   colore: '#FF7A6B',
   descrizione: 'Un pulsantone su ogni telefono per inventare i vostri giochi: chi preme per primo?',
   collegamento: true,
+  strumento: true,          // non è una carta della lobby: si apre dal menu del GM o del capo lobby
   minGiocatori: 1,
   timerProprio: false,
 

@@ -487,7 +487,7 @@ function titleScreen() {
 function infoRivincita() {
   const g = S.rivincita && S.games.find(x => x.id === S.rivincita);
   if (!g) return null;
-  if (S.overlay === 'podium' && S.nextWaiters.length) return { id: g.id, nome: g.nome, icona: g.icona };
+  if (S.overlay === 'podium' && S.nextWaiters.length && !S.current?.meta.strumento) return { id: g.id, nome: g.nome, icona: g.icona };
   if (S.screen === 'lobby' && !S.overlay) return { id: g.id, nome: g.nome, icona: g.icona };
   return null;
 }
@@ -539,11 +539,12 @@ async function renderTicket() {
 
 async function loadGames() {
   S.games = [];
+  S.strumenti = [];   // 🔔 cose utili (Buzzer): niente carta sulla TV, si aprono dal menu del GM o del capo lobby
   for (const entry of ELENCO) {
     if (typeof entry === 'string') {
       try {
         const mod = await import(`../giochi/${entry}/game.js`);
-        S.games.push({ ...mod.default, id: entry, base: new URL(`../giochi/${entry}/`, import.meta.url).href });
+        (mod.default.strumento ? S.strumenti : S.games).push({ ...mod.default, id: entry, base: new URL(`../giochi/${entry}/`, import.meta.url).href });
       } catch (e) { console.error('Gioco non caricato:', entry, e); }
     } else S.games.push({ ...entry, presto: true });
   }
@@ -681,8 +682,10 @@ function removePlayer(pid) {
   sfx.leave(); renderPlayers(); renderScorebar(); save(); gmSync();
 }
 
+const trovaGioco = id => [...S.games, ...(S.strumenti || [])].find(g => g.id === id && !g.presto);
+const strumentiMenu = () => (S.strumenti || []).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, ok: S.screen === 'lobby' && !S.overlay && canStart(g.id) }));
 function canStart(id = S.selected) {
-  const g = S.games.find(x => x.id === id);
+  const g = trovaGioco(id);
   if (!g || (g.serveGm && !gmCollegato())) return false;   // giochi col game master obbligatorio (Emoji)
   const n = giocatori().filter(p => g.collegamento ? !p.local : true).length;
   return n >= (g.minGiocatori || 1);
@@ -936,6 +939,7 @@ function capoSync(now) {
       screen: S.screen, paused: S.paused, overlay: S.overlay, waitingNext: S.nextWaiters.length > 0,
       selected: S.selected, puoIniziare: canStart(), vetrina: vetrinaAperta(),
       games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore })),
+      strumenti: strumentiMenu(),
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
       rivincita: infoRivincita(),
@@ -1354,7 +1358,7 @@ async function podium({ righe = null, titolo = null, unita = 'punti', monete = n
   const med = [];
   for (const [pid, ms] of (S.medaglie || new Map())) { const p = S.players.get(pid); if (p) ms.forEach(m => med.push({ p, m })); }
   const medHtml = med.length ? `<div class="medals">${med.map(({ p, m }, i) => `<span class="medal" style="animation-delay:${2.4 + i * .15}s"><span class="e">${m.emoji}</span>${renderBust(p.avatar, { size: 36, animato: false })}<span>${esc(m.nome)} <small>${esc(p.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</small></span></span>`).join('')}</div>` : '';
-  const riv = !righe && S.rivincita ? S.games.find(g => g.id === S.rivincita) : null;
+  const riv = !righe && S.rivincita && !S.current?.meta.strumento ? S.games.find(g => g.id === S.rivincita) : null;
   openOverlay('podium', `<div class="podium ${med.length ? 'has-medals' : ''}"><h1 class="logo">${esc(titolo || `Vince ${a?.name || '…'}!`)}</h1><div class="steps">${step(b, 'p2', 2)}${step(a, 'p1', 1)}${step(c, 'p3', 3)}</div>${medHtml}
     ${riv ? `<div class="pod-azioni"><button class="btn giallo" id="b-riv-pod">🔁 Rivincita <small>(R)</small></button><span>Avanti = torna alla lobby</span></div>` : ''}</div>`);
   if ($('#b-riv-pod')) $('#b-riv-pod').onclick = () => chiediRivincita();
@@ -1401,7 +1405,7 @@ function setPaused(v) {
 //  Avvio e fine di un gioco
 // ------------------------------------------------------------
 async function startGame(id, { rivincita = false } = {}) {
-  const meta = S.games.find(g => g.id === id && !g.presto);
+  const meta = trovaGioco(id);
   if (!meta) return;
   // rivincita dal podio: la partita vecchia va chiusa davvero (segnalazione 14/12: Sarabanda lasciava il suo
   // lettore YouTube col solito id e quello nuovo non partiva più → TV vuota)
@@ -1510,7 +1514,8 @@ function makeCtx(meta, { rivincita = false } = {}) {
         chiudiPronostici(monete);
         for (const [pid, lista] of monete?.imprese || []) avvisaImpresa(S.players.get(pid), lista);
       } catch (e) { console.error('albo', e); }
-      S.rivincita = meta.id; S.vogliaRivincita = false;
+      if (!meta.strumento) S.rivincita = meta.id;   // dopo i buzzer resta la rivincita del gioco di prima
+      S.vogliaRivincita = false;
       // le impostazioni scelte (se il gioco le ricorda) restano per la rivincita
       try { const f = S.current?.ricorda; if (f) { S.ricordi[meta.id] = f(); sessionStorage.setItem('caciara-ricordi', JSON.stringify(S.ricordi)); } } catch (e) { console.error('ricordi', e); }
       // sull'iPad niente più frasi vecchie del gioco ('tocca a Marco') né controlli del gioco
@@ -1620,6 +1625,7 @@ function gmSync(now) {
       vetrina: vetrinaAperta(),
       players: playersList().map(pub),
       games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
+      strumenti: strumentiMenu(),
       game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
@@ -1790,7 +1796,7 @@ window.caciara.azzeraPin = pid => { azzeraPin(pid); return true; };
 window.caciara.monete = () => playersList().map(p => ({ id: p.id, nome: p.name, monete: portafoglio(p.id).monete }));
 // 🎬 regia del laboratorio: il podio di un gioco subito, con punti finti
 if (labTV) window.caciara.provaPodio = async id => {
-  const meta = S.games.find(g => g.id === id); if (!meta) return;
+  const meta = trovaGioco(id); if (!meta) return;
   if (S.current) stopGame();
   closeOverlay(); show('game'); $('#stage').innerHTML = '';
   S.selected = id; S.medaglie = new Map(); S.nextWaiters = [];

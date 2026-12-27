@@ -618,6 +618,7 @@ function pannelloCapo() {
     h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');
     if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
     h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
+    h += (st.strumenti || []).map(s => `<button class="btn lilla" data-str="${s.id}" ${s.ok ? '' : 'disabled'}>${s.icona} ${esc(s.nome)}</button>`).join('');
     h += `<div class="capo-riga">${bt('foto-ricordo', '📸 Foto ricordo', 'panna', st.overlay ? 'disabled' : '')}${bt('wrapped', '🎁 Wrapped', 'panna', st.overlay ? 'disabled' : '')}</div>`;
     h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
   } else if (st.screen === 'game' && st.game) {
@@ -636,6 +637,7 @@ function pannelloCapo() {
     capoCmd({ cmd, azione });
   });
   box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));
+  box.querySelectorAll('[data-str]').forEach(b => b.onclick = () => capoCmd({ cmd: 'start', id: b.dataset.str }));
   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => capoCmd({ cmd: 'action', id: b.dataset.a }));
 }
 // ⚙️ in alto (solo il capo): un solo tasto con le sue impostazioni, così il nome nella barra resta leggibile

@@ -181,6 +181,7 @@ Sulla TV esce un'immagine, sul telefono hai 7 didascalie: manda quella che ci st
 - 151 didascalie in `giochi/meme/carte.json`: aggiungine quante vuoi.
 
 ## Buzzer 🔔
+Non è tra le carte della TV: si apre dalla lobby col tasto 🔔 Buzzer nel menu del game master (iPad) o del capo lobby (telefono).
 Un pulsantone su ogni telefono per i giochi che vi inventate (domande a voce, indovinelli, quiz fatti da voi…).
 - **🥇 Solo il primo**: sulla TV compare in grande chi ha premuto per primo, gli altri telefoni si bloccano. "Sbagliato" lo esclude e riapre i buzzer agli altri.
 - **📋 In ordine**: tutti possono premere, la TV mette in fila chi ha premuto con il distacco dal primo (+0,19 s…). "Sbagliato" passa la parola al prossimo.
