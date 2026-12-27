@@ -34,3 +34,8 @@ Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometr
 
 ## Emoji centrate (25/12)
 Sul Mac di Marco le emoji sono disegnate più a destra del loro spazio: nei cerchietti restano storte e prima di una parola si attaccano al testo. Qui (Linux) non si vede. `eimg('🎲')` di `js/emoji.js` le ritaglia ai pixel veri e dà un'immagine da 1em centrata; `eimg('🎲', 'inl')` = dentro una riga di testo, con lo spazio giusto dopo. Usarla per ogni emoji in un cerchio/quadrato o attaccata a una scritta sulla TV. Non usarla dove `js/momenti.js` cerca l'emoji nel testo.
+
+## Icona personalizzata sulla Home (prova, 27/12/2026)
+- Pagina di prova: `mock/icona/`. Modo 1 = icona disegnata dal telefono (canvas → `data:` nel `<link rel="apple-touch-icon">`), modo 2 = file già pronto (`mock/icona/png/<pg>.png`). Se Marco vede la C, quel modo non funziona.
+- Su iPhone `apple-touch-icon` vince sulle icone del manifest (WebKit, Safari 15.4). Da iOS 17.2 i cookie passano da Safari all'app quando la si aggiunge, localStorage no: se la prova lo conferma, si può entrare senza rifare il PIN.
+- La scelta vera (primo ingresso + shop) si fa solo dopo l'esito della prova.

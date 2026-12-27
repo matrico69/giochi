@@ -1,5 +1,5 @@
 // ============================================================
-//  L'IMPOSTORE 🕵️
+//  L'IMPOSTORE 🥸
 //  1. Ognuno guarda di nascosto la sua carta sul telefono
 //     (tieni premuto per vederla): tutti hanno la stessa parola
 //     segreta… tranne l'impostore, che vede solo "SEI L'IMPOSTORE"
@@ -26,7 +26,7 @@ const punti = n => `${n} ${n === 1 ? 'punto' : 'punti'}`;
 
 export default {
   nome: "L'Impostore",
-  icona: '🕵️',
+  icona: '🥸',
   colore: '#B98BFF',
   descrizione: 'Tutti hanno la stessa parola segreta… tranne uno. Smascheralo!',
   collegamento: true,
@@ -76,12 +76,12 @@ export default {
       ctx.setQuestion(null); ctx.markPlayers({});
       const n = ctx.players({ conTelefono: true }).length;
       ctx.stage.innerHTML = `<div class="im"><div class="im-setup">
-        <h1 class="im-title">🕵️ L'Impostore</h1>
+        <h1 class="im-title">🥸 L'Impostore</h1>
         <p class="im-sub">Tutti hanno la stessa parola… tranne uno. Chi bluffa?</p>
         <div class="im-box"><h3>Categorie</h3><div class="im-cats">${Object.keys(CAT).map(c =>
           `<button class="im-cat ${scelte.has(c) ? 'on' : ''}" data-c="${esc(c)}"><span>${EMO[c] || '🃏'}</span>${esc(c)}</button>`).join('')}</div></div>
         <div class="im-row">
-          <div class="im-box"><h3>Impostori</h3><div class="im-seg">${[1, 2].map(k => `<button class="${nImp === k ? 'on' : ''}" data-n="${k}">${'🕵️'.repeat(k)} ${k}</button>`).join('')}</div></div>
+          <div class="im-box"><h3>Impostori</h3><div class="im-seg">${[1, 2].map(k => `<button class="${nImp === k ? 'on' : ''}" data-n="${k}">${'🥸'.repeat(k)} ${k}</button>`).join('')}</div></div>
           <div class="im-box"><h3>Giri di parole</h3><div class="im-seg">${[1, 2, 3].map(k => `<button class="${giri === k ? 'on' : ''}" data-g="${k}">${k}</button>`).join('')}</div></div>
           <div class="im-box"><h3>L'impostore vede la categoria?</h3><div class="im-seg"><button class="${indizio ? 'on' : ''}" data-i="1">👀 Sì</button><button class="${!indizio ? 'on' : ''}" data-i="0">🙈 No</button></div></div>
         </div>
@@ -97,14 +97,14 @@ export default {
       ctx.setInfo(`Impostazioni · ${scelte.size} categorie · ${nImp} impostore${nImp > 1 ? 'i' : ''}`);
       ctx.setControls([
         { id: 'via', label: 'Si gioca!', icon: '▶️', style: 'lilla' },
-        { id: 'n:' + (nImp === 1 ? 2 : 1), label: `Impostori: ${nImp} (cambia)`, icon: '🕵️', style: 'panna' },
+        { id: 'n:' + (nImp === 1 ? 2 : 1), label: `Impostori: ${nImp} (cambia)`, icon: '🥸', style: 'panna' },
         { id: 'g:' + (giri % 3 + 1), label: `Giri di parole: ${giri} (cambia)`, icon: '🔁', style: 'panna' },
         { id: 'i:' + (indizio ? 0 : 1), label: indizio ? "L'impostore vede la categoria" : "L'impostore non sa nulla", icon: indizio ? '👀' : '🙈', style: 'panna' },
         { id: 'tutte', label: scelte.size === Object.keys(CAT).length ? 'Togli tutte le categorie' : 'Tutte le categorie', icon: '🃏', style: 'panna' },
         ...Object.keys(CAT).map(c => ({ id: 'c:' + c, label: c, icon: scelte.has(c) ? '✅' : (EMO[c] || '🃏'), style: scelte.has(c) ? 'menta' : 'panna' })),
         { id: 'end', label: 'Esci', icon: '🚪', style: 'corallo' },
       ]);
-      ctx.phoneWait(null, { title: "L'Impostore", text: 'Il game master sta preparando… 🤫', emoji: '🕵️' });
+      ctx.phoneWait(null, { title: "L'Impostore", text: 'Il game master sta preparando… 🤫', emoji: '🥸' });
     }
 
     // ======================================================
@@ -147,7 +147,7 @@ export default {
       </div></div>`;
       ctx.stage.querySelector('[data-a="next"]').onclick = () => azione('next');
       for (const p of giocanti) inviaCarta(p, { stato: 'carta' });
-      for (const p of ctx.players()) if (!giocanti.includes(p)) ctx.phoneWait(p.id, { title: 'Guardi e basta 🍿', text: 'Questo round lo giocano gli altri', emoji: '🕵️' });
+      for (const p of ctx.players()) if (!giocanti.includes(p)) ctx.phoneWait(p.id, { title: 'Guardi e basta 🍿', text: 'Questo round lo giocano gli altri', emoji: '🥸' });
       aggiornaGM();
     }
 
@@ -293,7 +293,7 @@ export default {
       riv.insertAdjacentHTML('beforeend', `<div class="im-big ${era ? 'ok' : 'ko'}">
         ${renderBust(accusato.avatar, { size: 170, emote: era ? 'sorpreso' : 'triste' })}
         <p class="im-era">${esc(accusato.name)} era…</p>
-        <h2 class="im-ver">${era ? "L'IMPOSTORE! 🕵️" : 'INNOCENTE 😇'}</h2></div>`);
+        <h2 class="im-ver">${era ? "L'IMPOSTORE! 🥸" : 'INNOCENTE 😇'}</h2></div>`);
       sfx.whoosh();
       tOut = setTimeout(() => {
         if (era) { sfx.correct(); ctx.confetti({ count: 60 }); ultimaChance(); }
@@ -311,9 +311,9 @@ export default {
         <div class="im-tag">${indizio ? `${EMO[categoria] || '🃏'} ${esc(categoria)}` : '🃏 categoria segreta'}</div>
       </div></div>`;
       ctx.sendTo(p.id, 'ultima', { categoria: indizio ? categoria : null });
-      for (const x of giocanti) if (x.id !== p.id) ctx.phoneWait(x.id, { title: `${p.name} è l'impostore!`, text: 'Ora prova a indovinare la parola… 🤞', emoji: '🕵️' });
+      for (const x of giocanti) if (x.id !== p.id) ctx.phoneWait(x.id, { title: `${p.name} è l'impostore!`, text: 'Ora prova a indovinare la parola… 🤞', emoji: '🥸' });
       ctx.setInfo(`${p.name} prova a indovinare: "${parola}"`);
-      ctx.setQuestion({ titolo: `🕵️ ${p.name} deve indovinare`, testo: parola, nota: 'Ascolta e decidi: ha indovinato la parola segreta?' });
+      ctx.setQuestion({ titolo: `🥸 ${p.name} deve indovinare`, testo: parola, nota: 'Ascolta e decidi: ha indovinato la parola segreta?' });
       ctx.setControls([
         { id: 'indovinata', label: `Indovinata! (+${P_IND} a ${p.name})`, icon: '✅', style: 'menta' },
         { id: 'sbagliata', label: `Sbagliata (+${P_CIU} agli altri)`, icon: '❌', style: 'corallo' },
@@ -329,7 +329,7 @@ export default {
       const ciurma = giocanti.filter(p => !impostori.has(p.id));
       let titolo, sotto, vincono;
       if (come === 'scappato') {
-        vincono = imps; titolo = imps.length > 1 ? 'Vincono gli impostori! 🕵️' : "Vince l'impostore! 🕵️";
+        vincono = imps; titolo = imps.length > 1 ? 'Vincono gli impostori! 🥸' : "Vince l'impostore! 🥸";
         sotto = `${esc(nomeImp())} ${imps.length > 1 ? "l'hanno fatta franca" : "l'ha fatta franca"}: +${punti(P_IMP)}`;
         imps.forEach(p => { ctx.addPoints(p.id, P_IMP); st(p.id).vinteImp++; });
       } else if (come === 'indovinata') {
@@ -349,12 +349,12 @@ export default {
         <div class="im-tag">${EMO[categoria] || '🃏'} ${esc(categoria)}</div>
         <p class="im-lab">La parola era</p>
         <h1 class="im-parola">${esc(parola)}</h1>
-        <div class="im-imps">${imps.map(p => `<div>${renderBust(p.avatar, { size: 120, emote: vinceImp ? 'esulta' : 'triste' })}<span>🕵️ ${esc(p.name)}</span></div>`).join('')}</div>
+        <div class="im-imps">${imps.map(p => `<div>${renderBust(p.avatar, { size: 120, emote: vinceImp ? 'esulta' : 'triste' })}<span>🥸 ${esc(p.name)}</span></div>`).join('')}</div>
         <h2>${titolo}</h2><p class="im-sub">${sotto}</p>
       </div></div>`;
       for (const p of giocanti) {
         const vinto = vincono.includes(p);
-        ctx.phoneWait(p.id, { title: vinto ? 'Hai vinto! 🎉' : 'Hai perso 😬', text: `La parola era: ${parola}`, emoji: impostori.has(p.id) ? '🕵️' : '😇', mood: vinto ? 'felice' : 'triste' });
+        ctx.phoneWait(p.id, { title: vinto ? 'Hai vinto! 🎉' : 'Hai perso 😬', text: `La parola era: ${parola}`, emoji: impostori.has(p.id) ? '🥸' : '😇', mood: vinto ? 'felice' : 'triste' });
       }
       ctx.setQuestion(null);
       ctx.setInfo(`La parola era ${parola} · impostore: ${nomeImp()}`);
@@ -485,9 +485,9 @@ export default {
       root.innerHTML = `<div class="imp ${d.stato === 'tocca' ? 'tocca' : ''}">
         <p class="imp-st"><span class="e">${stato[0]}</span><span>${stato[1]}</span></p>
         <div class="imp-card ${d.imp ? 'impo' : ''}">
-          <div class="imp-dorso"><span>🕵️</span><b>Tieni premuto</b><small>per vedere la carta</small></div>
+          <div class="imp-dorso"><span>🥸</span><b>Tieni premuto</b><small>per vedere la carta</small></div>
           <div class="imp-fronte">${d.imp
-            ? `<span class="e">🕵️</span><h2>SEI L'IMPOSTORE</h2>${d.categoria ? `<p>Categoria: <b>${d.emoji} ${esc(d.categoria)}</b></p>` : '<p>Non sai nemmeno la categoria 😅</p>'}<small>Bluffa! Ascolta gli altri e mimetizzati</small>`
+            ? `<span class="e">🥸</span><h2>SEI L'IMPOSTORE</h2>${d.categoria ? `<p>Categoria: <b>${d.emoji} ${esc(d.categoria)}</b></p>` : '<p>Non sai nemmeno la categoria 😅</p>'}<small>Bluffa! Ascolta gli altri e mimetizzati</small>`
             : `${d.categoria ? `<p class="cat">${d.emoji} ${esc(d.categoria)}</p>` : ''}<h2>${esc(d.parola)}</h2><small>${d.nImp > 1 ? 'Tra voi ci sono 2 impostori' : 'Tra voi c\'è un impostore'}: non farti scoprire la parola!</small>`}</div>
         </div>
         ${d.stato === 'tocca' ? '<button class="btn big menta imp-fatto">✓ Ho detto la mia</button>' : ''}

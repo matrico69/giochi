@@ -7,6 +7,7 @@ import { $, esc, sfx, vibrate, toast } from './ui.js';
 import { renderAvatar, renderBust } from './avatar.js';
 import { LIVELLI, classiLook } from './albo.js';
 import { soloAttesa } from './scuro.js';
+import { mountPalco } from './palco.js';
 
 let H = null, aperto = null, bloccaFino = 0;
 const box = k => $('#fg-' + k);
@@ -25,6 +26,7 @@ export function initFogli(h) {
 }
 export function apriFoglio(k, daSolo = false) {
   if (!aperto) document.activeElement?.blur?.();
+  if (k !== 'admin') chiudiVetrina();
   aperto = k; sh.su = null; document.body.classList.add('fg-aperto');
   if (daSolo) bloccaFino = Date.now() + 450;   // stavi toccando altro: quel dito non deve premere un comando
   if (k === 'admin') adAprendo();
@@ -33,7 +35,7 @@ export function apriFoglio(k, daSolo = false) {
 }
 export function chiudiFoglio() {
   if (!aperto) return;
-  aperto = null; sh.su = null; document.body.classList.remove('fg-aperto'); disegna();
+  chiudiVetrina(); aperto = null; sh.su = null; document.body.classList.remove('fg-aperto'); disegna();
 }
 export const giraFoglio = k => aperto === k ? chiudiFoglio() : apriFoglio(k);
 
@@ -46,7 +48,7 @@ export function disegna() {
   }
   const fatto = { capo: htmlCapo, shop: htmlShop, admin: htmlAdmin };
   for (const k of ['capo', 'shop', 'admin']) { const b = box(k); b.hidden = aperto !== k; if (aperto === k) metti(b, fatto[k]); else if (b._h) { b._h = null; b.innerHTML = ''; } }
-  if (aperto === 'admin') adPin();
+  if (aperto === 'admin') { adPin(); adVetrina(); }
   provaTema();
 }
 const SCORRE = '.fg-voci, .fg-lista, .fg-scorri, .fg-gio, .fg-pag, .fg-gioco';
@@ -58,6 +60,7 @@ function metti(b, crea) {
   b._h = h; b._pos = posto(); b.innerHTML = h;
   const l = $(SCORRE, b); if (l && y) { l.scrollTop = y; l.classList.add('fg-giu'); }
   for (const [id, v, f] of scritti) { const i = $('#' + id, b); if (i) { i.value = v; if (f) i.focus(); } }
+  const v = $('.fg-voci .on', b); if (v) v.scrollIntoView({ block: 'nearest' });   // 🗣️ la schermata di adesso si vede sempre
   const c = $('.fg-tipi', b);
   if (c) { c.scrollLeft = x; const s = $('.on', c); if (s && (s.offsetLeft < c.scrollLeft + 14 || s.offsetLeft + s.offsetWidth > c.scrollLeft + c.clientWidth - 14)) c.scrollLeft = s.offsetLeft - 60; }
 }
@@ -81,7 +84,7 @@ const chiedi = (titolo, testo, si, cl = 'corallo') => finestra(`<h3>${esc(titolo
 const attende = st => st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium';
 const finale = c => c.style === 'corallo' && (c.id === 'end' || /🏁|🚪/u.test(c.icon || ''));
 // il tasto grande = la cosa da fare adesso: il comando verde del gioco, se no Avanti
-const primo = st => { const c = st.game?.controls || []; return c.find(x => x.style === 'menta') || c.find(x => /^(Inizia|Si parte|Arma)/.test(x.label)) || c.find(x => x.style === 'lilla' && !finale(x)) || null; };
+const primo = st => { const c = st.game?.controls || []; return c.find(x => x.style === 'menta') || c.find(x => /^(Inizia|Si parte|Si gioca|Arma)/.test(x.label) || x.id === 'avanti') || c.find(x => x.style === 'lilla' && !finale(x)) || null; };
 const testa = (g, sotto, extra = '') => `<div class="fg-chi" style="--gc:${g?.colore || '#B98BFF'}"><i>${g?.icona || '🎮'}</i><div><b>${esc(g?.nome || 'Scegli il gioco')}</b>${sotto ? `<small>${esc(sotto)}</small>` : ''}</div>${extra}</div>`;
 const grande = (attr, e, t, cl = 'menta', x = '') => `<button class="btn ${cl} fg-go" ${attr} ${x}><i>${e}</i><span>${esc(t)}</span></button>`;
 
@@ -119,7 +122,7 @@ function htmlSpiega(st) {
     <button class="btn menta fg-inizia" data-c="start" ${st.puoIniziare ? '' : 'disabled'}>▶ Inizia a giocare</button>`;
 }
 // nomi più corti solo per le caselle piccole
-const CORTI = { prezzo: 'Prezzo Giusto', onda: 'Stessa onda', tram: 'Trauma del Tram', emoji: 'Indovina Emoji', stage: 'Quiz di Fabio', fuga: 'Fuga dal Pianeta', montagna: 'Sopravvi\u00ADvenza' };
+const CORTI = { prezzo: 'Prezzo Giusto', onda: 'Stessa onda', tram: 'Trauma del Tram', emoji: 'Indovina dall\'Emoji', stage: 'Quiz di Fabio', fuga: 'Fuga dal Pianeta', montagna: 'Sopravvi\u00ADvenza' };
 
 async function toccoCapo(e) {
   const b = e.target.closest('button'); if (!b) return;
@@ -305,16 +308,18 @@ function toccoShop(e) {
 // ============================================================
 //  🛠️ PANNELLO DEL CREATORE: scegli chi, poi cosa
 // ============================================================
-const ad = { tab: 'gente', chi: '', titolo: '', fumetto: '' };
+const ad = { vetrina: false, av: null, tab: 'gente', chi: '', titolo: '', fumetto: '' };
 let pad = null;
 function adAprendo() { const t = H.testi(); ad.titolo = t.titolo || ''; ad.fumetto = t.fumetto || ''; }
 export const adminSbagliato = () => pad?.reset('PIN sbagliato', true);
 function adPin() { const p = $('.pin-box', box('admin')); if (p && !p.firstChild) pad = H.tastierino(p, pin => H.sbloccaAdmin(pin)); }
 function htmlAdmin() {
   const A = H.admin;
+  if (ad.vetrina && A.schermo === 'game') ad.vetrina = false;   // è partito un gioco
   if (!A.sbloccato) return '<div class="fg-pin"><h2>🛠️ Rimetti il tuo PIN</h2><div class="pin-box"></div></div>';
   const bt = (k, t, cl = 'panna', x = '') => `<button class="btn ${cl}" data-a="${k}" ${x}>${t}</button>`, alt = (k, e, t, cl = '') => `<button data-a="${k}" class="${cl}"><i>${e}</i>${t}</button>`;
   const sez = (t, d) => `<div class="fg-sez fg-carta"><b>${t}</b>${d}</div>`;
+  if (ad.vetrina) return '<div class="fg-vet"></div><button class="btn panna fg-vetx" data-a="vetrina-chiudi">✕ Chiudi la vetrina</button>';
   let h;
   if (ad.tab === 'gente') {
     const g = A.lista.find(x => x.id === ad.chi); if (!g) ad.chi = '';
@@ -324,6 +329,7 @@ function htmlAdmin() {
         <div class="fg-alt">${g.local ? '' : alt('regalo', '🎁', 'Regalo')}${!A.gm && !g.local && !g.capo ? alt('capo', '👑', 'Capo') : ''}${g.pin && !g.local ? alt('sudoku', '🧩', 'Sudoku', g.sudoku ? 'on' : '') : ''}${g.pin ? alt('azzera-pin', '🔑', 'Via PIN') : ''}${g.io ? '' : alt('rimuovi', '🚪', 'Togli', 'rosso')}</div>` : bt('monete-tutti', '+50 💰 a tutti', 'giallo')}</div>`;
   } else if (ad.tab === 'tv') h = `<div class="fg-pag">${sez('📣 Annuncio', `<div class="fg-scr"><input id="ad-ann" maxlength="80" placeholder="Scrivi un messaggio…" autocomplete="off">${bt('annuncio', 'Manda', 'giallo')}</div>`)}
       ${sez('🌧️ Fai piovere', `<div class="fg-emo">${['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'].map(e => `<button data-a="pioggia" data-e="${e}">${e}</button>`).join('')}</div>`)}
+      ${A.schermo === 'game' ? '' : bt('vetrina', '🕴️ Vetrina dei personaggi', 'menta', 'style="min-height:64px;flex:none"')}
       <div class="fg-due">${bt('coriandoli', '🎊 Coriandoli', 'rosa')}${bt('tema', '🎨 Cambia tema', 'lilla')}</div></div>`;
   else if (ad.tab === 'serata') h = `<div class="fg-pag">${sez(A.schermo === 'game' ? '🎮 In gioco' : '🏠 In lobby', `<div class="fg-due">${A.schermo === 'game' ? bt('pausa', A.pausa ? '▶️ Riprendi' : '⏸️ Pausa', 'giallo') + bt('lobby', '🏠 Lobby', 'corallo') : bt('slot', '🎰 Gioco a caso', 'giallo') + bt('foto-ricordo', '📸 Foto ricordo', 'cielo') + bt('wrapped', '🎁 Wrapped', 'lilla')}</div>`)}
       ${sez('🎵 Audio', `<div class="fg-due">${A.musicaMia ? bt('musica-gioco', '🎮 Musica del gioco', 'menta') + bt('apri-music', '🍎 Apri Music') : bt('musica-mia', '🍎 Metto la mia')}${bt('emote-mute', A.emoteMute ? '🔔 Riaccendi emote' : '🔕 Zitte le emote', A.emoteMute ? 'menta' : 'panna')}</div>`)}
@@ -335,13 +341,23 @@ function htmlAdmin() {
 }
 const scenaFrasi = () => scena(null, { titolo: ad.titolo && '✍️ ' + ad.titolo, fumetto: ad.fumetto });
 document.addEventListener('input', e => { const t = e.target.dataset?.t; if (aperto !== 'admin' || !t || !e.target.closest('#fg-admin')) return; ad[t] = e.target.value; $('.fg-scena', box('admin')).innerHTML = scenaFrasi(); });
+// 🕴️ vetrina: il personaggio in grande sulla TV, si comanda da qui (l'emote suona dalla TV)
+function adVetrina() {
+  const v = $('.fg-vet', box('admin')); if (!v || v.firstChild) return;
+  const manda = av => { ad.av = av; H.manda({ t: 'admin', cmd: 'passerella', av }); };
+  const p = mountPalco(v, { avatar: ad.av || H.me?.avatar, nome: false, muto: true, onChange: manda, onEmote: () => H.manda({ t: 'admin', cmd: 'passerella-emote' }) });
+  manda(p.avatar);
+}
+function chiudiVetrina() { if (ad.vetrina) { ad.vetrina = false; H.manda({ t: 'admin', cmd: 'passerella' }); } }
 async function toccoAdmin(e) {
-  const b = e.target.closest('button'); if (!b || b.closest('.pin-box')) return;
+  const b = e.target.closest('button'); if (!b || b.closest('.pin-box, .vp')) return;
   const { chi, tab, a, n } = b.dataset, manda = m => H.manda({ t: 'admin', ...m });
   sfx.pop(); vibrate(20);
   if (chi !== undefined) { ad.chi = chi; return disegna(); }
   if (tab) { ad.tab = tab; if (tab === 'io') adAprendo(); return disegna(); }
   if (!a) return;
+  if (a === 'vetrina') { ad.vetrina = true; return disegna(); }
+  if (a === 'vetrina-chiudi') { chiudiVetrina(); return disegna(); }
   const id = ad.chi, chiE = H.admin.lista.find(x => x.id === id)?.name || '';
   if (a === 'musica-mia') { manda({ cmd: a, on: true }); setTimeout(() => { location.href = 'music://'; }, 400); return; }
   if (a === 'musica-gioco') return manda({ cmd: 'musica-mia', on: false });

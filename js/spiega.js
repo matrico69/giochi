@@ -18,7 +18,7 @@ export const SPIEGA = {
   impostore: [['Le carte segrete', 'Le carte segrete', '.imp-card'], ['Il giro', 'Il giro'], ['Discussione', 'Si discute', 0], ['Votazione', 'Si vota'], ['Svelato', 'Chi era', 0], ['Ultima possibilità', 'L\'ultima possibilità', 0], ['Vince l\'impostore', 'Vince l\'impostore', 0]],
   'indovina-chi': [['Chi riceve cosa', 'Chi riceve cosa', 0], ['Si gioca', 'Si gioca', '.icp-fronte'], ['Uno ha indovinato', 'Indovinato', 0], ['Svelati tutti', 'Svelati tutti', 0]],
   meme: [['Il meme del round', 'Il meme'], ['Si sceglie la didascalia', 'Si sceglie la didascalia'], ['Chi vince il round', 'Chi vince', 0]],
-  party: [['Si tirano i dadi', 'Si tirano i dadi'], ['Una pedina si muove', 'Il tabellone', 0], ['Regalo', 'Le sorprese', 0], ['Duello', 'I duelli'], ['Spiegazione', 'Il minigioco', 0], ['Palloncino in corso', 'Si gioca col telefono'], ['Autoscontri in corso', 'Si guida col dito', '.ptp-joy'], ['Risultati del minigioco', 'Chi vince', 0], ['Qualcuno arriva al traguardo', 'Il traguardo', 0]],
+  party: [['Si tirano i dadi', 'Si tirano i dadi'], ['Una pedina si muove', 'Il tabellone', 0], ['Regalo', 'Le sorprese', 0], ['Duello', 'I duelli'], ['Spiegazione', 'Il minigioco', 0], ['Palloncino in corso', 'Si gioca col telefono'], ['Autoscontri in corso', 'E tanti altri', 0], ['Risultati del minigioco', 'Chi vince', 0], ['Qualcuno arriva al traguardo', 'Il traguardo', 0]],
   'dj-guerra': [['Si cerca la canzone', 'Si cerca la canzone'], ['Si ascolta', 'Si ascolta', 0], ['Si vota', 'Si vota'], ['Chi ha vinto', 'Chi ha vinto', 0]],
   'caso-chiuso': [['Il dossier', 'Il dossier'], ['Le indagini', 'Le indagini'], ['Un indizio', 'Un indizio'], ['L\'accusa', 'L\'accusa']],
   bomba: [['La bomba', 'La bomba'], ['Un errore', 'Un errore'], ['Disinnescata', 'Disinnescata', 0], ['Esplosa', 'Esplosa', 0]],
@@ -32,7 +32,7 @@ export const SPIEGA = {
   mimo: [['Tutti scrivono', 'Tutti scrivono'], ['Si mima', 'Si mima'], ['Indovinata', 'Indovinata', 0], ['Non indovinata', 'Non indovinata', 0]],
   tram: [['Si scelgono le carte', 'Si scelgono le carte'], ['L\'arringa', 'L\'arringa', 0], ['Il giudice decide', 'Il giudice decide'], ['Il tram investe', 'Il tram investe', 0], ['Il giornale', 'Il giornale', 0]],
   emoji: [['Tocca a…', 'Tocca a uno', 0], ['Tutte le emoji scoperte', 'Le emoji scoperte', 0], ['Indovinata', 'Indovinata', 0]],
-  stage: [['Tabellone', 'Il tabellone', 0], ['Domande secche', 'Domande secche', 0], ['Indizi', 'Indizi', 0], ['Dinne 10', 'Dinne 10', 0], ['Completa', 'Completa', 0], ['Foto', 'Le foto', 0], ['Articolo', 'L\'articolo', 0], ['Zona Mastromat', 'Zona Mastromat', 0], ['Finale: entrano tutti', 'La finale', 0], ['Finale: domande scritte', 'Finale: si scrive']],
+  stage: [['Tabellone', 'Il tabellone', 0], ['Domande secche', 'Domande secche', 0], ['Indizi', 'Indizi', 0], ['Dinne 10', 'Dinne 10', 0], ['Completa', 'Completa', 0], ['Foto', 'Le foto', 0], ['Articolo', 'L\'articolo', 0], ['Zona Mastromat', 'Zona Mastromat', 0], ['Finale: entrano tutti', 'La finale', 0]],
 };
 
 // ---------- sulla TV ----------

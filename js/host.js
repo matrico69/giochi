@@ -11,6 +11,7 @@ import { avviaTrailer } from './trailer.js';
 import { musica, suonaInGioco } from './musica.js';
 import { impostaVolEmote, $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom, bottoneSchermoIntero, keepAwake } from './ui.js';
 import { mountCreator } from './creator.js';
+import { creaPalco, esisteAvatar } from './palco.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
 import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook, compra, portafoglio, scheda, salvaAlbo, albo, haPin, impostaPin, controllaPin, azzeraPin, profiliConPin, chiaveDi, voce, nomeProtetto, chiaveNome, regalaOggetto, statistiche, haSudoku, impostaSudoku, impostaTestoLibero, testiLiberi } from './albo.js';
@@ -277,6 +278,7 @@ function onDisconnect(peerId) {
   if (who.kind === 'gm') { updateGmDot(); toast('🎛️ Game master scollegato'); return; }
   const p = S.players.get(who.pid);
   if (p && p.peer === peerId) {
+    if (eCreatore(p)) passerella(null);   // telefono del creatore staccato: la TV non resta ferma sulla vetrina
     p.connected = false; p.peer = null;
     renderPlayers(); renderScorebar(); gmSync();
   }
@@ -396,6 +398,14 @@ function annuncio(testo, da) {
   $('#app').appendChild(d); sfx.pop();
   setTimeout(() => d.classList.add('via'), 6000); setTimeout(() => d.remove(), 6600);
 }
+// 🕴️ vetrina del creatore: un personaggio a figura intera su tutta la TV (solo in lobby); senza avatar = si chiude
+let palcoTV = null;
+function passerella(av) {
+  if (!av) { if (S.overlay === 'passerella') closeOverlay(); return; }
+  if (!esisteAvatar(av) || S.screen !== 'lobby' || (S.overlay && S.overlay !== 'passerella')) return;
+  if (S.overlay !== 'passerella') { openOverlay('passerella', '<div class="vp-tv"></div>'); palcoTV = creaPalco($('#overlay .vp-tv'), { tv: true }); }
+  palcoTV.mostra({ pg: av.pg, skin: av.skin });
+}
 async function comandoAdmin(p, m) {
   if (!eCreatore(p)) return;
   if (m.cmd === 'sblocca') {
@@ -429,6 +439,8 @@ async function comandoAdmin(p, m) {
     case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
     case 'foto-ricordo': if (S.screen === 'lobby' && !S.overlay) fotoRicordo(); break;
     case 'tema': nextTema(); break;
+    case 'passerella': passerella(m.av); return;
+    case 'passerella-emote': if (S.overlay === 'passerella') palcoTV?.emote(S.emoteMute); return;
     case 'emote-mute': setEmoteMute(!S.emoteMute); break;
   }
   setTimeout(mandaAdmin, 150);
@@ -1050,8 +1062,8 @@ async function apriSpiega(id) {
   catch (e) { console.warn(e); toast('😕 Le schermate non si caricano: riprova'); return; }
   finally { spiegaCarica = false; }
   if (!libero()) return;
+  const o = openOverlay('spiega', htmlSpiega(g, l));   // (azzera S.spiega: si riempie dopo)
   S.spiega = { id, i: 0, voci: l.map(x => [x.e, x.t]) };
-  const o = openOverlay('spiega', htmlSpiega(g, l));
   o.style.setProperty('--gc', g.colore || '#B98BFF');
   S.spiega.mostra = palcoSpiega(o, l); S.spiega.mostra(0); sfx.whoosh();
   // sulla TV touch: a sinistra si torna indietro, dal resto si va avanti

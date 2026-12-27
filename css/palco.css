@@ -1,0 +1,47 @@
+/* ============================================================
+   palco.css — personaggio a figura intera (js/palco.js): scelta sul telefono e vetrina sulla TV
+   ============================================================ */
+.vp { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; color: var(--ink); } .vp * { min-width: 0; }
+.vp button { font-family: var(--font); color: var(--ink); } .vp .btn { font-family: var(--font-title); }
+/* ---------- palco: la figura intera, le altre skin ai lati ---------- */
+.vp-palco { flex: 1; min-height: 0; position: relative; border-radius: 28px; background: #fff; box-shadow: 0 4px 0 #EADBC6; overflow: hidden; touch-action: pan-y; container-type: size; isolation: isolate; }
+.vp-palco::before { content: ''; position: absolute; inset: 6px; border-radius: 23px; background: radial-gradient(90% 62% at 50% 44%, #fff, var(--bg) 100%); transition: background .3s; }
+.vp-fig { position: absolute; left: 50%; bottom: var(--giu, 92px); width: var(--al); height: var(--al); --al: calc(100cqh - var(--giu, 92px) - var(--sopra, 74px)); margin-left: calc(var(--al) / -2); pointer-events: none; transform-origin: 50% 98%;
+  transition: transform .38s cubic-bezier(.3,1.25,.5,1), opacity .3s; }
+.vp-fig .avatar { --s: 100% !important; width: 100%; height: 100%; }
+.vp-fig[data-p="0"] { z-index: 3; } .vp-fig[data-p="-1"], .vp-fig[data-p="1"] { opacity: .4; z-index: 2; }
+.vp-fig[data-p="-1"] { transform: translateX(calc(-1 * var(--lato, 36cqw))) scale(.58); } .vp-fig[data-p="1"] { transform: translateX(var(--lato, 36cqw)) scale(.58); }
+.vp-fig[data-p="-9"] { opacity: 0; transform: translateX(-70cqw) scale(.4); } .vp-fig[data-p="9"] { opacity: 0; transform: translateX(70cqw) scale(.4); }
+.vp-ped { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--giu, 92px) - 6px); width: calc((100cqh - var(--giu, 92px) - var(--sopra, 74px)) * .62); height: 24px; translate: -50% 0; border-radius: 50%; background: rgba(42,24,64,.14); }
+.vp-vola { position: absolute; z-index: 4; left: var(--x); bottom: 32%; font-size: var(--g, 34px); line-height: 1.3; pointer-events: none; animation: vp-vola 1.7s ease-out var(--d) both; }
+@keyframes vp-vola { 0% { transform: translateY(20px) scale(.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--dx), -46cqh) rotate(var(--r)) scale(1.1); opacity: 0; } }
+
+/* ---------- telefono: scelta del personaggio ---------- */
+.vp-nome { position: absolute; z-index: 5; top: 16px; left: 16px; right: 72px; height: 46px; border: 0; border-radius: 16px; padding: 0 14px; background: rgba(255,255,255,.82); color: var(--ink); font: 700 21px var(--font-title); outline: none; }
+.vp-nome:focus { box-shadow: 0 0 0 3px #FFD25C; }
+.vp .vp-dado { position: absolute; z-index: 5; top: 16px; right: 16px; width: 46px; height: 46px; border: 0; border-radius: 16px; background: rgba(255,255,255,.82); font-size: 25px; line-height: 1.3; }
+.vp .vp-em { position: absolute; z-index: 5; left: 18px; right: 18px; bottom: 20px; min-height: 58px; padding: 6px 12px; font-size: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; } .vp-em i { font-style: normal; font-size: 29px; line-height: 1.3; }
+.vp-em span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vp-facce, .vp-skin { flex: none; display: flex; gap: 9px; overflow-x: auto; margin: 0 -14px; padding: 4px 14px 7px; scrollbar-width: none; } .vp-facce::-webkit-scrollbar, .vp-skin::-webkit-scrollbar { display: none; }
+.vp-facce button { flex: none; width: 66px; border: 0; background: none; padding: 0; font-weight: 800; font-size: 12.5px; text-align: center; } .vp-facce span.n { display: block; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-facce .avatar { display: block; margin: 0 auto; border-radius: 50%; } .vp-facce .on .avatar { box-shadow: 0 0 0 4px #FFD25C; }
+.vp-skin button { flex: none; width: 88px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #EADBC6; padding: 6px 5px 8px; font-weight: 800; font-size: 12px; line-height: 1.15; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.vp-skin button > span:last-child { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-skin .on { background: #FFF1C2; box-shadow: 0 0 0 3px #FFD25C, 0 4px 0 #EADBC6; }
+@media (max-height: 700px) { .vp-skin .avatar { --s: 56px !important; } .vp-skin button { width: 76px; } .vp-facce .avatar { --s: 48px !important; } .vp-facce button { width: 58px; } }
+/* ---------- vetrina del creatore sulla TV (schermo intero) ---------- */
+.vp-tv { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; color: #fff;
+  background: radial-gradient(50cqw 60cqh at 50% 52%, color-mix(in srgb, var(--bg) 70%, transparent), transparent 75%), linear-gradient(150deg, #2B2A66, #2A1840 60%, #5A2E5E); }
+.vp-tv::before { content: ''; position: absolute; left: 50%; top: -10cqh; width: 60cqw; height: 112cqh; translate: -50% 0; background: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,0) 90%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+.vp-tv { --giu: 6cqh; --sopra: 15cqh; --lato: 25cqw; } .vp-tv .vp-vola { --g: 6cqw; } .vp-tv .vp-ped { background: rgba(255,255,255,.28); height: 7cqh; bottom: 3cqh; }
+.vp-tv .vp-fig[data-p="-1"], .vp-tv .vp-fig[data-p="1"] { opacity: .3; }
+.vp-chi { position: absolute; z-index: 5; left: 4cqw; bottom: 7cqh; max-width: 34cqw; } .vp-chi b { display: block; font: 700 7cqw/1 var(--font-title); text-shadow: 0 .5cqw 0 rgba(0,0,0,.35); } .vp-chi small { display: block; margin-top: 1cqh; font-size: 3cqw; font-weight: 800; color: #FFD25C; }
+.vp-mossa { position: absolute; z-index: 5; right: 4cqw; top: 8cqh; max-width: 36cqw; padding: 1.4cqh 2cqw; border-radius: 99px; background: #FFD25C; color: #2A1840; font: 700 2.7cqw/1.2 var(--font-title); animation: vp-pop .3s cubic-bezier(.3,1.6,.5,1) both; } @keyframes vp-pop { from { transform: scale(.4); opacity: 0; } }
+
+/* la pagina del profilo sta tutta in uno schermo: il palco prende lo spazio che resta */
+#p-profile { gap: 10px; padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 14px); overflow-y: auto; }
+#p-profile #creator { flex: 1; min-height: 430px; width: 100%; max-width: 560px; margin: 0 auto; display: flex; } #p-profile .ptitle { margin: 0; font-size: 1.4em; } #p-profile .ptitle:empty { display: none; }
+#p-profile .stick { position: static; flex: none; width: 100%; max-width: 560px; margin: 0 auto; min-height: 60px; }
+.vp-nome.shake { box-shadow: 0 0 0 3px var(--corallo); }
+/* pannello del creatore */
+.fg-vet { flex: 1; min-height: 0; display: flex; } .foglio .fg-vetx { flex: none; min-height: 54px; } .fg-vet .vp-palco { background: #fff; } .fg-vet .vp-palco { --sopra: 20px; }

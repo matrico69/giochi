@@ -49,7 +49,6 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .spinner { width: 64px; height: 64px; border-radius: 50%; border: 7px solid #EADCF9; border-top-color: var(--lilla); animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-#p-profile { overflow-y: auto; gap: 12px; padding-bottom: calc(env(safe-area-inset-bottom) + 100px); }
 .ptitle { font-size: 1.7em; text-align: center; }
 .stick { position: fixed; left: 18px; right: 18px; bottom: calc(env(safe-area-inset-bottom) + 16px); z-index: 5; }
 

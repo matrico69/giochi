@@ -33,9 +33,9 @@ function avvia() {
   //  👑 CAPO LOBBY
   // ============================================================
   const GIOCHI = [['quiz-lampo', '⚡', 'Quiz Lampo', '#FFC94A'], ['passaparola', '🎡', 'Passaparola', '#63B8FF'], ['tabu', '🤐', 'Tabù', '#FF8FB8'], ['cinque', '⏱️', '5 Secondi', '#FF7A6B'], ['sarabanda', '🎵', 'Sarabanda', '#B98BFF'],
-    ['feud', '👨‍👩‍👧‍👦', 'Family Feud', '#FFAE6B'], ['impostore', '🕵️', 'Impostore', '#B98BFF'], ['chi', '🤔', 'Indovina Chi', '#63B8FF'], ['meme', '🖼️', 'Che Meme?', '#FFA45C'], ['party', '🎲', 'Caciara Party', '#FFD25C'],
+    ['feud', '👨‍👩‍👧‍👦', 'Family Feud', '#FFAE6B'], ['impostore', '🥸', 'Impostore', '#B98BFF'], ['chi', '🤔', 'Indovina Chi', '#63B8FF'], ['meme', '🖼️', 'Che Meme?', '#FFA45C'], ['party', '🎲', 'Caciara Party', '#FFD25C'],
     ['dj', '🎧', 'DJ Guerra', '#7FD3E8'], ['caso', '🔍', 'Caso Chiuso', '#7C8CFF'], ['bomba', '💣', 'Bomba!', '#FF6B4D'], ['fuga', '🚀', 'Fuga dal Pianeta', '#4FC3FF'], ['montagna', '🏔️', 'Sopravvi\u00ADvenza', '#7FD1AE'],
-    ['prezzo', '💸', 'Prezzo Giusto', '#FFC93C'], ['pavimento', '🟦', 'Il Pavimento', '#4FA8FF'], ['spie', '🕶️', 'Spie', '#5AA9FF'], ['onda', '📡', 'Stessa onda', '#B784FF'], ['colore', '🎨', 'Che colore è?', '#FF7AC6'],
+    ['prezzo', '💸', 'Prezzo Giusto', '#FFC93C'], ['pavimento', '🟦', 'Il Pavimento', '#4FA8FF'], ['spie', '🕵️', 'Spie', '#5AA9FF'], ['onda', '📡', 'Stessa onda', '#B784FF'], ['colore', '🎨', 'Che colore è?', '#FF7AC6'],
     ['mimo', '🎭', 'Il Mimo', '#FF9F5A'], ['tram', '🚋', 'Trauma del Tram', '#FF6F7D'], ['emoji', '🤩', 'Indovina Emoji', '#FF8FB8'], ['stage', '🎙️', 'Quiz di Fabio', '#FFC94A']].map(([id, e, nome, c]) => ({ id, e, nome, c }));
   // comandi veri di qualche gioco, fase per fase: il primo è il tasto grande
   const FASI = {

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF7EC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Caciara">
+  <title>Caciara · prova icona</title>
+  <script>
+    // modo 1: l'icona la disegna il telefono (prova.js la mette al posto della C)
+    // modo 2: l'icona è un file già pronto, scritto nella pagina mentre si carica
+    (function () {
+      var q = new URLSearchParams(location.search), pg = q.get('pg');
+      var file = q.get('modo') === '2' && /^[a-z]+$/.test(pg || '') ? 'png/' + pg + '.png' : '../../icona.png';
+      document.write('<link id="icona" rel="apple-touch-icon" sizes="180x180" href="' + file + '">');
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <main id="scegli">
+    <h1>La tua icona</h1>
+    <div class="casa"><img id="ante" alt=""><span>Caciara</span></div>
+    <div class="pgs" id="pgs"></div>
+    <div class="sfondi" id="sfondi"></div>
+    <ol class="passi">
+      <li>Apri questa pagina con <b>Safari</b></li>
+      <li>Tocca <b>Condividi</b> (se non lo vedi è dentro <b>•••</b>)</li>
+      <li>Tocca <b>Aggiungi alla schermata Home</b></li>
+      <li>Guarda l'icona: c'è la tua faccia o la <b>C</b> gialla?</li>
+    </ol>
+    <a class="altro" id="altro"></a>
+  </main>
+  <main id="arrivo" hidden>
+    <h1>Sei nell'app!</h1>
+    <div class="casa"><img id="ante2" alt=""><span id="nome2"></span></div>
+    <p class="esito" id="esito"></p>
+    <p class="nota">Manda a Claude una foto di questa pagina e una della Home.</p>
+  </main>
+  <script type="module" src="prova.js"></script>
+</body>
+</html>

@@ -25,7 +25,7 @@ button.fg-carta:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6
 .fg-chi { display: flex; align-items: center; gap: 12px; }
 .fg-chi > i { flex: none; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-style: normal; font-size: 34px; line-height: 1.3; background: var(--gc, #B98BFF); box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
 .fg-chi > div { flex: 1; }
-.fg-chi b { display: block; font: 700 23px/1.1 var(--font-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fg-chi b { font: 700 23px/1.1 var(--font-title); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .fg-chi small { font-size: 14px; font-weight: 700; opacity: .75; }
 .foglio .fg-caso { flex: none; width: 58px; height: 58px; border-radius: 18px; font-size: 28px; line-height: 1.3; background: #FFF3D6; }
 .foglio .btn { font-family: var(--font-title); }
@@ -202,3 +202,5 @@ button.fg-carta:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6
 .fg-frecce { flex: none; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding-bottom: 6px; }
 .fg-frecce .btn { min-height: 88px; font-size: 28px; border-radius: 24px; } .fg-frecce .btn:disabled { opacity: .45; }
 .foglio .fg-inizia { flex: none; width: 100%; min-height: 58px; font-size: 20px; }
+/* telefoni stretti: i nomi dei giochi restano dentro la casella */
+@media (max-width: 385px) { .fg-g small { font-size: 9.8px; letter-spacing: -.4px; } .fg-g i { font-size: 22px; } .fg-chi b { font-size: 20px; } .foglio .fg-caso { width: 52px; height: 52px; font-size: 25px; } }
