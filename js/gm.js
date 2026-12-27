@@ -101,7 +101,7 @@ function draw() {
   // volume musica: non lo sovrascrivo mentre il dito ci è sopra
   if (typeof st.musicaVol === 'number' && !musicaTocco) $('#g-musica').value = Math.round(st.musicaVol * 100);
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
-  if (nuovo(st)) return;
+  if (nuovo(st) || musicaTocco) return;   // mentre si muove il volume non si ridisegna niente
   drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
 }
 
@@ -259,9 +259,13 @@ function drawPlayers() {
 
 // i giochi con `pannelloNuovo: true` usano il pannello senza scorrimento (js/gm-nuovo.js)
 const nuovo = pannelloNuovo({ cmd, tocca, fmt });
-addEventListener('resize', () => draw());
 // app dalla schermata Home: iPadOS sfoca una striscia in alto, il contenuto parte sotto (css/gm.css)
 document.body.classList.toggle('da-home', !!navigator.standalone || matchMedia('(display-mode: standalone)').matches);
+// da app Safari dà una pagina più bassa dello schermo (manca la barra dell'ora): lo sfondo usa l'altezza vera, se no sotto resta una fascia
+const alto = () => { const l = Math.max(window.screen.width, window.screen.height), c = Math.min(window.screen.width, window.screen.height), [w, h] = innerWidth > innerHeight ? [l, c] : [c, l];
+  const vero = document.body.classList.contains('da-home') && innerWidth === w && h - innerHeight < 60 ? h : innerHeight, r = document.documentElement.style;
+  r.setProperty('--alto', vero + 'px'); r.setProperty('--sotto', vero - innerHeight + 'px'); };
+alto(); addEventListener('resize', () => { alto(); draw(); });
 
 // ------------------------------------------------------------
 $('#g-tema').onclick = () => cmd('tema');
@@ -270,6 +274,7 @@ $('#g-emote').onclick = () => cmd('emote-mute');
 let musicaTocco = false, musicaT = 0;
 const mandaVol = () => room?.send({ t: 'gm', cmd: 'musica-vol', v: $('#g-musica').value / 100 });
 $('#g-musica').addEventListener('pointerdown', () => { musicaTocco = true; });
+for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => { musicaTocco = false; });
 $('#g-musica').addEventListener('input', () => { if (Date.now() - musicaT > 120) { musicaT = Date.now(); mandaVol(); } });
 $('#g-musica').addEventListener('change', () => { mandaVol(); musicaTocco = false; });
 $('#g-agg').onclick = () => { if (confirm('Riscaricare tutti i file (personaggi, giochi, grafica) su TV, telefoni e iPad?')) cmd('aggiorna'); };

@@ -49,7 +49,7 @@ export default {
     ({ abito = abito } = ctx.ricordo || {});
     ctx.ricorda(() => ({ abito }));
 
-    let vivo = true, fase = 'impostazioni', attesa = null, set = null, avvisi = [], errore = '', buono = '';
+    let vivo = true, fase = 'impostazioni', attesa = null, set = null, errore = '', buono = '';
     let conc = [], stato = null, ora = null, guadagno = 0, fin = null, setScelto = null, duello = leggi(K_FINALE, false), rifai = false;   // duello = finale solo per i primi due, da 0 a 0 (la accende Fabio)
     const url = new Map();
 
@@ -123,7 +123,7 @@ export default {
         const salvato = await salvaSet(s).then(() => true, e => { console.warn(e); return false; });
         if (!vivo || fase !== 'impostazioni') return;
         const prima = set?.id === s.id ? conc.map(c => c.pid) : null;
-        avvisi = salvato ? s.avvisi : ['la TV non riesce a salvare il foglio: se ricarichi la pagina va caricato di nuovo', ...s.avvisi];
+        if (!salvato) ctx.toast('💾 Foglio non salvato: se ricarichi la TV va caricato di nuovo');
         usa(s); if (prima) conc.forEach((c, i) => c.pid = prima[i]);
         buono = esito; sfx.correct();
       } catch (e) { console.warn(e); errore = e.message; sfx.wrong(); }
@@ -146,10 +146,10 @@ export default {
       try { for (const v of voci) await apri(v); } catch (e) { console.warn(e); }
       carica(out.length ? out : sciolti);
     }
-    async function prova() { avvisi = []; errore = buono = ''; usa({ id: 'prova', dati: { punti: PUNTI_BASE, ...await ctx.loadJSON('prova.json') } }); impostazioni(); }
+    async function prova() { errore = buono = ''; usa({ id: 'prova', dati: { punti: PUNTI_BASE, ...await ctx.loadJSON('prova.json') } }); impostazioni(); }
 
     // finale per tutti (di solito) o solo per i primi due: Fabio la cambia prima di cominciare o tra uno stage e l'altro
-    const cmdModo = () => ({ id: 'modo', label: duello ? 'Finale: solo i primi due (tocca per cambiare)' : 'Finale: giocano tutti (tocca per cambiare)', icon: duello ? '⚔️' : '👥', style: 'cielo' });
+    const cmdModo = () => ({ id: 'modo', breve: duello ? 'Finale: primi due' : 'Finale: tutti', label: duello ? 'Finale: solo i primi due (tocca per cambiare)' : 'Finale: giocano tutti (tocca per cambiare)', icon: duello ? '⚔️' : '👥', style: 'cielo' });
     function cambiaModo() { duello = !duello; if (!set?.dati.prova) scrivi(K_FINALE, duello); sfx.click(); }
 
     // chi fa quale set: Fabio tocca il set e poi il giocatore. Se quello ne aveva già un altro, i due si scambiano
@@ -182,11 +182,9 @@ export default {
         <div class="st-des">
           <h1 class="st-logo">Il Quiz di Fabio</h1>
           ${set ? `<div class="st-conc">${conc.map((c, i) => `<button data-az="a:${i}" class="${c === setScelto ? 'scelto' : c.pid && ctx.player(c.pid) ? '' : 'vuoto'}">${c.pid && ctx.player(c.pid) ? renderBust(ctx.player(c.pid).avatar, { size: 58 }) : '<i>❓</i>'}<span><b>${esc(c.nome)}</b><small>${esc(c.categoria || '')}</small></span><em>${nomeDi(c) ? `📱 ${esc(nomeDi(c))}` : 'chi è?'}</em></button>`).join('')}</div>${setScelto ? `<div class="st-chi-fa"><b>Chi fa il set ${esc(setScelto.nome)}?</b>${cmdSet(conc).filter(Boolean).map(x => `<button class="btn ${x.style || 'panna'}" data-az="${esc(x.id)}">${x.icon} ${esc(x.label)}</button>`).join('')}</div>` : ''}`
-            : '<div class="st-carica">📄<b>Mancano le domande</b><small>Trascina qui lo zip o la cartella, oppure caricali dal tuo iPad</small></div>'}
+            : '<div class="st-carica">📄<b>Carica le domande</b><small>Trascina qui lo zip o la cartella, oppure caricali dal tuo iPad</small></div>'}
           ${buono && !setScelto ? `<p class="st-avviso si">✅ ${esc(buono)}</p>` : ''}
           ${errore ? `<p class="st-avviso no">⚠️ ${esc(errore)}</p>` : ''}
-          ${avvisi.length && !setScelto ? `<div class="st-avviso">${avvisi.slice(0, 4).map(a => `<div>⚠️ ${esc(a)}</div>`).join('')}${avvisi.length > 4 ? `<div>…e altri ${avvisi.length - 4}</div>` : ''}</div>` : ''}
-          ${set && !ctx.gm ? '<p class="st-avviso">🎛️ Fabio deve collegarsi come game master</p>' : ''}
           <div class="st-riga"><button class="btn cielo" data-az="file">📂 ${set ? 'Cambia foglio' : 'Carica il foglio'}</button>
             ${set?.dati.prova ? '' : '<button class="btn panna" data-az="prova">🧪 Set di prova</button>'}
             ${ripresa() && pronto() ? '<button class="btn panna" data-az="dacapo">🔄 Da capo</button>' : ''}
@@ -198,8 +196,8 @@ export default {
       st.ondragleave = () => st.classList.remove('sopra');
       st.ondrop = e => { e.preventDefault(); trascinati(e.dataTransfer); };
       ctx.setInfo(buono ? `✅ ${buono}` : !set ? 'Carica il foglio con le foto, oppure usa il set di prova' : 'Controlla chi è chi, poi si comincia');
-      // gli avvisi del foglio li legge anche Fabio, che è l'unico a poterlo correggere
-      if (errore || avvisi.length) ctx.setQuestion({ titolo: 'Controllo del foglio', testo: errore ? `⚠️ ${errore}` : 'Da sistemare, se serve:', elenco: avvisi.map(t => ({ t })) });
+      // niente avvisi su domande mancanti (richiesta di Marco, 27/12): si vede solo se un caricamento non è riuscito
+      if (errore) ctx.setQuestion({ titolo: 'Caricamento non riuscito', testo: errore });
       ctx.setControls([
         { id: 'file', label: set && !set.dati.prova ? 'Cambia foglio' : 'Carica foglio e foto', icon: '📂', style: 'cielo', file: true },
         pronto() && ripresa() && { id: 'dacapo', label: 'Ricomincia da capo', icon: '🔄', style: 'panna' },
@@ -270,11 +268,9 @@ export default {
         ctx.stage.innerHTML = `<div class="st st-pross"><h1 class="st-logo piccolo">${tutti ? 'Hanno giocato tutti!' : 'Chi è il prossimo?'}</h1>
           <div class="st-scelta ${lista.length > 4 ? 'tanti' : ''}">${lista.map(c => `<div class="${finito(c) ? 'fatto' : ''}">${renderBust(ctx.player(c.pid).avatar, { size: lista.length > 4 ? 120 : 160 })}<b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small>${finito(c) ? `<em>⭐ ${puntiDi(c)}</em>` : ''}</div>`).join('')}</div>
           <div class="st-fabio">${fabio(tutti ? 'esulta' : 'idle')}</div></div>`;
-        const vuoti = inGioco().filter(c => !lista.includes(c)).map(chi), senza = ctx.players().filter(p => !conc.some(c => c.pid === p.id)).map(p => p.name);
         // si può cambiare solo il set di chi non ha ancora cominciato
         const liberi = conc.filter(c => !stato.fatti[c.nome]);
-        const note = [vuoti.length && `Senza domande nel foglio: ${vuoti.join(', ')}`, senza.length && `Senza un set: ${senza.join(', ')}`].filter(Boolean);
-        ctx.setInfo([scambio ? (setScelto ? `Chi fa il set ${setScelto.nome}?` : 'Tocca il set da cambiare') : tutti ? 'Hanno giocato tutti: si va in finale!' : 'Tocca chi gioca adesso', ...note].join(' · '));
+        ctx.setInfo(scambio ? (setScelto ? `Chi fa il set ${setScelto.nome}?` : 'Tocca il set da cambiare') : tutti ? 'Hanno giocato tutti: si va in finale!' : 'Tocca chi gioca adesso');
         comandi(scambio ? [...cmdSet(liberi), !setScelto && { id: 'fatto', label: 'Fatto', icon: '✅', style: 'giallo' }] : [
           ...restano.map(c => ({ id: 'p:' + conc.indexOf(c), label: `${chi(c)} · ${c.categoria || 'set ' + c.nome}${stato.fatti[c.nome] ? ' (già iniziato)' : ''}`, icon: '🎤', style: 'giallo' })),
           tutti && { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'giallo' },
@@ -756,7 +752,7 @@ export default {
         arena('Dinne 10', !iniziato ? '<h1 class="st-logo">Dinne 10</h1>' : `<h2 class="st-dom">${esc(d)}</h2><div class="st-dieci">${Array.from({ length: TOT }, (_, i) => { const m = giuste[i]; return `<div class="${m ? 'su' : ''} ${m && m === mosse.at(-1) ? 'ultima' : ''}">${m ? renderBust(ctx.player(fin.g[m.g].pid).avatar, { size: 52 }) : `<b>${i + 1}</b>`}<span>${esc((m?.t || '').toUpperCase())}</span></div>`; }).join('')}</div><div class="st-err">${Array.from({ length: N * 2 }, (_, i) => `<i class="${i < errori ? 'su' : ''}">✕</i>`).join('')}</div>`, { turno: piene ? -1 : turno, umore: u });
         const nome = iniziato ? chi(fin.g[turno]) : '';
         ctx.setQuestion({ titolo: `Finale · Dinne 10 · ${giuste.length} di ${TOT}`, testo: d || 'Scrivi tu la richiesta' });
-        ctx.setInfo(!iniziato ? 'Chi comincia?' : piene ? 'Trovate tutte e 10!' : vuoti ? '⚠️ Due giri di errori di fila: puoi chiudere e passare alle domande' : `Tocca a ${nome}`);
+        ctx.setInfo(!iniziato ? 'Chi comincia?' : piene ? 'Trovate tutte e 10!' : `Tocca a ${nome}`);
         fin.g.forEach((c, i) => ctx.phoneWait(c.pid, turno === i && !piene ? { title: 'Tocca a te!', text: 'Dilla a voce 🎤', emoji: '🎙️' } : { title: 'Dinne 10', text: piene || !iniziato ? 'Guarda la TV 📺' : `Tocca a ${nome}`, emoji: '⚔️' }));
         const chiudi10 = { id: 'vai', label: 'Fine: si passa alle domande', icon: '🏁', style: basta ? 'giallo' : 'panna' };
         comandi(!iniziato ? [
@@ -913,7 +909,7 @@ export default {
     }
 
     const salvato = await caricaSet();
-    if (salvato?.dati) { avvisi = salvato.avvisi || []; usa(salvato); }
+    if (salvato?.dati) usa(salvato);
     impostazioni();
     // l'avviso "Fabio deve collegarsi" va e viene da solo
     let cera = ctx.gm;

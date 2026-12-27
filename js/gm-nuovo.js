@@ -20,14 +20,15 @@ const VOTO = ['si', 'no', 'ok', 'sale', 'scende'], PREPARA = ['modo', 'scambio',
 const schermo = matchMedia('(min-width: 740px) and (min-height: 560px)');
 
 export function pannelloNuovo({ cmd, tocca, fmt }) {
-  let st = null, root = null, lato = true, scelto = null, menu = false, prepara = false, principale = null;
+  let st = null, root = null, lato = true, menu = false, prepara = false, musica = 0, passo = Number(localStorage.getItem('caciara-gm-passo') || 1);
   const html = {};                          // ultimo disegno di ogni zona: si tocca il DOM solo se cambia (se no il dito perde il tasto)
 
   function crea() {
-    root = el('<div class="gn"><header data-z="testa"></header><div class="gn-mezzo"><main data-z="centro"></main><aside><div data-z="tempo"></div><div data-z="gente"></div></aside></div><footer data-z="piede"></footer><div data-z="menu"></div></div>');
+    root = el('<div class="gn"><header><div data-z="testa"></div><div data-z="tasti"></div></header><div class="gn-mezzo"><main data-z="centro"></main><aside><div data-z="tempo"></div><div data-z="gente"></div></aside></div><footer data-z="piede"></footer><div data-z="menu"></div></div>');
     document.body.append(root);
     root.addEventListener('click', e => { const b = e.target.closest('[data-a],[data-f]'); if (b && !b.disabled) b.dataset.f ? fai(b.dataset.f, b.dataset.v) : tocca(trova(b.dataset.a)); });
-    root.addEventListener('input', e => { if (e.target.type === 'range') { const v = document.querySelector('#g-musica'); v.value = e.target.value; v.dispatchEvent(new Event(e.type)); } });
+    // 🎵 il cursore passa il valore a quello del pannello di sempre (js/gm.js), che lo manda alla TV
+    for (const t of ['input', 'change']) root.addEventListener(t, e => { if (e.target.type !== 'range') return; musica = Date.now(); const v = document.querySelector('#g-musica'); v.value = e.target.value; v.dispatchEvent(new Event(t)); });
   }
   const metti = (z, h) => { if (html[z] !== h) { html[z] = h; root.querySelector(`[data-z="${z}"]`).innerHTML = h; } };
   const comandi = () => (st.game.controls || []).filter(x => x.id !== 'next');
@@ -35,10 +36,15 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
 
   function fai(f, v) {
     if (f === 'menu') { menu = !menu; sfx.click(); }
-    else if (f === 'lato') { lato = !lato; scelto = null; sfx.click(); }
+    else if (f === 'lato') { lato = !lato; sfx.click(); }
     else if (f === 'prepara') { prepara = !prepara; sfx.click(); }
-    else if (f === 'gente') { scelto = scelto === v ? null : v; lato = true; sfx.click(); }
-    else if (f === 'punti') return cmd('points', { pid: scelto, delta: +v });
+    else if (f === 'passo') { passo = +v; localStorage.setItem('caciara-gm-passo', passo); sfx.click(); }
+    else if (f === 'piu' || f === 'meno') return cmd('points', { pid: v, delta: f === 'piu' ? passo : -passo });
+    else if (f === 'segna') {
+      const p = st.players.find(x => x.id === v), n = p && prompt(`Punteggio di ${p.name}:`, p.score);
+      if (n && !isNaN(Number(n))) cmd('setScore', { pid: v, value: Number(n) });
+      return;
+    }
     else if (f === 'timer') { const [action, sec] = v.split(' '); return cmd('timer', { action, sec: +sec || 10 }); }
     else if (f === 'vecchio') return document.querySelector(v).click();     // emote, tema, aggiorna, codice, schermo intero
     else if (f === 'lobby') { if (!confirm('Tornare alla lobby? Il gioco finisce.')) return; menu = false; return cmd('lobby'); }
@@ -49,7 +55,7 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
   // ---------------- pezzi ----------------
   const faccia = (pid, size) => { const p = st.players.find(x => x.id === pid); return p ? renderBust(p.avatar, { size, animato: false }) : '<i class="gn-vuoto">❓</i>'; };
   const nomeDi = pid => st.players.find(x => x.id === pid)?.name || '';
-  const tasto = (x, cl = '') => `<button class="gn-t ${cl} ${x.style || ''}" data-a="${esc(x.id)}"><span>${x.icon || ''} ${esc(x.label)}</span></button>`;
+  const tasto = (x, cl = '') => `<button class="btn ${x.style || 'panna'} ${cl}" data-a="${esc(x.id)}"><span>${x.icon || ''} ${esc(x.breve || x.label)}</span></button>`;
 
   function domanda(q, conta) {
     if (!q && !conta) return '';
@@ -69,22 +75,28 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
     if (facce.length) pezzi.push(carte(facce.map(x => ({ pid: x.pid, nome: x.nome, sotto: x.sotto, x, senza: x.id.startsWith('l:') || x.id === 'g:' }))));
     if (q?.risposte) {
       pezzi.push(`<section class="gn-gr due">${q.risposte.map((t, i) => { const x = g.find(k => k.id === 'o:' + i), su = x?.icon === '👉';
-        return `<button class="gn-op ${i === q.corretta ? 'ok' : ''} ${su ? 'su' : ''}" ${x ? `data-a="${x.id}"` : 'disabled'}><b>${LETTERE[i]}</b><span>${esc(t)}</span>${su ? '<i>👈 detta</i>' : i === q.corretta ? '<i>✓ giusta</i>' : ''}</button>`; }).join('')}</section>`);
+        return `<button class="btn ${su ? 'cielo' : 'panna'} gn-op ${i === q.corretta ? 'ok' : ''}" ${x ? `data-a="${x.id}"` : 'disabled'}><b>${LETTERE[i]}</b><span>${esc(t)}</span>${su ? '<i>👈 detta</i>' : i === q.corretta ? '<i>✓ giusta</i>' : ''}</button>`; }).join('')}</section>`);
     } else {
       const altri = g.filter(x => !x.nome), n = altri.length;
       // elenco della domanda e tasti insieme: "b:2" o "v:2" è il tasto della terza riga
       const righe = q?.elenco, uniti = righe && altri.some(x => /^[bv]:/.test(x.id));
       if (righe && (uniti || !n) && !vista?.aperto) pezzi.push(`<section class="gn-gr ${righe.length > 12 ? 'tre' : righe.length > 1 ? 'due' : ''}">${righe.map((r, i) => { const x = altri.find(k => k.id === 'b:' + i || k.id === 'v:' + i);
-        return `<button class="gn-r ${r.ok ? 'si' : ''}" ${x ? `data-a="${x.id}"` : 'disabled'}><b>${x && x.id[0] === 'v' ? x.icon : i + 1}</b><span>${esc(r.t)}</span></button>`; }).join('')}</section>`);
+        return `<button class="btn ${r.ok ? 'menta' : 'panna'} gn-r" ${x ? `data-a="${x.id}"` : 'disabled'}><b>${x && x.id[0] === 'v' ? x.icon : i + 1}</b><span>${esc(r.t)}</span></button>`; }).join('')}</section>`);
       else {
-        if (righe) pezzi.push(`<section class="gn-avvisi">${righe.map(r => `<p>⚠️ ${esc(r.t)}</p>`).join('')}</section>`);
         if (n) pezzi.push(`<section class="gn-gr ${n > 24 ? 'cinque' : n > 8 ? 'quattro' : n > 4 ? 'tre' : 'due'}">${[...altri.filter(x => x.id !== 'altra'), ...altri.filter(x => x.id === 'altra')].map(x =>
-          `<button class="gn-v ${x.style === 'menta' ? 'si' : ''} ${x.id === 'altra' ? 'altra' : ''}" data-a="${esc(x.id)}"><span>${x.icon === '⬜' ? '' : x.icon + ' '}${esc(x.label)}</span></button>`).join('')}</section>`);
+          `<button class="btn ${x.id === 'altra' ? 'cielo' : x.style === 'menta' ? 'menta' : 'panna'} gn-v" data-a="${esc(x.id)}"><span>${x.icon === '⬜' ? '' : x.icon + ' '}${esc(x.label)}</span></button>`).join('')}</section>`);
       }
     }
     return pezzi.join('');
   }
-  const carte = l => `<section class="gn-gr carte ${l.length > 8 ? 'cinque' : l.length > 4 ? 'quattro' : l.length === 4 ? 'quattro' : l.length === 2 ? 'due' : 'tre'}">${l.map(k => `<button class="gn-c ${k.on ? 'on' : ''}" ${k.x ? `data-a="${esc(k.x.id)}"` : 'disabled'}>${k.senza ? `<i class="gn-vuoto">${k.x.icon}</i>` : faccia(k.pid, 84)}<b>${esc(k.nome)}</b>${k.sotto ? `<small>${esc(k.sotto)}</small>` : ''}</button>`).join('')}</section>`;
+  const carte = l => `<section class="gn-gr carte ${l.length > 8 ? 'cinque' : l.length > 4 ? 'quattro' : l.length === 4 ? 'quattro' : l.length === 2 ? 'due' : 'tre'}">${l.map(k => `<button class="btn ${k.on || k.x?.style === 'giallo' && k.x.icon === '👉' ? 'giallo' : 'panna'} gn-c ${k.on ? 'on' : ''}" ${k.x ? `data-a="${esc(k.x.id)}"` : 'disabled'}>${k.senza ? `<i class="gn-vuoto">${k.x.icon}</i>` : faccia(k.pid, 56)}<span class="gn-cn"><b>${esc(k.nome)}</b>${k.sotto ? `<small>${esc(k.sotto)}</small>` : ''}</span></button>`).join('')}</section>`;
+
+  // carte dei giocatori: con abbastanza altezza la faccia va sopra il nome, se no accanto
+  function misura() {
+    const c = root.querySelector('.carte'); if (!c) return;
+    const righe = getComputedStyle(c).gridTemplateRows.split(' ').length;
+    root.classList.toggle('alte', (c.clientHeight - 6 - 15 * (righe - 1)) / righe >= 146);
+  }
 
   // ---------------- zone ----------------
   function disegna() {
@@ -96,40 +108,42 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
     const gr = prendi(x => x.id.includes(':') || x.id === 'altra'), piccoli = ctl.filter(x => !usati.has(x.id) || (x.style === 'giallo' && x !== primo && !gr.includes(x) && !voto.includes(x) && !prep.includes(x)));
     root.classList.toggle('stretto', !lato);
 
-    metti('testa', `<h1>${esc(v?.testa || `${g.icona} ${g.nome}`)}</h1>${v?.passi ? `<div class="gn-passi">${v.passi.map(n => `<i class="${n === v.ora ? 'ora' : v.fatti?.includes(n) ? 'si' : ''}">${n}</i>`).join('')}</div>` : ''}
-      <span class="gn-buco"></span><button class="gn-b" data-f="menu">☰ Menù</button>`);
+    metti('testa', `<div class="logo mini">CACIARA</div><h1>${esc(v?.testa || g.nome)}</h1>${v?.passi ? `<div class="gn-passi">${v.passi.map(n => `<i class="${n === v.ora ? 'ora' : v.fatti?.includes(n) ? 'si' : ''}">${n}</i>`).join('')}</div>` : ''}`);
+    metti('tasti', `${v?.passi ? '' : `<span class="chip dark gn-st">Stanza ${esc(st.code)}</span>`}<label class="chip dark">🎵 <input type="range" min="0" max="100" step="1" aria-label="Volume della musica"></label><button class="chip dark" data-f="menu">☰ Menù</button><i class="cdot"></i>`);
+    if (typeof st.musicaVol === 'number' && Date.now() - musica > 1500) root.querySelector('input[type=range]').value = Math.round(st.musicaVol * 100);   // mai mentre il dito ci è sopra
 
     const aperto = v?.aperto || prepara, info = g.info && !(v?.passi && q) && g.info !== v?.testa ? `<p class="gn-info">${esc(g.info)}</p>` : '';
-    const corpo = griglia(q, gr, v), dom = v?.aperto && q ? `<section class="gn-dom"><div><h2 class="medio">${esc(q.testo)}</h2></div></section>` : domanda(q, v?.conta);
-    metti('centro', `${st.rivincita ? `<button class="gn-t giallo gn-riv" data-f="rivincita"><span>🔁 Rivincita · ${esc(st.rivincita.nome)}</span></button>` : ''}${info}${dom}
-      ${corpo || (dom ? '<span class="gn-buco"></span>' : `<div class="gn-tv"><b>📺</b>${st.overlay === 'podium' ? 'C\'è il podio sulla TV' : 'Guardate la TV'}</div>`)}
+    const corpo = griglia(q, gr, v), dom = domanda(q, v?.conta);
+    metti('centro', `${st.rivincita ? `<button class="btn giallo gn-riv" data-f="rivincita"><span>🔁 Rivincita · ${esc(st.rivincita.nome)}</span></button>` : ''}${info}${dom}
+      ${corpo || (dom ? '<span class="gn-buco"></span>' : `<div class="gn-tv"><b>${v?.aperto ? '📄' : '📺'}</b>${v?.aperto ? 'Carica le domande' : st.overlay === 'podium' ? 'C\'è il podio sulla TV' : 'Guardate la TV'}</div>`)}
       ${piccoli.length ? `<section class="gn-pic">${piccoli.map(x => tasto(x)).join('')}</section>` : ''}
       ${voto.length ? `<section class="gn-voto">${voto.map(x => tasto(x, x.id === 'no' && voto.length > 1 && x.label.length > 14 ? 'lungo' : x.label.length > 14 ? 'lungo' : '')).join('')}</section>` : ''}
       ${prep.length ? `<section class="gn-prep">${v?.aperto ? '' : `<button data-f="prepara"><span>⚙️ Prepara la partita</span><span>${aperto ? 'Chiudi ▴' : 'Apri ▾'}</span></button>`}${aperto ? `<div>${prep.map(x => tasto(x)).join('')}</div>` : ''}</section>` : ''}`);
 
+    misura();
+
     // tempo
     const t = st.timer, corre = t.total > 0;
-    metti('tempo', `<b class="${corre && t.remaining <= 5 ? 'poco' : ''}">${corre ? fmt(t.remaining) : tempo ? fmt(+/(\d+) s/.exec(tempo.label)?.[1] || 0) : '–:––'}</b>
-      ${corre ? `<button class="gn-t cielo" data-f="timer" data-v="${t.running ? 'pause' : 'resume'}"><span>${t.running ? '✋ Stop' : '▶️ Riprendi'}</span></button><button class="gn-b p" data-f="timer" data-v="add 10">+10 s</button><button class="gn-b p" data-f="timer" data-v="stop">✕ Azzera</button>`
-        : `<button class="gn-t cielo" ${tempo ? 'data-a="tempo"' : 'data-f="timer" data-v="start 30"'}><span>⏱️ ${tempo ? 'Via' : '30 s'}</span></button><button class="gn-b p" data-f="timer" data-v="start 60">60 s</button><button class="gn-b p" data-f="timer" data-v="start 90">90 s</button>`}`);
+    metti('tempo', `<b class="${corre && t.remaining <= 5 ? 'poco' : corre || tempo ? '' : 'fermo'}">${corre ? fmt(t.remaining) : tempo ? fmt(+/(\d+) s/.exec(tempo.label)?.[1] || 0) : '0:00'}</b>
+      ${corre ? `<button class="btn ${t.running ? 'rosa' : 'menta'}" data-f="timer" data-v="${t.running ? 'pause' : 'resume'}"><span>${t.running ? '⏸ Ferma' : '▶ Riprendi'}</span></button><div><button class="btn cielo" data-f="timer" data-v="add 10">+10 s</button><button class="btn panna" data-f="timer" data-v="stop">✕ Azzera</button></div>`
+        : `<button class="btn cielo" ${tempo ? 'data-a="tempo"' : 'data-f="timer" data-v="start 30"'}><span>⏱️ ${tempo ? 'Via' : '30 s'}</span></button><div>${[10, 20, 60, 90].map(n => `<button class="btn panna" data-f="timer" data-v="start ${n}">${n}s</button>`).join('')}</div>`}`);
 
-    // giocatori
-    if (scelto && !st.players.some(p => p.id === scelto)) scelto = null;
-    metti('gente', `<div class="gn-gt">${scelto ? `${[-5, -1, 1, 5].map(n => `<button class="${n > 0 ? 'piu' : 'meno'}" data-f="punti" data-v="${n}">${n > 0 ? '+' + n : '−' + -n}</button>`).join('')}<button data-f="gente" data-v="${scelto}" aria-label="Chiudi">✕</button>`
-        : `<span>Tocca un nome per i punti</span><button data-f="lato" aria-label="Mostra o nascondi i giocatori">${lato ? '»' : '«'}</button>`}</div>
-      <div class="gn-gl">${st.players.map(p => `<button class="${p.id === scelto ? 'su' : ''} ${p.connected ? '' : 'via'}" data-f="gente" data-v="${p.id}">${faccia(p.id, 38)}<span>${esc(p.name)}${p.connected ? '' : ' 💤'}</span><b>${p.score}</b></button>`).join('')}</div>`);
+    // giocatori: come nel pannello di sempre, con il pallino del collegamento
+    const lista = [...st.players].sort((a, b) => b.score - a.score);
+    metti('gente', `<div class="gn-gt"><div class="steps">${[1, 5, 10, 50, 100, 500].map(n => `<button class="${n === passo ? 'on' : ''}" data-f="passo" data-v="${n}">${n}</button>`).join('')}</div><button class="gn-b" data-f="lato" aria-label="Mostra o nascondi i giocatori">${lato ? '»' : '«'}</button></div>
+      <div class="gn-gl">${lista.map(p => `<div class="prow ${p.connected ? '' : 'off'}"><span class="g-av">${faccia(p.id, 40)}${p.rete ? `<i class="rete r-${p.rete}"></i>` : ''}</span><span class="nm">${esc(p.name)}${!p.connected ? '<small>offline</small>' : p.rete === 'lento' ? '<small class="lento">connessione lenta</small>' : p.spett ? '<small>👀 spettatore</small>' : ''}</span>
+        <button class="sc" data-f="segna" data-v="${p.id}">${p.score}</button><button class="pm minus" data-f="meno" data-v="${p.id}">−${passo}</button><button class="pm plus" data-f="piu" data-v="${p.id}">+${passo}</button></div>`).join('')}</div>`);
 
     // in basso: il tasto giallo dice sempre la prossima cosa da fare
     const p = st.paused ? { f: 'pause', t: '▶️ Riprendi' } : st.overlay === 'scores' ? { f: 'scores', t: '✕ Chiudi la classifica' } : st.waitingNext ? { f: 'next', t: '▶️ Avanti' }
-      : primo ? { a: primo.id, t: `${primo.icon || ''} ${primo.label}` } : tempo && !corre ? { a: 'tempo', t: `⏱️ ${tempo.label}` } : { t: voto.length ? '👆 Tocca com\'è andata' : gr.length ? '👆 Tocca qui sopra' : '📺 Un attimo…' };
+      : primo ? { a: primo.id, t: `${primo.icon || ''} ${primo.label}` } : tempo && !corre ? { a: 'tempo', t: `⏱️ ${tempo.label}` } : { t: voto.length ? '👆 Tocca com\'è andata' : gr.length || v?.aperto ? '👆 Tocca qui sopra' : '📺 Un attimo…' };
     metti('piede', `<button class="gn-b" ${annulla ? 'data-a="annulla"' : 'disabled'}>↩️ Annulla</button><button class="gn-b" data-f="pause">${st.paused ? '▶️ Riprendi' : '⏸️ Pausa'}</button>
-      <button class="gn-b" ${classifica ? 'data-a="classifica"' : 'data-f="scores"'}>📊 Classifica</button><button class="gn-t giallo gn-via" ${p.a ? `data-a="${esc(p.a)}"` : p.f ? `data-f="${p.f}"` : 'disabled'}><span>${esc(p.t)}</span></button>`);
+      <button class="gn-b" ${classifica ? 'data-a="classifica"' : 'data-f="scores"'}>📊 Classifica</button><button class="btn giallo gn-via" ${p.a ? `data-a="${esc(p.a)}"` : p.f ? `data-f="${p.f}"` : 'disabled'}><span>${esc(p.t)}</span></button>`);
 
     metti('menu', !menu ? '' : `<button class="gn-velo" data-f="menu" aria-label="Chiudi il menù"></button><section class="gn-menu"><h2>Menù</h2><button class="gn-b" data-f="menu">✕ Chiudi</button>
-      <label>🎵 Musica <input type="range" min="0" max="100" value="${document.querySelector('#g-musica').value}"></label>
       <button class="gn-b" data-f="vecchio" data-v="#g-emote">${st.emoteMute ? '🔇 Emote mute' : '🔊 Emote accese'}</button><button class="gn-b" data-f="vecchio" data-v="#g-tema">🎨 Tema: ${esc(st.tema || 'notte')}</button>
       <button class="gn-b" data-f="vecchio" data-v="#g-agg">🔄 Aggiorna</button><button class="gn-b" data-f="vecchio" data-v="#g-cod">🔑 Codice ${esc(st.code)}</button>
-      <button class="gn-b" data-f="vecchio" data-v="#g-fs">⛶ Schermo intero</button><button class="gn-t corallo" data-f="lobby"><span>🏠 Torna alla lobby</span></button></section>`);
+      <button class="gn-b" data-f="vecchio" data-v="#g-fs">⛶ Schermo intero</button><button class="btn corallo" data-f="lobby"><span>🏠 Torna alla lobby</span></button></section>`);
   }
 
   /** true se questo stato lo disegna il pannello nuovo */
@@ -138,7 +152,7 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
     const si = st.screen === 'game' && !!st.game?.nuovo && schermo.matches;
     if (si && !root) crea();
     document.body.classList.toggle('nuovo', si);
-    if (si) disegna(); else { menu = false; scelto = null; }
+    if (si) disegna(); else menu = false;
     return si;
   };
 }

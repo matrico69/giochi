@@ -4,8 +4,9 @@
 body.gm { overflow: auto; font-size: 16px; }
 .gscreen { position: relative; z-index: 1; min-height: 100%; padding: calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 20px); }
 #g-panel { padding-bottom: calc(env(safe-area-inset-bottom) + 120px); }
-/* da app sull'iPad: iPadOS 26 sfoca circa 70 px in alto (non si può spegnere dalla pagina), quindi si parte più in basso */
-@media (min-width: 740px) { body.da-home .gscreen { padding-top: max(calc(env(safe-area-inset-top) + 16px), 76px); } }
+/* da app sull'iPad: iPadOS 26 sfoca circa 60 px in alto (non si può spegnere dalla pagina), quindi si parte più in basso */
+@media (min-width: 740px) { body.da-home .gscreen { padding-top: max(calc(env(safe-area-inset-top) + 16px), 58px); } }
+body.gm.da-home { min-height: var(--alto); } body.da-home::before { bottom: auto; height: var(--alto); } body.da-home .blobs { bottom: auto; height: calc(var(--alto) * 1.2); }
 #g-login { display: grid; place-items: center; }
 .login { width: min(420px, 100%); padding: 34px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .login .big { font-size: 64px; }
@@ -133,7 +134,7 @@ small.lento { color: #FFC93C; }
 
 /* volume musica */
 .g-musica { display: inline-flex; align-items: center; gap: 6px; }
-.g-musica input { width: 110px; accent-color: #FFD25C; }
+.g-musica input { width: 110px; height: 30px; margin: -6px 0; accent-color: #FFD25C; touch-action: none; }
 
 /* griglia colorata (Spie: la mappa segreta del tabellone) */
 .qgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 6px 0 8px; }
