@@ -385,6 +385,17 @@ export async function caricaSuoniCustom(opz = {}) {
   return CUSTOM;
 }
 
+// il telefono non scarica tutti i suoni dello studio: solo quello della skin che si sta guardando
+const chiesti = new Set();
+export async function caricaSpeciale(skin) {
+  const k = 'speciale:' + skin; if (!skin || chiesti.has(k) || CUSTOM.has(k)) return;
+  chiesti.add(k);
+  try {
+    const url = new URL('../suoni/' + fileDaChiave(k) + '.mp3', import.meta.url).href, r = await fetch(url);
+    if (r.ok) { const buf = await decodifica(await r.arrayBuffer()); if (!CUSTOM.has(k)) CUSTOM.set(k, { buf, vol: 1, fonte: 'github', url }); }
+  } catch (e) {}   // niente suono suo: si usa quello di fabbrica
+}
+
 // ---------- QR code ----------
 let qrLib = null;
 function loadQR() {

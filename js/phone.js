@@ -8,6 +8,7 @@ import { renderAvatar, renderBust, PG, randomAvatar, normalizzaAvatar, haPersona
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, lasciaDormire, toast, confetti, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
+import { mountPalco } from './palco.js';
 import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
 import { avvisaAggiornamenti } from './avviso.js';
@@ -147,12 +148,12 @@ let nomePrima = null;
 function editProfile(first) {
   chiudiFoglio();
   screen('p-profile');
-  $('#prof-title').textContent = first ? 'Scegli chi sei' : 'Cambia nome o personaggio';
+  $('#prof-title').textContent = first ? 'Scegli chi sei' : '';
   $('#b-join').textContent = first ? 'Entra! 🎉' : 'Salva ✓';
-  creator = mountCreator($('#creator'), { avatar: profile?.avatar, name: profile?.name || '' });
+  creator = (haPersonaggi() ? mountPalco : mountCreator)($('#creator'), { avatar: profile?.avatar, name: profile?.name || '' });
   $('#b-join').onclick = () => {
     const name = creator.name;
-    if (!name) { const i = $('.cr-name'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake'); i.focus(); vibrate(100); return; }
+    if (!name) { const i = $('#creator input'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake'); i.focus(); vibrate(100); return; }
     profile = { name, avatar: creator.avatar };
     store.setItem('caciara-profilo', JSON.stringify(profile));
     sfx.join(); vibrate(30);

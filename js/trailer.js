@@ -14,7 +14,7 @@ const COPIONI = {
   'cinque-secondi': { e: ['⏱️', '5️⃣', '😱', '💬', '🤯', '⚖️'], w: ['DIMMI 3…', '5 SECONDI', 'PANICO!', 'VALIDA?'] },
   sarabanda: { e: ['🎵', '🎤', '🎶', '📻', '🎸', '🙋'], w: ['INDOVINA LA CANZONE', 'PRENOTA!', 'CANTA!', 'CHI LA SA?'] },
   'family-feud': { e: ['👨‍👩‍👧‍👦', '📋', '❌', '💰', '🔴', '🔵'], w: ['SONDAGGIO', 'STEAL!', 'TRE ERRORI', 'LA PIÙ DETTA'] },
-  impostore: { e: ['🕵️', '🤫', '🃏', '🗳️', '😇', '😈'], w: ['CHI BLUFFA?', 'UNA PAROLA', 'VOTA!', 'SMASCHERATO'] },
+  impostore: { e: ['🥸', '🤫', '🃏', '🗳️', '😇', '😈'], w: ['CHI BLUFFA?', 'UNA PAROLA', 'VOTA!', 'SMASCHERATO'] },
   'caso-chiuso': { e: ['🔍', '🕵️', '📂', '🧩', '⚖️', '👣'], w: ['CHI È STATO?', 'INDIZI SEGRETI', 'TUTTI INSIEME', 'CASO CHIUSO'] },
   bomba: { e: ['💣', '✂️', '⏱️', '📖', '💥', '😰'], w: ['TAGLIA IL FILO', 'QUALE?!', '3 ERRORI = BOOM', 'DISINNESCATA'] },
   fuga: { e: ['🚀', '🪐', '☄️', '🧑‍🚀', '🛸', '💥', '🔧', '📺'], w: ['URLATE!', 'ACCENDI IL FLUSSOMETRO', 'SCUOTETE!', 'NON È MIO!', 'IN SALVO'] },
