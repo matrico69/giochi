@@ -262,69 +262,87 @@ export default {
       corridori();
     }
 
-    // avatar sulla pista: si creano al primo punto, poi scivolano alla casella nuova
+    // --- fumetti: servono quando in tanti stanno sulla stessa casella (tavola e pista dei punti) ---
+    const quadro = (x, y, w, h, peso, filo) => ({ x1: x - w / 2, x2: x + w / 2, y1: y - h / 2, y2: y + h / 2, peso, filo });
+    const area = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+    const dentro = (o, p) => p.x > o.x1 && p.x < o.x2 && p.y > o.y1 && p.y < o.y2;
+    const filo = (x1, y1, x2, y2) => Array.from({ length: 14 }, (_, i) => ({ x: x1 + (x2 - x1) * (i + 1) / 15, y: y1 + (y2 - y1) * (i + 1) / 15 }));
+    // folle = [{id, x, y, w, h}] (casella e misura del fumetto), fissi = cose da non coprire (quadro), W e H = spazio,
+    // passi = [passoX, quantiX, passoY, quantiY], aria = margine attorno, fili = i fili contano (se no solo la vicinanza). Ritorna Map id → {x, y}
+    function piazza(folle, fissi, W, H, [px, nx, py, ny], aria, fili = true) {
+      const disponi = lista => {
+        const pieni = [...fissi], posti = new Map(); let totale = 0;
+        for (const { id, x, y, w, h } of lista) {
+          let best = null;
+          const ostacoli = pieni.filter(o => o.filo && !dentro(o, { x, y }));
+          for (let dx = -nx; dx <= nx; dx++) for (let dy = -ny; dy <= ny; dy++) {
+            const bx = x + dx * px, by = y + dy * py, q = quadro(bx, by, w + aria, h + aria, 8, true);
+            if (q.x1 < 0 || q.y1 < 0 || q.x2 > W || q.y2 > H) continue;
+            let costo = Math.hypot(dx * px, dy * py) * 1.6;
+            for (const o of pieni) costo += area(q, o) * o.peso;
+            if (best && costo >= best.costo) continue;
+            // il filo non deve passare sopra gli altri segnalini né sotto gli altri fumetti
+            if (fili) costo += filo(x, y, bx, by).filter(p => ostacoli.some(o => dentro(o, p))).length * 1200;
+            if (!best || costo < best.costo) best = { costo, q, x: bx, y: by };
+          }
+          if (!best) best = { costo: 1e6, q: quadro(x, y, w, h, 8, true), x, y };
+          totale += best.costo; posti.set(id, best);
+          pieni.push(best.q, ...(fili ? filo(x, y, best.x, best.y).map(p => quadro(p.x, p.y, 12, 12, 8)) : []));
+        }
+        return { totale, posti };
+      };
+      // l'ordine conta: se ne provano un po' e si tiene il più pulito
+      let scelta = disponi(folle);
+      if (folle.length > 1) for (let i = 0; i < 30; i++) { const d = disponi(shuffle(folle)); if (d.totale < scelta.totale) scelta = d; }
+      return scelta.posti;
+    }
+    const linea = (a, b) => `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
+    const st = (x, y) => `left:${x}px;top:${y}px`;
+
+    // Avatar sulla pista: si creano al primo punto, poi scivolano alla casella nuova. A pari punti sulla
+    // casella resta un bollino coi punti e gli avatar stanno in un fumetto con lo stesso bollino, dentro la pista.
     function corridori() {
       const pista = ctx.stage.querySelector('.cl-pista'); if (!pista) return;
-      const posti = new Map();
-      for (const p of ctx.players()) if (p.score > 0) { const n = (p.score - 1) % 50 + 1; if (!posti.has(n)) posti.set(n, []); posti.get(n).push(p); }
-      for (const [n, l] of posti) l.forEach((p, i) => {
+      const W = 925, H = 80, PX = W / 25, PY = 41.5, AV = 34, BOL = 30;             // misure della pista in style.css
+      const gruppi = new Map();
+      for (const p of ctx.players()) if (p.score > 0) { const n = (p.score - 1) % 50 + 1; if (!gruppi.has(n)) gruppi.set(n, []); gruppi.get(n).push(p); }
+      const dove = n => ({ x: ((n <= 25 ? n - 1 : 50 - n) + .5) * PX, y: H / 2 + (n <= 25 ? -.5 : .5) * PY });
+      const folle = [...gruppi].filter(([, l]) => l.length > 1).map(([id, l]) => ({ id, ...dove(id), w: l.length * AV + BOL + 10, h: 38 }));
+      const caselle = [...gruppi.keys()].map(n => quadro(dove(n).x, dove(n).y, 32, 32, 6, true));
+      const posti = piazza(folle, caselle, W, H, [PX / 2, 40, PY, 1], 0, false);
+      // il filo solo se è corto e non passa su altre caselle occupate o altri fumetti: se no basta il bollino uguale
+      const altri = f => [...caselle.filter(o => !dentro(o, f)), ...folle.filter(o => o !== f).map(o => posti.get(o.id).q)];
+      const pulito = f => { const b = posti.get(f.id); return Math.abs(b.x - f.x) < f.w / 2 + 60 && !filo(f.x, f.y, b.x, b.y).some(p => altri(f).some(o => dentro(o, p))); };
+      let sotto = pista.querySelector('.cl-sotto');
+      if (!sotto) { sotto = Object.assign(document.createElement('div'), { className: 'cl-sotto' }); pista.appendChild(sotto); }
+      sotto.innerHTML = `<svg class="cl-fili" viewBox="0 0 ${W} ${H}">${folle.filter(pulito).map(f => linea(f, posti.get(f.id))).join('')}</svg>`
+        + folle.map(f => { const b = posti.get(f.id); return `<div class="cl-conta" style="${st(f.x, f.y)}">${f.id}</div><div class="cl-fumetto" style="${st(b.x, b.y)};width:${f.w}px;height:${f.h}px"><b>${f.id}</b></div>`; }).join('');
+      for (const [n, l] of gruppi) l.forEach((p, i) => {
         let c = pista.querySelector(`[data-cor="${p.id}"]`);
-        if (!c) { c = Object.assign(document.createElement('div'), { className: 'cl-cor', innerHTML: renderBust(p.avatar, { size: 32 }) }); c.dataset.cor = p.id; pista.appendChild(c); }
-        const [x, y] = n <= 25 ? [n - 1, 0] : [50 - n, 1], passo = Math.min(16, 40 / l.length);
-        c.style.left = `calc(${(x + .5) * 4}% + ${(i - (l.length - 1) / 2) * passo}px)`; c.style.top = y * 50 + 25 + '%';
+        if (!c) { c = Object.assign(document.createElement('div'), { className: 'cl-cor', innerHTML: renderBust(p.avatar, { size: 28 }) }); c.dataset.cor = p.id; pista.appendChild(c); }
+        const b = posti.get(n) || dove(n);
+        c.style.left = b.x + (i - (l.length - 1) / 2) * AV + (l.length > 1 ? BOL / 2 : 0) + 'px'; c.style.top = b.y + 'px';
       });
     }
 
     // Segnalini: da solo sta sulla sua casella; se sono in tanti sulla stessa, sulla casella resta un
     // bollino col numero di persone e gli avatar vanno in un fumetto lì vicino, dove copre di meno.
     function segnalini(segni) {
-      const L = 37, W = COL * L, H = RIG * L;                      // misure della griglia in style.css
+      const L = 37;                                                       // lato della casella in style.css
       const cx = c => (colonna(c) + .5) * L, cy = c => (riga(c) + .5) * L;
       const pedina = (s, i) => `<div class="cl-ped n${s.n}" style="--rit:${((s.n - 1) * .9 + i * .1).toFixed(2)}s">${renderBust(s.p.avatar, { size: 32 })}<i>${s.n}</i></div>`;
       const gruppi = new Map();
       for (const s of segni) { if (!gruppi.has(s.c)) gruppi.set(s.c, []); gruppi.get(s.c).push(s); }
-      const ordinati = [...gruppi].sort((a, b) => b[1].length - a[1].length);
-      const area = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
-      const quadro = (x, y, w, h, peso) => ({ x1: x - w / 2, x2: x + w / 2, y1: y - h / 2, y2: y + h / 2, peso });
-      const filo = (x1, y1, x2, y2) => Array.from({ length: 14 }, (_, i) => ({ x: x1 + (x2 - x1) * (i + 1) / 15, y: y1 + (y2 - y1) * (i + 1) / 15 }));
-      // cose da non coprire: caselle coi segnalini, il colore segreto e (meno) la sua cornice
-      const base = [...ordinati.map(([c]) => ({ ...quadro(cx(c), cy(c), 36, 36, 4), filo: true })), quadro(cx(segreto), cy(segreto), 56, 56, 4), quadro(cx(segreto), cy(segreto), L * 3, L * 3, .5)];
-      const dentro = (o, p) => p.x > o.x1 && p.x < o.x2 && p.y > o.y1 && p.y < o.y2;
-      const misura = n => { const perRiga = n <= 5 ? n : Math.ceil(n / 2); return [perRiga * 42 + 14, Math.ceil(n / perRiga) * 40 + 14]; };
-      // mette i fumetti uno dopo l'altro, ognuno nel posto migliore rimasto
-      const disponi = folle => {
-        const pieni = [...base], posti = new Map(); let totale = 0;
-        for (const [c, l] of folle) {
-          const x = cx(c), y = cy(c), [w, h] = misura(l.length); let best = null;
-          const ostacoli = pieni.filter(o => o.filo && !dentro(o, { x, y }));
-          for (let dx = -8; dx <= 8; dx++) for (let dy = -7; dy <= 7; dy++) {
-            const bx = x + dx * L, by = y + dy * L, q = quadro(bx, by, w + 8, h + 8);
-            if (q.x1 < 0 || q.y1 < 0 || q.x2 > W || q.y2 > H) continue;
-            let costo = Math.hypot(dx, dy) * 60;
-            for (const o of pieni) costo += area(q, o) * o.peso;
-            if (best && costo >= best.costo) continue;
-            // il filo non deve passare sopra gli altri segnalini né sotto gli altri fumetti
-            costo += filo(x, y, bx, by).filter(p => ostacoli.some(o => dentro(o, p))).length * 1200;
-            if (!best || costo < best.costo) best = { costo, q, x: bx, y: by };
-          }
-          totale += best.costo; posti.set(c, best);
-          pieni.push({ ...best.q, peso: 8, filo: true }, ...filo(x, y, best.x, best.y).map(p => quadro(p.x, p.y, 12, 12, 8)));
-        }
-        return { totale, posti };
-      };
-      // l'ordine conta: se ne provano un po' e si tiene il più pulito
-      const folle = ordinati.filter(([, l]) => l.length > 1);
-      let scelta = disponi(folle);
-      if (folle.length > 1) for (let i = 0; i < 30; i++) { const d = disponi(shuffle(folle)); if (d.totale < scelta.totale) scelta = d; }
-      let fili = '', html = '';
-      for (const [c, l] of ordinati) {
-        const x = cx(c), y = cy(c), st = (a, b) => `left:${a}px;top:${b}px`;
-        if (l.length === 1) { html += `<div class="cl-solo" style="${st(x, y)}">${pedina(l[0], 0)}</div>`; continue; }
-        const [w, h] = misura(l.length), f = scelta.posti.get(c);
-        fili += `<line x1="${x}" y1="${y}" x2="${f.x}" y2="${f.y}"/>`;
-        html += `<div class="cl-conta" style="${st(x, y)}">${l.length}</div><div class="cl-fumetto" style="${st(f.x, f.y)};width:${w}px;height:${h}px">${l.map(pedina).join('')}</div>`;
-      }
-      return `<svg class="cl-fili" viewBox="0 0 ${W} ${H}">${fili}</svg>${html}`;
+      const folle = [...gruppi].filter(([, l]) => l.length > 1).sort((a, b) => b[1].length - a[1].length).map(([id, l]) => {
+        const perRiga = l.length <= 5 ? l.length : Math.ceil(l.length / 2);
+        return { id, x: cx(id), y: cy(id), w: perRiga * 42 + 14, h: Math.ceil(l.length / perRiga) * 40 + 14 };
+      });
+      // da non coprire: caselle coi segnalini, il colore segreto e (meno) la sua cornice
+      const fissi = [...[...gruppi.keys()].map(c => quadro(cx(c), cy(c), 36, 36, 4, true)), quadro(cx(segreto), cy(segreto), 56, 56, 4), quadro(cx(segreto), cy(segreto), L * 3, L * 3, .5)];
+      const posti = piazza(folle, fissi, COL * L, RIG * L, [L, 8, L, 7], 8);
+      return `<svg class="cl-fili" viewBox="0 0 ${COL * L} ${RIG * L}">${folle.map(f => linea(f, posti.get(f.id))).join('')}</svg>`
+        + [...gruppi].filter(([, l]) => l.length === 1).map(([c, l]) => `<div class="cl-solo" style="${st(cx(c), cy(c))}">${pedina(l[0], 0)}</div>`).join('')
+        + folle.map(f => { const b = posti.get(f.id), l = gruppi.get(f.id); return `<div class="cl-conta" style="${st(f.x, f.y)}">${l.length}</div><div class="cl-fumetto" style="${st(b.x, b.y)};width:${f.w}px;height:${f.h}px">${l.map(pedina).join('')}</div>`; }).join('');
     }
 
     function azione(id) {
