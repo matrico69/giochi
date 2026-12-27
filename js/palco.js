@@ -4,13 +4,12 @@
 //  mountPalco(root, opts) = palco + facce + skin: scelta del personaggio e comandi della vetrina
 //  Stile in css/palco.css (classi vp-…)
 // ============================================================
-import { PG, renderAvatar, renderBust } from './avatar.js';
+import { PG, renderAvatar, renderBust, elencoSkin as skinDi } from './avatar.js';
 import { specialeDi, chiaveSkin } from './emote.js';
 import { esc, sfx, vibrate, audio, caricaSpeciale } from './ui.js';
 
 const SFONDI = ['#BFE3FF', '#FFD3E6', '#D8F5C8', '#FFE7B3', '#E3D6FF', '#C8F0EA'];
 const sfondo = id => SFONDI[[...id].reduce((h, c) => h + c.charCodeAt(0), 0) % SFONDI.length];
-const skinDi = id => Object.keys(PG.personaggi[id]?.skin || {});
 export const esisteAvatar = av => !!av && skinDi(av.pg).includes(av.skin);
 
 /** palco: tutte le skin del personaggio in fila, quella scelta al centro. tv = c'è anche il nome in grande */

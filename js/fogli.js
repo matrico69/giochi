@@ -4,7 +4,7 @@
 //  Stile in css/fogli.css. Il telefono (phone.js) passa i suoi dati con initFogli(H).
 // ============================================================
 import { $, esc, sfx, vibrate, toast } from './ui.js';
-import { renderAvatar, renderBust, PG } from './avatar.js';
+import { renderAvatar, renderBust, PG, elencoSkin } from './avatar.js';
 import { SFONDI, htmlIcona, apriPaginaIcona } from './icona.js';
 import { LIVELLI, classiLook } from './albo.js';
 import { soloAttesa } from './scuro.js';
@@ -271,7 +271,7 @@ function htmlShop() {
         <div class="fg-riga"><div><b>${esc(pp[i.pg]?.nome || '')}</b><small>${esc(skin[i.skin]?.nome || '')}</small></div><button class="btn menta" data-s="icona">Mettila sulla Home</button></div></div>
       <div class="fg-sf">${SFONDI.map(([a, b], n) => `<button data-sf="${n}" class="${n === i.sf ? 'on' : ''}" style="background:radial-gradient(${a},${b})" aria-label="Sfondo ${n + 1}"></button>`).join('')}</div>
       <div class="fg-tipi">${Object.entries(pp).map(([k, p]) => `<button data-icpg="${k}" class="${k === i.pg ? 'on' : ''}">${esc(p.nome)}</button>`).join('')}</div>
-      <div class="fg-lista">${Object.entries(skin).map(([k, s]) => `<button class="fg-o fg-carta t-icona ${k === i.skin ? 'on' : ''}" data-icsk="${k}">${htmlIcona({ ...i, skin: k })}<b>${esc(s.nome)}</b></button>`).join('')}</div>`;
+      <div class="fg-lista">${elencoSkin(i.pg).map(k => [k, skin[k]]).map(([k, s]) => `<button class="fg-o fg-carta t-icona ${k === i.skin ? 'on' : ''}" data-icsk="${k}">${htmlIcona({ ...i, skin: k })}<b>${esc(s.nome)}</b></button>`).join('')}</div>`;
   } else if (sh.tab === 'collezioni') {
     const ha = c => c.pezzi.filter(id => b.possiede.includes(id)).length, pezzo = (id, su = '') => `<button data-pezzo="${id}" class="${b.possiede.includes(id) ? 'ok' : ''} ${su}">${esc(nomeDi(id))}</button>`;
     const fila = (id, e, nome, n, tot, sotto, ok = n >= tot, dentro = '') => `<div class="fg-col fg-carta ${ok ? 'ok' : ''}"><button data-col="${id}"><i>${e}</i><div><b>${esc(nome)}</b><u style="--p:${Math.round(n / tot * 100)}%"></u><small>${sotto}</small></div><em>${ok ? '✓' : `${n}/${tot}`}</em></button>${dentro && sh.col === id ? `<div class="fg-pezzi">${dentro}</div>` : ''}</div>`;
@@ -314,7 +314,7 @@ function toccoShop(e) {
   if (tipo) { sh.tipo = tipo; sh.su = null; }
   if (tab) { sh.tab = tab; sh.su = null; if (tab === 'stats') H.chiediStats(); }
   if (sf) icona().sf = +sf;
-  if (icpg) Object.assign(icona(), { pg: icpg, skin: Object.keys(PG.personaggi[icpg].skin)[0] });
+  if (icpg) Object.assign(icona(), { pg: icpg, skin: elencoSkin(icpg)[0] });
   if (icsk) icona().skin = icsk;
   if (s === 'icona') return apriPaginaIcona(icona(), H.chiSono());
   if (col) sh.col = sh.col === col ? null : col;

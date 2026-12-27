@@ -3,7 +3,7 @@
 //  Solo "Personaggi" (disegni in /personaggi, con skin). I mostriciattoli SVG sono stati tolti
 //  (dicembre 2026): l'editor resta solo come riserva se non ci fosse nessun personaggio.
 // ============================================================
-import { renderAvatar, renderBust, randomAvatar, OPZIONI, COLORI, PG, haPersonaggi, normalizzaAvatar } from './avatar.js';
+import { elencoSkin, renderAvatar, renderBust, randomAvatar, OPZIONI, COLORI, PG, haPersonaggi, normalizzaAvatar } from './avatar.js';
 import { el, esc, sfx, vibrate } from './ui.js';
 
 const TABS = [
@@ -51,7 +51,7 @@ export function mountCreator(root, opts = {}) {
   // ---------- personaggi disegnati ----------
   // skin scelta per ogni personaggio: la sua miniatura in "Personaggio" mostra quella
   const skinDi = {};
-  const skinPer = id => { const sk = PG.personaggi[id]?.skin || {}; return skinDi[id] in sk ? skinDi[id] : (av.pg === id && av.skin in sk ? av.skin : Object.keys(sk)[0]); };
+  const skinPer = id => { const sk = PG.personaggi[id]?.skin || {}; return skinDi[id] in sk ? skinDi[id] : (av.pg === id && av.skin in sk ? av.skin : elencoSkin(id)[0]); };
   function drawPg() {
     const pers = PG.personaggi;
     if (av.pg) skinDi[av.pg] = av.skin;
@@ -60,7 +60,7 @@ export function mountCreator(root, opts = {}) {
       <div class="cr-label">Personaggio</div>
       <div class="cr-grid pg">${Object.entries(pers).map(([id, p]) => `<button class="cr-opt ${id === av.pg ? 'on' : ''}" data-pg="${esc(id)}">${renderBust({ pg: id, skin: skinPer(id) }, { size: 64, animato: false })}<span>${esc(p.nome)}</span></button>`).join('')}</div>
       <div class="cr-label">Skin di ${esc(pers[curPg].nome)}</div>
-      <div class="cr-grid skin">${Object.entries(pers[curPg].skin).map(([sid, s]) => `<button class="cr-opt ${av.pg === curPg && av.skin === sid ? 'on' : ''}" data-skin="${esc(sid)}">${renderAvatar({ pg: curPg, skin: sid }, { size: 84, animato: false })}<span>${esc(s.nome)}</span></button>`).join('')}</div>`;
+      <div class="cr-grid skin">${elencoSkin(curPg).map(sid => [sid, pers[curPg].skin[sid]]).map(([sid, s]) => `<button class="cr-opt ${av.pg === curPg && av.skin === sid ? 'on' : ''}" data-skin="${esc(sid)}">${renderAvatar({ pg: curPg, skin: sid }, { size: 84, animato: false })}<span>${esc(s.nome)}</span></button>`).join('')}</div>`;
     body.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => set({ pg: b.dataset.pg, skin: skinPer(b.dataset.pg) }));
     body.querySelectorAll('[data-skin]').forEach(b => b.onclick = () => { skinDi[curPg] = b.dataset.skin; set({ pg: curPg, skin: b.dataset.skin }); });
   }
@@ -104,5 +104,5 @@ export function mountCreator(root, opts = {}) {
 
 function primoPg() {
   const id = Object.keys(PG.personaggi)[0];
-  return { pg: id, skin: Object.keys(PG.personaggi[id].skin)[0] };
+  return { pg: id, skin: elencoSkin(id)[0] };
 }

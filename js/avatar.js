@@ -232,11 +232,15 @@ try {
   for (const p of Object.values(PG.personaggi || {})) if (p.skin?.base) p.skin = { base: p.skin.base, ...p.skin };
 } catch (e) { /* nessun personaggio: resta solo il disegno di riserva */ }
 
+// le skin di un personaggio con la "base" SEMPRE per prima: usare questa e non Object.keys, che mette davanti
+// le chiavi fatte solo di numeri (la skin 2468 di Giulia passava prima della base)
+export const elencoSkin = id => Object.keys(PG.personaggi?.[id]?.skin || {}).sort((a, b) => (b === 'base') - (a === 'base'));
+
 export const haPersonaggi = () => Object.keys(PG.personaggi || {}).length > 0;
 export function pgSkin(av) {
   const p = PG.personaggi?.[av.pg];
   if (!p) return null;
-  return p.skin[av.skin] || Object.values(p.skin)[0];
+  return p.skin[av.skin] || p.skin.base || Object.values(p.skin)[0];
 }
 const pgUrl = s => new URL('../' + s.img + (s.v ? '?v=' + s.v : ''), import.meta.url).href; // s = { img, v } (v = impronta: si tiene in cache finché non cambia)
 const EMOTE_DA_UMORE = { felice: 'esulta', triste: 'triste', arrabbiato: 'arrabbiato', sorpreso: 'sorpreso' };
