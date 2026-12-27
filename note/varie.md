@@ -16,7 +16,9 @@
 
 ## iPad: layout
 - 27/12: aperto dalla schermata Home, iPadOS 26 SFOCA una striscia di ~60 px in alto (bug di sistema, WebKit 301994, non si spegne da CSS). Quindi con `body.da-home` il contenuto parte a 56-58 px. Sul singolo iPad si può provare Impostazioni → Accessibilità → Riduci trasparenza. Sempre da Home la pagina è 32 px più bassa dello schermo: `--alto` (js/gm.js) allunga lo sfondo, se no sotto resta una fascia scura.
-- Pannello senza scorrimento per i giochi con `pannelloNuovo: true`: `js/gm-nuovo.js` (per ora solo `stage`).
+- 27/12: pannello senza scorrimento per la LOBBY e per TUTTI i giochi, da 740×560 px in su (sul telefono resta quello vecchio di `js/gm.js`). `js/gm-nuovo.js` = cornice (testata, tempo, giocatori, tasti in basso, menù) + regole del Quiz di Fabio (`pannelloNuovo: true` → `game.suo`); `js/gm-giochi.js` = centro degli altri giochi e della lobby.
+- Un gioco nuovo non deve fare niente: `smista()` legge i comandi di sempre e decide dove vanno (regole in testa a `gm-giochi.js`). Per aiutarlo: comando principale con id `next`/`via`/`inizia` o stile giallo/lilla/menta; `end` corallo = Termina; `p:<id giocatore>` = carta con la faccia; scelte accese/spente con icona ✅/⬜ e lo stesso prefisso; impostazioni scritte "Nome: valore". Giudizi (`giusto`, `sbagliato`, `passo`…) sono in `GIUDIZI`: un id nuovo si aggiunge lì.
+- Se non c'è niente da fare il tasto in basso resta "Avanti" (di vetro): salta le attese come il vecchio Avanti.
 Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometro (spostato lì su richiesta).
 
 ## Lettore QR

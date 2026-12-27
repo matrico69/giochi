@@ -84,7 +84,7 @@ body:has(#g-dot.off) .gn .cdot { background: var(--corallo); box-shadow: 0 0 0 4
 .gn .gn-riv { flex: none; height: 62px; font-size: 22px; }
 .gn-pic, .gn-voto { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; padding-bottom: 6px; } .gn-pic .btn { height: 54px; }
 .gn .gn-voto .btn { height: 116px; border-radius: 26px; font-size: 33px; } .gn .gn-voto .btn.lungo { font-size: 23px; height: 84px; }
-.gn main:has(> .gn-buco) .gn-voto .btn:not(.lungo) { height: min(240px, 28vh); font-size: 38px; }   /* solo la risposta: tasti giganti */
+.gn main:has(.gn-buco) .gn-voto .btn:not(.lungo) { height: min(240px, 28vh); font-size: 38px; }   /* solo la risposta: tasti giganti */
 .gn-prep { flex: none; padding: 8px 14px; }
 .gn-prep > button { width: 100%; height: 38px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 17px; }
 .gn-prep > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding: 6px 0 9px; } .gn .gn-prep .btn { height: 58px; font-size: 16px; padding: 2px 8px; }
@@ -115,6 +115,32 @@ body:has(#g-dot.off) .gn .cdot { background: var(--corallo); box-shadow: 0 0 0 4
 .gn-menu { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 18px; width: 440px; padding: 18px 18px 22px; border-radius: 28px; background: #2E2558; border: 1.5px solid rgba(255,255,255,.14); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 body.da-home .gn-menu { top: 56px; }
 .gn-menu h2 { font: 700 25px var(--font-title); align-self: center; } .gn-menu .gn-b, .gn-menu .btn { height: 58px; font-size: 16px; } .gn-menu h2 + .gn-b { height: 46px; } .gn-menu .btn { grid-column: 1 / -1; }
+
+/* ---- tutti i giochi e la lobby (js/gm-giochi.js) ---- */
+.gn [data-z="alto"], .gn [data-z="centro"] { display: contents; } .gn [hidden] { display: none !important; }
+.gn .gn-fisso { flex: 0 1 var(--h); grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
+.gn [data-z="centro"] > :first-child:is(.gn-fisso) { margin-top: auto; } .gn [data-z="centro"] > .gn-fisso:last-of-type, .gn [data-z="centro"] > .gn-fisso:not(:has(+ .gn-fisso)) { margin-bottom: auto; }
+.gn h3 { margin: 0; font: 700 18px/1.25 var(--font-title); opacity: .8; } .gn-dom h3 { margin-bottom: 4px; } .gn h3.gn-tit { flex: none; font-size: 21px; opacity: 1; }
+.gn-dom h2.grossa { font-size: 38px; } .gn-dom h2.gn-ris { font-size: 34px; color: var(--giallo); } .gn-pros { opacity: .55 !important; } .gn-dom .qviet { margin-top: 10px; }
+.gn-gr > .btn i, .gn-giochi i { font-style: normal; }
+.gn-gr.una > .btn { width: 50%; justify-self: center; }
+.gn .gn-opz { justify-content: flex-start; text-align: left; gap: 13px; padding: 2px 16px; } 
+.gn-opz > i { flex: none; font-size: 28px; line-height: 1.3; } .gn-opz small, .gn-opz b { display: block; } .gn-opz small { font: 700 14px/1.2 var(--font); opacity: .75; } .gn-opz b { font-size: 1.1em; line-height: 1.15; }
+.gn .gn-v.gn-grande { font-size: 25px; }
+.gn-c > img { flex: none; width: 52px; height: 52px; border-radius: 14px; object-fit: cover; background: #fff; } .gn.alte .gn-c > img { width: 84px; height: 84px; }
+.gn-el { flex: 1 1 0; min-height: 0; margin: 0; padding: 0; list-style: none; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 9px; } .gn-el.due { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gn-el li { padding: 11px 16px; border-radius: 16px; background: rgba(255,255,255,.08); font-weight: 700; font-size: 17px; line-height: 1.25; } .gn-el .ok { background: rgba(94,214,168,.24); box-shadow: inset 0 0 0 1.5px rgba(94,214,168,.6); }
+.gn .gn-mappa { flex: 1 1 0; min-height: 0; margin: 0; gap: 9px; grid-auto-rows: minmax(0, 1fr); } .gn-mappa span { display: grid; place-items: center; font-size: 17px; }
+.gn-fig { flex: 1 1 0; min-height: 0; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: start; gap: 10px; }
+.gn-fig button { padding: 6px; border-radius: 18px; background: rgba(255,255,255,.1); } .gn-fig img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 13px; background: #fff; } .gn-fig small { display: block; margin-top: 4px; font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gn-fig .on { background: var(--menta); color: var(--ink); }
+.gn-pic.tante { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gn .gn-via.panna { font-size: 22px; } .gn-nessuno { padding: 24px 10px; text-align: center; opacity: .7; font-weight: 700; }
+.gn-giochi { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+.gn-giochi button { overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px 8px; border-radius: 20px; font: 700 17px/1.1 var(--font-title); color: #fff; background: color-mix(in srgb, var(--gc) 34%, rgba(255,255,255,.06)); border: 1.5px solid rgba(255,255,255,.1); }
+.gn-giochi i { font-size: 34px; line-height: 1.2; } .gn-giochi .on { background: var(--giallo); color: var(--ink); }
+.gn-torneo { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 14px 14px; border-radius: 24px; background: rgba(255,210,92,.14); border: 1.5px solid rgba(255,210,92,.4); } .gn-torneo > div { flex: 1; min-width: 0; } .gn-torneo b, .gn-torneo small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gn-torneo b { font: 700 19px var(--font-title); } .gn-torneo .btn { flex: none; height: 50px; }
+.gn.lobby .prow .pm { width: 40px; } .gn .prow .kick { flex: none; width: 28px; height: 36px; font-size: 16px; opacity: .6; }
 
 /* poca altezza (Safari con le barre, iPad piccoli) */
 @media (max-height: 740px) { .gn .gn-voto .btn { height: 86px; } .gn .gn-voto .btn.lungo { height: 66px; font-size: 20px; } .gn-r > b { width: 28px; height: 28px; font-size: 16px; } .gn .gn-r { font-size: 18px; } .gn-pic .btn { height: 46px; } .gn-gr { gap: 11px; } }

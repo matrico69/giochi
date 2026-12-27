@@ -114,7 +114,7 @@ GM_BOT = r"""
   const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent && !b.disabled);
   const av = bs.find(b => /avanti/i.test(b.textContent));
   if (av && Math.random() < .5) { av.click(); return 'avanti'; }
-  const ctl = [...document.querySelectorAll('#c-game [data-a]')].filter(b => b.offsetParent && !b.disabled && !/^(end|lobby)$|esci|termina|fine partita|foto|cancella|svuota|🗑|togli/i.test(b.dataset.a + ' ' + b.textContent));
+  const ctl = [...document.querySelectorAll('.gn main [data-a], .gn footer [data-a], #c-game [data-a]')].filter(b => b.offsetParent && !b.disabled && !/^(end|lobby)$|esci|termina|fine partita|foto|cancella|svuota|🗑|togli/i.test(b.dataset.a + ' ' + b.textContent));
   if (ctl.length && Math.random() < .55) { const b = ctl[Math.floor(Math.random() * ctl.length)]; b.click(); return 'ctl ' + b.textContent.trim().slice(0, 30); }
   return '';
 })()

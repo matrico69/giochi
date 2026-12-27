@@ -1641,7 +1641,7 @@ function gmSync(now) {
       players: playersList().map(pub),
       games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
       strumenti: strumentiMenu(),
-      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, vista: S.current.vista, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio, nuovo: !!S.current.meta.pannelloNuovo } : null,
+      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, vista: S.current.vista, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio, suo: !!S.current.meta.pannelloNuovo } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
       emoteMute: S.emoteMute, emoteVol: S.emoteVol,

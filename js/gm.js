@@ -257,7 +257,7 @@ function drawPlayers() {
   });
 }
 
-// i giochi con `pannelloNuovo: true` usano il pannello senza scorrimento (js/gm-nuovo.js)
+// da iPad in su: il pannello senza scorrimento (js/gm-nuovo.js); quello di questo file resta per il telefono
 const nuovo = pannelloNuovo({ cmd, tocca, fmt, manda: (cmd, v) => room?.send({ t: 'gm', cmd, v }) });
 // app dalla schermata Home: iPadOS sfoca una striscia in alto, il contenuto parte sotto (css/gm.css)
 document.body.classList.toggle('da-home', !!navigator.standalone || matchMedia('(display-mode: standalone)').matches);
