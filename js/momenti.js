@@ -147,8 +147,8 @@ export const MOMENTI = {
       M('✅', 'Risposta scoperta', '.st-opz .giusta', { tasti: ['scopri', 'o', 's:1'] }), M('2️⃣', 'Indizi', '.st-ind', { tasti: ['tutti', 's:2'] }), M('🎉', 'Giusta', '.st-esito.si', { tasti: ['si', 's:2'] }), M('😬', 'Sbagliata', '.st-esito.no', { tasti: ['soluzione', 's:2'] }),
       M('3️⃣', 'Dinne 10', '.st-dieci .su', { tasti: ['v', 's:3'] }), M('4️⃣', 'Completa', nello(4), { tasti: ['s:4'] }), M('5️⃣', 'Foto', nello(5), { tasti: ['s:5'] }), M('6️⃣', 'Articolo', nello(6), { tasti: ['s:6'] }),
       M('7️⃣', 'Zona Mastromat', '.st-porte', { tasti: ['s:7'] }), M('🏧', 'Domanda Mastromat', '.st.mastro .st-dom.grande', { tasti: ['l', 's:7'] }),
-      M('📊', 'Classifica: il primo', '.st-class.accesa', { tasti: [...CORRI, 'vai'] }), M('📈', 'Classifica: il secondo', d => !!d.querySelector('.st-class.accesa') && d.querySelectorAll('.st-riga-c.dentro').length > 1, { tasti: [...CORRI, 'vai'], max: 120 }),
-      M('🏆', 'La finale', '.st-duello', { tasti: ['finale'], dopo: 2500 }), M('🔟', 'Finale: dinne 10', '.st-ff .st-dieci', { tasti: ['inizia', 'finale', 'avanti'] }),
+      M('📊', 'Classifica: il primo', '.st-class.accesa', { tasti: [...CORRI, 'vai'] }), M('📈', 'Classifica: il secondo', d => !!d.querySelector('.st-class.accesa') && d.querySelectorAll('.st-riga-c:not(.attesa)').length > 1, { tasti: [...CORRI, 'vai'], max: 120 }),
+      M('🏆', 'Classifica prima della finale', (d, S) => /prima della finale/.test(S.current?.info || '') && !!d.querySelector('.st-class.accesa'), { tasti: ['finale'] }), M('🔟', 'Finale: dinne 10', '.st-ff .st-dieci', { tasti: ['inizia', 'finale', 'avanti'] }),
       M('✍️', 'Finale: domande scritte', '.st-ff .st-dom.grande', { tasti: ['no', 'inizia', 'finale', 'avanti', 'vai'] }),
     ]);
   })(),
