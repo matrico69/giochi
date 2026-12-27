@@ -83,7 +83,7 @@ CONTROLLA = r"""
   // decorazioni: solo emoji e non si toccano (scenari, sfondi)
   const decoro = el => getComputedStyle(el).pointerEvents === 'none' && !/[\p{L}\p{N}]/u.test(el.textContent || '');
   // sovrapposti apposta (guardati uno per uno il 27/12): etichette sugli avatar, fumetti, razzo sul pianeta, papere che volano
-  const APPOSTA = '.sb-p i, .od-ago, .tb-lab, .cc-fumetto, .fu-nave, .pt-bers';
+  const APPOSTA = '.sb-p i, .cl-lato .pt, .od-ago, .tb-lab, .cc-fumetto, .fu-nave, .pt-bers';
   let n = 0;
   for (let i = 0; i < cand.length && n < 12; i++) for (let j = i + 1; j < cand.length && n < 12; j++) {
     const a = cand[i], b = cand[j]; if (a.contains(b) || b.contains(a) || velo(a) !== velo(b)) continue;

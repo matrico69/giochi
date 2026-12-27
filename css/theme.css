@@ -63,6 +63,9 @@ body::before { /* puntini di sfondo */
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
 }
 
+/* Fredoka ha le coppie con la V sbagliate (IV, VA, AV si montavano una sull'altra: DIVANO, LAVATRICE): si spegne l'avvicinamento
+   automatico delle lettere. Con * e !important perché ogni `font: …` lo riaccende */
+*, *::before, *::after { font-kerning: none !important; }
 h1, h2, h3, .title { font-family: var(--font-title); font-weight: 700; margin: 0; letter-spacing: .01em; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 input { font: inherit; }
