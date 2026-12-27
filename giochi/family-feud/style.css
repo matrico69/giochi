@@ -118,3 +118,6 @@
 .ffp.scelta .ffp-gp { width: 100%; align-self: stretch; }
 .ffp-sc { min-height: 150px; justify-content: center; font-size: 44px; }
 .ffp-sc b { font-size: 26px; }
+/* durante il faccia a faccia il tabellone si stringe un po': l'ultima riga finiva sotto il riquadro dei due sfidanti */
+.ff-board { transform-origin: top center; transition: transform .35s; }
+.ff-gioco:has(.ff-fo) .ff-board { transform: scale(.86); }

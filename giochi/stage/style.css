@@ -123,7 +123,7 @@
 .st-posto, .st-riga-c { position: absolute; left: 0; right: 0; height: calc(var(--passo) - 10px); border-radius: 22px; }
 .st-posto { background: rgba(255,255,255,.08); transition: background .5s; }
 .st-posto b { position: absolute; z-index: 4; left: 18px; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; border-radius: 50%; background: rgba(28,23,54,.55); font: 700 30px var(--font-title); }
-.st-posto span { position: absolute; z-index: 4; right: 24px; top: 50%; transform: translateY(-50%); padding: 6px 18px; border-radius: 99px; background: rgba(28,23,54,.55); font: 700 24px var(--font-title); opacity: 0; transition: opacity .5s; }
+.st-posto span { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; right: 24px; top: 50%; transform: translateY(-50%); padding: 6px 18px; border-radius: 99px; background: rgba(28,23,54,.55); font: 700 24px var(--font-title); opacity: 0; transition: opacity .5s; }
 .due .zona span { opacity: .55; } .due .st-riga-c { padding-right: 230px; }
 .st-riga-c { top: 0; display: flex; align-items: center; gap: 16px; padding: 0 34px 0 84px; transition: transform 1.1s cubic-bezier(.5,0,.2,1), background .5s, color .5s; }
 .st-riga-c .st-chi { flex: 1; } .st-riga-c .st-chi b { line-height: 1.1; }
@@ -202,14 +202,26 @@
 .st-scelta b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 700 36px/1.15 var(--font-title); } .st-scelta small { font-size: 20px; line-height: 1.2; font-weight: 800; color: #FFD25C; } .st-scelta em { font: 700 28px var(--font-title); }
 .st-scelta .fatto { opacity: .45; }
 
+/* finale per tutti: l'ingresso, ognuno sul suo gradino */
+#stage > .st-ingresso { align-items: center; padding-bottom: 0; }
+.st-ingresso .st-logo { font-size: 110px; animation: pop-in .6s both; }
+.st-gradini { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.st-gr { flex: 0 1 220px; min-width: 0; display: flex; flex-direction: column; align-items: center; opacity: 0; transform: translateY(260px); transition: transform .7s cubic-bezier(.2,1.3,.4,1), opacity .25s; }
+.st-gr.su { opacity: 1; transform: none; }
+.st-gr-pg { position: relative; display: flex; justify-content: center; margin-bottom: -8px; } .st-gr-pg i { position: absolute; z-index: 4; left: 50%; bottom: 100%; translate: -50% 14px; font-size: 56px; line-height: 1.2; font-style: normal; }
+.st-gr-b { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 8px; border-radius: 24px 24px 0 0; background: linear-gradient(180deg, #7A4FD0, #4A2E92); }
+.st-gr-b > * { flex: none; } .st-gr-b b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 26px/1.2 var(--font-title); } .st-gr-b em { font: 700 38px/1.1 var(--font-title); font-style: normal; color: #FFD25C; }
+.st-gr-b small { margin-top: 10px; padding: 2px 14px; border-radius: 99px; background: rgba(0,0,0,.3); font: 700 22px/1.3 var(--font-title); }
+.st-gr.primo .st-gr-b { background: linear-gradient(180deg, #FFD25C, #E09A1F); color: #2A1840; } .st-gr.primo em { color: #2A1840; }
+
 /* finale: i giocatori in alto, sotto il gioco */
-.st-fd { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 150px 0 0; } .st-fd h2 { flex: none; margin: 0 14px 0 0; font: 700 40px var(--font-title); color: #FFD25C; white-space: nowrap; }
+.st-fd { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; } .st-fd h2 { flex: none; margin: 0 14px 0 0; font: 700 40px var(--font-title); color: #FFD25C; white-space: nowrap; }
 .st-fg { position: relative; min-width: 0; flex: 0 1 auto; display: flex; align-items: center; gap: 12px; padding: 8px 22px 8px 10px; border-radius: 99px; background: rgba(255,255,255,.12); transition: background .3s; }
 .st-fg .avatar { flex: none; } .st-fg b { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 700 32px/1.15 var(--font-title); } .st-fg i { flex: none; font-style: normal; font-size: 26px; }
 .st-fg em { flex: none; margin-left: 10px; font: 700 40px var(--font-title); }
 .st-fg.turno { background: #FFD25C; color: #2A1840; }
-.tanti .st-fd { gap: 8px; margin-right: 110px; } .tanti .st-fd h2 { font-size: 30px; } .tanti .st-fg { flex: 1 1 0; max-width: 200px; gap: 6px; padding: 6px 12px 6px 6px; } .tanti .st-fg b { font-size: 21px; } .tanti .st-fg i { position: absolute; left: 40px; bottom: -4px; font-size: 20px; }
-.st-ff .st-corpo { margin: 0 270px 0 0; } .st-ff .st-dom.grande { font-size: 60px; } .st-ff .st-dieci .avatar { flex: none; margin: -4px 0; }
+.tanti .st-fd { gap: 8px; } .tanti .st-fd h2 { font-size: 30px; } .tanti .st-fg { flex: 1 1 0; max-width: 200px; gap: 6px; padding: 6px 12px 6px 6px; } .tanti .st-fg b { font-size: 21px; } .tanti .st-fg i { position: absolute; left: 40px; bottom: -4px; font-size: 20px; }
+.st-ff .st-corpo { margin: 0 270px 0 0; } .st-ff .st-corpo:has(> .st-logo) { margin: 0; } .st-ff .st-dom.grande { font-size: 60px; } .st-ff .st-dieci .avatar { flex: none; margin: -4px 0; }
 .st-err { display: flex; gap: 14px; font: 900 34px var(--font); } .st-err i { font-style: normal; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 18px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.25); } .st-err i.su { background: #C93F4E; color: #fff; }
 .st-risp { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
 .tanti .st-risp { gap: 14px; } .tanti .st-risp > div { padding: 14px; border-radius: 24px; } .tanti .st-risp b { font-size: 30px; } .tanti .st-err { gap: 8px; font-size: 22px; } .tanti .st-err i { width: 38px; height: 38px; border-radius: 12px; }

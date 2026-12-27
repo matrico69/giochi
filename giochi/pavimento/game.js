@@ -378,7 +378,7 @@ export default {
       return;
     }
     if (view !== 'duello') return;
-    const orologi = `<div class="pvp-or"><span>${esc(d.a)} <b data-t="a">${Math.ceil(d.tempo.a / 1000)}</b></span><span>${esc(d.d)} <b data-t="d">${Math.ceil(d.tempo.d / 1000)}</b></span></div>`;
+    const orologi = `<div class="pvp-or"><span><em>${esc(d.a)}</em> <b data-t="a">${Math.ceil(d.tempo.a / 1000)}</b></span><span><em>${esc(d.d)}</em> <b data-t="d">${Math.ceil(d.tempo.d / 1000)}</b></span></div>`;
     if (d.ruolo === 'gioca') {
       if (d.k !== window.__pvK) api.vibrate(40);
       root.innerHTML = `<div class="pvp gioca"><div class="pvp-cat">${d.e} ${esc(d.cat)}</div>

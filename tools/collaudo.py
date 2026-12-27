@@ -47,7 +47,8 @@ CONTROLLA = r"""
     if (!testoDiretto(el) || !vis(el) || scorre(el)) continue;
     const cs = getComputedStyle(el), p = el.parentElement;
     if (!p || !/nowrap|pre/.test(cs.whiteSpace) || /absolute|fixed/.test(cs.position) || cs.textOverflow === 'ellipsis') continue;
-    const pc = getComputedStyle(p), spazio = p.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight);
+    const pc = getComputedStyle(p); if (pc.textOverflow === 'ellipsis' && /hidden|clip/.test(pc.overflowX)) continue;   // il padre mette i puntini
+    const spazio = p.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight);
     if (el.offsetWidth > spazio + 3 && spazio > 10) out.push(['largo', desc(el) + ` (${el.offsetWidth}px in ${Math.round(spazio)}px)`]);
   }
   // 2) fuori dallo schermo (testo e bottoni), se non dentro qualcosa che scorre
@@ -81,11 +82,13 @@ CONTROLLA = r"""
     return null; };
   // decorazioni: solo emoji e non si toccano (scenari, sfondi)
   const decoro = el => getComputedStyle(el).pointerEvents === 'none' && !/[\p{L}\p{N}]/u.test(el.textContent || '');
+  // sovrapposti apposta (guardati uno per uno il 27/12): etichette sugli avatar, fumetti, razzo sul pianeta, papere che volano
+  const APPOSTA = '.sb-p i, .od-ago, .tb-lab, .cc-fumetto, .fu-nave, .pt-bers';
   let n = 0;
   for (let i = 0; i < cand.length && n < 12; i++) for (let j = i + 1; j < cand.length && n < 12; j++) {
     const a = cand[i], b = cand[j]; if (a.contains(b) || b.contains(a) || velo(a) !== velo(b)) continue;
     if (a.classList.contains('avatar') && b.classList.contains('avatar')) continue;   // busti in fila apposta (votanti, folla)
-    if (decoro(a) || decoro(b)) continue;
+    if (decoro(a) || decoro(b) || a.closest(APPOSTA) || b.closest(APPOSTA)) continue;
     if (a.parentElement === b.parentElement && getComputedStyle(a).display === 'inline' && getComputedStyle(b).display === 'inline') continue;   // grassetti nella stessa frase che va a capo
     const ra = R[i], rb = R[j];
     const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);

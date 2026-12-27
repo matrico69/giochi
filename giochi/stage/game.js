@@ -333,7 +333,7 @@ export default {
       const passo = Math.min(84, 620 / tot);
       ctx.stage.innerHTML = `<div class="st st-class" style="--passo:${passo}px"><h1 class="st-logo piccolo">Classifica</h1>
         <div class="st-posti" style="height:${passo * tot}px">
-          ${fine.map((_, i) => `<div class="st-posto" style="top:${i * passo}px"><b>${i + 1}</b>${i < zona ? '<span>🏆 FINALE</span>' : ''}</div>`).join('')}
+          ${fine.map((_, i) => `<div class="st-posto" style="top:${i * passo}px"><b>${i + 1}</b>${i < zona ? '<span><i>🏆</i>FINALE</span>' : ''}</div>`).join('')}
           ${inizio.map((c, i) => `<div class="st-riga-c ${ok(c) ? '' : 'attesa'} ${c === nuovo ? 'nuovo' : ''}" data-c="${conc.indexOf(c)}" style="transform:translateY(${i * passo}px)">${renderBust(ctx.player(c.pid).avatar, { size: 58 })}<span class="st-chi"><span><b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small></span></span><em>${!ok(c) ? '–' : c === nuovo ? 0 : puntiDi(c)}</em></div>`).join('')}
         </div><div class="st-fabio">${fabio('idle')}</div></div>`;
       const illumina = () => {
@@ -668,7 +668,8 @@ export default {
       if (duello) fin.p = new Map(fin.g.map(c => [c, 0]));
       const tutti = fin.g;
       ctx.phoneWait(null, { title: 'La finale 🏆', text: duello ? tutti.map(chi).join(' contro ') : 'Guarda la TV 📺', emoji: '⚔️' });
-      await ctx.intermezzo('classifica', { titolo: 'La finale', sottotitolo: duello ? tutti.map(chi).join(' contro ') : 'Giocano tutti!' }); if (!vivo) return;
+      if (duello) await ctx.intermezzo('classifica', { titolo: 'La finale', sottotitolo: tutti.map(chi).join(' contro ') }); else await ingresso(tutti);
+      if (!vivo) return;
       await finaleDieci(); if (!vivo) return;
       await finaleSecche(); if (!vivo) return;
       const c = await vincitore(); if (!vivo) return;
@@ -680,6 +681,27 @@ export default {
       // partita finita: la prossima volta lo stesso set riparte da zero
       if (!set.dati.prova) { localStorage.removeItem(K_STATO); localStorage.removeItem(K_FINALE); }
       chiudi(true);
+    }
+
+    // finale per tutti: entrano uno alla volta, dall'ultimo al primo, ognuno sul suo gradino (più punti = più alto).
+    // Sotto c'è quanto manca al primo; chi è in testa entra per ultimo con la corona
+    async function ingresso(g) {
+      g = [...g].sort((a, b) => puntiDi(b) - puntiDi(a));   // Fabio può aver corretto i punti durante la classifica
+      const p = g.map(puntiDi), max = p[0], min = p.at(-1), N = g.length, size = Math.round(Math.min(230, 1360 / N / .8));
+      const primo = i => p[i] === max && max > min, alto = i => max > min ? 145 + Math.round(120 * (p[i] - min) / (max - min)) : 145;
+      ctx.stage.innerHTML = `<div class="st st-ingresso"><h1 class="st-logo">La finale</h1><div class="st-gradini">${g.map((c, i) => `<div class="st-gr ${primo(i) ? 'primo' : ''}">
+        <div class="st-gr-pg">${primo(i) ? '<i>👑</i>' : ''}${renderAvatar(ctx.player(c.pid).avatar, { size, emote: primo(i) ? 'esulta' : 'saluta' })}</div>
+        <div class="st-gr-b" style="height:${alto(i)}px"><b>${esc(chi(c))}</b><em>${p[i]}</em>${max > min && !primo(i) ? `<small>−${max - p[i]}</small>` : ''}</div></div>`).join('')}</div></div>`;
+      const gr = [...ctx.stage.querySelectorAll('.st-gr')], testa = gr.filter(x => x.classList.contains('primo'));
+      sfx.whoosh(); await ctx.sleep(1500); if (!vivo) return;
+      for (const x of gr.filter(x => !testa.includes(x)).reverse()) { x.classList.add('su'); sfx.pop(); await ctx.sleep(Math.min(750, 4500 / N)); if (!vivo) return; }
+      if (testa.length) {
+        for (let i = 0; i < 12; i++) { sfx.tick(); await ctx.sleep(90); if (!vivo) return; }
+        testa.forEach(x => x.classList.add('su'));
+      }
+      sfx.fanfare(); ctx.confetti?.();
+      ctx.stage.querySelector('.st-ingresso').classList.add('fine');
+      await ctx.sleep(4200);
     }
 
     // solo per la sfida a due: i primi due in classifica; se sono pari al secondo posto decide Fabio
