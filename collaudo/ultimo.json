@@ -1,14 +1,14 @@
 {
  "firme": [
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «☕ Cucinetta»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🌆 Terrazzo»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🖥️ Open space»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch «🧹 Sgabuzzino»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «📊 Sala riunioni»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "caso-chiuso|grafica|tv: sovrapposti: span.cc-ch.via «🗄️ Sala server»  ⟷  p ««Ho preso dodici cappuccini al bar, chie»",
-  "fuga|grafica|tv: sovrapposti: span.fu-da «🌍»  ⟷  span «🚀»",
-  "tabu|grafica|tv: sovrapposti: div.tb-sec «#»  ⟷  div.tb-lab «SECONDI»",
-  "tram|grafica|tv: tagliato: div.tm-nome «😇 UN BAMBINO AL PRIMO GIORNO DI SCUOLA,»"
+  "bomba|grafica|tv: largo: span «WWWWWWWW…»",
+  "caso-chiuso|grafica|tv: largo: span «WWWWWWWW…»",
+  "fuga|grafica|tv: largo: span «WWWWWWWW…»",
+  "mimo|grafica|tv: fuori: div.iv-go «Il Mimo»",
+  "onda|grafica|tv: sovrapposti: b «« il mio conto in banca »»  ⟷  i «+#»",
+  "onda|grafica|tv: sovrapposti: i «+#»  ⟷  i «+#»",
+  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «+#»",
+  "passaparola|grafica|tv: sovrapposti: span «MMMMMMMMMMMM»  ⟷  span «WWWWWWWWWWWW»",
+  "stage|grafica|tv: largo: span «WWWWWWWW…»"
  ],
- "quando": "2026-12-27T04:01:15"
+ "quando": "2026-12-27T15:43:36"
 }
