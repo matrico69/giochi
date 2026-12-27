@@ -7,6 +7,7 @@ import { joinRoom } from './net.js';
 import { renderBust } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
 import { avvisaAggiornamenti } from './avviso.js';
+import { pannelloNuovo } from './gm-nuovo.js';
 import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, toast, bottoneSchermoIntero, ricaricaTutto, preparaFoto } from './ui.js';
 
 const params = new URLSearchParams(location.search);
@@ -100,6 +101,7 @@ function draw() {
   // volume musica: non lo sovrascrivo mentre il dito ci è sopra
   if (typeof st.musicaVol === 'number' && !musicaTocco) $('#g-musica').value = Math.round(st.musicaVol * 100);
   $('#g-screen').textContent = { title: '✨ Titolo', lobby: '🏠 Lobby', game: `${st.game?.icona || '🎮'} ${st.game?.nome || 'In gioco'}` }[st.screen] + (st.paused ? ' · ⏸ pausa' : '');
+  if (nuovo(st)) return;
   drawCmd(); drawScreen(); drawGame(); drawTimer(); drawPlayers();
 }
 
@@ -139,6 +141,36 @@ function drawScreen() {
     ${q.prossima ? `<p class="qnext">Prossima: ${esc(q.prossima)}</p>` : ''}`;
 }
 
+// un comando del gioco: foto, file, testo da scrivere o tocco semplice
+function tocca(x) {
+  if (x.id === 'end' && !confirm('Terminare il gioco?')) return;
+  if (x.foto) {                         // il gioco accetta foto (es. Che Meme?)
+    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true });
+    inp.onchange = async () => {
+      const files = [...inp.files].slice(0, 20);
+      for (const [i, f] of files.entries()) {
+        toast(`📷 Invio foto ${i + 1}/${files.length}…`, 1500);
+        try { const ft = await preparaFoto(f); cmd('foto', { id: x.id, ...ft }); } catch (e) { toast('Foto non valida'); }
+      }
+    };
+    inp.click();
+    return;
+  }
+  if (x.file) {                         // il gioco accetta file qualsiasi (es. il foglio del quiz)
+    const inp = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true });
+    inp.onchange = () => { mandaFile([...inp.files]); inp.remove(); };
+    inp.oncancel = () => inp.remove();
+    document.body.append(inp); inp.click();   // fuori dalla pagina Safari può dimenticarselo
+    return;
+  }
+  if (x.chiedi) {                       // il gioco chiede un testo (es. nome squadra)
+    const v = prompt(x.chiedi, x.valore || '');
+    if (v === null) return;
+    return cmd('action', { id: x.id, valore: v });
+  }
+  cmd('action', { id: x.id });
+}
+
 function drawGame() {
   const c = $('#c-game');
   if (st.screen === 'game' && st.game) {
@@ -148,35 +180,7 @@ function drawGame() {
       ${g.info ? `<p class="info">${esc(g.info)}</p>` : ''}
       <div class="ctl-grid ${ctl.length > 14 ? 'tanti' : ''}">${ctl.map(x => `<button class="btn ${x.style || 'panna'} ${x.img ? 'con-img' : ''}" data-a="${esc(x.id)}">${x.img ? `<img class="ctl-img" src="${esc(x.img)}" alt="">` : (x.icon || '')} ${esc(x.label)}</button>`).join('') || '<p class="muted">Usa “Avanti” per proseguire</p>'}</div>`;
     if ($('#b-riv')) $('#b-riv').onclick = () => cmd('rivincita');
-    c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
-      if (b.dataset.a === 'end' && !confirm('Terminare il gioco?')) return;
-      const x = ctl.find(k => k.id === b.dataset.a);
-      if (x?.foto) {                         // il gioco accetta foto (es. Che Meme?)
-        const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true });
-        inp.onchange = async () => {
-          const files = [...inp.files].slice(0, 20);
-          for (const [i, f] of files.entries()) {
-            toast(`📷 Invio foto ${i + 1}/${files.length}…`, 1500);
-            try { const ft = await preparaFoto(f); cmd('foto', { id: x.id, ...ft }); } catch (e) { toast('Foto non valida'); }
-          }
-        };
-        inp.click();
-        return;
-      }
-      if (x?.file) {                         // il gioco accetta file qualsiasi (es. il foglio del quiz)
-        const inp = Object.assign(document.createElement('input'), { type: 'file', multiple: true, hidden: true });
-        inp.onchange = () => { mandaFile([...inp.files]); inp.remove(); };
-        inp.oncancel = () => inp.remove();
-        document.body.append(inp); inp.click();   // fuori dalla pagina Safari può dimenticarselo
-        return;
-      }
-      if (x?.chiedi) {                       // il gioco chiede un testo (es. nome squadra)
-        const v = prompt(x.chiedi, x.valore || '');
-        if (v === null) return;
-        return cmd('action', { id: x.id, valore: v });
-      }
-      cmd('action', { id: b.dataset.a });
-    });
+    c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => tocca(ctl.find(k => k.id === b.dataset.a)));
   } else {
     c.innerHTML = `<h3>Scegli il gioco</h3>
       <div class="games">${st.games.map(g => `<button class="gbtn ${st.selected === g.id ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore}"><span>${g.icona}</span><div>${esc(g.nome)}<small>${g.collegamento ? '📱 con telefoni' : '📺 solo TV'}</small></div></button>`).join('')}</div>
@@ -252,6 +256,12 @@ function drawPlayers() {
     if (confirm(`Rimuovere ${p.name}?`)) cmd('kick', { pid: p.id });
   });
 }
+
+// i giochi con `pannelloNuovo: true` usano il pannello senza scorrimento (js/gm-nuovo.js)
+const nuovo = pannelloNuovo({ cmd, tocca, fmt });
+addEventListener('resize', () => draw());
+// app dalla schermata Home: iPadOS sfoca una striscia in alto, il contenuto parte sotto (css/gm.css)
+document.body.classList.toggle('da-home', !!navigator.standalone || matchMedia('(display-mode: standalone)').matches);
 
 // ------------------------------------------------------------
 $('#g-tema').onclick = () => cmd('tema');

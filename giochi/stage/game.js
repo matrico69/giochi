@@ -33,6 +33,7 @@ export default {
   colore: '#FFC94A',
   descrizione: 'Sette stage, ognuno sulla materia che conosce meglio. Presenta Fabio, poi la finale per tutti!',
   collegamento: true,
+  pannelloNuovo: true,          // iPad del game master: js/gm-nuovo.js
   minGiocatori: 2,
   puntiNegativi: true,          // la zona Mastromat può mandare sotto zero
 
@@ -49,7 +50,7 @@ export default {
     ctx.ricorda(() => ({ abito }));
 
     let vivo = true, fase = 'impostazioni', attesa = null, set = null, avvisi = [], errore = '', buono = '';
-    let conc = [], stato = null, ora = null, guadagno = 0, fin = null, setScelto = null, duello = leggi(K_FINALE, false);   // duello = finale solo per i primi due, da 0 a 0 (la accende Fabio)
+    let conc = [], stato = null, ora = null, guadagno = 0, fin = null, setScelto = null, duello = leggi(K_FINALE, false), rifai = false;   // duello = finale solo per i primi due, da 0 a 0 (la accende Fabio)
     const url = new Map();
 
     // ---------------- eventi: i tocchi di Fabio ----------------
@@ -57,7 +58,13 @@ export default {
     const manda = e => { const r = attesa; attesa = null; r?.(e); };
     const $ = s => ctx.stage.querySelector(s);
     // i comandi sono tutti `segreto`: se Fabio si scollega, il capo lobby (che gioca) non deve vedere le risposte
-    const comandi = l => ctx.setControls(l.filter(Boolean).map(x => ({ style: 'panna', ...x, segreto: true })));
+    // vista = come li mette il pannello nuovo dell'iPad (js/gm-nuovo.js): titolo, stage fatti, carte dei giocatori
+    const comandi = (l, vista = vistaStage()) => ctx.setControls(l.filter(Boolean).map(x => ({ style: 'panna', ...x, segreto: true })), vista);
+    function vistaStage() {
+      if (!ora) return null;
+      const { c, n, s, i = 0 } = ora, ci = STAGE.filter(k => c.stage[k]);
+      return { testa: `${chi(c)} · ${s.titolo}${s.q.length > 1 ? ` · ${i + 1} di ${s.q.length}` : ''}`, passi: ci, fatti: ci.filter(k => fatto(c, k) !== undefined), ora: n };
+    }
 
     // ---------------- foto, audio, video ----------------
     function indirizzo(n) {
@@ -150,10 +157,10 @@ export default {
     function assegna(c, pid) { const altro = pid && conc.find(k => k !== c && k.pid === pid); if (altro) altro.pid = c.pid; c.pid = pid || null; }
     function cmdSet(liberi) {
       const c = liberi.includes(setScelto) ? setScelto : null;
-      if (!c) return liberi.map(k => ({ id: 'a:' + conc.indexOf(k), label: `Set ${k.nome}: ${k.pid && ctx.player(k.pid) ? 'lo fa ' + chi(k) : 'nessuno'}`, icon: k.pid ? '📱' : '❓', style: 'panna' }));
+      if (!c) return liberi.map(k => ({ id: 'a:' + conc.indexOf(k), pid: k.pid, nome: `Set ${k.nome}`, sotto: k.pid && ctx.player(k.pid) ? 'lo fa ' + chi(k) : 'nessuno', label: `Set ${k.nome}: ${k.pid && ctx.player(k.pid) ? 'lo fa ' + chi(k) : 'nessuno'}`, icon: k.pid ? '📱' : '❓', style: 'panna' }));
       return [
-        ...ctx.players().filter(p => !conc.some(k => k.pid === p.id && !liberi.includes(k))).map(p => { const suo = conc.find(k => k.pid === p.id); return { id: 'g:' + p.id, label: `${p.name}${suo && suo !== c ? ` (ora ha ${suo.nome})` : ''}`, icon: suo === c ? '👉' : '👤', style: suo === c ? 'giallo' : 'cielo' }; }),
-        c.pid && { id: 'g:', label: 'Nessuno', icon: '🚫' }, { id: 'set-no', label: 'Indietro', icon: '↩️' },
+        ...ctx.players().filter(p => !conc.some(k => k.pid === p.id && !liberi.includes(k))).map(p => { const suo = conc.find(k => k.pid === p.id); return { id: 'g:' + p.id, pid: p.id, nome: p.name, sotto: suo && suo !== c ? `ora ha ${suo.nome}` : '', label: `${p.name}${suo && suo !== c ? ` (ora ha ${suo.nome})` : ''}`, icon: suo === c ? '👉' : '👤', style: suo === c ? 'giallo' : 'cielo' }; }),
+        c.pid && { id: 'g:', nome: 'Nessuno', label: 'Nessuno', icon: '🚫' }, { id: 'set-no', label: 'Indietro', icon: '↩️' },
       ];
     }
     function toccaSet(id, liberi) {
@@ -202,7 +209,7 @@ export default {
         { id: 'abito', label: 'Cambia vestito', icon: '👔', style: 'panna', segreto: true },
         !set?.dati.prova && { id: 'prova', label: 'Set di prova', icon: '🧪', style: 'panna' },
         { id: 'esci', label: 'Esci', icon: '🚪', style: 'corallo' },
-      ].filter(Boolean));
+      ].filter(Boolean), { testa: 'Il Quiz di Fabio', aperto: true });
       ctx.phoneWait(null, { title: 'Il Quiz di Fabio 🎙️', text: 'Si comincia tra poco…', emoji: '🎙️' });
     }
     const sopra = e => { if (fase === 'impostazioni') e.preventDefault(); };
@@ -275,7 +282,8 @@ export default {
           lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
           cmdModo(),
           set.dati.prova && !tutti && { id: 'finale', label: 'Prova: salta alla finale', icon: '🧪' },
-        ]);
+        ], { testa: scambio ? 'Chi fa quale set' : tutti ? 'Hanno giocato tutti!' : 'Chi gioca adesso?',
+          carte: !scambio && lista.map(c => ({ c: 'p:' + conc.indexOf(c), pid: c.pid, sotto: finito(c) ? `✅ ⭐ ${puntiDi(c)}` : stato.fatti[c.nome] ? `riprende dallo stage ${daFare(c)[0]}` : c.categoria || 'deve giocare' })) });
         const e = await evento(); if (!vivo) return;
         const id = String(e.id || '');
         if (scambio) { if (id === 'fatto') { scambio = false; setScelto = null; } else if (toccaSet(id, liberi)) sfx.click(); continue; }
@@ -308,7 +316,7 @@ export default {
         lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
         { id: 'cambia', label: 'Cambia concorrente', icon: '🔀' },
         cmdModo(),
-      ]);
+      ], { testa: `Tocca a ${chi(c)}`, passi: STAGE.filter(n => c.stage[n]), fatti: STAGE.filter(n => fatto(c, n) !== undefined), ora: n1 });
       for (;;) {
         const e = await evento(); if (!vivo) return;
         const [k, v] = String(e.id || '').split(':');
@@ -361,7 +369,7 @@ export default {
       }
       for (;;) {
         dopo.forEach((c, i) => ctx.phoneWait(c.pid, { title: i < nZona() ? 'Sei in zona finale! 🏆' : `Sei ${i + 1}° in classifica`, text: `${puntiDi(c)} punti`, emoji: i < (nZona() || 1) ? '🤩' : '📊' }));
-        comandi([{ id: 'avanti', label: finalisti ? 'Comincia la finale' : 'Si va avanti', icon: finalisti ? '🏆' : '▶️', style: 'giallo' }, cmdModo()]);
+        comandi([{ id: 'avanti', label: finalisti ? 'Comincia la finale' : 'Si va avanti', icon: finalisti ? '🏆' : '▶️', style: 'giallo' }, cmdModo()], { testa: '📊 Classifica' });
         const e = await evento(); if (!vivo || e.id === 'avanti' || e.id === 'next') return;
         if (e.id === 'modo') { cambiaModo(); illumina(); }
       }
@@ -371,17 +379,23 @@ export default {
     async function stage(c, n) {
       const s = c.stage[n], p = ctx.player(c.pid);
       fase = 'stage'; ora = { c, n, s }; guadagno = 0;
-      ctx.setInfo(`${chi(c)} · ${c.categoria || ''} · stage ${n} · ${s.titolo}`); ctx.setControls([]);
+      ctx.setInfo(`${chi(c)} · ${c.categoria || ''} · stage ${n} · ${s.titolo}`); comandi([]);
       sfx.fanfare();
       ctx.stage.innerHTML = `<div class="st st-intro ${n === 7 ? 'mastro' : ''}"><div class="st-fabio-g">${fabio('saluta', 400)}</div>
         <div class="st-tit"><span>${n === 7 ? '🏧 ' : ''}STAGE ${n}</span><h1>${esc(s.titolo)}</h1><div class="st-chi">${renderBust(p.avatar, { size: 110 })}<span><b>${esc(chi(c))}</b><small>${esc((c.categoria || '').toUpperCase())}</small></span></div></div></div>`;
       ctx.phoneWait(null, { title: `Tocca a ${chi(c)}`, text: 'Guarda la TV 📺', emoji: '🎙️' });
-      ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: `${c.categoria || s.titolo} · rispondi a voce 🎤`, emoji: '🎙️' });
+      const aTe = () => ctx.phoneWait(c.pid, { title: 'Tocca a te!', text: `${c.categoria || s.titolo} · rispondi a voce 🎤`, emoji: '🎙️' });
+      aTe();
       await ctx.sleep(3600); if (!vivo) return;
       const FAI = { opzioni, indizi, foto: secca, frase, borsa, buchi, elenco, mastro };
       for (const [i, q] of s.q.entries()) {
         ora.i = i;
-        await FAI[q.t](q); if (!vivo) return;
+        // ↩️ dopo un esito sbagliato Fabio torna alla domanda: `mem` ricorda com'era (ordine delle opzioni, indizi già dati)
+        const mem = {};
+        do {
+          rifai = false; await FAI[q.t](q, mem); if (!vivo) return;
+          if (rifai) aTe();
+        } while (rifai);
       }
       (stato.fatti[c.nome] ||= {})[n] = guadagno;
     }
@@ -407,16 +421,21 @@ export default {
       if (risposta) $('.st-corpo')?.insertAdjacentHTML('beforeend', `<div class="st-esito ${giusta ? 'si' : 'no'}"><b>${esc(risposta.toUpperCase())}</b>${nota ? `<small>${esc(nota)}</small>` : ''}</div>`);
       else if (nota) $('.st-corpo')?.insertAdjacentHTML('beforeend', `<div class="st-esito nota"><small>${esc(nota)}</small></div>`);
       altTelefono(giusta === true ? 'GIUSTO! 🎉' : giusta === false ? 'Sbagliato 😬' : 'Finito!', n ? `${segno(n)} punti` : 'Guarda la TV 📺', giusta === true ? '🤩' : giusta === false ? '❌' : '⭐');
-      await avanti();
+      await avanti(true); if (!vivo) return;
+      if (rifai) { dai(-n); sfx.whoosh(); }
     }
-    async function avanti() {
-      comandi([{ id: 'avanti', label: 'Si va avanti', icon: '▶️', style: 'giallo' }, ...cmdFigura()]);
-      for (;;) { const e = await evento(); if (!vivo || e.id === 'next' || e.id === 'avanti') return; comune(e.id); }
+    async function avanti(annullabile) {
+      comandi([{ id: 'avanti', label: 'Si va avanti', icon: '▶️', style: 'giallo' }, ...cmdFigura(), annullabile && { id: 'annulla', label: 'Annulla: rifai la domanda', icon: '↩️' }]);
+      for (;;) {
+        const e = await evento(); if (!vivo || e.id === 'next' || e.id === 'avanti') return;
+        if (e.id === 'annulla' && annullabile) { rifai = true; return; }
+        comune(e.id);
+      }
     }
 
     // 1) quattro opzioni: il concorrente dice la lettera, Fabio la segna e poi scopre
-    async function opzioni(q) {
-      const P = set.dati.punti[q.p], o = mescola([q.r, ...q.s]), giusta = o.indexOf(q.r);
+    async function opzioni(q, mem) {
+      const P = set.dati.punti[q.p], o = mem.o ||= mescola([q.r, ...q.s]), giusta = o.indexOf(q.r);
       let scelta = -1;
       const lunga = Math.max(...o.map(x => x.length));
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d)}</h2><div class="st-opz ${lunga > 60 ? 'piccole' : lunga > 26 ? 'medie' : ''}">${o.map((x, i) => `<div><b>${LETTERE[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>`, { vale: `⭐ ${P.si}`, classe: q.foto ? 'opz-foto' : '' });
@@ -445,13 +464,13 @@ export default {
     }
 
     // 2) indizi uno alla volta: prima indovini, più vale
-    async function indizi(q) {
+    async function indizi(q, mem) {
       const P = set.dati.punti.indizi, calo = set.dati.punti.indizio.si;
       let su = 0, ok = false;
       const valore = () => Math.max(0, P.si + calo * Math.max(0, su - 1));
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d || 'Che cos\'è?')}</h2><div class="st-ind ${q.v.length > 5 ? 'due' : ''}">${q.v.map((x, i) => `<div><b>${i + 1}</b><span></span></div>`).join('')}</div>`, { classe: q.foto ? 'con-fig' : '' });
       const mostra = () => { const r = ctx.stage.querySelectorAll('.st-ind > div')[su]; if (!r) return; r.querySelector('span').textContent = q.v[su]; r.classList.add('su'); su++; vale(`⭐ ${valore()}`); };
-      mostra(); sfx.pop();
+      do mostra(); while (su < (mem.su || 1)); sfx.pop();
       for (;;) {
         ctx.setQuestion({ titolo: `Risposta: ${q.r}`, testo: q.d || 'Che cos\'è?', elenco: q.v.map((t, i) => ({ t, ok: i < su })), nota: q.n });
         comandi([
@@ -468,7 +487,7 @@ export default {
         else if (e.id === 'tutti') { while (su < q.v.length) mostra(); sfx.whoosh(); }
         else comune(e.id, P.sec);
       }
-      const n = ok ? valore() : 0;
+      const n = ok ? valore() : 0; mem.su = su;
       while (su < q.v.length) mostra();
       soluzioneFoto(q);
       await esito(ok, q.r, q.n, n);
@@ -592,7 +611,7 @@ export default {
           { id: 'errore', label: 'Sbagliata', icon: '❌', style: 'corallo' }, cmdTempo(P.sec),
           { id: 'fine', label: 'Finito', icon: '🏁', style: 'giallo' },
           ...valide.map((x, i) => ({ id: 'v:' + i, label: x, icon: dette.includes(x) ? '✅' : '⬜', style: dette.includes(x) ? 'menta' : 'panna' })),
-        ]);
+        ], { ...vistaStage(), conta: [dette.length, TOT] });
         const e = await evento(); if (!vivo) return;
         if (e.id === 'next' && tempoDaPartire(P.sec)) e.id = 'tempo';
         if (comune(e.id, P.sec)) continue;
@@ -622,14 +641,15 @@ export default {
     // 7) zona Mastromat: tre domande, se ne scelgono due
     async function mastro(q) {
       const PT = set.dati.punti, usate = [];
+      let rifatta = null;   // ↩️ la stessa domanda da rifare
       for (let giro = 1; giro <= 2; giro++) {
-        let l = null;
+        let l = rifatta; rifatta = null;
         ctx.timer.stop();
         const liberi = Object.keys(LIVELLI).filter(x => !usate.includes(x));
         scena(`<h2 class="st-dom">${giro === 1 ? 'Scegli la prima domanda' : 'Scegli la seconda domanda'}</h2><div class="st-porte">${Object.entries(LIVELLI).map(([k, x]) => `<div class="${k} ${usate.includes(k) ? 'usata' : ''}"><h3>${x.nome}</h3><p><b>✅ ${segno(PT[k].si)}</b><b>❌ ${segno(PT[k].no)}</b></p></div>`).join('')}</div>`, { vale: '🏧', classe: 'mastro' });
         ctx.setQuestion(null);
         ctx.setInfo(`${chi(ora.c)} sceglie la domanda ${giro} di 2 a voce: toccala tu`);
-        comandi(liberi.map(k => ({ id: 'l:' + k, label: `${LIVELLI[k].nome} ${segno(PT[k].si)} / ${segno(PT[k].no)}`, icon: LIVELLI[k].e })));
+        if (!l) comandi(liberi.map(k => ({ id: 'l:' + k, nome: LIVELLI[k].nome, sotto: `${segno(PT[k].si)} / ${segno(PT[k].no)}`, label: `${LIVELLI[k].nome} ${segno(PT[k].si)} / ${segno(PT[k].no)}`, icon: LIVELLI[k].e })));
         while (!l) {
           const e = await evento(); if (!vivo) return;
           const x = String(e.id || '').startsWith('l:') ? e.id.slice(2) : null;
@@ -642,6 +662,7 @@ export default {
         altTelefono(LIVELLI[l].nome, 'Rispondi a voce 🎤', '🏧');
         const ok = await giudizio(d, P); if (!vivo) return;
         await esito(ok, d.r, d.n, ok ? P.si : P.no); if (!vivo) return;
+        if (rifai) { rifai = false; rifatta = usate.pop(); giro--; altTelefono('Tocca a te!', 'Rispondi a voce 🎤', '🎙️'); }
       }
     }
 
@@ -710,7 +731,7 @@ export default {
       while (due.length < 2 && due.length + pari.length > 2) {
         ctx.stage.innerHTML = `<div class="st st-fin"><h1 class="st-logo">Pari merito!</h1><div class="st-duello ${pari.length > 3 ? 'tanti' : ''}">${pari.map(c => carta(c)).join('')}</div><div class="st-fabio">${fabio('sorpreso')}</div></div>`;
         ctx.setInfo('Pari merito: chi va in finale?');
-        comandi(pari.map((c, i) => ({ id: 'f:' + i, label: `In finale ${chi(c)}`, icon: '🏆' })));
+        comandi(pari.map((c, i) => ({ id: 'f:' + i, pid: c.pid, nome: chi(c), label: `In finale ${chi(c)}`, icon: '🏆' })), { testa: 'Pari merito' });
         const e = await evento(); if (!vivo) return;
         const c = /^f:\d+$/.test(e.id) && pari[+e.id.slice(2)];
         if (c) { due.push(c); pari.splice(pari.indexOf(c), 1); }
@@ -739,7 +760,7 @@ export default {
         fin.g.forEach((c, i) => ctx.phoneWait(c.pid, turno === i && !piene ? { title: 'Tocca a te!', text: 'Dilla a voce 🎤', emoji: '🎙️' } : { title: 'Dinne 10', text: piene || !iniziato ? 'Guarda la TV 📺' : `Tocca a ${nome}`, emoji: '⚔️' }));
         const chiudi10 = { id: 'vai', label: 'Fine: si passa alle domande', icon: '🏁', style: basta ? 'giallo' : 'panna' };
         comandi(!iniziato ? [
-          ...(d ? fin.g.map((c, i) => ({ id: 'inizia:' + i, label: `Comincia ${chi(c)}`, icon: '▶️', style: 'giallo' })) : []),
+          ...(d ? fin.g.map((c, i) => ({ id: 'inizia:' + i, pid: c.pid, nome: chi(c), label: `Comincia ${chi(c)}`, icon: '▶️', style: 'giallo' })) : []),
           { id: 'testo', label: d ? 'Cambia la richiesta' : 'Scrivi la richiesta', icon: '✏️', chiedi: 'Che cosa devono dire? (Dimmi 10…)', valore: d, style: d ? 'panna' : 'giallo' },
         ] : [
           basta && chiudi10,
@@ -749,7 +770,7 @@ export default {
           mosse.length > 0 && { id: 'annulla', label: "Annulla l'ultima", icon: '↩️' },
           !basta && chiudi10,
           ...(piene ? [] : fin.g.map((c, i) => i !== turno && { id: 'turno:' + i, label: `Dai il turno a ${chi(c)}`, icon: '🔀', style: 'cielo' })),
-        ]);
+        ], { testa: 'Finale · Dinne 10', conta: iniziato ? [giuste.length, TOT] : null, carte: iniziato && !piene && fin.g.map((c, i) => ({ c: 'turno:' + i, pid: c.pid, on: i === turno, sotto: i === turno ? 'sta giocando' : 'dai il turno' })) });
         const e = await evento(); if (!vivo) return;
         if (e.id === 'next') e.id = piene ? 'vai' : iniziato && tempoDaPartire(P.sec) ? 'tempo' : '';
         if (!iniziato) {
@@ -780,7 +801,7 @@ export default {
           arena(`${i + 1} di ${tot}`, `<h1 class="st-logo">Domanda ${i + 1}</h1>`);
           ctx.setQuestion(null); ctx.setInfo(`Finale: scrivi la domanda ${i + 1}`);
           fin.g.forEach(c => ctx.phoneWait(c.pid, { title: `Domanda ${i + 1}`, text: 'Guarda la TV 📺', emoji: '⚔️' }));
-          comandi([{ id: 'testo', label: `Scrivi la domanda ${i + 1}`, icon: '✏️', style: 'giallo', chiedi: `Domanda ${i + 1}` }, { id: 'basta', label: 'Finisci le domande', icon: '🏁' }]);
+          comandi([{ id: 'testo', label: `Scrivi la domanda ${i + 1}`, icon: '✏️', style: 'giallo', chiedi: `Domanda ${i + 1}` }, { id: 'basta', label: 'Finisci le domande', icon: '🏁' }], { testa: `Finale · domanda ${i + 1} di ${tot}` });
           const e = await evento(); if (!vivo) return;
           if (e.id === 'basta') return;
           const t = e.id === 'testo' && String(e.valore || '').trim(); if (t) q = { d: t, r: '' };
@@ -830,7 +851,7 @@ export default {
           !chiuse && !tutte() && cmdTempo(P.sec),
           !chiuse && !tutte() && { id: 'ferma', label: 'Stop, basta scrivere', icon: '✋' },
           { id: 'basta', label: 'Finisci le domande', icon: '🏁' },
-        ]);
+        ], { testa: `Finale · ${titolo}` });
         const e = await evento(); if (!vivo) return;
         if (e.id === 'next') e.id = finite() ? 'scopri' : !chiuse && !tutte() && tempoDaPartire(P.sec) ? 'tempo' : '';
         if (e.id === 'tempo' && (chiuse || tutte())) continue;
@@ -846,7 +867,7 @@ export default {
       const bene = voto.includes(true);
       bene ? (sfx.correct(), ctx.confetti?.()) : sfx.wrong();
       arena(centro, `<h2 class="st-dom">${esc(q.d)}</h2><div class="st-risp">${g.map((c, i) => `<div class="${voto[i] ? 'si' : 'no'}"><small>${esc(chi(c))}</small><b>${risp[i] ? esc(risp[i].toUpperCase()) : '—'}</b></div>`).join('')}</div>${q.r ? `<div class="st-esito si"><b>${esc(q.r.toUpperCase())}</b>${q.n ? `<small>${esc(q.n)}</small>` : ''}</div>` : ''}`, { umore: bene ? 'esulta' : 'triste' });
-      comandi([{ id: 'avanti', label: 'Si va avanti', icon: '▶️', style: 'giallo' }]);
+      comandi([{ id: 'avanti', label: 'Si va avanti', icon: '▶️', style: 'giallo' }], { testa: `Finale · ${titolo}` });
       for (;;) { const e = await evento(); if (!vivo || e.id === 'avanti' || e.id === 'next') return; }
     }
 
@@ -862,8 +883,8 @@ export default {
         ctx.phoneWait(null, { title: 'Pareggio! 🏆', text: 'Guarda la TV 📺', emoji: '🏆' });
         comandi([
           { id: 'testo', label: 'Domanda di spareggio', icon: '✏️', style: 'giallo', chiedi: 'Domanda di spareggio' },
-          ...primi.map((c, i) => ({ id: 'w:' + i, label: `Vince ${chi(c)}`, icon: '🏆' })),
-        ]);
+          ...primi.map((c, i) => ({ id: 'w:' + i, pid: c.pid, nome: chi(c), sotto: 'vince', label: `Vince ${chi(c)}`, icon: '🏆' })),
+        ], { testa: 'Finale · pareggio' });
         const e = await evento(); if (!vivo) return;
         const v = /^w:(\d+)$/.exec(e.id); if (v && primi[+v[1]]) { segna(primi[+v[1]], 1); continue; }
         const t = e.id === 'testo' && String(e.valore || '').trim();

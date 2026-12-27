@@ -1485,7 +1485,8 @@ function makeCtx(meta, { rivincita = false } = {}) {
     waitNext,
     sleep,
     // game master
-    setControls: controls => { if (alive()) { S.current.controls = controls || []; gmSync(); } },
+    // vista = facoltativa, per il pannello nuovo del game master (js/gm-nuovo.js)
+    setControls: (controls, vista) => { if (alive()) { S.current.controls = controls || []; S.current.vista = vista || null; gmSync(); } },
     setInfo: info => { if (alive()) { S.current.info = info || ''; gmSync(); } },
     // domanda visibile solo al game master: { testo, risposte:[], corretta, numero, nota, prossima }
     setQuestion: q => { if (alive()) { S.current.question = q || null; gmSync(); } },
@@ -1626,7 +1627,7 @@ function gmSync(now) {
       players: playersList().map(pub),
       games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
       strumenti: strumentiMenu(),
-      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio } : null,
+      game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, vista: S.current.vista, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio, nuovo: !!S.current.meta.pannelloNuovo } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
       emoteMute: S.emoteMute,

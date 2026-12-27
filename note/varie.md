@@ -15,6 +15,8 @@
 - Pubblicazione finita? `gh api 'repos/matrico69/giochi/actions/runs?per_page=5' --jq '.workflow_runs[]|[.name,.status,.conclusion,.head_sha[:7]]|@tsv'`: "pages build and deployment" `completed success` sul proprio commit o su uno successivo (`cancelled` = superato da un push dopo).
 
 ## iPad: layout
+- 27/12: aperto dalla schermata Home, iPadOS 26 SFOCA una striscia di ~70 px in alto (bug di sistema, WebKit 301994, non si spegne da CSS). Quindi con `body.da-home` il contenuto parte a 74-76 px. Sul singolo iPad si può provare Impostazioni → Accessibilità → Riduci trasparenza.
+- Pannello senza scorrimento per i giochi con `pannelloNuovo: true`: `js/gm-nuovo.js` (per ora solo `stage`).
 Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometro (spostato lì su richiesta).
 
 ## Lettore QR

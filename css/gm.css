@@ -4,6 +4,8 @@
 body.gm { overflow: auto; font-size: 16px; }
 .gscreen { position: relative; z-index: 1; min-height: 100%; padding: calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 20px); }
 #g-panel { padding-bottom: calc(env(safe-area-inset-bottom) + 120px); }
+/* da app sull'iPad: iPadOS 26 sfoca circa 70 px in alto (non si può spegnere dalla pagina), quindi si parte più in basso */
+@media (min-width: 740px) { body.da-home .gscreen { padding-top: max(calc(env(safe-area-inset-top) + 16px), 76px); } }
 #g-login { display: grid; place-items: center; }
 .login { width: min(420px, 100%); padding: 34px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .login .big { font-size: 64px; }
