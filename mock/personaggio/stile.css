@@ -1,0 +1,48 @@
+/* Mock del cambio personaggio e della vetrina: classi con prefisso vp- per non scontrarsi col gioco */
+#vp-prova { position: fixed; z-index: 9; top: env(safe-area-inset-top); left: 0; right: 0; height: 36px; display: flex; gap: 6px; padding: 4px 8px; background: #2A1840; }
+#vp-prova button { flex: 1; border: 0; border-radius: 99px; background: transparent; color: #fff; font: 800 12.5px var(--font); opacity: .7; } #vp-prova .on { background: #FFD25C; color: #2A1840; opacity: 1; }
+#vp { position: fixed; inset: calc(36px + env(safe-area-inset-top)) 0 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); color: var(--ink); }
+#vp button { font-family: var(--font); color: var(--ink); } #vp .btn { font-family: var(--font-title); } #vp * { min-width: 0; }
+
+/* ---------- palco: la figura intera, le altre skin ai lati ---------- */
+.vp-palco { flex: 1; min-height: 0; position: relative; border-radius: 28px; background: #fff; box-shadow: 0 4px 0 #EADBC6; overflow: hidden; touch-action: pan-y; container-type: size; isolation: isolate; }
+.vp-palco::before { content: ''; position: absolute; inset: 6px; border-radius: 23px; background: radial-gradient(90% 62% at 50% 44%, #fff, var(--bg) 100%); transition: background .3s; }
+.vp-fig { position: absolute; left: 50%; bottom: var(--giu, 92px); width: var(--al); height: var(--al); --al: calc(100cqh - var(--giu, 92px) - var(--sopra, 62px)); margin-left: calc(var(--al) / -2); pointer-events: none; transform-origin: 50% 98%;
+  transition: transform .38s cubic-bezier(.3,1.25,.5,1), opacity .3s; }
+.vp-fig .avatar { --s: 100% !important; width: 100%; height: 100%; }
+.vp-fig[data-p="0"] { z-index: 3; } .vp-fig[data-p="-1"], .vp-fig[data-p="1"] { opacity: .4; z-index: 2; }
+.vp-fig[data-p="-1"] { transform: translateX(calc(-1 * var(--lato, 36cqw))) scale(.58); } .vp-fig[data-p="1"] { transform: translateX(var(--lato, 36cqw)) scale(.58); }
+.vp-fig[data-p="-9"] { opacity: 0; transform: translateX(-70cqw) scale(.4); } .vp-fig[data-p="9"] { opacity: 0; transform: translateX(70cqw) scale(.4); }
+.vp-ped { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--giu, 92px) - 6px); width: calc((100cqh - var(--giu, 92px) - var(--sopra, 62px)) * .62); height: 24px; translate: -50% 0; border-radius: 50%; background: rgba(42,24,64,.14); }
+.vp-vola { position: absolute; z-index: 4; left: var(--x); bottom: 32%; font-size: var(--g, 34px); line-height: 1.3; pointer-events: none; animation: vp-vola 1.7s ease-out var(--d) both; }
+@keyframes vp-vola { 0% { transform: translateY(20px) scale(.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--dx), -46cqh) rotate(var(--r)) scale(1.1); opacity: 0; } }
+
+/* ---------- telefono: scelta del personaggio ---------- */
+.vp-nome { position: absolute; z-index: 5; top: 16px; left: 16px; right: 72px; height: 46px; border: 0; border-radius: 16px; padding: 0 14px; background: rgba(255,255,255,.82); color: var(--ink); font: 700 21px var(--font-title); outline: none; }
+.vp-nome:focus { box-shadow: 0 0 0 3px #FFD25C; }
+#vp .vp-dado { position: absolute; z-index: 5; top: 16px; right: 16px; width: 46px; height: 46px; border: 0; border-radius: 16px; background: rgba(255,255,255,.82); font-size: 25px; line-height: 1.3; }
+#vp .vp-em { position: absolute; z-index: 5; left: 18px; right: 18px; bottom: 20px; min-height: 58px; padding: 6px 12px; font-size: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; } .vp-em i { font-style: normal; font-size: 29px; line-height: 1.3; }
+.vp-em span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vp-facce, .vp-skin { flex: none; display: flex; gap: 9px; overflow-x: auto; margin: 0 -14px; padding: 4px 14px 7px; scrollbar-width: none; } .vp-facce::-webkit-scrollbar, .vp-skin::-webkit-scrollbar { display: none; }
+.vp-facce button { flex: none; width: 66px; border: 0; background: none; padding: 0; font-weight: 800; font-size: 12.5px; text-align: center; } .vp-facce span.n { display: block; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-facce .avatar { display: block; margin: 0 auto; border-radius: 50%; } .vp-facce .on .avatar { box-shadow: 0 0 0 4px #FFD25C; }
+.vp-skin button { flex: none; width: 88px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #EADBC6; padding: 6px 5px 8px; font-weight: 800; font-size: 12px; line-height: 1.15; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.vp-skin button > span:last-child { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-skin .on { background: #FFF1C2; box-shadow: 0 0 0 3px #FFD25C, 0 4px 0 #EADBC6; }
+.vp-ok { flex: none; min-height: 60px; font-size: 22px; }
+@media (max-height: 700px) { .vp-skin .avatar { --s: 56px !important; } .vp-skin button { width: 76px; } .vp-ok { min-height: 52px; } .vp-facce .avatar { --s: 48px !important; } .vp-facce button { width: 58px; } }
+
+/* ---------- vetrina: TV finta + comandi sul telefono dell'admin ---------- */
+.vp-tv { flex: none; width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 18px; border: 5px solid #2A1840; container-type: size; isolation: isolate; color: #fff;
+  background: radial-gradient(50cqw 60cqh at 50% 52%, color-mix(in srgb, var(--bg) 70%, transparent), transparent 75%), linear-gradient(150deg, #2B2A66, #2A1840 60%, #5A2E5E); }
+.vp-tv::before { content: ''; position: absolute; left: 50%; top: -10cqh; width: 60cqw; height: 112cqh; translate: -50% 0; background: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,0) 90%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+.vp-tv { --giu: 6cqh; --sopra: 15cqh; --lato: 25cqw; } .vp-tv .vp-ped { background: rgba(255,255,255,.28); height: 7cqh; bottom: 3cqh; }
+.vp-tv .vp-fig[data-p="-1"], .vp-tv .vp-fig[data-p="1"] { opacity: .3; }
+.vp-chi { position: absolute; z-index: 5; left: 4cqw; bottom: 7cqh; max-width: 34cqw; } .vp-chi b { display: block; font: 700 7cqw/1 var(--font-title); text-shadow: 0 .5cqw 0 rgba(0,0,0,.35); } .vp-chi small { display: block; margin-top: 1cqh; font-size: 3cqw; font-weight: 800; color: #FFD25C; }
+.vp-mossa { position: absolute; z-index: 5; right: 4cqw; top: 8cqh; max-width: 36cqw; padding: 1.4cqh 2cqw; border-radius: 99px; background: #FFD25C; color: #2A1840; font: 700 2.7cqw/1.2 var(--font-title); animation: vp-pop .3s cubic-bezier(.3,1.6,.5,1) both; } @keyframes vp-pop { from { transform: scale(.4); opacity: 0; } }
+.vp-giro { flex: none; display: flex; align-items: center; gap: 10px; } .vp-giro button { flex: none; width: 62px; height: 58px; padding: 0; font-size: 24px; } .vp-giro div { flex: 1; text-align: center; } .vp-giro b { display: block; font: 700 21px/1.15 var(--font-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vp-giro small { font-weight: 800; opacity: .7; }
+#vp .vp-em.grande { position: static; flex: 1; min-height: 90px; flex-direction: column; font-size: 25px; gap: 4px; } .vp-em.grande i { font-size: 52px; }
+
+/* computer: scelta a sinistra, telefono dell'admin in mezzo, TV grande a destra */
+.vp-pc { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; gap: 26px; padding: 20px; background: #F4EADB; } .vp-pc iframe { border: 9px solid #2A1840; border-radius: 40px; background: #fff; height: min(780px, 94vh); width: 380px; flex: none; }
+.vp-pc h3 { margin: 0 0 8px; text-align: center; }
