@@ -28,7 +28,7 @@ export const SPIEGA = {
   pavimento: [['La mappa', 'La mappa', 0], ['Il duello', 'Il duello'], ['Tempo scaduto', 'Tempo scaduto', 0], ['Territorio conquistato', 'Territorio conquistato', 0]],
   spie: [['Squadre', 'Le squadre'], ['Il capitano pensa', 'Il capitano'], ['Si cercano gli agenti', 'Si cercano gli agenti'], ['Fine del turno', 'Fine del turno', 0], ['L\'assassino', 'L\'assassino', 0], ['Partita vinta', 'Chi vince', 0]],
   onda: [['Il sensitivo pensa', 'Il sensitivo'], ['Si punta', 'Si punta'], ['Svelato', 'Svelato', 0]],
-  colore: [['Si ascolta l\'indizio', 'L\'indizio'], ['Si sceglie la casella', 'Si sceglie la casella'], ['I segnalini', 'I segnalini', 0], ['Svelato', 'Svelato', 0]],
+  colore: [['Si ascolta l\'indizio', 'L\'indizio'], ['Si sceglie la casella', 'Si sceglie la casella', '#clp-ok'], ['I segnalini', 'I segnalini', 0], ['Svelato', 'Svelato', 0]],
   mimo: [['Tutti scrivono', 'Tutti scrivono'], ['Si mima', 'Si mima'], ['Indovinata', 'Indovinata', 0], ['Non indovinata', 'Non indovinata', 0]],
   tram: [['Si scelgono le carte', 'Si scelgono le carte'], ['L\'arringa', 'L\'arringa', 0], ['Il giudice decide', 'Il giudice decide'], ['Il tram investe', 'Il tram investe', 0], ['Il giornale', 'Il giornale', 0]],
   emoji: [['Tocca a…', 'Tocca a uno', 0], ['Tutte le emoji scoperte', 'Le emoji scoperte', 0], ['Indovinata', 'Indovinata', 0]],
