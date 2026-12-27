@@ -42,6 +42,7 @@ for (const id of giochi) {
       const scelto = tel === 0 ? null : viste.find(([, v]) => v && (typeof tel === 'string' ? v.querySelector(tel) : [...v.querySelectorAll('button:not([disabled]), input, textarea, canvas')].some(x => !x.closest('.pron'))));
       // i canvas arrivano come PNG pesanti: diventano webp
       const leggera = async c => {
+        c.html = c.html.replace(/<div class="toast"[^>]*>[\s\S]*?<\/div>/g, '');   // via gli avvisi di passaggio
         for (const png of new Set(c.html.match(/data:image\/png;base64,[A-Za-z0-9+/=]+/g) || [])) {
           const im = new Image(); im.src = png; await im.decode();
           const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; t.getContext('2d').drawImage(im, 0, 0);

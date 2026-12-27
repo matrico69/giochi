@@ -13,7 +13,7 @@ export const SPIEGA = {
   passaparola: [['Categorie', 'Le categorie', 0], ['La ruota', 'La ruota'], ['Lettera giusta', 'Giusta', 0], ['Lettera sbagliata', 'Sbagliata', 0], ['Fine del turno', 'Tocca all\'altro', 0], ['Fine della sfida', 'Chi vince', 0]],
   tabu: [['Squadre', 'Le squadre'], ['Pronti al via', 'Chi descrive'], ['La carta', 'La carta'], ['BIP! Si vota', 'BIP! Si vota'], ['Risultato finale', 'Chi vince', 0]],
   'cinque-secondi': [['Chi tocca?', 'Chi tocca?', 0], ['I 5 secondi', 'I 5 secondi', 0], ['Si vota', 'Si vota'], ['Valida', 'Valida', 0], ['Bocciata', 'Bocciata', 0]],
-  sarabanda: [['Suona la canzone', 'Suona la canzone'], ['Prenotato!', 'Prenotato!'], ['Indovinata', 'Indovinata', 0], ['1 contro 1: la sfida', 'Uno contro uno'], ['1 contro 1: chi vince', 'Chi vince', 0]],
+  sarabanda: [['Suona la canzone', 'Suona la canzone'], ['Prenotato!', 'Prenotato!'], ['Indovinata', 'Indovinata', 0], ['1 contro 1: la sfida', 'Uno contro uno']],
   'family-feud': [['Squadre', 'Le squadre'], ['Faccia a faccia', 'Faccia a faccia'], ['Si gioca', 'Si gioca', 0], ['Risposta scoperta', 'Risposta scoperta', 0], ['Errore', 'Errore', 0], ['Steal', 'Steal', 0], ['Round vinto', 'Round vinto', 0]],
   impostore: [['Le carte segrete', 'Le carte segrete', '.imp-card'], ['Il giro', 'Il giro'], ['Discussione', 'Si discute', 0], ['Votazione', 'Si vota'], ['Svelato', 'Chi era', 0], ['Ultima possibilità', 'L\'ultima possibilità', 0], ['Vince l\'impostore', 'Vince l\'impostore', 0]],
   'indovina-chi': [['Chi riceve cosa', 'Chi riceve cosa', 0], ['Si gioca', 'Si gioca', '.icp-fronte'], ['Uno ha indovinato', 'Indovinato', 0], ['Svelati tutti', 'Svelati tutti', 0]],
