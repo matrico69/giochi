@@ -638,3 +638,4 @@ body:has(#s-game:not(.hidden)) .toast { font-size: calc(15px * var(--scale, 1));
 .spg-tel iframe { width: 390px; height: 780px; } .ora .ok iframe { visibility: visible; }
 .spg footer { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 11px; }
 .spg footer b { width: 13px; height: 13px; border-radius: 99px; background: rgba(255,255,255,.28); transition: width .25s; } .spg footer .on { width: 40px; background: var(--giallo); }
+body { word-spacing: .14em; } .btn { word-spacing: .2em; }

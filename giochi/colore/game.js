@@ -200,7 +200,6 @@ export default {
       premio(guida.id, perGuida);
       comeGuida.set(guida.id, (comeGuida.get(guida.id) || 0) + perGuida);
       ctx.phoneWait(guida.id, { title: perGuida ? `+${perGuida} ${perGuida === 1 ? 'punto' : 'punti'}!` : 'Nessuno ci è arrivato 😭', text: perGuida ? 'Segnalini vicini al tuo colore' : `Era ${nome}`, emoji: '🎨', mood: perGuida ? 'felice' : undefined });
-      corridori();
       if (segni.some(s => s.pt === 3)) ctx.confetti({ count: 50 });
       ctx.setControls([{ id: 'next', label: nTurno >= turni.length ? 'Fine' : 'Prossimo turno', icon: '▶️', style: 'menta' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
       await attendi(1500);
@@ -239,15 +238,12 @@ export default {
         return `<div class="cl-cornice ${cl}" style="left:${x1 / COL * 100}%;top:${y1 / RIG * 100}%;width:${(x2 - x1) / COL * 100}%;height:${(y2 - y1) / RIG * 100}%"></div>`;
       };
       const pedine = segni ? segnalini(segni) : '';
-      // pista dei punti come nel gioco vero: 1-25 in alto, 26-50 che torna indietro sotto (dopo 50 si riparte)
-      const pista = Array.from({ length: 50 }, (_, i) => { const n = i < 25 ? i + 1 : 75 - i; const v = Math.round(52 + (n - 1) * 2.7); return `<span style="background:rgb(${v},${v},${v})">${n % 5 ? '' : n}</span>`; }).join('');
       ctx.stage.innerHTML = `<div class="cl cl-gioco">
         <div class="cl-lato">
           <div class="cl-guida" data-id="${guida.id}">${renderBust(guida.avatar, { size: 104 })}<b>${esc(guida.name)}</b><em class="pt"></em></div>
           ${centro}
         </div>
         <div class="cl-tavola">
-          <div class="cl-pista">${pista}</div><div class="cl-marchio">CHE<br>COLORE È?</div>
           <div class="cl-num">${numeri}</div>
           <div class="cl-let">${lettere}</div>
           <div class="cl-griglia">${COLORI.map((h, c) => `<i class="${segni && distanza(c, segreto) > 2 ? 'lontana' : ''}" style="background:${h}"></i>`).join('')}${segni ? cornice(2, 'due') + cornice(1, 'uno') + cornice(0, 'zero') + pedine : ''}</div>
@@ -259,17 +255,16 @@ export default {
           <div class="cl-chi">${chi.map(p => `<div class="cl-g ${pronti.has(p.id) || segni ? 'ok' : ''} ${segni ? 'fermo' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: lato })}<i>✅</i><em class="pt"></em></div>`).join('')}</div>
         </div>
       </div>`;
-      corridori();
     }
 
-    // --- fumetti: servono quando in tanti stanno sulla stessa casella (tavola e pista dei punti) ---
+    // --- fumetti: servono quando in tanti stanno sulla stessa casella ---
     const quadro = (x, y, w, h, peso, filo) => ({ x1: x - w / 2, x2: x + w / 2, y1: y - h / 2, y2: y + h / 2, peso, filo });
     const area = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
     const dentro = (o, p) => p.x > o.x1 && p.x < o.x2 && p.y > o.y1 && p.y < o.y2;
     const filo = (x1, y1, x2, y2) => Array.from({ length: 14 }, (_, i) => ({ x: x1 + (x2 - x1) * (i + 1) / 15, y: y1 + (y2 - y1) * (i + 1) / 15 }));
     // folle = [{id, x, y, w, h}] (casella e misura del fumetto), fissi = cose da non coprire (quadro), W e H = spazio,
-    // passi = [passoX, quantiX, passoY, quantiY], aria = margine attorno, fili = i fili contano (se no solo la vicinanza). Ritorna Map id → {x, y}
-    function piazza(folle, fissi, W, H, [px, nx, py, ny], aria, fili = true) {
+    // passi = [passoX, quantiX, passoY, quantiY], aria = margine attorno. Ritorna Map id → {x, y}
+    function piazza(folle, fissi, W, H, [px, nx, py, ny], aria) {
       const disponi = lista => {
         const pieni = [...fissi], posti = new Map(); let totale = 0;
         for (const { id, x, y, w, h } of lista) {
@@ -282,12 +277,12 @@ export default {
             for (const o of pieni) costo += area(q, o) * o.peso;
             if (best && costo >= best.costo) continue;
             // il filo non deve passare sopra gli altri segnalini né sotto gli altri fumetti
-            if (fili) costo += filo(x, y, bx, by).filter(p => ostacoli.some(o => dentro(o, p))).length * 1200;
+            costo += filo(x, y, bx, by).filter(p => ostacoli.some(o => dentro(o, p))).length * 1200;
             if (!best || costo < best.costo) best = { costo, q, x: bx, y: by };
           }
           if (!best) best = { costo: 1e6, q: quadro(x, y, w, h, 8, true), x, y };
           totale += best.costo; posti.set(id, best);
-          pieni.push(best.q, ...(fili ? filo(x, y, best.x, best.y).map(p => quadro(p.x, p.y, 12, 12, 8)) : []));
+          pieni.push(best.q, ...filo(x, y, best.x, best.y).map(p => quadro(p.x, p.y, 12, 12, 8)));
         }
         return { totale, posti };
       };
@@ -299,36 +294,10 @@ export default {
     const linea = (a, b) => `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
     const st = (x, y) => `left:${x}px;top:${y}px`;
 
-    // Avatar sulla pista: si creano al primo punto, poi scivolano alla casella nuova. A pari punti sulla
-    // casella resta un bollino coi punti e gli avatar stanno in un fumetto con lo stesso bollino, dentro la pista.
-    function corridori() {
-      const pista = ctx.stage.querySelector('.cl-pista'); if (!pista) return;
-      const W = 925, H = 80, PX = W / 25, PY = 41.5, AV = 34, BOL = 30;             // misure della pista in style.css
-      const gruppi = new Map();
-      for (const p of ctx.players()) if (p.score > 0) { const n = (p.score - 1) % 50 + 1; if (!gruppi.has(n)) gruppi.set(n, []); gruppi.get(n).push(p); }
-      const dove = n => ({ x: ((n <= 25 ? n - 1 : 50 - n) + .5) * PX, y: H / 2 + (n <= 25 ? -.5 : .5) * PY });
-      const folle = [...gruppi].filter(([, l]) => l.length > 1).map(([id, l]) => ({ id, ...dove(id), w: l.length * AV + BOL + 10, h: 38 }));
-      const caselle = [...gruppi.keys()].map(n => quadro(dove(n).x, dove(n).y, 32, 32, 6, true));
-      const posti = piazza(folle, caselle, W, H, [PX / 2, 40, PY, 1], 0, false);
-      // il filo solo se è corto e non passa su altre caselle occupate o altri fumetti: se no basta il bollino uguale
-      const altri = f => [...caselle.filter(o => !dentro(o, f)), ...folle.filter(o => o !== f).map(o => posti.get(o.id).q)];
-      const pulito = f => { const b = posti.get(f.id); return Math.abs(b.x - f.x) < f.w / 2 + 60 && !filo(f.x, f.y, b.x, b.y).some(p => altri(f).some(o => dentro(o, p))); };
-      let sotto = pista.querySelector('.cl-sotto');
-      if (!sotto) { sotto = Object.assign(document.createElement('div'), { className: 'cl-sotto' }); pista.appendChild(sotto); }
-      sotto.innerHTML = `<svg class="cl-fili" viewBox="0 0 ${W} ${H}">${folle.filter(pulito).map(f => linea(f, posti.get(f.id))).join('')}</svg>`
-        + folle.map(f => { const b = posti.get(f.id); return `<div class="cl-conta" style="${st(f.x, f.y)}">${f.id}</div><div class="cl-fumetto" style="${st(b.x, b.y)};width:${f.w}px;height:${f.h}px"><b>${f.id}</b></div>`; }).join('');
-      for (const [n, l] of gruppi) l.forEach((p, i) => {
-        let c = pista.querySelector(`[data-cor="${p.id}"]`);
-        if (!c) { c = Object.assign(document.createElement('div'), { className: 'cl-cor', innerHTML: renderBust(p.avatar, { size: 28 }) }); c.dataset.cor = p.id; pista.appendChild(c); }
-        const b = posti.get(n) || dove(n);
-        c.style.left = b.x + (i - (l.length - 1) / 2) * AV + (l.length > 1 ? BOL / 2 : 0) + 'px'; c.style.top = b.y + 'px';
-      });
-    }
-
     // Segnalini: da solo sta sulla sua casella; se sono in tanti sulla stessa, sulla casella resta un
     // bollino col numero di persone e gli avatar vanno in un fumetto lì vicino, dove copre di meno.
     function segnalini(segni) {
-      const L = 37;                                                       // lato della casella in style.css
+      const L = 40;                                                       // lato della casella in style.css
       const cx = c => (colonna(c) + .5) * L, cy = c => (riga(c) + .5) * L;
       const pedina = (s, i) => `<div class="cl-ped n${s.n}" style="--rit:${((s.n - 1) * .9 + i * .1).toFixed(2)}s">${renderBust(s.p.avatar, { size: 32 })}<i>${s.n}</i></div>`;
       const gruppi = new Map();

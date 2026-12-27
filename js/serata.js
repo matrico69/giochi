@@ -192,7 +192,7 @@ export async function wrapped() {
 function inviaImmagine(W) {
   try {
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
-    const g = c.getContext('2d');
+    const g = c.getContext('2d'); g.fontKerning = 'none';
     const gr = g.createLinearGradient(0, 0, 1080, 1350); gr.addColorStop(0, '#5B2E86'); gr.addColorStop(.55, '#B23A8A'); gr.addColorStop(1, '#FF8A4C');
     g.fillStyle = gr; g.fillRect(0, 0, 1080, 1350);
     const font = (px, peso = 800) => `${peso} ${px}px Fredoka, Nunito, "Apple Color Emoji", sans-serif`;
@@ -262,7 +262,7 @@ export async function fotoRicordo() {
 const caricaImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 4000); });
 async function inviaFoto(gente, data) {
   const W = 1600, Ht = 1150, c = document.createElement('canvas'); c.width = W; c.height = Ht;
-  const g = c.getContext('2d');
+  const g = c.getContext('2d'); g.fontKerning = 'none';
   g.fillStyle = '#FFF8EE'; g.fillRect(0, 0, W, Ht);                                     // cornice polaroid
   const gr = g.createLinearGradient(0, 40, 0, 940); gr.addColorStop(0, '#3B1E6B'); gr.addColorStop(1, '#B23A8A');
   g.fillStyle = gr; g.beginPath(); g.roundRect(40, 40, W - 80, 900, 26); g.fill();
