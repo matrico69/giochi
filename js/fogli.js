@@ -279,14 +279,15 @@ function htmlShop() {
       <h3>Set a tema</h3>${(b.set || []).map(c => fila('s-' + c.id, c.e, c.nome, ha(c), c.pezzi.length, c.pezzi.every(x => Object.values(b.indossa).includes(x)) ? '✨ Indossato' : 'Indossali tutti insieme', ha(c) >= c.pezzi.length, c.pezzi.map(x => pezzo(x)).join(''))).join('')}
       <h3>Imprese</h3>${(b.imprese || []).map(m => fila('i-' + m.id, m.e, m.nome, m.val, m.ob, `Premio: ${esc(nomeDi(m.premio))}`, m.val >= m.ob, m.premio ? pezzo(m.premio, 'premio') : '')).join('') || '<div class="fg-vuoto">Gioca una partita per vederle</div>'}</div>`;
   } else {
-    const st = H.stats, pc = n => st.partite ? ` · ${Math.round(n / st.partite * 100)}%` : '', r = (e, t, s) => `<div class="fg-carta r"><i>${e}</i><div><b>${t}</b><small>${s}</small></div></div>`;
-    h = !st ? `<div class="fg-vuoto fg-alto">${st === false ? 'Ancora niente: gioca una partita e torna qui! 🎲' : 'Carico…'}</div>` : `<div class="fg-scorri"><div class="fg-numeri">${[[st.partite, 'Partite'], [st.vittorie, 'Vittorie' + pc(st.vittorie)], [st.podi, 'Podi' + pc(st.podi)], [st.serate, 'Serate'], [st.serieMax, 'Vinte di fila'], [st.ultimi, 'Volte ultimo'], [st.punti, 'Punti'], [`${st.oggetti}/${st.oggettiTot}`, 'Oggetti'], [`${st.collezioni}/${st.collezioniTot}`, 'Collezioni']].map(([n, t]) => `<div class="fg-carta"><b>${n}</b><small>${t}</small></div>`).join('')}
-      ${st.preferito ? r(st.preferito.icona, `Gioco preferito: ${esc(st.preferito.nome)}`, `giocato ${st.preferito.n} ${st.preferito.n === 1 ? 'volta' : 'volte'}`) : ''}
-      ${st.migliore ? r('🏆', `Il tuo forte: ${esc(st.migliore.nome)}`, `vinte ${st.migliore.vinte} su ${st.migliore.n}`) : ''}
-      ${st.nemesi ? r('😈', `La tua nemesi: ${esc(st.nemesi.nome)}`, `ti ha battuto ${st.nemesi.sopra} a ${st.nemesi.sotto}`) : ''}
-      ${st.vittima ? r('😇', `La tua vittima: ${esc(st.vittima.nome)}`, `vinci tu ${st.vittima.sotto} a ${st.vittima.sopra}`) : ''}
-      ${st.medaglie.length ? r('🎖️', 'Medaglie', st.medaglie.map(m => `${esc(m.nome)} ×${m.n}`).join(' · ')) : ''}
-      ${st.giochi.length > 1 ? r('🎲', 'I tuoi giochi', st.giochi.map(g => `${g.icona} ${g.n}`).join('  ')) : ''}</div></div>`;
+    // tutto in una schermata, senza scorrere: i riquadri si dividono l'altezza che c'è (Marco, 27/12)
+    const st = H.stats, pc = n => st.partite ? `<em>${Math.round(n / st.partite * 100)}%</em>` : '';
+    const chi = (x, e, t, sotto) => x ? `<div class="fg-carta"><i>${e}</i><div><small>${t}</small><b>${esc(x.nome)}</b><span>${sotto(x)}</span></div></div>` : '';
+    h = !st ? `<div class="fg-vuoto fg-alto">${st === false ? 'Ancora niente: gioca una partita e torna qui! 🎲' : 'Carico…'}</div>` : `<div class="fg-tu">
+      <div class="tre">${[[st.partite, 'Partite', ''], [st.vittorie, 'Vittorie', pc(st.vittorie)], [st.podi, 'Podi', pc(st.podi)]].map(([n, t, x]) => `<div class="fg-carta"><b>${n}</b><small>${t}${x}</small></div>`).join('')}</div>
+      <div class="sei fg-carta">${[[st.punti, 'Punti'], [st.serate, 'Serate'], [st.serieMax, 'Vinte di fila'], [`${st.oggetti}<u>/${st.oggettiTot}</u>`, 'Oggetti'], [`${st.collezioni}<u>/${st.collezioniTot}</u>`, 'Collezioni'], [st.ultimi, 'Volte ultimo']].map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')}</div>
+      <div class="chi">${chi(st.preferito, st.preferito?.icona, 'Preferito', x => `${x.n} ${x.n === 1 ? 'partita' : 'partite'}`)}${chi(st.migliore, '🏆', 'Il tuo forte', x => `vinte ${x.vinte} su ${x.n}`)}${chi(st.nemesi, '😈', 'Nemesi', x => `perdi ${x.sopra} a ${x.sotto}`)}${chi(st.vittima, '😇', 'Vittima', x => `vinci ${x.sotto} a ${x.sopra}`)}</div>
+      ${st.medaglie.length ? `<div class="med fg-carta">${st.medaglie.map(m => `<div><i>🎖️</i><b>${esc(m.nome)}</b><span>×${m.n}</span></div>`).join('')}</div>` : ''}
+      ${st.giochi.length > 1 ? `<div class="gio fg-carta">${st.giochi.map(g => `<div><i>${g.icona}</i><b>${g.n}</b></div>`).join('')}</div>` : ''}</div>`;
   }
   return h + barra(Object.entries(TAB).map(([k, [e, t]]) => [k, e, t, k === sh.tab ? 'on' : '']), 'tab');
 }
