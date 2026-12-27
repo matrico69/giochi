@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1736">
+  <meta name="robots" content="noindex">
+  <title>Prova: capo lobby e shop</title>
+  <link rel="icon" href="../../icona.png">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <link rel="stylesheet" href="../../css/phone.css">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body class="phone">
+  <div id="tt-sfondo" aria-hidden="true"></div>
+  <!-- solo per la prova: salta da un momento all'altro -->
+  <nav id="prova"></nav>
+  <section id="p-main" class="pscreen">
+    <header class="phead">
+      <div class="me"><span id="me-av"></span><span id="me-name"></span></div>
+      <div class="score">12</div>
+      <button class="fsbtn embtn" id="b-em" aria-label="Emote">😀</button>
+      <button class="fsbtn ngbtn" id="b-ng" aria-label="Negozio">🛍️</button>
+      <button class="fsbtn capobtn" id="b-capo" aria-label="Comandi da capo">👑</button>
+      <span class="cdot"></span>
+    </header>
+    <main id="view"></main>
+  </section>
+  <section id="capo" class="notte" hidden></section>
+  <section id="shop" class="notte" hidden></section>
+  <script type="module" src="prova.js"></script>
+</body>
+</html>
