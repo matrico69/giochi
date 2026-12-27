@@ -276,7 +276,7 @@ export default {
       ctx.stage.innerHTML = `<div class="dj"><div class="dj-rivela">
         <div class="dj-catmini">${cat.e} ${esc(cat.t)}</div>
         <h1>${max ? '🏆 Ecco chi le ha scelte!' : '🤷 Nessun voto!'}</h1>
-        <div class="dj-classifica">${ord.map((b, i) => { const p = P(b.di), v = conta.get(b.k); return `<div class="dj-rr ${max && v.length === max ? 'top' : ''}" style="animation-delay:${i * .25}s">
+        <div class="dj-classifica ${ord.length > 4 ? 'fitta' : ''} ${ord.length > 6 ? 'due' : ''}">${ord.map((b, i) => { const p = P(b.di), v = conta.get(b.k); return `<div class="dj-rr ${max && v.length === max ? 'top' : ''}" style="animation-delay:${i * .25}s">
           <div class="dj-cover" style="${b.img ? `background-image:url('${esc(b.img)}')` : ''}">${b.img ? '' : '🎵'}</div>
           <div class="dj-info"><b>${esc(b.t)}</b><span>${esc(b.a)}</span></div>
           <div class="dj-chi-e">${p ? renderBust(p.avatar, { size: 64, emote: max && v.length === max ? 'esulta' : undefined }) : ''}<small>${esc(p?.name || '?')}</small></div>
