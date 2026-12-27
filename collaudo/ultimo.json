@@ -3,12 +3,10 @@
   "bomba|grafica|tv: largo: span «WWWWWWWW…»",
   "caso-chiuso|grafica|tv: largo: span «WWWWWWWW…»",
   "fuga|grafica|tv: largo: span «WWWWWWWW…»",
-  "mimo|grafica|tv: fuori: div.iv-go «Il Mimo»",
-  "onda|grafica|tv: sovrapposti: b «« il mio conto in banca »»  ⟷  i «+#»",
-  "onda|grafica|tv: sovrapposti: i «+#»  ⟷  i «+#»",
-  "onda|grafica|tv: sovrapposti: span.avatar.bust.pg  ⟷  i «+#»",
-  "passaparola|grafica|tv: sovrapposti: span «MMMMMMMMMMMM»  ⟷  span «WWWWWWWWWWWW»",
-  "stage|grafica|tv: largo: span «WWWWWWWW…»"
+  "impostore|grafica|tv: largo: span «WWWWWWWW…»",
+  "meme|grafica|tv: largo: span «WWWWWWWW…»",
+  "stage|grafica|tv: largo: span «WWWWWWWW…»",
+  "tabu|grafica|tv: sovrapposti: div.tb-sec «#»  ⟷  div.tb-lab «SECONDI»"
  ],
- "quando": "2026-12-27T15:43:36"
+ "quando": "2026-12-27T19:42:19"
 }
