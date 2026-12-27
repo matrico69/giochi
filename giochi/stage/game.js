@@ -185,10 +185,10 @@ export default {
             : '<div class="st-carica">📄<b>Carica le domande</b><small>Trascina qui lo zip o la cartella, oppure caricali dal tuo iPad</small></div>'}
           ${buono && !setScelto ? `<p class="st-avviso si">✅ ${esc(buono)}</p>` : ''}
           ${errore ? `<p class="st-avviso no">⚠️ ${esc(errore)}</p>` : ''}
-          <div class="st-riga"><button class="btn cielo" data-az="file">📂 ${set ? 'Cambia foglio' : 'Carica il foglio'}</button>
-            ${set?.dati.prova ? '' : '<button class="btn panna" data-az="prova">🧪 Set di prova</button>'}
-            ${ripresa() && pronto() ? '<button class="btn panna" data-az="dacapo">🔄 Da capo</button>' : ''}
-            <button class="btn big giallo" data-az="via" ${pronto() ? '' : 'disabled'}>${ripresa() ? '▶️ Riprendi' : '🎙️ Si comincia'}</button></div>
+          <div class="st-riga"><button class="btn cielo" data-az="file"><i class="st-ic">📂</i>${set ? 'Cambia foglio' : 'Carica il foglio'}</button>
+            ${set?.dati.prova ? '' : '<button class="btn panna" data-az="prova"><i class="st-ic">🧪</i>Set di prova</button>'}
+            ${ripresa() && pronto() ? '<button class="btn panna" data-az="dacapo"><i class="st-ic">🔄</i>Da capo</button>' : ''}
+            <button class="btn big giallo" data-az="via" ${pronto() ? '' : 'disabled'}>${ripresa() ? '<i class="st-ic">▶️</i>Riprendi' : '<i class="st-ic">🎙️</i>Si comincia'}</button></div>
         </div></div>`;
       ctx.stage.querySelectorAll('[data-az]').forEach(b => b.onclick = () => azione(b.dataset.az));
       const st = $('.st-setup');

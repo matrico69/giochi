@@ -618,3 +618,6 @@ body:has(#s-game:not(.hidden)) .toast { font-size: calc(15px * var(--scale, 1));
 .pl > .aura i { font-size: 22px; }
 .pl > .aura i:nth-child(2), .pl > .aura i:nth-child(4) { font-size: 17px; }
 .pl > .aura i:nth-child(6) { font-size: 19px; }
+
+/* sulla TV rimpicciolita le emoji si allargano e finivano attaccate alla scritta (Marco, 27/12) */
+.btn { word-spacing: .2em; }

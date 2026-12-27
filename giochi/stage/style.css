@@ -21,7 +21,7 @@
 .st-avviso.no { background: rgba(255,94,94,.32); }
 .st-avviso.si { background: rgba(80,210,140,.3); }
 .st-setup.sopra { outline: 6px dashed #ffd25c; outline-offset: -14px; border-radius: 30px; }
-.st-riga { display: flex; gap: 14px; align-items: center; }
+.st-ic { font-style: normal; } .st-riga { display: flex; gap: 14px; align-items: center; }
 
 /* tabellone */
 #stage > .st-tab { align-items: center; padding-right: 290px; }

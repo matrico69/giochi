@@ -257,6 +257,8 @@ input { font: inherit; }
 @keyframes pg-sad { 0%,100% { transform: translateY(1%) scale(1.01,.97); } 50% { transform: translateY(2%) scale(1.015,.96); } }
 @keyframes pg-shake { from { transform: translateX(-1%) rotate(-1deg); } to { transform: translateX(1%) rotate(1deg); } }
 @keyframes pg-pop { 0% { transform: scale(1); } 10% { transform: translateY(-4%) scale(.97,1.04); } 25%,100% { transform: translateY(0) scale(1); } }
+/* il cerchio e l'adesivo hanno z-index 2-3: restano chiusi qui dentro, così corone, pallini e lucchetti messi accanto stanno SEMPRE sopra */
+.avatar.pg { isolation: isolate; }
 /* mezzo busto */
 .avatar.pg.bust .pgb { isolation: isolate; transform: translateZ(0); position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
   background: radial-gradient(circle at 50% 30%, #fff 0%, var(--bg) 65%); box-shadow: inset 0 0 0 calc(var(--s) * .045) #fff; }

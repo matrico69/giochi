@@ -27,3 +27,4 @@
 - 27/12 sera, Marco sul pannello nuovo: stile di SEMPRE (sfondo vivo, vetro, `.btn` panna, logo, righe `.prow` con pallino della connessione e passi 1-500), non togliere funzioni. E NIENTE avvisi su domande mancanti, né TV né iPad (`foglio.js` li calcola ancora, il gioco non li mostra).
 
 - Pannello iPad: in alto la pillola 🎵 🔔 dei volumi (vedi `note/capo-lobby.md`), al posto del cursore fisso e del tasto emote nel menu.
+- 27/12: nel pannello iPad nuovo NIENTE bottoni bianchi (Marco): `.panna` = vetro come le righe dei giocatori; per evidenziare si colora (azzurro, verde, giallo).
