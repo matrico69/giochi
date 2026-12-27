@@ -348,11 +348,10 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}${comeApp() || postoLab ? '' : '<button class="btn panna" id="b-icona">📲 Metti Caciara sulla Home</button>'}</div>
+      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${comeApp() || postoLab ? '' : '<button class="btn panna" id="b-icona">📲 Metti Caciara sulla Home</button>'}</div>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
-    if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriShop('stats'); };
     if ($('#b-icona')) $('#b-icona').onclick = () => { sfx.pop(); apriShop('icona'); };
     disegnaBorsa();
     disegnaCapo();
@@ -498,16 +497,13 @@ function disegnaCapo() {
     const firma = JSON.stringify([capo?.attivo, sonoCapo(), capo?.nome, libero, capo?.voto, capo?.avatar]);
     if (box.dataset.firma === firma) return;
     box.dataset.firma = firma;
-    if (!capo?.attivo) box.innerHTML = '';
-    else if (sonoCapo()) box.innerHTML = `<button class="btn big giallo capo-apri" id="b-capo-apri">👑 Comandi da capo</button>`;
+    if (!capo?.attivo || sonoCapo()) box.innerHTML = '';   // il capo usa la 👑 in alto
     else if (capo.nome && !libero) box.innerHTML = `<div class="capo-chi">
         <div class="capo-chi-av">${capo.avatar ? renderBust(capo.avatar, { size: 54 }) : ''}<i>👑</i></div>
         <div class="capo-chi-t"><small>Capo lobby</small><b>${esc(capo.nome)}</b></div></div>`;
     else box.innerHTML = capo.voto ? '' : `<button class="btn big giallo" id="b-vota-capo">👑 Votate il capo lobby</button>`;
     const b = $('#b-vota-capo');
     if (b) b.onclick = () => { sfx.pop(); vibrate(20); room?.send({ t: 'capo-avvia' }); };
-    const a = $('#b-capo-apri');
-    if (a) a.onclick = () => { sfx.pop(); apriFoglio('capo'); };
   }
 }
 const capoCmd = m => { vibrate(25); sfx.pop(); room?.send({ t: 'capo-cmd', ...m }); };

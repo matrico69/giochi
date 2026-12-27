@@ -130,7 +130,6 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 /* ---------- capo lobby ---------- */
 .capobtn { background: #FFE7A3 !important; }
 
-.capo-apri { margin-top: 10px; width: 100%; }
 
 /* chi è il capo (per gli altri) */
 .capo-chi { margin: 8px auto 0; display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px;

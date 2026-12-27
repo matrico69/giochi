@@ -19,3 +19,4 @@
 - Le schermate stanno in `spiega/<gioco>.json`: copie del DOM (non foto), quindi emoji del Mac e stile del momento. Mostrate da `js/proietta.js` (lo stesso della pellicola del laboratorio).
 - **Cambia la grafica o l'HTML di un gioco, o arriva un gioco nuovo** → riga in `SPIEGA` e `node tools/spiega.mjs <gioco>` (1-3 minuti a gioco). Sarabanda, DJ Guerra e Pavimento vogliono internet: Actions → "Schermate per spiegare i giochi" (`.github/workflows/spiega.yml`).
 - Mai momenti con soluzioni che poi escono in partita (es. il verdetto di Caso Chiuso). Quiz di Fabio: solo il set di prova.
+- 27/12/2026 (Marco): niente tasti `#b-capo-apri` e `#b-stats` al centro dell'attesa. Comandi solo dalla 👑, statistiche solo da 🛍️ → 📊 Tu.
