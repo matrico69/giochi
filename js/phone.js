@@ -348,7 +348,7 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${comeApp() || postoLab ? '' : '<button class="btn panna" id="b-icona">📲 Metti Caciara sulla Home</button>'}</div>
+      <div class="lobby-tasti"><button class="btn lilla" id="b-edit">✏️ Cambia personaggio</button>${comeApp() || postoLab ? '' : '<button class="btn cielo" id="b-icona">📲 Metti Caciara sulla Home</button>'}</div>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);

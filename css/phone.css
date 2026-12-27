@@ -273,7 +273,12 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .sc-premio .e { font-size: 70px; line-height: 1.3; }
 .sc-premio h2 { margin: 0; }
 .sc-raro { font-weight: 900; color: #fff; background: linear-gradient(90deg, #B98BFF, #4FA8FF, #FF4FD8); padding: 4px 14px; border-radius: 99px; animation: nome-scorri 2s linear infinite; background-size: 200% 100%; }
-.lobby-tasti { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+/* attesa: tasti uno sotto l'altro, tutti larghi uguali e colorati (quelli panna sparivano sullo sfondo chiaro) */
+.lobby-tasti { display: flex; flex-direction: column; gap: 14px; width: min(100%, 340px); }
+.lobby-tasti .btn, #capo-lobby > .btn { width: 100%; min-height: 58px; padding: 4px 12px; font-size: 19px; border-radius: 22px; white-space: nowrap; }
+#capo-lobby { width: min(100%, 340px); margin-top: 8px; } #capo-lobby:empty { display: none; }
+.phone .btn.panna { --c: #fff; --cd: #CDB594; box-shadow: 0 0 0 1.5px #E3D0B6, 0 6px 0 var(--cd), 0 14px 22px -8px rgba(0,0,0,.35); }
+.phone .btn.panna:active { box-shadow: 0 0 0 1.5px #E3D0B6, 0 1px 0 var(--cd); }
 
 /* 📱 temi del telefono (negozio, tipo `tema`): solo sfondo e motivo, i contenuti restano chiari e leggibili */
 .tematel-pesca { --tt-a: #FFD3B8; --tt-b: #FFE9C7; --tt-base: #FFF4EA; }
