@@ -24,7 +24,7 @@ const COPIONI = {
   mimo: { e: ['🎭', '🤐', '🤫', '🙊', '🕺', '⏱️'], w: ['NON SI PARLA', 'MIMA!', 'INDOVINATE!', 'VACANZE DI NATALE 2000'] },
   onda: { e: ['📡', '🎯', '🌡️', '🔮', '🤔', '🎚️'], w: ['UN INDIZIO', 'GIRA LA LANCETTA', 'FREDDO ↔ CALDO', 'CENTRO!'] },
   colore: { e: ['🎨', '👀', '🌈', '🍆', '📍', '🎯'], w: ['480 COLORI', 'UNA PAROLA', 'DUE PAROLE', 'PRESO IN PIENO!'] },
-  spie: { e: ['🕶️', '🗺️', '💀', '🔴', '🔵', '🤫'], w: ['UNA PAROLA', 'UN NUMERO', 'NON L\'ASSASSINO!', 'TROVA I TUOI AGENTI'] },
+  spie: { e: ['🕵️', '🗺️', '💀', '🔴', '🔵', '🤫'], w: ['UNA PAROLA', 'UN NUMERO', 'NON L\'ASSASSINO!', 'TROVA I TUOI AGENTI'] },
   pavimento: { e: ['🟦', '📸', '⏱️', '⚔️', '🏆', '🗺️'], w: ['SCEGLI IL RIVALE', 'COSA VEDI?', 'PASSO!', 'IL PAVIMENTO È MIO'] },
   emoji: { e: ['🎬', '🤔', '🦖', '🍿', '⚔️', '🤩'], w: ['TRE EMOJI', 'CHE FILM È?', '2X', 'ATTACCA!'] },
   stage: { e: ['🎙️', '🏧', '📰', '🔟', '🏆', '❓'], w: ['PRESENTA FABIO', 'SETTE STAGE', 'DINNE 10', 'ZONA MASTROMAT'] },

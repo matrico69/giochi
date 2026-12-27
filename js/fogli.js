@@ -81,7 +81,7 @@ const chiedi = (titolo, testo, si, cl = 'corallo') => finestra(`<h3>${esc(titolo
 const attende = st => st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium';
 const finale = c => c.style === 'corallo' && (c.id === 'end' || /🏁|🚪/u.test(c.icon || ''));
 // il tasto grande = la cosa da fare adesso: il comando verde del gioco, se no Avanti
-const primo = st => { const c = st.game?.controls || []; return c.find(x => x.style === 'menta') || c.find(x => /^(Inizia|Si parte|Arma)/.test(x.label)) || c.find(x => x.style === 'lilla' && !finale(x)) || null; };
+const primo = st => { const c = st.game?.controls || []; return c.find(x => x.style === 'menta') || c.find(x => /^(Inizia|Si parte|Si gioca|Arma)/.test(x.label) || x.id === 'avanti') || c.find(x => x.style === 'lilla' && !finale(x)) || null; };
 const testa = (g, sotto, extra = '') => `<div class="fg-chi" style="--gc:${g?.colore || '#B98BFF'}"><i>${g?.icona || '🎮'}</i><div><b>${esc(g?.nome || 'Scegli il gioco')}</b>${sotto ? `<small>${esc(sotto)}</small>` : ''}</div>${extra}</div>`;
 const grande = (attr, e, t, cl = 'menta', x = '') => `<button class="btn ${cl} fg-go" ${attr} ${x}><i>${e}</i><span>${esc(t)}</span></button>`;
 
@@ -110,7 +110,7 @@ function htmlCapo() {
     ${fine.map(c => `<button class="btn corallo fg-fine" data-fine="${esc(c.id)}">${c.icon ? c.icon + ' ' : ''}${esc(c.label)}</button>`).join('')}</div>${giu}`;
 }
 // nomi più corti solo per le caselle piccole
-const CORTI = { prezzo: 'Prezzo Giusto', onda: 'Stessa onda', tram: 'Trauma del Tram', emoji: 'Indovina Emoji', stage: 'Quiz di Fabio', fuga: 'Fuga dal Pianeta', montagna: 'Sopravvi\u00ADvenza' };
+const CORTI = { prezzo: 'Prezzo Giusto', onda: 'Stessa onda', tram: 'Trauma del Tram', emoji: 'Indovina dall\'Emoji', stage: 'Quiz di Fabio', fuga: 'Fuga dal Pianeta', montagna: 'Sopravvi\u00ADvenza' };
 
 async function toccoCapo(e) {
   const b = e.target.closest('button'); if (!b) return;
