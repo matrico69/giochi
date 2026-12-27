@@ -211,3 +211,6 @@ button.fg-carta:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6
 .fg-sf { flex: none; display: flex; justify-content: space-between; padding: 3px 2px; }
 .fg-sf button { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #EADBC6; } .fg-sf .on { box-shadow: 0 0 0 3px var(--ink); }
 .fg-o.t-icona .ic { width: 62px; }
+/* nella stessa fila disegni e nomi partono dall'alto e i prezzi stanno in fondo: così sono tutti alla stessa altezza anche se un nome va su due righe */
+.fg-lista:not(.larga) .fg-o { justify-content: flex-start; } .fg-lista:not(.larga) .fg-o > small { margin-top: auto; } .fg-o.t-icona > b { min-height: 2.2em; }
+.fg-o.t-icona { padding: 10px 4px 6px; gap: 6px; } .fg-lista .fg-o.t-icona .ic { width: 66px; }
