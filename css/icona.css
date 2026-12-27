@@ -5,3 +5,13 @@
 .ic-casa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; background: linear-gradient(150deg, #7F5CFF, #FF7AA8 60%, #FFB46B); }
 .ic-casa .ic { box-shadow: 0 10px 24px -8px rgba(8, 4, 30, .55); margin-bottom: 8px; }
 .ic-casa b { font-size: 16px; } .ic-casa small { font-size: 14px; opacity: .9; }
+
+/* pagina "Mettila sulla Home" (js/icona-home.js) */
+.ic-pag { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: #FFF7EC; color: #2A1840; font: 700 17px/1.35 'Nunito', system-ui, sans-serif; padding: calc(18px + env(safe-area-inset-top)) max(18px, calc(50vw - 200px)) calc(100px + env(safe-area-inset-bottom)); }
+.ic-pag h1 { font: 700 28px/1.1 'Fredoka', system-ui, sans-serif; text-align: center; margin: 0 0 14px; }
+.ic-pag .ic-casa { border-radius: 28px; padding: 24px 20px 18px; --l: 120px; }
+.ic-pag ol { list-style: none; counter-reset: n; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.ic-pag li { counter-increment: n; background: #fff; border-radius: 20px; box-shadow: 0 4px 0 #EADBC6; padding: 13px 16px 13px 60px; position: relative; }
+.ic-pag li::before { content: counter(n); position: absolute; left: 14px; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: #FFE7A3; display: grid; place-items: center; font: 700 19px 'Fredoka', system-ui; }
+.ic-pag > a { display: block; text-align: center; padding: 16px; color: #6E5E8C; }
+body:not(.pronta) .ic-pag ol { visibility: hidden; }

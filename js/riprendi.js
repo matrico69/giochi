@@ -1,7 +1,7 @@
-// Prima apertura dall'icona sulla Home: riprende chi sei dal cookie lasciato in Safari da icona.html (js/icona-home.js).
+// Prima apertura dall'icona sulla Home: riprende chi sei dal cookie lasciato in Safari da js/icona-home.js.
 // Script normale (non modulo), va caricato prima di js/phone.js.
 (function () {
-  if (!navigator.standalone && !matchMedia('(display-mode: standalone)').matches && !matchMedia('(display-mode: fullscreen)').matches) return;
+  if (!window.nellApp) return;
   try {
     var m = document.cookie.match(/(?:^|; )caciara-io=([^;]+)/); if (!m) return;
     var io = JSON.parse(decodeURIComponent(m[1]));

@@ -2,43 +2,10 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <script>
-    // di riserva: se il telefono apre l'app su questa pagina, si va dritti al gioco
-    if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('play.html');
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFF7EC">
-  <!-- manifest senza icone (vale quella scelta): l'app parte da play.html, senza passaggi, se no iOS la apre nel browser -->
-  <link rel="manifest" href="manifest-icona.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Caciara">
-  <link id="icona" rel="apple-touch-icon" sizes="180x180" href="icona.png">
   <title>Caciara</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap">
-  <link rel="stylesheet" href="css/icona.css">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #FFF7EC; color: #2A1840; font: 700 18px/1.4 'Nunito', system-ui, sans-serif; }
-    main { max-width: 430px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom)); }
-    h1 { font: 700 30px/1.1 'Fredoka', system-ui, sans-serif; text-align: center; margin: 0 0 18px; }
-    .ic-casa { border-radius: 28px; padding: 30px 20px 22px; --l: 132px; }
-    ol { list-style: none; counter-reset: n; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-    li { counter-increment: n; background: #fff; border-radius: 20px; box-shadow: 0 4px 0 #EADBC6; padding: 14px 16px 14px 60px; position: relative; }
-    li::before { content: counter(n); position: absolute; left: 14px; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: #FFE7A3; display: grid; place-items: center; font: 700 19px 'Fredoka', system-ui; }
-    body:not(.pronta) ol { visibility: hidden; }
-  </style>
+  <!-- vecchio indirizzo delle prime icone (28/12/2026): ora si fa tutto in play.html?icona=… -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>location.replace('play.html');</script>
 </head>
-<body>
-  <main>
-    <h1>Mettila sulla Home</h1>
-    <div class="ic-casa"><div id="ante"></div><b>Caciara</b><small id="chi"></small></div>
-    <ol id="passi">
-      <li>Tocca <b>Condividi</b>. Se non lo vedi, è dentro <b>•••</b></li>
-      <li>Tocca <b>Aggiungi alla schermata Home</b>. Se c'è <b>Apri come app web</b>, lascialo acceso</li>
-      <li>Apri Caciara dall'icona nuova, poi togli quella vecchia</li>
-    </ol>
-  </main>
-  <script type="module" src="js/icona-home.js"></script>
-</body>
+<body></body>
 </html>

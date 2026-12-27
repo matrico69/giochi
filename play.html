@@ -8,8 +8,14 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Caciara">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" href="icona.png">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link id="icona" rel="apple-touch-icon" sizes="180x180" href="icona.png">
+  <script>
+    // ?icona=… = icona col proprio personaggio (js/icona-home.js). Lì niente manifest: ogni icona riparte dal SUO indirizzo,
+    // diverso dalle altre Caciara già sulla Home, e senza cambi di pagina (se no l'iPhone può aprirla in Safari)
+    window.daIcona = new URLSearchParams(location.search).has('icona');
+    window.nellApp = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+    if (!daIcona) document.write('<link rel="manifest" href="manifest.webmanifest">');
+  </script>
   <title>Caciara · gioca</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
   <link rel="stylesheet" href="css/theme.css">
@@ -93,6 +99,6 @@
 
   <script src="js/riprendi.js"></script>
   <script src="js/orologio.js"></script>
-  <script type="module" src="js/phone.js"></script>
+  <script type="module">import(daIcona && !nellApp ? './js/icona-home.js' : './js/phone.js');</script>
 </body>
 </html>

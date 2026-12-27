@@ -1,7 +1,7 @@
 // ============================================================
 //  icona.js — l'icona di Caciara sulla schermata Home col proprio personaggio.
 //  Scelta: shop del telefono, scheda 📱 Icona (js/fogli.js). Si mette dalla
-//  pagina icona.html, aperta in Safari (js/icona-home.js).
+//  pagina play.html?icona=…, aperta in Safari (js/icona-home.js).
 //  Il centro è quello dei mezzi busti scelti da Marco (bustoDi).
 // ============================================================
 import { PG, bustoDi } from './avatar.js';
@@ -42,10 +42,10 @@ export async function pngIcona({ pg, skin, sf = 0 }, lato = 180) {
 const impacca = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
 export const spacchetta = t => { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t), c => c.charCodeAt(0)))); } catch (e) { return null; } };
 
-/** Apre icona.html in Safari. io = { pid, profilo, pin } del telefono */
+/** Apre la pagina per aggiungerla, in Safari. io = { pid, profilo, pin } del telefono */
 export function apriPaginaIcona({ pg, skin, sf }, io) {
-  const u = new URL('../icona.html', import.meta.url);
-  u.search = new URLSearchParams({ pg, skin, sf }); if (io?.pid) u.hash = encodeURIComponent(impacca(io));
+  const u = new URL('../play.html', import.meta.url);
+  u.search = new URLSearchParams({ icona: [pg, skin, sf].join('.'), n: Date.now().toString(36) });   // n: ogni icona ha un indirizzo tutto suo if (io?.pid) u.hash = encodeURIComponent(impacca(io));
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (!(comeApp() && iOS && u.protocol === 'https:')) { if (!window.open(u.href, '_blank')) location.href = u.href; return; }
   // dall'app della Home bisogna passare a Safari; se l'iPhone non lo apre, si copia il link
