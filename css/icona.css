@@ -1,0 +1,7 @@
+/* icona della schermata Home (js/icona.js): anteprima nello shop e in icona.html */
+.ic { position: relative; display: block; width: var(--l, 100%); aspect-ratio: 1; border-radius: 22.5%; overflow: hidden; isolation: isolate; background: radial-gradient(circle, var(--a), var(--b)); }
+.ic::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-conic-gradient(from 90deg, rgba(255,255,255,.16) 0 15deg, transparent 0 30deg); }
+.ic img { position: absolute; display: block; max-width: none; pointer-events: none; }
+.ic-casa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; background: linear-gradient(150deg, #7F5CFF, #FF7AA8 60%, #FFB46B); }
+.ic-casa .ic { box-shadow: 0 10px 24px -8px rgba(8, 4, 30, .55); margin-bottom: 8px; }
+.ic-casa b { font-size: 16px; } .ic-casa small { font-size: 14px; opacity: .9; }
