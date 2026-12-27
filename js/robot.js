@@ -154,6 +154,14 @@ export function robot(frame, { velocita = 1 } = {}) {
     const sab = qa(view, '.ptp-sb:not([disabled])');
     if (q(view, '.ptp-sab')) { if (sab.length && prob(.04)) evento(win, caso(sab), 'pointerdown'); return; }
 
+    // ================= CHE COLORE È? =================
+    const clOk = q(view, '#clp-ok');
+    if (clOk) {
+      const cas = qa(view, '.clp-zoom button:not([disabled])');
+      if (clOk.disabled && !q(view, '.clp-zoom .sel') && prob(.06)) premi(win, caso(cas)); else if (!clOk.disabled && prob(.1)) clOk.click();
+      return;
+    }
+
     // ================= DJ GUERRA =================
     const form = q(view, '.djp-form');
     if (form) {

@@ -24,6 +24,7 @@ export default [
   'pavimento',
   'spie',
   'onda',
+  'colore',
   'mimo',
   'tram',
   'emoji',

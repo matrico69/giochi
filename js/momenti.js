@@ -125,6 +125,9 @@ export const MOMENTI = {
     M('🎛️', 'Impostazioni', '.od-setup'), M('💭', 'Il sensitivo pensa', c('salta')), M('🎯', 'Si punta', c('svela'), { tasti: ['gm-indizio'] }), M('🎉', 'Svelato', '.od-scena.svela', { dopo: 3500, tasti: ['gm-indizio'] }),
     M('🔴', 'A squadre: svelato', '.od-scena.svela', { prima: ricordi('onda', { modo: 'squadre' }), dopo: 3500, tasti: ['gm-indizio'] }),
   ]),
+  colore: con(['via'], [
+    M('🎛️', 'Impostazioni', '.cl-setup'), M('👂', 'Si ascolta l\'indizio', c('detto')), M('📍', 'Si sceglie la casella', c('chiudi'), { tasti: ['detto'] }), M('🥁', 'I segnalini', '.cl-ped', { tasti: ['detto'], dopo: 2200 }), M('🎉', 'Svelato', '.cl-gioco.svelato', { tasti: ['detto'], dopo: 2500 }),
+  ]),
   mimo: con(['via', 'basta'], [
     M('👥', 'Squadre', '.mi-setup'), M('✍️', 'Tutti scrivono', c('basta'), { prima: ricordi('mimo', { fonte: 'loro' }), tasti: ['via'] }), M('🙋', 'Chi mima', c('go')), M('🎭', 'Si mima', c('resa'), { tasti: ['go'] }),
     M('✅', 'Indovinata', '.mi-esito.ok', { tasti: ['go', 'si'] }), M('❌', 'Non indovinata', '.mi-esito.ko', { tasti: ['go', 'resa'] }),
