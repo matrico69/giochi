@@ -19,16 +19,35 @@ const LETTERE = 'ABCDEF';
 const VOTO = ['si', 'no', 'ok', 'sale', 'scende'], PREPARA = ['modo', 'scambio', 'file', 'prova', 'dacapo', 'abito', 'cambia', 'esci'];
 const schermo = matchMedia('(min-width: 740px) and (min-height: 560px)');
 
-export function pannelloNuovo({ cmd, tocca, fmt }) {
-  let st = null, root = null, lato = true, menu = false, prepara = false, musica = 0, passo = Number(localStorage.getItem('caciara-gm-passo') || 1);
+export function pannelloNuovo({ cmd, tocca, fmt, manda }) {
+  let st = null, root = null, lato = true, menu = false, prepara = false, passo = Number(localStorage.getItem('caciara-gm-passo') || 1);
   const html = {};                          // ultimo disegno di ogni zona: si tocca il DOM solo se cambia (se no il dito perde il tasto)
 
   function crea() {
-    root = el('<div class="gn"><header><div data-z="testa"></div><div data-z="tasti"></div></header><div class="gn-mezzo"><main data-z="centro"></main><aside><div data-z="tempo"></div><div data-z="gente"></div></aside></div><footer data-z="piede"></footer><div data-z="menu"></div></div>');
+    root = el('<div class="gn"><header><div data-z="testa"></div><div class="gn-tasti"><span class="chip dark gn-st"></span><div class="gn-pv"><div><button class="ico-vol" data-vol="musica" aria-label="Volume musica">🎵</button><button class="ico-vol" data-vol="emote" aria-label="Volume emote">🔔</button><span><input type="range" min="0" max="100" step="1" aria-label="Volume"><small></small></span></div></div><button class="chip dark" data-f="menu">☰ Menù</button><i class="cdot"></i></div></header><div class="gn-mezzo"><main data-z="centro"></main><aside><div data-z="tempo"></div><div data-z="gente"></div></aside></div><footer data-z="piede"></footer><div data-z="menu"></div></div>');
     document.body.append(root);
     root.addEventListener('click', e => { const b = e.target.closest('[data-a],[data-f]'); if (b && !b.disabled) b.dataset.f ? fai(b.dataset.f, b.dataset.v) : tocca(trova(b.dataset.a)); });
-    // 🎵 il cursore passa il valore a quello del pannello di sempre (js/gm.js), che lo manda alla TV
-    for (const t of ['input', 'change']) root.addEventListener(t, e => { if (e.target.type !== 'range') return; musica = Date.now(); const v = document.querySelector('#g-musica'); v.value = e.target.value; v.dispatchEvent(new Event(t)); });
+    pillola();
+  }
+  // ---------------- 🎵 🔔 pillola del volume: come quella del capo lobby (js/phone.js) ma in orizzontale ----------------
+  // toccata un'icona l'altra si chiude ed esce il cursore; si richiude ritoccandola o toccando QUALSIASI altra cosa
+  const VOLUMI = { musica: ['musica-vol', () => st.musicaVol ?? .35], emote: ['emote-vol', () => st.emoteVol ?? .5] };
+  let aperto = null, mosso = 0;
+  function pillola() {
+    const p = root.querySelector('.gn-pv > div'), r = p.querySelector('input');
+    let ultimo = 0;
+    const apri = k => { aperto = k; mosso = 0; p.classList.toggle('slider', !!k); if (k) p.querySelectorAll('[data-vol]').forEach(b => b.classList.toggle('su', b.dataset.vol === k)); volumi(); };
+    p.addEventListener('click', e => { const k = e.target.closest('[data-vol]')?.dataset.vol; if (k) { sfx.click(); apri(aperto ? null : k); } });
+    document.addEventListener('pointerdown', e => { if (aperto && !p.contains(e.target)) apri(null); }, true);
+    const invia = () => { if (aperto) manda(VOLUMI[aperto][0], r.value / 100); };
+    r.addEventListener('input', () => { mosso = Date.now(); p.querySelector('.su')?.classList.toggle('zero', r.value === '0'); p.querySelector('small').textContent = r.value + '%'; if (mosso - ultimo > 120) { ultimo = mosso; invia(); } });
+    r.addEventListener('change', invia);
+  }
+  function volumi() {
+    if (Date.now() - mosso < 1500) return;   // mai mentre il dito ci è sopra
+    const p = root.querySelector('.gn-pv');
+    for (const [k, [, leggi]] of Object.entries(VOLUMI)) p.querySelector(`[data-vol="${k}"]`).classList.toggle('zero', !Math.round(leggi() * 100));
+    if (aperto) { const v = Math.round(VOLUMI[aperto][1]() * 100); p.querySelector('input').value = v; p.querySelector('small').textContent = v + '%'; }
   }
   const metti = (z, h) => { if (html[z] !== h) { html[z] = h; root.querySelector(`[data-z="${z}"]`).innerHTML = h; } };
   const comandi = () => (st.game.controls || []).filter(x => x.id !== 'next');
@@ -46,7 +65,7 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
       return;
     }
     else if (f === 'timer') { const [action, sec] = v.split(' '); return cmd('timer', { action, sec: +sec || 10 }); }
-    else if (f === 'vecchio') return document.querySelector(v).click();     // emote, tema, aggiorna, codice, schermo intero
+    else if (f === 'vecchio') return document.querySelector(v).click();     // tema, aggiorna, codice, schermo intero
     else if (f === 'lobby') { if (!confirm('Tornare alla lobby? Il gioco finisce.')) return; menu = false; return cmd('lobby'); }
     else return cmd(f);
     disegna();
@@ -109,8 +128,8 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
     root.classList.toggle('stretto', !lato);
 
     metti('testa', `<div class="logo mini">CACIARA</div><h1>${esc(v?.testa || g.nome)}</h1>${v?.passi ? `<div class="gn-passi">${v.passi.map(n => `<i class="${n === v.ora ? 'ora' : v.fatti?.includes(n) ? 'si' : ''}">${n}</i>`).join('')}</div>` : ''}`);
-    metti('tasti', `${v?.passi ? '' : `<span class="chip dark gn-st">Stanza ${esc(st.code)}</span>`}<label class="chip dark">🎵 <input type="range" min="0" max="100" step="1" aria-label="Volume della musica"></label><button class="chip dark" data-f="menu">☰ Menù</button><i class="cdot"></i>`);
-    if (typeof st.musicaVol === 'number' && Date.now() - musica > 1500) root.querySelector('input[type=range]').value = Math.round(st.musicaVol * 100);   // mai mentre il dito ci è sopra
+    const stanza = root.querySelector('.gn-st'); stanza.hidden = !!v?.passi; stanza.textContent = 'Stanza ' + st.code;
+    volumi();
 
     const aperto = v?.aperto || prepara, info = g.info && !(v?.passi && q) && g.info !== v?.testa ? `<p class="gn-info">${esc(g.info)}</p>` : '';
     const corpo = griglia(q, gr, v), dom = domanda(q, v?.conta);
@@ -141,7 +160,7 @@ export function pannelloNuovo({ cmd, tocca, fmt }) {
       <button class="gn-b" ${classifica ? 'data-a="classifica"' : 'data-f="scores"'}>📊 Classifica</button><button class="btn giallo gn-via" ${p.a ? `data-a="${esc(p.a)}"` : p.f ? `data-f="${p.f}"` : 'disabled'}><span>${esc(p.t)}</span></button>`);
 
     metti('menu', !menu ? '' : `<button class="gn-velo" data-f="menu" aria-label="Chiudi il menù"></button><section class="gn-menu"><h2>Menù</h2><button class="gn-b" data-f="menu">✕ Chiudi</button>
-      <button class="gn-b" data-f="vecchio" data-v="#g-emote">${st.emoteMute ? '🔇 Emote mute' : '🔊 Emote accese'}</button><button class="gn-b" data-f="vecchio" data-v="#g-tema">🎨 Tema: ${esc(st.tema || 'notte')}</button>
+      <button class="gn-b" data-f="vecchio" data-v="#g-tema">🎨 Tema: ${esc(st.tema || 'notte')}</button>
       <button class="gn-b" data-f="vecchio" data-v="#g-agg">🔄 Aggiorna</button><button class="gn-b" data-f="vecchio" data-v="#g-cod">🔑 Codice ${esc(st.code)}</button>
       <button class="gn-b" data-f="vecchio" data-v="#g-fs">⛶ Schermo intero</button><button class="btn corallo" data-f="lobby"><span>🏠 Torna alla lobby</span></button></section>`);
   }

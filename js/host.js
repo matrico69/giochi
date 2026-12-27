@@ -9,7 +9,7 @@ import { createHost, randomCode, randomId, pageUrl, isLocal } from './net.js';
 import { renderAvatar, renderBust, COLORI, lighter, PG, normalizzaAvatar } from './avatar.js';
 import { avviaTrailer } from './trailer.js';
 import { musica, suonaInGioco } from './musica.js';
-import { $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom, bottoneSchermoIntero, keepAwake } from './ui.js';
+import { impostaVolEmote, $, $$, el, esc, toast, confetti, sfx, audio, qrSvg, sleep, toggleFullscreen, ricaricaTutto, caricaSuoniCustom, bottoneSchermoIntero, keepAwake } from './ui.js';
 import { mountCreator } from './creator.js';
 import ELENCO from '../giochi/elenco.js';
 import { ATTESA_EMOTE, trovaEmote, specialeDi, fusioniPer, trovaFusione, chiaveSkin } from './emote.js';
@@ -34,7 +34,7 @@ const S = {
   nextWaiters: [],
   rivincita: null, vogliaRivincita: false,   // 🔁 ultimo gioco finito
   ricordi: (() => { try { return JSON.parse(sessionStorage.getItem('caciara-ricordi')) || {}; } catch (e) { return {}; } })(),      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
-  emoteMute: false,
+  emoteMute: false, emoteVol: .5,      // .5 = il volume di sempre, 0 = zitte (si vedono lo stesso)
   torneo: null,         // modalità torneo: { totali: {pid: punti}, partite: [{ nome, icona, punti: {pid: n}, vince }] }     // il game master ha silenziato le emote
   capo: sessionStorage.getItem('caciara-capo') || null,   // capo lobby (votato dai telefoni) quando non c'è il game master
   votoCapo: null,
@@ -943,7 +943,7 @@ function capoSync(now) {
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
       rivincita: infoRivincita(),
-      emoteMute: !!S.emoteMute,
+      emoteMute: !!S.emoteMute, emoteVol: S.emoteVol,
       musicaVol: musica.vol,
     } : null;
     net.send(capo.peer, { ...base, stato });
@@ -954,7 +954,7 @@ function capoSync(now) {
 function comandoCapo(pid, m) {
   if (pid !== S.capo || gmCollegato() || S.votoCapo) return;
   const ok = {
-    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
+    next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'emote-vol': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
     slot: S.screen === 'lobby' && !S.overlay, 'foto-ricordo': S.screen === 'lobby' && !S.overlay, albo: S.screen === 'lobby', wrapped: S.screen === 'lobby' && !S.overlay,
     lobby: S.screen === 'game', rivincita: !!S.rivincita, select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
@@ -1282,12 +1282,24 @@ function emojiVolante(box, emoji) {
   box.appendChild(f); setTimeout(() => f.remove(), 1900);
   box.classList.add('con-emo'); clearTimeout(box._emo); box._emo = setTimeout(() => box.classList.remove('con-emo'), 2300);
 }
-function setEmoteMute(v) {
-  S.emoteMute = v;
-  for (const [peerId, w] of S.peers) if (w.kind === 'player') net.send(peerId, { t: 'emote-stato', on: !v });
-  toast(v ? '🔇 Audio delle emote spento' : '🔊 Audio delle emote acceso');
+// 🔔 volume delle emote 0..1 (salvato su questa TV, ma mai lo zero: la sera dopo si riparte con l'audio)
+const K_VOL_EMOTE = 'caciara-emote-vol';
+const volEmoteSalvato = () => { const v = Number(localStorage.getItem(K_VOL_EMOTE)); return v > 0 && v <= 1 ? v : .5; };
+let tVolEmote;
+S.emoteVol = volEmoteSalvato(); impostaVolEmote(S.emoteVol * 2);
+function setEmoteVol(v) {
+  v = Math.max(0, Math.min(1, Number(v) || 0));
+  S.emoteVol = v; impostaVolEmote(v * 2);
+  // si salva quando il dito si ferma: trascinando fino a zero resta ricordato il volume di prima
+  clearTimeout(tVolEmote); if (v) tVolEmote = setTimeout(() => localStorage.setItem(K_VOL_EMOTE, String(v)), 1000);
+  if (S.emoteMute !== !v) {
+    S.emoteMute = !v;
+    for (const [peerId, w] of S.peers) if (w.kind === 'player') net.send(peerId, { t: 'emote-stato', on: !!v });
+    toast(v ? '🔊 Audio delle emote acceso' : '🔇 Audio delle emote spento');
+  }
   gmSync();
 }
+const setEmoteMute = v => setEmoteVol(v ? 0 : volEmoteSalvato());
 
 // ---------- intermezzi animati ----------
 // pause più lunghe tra una scena e l'altra (richiesta di Marco: i cambi erano troppo veloci)
@@ -1595,6 +1607,7 @@ function handleGM(m) {
       else if (m.azione === 'chiudi' && !S.overlay) chiudiTorneo();
       break;
     case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
+    case 'emote-vol': setEmoteVol(m.v); break;
     case 'musica-vol': musica.volume(m.v); gmSync(); break;
     case 'griglia': if (S.screen === 'lobby') chiudiVetrina(); break;
     case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
@@ -1630,7 +1643,7 @@ function gmSync(now) {
       game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, vista: S.current.vista, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio, nuovo: !!S.current.meta.pannelloNuovo } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
       tema: document.documentElement.dataset.tema || 'notte', temi: TEMI,
-      emoteMute: S.emoteMute,
+      emoteMute: S.emoteMute, emoteVol: S.emoteVol,
       musicaVol: musica.vol,
       rivincita: infoRivincita(),
       torneo: S.torneo ? { partite: S.torneo.partite.map(g => g.icona + ' ' + g.nome), classifica: classificaTorneo().map(r => ({ id: r.p.id, name: r.p.name, punti: r.punti })) } : null,

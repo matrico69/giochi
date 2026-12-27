@@ -76,6 +76,12 @@ input { font: inherit; }
   letter-spacing: .02em;
 }
 
+/* ---------- 🎵 🔔 icone del volume: a zero compare la barra rossa (pillole di iPad e capo lobby) ---------- */
+.ico-vol { position: relative; overflow: hidden; }
+.ico-vol::after { content: ''; position: absolute; left: 10%; right: 10%; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; background: #E5262F; box-shadow: 0 0 0 1.5px #fff;
+  transform: rotate(-45deg) scaleX(0); opacity: 0; transition: transform .22s cubic-bezier(.2,1.4,.4,1), opacity .1s; }
+.ico-vol.zero::after { transform: rotate(-45deg) scaleX(1); opacity: 1; }
+
 /* ---------- carte ---------- */
 .card {
   background: var(--card); color: var(--ink);

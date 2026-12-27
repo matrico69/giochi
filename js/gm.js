@@ -258,7 +258,7 @@ function drawPlayers() {
 }
 
 // i giochi con `pannelloNuovo: true` usano il pannello senza scorrimento (js/gm-nuovo.js)
-const nuovo = pannelloNuovo({ cmd, tocca, fmt });
+const nuovo = pannelloNuovo({ cmd, tocca, fmt, manda: (cmd, v) => room?.send({ t: 'gm', cmd, v }) });
 // app dalla schermata Home: iPadOS sfoca una striscia in alto, il contenuto parte sotto (css/gm.css)
 document.body.classList.toggle('da-home', !!navigator.standalone || matchMedia('(display-mode: standalone)').matches);
 // da app Safari dà una pagina più bassa dello schermo (manca la barra dell'ora): lo sfondo usa l'altezza vera, se no sotto resta una fascia

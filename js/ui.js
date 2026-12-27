@@ -83,7 +83,7 @@ export const audio = {
 };
 // volume dei suoni sintetizzati: le emote passano da conScala() e suonano più basse
 let scalaVol = 1;
-function conScala(s, f) { const p = scalaVol; scalaVol = s; try { return f(); } finally { scalaVol = p; } }
+function conScala(s, f) { if (!s) return; const p = scalaVol; scalaVol = s; try { return f(); } finally { scalaVol = p; } }
 function tone(freq, { dur = .12, type = 'sine', vol = .18, when = 0, slide = 0 } = {}) {
   if (muted) return;
   vol *= scalaVol;
@@ -271,6 +271,9 @@ const nuovoCtx = () => (actx ||= new (window.AudioContext || window.webkitAudioC
 // Le emote (anche speciali e fusioni) poi suonano molto più basse: VOL_EMOTE.
 export const VOLUME_GIUSTO = .16;           // ~ -16 dBFS
 export const VOL_EMOTE = .3;
+// volume delle emote scelto dal game master o dal capo: 1 = quello di sempre, 2 = il doppio, 0 = zitte
+let volEmote = 1;
+export const impostaVolEmote = v => { volEmote = v; };
 export function guadagnoNormale(buf, obiettivo = VOLUME_GIUSTO) {
   try {
     const ch = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i));
@@ -300,13 +303,13 @@ function suonaCustom(chiave) {
   if (!c?.buf || muted) return false;
   audio.unlock();
   const src = actx.createBufferSource(), g = actx.createGain();
-  src.buffer = c.buf; g.gain.value = volumeDi(chiave);
+  src.buffer = c.buf; g.gain.value = volumeDi(chiave) * (fattore(chiave) === 1 ? 1 : volEmote);
   src.connect(g).connect(actx.destination); src.start(); src.stop(actx.currentTime + DURATA_MAX);
   return true;
 }
 for (const k of Object.keys(ORIGINALI)) if (k !== 'tickSu') sfx[k] = (...a) => suonaCustom('gioco:' + k) || ORIGINALI[k](...a);
-const emoteFabbrica = id => conScala(VOL_EMOTE, () => (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)());
-const specialeFabbrica = nome => conScala(VOL_EMOTE, () => (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)());
+const emoteFabbrica = id => conScala(VOL_EMOTE * volEmote, () => (SUONI_EMOTE[id] || SUONI_EMOTE.saluta)());
+const specialeFabbrica = nome => conScala(VOL_EMOTE * volEmote, () => (SUONI_SPECIALI[nome] || SUONI_SPECIALI.fanfara)());
 sfx.emote = id => suonaCustom('emote:' + id) || emoteFabbrica(id);
 sfx.speciale = (nome, skin) => (skin && suonaCustom('speciale:' + skin)) || specialeFabbrica(nome);
 sfx.fusione = (id, nome) => suonaCustom('fusione:' + id) || specialeFabbrica(nome);

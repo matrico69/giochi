@@ -21,12 +21,20 @@ body.nuovo #g-panel { visibility: hidden; height: 0; min-height: 0; padding: 0; 
 
 /* in alto */
 .gn > header { flex: none; height: 44px; display: flex; align-items: center; gap: 14px; }
-.gn [data-z="testa"] { flex: 1; min-width: 0; } .gn [data-z="tasti"] { flex: none; }
-.gn [data-z="testa"], .gn [data-z="tasti"] { display: flex; align-items: center; gap: 12px; height: 100%; }
+.gn [data-z="testa"] { flex: 1; min-width: 0; } .gn-tasti { flex: none; }
+.gn [data-z="testa"], .gn-tasti { display: flex; align-items: center; gap: 12px; height: 100%; }
 .gn .logo.mini { flex: none; font-size: 32px; filter: drop-shadow(0 2px 0 #B8433F) drop-shadow(0 4px 0 #5B1F45); }
 .gn h1 { font: 700 23px var(--font-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: 6px; }
+.gn .gn-st[hidden] { display: none; }
 .gn .chip { height: 40px; padding: 0 15px; font-size: 16px; white-space: nowrap; }
-.gn input[type=range] { width: 130px; height: 40px; margin: 0; accent-color: #FFD25C; touch-action: none; }
+/* 🎵 🔔 pillola del volume: il posto è fisso, aperta si allunga a sinistra sopra il titolo */
+.gn-pv { position: relative; z-index: 6; flex: none; width: 102px; height: 46px; }
+.gn-pv > div { position: absolute; right: 0; top: 0; height: 46px; display: flex; align-items: center; padding: 0 5px; border-radius: 999px; background: #fff; box-shadow: 0 4px 0 #EADBC6, 0 12px 28px rgba(42,24,64,.3); overflow: hidden; }
+.gn-pv button { flex: none; width: 46px; padding: 0; height: 38px; border-radius: 50%; font-size: 21px; line-height: 1.3; display: grid; place-items: center; transition: width .28s, opacity .2s, background .2s; }
+.gn-pv .slider button:not(.su) { width: 0; opacity: 0; pointer-events: none; } .gn-pv .slider .su { background: #FFE7A3; }
+.gn-pv span { width: 0; opacity: 0; display: flex; align-items: center; gap: 8px; overflow: hidden; transition: width .3s cubic-bezier(.2,1,.3,1), opacity .2s; } .gn-pv .slider span { width: 214px; opacity: 1; }
+.gn-pv input { flex: none; width: 150px; height: 38px; margin: 0 0 0 10px; accent-color: #F5B800; touch-action: none; }
+.gn-pv small { flex: none; width: 44px; font-size: 14px; font-weight: 900; color: var(--ink-soft); }
 .gn .cdot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--menta); box-shadow: 0 0 0 4px #5ED6A833; }
 body:has(#g-dot.off) .gn .cdot { background: var(--corallo); box-shadow: 0 0 0 4px #FF7A6B33; animation: pulse .8s infinite; }
 .gn-passi { display: flex; gap: 5px; flex: none; }
@@ -102,7 +110,7 @@ body:has(#g-dot.off) .gn .cdot { background: var(--corallo); box-shadow: 0 0 0 4
 .gn-velo { position: absolute; inset: 0; width: 100%; background: rgba(16,12,36,.6); }
 .gn-menu { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 18px; width: 440px; padding: 18px 18px 22px; border-radius: 28px; background: #2E2558; border: 1.5px solid rgba(255,255,255,.14); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 body.da-home .gn-menu { top: 56px; }
-.gn-menu h2 { font: 700 25px var(--font-title); align-self: center; } .gn-menu .gn-b, .gn-menu .btn { height: 58px; font-size: 16px; } .gn-menu h2 + .gn-b { height: 46px; }
+.gn-menu h2 { font: 700 25px var(--font-title); align-self: center; } .gn-menu .gn-b, .gn-menu .btn { height: 58px; font-size: 16px; } .gn-menu h2 + .gn-b { height: 46px; } .gn-menu .btn { grid-column: 1 / -1; }
 
 /* poca altezza (Safari con le barre, iPad piccoli) */
 @media (max-height: 740px) { .gn .gn-voto .btn { height: 86px; } .gn .gn-voto .btn.lungo { height: 66px; font-size: 20px; } .gn-r > b { width: 28px; height: 28px; font-size: 16px; } .gn .gn-r { font-size: 18px; } .gn-pic .btn { height: 46px; } .gn-gr { gap: 11px; } }
@@ -112,5 +120,5 @@ body.da-home .gn-menu { top: 56px; }
   .gn .logo.mini { display: none; } .gn-mezzo { grid-template-columns: minmax(0, 1fr) 270px; } .gn-gr.quattro, .gn-gr.cinque { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gn-gr.carte.quattro, .gn-gr.carte.cinque { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gn-prep > div { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 10px; }
   .gn .prow { gap: 5px; padding-inline: 5px; } .gn .prow .avatar { width: 34px; height: 34px; } .gn .prow .nm { font-size: 14px; } .gn .prow .pm { width: 38px; font-size: 15px; } .gn .prow .sc { min-width: 30px; font-size: 17px; } .gn-gt .steps button { padding: .4em .36em; font-size: 13px; }
-  .gn .gn-voto .btn { font-size: 24px; } .gn-dom.con-r h2 { font-size: 31px; } .gn-dom em { display: none; } .gn .gn-via { font-size: 20px; } .gn > footer .gn-b { padding: 0 11px; font-size: 15px; } .gn input[type=range] { width: 90px; }
+  .gn .gn-voto .btn { font-size: 24px; } .gn-dom.con-r h2 { font-size: 31px; } .gn-dom em { display: none; } .gn .gn-via { font-size: 20px; } .gn > footer .gn-b { padding: 0 11px; font-size: 15px; }
 }

@@ -648,8 +648,9 @@ function rifaiVoto() {
     .then(ok => { if (ok) { vibrate(20); room?.send({ t: 'capo-avvia' }); } });
 }
 // pillola sotto la ⚙️ (solo icone): comandi da capo, pausa, audio emote, musica (slider), nuova votazione.
-// La ⚙️ apre e richiude; 🎵 trasforma la pillola nello slider del volume, ritoccato torna alle icone.
+// La ⚙️ apre e richiude; 🎵 e 🔔 trasformano la pillola nello slider del volume, ritoccati tornano alle icone.
 // la pillola si chiude ritoccando l'ingranaggio, toccando fuori o scegliendo una voce (tranne 🔔 e 🎵)
+const VOLUMI = { musica: ['musica-vol', () => capo?.stato?.musicaVol ?? .35], emote: ['emote-vol', () => capo?.stato?.emoteVol ?? .5] };
 function chiudiPillola(subito = false) {
   const t = $('#capo-pillola'); if (!t) return;
   if (subito || t.classList.contains('chiude')) { t.remove(); return; }
@@ -665,7 +666,7 @@ function vociPillola() {
   return [...occhi,
     ['comandi', '🎮', 'Comandi da capo'],
     st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Pausa'] : null,
-    ['muto', emoteOn ? '🔔' : '🔕', emoteOn ? 'Spegni audio emote' : 'Riaccendi audio emote'],
+    ['emote', '🔔', 'Volume emote'],
     ['musica', '🎵', 'Volume musica'],
     st.screen !== 'game' && !capo?.voto ? ['voto', '🗳️', 'Rifai la votazione'] : null,
   ].filter(Boolean);
@@ -679,27 +680,40 @@ function aggiornaPillola() {
     // cambiano le voci (es. si entra in gioco e compare la pausa): si rifanno solo i bottoni
     ora.forEach(b => b.remove());
     const slider = t.querySelector('.cp-slider');
-    voci.forEach(([k, e, l]) => t.insertBefore(el(`<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`), slider));
+    voci.forEach(v => { const b = el(bottonePillola(v)); b.classList.toggle('su', v[0] === t._vol); t.insertBefore(b, slider); });
+    if (t._vol && !voci.some(v => v[0] === t._vol)) { t._vol = null; t.classList.remove('slider'); }   // non sono più il capo
+    volumiPillola(t);
     return;
   }
   voci.forEach(([k, e, l], i) => { if (ora[i].textContent !== e) ora[i].textContent = e; ora[i].title = l; ora[i].setAttribute('aria-label', l); });
+  volumiPillola(t);
 }
+// barra rossa sulle icone a zero, e lo slider aperto segue la TV (mai mentre lo sto muovendo)
+function volumiPillola(t) {
+  if (Date.now() - (t._mosso || 0) < 1500) return;
+  for (const [k, [, leggi]] of Object.entries(VOLUMI)) t.querySelector(`[data-m="${k}"]`)?.classList.toggle('zero', !Math.round(leggi() * 100));
+  if (t._vol) { const v = Math.round(VOLUMI[t._vol][1]() * 100); t.querySelector('input').value = v; t.querySelector('.cp-slider small').textContent = v + '%'; }
+}
+const bottonePillola = ([k, e, l]) => `<button data-m="${k}" class="${VOLUMI[k] ? 'ico-vol' : ''}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`;
 function apriPillola() {
-  const st = capo?.stato || {};
   const voci = vociPillola();
-  const vol = Math.round((st.musicaVol ?? .35) * 100);
   $('#capo-pillola')?.remove();
-  const t = el(`<div id="capo-pillola">${voci.map(([k, e, l]) => `<button data-m="${k}" aria-label="${esc(l)}" title="${esc(l)}">${e}</button>`).join('')}
-    <div class="cp-slider"><div class="cp-bin"><input type="range" min="0" max="100" step="1" value="${vol}" aria-label="Volume musica"></div><small>${vol}%</small></div></div>`);
-  document.body.appendChild(t);
+  const t = el(`<div id="capo-pillola">${voci.map(bottonePillola).join('')}
+    <div class="cp-slider"><div class="cp-bin"><input type="range" min="0" max="100" step="1" aria-label="Volume"></div><small></small></div></div>`);
+  document.body.appendChild(t); volumiPillola(t);
   const r = t.querySelector('input'), num = t.querySelector('small');
   let ultimo = 0;
-  const manda = () => room?.send({ t: 'capo-cmd', cmd: 'musica-vol', v: r.value / 100 });
-  r.oninput = () => { num.textContent = r.value + '%'; if (Date.now() - ultimo > 120) { ultimo = Date.now(); manda(); } };
+  const manda = () => t._vol && room?.send({ t: 'capo-cmd', cmd: VOLUMI[t._vol][0], v: r.value / 100 });
+  r.oninput = () => { t._mosso = Date.now(); t.querySelector('.su')?.classList.toggle('zero', r.value === '0'); num.textContent = r.value + '%'; if (Date.now() - ultimo > 120) { ultimo = Date.now(); manda(); } };
   r.onchange = manda;
   t.onclick = ev => {
     const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return;
-    if (m === 'musica') { t.classList.toggle('slider'); vibrate(10); return; }
+    if (VOLUMI[m]) {
+      t._vol = t._vol ? null : m; vibrate(10);
+      if (t._vol) { t._mosso = 0; volumiPillola(t); t.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('su', b.dataset.m === m)); }
+      t.classList.toggle('slider', !!t._vol);
+      return;
+    }
     if (m === 'spett') {
       const vuole = !(spettDopo ?? spett);
       chiudiPillola();
@@ -710,10 +724,9 @@ function apriPillola() {
       return;
     }
     vibrate(10);
-    // comandi e pausa chiudono la pillola da soli; campanella e volume la lasciano aperta
+    // le altre voci chiudono la pillola da sole
     if (m === 'comandi') { chiudiPillola(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
     else if (m === 'pausa') { chiudiPillola(); capoCmd({ cmd: 'pause' }); }
-    else if (m === 'muto') { vibrate(20); emoteOn = !emoteOn; aggiornaPillola(); capoCmd({ cmd: 'emote-mute' }); }
     else if (m === 'voto') { chiudiPillola(); rifaiVoto(); }
   };
 }
@@ -722,7 +735,7 @@ $('#b-capo').onclick = e => {
   if ($('#capo-pillola:not(.chiude)')) chiudiPillola(); else apriPillola();
 };
 // toccare QUALSIASI altra cosa fuori dalla pillola la chiude (segnalazione 19/12): restano aperte solo
-// campanella e volume (dentro la pillola) e l'ingranaggio, che la apre e la richiude
+// i due volumi (dentro la pillola) e l'ingranaggio, che la apre e la richiude
 document.addEventListener('pointerdown', e => {
   const t = $('#capo-pillola:not(.chiude)'); if (!t) return;
   if (t.contains(e.target) || e.target.closest('#b-capo')) return;
