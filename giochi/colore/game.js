@@ -59,9 +59,9 @@ export default {
         <h1 class="cl-logo">Che colore è?</h1>
         <p class="cl-sub">Uno vede il <b>colore segreto</b> e dà due indizi a voce. Gli altri lo cercano sulla tavola.</p>
         <div class="cl-esempio">
-          <div><i style="background:${COLORI[13 * COL + 27]}"></i><b>« MELANZANA »</b></div>
-          <div><i style="background:${COLORI[11]}"></i><b>« PISTACCHIO »</b></div>
-          <div><i style="background:${COLORI[3 * COL + 2]}"></i><b>« SALMONE »</b></div>
+          <div><i style="background:${COLORI[1 * COL + 27]}"></i><b>« MELANZANA »</b></div>
+          <div><i style="background:${COLORI[10 * COL + 9]}"></i><b>« PISTACCHIO »</b></div>
+          <div><i style="background:${COLORI[6 * COL + 9]}"></i><b>« SALMONE »</b></div>
         </div>
         <div class="cl-row">
           <div class="cl-box"><h3>Giri</h3><div class="cl-seg">${[1, 2, 3].map(g => `<button class="${giri === g ? 'on' : ''}" data-az="g:${g}">${g}× (${g * n} turni)</button>`).join('')}</div></div>
@@ -200,6 +200,7 @@ export default {
       premio(guida.id, perGuida);
       comeGuida.set(guida.id, (comeGuida.get(guida.id) || 0) + perGuida);
       ctx.phoneWait(guida.id, { title: perGuida ? `+${perGuida} ${perGuida === 1 ? 'punto' : 'punti'}!` : 'Nessuno ci è arrivato 😭', text: perGuida ? 'Segnalini vicini al tuo colore' : `Era ${nome}`, emoji: '🎨', mood: perGuida ? 'felice' : undefined });
+      corridori();
       if (segni.some(s => s.pt === 3)) ctx.confetti({ count: 50 });
       ctx.setControls([{ id: 'next', label: nTurno >= turni.length ? 'Fine' : 'Prossimo turno', icon: '▶️', style: 'menta' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
       await attendi(1500);
@@ -225,11 +226,11 @@ export default {
     // --- disegno TV ---------------------------------------------------------------
     function disegna({ segni = null } = {}) {
       const chi = fase === 'svela' ? ctx.players().filter(p => p.id !== guida.id && (conTel(p) || segni.some(s => s.p.id === p.id))) : cercano();
-      const lato = chi.length > 7 ? 38 : 50;
+      const lato = chi.length > 8 ? 46 : 64;
       const centro = segni
-        ? `<div class="cl-era"><span class="prima">Dove sarà…?</span><span class="dopo"><i style="background:${COLORI[segreto]}"></i>Era <b>${nomeCasella(segreto)}</b></span></div>`
-        : fase === 'indizio' ? `<div class="cl-dice"><span>👂 ${esc(guida.name)} dice</span><b>${PAROLE[giro]}</b></div>`
-          : `<div class="cl-dice"><span>📍 Scegliete dal telefono</span><b>${giro}° SEGNALINO</b></div>`;
+        ? `<div class="cl-era"><span class="prima">Dove sarà…?</span><span class="dopo"><i style="background:${COLORI[segreto]}"></i><b>${nomeCasella(segreto)}</b></span></div>`
+        : fase === 'indizio' ? `<div class="cl-dice"><span>👂 dice</span><b>${PAROLE[giro]}</b></div>`
+          : `<div class="cl-dice"><span>📍 Scegliete</span><b>${giro}° SEGNALINO</b></div>`;
       const numeri = Array.from({ length: COL }, (_, i) => `<span>${i + 1}</span>`).join('');
       const lettere = Array.from({ length: RIG }, (_, r) => `<span>${lettera(r)}</span>`).join('');
       // cornice attorno al colore (raggio in caselle), tagliata ai bordi della tavola
@@ -237,24 +238,93 @@ export default {
         const x1 = Math.max(0, colonna(segreto) - raggio), x2 = Math.min(COL, colonna(segreto) + raggio + 1), y1 = Math.max(0, riga(segreto) - raggio), y2 = Math.min(RIG, riga(segreto) + raggio + 1);
         return `<div class="cl-cornice ${cl}" style="left:${x1 / COL * 100}%;top:${y1 / RIG * 100}%;width:${(x2 - x1) / COL * 100}%;height:${(y2 - y1) / RIG * 100}%"></div>`;
       };
-      // segnalini: sulla stessa casella si aprono un po' a ventaglio
-      const gruppi = new Map();
-      for (const s of segni || []) { if (!gruppi.has(s.c)) gruppi.set(s.c, []); gruppi.get(s.c).push(s); }
-      const pedine = [...gruppi].flatMap(([c, l]) => l.map((s, i) => `<div class="cl-ped" style="left:${(colonna(c) + .5) / COL * 100}%;top:${(riga(c) + .5) / RIG * 100}%;--dx:${(i - (l.length - 1) / 2) * 24}px;--rit:${(s.n - 1) * .9 + i * .12}s">${renderBust(s.p.avatar, { size: 38 })}<i>${s.n}</i></div>`)).join('');
+      const pedine = segni ? segnalini(segni) : '';
+      // pista dei punti come nel gioco vero: 1-25 in alto, 26-50 che torna indietro sotto (dopo 50 si riparte)
+      const pista = Array.from({ length: 50 }, (_, i) => { const n = i < 25 ? i + 1 : 75 - i; const v = Math.round(52 + (n - 1) * 2.7); return `<span style="background:rgb(${v},${v},${v})">${n % 5 ? '' : n}</span>`; }).join('');
       ctx.stage.innerHTML = `<div class="cl cl-gioco">
-        <div class="cl-testa">
-          <div class="cl-guida" data-id="${guida.id}">${renderBust(guida.avatar, { size: 58 })}<div><small>indizi</small><b>${esc(guida.name)}</b></div><em class="pt"></em></div>
-          <div class="cl-centro">${centro}</div>
-          <div class="cl-chi">${chi.map(p => `<div class="cl-g ${pronti.has(p.id) || segni ? 'ok' : ''} ${segni ? 'fermo' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: lato })}<i>✅</i><em class="pt"></em></div>`).join('')}</div>
-          ${fase === 'punta' ? `<div class="cl-tempo">⏱️ <b>${resto}</b></div>` : `<div class="cl-turno">${nTurno}/${turni.length}</div>`}
+        <div class="cl-lato">
+          <div class="cl-guida" data-id="${guida.id}">${renderBust(guida.avatar, { size: 104 })}<b>${esc(guida.name)}</b><em class="pt"></em></div>
+          ${centro}
         </div>
         <div class="cl-tavola">
+          <div class="cl-pista">${pista}</div><div class="cl-marchio">CHE<br>COLORE È?</div>
           <div class="cl-num">${numeri}</div>
           <div class="cl-let">${lettere}</div>
           <div class="cl-griglia">${COLORI.map((h, c) => `<i class="${segni && distanza(c, segreto) > 2 ? 'lontana' : ''}" style="background:${h}"></i>`).join('')}${segni ? cornice(2, 'due') + cornice(1, 'uno') + cornice(0, 'zero') + pedine : ''}</div>
           <div class="cl-let">${lettere}</div>
+          <div class="cl-num sotto">${numeri}</div>
+        </div>
+        <div class="cl-lato">
+          ${fase === 'punta' ? `<div class="cl-tempo">⏱️ <b>${resto}</b></div>` : `<div class="cl-turno">Turno ${nTurno}/${turni.length}</div>`}
+          <div class="cl-chi">${chi.map(p => `<div class="cl-g ${pronti.has(p.id) || segni ? 'ok' : ''} ${segni ? 'fermo' : ''}" data-id="${p.id}">${renderBust(p.avatar, { size: lato })}<i>✅</i><em class="pt"></em></div>`).join('')}</div>
         </div>
       </div>`;
+      corridori();
+    }
+
+    // avatar sulla pista: si creano al primo punto, poi scivolano alla casella nuova
+    function corridori() {
+      const pista = ctx.stage.querySelector('.cl-pista'); if (!pista) return;
+      const posti = new Map();
+      for (const p of ctx.players()) if (p.score > 0) { const n = (p.score - 1) % 50 + 1; if (!posti.has(n)) posti.set(n, []); posti.get(n).push(p); }
+      for (const [n, l] of posti) l.forEach((p, i) => {
+        let c = pista.querySelector(`[data-cor="${p.id}"]`);
+        if (!c) { c = Object.assign(document.createElement('div'), { className: 'cl-cor', innerHTML: renderBust(p.avatar, { size: 32 }) }); c.dataset.cor = p.id; pista.appendChild(c); }
+        const [x, y] = n <= 25 ? [n - 1, 0] : [50 - n, 1], passo = Math.min(16, 40 / l.length);
+        c.style.left = `calc(${(x + .5) * 4}% + ${(i - (l.length - 1) / 2) * passo}px)`; c.style.top = y * 50 + 25 + '%';
+      });
+    }
+
+    // Segnalini: da solo sta sulla sua casella; se sono in tanti sulla stessa, sulla casella resta un
+    // bollino col numero di persone e gli avatar vanno in un fumetto lì vicino, dove copre di meno.
+    function segnalini(segni) {
+      const L = 37, W = COL * L, H = RIG * L;                      // misure della griglia in style.css
+      const cx = c => (colonna(c) + .5) * L, cy = c => (riga(c) + .5) * L;
+      const pedina = (s, i) => `<div class="cl-ped n${s.n}" style="--rit:${((s.n - 1) * .9 + i * .1).toFixed(2)}s">${renderBust(s.p.avatar, { size: 32 })}<i>${s.n}</i></div>`;
+      const gruppi = new Map();
+      for (const s of segni) { if (!gruppi.has(s.c)) gruppi.set(s.c, []); gruppi.get(s.c).push(s); }
+      const ordinati = [...gruppi].sort((a, b) => b[1].length - a[1].length);
+      const area = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+      const quadro = (x, y, w, h, peso) => ({ x1: x - w / 2, x2: x + w / 2, y1: y - h / 2, y2: y + h / 2, peso });
+      const filo = (x1, y1, x2, y2) => Array.from({ length: 14 }, (_, i) => ({ x: x1 + (x2 - x1) * (i + 1) / 15, y: y1 + (y2 - y1) * (i + 1) / 15 }));
+      // cose da non coprire: caselle coi segnalini, il colore segreto e (meno) la sua cornice
+      const base = [...ordinati.map(([c]) => ({ ...quadro(cx(c), cy(c), 36, 36, 4), filo: true })), quadro(cx(segreto), cy(segreto), 56, 56, 4), quadro(cx(segreto), cy(segreto), L * 3, L * 3, .5)];
+      const dentro = (o, p) => p.x > o.x1 && p.x < o.x2 && p.y > o.y1 && p.y < o.y2;
+      const misura = n => { const perRiga = n <= 5 ? n : Math.ceil(n / 2); return [perRiga * 42 + 14, Math.ceil(n / perRiga) * 40 + 14]; };
+      // mette i fumetti uno dopo l'altro, ognuno nel posto migliore rimasto
+      const disponi = folle => {
+        const pieni = [...base], posti = new Map(); let totale = 0;
+        for (const [c, l] of folle) {
+          const x = cx(c), y = cy(c), [w, h] = misura(l.length); let best = null;
+          const ostacoli = pieni.filter(o => o.filo && !dentro(o, { x, y }));
+          for (let dx = -8; dx <= 8; dx++) for (let dy = -7; dy <= 7; dy++) {
+            const bx = x + dx * L, by = y + dy * L, q = quadro(bx, by, w + 8, h + 8);
+            if (q.x1 < 0 || q.y1 < 0 || q.x2 > W || q.y2 > H) continue;
+            let costo = Math.hypot(dx, dy) * 60;
+            for (const o of pieni) costo += area(q, o) * o.peso;
+            if (best && costo >= best.costo) continue;
+            // il filo non deve passare sopra gli altri segnalini né sotto gli altri fumetti
+            costo += filo(x, y, bx, by).filter(p => ostacoli.some(o => dentro(o, p))).length * 1200;
+            if (!best || costo < best.costo) best = { costo, q, x: bx, y: by };
+          }
+          totale += best.costo; posti.set(c, best);
+          pieni.push({ ...best.q, peso: 8, filo: true }, ...filo(x, y, best.x, best.y).map(p => quadro(p.x, p.y, 12, 12, 8)));
+        }
+        return { totale, posti };
+      };
+      // l'ordine conta: se ne provano un po' e si tiene il più pulito
+      const folle = ordinati.filter(([, l]) => l.length > 1);
+      let scelta = disponi(folle);
+      if (folle.length > 1) for (let i = 0; i < 30; i++) { const d = disponi(shuffle(folle)); if (d.totale < scelta.totale) scelta = d; }
+      let fili = '', html = '';
+      for (const [c, l] of ordinati) {
+        const x = cx(c), y = cy(c), st = (a, b) => `left:${a}px;top:${b}px`;
+        if (l.length === 1) { html += `<div class="cl-solo" style="${st(x, y)}">${pedina(l[0], 0)}</div>`; continue; }
+        const [w, h] = misura(l.length), f = scelta.posti.get(c);
+        fili += `<line x1="${x}" y1="${y}" x2="${f.x}" y2="${f.y}"/>`;
+        html += `<div class="cl-conta" style="${st(x, y)}">${l.length}</div><div class="cl-fumetto" style="${st(f.x, f.y)};width:${w}px;height:${h}px">${l.map(pedina).join('')}</div>`;
+      }
+      return `<svg class="cl-fili" viewBox="0 0 ${W} ${H}">${fili}</svg>${html}`;
     }
 
     function azione(id) {
@@ -331,13 +401,13 @@ export default {
       let lx = fermaX(colonna(da0) - 3), ly = fermaY(riga(da0) - 2);
       root.innerHTML = `<div class="clp">
         <p class="clp-tit">${d.giro === 1 ? `Che colore pensa <b>${esc(d.chi)}</b>?` : `Secondo indizio: <b>un'altra casella</b>`}</p>
-        <div class="clp-mappa"><canvas width="${COL}" height="${RIG}"></canvas><div class="lente"></div><u class="m1" hidden></u><u class="m2" hidden></u></div>
+        <div class="clp-mappa"><canvas width="${COL * 24}" height="${RIG * 24}"></canvas><div class="lente"></div><u class="m1" hidden></u><u class="m2" hidden></u></div>
         <div class="clp-zoom"></div>
         <button class="btn big rosa" id="clp-ok" disabled>Tocca una casella</button>
       </div>`;
       const mappa = root.querySelector('.clp-mappa'), lente = root.querySelector('.lente'), zoom = root.querySelector('.clp-zoom'), ok = root.querySelector('#clp-ok');
       const g = root.querySelector('canvas').getContext('2d');
-      COLORI.forEach((h, c) => { g.fillStyle = h; g.fillRect(colonna(c), riga(c), 1, 1); });
+      COLORI.forEach((h, c) => { g.fillStyle = h; g.fillRect(colonna(c) * 24 + 1, riga(c) * 24 + 1, 22, 22); });
       const segno = (el, c) => { el.hidden = c == null; if (c != null) { el.style.left = (colonna(c) + .5) / COL * 100 + '%'; el.style.top = (riga(c) + .5) / RIG * 100 + '%'; } };
       const disegna = () => {
         Object.assign(lente.style, { left: lx / COL * 100 + '%', top: ly / RIG * 100 + '%', width: LC / COL * 100 + '%', height: LR / RIG * 100 + '%' });
