@@ -3,24 +3,13 @@
 <head>
   <meta charset="utf-8">
   <script>
-    // Aperta dall'icona sulla Home: riprende chi sei (cookie lasciato da Safari) e va dritta al gioco.
-    (function () {
-      if (!navigator.standalone && !matchMedia('(display-mode: standalone)').matches) return;
-      try {
-        var m = document.cookie.match(/(?:^|; )caciara-io=([^;]+)/), io = m && JSON.parse(decodeURIComponent(m[1]));
-        if (io && io.pid && !localStorage.getItem('caciara-profilo')) {
-          localStorage.setItem('caciara-pid', io.pid);
-          if (io.profilo) localStorage.setItem('caciara-profilo', JSON.stringify(io.profilo));
-          if (io.pin) localStorage.setItem('caciara-ha-pin', io.pid);
-        }
-        if (m) document.cookie = 'caciara-io=; path=' + location.pathname + '; max-age=0';
-      } catch (e) {}
-      location.replace('play.html');
-    })();
+    // di riserva: se il telefono apre l'app su questa pagina, si va dritti al gioco
+    if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('play.html');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFF7EC">
-  <!-- niente manifest: l'app deve ripartire da questa pagina, con questa icona -->
+  <!-- manifest senza icone (vale quella scelta): l'app parte da play.html, senza passaggi, se no iOS la apre nel browser -->
+  <link rel="manifest" href="manifest-icona.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Caciara">
@@ -46,7 +35,7 @@
     <div class="ic-casa"><div id="ante"></div><b>Caciara</b><small id="chi"></small></div>
     <ol id="passi">
       <li>Tocca <b>Condividi</b>. Se non lo vedi, è dentro <b>•••</b></li>
-      <li>Tocca <b>Aggiungi alla schermata Home</b></li>
+      <li>Tocca <b>Aggiungi alla schermata Home</b>. Se c'è <b>Apri come app web</b>, lascialo acceso</li>
       <li>Apri Caciara dall'icona nuova, poi togli quella vecchia</li>
     </ol>
   </main>
