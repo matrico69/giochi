@@ -12,6 +12,7 @@ import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
 import { avvisaAggiornamenti } from './avviso.js';
 import { schermata, pausaScuro, sveglia } from './scuro.js';
+import { initFogli, apriFoglio, chiudiFoglio, giraFoglio, foglioAperto, apriShop, anteprima, adminSbagliato, valutaCapo, disegna as disegnaFogli } from './fogli.js';
 import { apriSudoku, chiudiSudoku } from './sudoku.js';
 // 🐞 gli errori del telefono vanno alla TV, che li scrive nelle segnalazioni automatiche (non nel laboratorio)
 ascoltaErrori(e => { if (!postoLab) room?.send({ t: 'errore', ...e, vista: lastScreen ? [lastScreen.game, lastScreen.sub || lastScreen.view].filter(Boolean).join('/') : '', ua: navigator.userAgent.slice(0, 200) }); });
@@ -144,6 +145,7 @@ function hello() {
 // ------------------------------------------------------------
 let nomePrima = null;
 function editProfile(first) {
+  chiudiFoglio();
   screen('p-profile');
   $('#prof-title').textContent = first ? 'Scegli chi sei' : 'Cambia nome o personaggio';
   $('#b-join').textContent = first ? 'Entra! 🎉' : 'Salva ✓';
@@ -180,11 +182,11 @@ function onMessage(m) {
       if (!m.ok) { padProfilo?.reset('PIN sbagliato', true); break; }
       localStorage.removeItem('caciara-admin-pin'); store.setItem('caciara-ha-pin', pid); document.querySelector('.profilo-modale')?.remove(); toast('🔑 PIN cambiato!', 2200); vibrate([30, 30, 30]); break;
     case 'nome-preso': nomePreso(m); break;
-    case 'admin': admin = m; $('#b-admin').classList.remove('hidden');
+    case 'admin': admin = m; aggiornaPillola();
       { const ricordato = !postoLab && localStorage.getItem('caciara-admin-pin'); if (!m.sbloccato && ricordato && !pinAdminProvato) { pinAdminProvato = ricordato; room?.send({ t: 'admin', cmd: 'sblocca', pin: ricordato }); } }   // il telefono si ricorda il PIN: sblocca da solo
-      if (document.querySelector('.admin-modale')) disegnaAdmin();
+      disegnaFogli();
       break;
-    case 'admin-sblocco': if (!m.ok) { localStorage.removeItem('caciara-admin-pin'); pinAdminProvato = null; padAdmin?.reset('PIN sbagliato', true); } else { if (pinAdminProvato) localStorage.setItem('caciara-admin-pin', pinAdminProvato); pinAdminProvato = null; toast('🛠️ Pannello sbloccato', 1500); vibrate([30, 30, 30]); } break;
+    case 'admin-sblocco': if (!m.ok) { localStorage.removeItem('caciara-admin-pin'); pinAdminProvato = null; adminSbagliato(); } else { if (pinAdminProvato) localStorage.setItem('caciara-admin-pin', pinAdminProvato); pinAdminProvato = null; vibrate([30, 30, 30]); } break;
     case 'pin-chiedi':
       if (postoLab) break;
       // la TV è la fonte: se dice che il PIN non c'è (azzerato o albo perso), si richiede anche se il telefono se lo ricordava
@@ -211,14 +213,14 @@ function onMessage(m) {
       lastScreen = m;
       if (!$('#p-profile').classList.contains('hidden') && joined) return; // sta modificando l'avatar
       screen('p-main');
-      render(m);
+      render(m).then(() => valutaCapo());
       break;
     case 'capo': capo = m; disegnaCapo(); break;
     case 'spett-stato': spett = !!m.on; spettDopo = m.dopo; aggiornaPillola(); aggiornaSudoku(); break;
-    case 'portafoglio': borsa = m; aggiornaSudoku(); disegnaBorsa(); applicaTemaTel(); if (!$('#negozio').classList.contains('hidden')) disegnaNegozio(); break;
-    case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
-    case 'impresa': vibrate([60, 40, 60, 40, 160]); conferma({ e: '🎯', titolo: 'Impresa completata!', testo: m.lista.map(o => `${o.e} ${o.nome}`).join(', ') + ' è nel tuo armadio: aprilo dal 🛍️ e indossalo!', si: 'Evvai!', no: 'Dopo' }).then(ok => ok && apriNegozio('negozio')); break;
-    case 'stats': stats = m.dati || false; if (!$('#negozio').classList.contains('hidden') && tabNg === 'stats') disegnaNegozio(); break;
+    case 'portafoglio': borsa = m; aggiornaSudoku(); disegnaBorsa(); disegnaFogli(); break;
+    case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { if (!m.ok || m.premi?.length || foglioAperto() !== 'shop') toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
+    case 'impresa': vibrate([60, 40, 60, 40, 160]); conferma({ e: '🎯', titolo: 'Impresa completata!', testo: m.lista.map(o => `${o.e} ${o.nome}`).join(', ') + ' è nel tuo armadio: aprilo dal 🛍️ e indossalo!', si: 'Evvai!', no: 'Dopo' }).then(ok => ok && apriShop('guardaroba')); break;
+    case 'stats': stats = m.dati || false; disegnaFogli(); break;
     case 'wrapped': mostraWrapped(m.img); break;
     case 'foto': mostraWrapped(m.img, '📸 Foto ricordo', 'caciara-foto.jpg'); break;
     case 'capo-voto': votoCapo(m); break;
@@ -246,22 +248,7 @@ function onMessage(m) {
 // ------------------------------------------------------------
 //  💰 monete e 🛍️ negozio (solo cose estetiche, si vedono sulla TV)
 // ------------------------------------------------------------
-let borsa = null, tabNg = 'negozio', stats = null;
-const ORDINE_LIV = { comune: 0, raro: 1, epico: 2, leggendario: 3, creatore: 4 };
-const LIV = { comune: 'Comune', raro: 'Raro', epico: 'Epico', leggendario: 'Leggendario', creatore: 'Creatore' };
-const TIPI = { scatola: '🎁 Scatole a sorpresa', animale: '🐾 Animali da compagnia', tema: '📱 Tema del tuo telefono', cornice: '🖼️ Cornici', nome: '🌈 Colore del nome', mossa: '💃 Movenze in lobby', podio: '🏆 Sfondo del podio', titolo: '🏷️ Titoli sotto il nome', aura: '✨ Aure attorno al busto', sfondo: '🎨 Sfondo del cerchio', fumetto: '💬 Fumetti in lobby', festa: '🎆 Festa sul podio', firma: '👑 Firma nelle foto' };
-// anteprima dell'oggetto (stesse classi della TV, da theme.css)
-const anteprima = o => o.tipo === 'cornice' ? `<span class="ng-cor cornice-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'nome' ? `<span class="ng-nome nome-${o.css}"><i><b>${esc(me?.name || 'Nome')}</b></i></span>`
-  : o.tipo === 'mossa' ? `<span class="ng-mossa mossa-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'podio' ? `<span class="ng-pod podio-${o.css}"><b>1</b></span>`
-  : o.tipo === 'tema' ? `<span class="ng-tel tematel-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'animale' ? `<span class="ng-pet"><i class="pet pet-${o.anim || 'salta'}"${o.cicla ? ` data-cicla="${o.cicla.join(' ')}"` : ''}${o.tinta ? ` style="filter:${o.tinta}"` : ''}>${o.e}</i></span>`
-  : o.tipo === 'aura' ? `<span class="ng-aura"><span class="aura aura-${o.css}"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>🙂</b></span>`
-  : o.tipo === 'sfondo' ? `<span class="ng-sfo sfondo-${o.css}"><i>${o.e}</i></span>`
-  : o.tipo === 'fumetto' ? `<span class="ng-fum"><i>${esc(o.libero ? (admin?.lista?.find(g => g.io)?.testi?.fumetto || o.frase) : o.frase)}</i></span>`
-  : o.tipo === 'festa' ? `<span class="ng-festa"><span class="festa festa-${o.css}"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>${o.e}</b></span>`
-  : `<span class="e">${o.e}</span>`;
+let borsa = null, stats = null;   // pagine di shop, comandi del capo e creatore: js/fogli.js
 // 📱 tema del telefono: si ricorda anche prima di collegarsi
 function applicaTemaTel(css) {
   if (css === undefined) { const id = borsa?.indossa?.tema; css = id ? (borsa.negozio.find(o => o.id === id)?.css || '') : ''; try { store.setItem('caciara-tematel', css); } catch (e) {} }
@@ -281,88 +268,6 @@ window.addEventListener('pageshow', e => { if (e.persisted) ripartiTema(); });
 function disegnaBorsa() {
   const n = borsa?.monete ?? 0;
   document.querySelectorAll('.borsa-n').forEach(x => x.textContent = `${n} 💰`);
-}
-function apriNegozio(tab) {
-  if (tab) tabNg = tab;
-  $('#negozio').classList.remove('hidden');
-  if (tabNg === 'stats') room?.send({ t: 'stats' });
-  disegnaNegozio();
-}
-function disegnaNegozio() {
-  const b = borsa || { monete: 0, possiede: [], indossa: {}, negozio: [], collezioni: [] };
-  const box = $('#negozio .ng-box');
-  const scroll = box.scrollTop;
-  const tabs = `<div class="ng-tabs">${[['negozio', '🛍️ Negozio'], ['guardaroba', '👗 Guardaroba'], ['collezioni', '🏆 Collezioni'], ['stats', '📊 Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${k === tabNg ? 'on' : ''}"><i>${l.split(' ')[0]}</i>${l.split(' ')[1]}</button>`).join('')}</div>`;
-  let corpo = '';
-  if (tabNg === 'negozio' || tabNg === 'guardaroba') {
-    const guard = tabNg === 'guardaroba';
-    const carta = o => {
-      const mio = b.possiede.includes(o.id), su = b.indossa[o.tipo] === o.id, puoi = b.monete >= o.prezzo;
-      const nota = su ? '✅ Indossato' : mio ? 'Tocca per indossare' : o.solo ? '👑 Esclusivo' : o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio collezione' : o.impresa ? '🎯 Premio impresa' : o.prezzo + ' 💰';
-      const cls = [o.solo && 'solo', o.raro && 'raro', o.premio && 'premio', o.impresa && 'impresa', (o.raro || o.premio || o.impresa) && !mio && 'bloccato', o.tipo === 'scatola' && 'box', mio && 'mio', su && 'su', !mio && !o.raro && !o.premio && !o.impresa && !puoi && 'caro'].filter(Boolean).join(' ');
-      const lv = LIV[o.liv];
-      return `<button class="ng-o ${cls} liv-${o.liv || 'comune'}" data-o="${o.id}">${lv && o.tipo !== 'scatola' ? `<em class="ng-liv">${lv}</em>` : ''}${anteprima(o)}<b>${esc(o.nome)}</b><small>${nota}</small></button>`;
-    };
-    // 🛍️ negozio: solo quello che NON hai ancora (le scatole si consumano, restano) · 👗 guardaroba: quello che hai
-    const visibile = o => guard ? b.possiede.includes(o.id) && o.tipo !== 'scatola' : (o.tipo === 'scatola' || !b.possiede.includes(o.id));
-    corpo = Object.entries(TIPI).map(([t, nome]) => {
-      const lista = b.negozio.filter(o => o.tipo === t && visibile(o)).sort((x, y) => (ORDINE_LIV[x.liv] ?? 0) - (ORDINE_LIV[y.liv] ?? 0) || (x.prezzo || 0) - (y.prezzo || 0));   // dal più comune al più raro (poi per prezzo); gli esclusivi del creatore SEMPRE in fondo
-      return lista.length ? `<h3>${nome}</h3><div class="ng-griglia">${lista.map(carta).join('')}</div>` : '';
-    }).join('') || `<div class="st-vuoto">${guard ? 'Il guardaroba è vuoto: compra qualcosa nel negozio! 🛍️' : 'Hai comprato tutto! 🎉'}</div>`;
-  } else if (tabNg === 'collezioni') {
-    const nomeDi = id => { const o = b.negozio.find(x => x.id === id); return o ? `${o.e} ${o.nome}` : id; };
-    corpo = `<h3>🏆 Collezioni</h3>
-    ${(b.collezioni || []).map(c => {
-      const ha = c.pezzi.filter(id => b.possiede.includes(id)).length, fatta = b.possiede.includes(c.premio);
-      return `<div class="ng-col ${fatta ? 'fatta' : ''}"><div class="tt"><span>${c.e}</span>${esc(c.nome)}<small>${fatta ? '✅ Completa' : `${ha}/${c.pezzi.length}`}</small></div>
-        <div class="pezzi">${c.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div>
-        <div class="premio">🏆 Premio: ${esc(nomeDi(c.premio))}</div></div>`;
-    }).join('')}
-    <h3>🎭 Set a tema</h3>
-    ${(b.set || []).map(st => {
-      const ha = st.pezzi.filter(id => b.possiede.includes(id)).length, su = st.pezzi.every(id => Object.values(b.indossa).includes(id));
-      return `<div class="ng-col set ${su ? 'fatta' : ''}"><div class="tt"><span>${st.e}</span>${esc(st.nome)}<small>${su ? '✨ Indossato!' : `${ha}/${st.pezzi.length}`}</small></div>
-        <div class="pezzi">${st.pezzi.map(id => `<i class="${b.possiede.includes(id) ? 'ok' : ''}">${esc(nomeDi(id))}</i>`).join('')}</div></div>`;
-    }).join('')}
-    <h3>🎯 Imprese</h3>
-    ${(b.imprese || []).map(im => {
-      const fatta = im.val >= im.ob;
-      return `<div class="ng-imp ${fatta ? 'fatta' : ''}"><span>${im.e}</span><div><b>${esc(im.nome)}</b><div class="barra"><i style="width:${Math.round(im.val / im.ob * 100)}%"></i></div><small>${fatta ? '✅ Fatto · ' : `${im.val}/${im.ob} · `}🎁 ${esc(nomeDi(im.premio))}</small></div></div>`;
-    }).join('') || '<p class="ng-sub">Gioca una partita per vedere le imprese.</p>'}`;
-  } else {
-    const st = stats;
-    if (!st) corpo = `<div class="st-vuoto">${stats === false ? 'Ancora niente: gioca una partita e torna qui! 🎲' : 'Carico le tue statistiche… ⏳'}</div>`;
-    else {
-      const pc = n => st.partite ? Math.round(n / st.partite * 100) + '%' : '—';
-      const riga = (e, t, sub) => `<div class="st-r"><span class="e">${e}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
-      corpo = `<div class="st-grid">
-        <div class="st-n"><b>${st.partite}</b><small>Partite</small></div><div class="st-n"><b>${st.vittorie}</b><small>Vittorie · ${pc(st.vittorie)}</small></div><div class="st-n"><b>${st.podi}</b><small>Podi · ${pc(st.podi)}</small></div>
-        <div class="st-n"><b>${st.serate}</b><small>Serate</small></div><div class="st-n"><b>${st.serieMax}</b><small>Serie record 🔥</small></div><div class="st-n"><b>${st.ultimi}</b><small>Volte ultimo 🐈‍⬛</small></div>
-        <div class="st-n"><b>${st.punti}</b><small>Punti totali</small></div><div class="st-n"><b>${st.oggetti}/${st.oggettiTot}</b><small>Oggetti</small></div><div class="st-n"><b>${st.collezioni}/${st.collezioniTot}</b><small>Collezioni</small></div></div>
-        ${st.preferito ? riga(st.preferito.icona, `Gioco preferito: ${esc(st.preferito.nome)}`, `giocato ${st.preferito.n} ${st.preferito.n === 1 ? 'volta' : 'volte'}`) : ''}
-        ${st.migliore ? riga('🏆', `Il tuo forte: ${esc(st.migliore.nome)}`, `vinte ${st.migliore.vinte} su ${st.migliore.n}`) : ''}
-        ${st.nemesi ? riga('😈', `La tua nemesi: ${esc(st.nemesi.nome)}`, `ti ha battuto ${st.nemesi.sopra} ${st.nemesi.sopra === 1 ? 'volta' : 'volte'} (tu lui/lei ${st.nemesi.sotto})`) : ''}
-        ${st.vittima ? riga('😇', `La tua vittima: ${esc(st.vittima.nome)}`, `l'hai battuto/a ${st.vittima.sotto} ${st.vittima.sotto === 1 ? 'volta' : 'volte'}`) : ''}
-        ${st.medaglie.length ? riga('🎖️', 'Medaglie', st.medaglie.map(m => `${esc(m.nome)} ×${m.n}`).join(' · ')) : ''}
-        ${st.giochi.length > 1 ? riga('🎲', 'I tuoi giochi', st.giochi.map(g => `${g.icona} ${g.n}`).join('  ')) : ''}`;
-    }
-  }
-  box.innerHTML = `<div class="ng-top"><h2>${tabNg === 'stats' ? '📊 Tu' : tabNg === 'collezioni' ? '🏆 Collezioni' : tabNg === 'guardaroba' ? '👗 Guardaroba' : '🛍️ Negozio'}</h2><span class="ng-mon">${b.monete} 💰</span><button class="btn round panna" id="ng-x">✕</button></div>${tabs}${corpo}`;
-  box.scrollTop = scroll;
-  $('#ng-x').onclick = () => $('#negozio').classList.add('hidden');
-  box.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => { sfx.click(); tabNg = x.dataset.tab; box.scrollTop = 0; if (tabNg === 'stats') room?.send({ t: 'stats' }); disegnaNegozio(); box.scrollTop = 0; });
-  box.querySelectorAll('[data-o]').forEach(x => x.onclick = () => {
-    const o = b.negozio.find(z => z.id === x.dataset.o); if (!o) return;
-    const mio = b.possiede.includes(o.id);
-    if (!mio && o.raro) { toast('💎 Questo esce solo dalle scatole a sorpresa', 1800); return; }
-    if (!mio && o.premio) { tabNg = 'collezioni'; disegnaNegozio(); toast('🏆 Completa la collezione per averlo', 1800); return; }
-    if (!mio && o.impresa) { tabNg = 'collezioni'; disegnaNegozio(); toast('🎯 Si sblocca con un\'impresa: guarda la lista', 1800); return; }
-    if (!mio && b.monete < o.prezzo) { toast(`Ti mancano ${o.prezzo - b.monete} 💰`, 1500); vibrate(80); return; }
-    if (!mio && o.solo) return room?.send({ t: 'negozio', id: o.id });   // 👑 esclusivi del creatore: gratis, subito
-    if (o.tipo === 'scatola') return conferma({ e: o.e, titolo: `Aprire ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete}). Dentro c'è un oggetto che non hai. ${o.scatola?.max > 1000 ? 'Probabilità: 🌟 leggendario 20% · 🟣 epico 35% · 🔵 raro 35% · ⚪ comune 10%' : 'Probabilità: 🌟 leggendario 3% · 🟣 epico 7% · 🔵 raro 30% · ⚪ comune 60%'}.`, si: '🎁 Apri!', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
-    if (!mio) conferma({ e: o.e, titolo: `Comprare ${o.nome}?`, testo: `Costa ${o.prezzo} 💰 (ne hai ${b.monete})`, si: '🛒 Compra', no: 'No' }).then(ok => ok && room?.send({ t: 'negozio', id: o.id }));
-    else room?.send({ t: 'negozio', id: o.id });
-  });
 }
 // 🎁 la scatola trema, si apre e mostra cosa c'era dentro
 function apriScatolaTel(m) {
@@ -446,7 +351,7 @@ async function render(m) {
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
-    if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriNegozio('stats'); };
+    if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriShop('stats'); };
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
@@ -547,7 +452,7 @@ $('#em-sp').onclick = () => {
   mandaEmote('speciale');
 };
 $('#b-em').onclick = () => { sfx.pop(); disegnaSpeciale(); $('#em-tray').classList.toggle('hidden'); };
-$('#b-ng').onclick = () => { sfx.pop(); $('#em-tray').classList.add('hidden'); apriNegozio(); };
+$('#b-ng').onclick = () => { sfx.pop(); $('#em-tray').classList.add('hidden'); apriShop(); };
 $('#em-x').onclick = () => $('#em-tray').classList.add('hidden');
 $('#em-tray').onclick = e => { if (e.target.id === 'em-tray') $('#em-tray').classList.add('hidden'); };
 
@@ -578,9 +483,9 @@ function aggiornaSudoku() {
 }
 $('#b-sudoku').onclick = () => { sfx.pop(); $('#em-tray').classList.add('hidden'); apriSudoku(); };
 function disegnaCapo() {
-  $('#b-capo').classList.toggle('hidden', !joined);
-  $('#b-capo').classList.toggle('capobtn', sonoCapo());
-  if (!sonoCapo()) $('#capo-tray').classList.add('hidden');
+  $('#b-pil').classList.toggle('hidden', !joined);
+  $('#b-capo').classList.toggle('hidden', !sonoCapo());
+  disegnaFogli(); valutaCapo();
   aggiornaPillola();
   disegnaVeloPausa();
   const box = $('#capo-lobby');
@@ -589,11 +494,10 @@ function disegnaCapo() {
     const libero = !capo?.nome || capo.online === false;
     // si ridisegna solo se cambia davvero qualcosa (il volume della musica del capo arriva a raffica e faceva lampeggiare la card)
     const firma = JSON.stringify([capo?.attivo, sonoCapo(), capo?.nome, libero, capo?.voto, capo?.avatar]);
-    if (box.dataset.firma === firma) { if (!$('#capo-tray').classList.contains('hidden')) pannelloCapo(); return; }
+    if (box.dataset.firma === firma) return;
     box.dataset.firma = firma;
     if (!capo?.attivo) box.innerHTML = '';
-    else if (sonoCapo()) box.innerHTML = `<div class="capo-io"><b>👑 Sei il capo lobby!</b><small>Scegli il gioco e mandalo avanti da qui</small></div>
-      <button class="btn big giallo capo-apri" id="b-capo-apri">🎮 Comandi da capo</button>`;
+    else if (sonoCapo()) box.innerHTML = `<button class="btn big giallo capo-apri" id="b-capo-apri">👑 Comandi da capo</button>`;
     else if (capo.nome && !libero) box.innerHTML = `<div class="capo-chi">
         <div class="capo-chi-av">${capo.avatar ? renderBust(capo.avatar, { size: 54 }) : ''}<i>👑</i></div>
         <div class="capo-chi-t"><small>Capo lobby</small><b>${esc(capo.nome)}</b></div></div>`;
@@ -601,45 +505,10 @@ function disegnaCapo() {
     const b = $('#b-vota-capo');
     if (b) b.onclick = () => { sfx.pop(); vibrate(20); room?.send({ t: 'capo-avvia' }); };
     const a = $('#b-capo-apri');
-    if (a) a.onclick = () => { sfx.pop(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); };
+    if (a) a.onclick = () => { sfx.pop(); apriFoglio('capo'); };
   }
-  if (!$('#capo-tray').classList.contains('hidden')) pannelloCapo();
 }
 const capoCmd = m => { vibrate(25); sfx.pop(); room?.send({ t: 'capo-cmd', ...m }); };
-function pannelloCapo() {
-  const st = capo?.stato, box = $('#capo-box');
-  if (!st) { box.innerHTML = '<p class="capo-vuoto">Aspetto la TV…</p>'; return; }
-  const bt = (cmd, label, cls = 'panna', extra = '') => `<button class="btn ${cls}" data-cmd="${cmd}" ${extra}>${label}</button>`;
-  let h = '';
-  if (st.waitingNext || st.overlay === 'scores' || st.overlay === 'podium') h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
-  if (st.rivincita) h += bt('rivincita', `🔁 Rivincita · ${st.rivincita.icona} ${esc(st.rivincita.nome)}`, 'big giallo');
-  if (st.screen === 'lobby') {
-    h += `<p class="capo-t">Scegli il gioco</p><div class="capo-giochi">${st.games.map(g => `<button class="capo-g ${g.id === st.selected ? 'sel' : ''}" data-g="${g.id}" style="--gc:${g.colore || '#B98BFF'}"><span>${g.icona}</span><small>${esc(g.nome)}</small></button>`).join('')}</div>`;
-    h += bt('slot', '🎰 Gioco a caso', 'giallo', st.overlay ? 'disabled' : '');
-    if (st.vetrina) h += bt('griglia', '▦ Tutti i giochi sulla TV');
-    h += bt('start', '▶ Inizia', 'big menta', st.puoIniziare && !st.overlay ? '' : 'disabled');
-    h += (st.strumenti || []).map(s => `<button class="btn lilla" data-str="${s.id}" ${s.ok ? '' : 'disabled'}>${s.icona} ${esc(s.nome)}</button>`).join('');
-    h += `<div class="capo-riga">${bt('foto-ricordo', '📸 Foto ricordo', 'panna', st.overlay ? 'disabled' : '')}${bt('wrapped', '🎁 Wrapped', 'panna', st.overlay ? 'disabled' : '')}</div>`;
-    h += `<div class="capo-riga">${st.torneo === null ? bt('torneo:inizia', '🏆 Attiva torneo') : bt('torneo:classifica', '🏆 Classifica torneo') + bt('torneo:chiudi', '🏁 Chiudi torneo', 'corallo')}</div>`;
-  } else if (st.screen === 'game' && st.game) {
-    h += `<p class="capo-t">${st.game.icona} ${esc(st.game.nome)}</p>`;
-    if (!st.waitingNext) h += bt('next', '⏭️ Avanti', 'big menta capo-avanti');
-    if (st.game.controls.length) h += `<div class="capo-ctl">${st.game.controls.map(c => `<button class="btn ${c.style || 'panna'}" data-a="${esc(c.id)}">${c.icon ? c.icon + ' ' : ''}${esc(c.label)}</button>`).join('')}</div>`;
-    h += `<div class="capo-riga">${bt('pause', st.paused ? '▶️ Riprendi' : '⏸️ Pausa', st.paused ? 'giallo' : 'panna')}${bt('scores', '📊 Classifica')}</div>`;
-    h += bt('lobby', '🏠 Torna alla lobby', 'corallo sm');
-  }
-  box.innerHTML = h;
-  box.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => {
-    const [cmd, azione] = b.dataset.cmd.split(':');
-    if (cmd === 'lobby' && !confirm('Tornare alla lobby? Il gioco in corso finisce.')) return;
-    if (azione === 'chiudi' && !confirm('Chiudere il torneo con il podio finale?')) return;
-    if (cmd === 'wrapped' && !confirm('Chiudere la serata e vedere la CACIARA Wrapped sulla TV?')) return;
-    capoCmd({ cmd, azione });
-  });
-  box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => capoCmd({ cmd: 'select', id: b.dataset.g }));
-  box.querySelectorAll('[data-str]').forEach(b => b.onclick = () => capoCmd({ cmd: 'start', id: b.dataset.str }));
-  box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => capoCmd({ cmd: 'action', id: b.dataset.a }));
-}
 // ⚙️ in alto (solo il capo): un solo tasto con le sue impostazioni, così il nome nella barra resta leggibile
 function rifaiVoto() {
   if (capo?.voto) return;
@@ -662,9 +531,9 @@ function vociPillola() {
   const st = capo?.stato || {};
   const vuole = spettDopo ?? spett;
   const occhi = [vuole ? ['spett', '🙋', 'Torna a giocare'] : ['spett', '👀', 'Modalità spettatore']];
+  if (admin) occhi.push(['admin', '🛠️', 'Pannello del creatore']);
   if (!sonoCapo()) return occhi;
   return [...occhi,
-    ['comandi', '🎮', 'Comandi da capo'],
     st.screen === 'game' ? ['pausa', st.paused ? '▶️' : '⏸️', st.paused ? 'Riprendi' : 'Pausa'] : null,
     ['emote', '🔔', 'Volume emote'],
     ['musica', '🎵', 'Volume musica'],
@@ -725,12 +594,14 @@ function apriPillola() {
     }
     vibrate(10);
     // le altre voci chiudono la pillola da sole
-    if (m === 'comandi') { chiudiPillola(); pannelloCapo(); $('#capo-tray').classList.remove('hidden'); }
+    if (m === 'admin') { chiudiPillola(); if (foglioAperto() !== 'admin') apriFoglio('admin'); }
     else if (m === 'pausa') { chiudiPillola(); capoCmd({ cmd: 'pause' }); }
     else if (m === 'voto') { chiudiPillola(); rifaiVoto(); }
   };
 }
-$('#b-capo').onclick = e => {
+$('#b-capo').onclick = () => { sfx.pop(); $('#em-tray').classList.add('hidden'); giraFoglio(foglioAperto() === 'admin' ? 'admin' : 'capo'); };
+$('#b-pil').onclick = e => {
+  if (foglioAperto() === 'admin' && !sonoCapo()) { sfx.pop(); return chiudiFoglio(); }   // senza 👑 la ✕ è qui
   e.stopPropagation(); sfx.pop();
   if ($('#capo-pillola:not(.chiude)')) chiudiPillola(); else apriPillola();
 };
@@ -738,7 +609,7 @@ $('#b-capo').onclick = e => {
 // i due volumi (dentro la pillola) e l'ingranaggio, che la apre e la richiude
 document.addEventListener('pointerdown', e => {
   const t = $('#capo-pillola:not(.chiude)'); if (!t) return;
-  if (t.contains(e.target) || e.target.closest('#b-capo')) return;
+  if (t.contains(e.target) || e.target.closest('#b-pil')) return;
   chiudiPillola();
 }, true);
 // finestrella di conferma
@@ -752,8 +623,6 @@ function conferma({ e = '❓', titolo, testo = '', si = 'Sì', no = 'Annulla' })
     d.onclick = ev => { const b = ev.target.closest('[data-r]'); if (!b && ev.target !== d) return; d.remove(); sfx.pop(); ok(b?.dataset.r === '1'); };
   });
 }
-$('#capo-x').onclick = () => $('#capo-tray').classList.add('hidden');
-$('#capo-tray').onclick = e => { if (e.target.id === 'capo-tray') $('#capo-tray').classList.add('hidden'); };
 function votoCapo(m) {
   $('#cvp-t').textContent = 'Tocca chi vuoi votare';
   $('#cvp-grid').innerHTML = m.candidati.map(c => `<button class="cvp-c" data-id="${c.id}">${renderBust(c.avatar, { size: 64 })}<b>${esc(c.name)}${c.id === pid ? ' (tu)' : ''}</b></button>`).join('');
@@ -769,75 +638,8 @@ function votoCapo(m) {
 // ------------------------------------------------------------
 //  👑 pannello del creatore (solo Marco: la TV lo manda solo a lui). Niente vantaggi in partita.
 // ------------------------------------------------------------
-let admin = null, padAdmin = null, pinAdminProvato = null;
-$('#b-admin').onclick = () => { sfx.pop(); apriAdmin(); };
-function apriAdmin() {
-  document.querySelector('.admin-modale')?.remove();
-  const d = document.createElement('div');
-  d.className = 'fus-chiede admin-modale';
-  d.onclick = e => { if (e.target === d) d.remove(); };
-  document.body.appendChild(d);
-  disegnaAdmin();
-}
-function disegnaAdmin() {
-  const d = document.querySelector('.admin-modale'); if (!d || !admin) return;
-  if (!admin.sbloccato) {   // prima volta in questa serata: rimetti il PIN
-    if (d.querySelector('.adm-pin')) return;
-    d.innerHTML = `<div class="fus-box adm-pin"><div class="fus-e">🛠️</div><h2>Pannello del creatore</h2><p>Rimetti il tuo PIN per sbloccarlo</p><div class="pin-box"></div><button class="btn panna" id="adm-no">Annulla</button></div>`;
-    padAdmin = tastierino(d.querySelector('.pin-box'), pin => { pinAdminProvato = pin; room?.send({ t: 'admin', cmd: 'sblocca', pin }); });
-    d.querySelector('#adm-no').onclick = () => d.remove();
-    return;
-  }
-  padAdmin = null;
-  const testo = d.querySelector('#adm-testo')?.value || '';
-  const testoTit = d.querySelector('#adm-titolo')?.value, testoFum = d.querySelector('#adm-fumetto')?.value, mioT = admin.lista.find(g => g.io)?.testi || {};
-  const scroll = d.querySelector('.adm-box')?.scrollTop || 0, giaAperto = !!d.querySelector('.adm-box');
-  d.innerHTML = `<div class="fus-box adm-box${giaAperto ? ' senza-anim' : ''}"><div class="adm-top"><h2>🛠️ Creatore</h2><button class="btn round panna" data-a="x">✕</button></div>
-    <div class="adm-sez">📣 Annuncio sulla TV</div>
-    <div class="adm-ann"><input id="adm-testo" maxlength="80" placeholder="Scrivi un messaggio…" value="${esc(testo)}"><button class="btn giallo" data-a="annuncio">Manda</button></div>
-    <div class="adm-sez">🎉 Effetti sulla TV</div>
-    <div class="adm-riga"><button class="btn panna" data-a="coriandoli">🎉 Coriandoli</button></div>
-    <div class="adm-emo">${['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'].map(e => `<button data-a="pioggia" data-e="${e}">${e}</button>`).join('')}</div>
-    <div class="adm-sez">🎮 Serata</div>
-    <div class="adm-riga">${admin.schermo === 'game'
-      ? `<button class="btn panna" data-a="pausa">${admin.pausa ? '▶️ Riprendi' : '⏸️ Pausa'}</button><button class="btn panna" data-a="lobby">🏠 Torna alla lobby</button>`
-      : `<button class="btn panna" data-a="slot">🎰 Gioco a caso</button><button class="btn panna" data-a="foto-ricordo">📸 Foto ricordo</button><button class="btn panna" data-a="wrapped">🎁 Wrapped</button>`}
-      <button class="btn panna" data-a="tema">🎨 Cambia tema</button><button class="btn panna" data-a="emote-mute">${admin.emoteMute ? '🔔 Audio emote' : '🔕 Zitti le emote'}</button></div>
-    <div class="adm-riga"><button class="btn giallo" data-a="monete-tutti">💰 +50 a tutti</button><button class="btn panna" data-a="aggiorna">🔄 Aggiorna tutti</button><button class="btn panna" data-a="nuovo-codice">🔑 Nuovo codice</button></div>
-    <div class="adm-sez">✍️ Il tuo titolo e il tuo fumetto</div>
-    <div class="adm-ann"><input id="adm-titolo" maxlength="30" placeholder="Titolo sotto il nome" value="${esc(testoTit ?? mioT.titolo ?? '')}"><button class="btn giallo" data-a="testo-titolo">Salva</button></div>
-    <div class="adm-ann"><input id="adm-fumetto" maxlength="60" placeholder="Frase del fumetto in lobby" value="${esc(testoFum ?? mioT.fumetto ?? '')}"><button class="btn giallo" data-a="testo-fumetto">Salva</button></div>
-    <div class="adm-sez">🎵 La tua musica</div>
-    <div class="adm-riga">${admin.musicaMia
-      ? `<button class="btn panna" data-a="musica-gioco">🎮 Rimetti la musica del gioco</button><button class="btn panna" data-a="apri-music">🍎 Apri Apple Music</button>`
-      : `<button class="btn giallo" data-a="musica-mia">🍎 Metto la mia (Apple Music)</button>`}</div>
-    <div class="adm-sez">👥 Giocatori</div>
-    ${admin.lista.map(g => `<div class="adm-g" data-id="${esc(g.id)}">
-      <div class="adm-chi">${renderBust(g.avatar, { size: 44 })}<span><b>${esc(g.name)}${g.capo ? ' 👑' : ''}</b><small>${g.monete} 💰 · ${g.local ? '📺 senza telefono' : g.pin ? '🔑 PIN' : 'niente PIN'}${g.on || g.local ? '' : ' · scollegato'}</small></span></div>
-      <div class="adm-az"><button data-a="monete" data-n="-50">−50</button><button data-a="monete" data-n="50">+50</button><button data-a="monete" data-n="200">+200</button>${g.local ? '' : '<button data-a="regalo">🎁</button>'}
-      ${!admin.gm && !g.local && !g.capo ? '<button data-a="capo">👑</button>' : ''}${g.pin && !g.local ? `<button data-a="sudoku" class="${g.sudoku ? 'on' : ''}">🧩${g.sudoku ? ' sì' : ''}</button>` : ''}${g.pin ? '<button data-a="azzera-pin">🔑✕</button>' : ''}${g.io ? '' : '<button data-a="rimuovi" class="rosso">🚪</button>'}</div></div>`).join('')}
-    </div>`;
-  if (giaAperto) d.querySelector('.adm-box').scrollTop = scroll;
-  d.querySelector('.adm-box').onclick = async e => {
-    const b = e.target.closest('[data-a]'); if (!b) return;
-    const a = b.dataset.a, id = b.closest('[data-id]')?.dataset.id;
-    sfx.pop(); vibrate(20);
-    if (a === 'x') return d.remove();
-    if (a === 'musica-mia') { room?.send({ t: 'admin', cmd: 'musica-mia', on: true }); setTimeout(() => { location.href = 'music://'; }, 400); return; }
-    if (a === 'musica-gioco') { room?.send({ t: 'admin', cmd: 'musica-mia', on: false }); return; }
-    if (a === 'apri-music') { location.href = 'music://'; return; }
-    if (a === 'annuncio') { const t = d.querySelector('#adm-testo').value.trim(); if (!t) return; room?.send({ t: 'admin', cmd: 'annuncio', testo: t }); d.querySelector('#adm-testo').value = ''; return toast('📣 Mandato sulla TV', 1500); }
-    if (a === 'testo-titolo' || a === 'testo-fumetto') { const q = a === 'testo-titolo' ? 'titolo' : 'fumetto', t = d.querySelector(q === 'titolo' ? '#adm-titolo' : '#adm-fumetto').value.trim(); room?.send({ t: 'admin', cmd: 'testo-libero', quale: q, testo: t }); return toast(t ? '✍️ Salvato: mettilo dal 🛍️ (Guardaroba)' : '✍️ Svuotato', 1800); }
-    if (a === 'pioggia') return room?.send({ t: 'admin', cmd: 'pioggia', e: b.dataset.e });
-    if (a === 'suono') return room?.send({ t: 'admin', cmd: 'suono', s: b.dataset.s });
-    if (a === 'lobby' && !(await conferma({ e: '🏠', titolo: 'Chiudere la partita e tornare alla lobby?', si: 'Sì, alla lobby' }))) return;
-    if (a === 'wrapped' && !(await conferma({ e: '🎁', titolo: 'Fare la Wrapped e chiudere la serata?', si: 'Sì, Wrapped' }))) return;
-    if (a === 'monete-tutti' && !(await conferma({ e: '💰', titolo: 'Regalare 50 💰 a tutti?', si: 'Sì, offro io' }))) return;
-    if (a === 'rimuovi' && !(await conferma({ e: '🚪', titolo: 'Togliere questo giocatore?', si: 'Sì, togli' }))) return;
-    if ((a === 'aggiorna' || a === 'nuovo-codice') && !(await conferma({ e: a === 'aggiorna' ? '🔄' : '🔑', titolo: a === 'aggiorna' ? 'Ricaricare tutti i dispositivi?' : 'Cambiare il codice della stanza?', si: 'Sì' }))) return;
-    room?.send({ t: 'admin', cmd: a, id, n: Number(b.dataset.n) || 0 });
-  };
-}
+let admin = null, pinAdminProvato = null;
+function sbloccaAdmin(pin) { pinAdminProvato = pin; room?.send({ t: 'admin', cmd: 'sblocca', pin }); }
 
 // ------------------------------------------------------------
 //  🔑 PIN personale
@@ -971,12 +773,21 @@ function cambiaPin(d) {
   d.querySelector('#pr-no').onclick = () => d.remove();
 }
 
+initFogli({
+  get me() { return me; }, get borsa() { return borsa; }, get stats() { return stats; }, get capo() { return capo; }, get admin() { return admin; }, get schermata() { return lastScreen; },
+  get sonoCapo() { return !!sonoCapo(); },
+  testi: () => admin?.lista?.find(g => g.io)?.testi || {},
+  manda: m => room?.send(m), capoCmd, chiediStats: () => room?.send({ t: 'stats' }), temaTel: applicaTemaTel, tastierino, sbloccaAdmin,
+  // finestre, emote, pausa, sudoku o tastiera aperte: i comandi del capo non si aprono da soli
+  occupato: () => $('#p-main').classList.contains('hidden') || !!document.querySelector('.fus-chiede:not(.hidden), .em-tray:not(.hidden), .fg-velo, #velo-pausa, #sudoku, #capo-pillola') || !!document.activeElement?.matches('input, textarea'),
+});
+
 // ✨ avviso quando sul sito c'è una versione nuova: solo dove si mette il codice o in lobby, mai mentre si gioca
 avvisaAggiornamenti({
   libero: () => {
     // al centro dello schermo dev'esserci la pagina: se c'è sopra una finestra (PIN, negozio, conferme) si aspetta
-    const pagina = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.pscreen')?.id;
-    return pagina === 'p-code' || (pagina === 'p-main' && lastScreen?.view === 'lobby');
+    const pagina = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.pscreen, #fg-capo')?.id;
+    return pagina === 'p-code' || ((pagina === 'p-main' || pagina === 'fg-capo') && lastScreen?.view === 'lobby');
   },
   aggiorna: () => ricaricaTutto(),
 });

@@ -5,7 +5,7 @@ let timer, velo = null, dito = false, attesa = false, ultima = null, ferma = fal
 
 // schermate dove non c'è niente da fare: lobby, 'wait' (phoneWait dei giochi) e l'attesa del Party
 const daFare = d => /tocca a te|rispondi|disinneschi tu/i.test(d?.title || '');
-const soloAttesa = m => m.view === 'lobby' || (m.view === 'wait' && !daFare(m.data)) || (m.view === 'game' && m.sub === 'mg-attesa' && !/tira il dado/i.test(m.data?.t || ''));
+export const soloAttesa = m => m.view === 'lobby' || (m.view === 'wait' && !daFare(m.data)) || (m.view === 'game' && m.sub === 'mg-attesa' && !/tira il dado/i.test(m.data?.t || ''));
 
 function arma() { clearTimeout(timer); if (attesa && !velo) timer = setTimeout(scurisci, ATTESA); }
 function scurisci() {

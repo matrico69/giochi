@@ -1,5 +1,5 @@
 // ============================================================
-//  IL MIMO 🤐 (18/12/2026, richiesta di Marco, regole prese dal video "Il gioco del mimo")
+//  IL MIMO 🎭 (18/12/2026, richiesta di Marco, regole prese dal video "Il gioco del mimo")
 //  Due squadre. Le frasi le SCRIVONO gli avversari sul telefono (come nel video: ogni
 //  squadra pensa le frasi da far mimare all'altra) oppure si pescano dal mazzo (354 frasi,
 //  difficili, 🔞 anche per adulti). A turno un mimo della squadra vede la frase sul suo
@@ -20,7 +20,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export default {
   nome: 'Il Mimo',
-  icona: '🤐',
+  icona: '🎭',
   colore: '#FF9F5A',
   descrizione: 'A squadre: le frasi le scrivono gli avversari (o le pesca il gioco, anche 🔞). Uno mima SENZA PARLARE, i compagni indovinano, gli avversari giudicano dal telefono.',
   collegamento: true,
@@ -65,7 +65,7 @@ export default {
       const ok = pronte();
       const seg = (nome, val, opz) => `<div class="mi-box"><h3>${nome}</h3><div class="mi-seg">${opz.map(([v, t]) => `<button class="${val === v ? 'on' : ''}" data-k="${nome}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
       ctx.stage.innerHTML = `<div class="mi"><div class="mi-setup">
-        <h1 class="mi-title">🤐 Il Mimo</h1>
+        <h1 class="mi-title">🎭 Il Mimo</h1>
         <div class="mi-teams">${[0, 1].map(s => `<div class="mi-team t${s}"><h2>${SQ[s].emoji} ${esc(SQ[s].nome)}</h2>
           <div class="mi-mem">${membri(s).map(p => `<button class="mi-pl" data-id="${p.id}">${renderBust(p.avatar, { size: 70 })}<span>${esc(p.name)}</span></button>`).join('') || '<p class="mi-vuoto">Nessuno…</p>'}</div></div>`).join('<div class="mi-vs">VS</div>')}</div>
         <div class="mi-row">
@@ -174,7 +174,7 @@ export default {
       disegna();
       ctx.sendTo(mimo.id, 'mima', { t: MAIU(frase.t), n: nParole(frase.t), pronto: true, cambia: !!frase.mazzo || fonte !== 'scritte', k });
       for (const p of ctx.players().filter(conTel)) if (p.id !== mimo.id) ctx.phoneWait(p.id, { title: `${mimo.name} si prepara…`, text: squadra.get(p.id) === attiva ? 'Tra poco dovrete indovinare!' : 'Tra poco giudicate voi 👀', emoji: '🤐' });
-      ctx.setQuestion({ titolo: `🤐 ${MAIU(frase.t)}`, testo: `Mima ${mimo.name} (${SQ[attiva].nome})`, nota: frase.da ? `Scritta da ${ctx.player(frase.da)?.name || '?'}` : 'Dal mazzo' });
+      ctx.setQuestion({ titolo: `🎭 ${MAIU(frase.t)}`, testo: `Mima ${mimo.name} (${SQ[attiva].nome})`, nota: frase.da ? `Scritta da ${ctx.player(frase.da)?.name || '?'}` : 'Dal mazzo' });
       ctx.setControls([{ id: 'go', label: 'Via il tempo!', icon: '▶️', style: 'menta' }, { id: 'end', label: 'Termina', icon: '🏁', style: 'corallo' }]);
       ctx.setInfo(`Turno ${turno} · ${SQ[0].nome} ${fatti[0]} – ${fatti[1]} ${SQ[1].nome}`);
     }
@@ -183,7 +183,7 @@ export default {
       cambiata = true;
       const m = mazzo(); frase = { t: m[0].t, mazzo: true }; visto('mimo', frase.t);
       ctx.sendTo(mimo.id, 'mima', { t: MAIU(frase.t), n: nParole(frase.t), pronto: true, cambia: false, k });
-      ctx.setQuestion({ titolo: `🤐 ${MAIU(frase.t)}`, testo: `Mima ${mimo.name} (${SQ[attiva].nome})`, nota: 'Cambiata, dal mazzo' });
+      ctx.setQuestion({ titolo: `🎭 ${MAIU(frase.t)}`, testo: `Mima ${mimo.name} (${SQ[attiva].nome})`, nota: 'Cambiata, dal mazzo' });
       disegna();
     }
     function via() {
@@ -260,7 +260,7 @@ export default {
         <div class="mi-palco">
           <div class="mi-attore">${renderAvatar(mimo.avatar, { size: 300, animato: true })}<div class="mi-nome">${esc(mimo.name)}</div></div>
           <div class="mi-lato">
-            ${fase === 'pronto' ? `<div class="mi-prep">🤐 <b>${esc(mimo.name)}</b> legge la frase…<small>Pronto? Si parte dal telefono</small></div>` : ''}
+            ${fase === 'pronto' ? `<div class="mi-prep">🎭 <b>${esc(mimo.name)}</b> legge la frase…<small>Pronto? Si parte dal telefono</small></div>` : ''}
             ${fase === 'mimo' && mostraN ? `<div class="mi-parole">${Array.from({ length: n }, () => '<i></i>').join('')}<small>${n} ${n === 1 ? 'parola' : 'parole'}</small></div>` : ''}
             ${fase === 'mimo' ? `<div class="mi-tempo">${secondi ? `⏱️ <b>${mmss(resto)}</b>` : '⏱️ <b>∞</b>'}</div><div class="mi-zitto">🤫 NON SI PARLA!</div>` : ''}
           </div>
@@ -352,7 +352,7 @@ export default {
       };
     } else if (view === 'mima') {
       root.innerHTML = `<div class="mip mip-mima ${d.pronto ? 'pronto' : ''}">
-        <p class="mip-ruolo">🤐 Tocca a TE mimare · ${d.n} ${d.n === 1 ? 'parola' : 'parole'}</p>
+        <p class="mip-ruolo">🎭 Tocca a TE mimare · ${d.n} ${d.n === 1 ? 'parola' : 'parole'}</p>
         <div class="mip-frase">${esc(d.t)}</div>
         ${d.pronto ? `<button class="btn big menta" id="mip-via">▶️ Sono pronto, VIA!</button>${d.cambia ? '<button class="btn panna" id="mip-cambia">🔄 Cambia frase (una volta)</button>' : ''}`
           : `<p class="mip-zitto">🤫 Non parlare! Niente suoni, niente labiale.</p><button class="btn panna" id="mip-resa">🏳️ Mi arrendo</button>`}

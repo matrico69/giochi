@@ -938,9 +938,10 @@ function capoSync(now) {
     const stato = attivo ? {
       screen: S.screen, paused: S.paused, overlay: S.overlay, waitingNext: S.nextWaiters.length > 0,
       selected: S.selected, puoIniziare: canStart(), vetrina: vetrinaAperta(),
-      games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore })),
+      giocatori: giocatori().length,
+      games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore, min: x.minGiocatori || 1, gm: !!x.serveGm })),
       strumenti: strumentiMenu(),
-      game: g ? { nome: g.meta.nome, icona: g.meta.icona, controls: controlliCapo() } : null,
+      game: g ? { nome: g.meta.nome, icona: g.meta.icona, colore: g.meta.colore, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
       rivincita: infoRivincita(),
       emoteMute: !!S.emoteMute, emoteVol: S.emoteVol,

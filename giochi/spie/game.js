@@ -1,5 +1,5 @@
 // ============================================================
-//  SPIE 🕵️ — a squadre, stile "nomi in codice" (17/12/2026, richiesta di Marco)
+//  SPIE 🕶️ — a squadre, stile "nomi in codice" (17/12/2026, richiesta di Marco)
 //  - Sulla TV una griglia 5×5 di parole. Ogni parola nasconde un agente rosso, blu,
 //    un passante o l'ASSASSINO.
 //  - Ogni squadra ha un CAPITANO (cambia a ogni partita) che vede la mappa segreta sul
@@ -25,7 +25,7 @@ import { nomiSquadre, salvaNomeSquadra, nomiBaseSquadre, controlliNomi } from '.
 
 export default {
   nome: 'Spie',
-  icona: '🕵️',
+  icona: '🕶️',
   colore: '#5AA9FF',
   descrizione: 'A squadre: il capitano vede la mappa segreta e dà UNA parola e un numero. Trovate i vostri agenti… ma non l\'assassino!',
   collegamento: true,
@@ -88,7 +88,7 @@ export default {
       ctx.setQuestion(null); ctx.markPlayers({});
       const ok = pronteSquadre();
       ctx.stage.innerHTML = `<div class="sx"><div class="sx-setup">
-        <h1 class="sx-title">🕵️ Spie</h1>
+        <h1 class="sx-title">🕶️ Spie</h1>
         <p class="sx-sub">Formate due squadre! Tocca un giocatore per cambiarlo di squadra</p>
         <div class="sx-teams">${[0, 1].map(s => `
           <div class="sx-team t${s}">
@@ -141,7 +141,7 @@ export default {
       storia = []; indizio = null; segni = new Map(); appena = -1;
       fase = 'intro';
       ctx.setControls([]); ctx.setQuestion(null);
-      ctx.phoneWait(null, { title: `Partita ${partite}`, text: 'Guarda la TV 📺', emoji: '🕵️' });
+      ctx.phoneWait(null, { title: `Partita ${partite}`, text: 'Guarda la TV 📺', emoji: '🕶️' });
       await ctx.intermezzo('round', { titolo: `Partita ${partite}`, sottotitolo: `Capitani: ${cap(0)?.name || '?'} e ${cap(1)?.name || '?'} · inizia ${SQ[attiva].nome}`, durata: 2600 });
       if (!ctx.alive || fase !== 'intro') return;
       chiediIndizio();

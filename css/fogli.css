@@ -1,0 +1,194 @@
+/* ============================================================
+   fogli.css — le pagine sotto la testata del telefono (js/fogli.js): comandi del capo, shop, creatore
+   ============================================================ */
+.foglio[hidden] { display: none; }
+/* ---------- foglio: comandi, shop e admin stanno SOTTO la testata di sempre, sullo sfondo (e col tema) del telefono ---------- */
+#p-main { z-index: 1; } .fg-aperto #view { visibility: hidden; } .fg-aperto .phead .score { display: none; }
+.phead { gap: 6px; padding-right: 8px; } .phead .fsbtn { width: 38px; height: 38px; font-size: 20px; }
+.phead .fsbtn.fg-x { background: var(--ink) !important; color: #fff; font-weight: 900; font-size: 17px; }
+.foglio { position: fixed; inset: calc(72px + env(safe-area-inset-top)) 0 0; z-index: 2; display: flex; flex-direction: column; gap: 10px; color: var(--ink); overflow: hidden; padding: 0 14px calc(env(safe-area-inset-bottom) + 12px); }
+.fg-entra { animation: fg-su .28s cubic-bezier(.2,1,.3,1) both; }
+@keyframes fg-su { from { transform: translateY(26px); opacity: 0; } }
+.foglio * { min-width: 0; }
+.foglio button { font-family: var(--font); color: var(--ink); }
+.fg-carta { background: #fff; border-radius: 20px; box-shadow: 0 4px 0 #EADBC6; }
+button.fg-carta:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6; }
+.fg-barra { flex: none; display: flex; gap: 4px; padding: 5px; border-radius: 26px; background: #fff; box-shadow: 0 4px 0 #EADBC6; }
+.fg-barra button { flex: 1; height: 54px; border-radius: 21px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-weight: 800; font-size: 12.5px; color: var(--ink-soft) !important; }
+.fg-barra i { font-style: normal; font-size: 21px; line-height: 1.25; }
+.fg-barra button:active { background: #F4EADB; }
+.fg-barra .on { background: #FFE7A3; color: var(--ink) !important; }
+.fg-barra .acceso { background: var(--giallo); color: var(--ink) !important; }
+
+/* ---------- capo lobby ---------- */
+.fg-ora { flex: none; padding: 14px; border-radius: 26px; display: flex; flex-direction: column; gap: 12px; }
+.fg-chi { display: flex; align-items: center; gap: 12px; }
+.fg-chi > i { flex: none; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-style: normal; font-size: 34px; line-height: 1.3; background: var(--gc, #B98BFF); box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+.fg-chi > div { flex: 1; }
+.fg-chi b { display: block; font: 700 23px/1.1 var(--font-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fg-chi small { font-size: 14px; font-weight: 700; opacity: .75; }
+.foglio .fg-caso { flex: none; width: 58px; height: 58px; border-radius: 18px; font-size: 28px; line-height: 1.3; background: #FFF3D6; }
+.foglio .btn { font-family: var(--font-title); }
+.fg-go { width: 100%; min-height: 74px; font-size: 27px !important; border-radius: 24px; }
+.fg-giochi { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 8px 6px; padding-bottom: 4px; }
+.fg-g { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 16px; padding: 2px; }
+.fg-g i { font-style: normal; font-size: clamp(22px, 3.6vh, 30px); line-height: 1.25; }
+.fg-g small { letter-spacing: -.35px; font-size: 11px; font-weight: 800; line-height: 1.05; text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fg-g.on { background: var(--gc); box-shadow: 0 4px 0 rgba(42,24,64,.25), 0 0 0 3px #fff inset; }
+/* in gioco: il tasto grande prende tutto lo spazio che avanza, così si preme senza guardare */
+.fg-gioco { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.fg-gioco .fg-go { flex: 1; min-height: 96px; max-height: 300px; font-size: 32px !important; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+.fg-gioco .fg-go i { font-style: normal; font-size: 46px; line-height: 1.25; }
+.fg-ctl { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.fg-ctl .btn { min-height: 62px; padding: 6px 10px; font-size: 17px; line-height: 1.12; }
+.fg-ctl .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.foglio .fg-fine, .foglio .fg-riv { flex: none; width: 100%; min-height: 62px; padding: 6px 10px; font-size: 20px; }
+
+/* pannellino "Altro" e conferme: si chiudono toccando fuori */
+.fg-velo { position: fixed; inset: 0; z-index: 150; background: rgba(12,8,30,.6); display: flex; align-items: flex-end; padding: 12px 12px calc(env(safe-area-inset-bottom) + 12px); animation: fade-in .15s both; }
+.fg-velo > div { width: 100%; max-width: 460px; margin: 0 auto; padding: 18px; border-radius: 28px; background: var(--card); color: var(--ink); display: flex; flex-direction: column; gap: 12px; animation: fg-su .25s cubic-bezier(.2,1.2,.3,1) both; }
+.fg-velo h3 { margin: 0; font: 700 23px var(--font-title); text-align: center; } .fg-velo p { margin: 0; text-align: center; font-size: 16px; line-height: 1.4; opacity: .85; }
+  .fg-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fg-velo .fg-due > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fg-velo .fg-due .btn { min-height: 58px; padding: 6px 10px; font-size: 17px; }
+
+/* ---------- shop: in alto la TV con l'avatar, sotto il tasto ---------- */
+.fg-mon { position: absolute; z-index: 9; right: 10px; top: 10px; padding: 4px 13px; border-radius: 99px; background: var(--giallo); color: var(--ink); font: 700 17px var(--font-title); font-variant-numeric: tabular-nums; }
+.fg-palco { flex: none; padding: 6px 6px 0; border-radius: 28px; position: relative; }
+.fg-scena { height: clamp(170px, 27vh, 220px); display: grid; place-items: center; position: relative; overflow: hidden; border-radius: 23px; color: #fff; /* scuro come la TV: è lì che si vede il look */
+  background: radial-gradient(220px 150px at 50% 60%, rgba(255,255,255,.16), transparent 75%), radial-gradient(300px 220px at 10% -5%, var(--glow1), transparent 70%), radial-gradient(300px 240px at 105% 105%, var(--glow2), transparent 70%), var(--bg-2); }
+.fg-riga { min-height: 68px; padding: 0 8px; display: flex; align-items: center; gap: 10px; }
+.fg-riga > div { flex: 1; }
+.fg-riga b { display: block; font: 700 19px/1.15 var(--font-title); }
+.fg-riga small { font-size: 13.5px; font-weight: 800; opacity: .8; line-height: 1.25; display: block; }
+.fg-riga .fg-liv { opacity: 1; } .fg-liv::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--lc); }
+.fg-riga .btn { flex: none; min-width: 132px; min-height: 52px; padding: 4px 16px; font-size: 18px; margin-bottom: 6px; }
+
+/* il giocatore com'è sulla TV (stesse regole di .fg-pl in css/host.css, più grande) */
+.fg-pl { --d: 116px; position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 26px; }
+.fg-pl .fg-bub { position: relative; width: var(--d); height: var(--d); display: grid; place-items: center; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+.fg-pl .fg-nm { margin-top: 10px; font: 900 23px/1.2 var(--font); text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.fg-pl .fg-tit { height: 20px; font-size: 14.5px; font-weight: 900; opacity: .9; white-space: nowrap; }
+.fg-pl[class*="cornice-"] > .fg-bub::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; z-index: -1; background: var(--cor);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px)); animation: var(--cor-anim, none); }
+.fg-pl[class*="cornice-"] > .fg-bub::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; z-index: -2; box-shadow: 0 0 22px 5px var(--cor-glow, transparent); }
+.fg-pl[class*="nome-"] .fg-nm { filter: var(--nome-ombra, drop-shadow(0 2px 0 rgba(0,0,0,.55))); text-shadow: none; }
+.fg-pl[class*="nome-"] .fg-nm > span { background: var(--nome); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); }
+.fg-pl[class*="mossa-"] > .fg-bub { animation: var(--mossa, none); }
+.fg-pl[class*="sfondo-"] .avatar.pg.bust .pgb { background: var(--sfondo) !important; background-size: var(--sfondo-size, 300% 300%) !important; animation: var(--sfondo-anim, none); }
+.fg-pl.set-on > .fg-bub { filter: drop-shadow(0 0 10px rgba(255,229,138,.95)) drop-shadow(0 0 22px rgba(255,210,92,.55)); }
+.fg-pl.set-on .fg-tit { color: #FFE58A; }
+.fg-pl > .pet { position: absolute; left: -18px; top: calc(var(--d) - 40px); font-size: 38px; z-index: 3; }
+.fg-pl > .aura { left: -34px; right: -34px; top: -18px; bottom: 50px; } .fg-pl > .aura i { font-size: 25px; }
+.fg-pl .fg-fumetto { position: absolute; z-index: 7; left: 74%; bottom: calc(100% - 44px); width: max-content; max-width: 128px; padding: 7px 11px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.fg-pl .fg-fumetto::after { content: ''; position: absolute; left: 14px; top: 100%; border: 7px solid transparent; border-top-color: #fff; }
+
+/* podio, foto, tema: l'oggetto si vede dove serve davvero */
+.fg-podio { align-self: end; display: flex; flex-direction: column; align-items: center; position: relative; }
+.fg-podio .avatar { margin-bottom: -6px; position: relative; z-index: 1; }
+.fg-podio .fg-blk { width: 190px; height: 64px; border-radius: 18px 18px 0 0; display: grid; place-items: center; position: relative; overflow: hidden; isolation: isolate; background: var(--pod, linear-gradient(#FFD25C, #F0A92A)); box-shadow: inset 0 6px 0 rgba(255,255,255,.25), 0 0 30px 4px var(--pod-glow, transparent); font: 700 40px var(--font-title); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.fg-podio .fg-blk::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); }
+.fg-podio .fg-blk span { position: relative; z-index: 1; }
+.fg-podio .festa { inset: -10px -70px 40px; } .fg-podio .festa i { font-size: 28px; }
+.fg-tel { position: relative; width: 104px; height: 176px; }
+.fg-tel .ng-tel { position: absolute; inset: 0; width: auto; height: auto; margin: 0; border-width: 5px; border-radius: 22px; --tt-w: 104px; }
+.fg-tel > div { position: absolute; inset: 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); font: 700 13px var(--font-title); }
+.fg-tel > div::before { content: ''; width: 100%; height: 18px; border-radius: 9px; background: #fff; box-shadow: 0 2px 0 #EADBC6; }
+.fg-foto { position: relative; background: #FFF8EE; padding: 8px 8px 26px; rotate: -3deg; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+.fg-foto > div { position: relative; width: 132px; height: 132px; display: grid; place-items: end center; overflow: hidden; background: linear-gradient(#8FD0FF, #D8C2FF); }
+.fg-foto i { position: absolute; top: -2px; font-style: normal; font-size: 30px; line-height: 1.3; z-index: 2; }
+.fg-foto::after { content: 'La serata'; position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; color: var(--ink); font: 700 13px var(--font-title); }
+.fg-box { font-size: 110px; line-height: 1.3; animation: ng-box 2.2s ease-in-out infinite; }
+
+.fg-tipi { flex: none; display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; scrollbar-width: none; }
+.fg-tipi::-webkit-scrollbar { display: none; }
+.fg-tipi button { flex: none; height: 44px; padding: 0 14px; border-radius: 99px; background: #fff; box-shadow: 0 3px 0 #EADBC6; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.fg-tipi .on { background: #FFE7A3; }
+.fg-lista { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -14px; padding: 3px 14px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-content: start; grid-auto-rows: max-content; }
+.fg-lista.larga { grid-template-columns: 1fr 1fr; }
+.fg-o { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 96px; padding: 8px 4px 7px; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 color-mix(in srgb, var(--lc) 60%, #fff); }
+.fg-o > * { flex: none; max-width: 100%; }
+.fg-o > b { font-size: 12px; line-height: 1.1; text-align: center; font-weight: 800; }
+.fg-o > small { font-size: 12px; font-weight: 900; color: #8A6A00; }
+.fg-o.no small { color: var(--ink-soft); }
+.fg-o.su { background: #D8F7E8; } .fg-o.su small { color: #1F7A55; }
+.fg-o.on { background: #FFF3CF; outline: 3px solid var(--giallo); outline-offset: -2px; }
+.fg-o .e { font-size: 32px; line-height: 1.3; }
+.fg-o .ng-fum i { color: var(--ink); } .fg-o .ng-cor { margin: 4px 0 6px; }
+.larga .fg-o { min-height: 66px; } .larga .fg-o.t-titolo { min-height: 60px; } .larga .fg-o.t-titolo > b { font-size: 14.5px; }
+.larga .ng-nome { min-height: 38px; margin: 0 0 2px; width: calc(100% - 8px); } .larga .ng-nome b { font-size: 21px; line-height: 1.3; }
+.fg-vuoto { grid-column: 1 / -1; padding: 30px 10px; text-align: center; opacity: .8; font-size: 16px; line-height: 1.4; }
+
+/* collezioni e statistiche */
+.fg-scorri { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -14px; padding: 0 14px 6px; display: flex; flex-direction: column; gap: 9px; }
+.fg-scorri h3 { margin: 8px 0 0; font: 700 19px var(--font-title); }
+.fg-col { flex: none; } .fg-col > button { width: 100%; padding: 11px 13px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.fg-col > button > i { font-style: normal; font-size: 30px; line-height: 1.3; }
+.fg-col > button > div { flex: 1; } .fg-col b { font-size: 16px; } .fg-col small { display: block; font-size: 13px; font-weight: 700; opacity: .8; }
+.fg-col em { flex: none; font: 700 17px var(--font-title); color: #8A6A00; } .fg-col.ok em { color: #1F7A55; }
+.fg-col u { display: block; height: 8px; margin: 5px 0 4px; border-radius: 9px; background: linear-gradient(90deg, var(--menta) var(--p), #F1E6FF 0); }
+.fg-numeri { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-content: start; }
+.fg-numeri div { padding: 14px 4px; text-align: center; } .fg-numeri b { display: block; font: 700 29px var(--font-title); } .fg-numeri small { font-size: 13px; font-weight: 800; opacity: .8; }
+.fg-numeri .r { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; padding: 11px 14px; text-align: left; font-size: 16px; } .fg-numeri .r i { font-style: normal; font-size: 26px; line-height: 1.3; }
+
+/* ---------- pannello del creatore ---------- */
+.fg-gio { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -14px; padding: 2px 14px 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px 8px; align-content: start; }
+.fg-p { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px; position: relative; }
+.fg-p b { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .fg-p small { font-size: 12px; font-weight: 800; color: #8A6A00; }
+.fg-p > i { width: 52px; height: 52px; display: grid; place-items: center; font-style: normal; font-size: 34px; line-height: 1.3; }
+.fg-p > em { position: absolute; top: 0; right: 6px; font-style: normal; font-size: 19px; line-height: 1.3; }
+.fg-p.on { background: #FFF3CF; outline: 3px solid var(--giallo); outline-offset: -2px; } .fg-p.off { opacity: .5; }
+.fg-fai { flex: none; padding: 12px; border-radius: 26px; display: flex; flex-direction: column; gap: 12px; }
+.fg-quale { display: flex; align-items: center; gap: 10px; } .fg-quale div { flex: 1; } .fg-quale b { font: 700 20px/1.1 var(--font-title); display: block; } .fg-quale small { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+.fg-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .foglio .fg-tre .btn { padding: 0; height: 50px; font-size: 18px; }
+.fg-alt { display: flex; gap: 6px; } .fg-alt button { flex: 1; height: 58px; border-radius: 16px; background: #F7EEDF; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+.fg-alt i { font-style: normal; font-size: 21px; line-height: 1.3; } .fg-alt .on { background: #C9F2E2; } .fg-alt .rosso { background: #FFD6D2; }
+.fg-pag { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -14px; padding: 0 14px 8px; display: flex; flex-direction: column; gap: 12px; }
+.fg-sez { flex: none; padding: 13px; border-radius: 24px; display: flex; flex-direction: column; gap: 10px; } .fg-sez > b { font: 700 18px var(--font-title); }
+.fg-scr { display: flex; gap: 8px; } .fg-scr input { flex: 1; height: 50px; padding: 0 14px; border-radius: 16px; border: 2px solid #EADBC6; background: #FFFCF6; color: var(--ink); font: 700 16px var(--font); user-select: text; -webkit-user-select: text; } .foglio .fg-scr .btn { flex: none; height: 48px; padding: 0 16px; font-size: 16px; }
+.fg-emo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; } .fg-emo button { height: 54px; border-radius: 16px; font-size: 29px; line-height: 1.3; background: #FFF3D6; } .fg-emo button:active, .fg-alt button:active { filter: brightness(.94); }
+.fg-due { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 9px; } .fg-pag .fg-due .btn { min-height: 58px; padding: 4px 8px; font-size: 16.5px; line-height: 1.15; } .fg-due .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+
+/* telefoni bassi (Safari con le barre, iPhone SE) */
+@media (max-height: 670px) {
+  .foglio { gap: 8px; }
+  .fg-go { min-height: 60px; padding: 0; } .fg-g { gap: 0; } .fg-g i { font-size: 21px; line-height: 1.15; } .fg-g small { font-size: 10.5px; line-height: 1; } .fg-giochi { gap: 6px; } .fg-ora { padding: 10px; gap: 9px; } .fg-chi > i, .foglio .fg-caso { width: 48px; height: 48px; font-size: 27px; }
+  .fg-scena { height: 164px; } .fg-pl { --d: 88px; margin-top: 18px; } .fg-pl .fg-nm { font-size: 20px; margin-top: 8px; } .fg-barra button { height: 48px; }
+  .fg-tel { scale: .88; } .fg-foto { scale: .85; }
+}
+@media (max-height: 570px) { .fg-g small { display: none; } .fg-gioco .fg-go i { display: none; } .fg-ctl .btn { min-height: 50px; } .fg-ctl { gap: 9px; } .fg-scena { height: 132px; } .fg-pl { --d: 66px; margin-top: 12px; } .fg-podio { zoom: .8; } .fg-tel { scale: .7; } .fg-foto { scale: .66; } .fg-box { font-size: 80px; } }
+
+@media (max-height: 670px) { .fg-gioco .fg-go { font-size: 24px !important; gap: 0; line-height: 1.1; } .fg-gioco .fg-go i { font-size: 34px; } }
+/* ✓ sul tasto appena premuto (al posto degli avvisi) */
+.foglio button.fg-fatto { position: relative; }
+.foglio button.fg-fatto::after { content: '✓'; position: absolute; top: -5px; right: -3px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #2E9C74; color: #fff; font: 900 17px var(--font); animation: fg-fatto .7s both; }
+@keyframes fg-fatto { 0% { scale: .4; opacity: 0; } 25% { scale: 1.1; opacity: 1; } 75% { scale: 1; opacity: 1; } 100% { opacity: 0; } }
+
+/* le liste sfumano ai bordi: in alto solo quando si è scorso (prima gli oggetti sparivano tagliati sotto le categorie) */
+.fg-lista, .fg-scorri, .fg-gio, .fg-pag, .fg-gioco { --su: 0px; -webkit-mask-image: linear-gradient(transparent, #000 var(--su), #000 calc(100% - 22px), transparent); mask-image: linear-gradient(transparent, #000 var(--su), #000 calc(100% - 22px), transparent); }
+.fg-lista.fg-giu, .fg-scorri.fg-giu, .fg-gio.fg-giu, .fg-pag.fg-giu, .fg-gioco.fg-giu { --su: 34px; }
+.fg-lista, .fg-scorri, .fg-gio, .fg-pag { padding-bottom: 24px; margin-bottom: -8px; scrollbar-width: none; } .foglio ::-webkit-scrollbar { display: none; }
+.fg-aperto #view { pointer-events: none; }
+.fg-pezzi { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 13px 13px; } .fg-pezzi button { min-height: 40px; padding: 0 12px; border-radius: 99px; background: #F4EADB; font-weight: 800; font-size: 13.5px; } .fg-pezzi .ok { background: #D8F7E8; } .fg-pezzi .premio { background: #FFE7A3; }
+.fg-numeri .r b { font: 800 16px/1.2 var(--font); } .fg-numeri { flex: none; } .fg-alto { flex: 1; }
+.fg-prob { position: absolute; left: 0; right: 0; bottom: 9px; display: flex; justify-content: center; gap: 9px; font-size: 11px; font-weight: 800; white-space: nowrap; } .fg-prob span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 50%; background: var(--lc); }
+.fg-palco.solo { padding-bottom: 6px; } .fg-pin { margin: auto; width: min(320px, 100%); text-align: center; } .fg-pin h2 { font-size: 24px; margin: 0 0 14px; }
+.fg-via { display: flex; gap: 10px; } .fg-via .fg-go { flex: 1.3; } .foglio .fg-via .fg-riv { flex: 1; font-size: 18px; min-height: 60px; }
+.fg-caso:disabled, .fg-barra button:disabled { opacity: .35; }
+.fg-ctl:empty { display: none; } .fg-ctl.tanti .btn { min-height: 48px; font-size: 15px; } .fg-gioco { overflow-y: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 24px; margin-bottom: -10px; }
+/* tanti comandi (Caciara Party, Mimo): la pagina scorre e il tasto grande sta su una riga */
+.foglio .fg-gioco:has(.tanti) .fg-go { flex: none; min-height: 84px; flex-direction: row; gap: 12px; } .foglio .fg-gioco:has(.tanti) .fg-go i { font-size: 36px; }
+.fg-chi b:only-child { font-size: 25px; }
+/* 👑 la TV aspetta te */
+.fg-chiama { animation: fg-chiama 1s ease-in-out infinite; } @keyframes fg-chiama { 50% { transform: scale(1.18); box-shadow: 0 0 0 5px rgba(255,210,92,.55); } }
+
+/* anteprime dei temi: il motivo è disegnato su un telefono più grande e poi rimpicciolito, così si vede intero */
+.ng-tel { isolation: isolate; background: var(--tt-base, #FFF7EC); }
+.ng-tel::before, .ng-tel::after { display: none; }
+.ng-tel u { --tt-w: 100px; position: absolute; left: 0; top: 0; width: 100px; height: 160px; transform: scale(.34); transform-origin: 0 0; overflow: hidden;
+  background: radial-gradient(110% 60% at 0 0, var(--tt-a, #FFE3EC), transparent 75%), radial-gradient(110% 60% at 100% 100%, var(--tt-b, #E5DBFF), transparent 75%); }
+.ng-tel u::before, .ng-tel u::after { content: ''; position: absolute; inset: 0; background-image: var(--tt-fermo, none); background-size: var(--tt-fermo-size, auto); }
+.ng-tel u::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,64,.06) 1.5px, transparent 1.6px)); background-size: var(--tt-size, 26px 26px);
+  top: calc(-1 * max(0px, var(--tt-y, 0px))); bottom: min(0px, var(--tt-y, 0px)); left: calc(-1 * max(0px, var(--tt-x, 0px))); right: min(0px, var(--tt-x, 0px)); }
+.fg-tel .ng-tel u { --tt-w: 188px; width: 188px; height: 332px; transform: scale(.5); } .fg-tel .ng-tel u::before { animation: var(--tt-anim, none); }   /* si muove solo quella grande */

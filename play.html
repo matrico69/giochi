@@ -14,6 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/fogli.css">
 </head>
 <body class="phone">
   <div id="tt-sfondo" aria-hidden="true"></div>
@@ -50,10 +51,10 @@
       <div class="score" id="me-score">0</div>
       <button class="fsbtn embtn" id="b-em" aria-label="Emote">😀</button>
       <button class="fsbtn ngbtn" id="b-ng" aria-label="Negozio">🛍️</button>
-      <button class="fsbtn adminbtn hidden" id="b-admin" aria-label="Pannello del creatore">🛠️</button>
       <button class="fsbtn sudokubtn hidden" id="b-sudoku" aria-label="Sudoku">🧩</button>
       <button class="fsbtn" id="b-fs" aria-label="Schermo intero">⛶</button>
-      <button class="fsbtn capobtn hidden" id="b-capo" aria-label="Impostazioni del capo lobby">⚙️</button>
+      <button class="fsbtn capobtn hidden" id="b-capo" aria-label="Comandi da capo">👑</button>
+      <button class="fsbtn hidden" id="b-pil" aria-label="Impostazioni">⚙️</button>
       <span class="cdot" id="cdot"></span>
     </header>
     <main id="view"></main>
@@ -69,13 +70,10 @@
     </div>
   </div>
 
-  <!-- capo lobby: comandi -->
-  <div class="em-tray hidden" id="capo-tray">
-    <div class="em-sheet capo-sheet">
-      <div class="em-h"><button class="em-x" id="capo-x" aria-label="Chiudi">✕</button><b>👑 Comandi del capo</b><span class="capo-sub">Niente risposte qui: comandi e basta</span></div>
-      <div id="capo-box"></div>
-    </div>
-  </div>
+  <!-- pagine sotto la testata (js/fogli.js) -->
+  <section id="fg-capo" class="foglio" hidden></section>
+  <section id="fg-shop" class="foglio" hidden></section>
+  <section id="fg-admin" class="foglio" hidden></section>
 
   <!-- capo lobby: votazione -->
   <div class="fus-chiede hidden" id="capo-voto"><div class="fus-box cvp">
@@ -93,6 +91,5 @@
 
   <script src="js/orologio.js"></script>
   <script type="module" src="js/phone.js"></script>
-  <div id="negozio" class="hidden"><div class="ng-box"></div></div>
 </body>
 </html>

@@ -19,10 +19,10 @@ body.phone { --tt-w: 100vw; }
 body.phone::before { display: none; }
 #tt-sfondo { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%); }
-:is(#tt-sfondo, .ng-tel)::before { content: ''; position: absolute; animation: var(--tt-anim, none);
+#tt-sfondo::before { content: ''; position: absolute; animation: var(--tt-anim, none);
   top: calc(-1 * max(0px, var(--tt-y, 0px))); bottom: min(0px, var(--tt-y, 0px)); left: calc(-1 * max(0px, var(--tt-x, 0px))); right: min(0px, var(--tt-x, 0px));
   background-image: var(--tt-pat, radial-gradient(rgba(42,24,64,.06) 1.5px, transparent 1.6px)); background-size: var(--tt-size, 26px 26px); }
-:is(#tt-sfondo, .ng-tel)::after { content: ''; position: absolute; inset: 0; background-image: var(--tt-fermo, none); background-size: var(--tt-fermo-size, auto); }
+#tt-sfondo::after { content: ''; position: absolute; inset: 0; background-image: var(--tt-fermo, none); background-size: var(--tt-fermo-size, auto); }
 .tt-riparti #tt-sfondo::before { animation: none; }
 /* 🔋 sotto il velo Pausa (sfocato) o il volante a tutto schermo non si vede niente: le animazioni aspettano */
 body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #tt-sfondo::before,
@@ -83,7 +83,7 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 /* emote: tasto in alto e vassoio */
 .embtn { background: #FFE9A8; }
 .ngbtn { background: #DFF5EA; }
-.adminbtn { background: linear-gradient(135deg, #FFE58A, #FF8FD8, #8FE3FF); }
+
 .embtn.muto { filter: grayscale(1); opacity: .55; }
 .em-tray { position: fixed; inset: 0; z-index: 80; background: rgba(42,24,64,.35); display: flex; align-items: flex-end; animation: fade-in .2s both; }
 .em-tray.hidden { display: none; }
@@ -130,26 +130,9 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 
 /* ---------- capo lobby ---------- */
 .capobtn { background: #FFE7A3 !important; }
-.capo-sheet { max-height: 86vh; overflow-y: auto; }
-.capo-sub { color: var(--ink-soft) !important; }
-#capo-box { display: flex; flex-direction: column; gap: 10px; }
-#capo-box .btn { width: 100%; }
-.capo-avanti { font-size: 1.4em; }
-.capo-t { margin: 4px 0 0; font: 700 1.2em var(--font-title); color: var(--ink); text-align: center; }
-.capo-giochi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.capo-g { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 18px; background: #fff; box-shadow: 0 4px 0 #EADBC6; color: var(--ink-soft); }
-.capo-g span { font-size: 32px; line-height: 1.1; }
-.capo-g small { font-size: .75em; font-weight: 800; line-height: 1.1; }
-.capo-g.sel { background: var(--gc); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 0 3px #fff inset; }
-.capo-ctl { display: flex; flex-direction: column; gap: 8px; }
-.capo-riga { display: flex; gap: 8px; }
-.capo-riga .btn { flex: 1; }
-.capo-vuoto { text-align: center; color: var(--ink-soft); }
-.capo-io { margin: 6px 0 0; padding: 10px 14px; border-radius: 18px; background: #FFE7A3; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
-.capo-io b { font: 700 1.15em var(--font-title); }
-.capo-io small { font-weight: 700; color: var(--ink-soft); }
+
 .capo-apri { margin-top: 10px; width: 100%; }
-.capo-nota { margin: 6px 0 0; font-size: .8em; color: var(--ink-soft); }
+
 /* chi è il capo (per gli altri) */
 .capo-chi { margin: 8px auto 0; display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px;
   background: linear-gradient(135deg, #FFF1C2, #FFE08A); box-shadow: 0 4px 0 #E8C25A, 0 8px 20px rgba(245,184,0,.25); color: var(--ink); text-align: left; animation: pop-in .4s cubic-bezier(.2,1.5,.4,1) both; }
@@ -218,25 +201,10 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 /* 🛍️ negozio delle monete */
 .borsa-btn { margin-top: 8px; }
 .borsa-n { display: inline-block; margin-left: 6px; padding: 1px 10px; border-radius: 99px; background: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; }
-#negozio { position: fixed; inset: 0; z-index: 55; background: rgba(42,24,64,.55); display: flex; align-items: flex-end; animation: fade-in .2s both; }
-#negozio.hidden { display: none; }
-.ng-box { width: 100%; max-height: 88vh; overflow-y: auto; background: #FFF8EE; border-radius: 30px 30px 0 0; padding: 18px 16px 28px; box-shadow: 0 -10px 40px rgba(0,0,0,.25); animation: ng-su .3s cubic-bezier(.2,1,.3,1) both; }
-@keyframes ng-su { from { transform: translateY(40%); opacity: 0; } }
+
 /* intestazione fissa a tutta larghezza (margini negativi = copre anche i 16 px laterali del box, così le carte che scorrono non spuntano ai lati né sopra) */
-.ng-top { display: flex; align-items: center; gap: 8px; position: sticky; top: -18px; background: #FFF8EE; margin: -18px -16px 0; padding: 18px 16px 8px; border-radius: 30px 30px 0 0; z-index: 30; }
-.ng-o { isolation: isolate; }   /* gli z-index interni (aure, feste, anteprime) restano dentro la carta e non passano sopra l'intestazione */
-.ng-top h2 { margin: 0; flex: 1; font-size: 26px; }
-.ng-mon { font-family: var(--font-title, inherit); font-size: 22px; padding: 4px 14px; border-radius: 99px; background: #FFE38A; }
-.ng-sub { margin: 4px 0 6px; font-size: 13px; font-weight: 700; color: #7A6E8A; }
-.ng-box h3 { margin: 14px 0 8px; font-size: 18px; }
-.ng-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.ng-o { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 #EADCF9; font: inherit; color: inherit; cursor: pointer; }
-.ng-o .e { font-size: 34px; line-height: 1.3; }
-.ng-o b { font-size: 12.5px; line-height: 1.15; }
-.ng-o small { font-size: 11.5px; font-weight: 800; color: #7A6E8A; }
-.ng-o.mio { background: #EFFBF5; }
-.ng-o.su { background: #D8F7E8; box-shadow: 0 0 0 3px #5ED6A8; }
-.ng-o.caro { opacity: .45; }
+
+
 /* 🎁 wrapped sul telefono */
 .wr-tel .fus-box img { width: 100%; border-radius: 18px; margin: 8px 0 12px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
 .wr-tasti { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -276,53 +244,15 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .pin-modale #pin-dopo { margin-top: 12px; }
 
 /* 👑 pannello del creatore */
-.adm-box { max-height: 92vh; overflow-y: auto; text-align: left; max-width: 440px; }
-.adm-top { display: flex; align-items: center; justify-content: space-between; }
-.adm-top h2 { margin: 0; }
-.adm-sez { margin: 14px 0 6px; font-weight: 900; font-size: 1.05em; }
-.adm-ann { display: flex; gap: 8px; align-items: center; }
-.adm-ann + .adm-ann { margin-top: 14px; }   /* il bottone ha l'ombra sotto: senza spazio due righe si accavallano */
-.adm-ann .btn { font-size: .85em; padding: 8px 14px; flex: none; }
-.adm-ann input { flex: 1; min-width: 0; font: 700 16px Nunito, system-ui, sans-serif; padding: 10px 12px; border-radius: 14px; border: 2px solid #EADBC6; background: #fff; }
-.adm-riga { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.adm-riga .btn { font-size: .85em; padding: 8px 12px; }
-.adm-g { background: #fff; border-radius: 18px; padding: 8px 10px; margin-bottom: 6px; box-shadow: 0 3px 0 #EADBC6; }
-.adm-chi { display: flex; align-items: center; gap: 8px; }
-.adm-chi span { display: flex; flex-direction: column; min-width: 0; }
-.adm-chi small { color: var(--ink-soft); font-weight: 700; font-size: .78em; }
-.adm-az { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-.adm-az button { border: 0; border-radius: 12px; padding: 7px 10px; font: 800 14px Nunito, system-ui, sans-serif; background: #FFE7A8; color: var(--ink); box-shadow: 0 2px 0 rgba(42,24,64,.15); }
-.adm-az button.rosso { background: #FFC2C2; }
-.adm-emo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
-.adm-emo button { border: 0; border-radius: 14px; padding: 6px 0; font-size: 26px; line-height: 1.3; background: #FFF3D6; box-shadow: 0 2px 0 rgba(42,24,64,.15); }
-.adm-emo button:active, .adm-suoni button:active { transform: translateY(2px); box-shadow: none; }
-.adm-suoni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-.adm-suoni button { border: 0; border-radius: 14px; padding: 6px 4px; font: 800 12.5px Nunito, system-ui, sans-serif; color: var(--ink); background: #E8F1FF; box-shadow: 0 2px 0 rgba(42,24,64,.15); display: flex; flex-direction: column; align-items: center; gap: 1px; }
-.adm-suoni button span { font-size: 22px; line-height: 1.3; }
-.adm-nota { margin: 10px 0 0; font-size: .8em; color: var(--ink-soft); text-align: center; }
-.ng-o.solo { background: linear-gradient(160deg, #FFF6D6, #FFE3F4 60%, #E2F6FF); box-shadow: 0 0 0 2px #FFD25C, 0 3px 0 #EADCF9; }
+
+
 /* anteprima sfondo podio, scatole, collezioni, statistiche */
 .ng-pod { width: 58px; height: 46px; margin: 2px 0 4px; border-radius: 12px 12px 4px 4px; position: relative; overflow: hidden; background: var(--pod); box-shadow: 0 0 10px 1px var(--pod-glow, transparent); display: grid; place-items: center; font-family: var(--font-title, inherit); font-size: 22px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 .ng-pod::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); }
 /* il numero sta SOPRA il motivo (prima i pois/le righe lo coprivano); ombra forte per i podi chiari */
-.ng-pod b, .ng-o .ng-pod b { position: relative; z-index: 1; font-size: inherit; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 8px rgba(42,24,64,.45); }
-.ng-o.raro { background: linear-gradient(160deg, #F3E8FF, #E2F6FF); box-shadow: 0 0 0 2px #B98BFF, 0 3px 0 #EADCF9; }
-.ng-o.raro.bloccato, .ng-o.premio.bloccato { opacity: .55; }   /* NIENTE filter: su iPhone Safari le carte sparivano o uscivano tagliate */
-.ng-o.premio { background: linear-gradient(160deg, #FFF6D6, #FFFDF4); box-shadow: 0 0 0 2px #FFD25C, 0 3px 0 #EADCF9; }
-.ng-o.box .e { font-size: 40px; animation: ng-box 2.2s ease-in-out infinite; display: inline-block; }
-@keyframes ng-box { 0%, 70%, 100% { transform: none; } 75% { transform: rotate(-12deg); } 80% { transform: rotate(10deg); } 85% { transform: rotate(-6deg); } 90% { transform: none; } }
-.ng-tabs { display: flex; gap: 6px; margin: 6px 0 4px; }
-.ng-tabs button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; border: 0; border-radius: 14px; padding: 7px 2px; font: 800 12px Nunito, system-ui, sans-serif; background: #F1E6FF; color: #5B4A75; }
-.ng-tabs button.on { background: #2A1840; color: #fff; }
-.ng-col { background: #fff; border-radius: 18px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 3px 0 #EADCF9; }
-.ng-col.fatta { background: linear-gradient(160deg, #FFF6D6, #FFFDF4); box-shadow: 0 0 0 2px #FFD25C; }
-.ng-col .tt { display: flex; align-items: center; gap: 8px; font-weight: 900; }
-.ng-col .tt span { font-size: 26px; line-height: 1.3; }
-.ng-col .tt small { margin-left: auto; font-weight: 800; color: #7A6E8A; }
-.ng-col .pezzi { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 6px; }
-.ng-col .pezzi i { font-style: normal; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: #F1E6FF; color: #8A7DA0; }
-.ng-col .pezzi i.ok { background: #D8F7E8; color: #1F7A55; }
-.ng-col .premio { font-size: 13px; font-weight: 800; color: #8A6A00; }
+.ng-pod b { position: relative; z-index: 1; font-size: inherit; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 8px rgba(42,24,64,.45); }
+
+
 .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .st-n { background: #fff; border-radius: 16px; padding: 8px 4px; text-align: center; box-shadow: 0 3px 0 #EADCF9; }
 .st-n b { display: block; font-family: var(--font-title, inherit); font-size: 26px; line-height: 1.1; }
@@ -373,17 +303,7 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .ng-tel { width: 40px; height: 60px; margin: 0 0 4px; border-radius: 9px; border: 3px solid #2A1840; position: relative; overflow: hidden; display: grid; place-items: center; font-size: 18px;
   background: radial-gradient(40px 30px at 0 0, var(--tt-a, #FFE3EC), transparent 70%), radial-gradient(40px 36px at 100% 100%, var(--tt-b, #E5DBFF), transparent 70%), var(--tt-base, #FFF7EC); }
 .ng-tel i { position: relative; z-index: 1; font-style: normal; line-height: 1.3; }
-.ng-o.impresa.bloccato { opacity: .55; }
-.ng-o.impresa { background: linear-gradient(160deg, #E8F6FF, #FFFDF4); box-shadow: 0 0 0 2px #63B8FF, 0 3px 0 #EADCF9; }
-.ng-imp { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 8px 12px; margin-bottom: 7px; box-shadow: 0 3px 0 #EADCF9; }
-.ng-imp.fatta { background: linear-gradient(160deg, #E3FFF1, #FFFDF4); box-shadow: 0 0 0 2px #5ED6A8; }
-.ng-imp > span { font-size: 28px; line-height: 1.3; }
-.ng-imp div { flex: 1; min-width: 0; }
-.ng-imp b { display: block; font-size: 14px; }
-.ng-imp small { font-size: 12px; font-weight: 800; color: #7A6E8A; }
-.ng-imp .barra { height: 8px; border-radius: 99px; background: #F1E6FF; overflow: hidden; margin: 4px 0 2px; }
-.ng-imp .barra i { display: block; height: 100%; background: linear-gradient(90deg, #63B8FF, #5ED6A8); border-radius: 99px; }
-.ng-col.set .tt small { color: #8A6A00; }
+
 /* 👑 temi esclusivi del creatore (sempre chiari) */
 .tematel-reale { --tt-a: #FFE9A8; --tt-b: #F6D9E8; --tt-base: #FFFBF0; --tt-pat: radial-gradient(circle at 50% 60%, rgba(224,168,0,.22) 0 5px, transparent 5.5px), linear-gradient(135deg, transparent 47%, rgba(139,15,46,.06) 48% 52%, transparent 53%); --tt-size: 44px 44px, 22px 22px; --tt-y: -44px; --tt-anim: tt-muovi 3.5s linear infinite; }
 .tematel-olografico { --tt-a: #D9FFF6; --tt-b: #F0D9FF; --tt-base: #FFFDFE; --tt-pat: linear-gradient(90deg, rgba(255,200,240,.35), rgba(200,230,255,.35), rgba(255,244,200,.35), rgba(200,255,244,.35), rgba(255,200,240,.35)); --tt-size: calc(var(--tt-w) * 3) 100%; --tt-x: calc(var(--tt-w) * 3); --tt-anim: tt-muovi 3.0s linear infinite; }
@@ -396,7 +316,7 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .phead:has(#b-admin:not(.hidden)) .score, .phead:has(#b-capo:not(.hidden)) .score { font-size: 1em; padding: .12em .55em; }
 .phead .me { min-width: 64px; }
 /* titolo del negozio su una riga sola (con 🏆 Collezioni andava a capo) */
-.ng-top h2 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(20px, 6.4vw, 26px); }
+
 /* 📱 terza ondata dei temi (sempre chiari) */
 .tematel-pistacchio { --tt-a: #E2F5C8; --tt-b: #F3FAE6; --tt-base: #FBFEF5; --tt-pat: radial-gradient(ellipse 5px 7px, rgba(120,170,60,.25) 60%, transparent 70%); --tt-size: 38px 34px; }
 .tematel-ciliegia { --tt-a: #FFD6DE; --tt-b: #FFF0F3; --tt-base: #FFF8F9; --tt-pat: radial-gradient(circle at 40% 60%, rgba(230,40,70,.3) 0 4px, transparent 4.5px), radial-gradient(circle at 60% 60%, rgba(230,40,70,.3) 0 4px, transparent 4.5px); --tt-size: 44px 44px; --tt-y: 44px; --tt-anim: tt-muovi 2.2s linear infinite; }
@@ -437,14 +357,7 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .ng-pet { display: grid; place-items: center; height: 46px; margin: 2px 0 4px; }
 .ng-pet .pet { font-size: 30px; }
 .sc-premio .ng-pet { transform: scale(1.9); margin: 26px 0 22px; }
-.ng-o { position: relative; }
-.ng-liv { position: absolute; top: 4px; left: 50%; translate: -50% 0; font-style: normal; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; color: #fff; white-space: nowrap; }
-.ng-o:has(.ng-liv) { padding-top: 18px; }
-.ng-o.liv-comune .ng-liv { background: #9AA3B2; }
-.ng-o.liv-raro .ng-liv { background: #3E8EF7; } .ng-o.liv-raro { box-shadow: 0 3px 0 #9CC4FB; }
-.ng-o.liv-epico .ng-liv { background: #A35CFF; } .ng-o.liv-epico { box-shadow: 0 3px 0 #CFA9FF; }
-.ng-o.liv-leggendario .ng-liv { background: linear-gradient(90deg, #F5B800, #FF8A3D); } .ng-o.liv-leggendario { box-shadow: 0 3px 0 #F5B800, 0 0 0 2px #FFE38A inset; }
-.ng-o.liv-creatore .ng-liv { background: #FF5A8A; }
+
 .sc-liv { font: 900 1.1em var(--font-title); padding: 4px 14px; border-radius: 999px; background: #EEF0F4; color: #5B6475; }
 .sc-premio.liv-raro .sc-liv { background: #3E8EF7; color: #fff; }
 .sc-premio.liv-epico .sc-liv { background: #A35CFF; color: #fff; animation: pulse 1s ease-in-out infinite; }
@@ -525,16 +438,12 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .sdk-fine-box h2 { margin: 0; font-size: 2em; }
 .sdk-fine-box p { margin: 0; font-weight: 800; }
 .sdk-rec { color: #C98A00; }
-.adm-az button.on { background: #C9F2E2; box-shadow: inset 0 0 0 2px var(--menta); }
 
 /* 👤 profilo (tocca l'avatar in alto) */
 .profilo-modale .fus-box { max-height: 94vh; overflow-y: auto; }
 .profilo-modale .pr-av { display: flex; justify-content: center; }
 .profilo-modale .pr-btn { display: grid; gap: 10px; margin-top: 14px; }
 .profilo-modale #pr-no { margin-top: 12px; }
-
-.adm-box.senza-anim { animation: none; }
-.ng-tabs button i { font-style: normal; font-size: 18px; line-height: 1.1; }
 
 /* 👑 sesta ondata del creatore: anteprime nel negozio */
 .ng-aura, .ng-festa, .ng-firma { position: relative; display: grid; place-items: center; width: 56px; height: 46px; margin: 2px 0 4px; }
