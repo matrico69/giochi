@@ -6,7 +6,7 @@ adattaAuto();
 import { joinRoom, randomId, isLocal } from './net.js';
 import { renderAvatar, renderBust, PG, randomAvatar, normalizzaAvatar, haPersonaggi } from './avatar.js';
 import { scansionaQR, leggiCodice, puoScansionare } from './scanner.js';
-import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, lasciaDormire, toast, confetti, bottoneSchermoIntero, ricaricaTutto } from './ui.js';
+import { $, $$, el, esc, sfx, audio, vibrate, keepAwake, lasciaDormire, toast, confetti, bottoneSchermoIntero, comeApp, ricaricaTutto } from './ui.js';
 import { mountCreator } from './creator.js';
 import { mountPalco } from './palco.js';
 import { EMOTE, specialeDi } from './emote.js';
@@ -348,11 +348,12 @@ async function render(m) {
       <div class="big-av">${renderAvatar(me?.avatar || profile?.avatar, { size: 210, emote: 'saluta' })}</div>
       <h1>Sei dentro!</h1>
       <p>Aspetta che parta il gioco<br>e guarda la TV 📺</p>
-      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}</div>
+      <div class="lobby-tasti"><button class="btn panna" id="b-edit">✏️ Cambia personaggio</button>${me?.local || postoLab ? '' : '<button class="btn panna" id="b-stats">📊 Le tue statistiche</button>'}${comeApp() || postoLab ? '' : '<button class="btn panna" id="b-icona">📲 Metti Caciara sulla Home</button>'}</div>
       <div id="capo-lobby"></div>
     </div>`;
     $('#b-edit').onclick = () => editProfile(false);
     if ($('#b-stats')) $('#b-stats').onclick = () => { sfx.pop(); apriShop('stats'); };
+    if ($('#b-icona')) $('#b-icona').onclick = () => { sfx.pop(); apriShop('icona'); };
     disegnaBorsa();
     disegnaCapo();
   } else if (m.view === 'wait') {
@@ -777,6 +778,7 @@ function cambiaPin(d) {
 initFogli({
   get me() { return me; }, get borsa() { return borsa; }, get stats() { return stats; }, get capo() { return capo; }, get admin() { return admin; }, get schermata() { return lastScreen; },
   get sonoCapo() { return !!sonoCapo(); },
+  chiSono: () => postoLab ? null : ({ pid, profilo: profile, pin: store.getItem('caciara-ha-pin') === pid }),
   testi: () => admin?.lista?.find(g => g.io)?.testi || {},
   manda: m => room?.send(m), capoCmd, chiediStats: () => room?.send({ t: 'stats' }), temaTel: applicaTemaTel, tastierino, sbloccaAdmin,
   // finestre, emote, pausa, sudoku o tastiera aperte: i comandi del capo non si aprono da soli

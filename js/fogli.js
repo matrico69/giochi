@@ -4,7 +4,8 @@
 //  Stile in css/fogli.css. Il telefono (phone.js) passa i suoi dati con initFogli(H).
 // ============================================================
 import { $, esc, sfx, vibrate, toast } from './ui.js';
-import { renderAvatar, renderBust } from './avatar.js';
+import { renderAvatar, renderBust, PG } from './avatar.js';
+import { SFONDI, htmlIcona, apriPaginaIcona } from './icona.js';
 import { LIVELLI, classiLook } from './albo.js';
 import { soloAttesa } from './scuro.js';
 import { mountPalco } from './palco.js';
@@ -64,7 +65,7 @@ function metti(b, crea) {
   const c = $('.fg-tipi', b);
   if (c) { c.scrollLeft = x; const s = $('.on', c); if (s && (s.offsetLeft < c.scrollLeft + 14 || s.offsetLeft + s.offsetWidth > c.scrollLeft + c.clientWidth - 14)) c.scrollLeft = s.offsetLeft - 60; }
 }
-const posto = () => [aperto, sh.tab, sh.tipo, ad.tab].join();
+const posto = () => [aperto, sh.tab, sh.tipo, sh.tab === 'icona' && sh.ic?.pg, ad.tab].join();
 // ✓ sul tasto premuto: niente avvisi "mandato alla TV" (Marco, 27/12)
 function segno(b) { b.classList.remove('fg-fatto'); void b.offsetWidth; b.classList.add('fg-fatto'); setTimeout(() => b.classList.remove('fg-fatto'), 700); }
 const barra = (voci, attr) => `<div class="fg-barra">${voci.filter(Boolean).map(([k, e, t, cl = '', x = '']) => `<button data-${attr}="${k}" class="${cl}" ${x}><i>${e}</i>${t}</button>`).join('')}</div>`;
@@ -205,6 +206,7 @@ export const anteprima = o => ({
 export function apriShop(tab) {
   if (aperto === 'shop' && !tab) return chiudiFoglio();
   if (tab) sh.tab = tab;
+  if (tab === 'icona') sh.ic = null;   // dalla lobby: riparte dal personaggio che hai adesso
   if (sh.tab === 'stats') H.chiediStats();
   apriFoglio('shop');
 }
@@ -245,7 +247,12 @@ function riga(p) {
 const inLista = t => B().negozio.filter(o => o.tipo === t && (sh.tab === 'guardaroba' ? t !== 'scatola' && mio(o) : t === 'scatola' || !mio(o)))
   .sort((x, y) => LIV.indexOf(x.liv) - LIV.indexOf(y.liv) || (x.prezzo || 0) - (y.prezzo || 0));
 const nomeDi = id => { const o = og(id); return o ? `${o.e} ${o.nome}` : '🔒'; };
-const TAB = { negozio: ['🛍️', 'Shop'], guardaroba: ['👗', 'Guardaroba'], collezioni: ['🏆', 'Collezioni'], stats: ['📊', 'Tu'] };
+const TAB = { negozio: ['🛍️', 'Shop'], guardaroba: ['👗', 'Guardaroba'], collezioni: ['🏆', 'Collezioni'], icona: ['📱', 'Icona'], stats: ['📊', 'Tu'] };
+
+function icona() {
+  if (!PG.personaggi[sh.ic?.pg]) { const a = H.me?.avatar || {}, pg = PG.personaggi[a.pg] ? a.pg : Object.keys(PG.personaggi)[0], sk = PG.personaggi[pg]?.skin || {}; sh.ic = { pg, skin: sk[a.skin] ? a.skin : Object.keys(sk)[0], sf: 0 }; }
+  return sh.ic;
+}
 
 function htmlShop() {
   const b = B(), mon = `<span class="fg-mon">${b.monete} 💰</span>`; let h;
@@ -257,6 +264,14 @@ function htmlShop() {
       <div class="fg-tipi">${tipi.map(t => `<button data-tipo="${t}" class="${t === sh.tipo ? 'on' : ''}">${TIPI[t]}</button>`).join('')}</div>
       <div class="fg-lista ${/^(nome|titolo|fumetto)$/.test(sh.tipo) ? 'larga' : ''}">${l.map(o => `<button class="fg-o fg-carta t-${o.tipo} ${sh.su === o.id ? 'on' : ''} ${mio(o) && messo(o) ? 'su' : ''} ${!mio(o) && (fonte(o) || (!o.solo && b.monete < o.prezzo)) ? 'no' : ''}" data-o="${o.id}" style="--lc:${(LIVELLI[o.liv] || LIVELLI.comune).col}">${o.tipo === 'titolo' ? '' : anteprima(o)}<b>${o.tipo === 'titolo' ? o.e + ' ' : ''}${esc(o.nome)}</b>${mio(o) ? messo(o) ? '<small>Indossato</small>' : '' : `<small>${prezzo(o)}</small>`}</button>`).join('')
         || `<div class="fg-vuoto">${sh.tab === 'guardaroba' ? 'È ancora vuoto: compra qualcosa nello shop! 🛍️' : 'Hai già tutto! 🎉'}</div>`}</div>`;
+  } else if (sh.tab === 'icona') {
+    // l'icona sulla Home: parte dal tuo personaggio, ma si può scegliere qualsiasi look
+    const i = icona(), pp = PG.personaggi, skin = pp[i.pg]?.skin || {};
+    h = `<div class="fg-palco fg-carta"><div class="fg-scena ic-casa">${htmlIcona(i)}<b>Caciara</b></div>
+        <div class="fg-riga"><div><b>${esc(pp[i.pg]?.nome || '')}</b><small>${esc(skin[i.skin]?.nome || '')}</small></div><button class="btn menta" data-s="icona">Mettila sulla Home</button></div></div>
+      <div class="fg-sf">${SFONDI.map(([a, b], n) => `<button data-sf="${n}" class="${n === i.sf ? 'on' : ''}" style="background:radial-gradient(${a},${b})" aria-label="Sfondo ${n + 1}"></button>`).join('')}</div>
+      <div class="fg-tipi">${Object.entries(pp).map(([k, p]) => `<button data-icpg="${k}" class="${k === i.pg ? 'on' : ''}">${esc(p.nome)}</button>`).join('')}</div>
+      <div class="fg-lista">${Object.entries(skin).map(([k, s]) => `<button class="fg-o fg-carta t-icona ${k === i.skin ? 'on' : ''}" data-icsk="${k}">${htmlIcona({ ...i, skin: k })}<b>${esc(s.nome)}</b></button>`).join('')}</div>`;
   } else if (sh.tab === 'collezioni') {
     const ha = c => c.pezzi.filter(id => b.possiede.includes(id)).length, pezzo = (id, su = '') => `<button data-pezzo="${id}" class="${b.possiede.includes(id) ? 'ok' : ''} ${su}">${esc(nomeDi(id))}</button>`;
     const fila = (id, e, nome, n, tot, sotto, ok = n >= tot, dentro = '') => `<div class="fg-col fg-carta ${ok ? 'ok' : ''}"><button data-col="${id}"><i>${e}</i><div><b>${esc(nome)}</b><u style="--p:${Math.round(n / tot * 100)}%"></u><small>${sotto}</small></div><em>${ok ? '✓' : `${n}/${tot}`}</em></button>${dentro && sh.col === id ? `<div class="fg-pezzi">${dentro}</div>` : ''}</div>`;
@@ -292,12 +307,16 @@ function vaiA(id) {
 }
 function toccoShop(e) {
   const b = e.target.closest('button'); if (!b) return;
-  const { o, tipo, tab, col, pezzo, s } = b.dataset;
+  const { o, tipo, tab, col, pezzo, s, sf, icpg, icsk } = b.dataset;
   sfx.pop(); vibrate(15);
   if (o) return prova(o);
   if (pezzo) return vaiA(pezzo);
   if (tipo) { sh.tipo = tipo; sh.su = null; }
   if (tab) { sh.tab = tab; sh.su = null; if (tab === 'stats') H.chiediStats(); }
+  if (sf) icona().sf = +sf;
+  if (icpg) Object.assign(icona(), { pg: icpg, skin: Object.keys(PG.personaggi[icpg].skin)[0] });
+  if (icsk) icona().skin = icsk;
+  if (s === 'icona') return apriPaginaIcona(icona(), H.chiSono());
   if (col) sh.col = sh.col === col ? null : col;
   if (s === 'scatole') { sh.tab = 'negozio'; sh.tipo = 'scatola'; sh.su = null; }
   if (s === 'collezioni') { const x = sh.su, bo = B(); sh.tab = 'collezioni'; sh.su = null; const c = bo.collezioni.find(y => y.premio === x), im = bo.imprese.find(y => y.premio === x); sh.col = c?.id || (im && 'i-' + im.id) || null; disegna(); return $(`[data-col="${sh.col}"]`)?.scrollIntoView({ block: 'center' }); }

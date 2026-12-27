@@ -35,7 +35,9 @@ Colonna sinistra: schermo/domanda + gioco. Colonna destra: giocatori + cronometr
 ## Emoji centrate (25/12)
 Sul Mac di Marco le emoji sono disegnate più a destra del loro spazio: nei cerchietti restano storte e prima di una parola si attaccano al testo. Qui (Linux) non si vede. `eimg('🎲')` di `js/emoji.js` le ritaglia ai pixel veri e dà un'immagine da 1em centrata; `eimg('🎲', 'inl')` = dentro una riga di testo, con lo spazio giusto dopo. Usarla per ogni emoji in un cerchio/quadrato o attaccata a una scritta sulla TV. Non usarla dove `js/momenti.js` cerca l'emoji nel testo.
 
-## Icona personalizzata sulla Home (prova, 27/12/2026)
-- Pagina di prova: `mock/icona/`. Modo 1 = icona disegnata dal telefono (canvas → `data:` nel `<link rel="apple-touch-icon">`), modo 2 = file già pronto (`mock/icona/png/<pg>.png`). Se Marco vede la C, quel modo non funziona.
-- Su iPhone `apple-touch-icon` vince sulle icone del manifest (WebKit, Safari 15.4). Da iOS 17.2 i cookie passano da Safari all'app quando la si aggiunge, localStorage no: se la prova lo conferma, si può entrare senza rifare il PIN.
-- La scelta vera (primo ingresso + shop) si fa solo dopo l'esito della prova.
+## Icona personalizzata sulla Home (28/12/2026)
+- Provata da Marco sull'iPhone: `<link rel="apple-touch-icon">` cambiato da JS con un `data:` PNG funziona (l'icona si fissa quando si aggiunge). Pagina di prova rimasta in `mock/icona/`.
+- Shop → scheda 📱 Icona (`htmlShop` in `js/fogli.js`) e in lobby `#b-icona` "📲 Metti Caciara sulla Home" (solo dal browser, non dall'app). Tutti i personaggi e i look, 8 `SFONDI`; il centro è quello dei mezzi busti (`bustoDi`, quindi busto.html vale anche qui). `js/icona.js`: `htmlIcona` = anteprima, `pngIcona` = quella vera; se cambi una cambia anche l'altra.
+- "Mettila sulla Home" apre `icona.html` in Safari (dall'app con `x-safari-https:`, non documentato: se non va, il link è già copiato). Niente manifest lì, apposta: l'app riparte da `icona.html`, che manda subito a `play.html`.
+- Chi sei (pid, profilo, PIN sì/no, mai il PIN) passa dopo `#` e poi in un cookie di 1 ora: iOS ≥ 17.2 copia i cookie nell'app nuova, il localStorage no. Se non arriva, si rientra col PIN come prima.
+- TV e game master hanno icone loro, fisse: `icona-tv.png`, `icona-tv-512.png`, `icona-gm.png`. Chi le ha già sulla Home deve toglierle e rimetterle.
