@@ -49,7 +49,7 @@ export function disegna() {
   if (aperto === 'admin') adPin();
   provaTema();
 }
-const SCORRE = '.fg-lista, .fg-scorri, .fg-gio, .fg-pag, .fg-gioco';
+const SCORRE = '.fg-voci, .fg-lista, .fg-scorri, .fg-gio, .fg-pag, .fg-gioco';
 function metti(b, crea) {
   if (b._giu) { b._dopo = true; return; }
   const h = crea(); if (b._h === h) return;
@@ -88,12 +88,13 @@ const grande = (attr, e, t, cl = 'menta', x = '') => `<button class="btn ${cl} f
 function htmlCapo() {
   const st = H.capo?.stato;
   if (!st) return '<div class="fg-vuoto">Aspetto la TV…</div>';
+  if (st.spiega) return htmlSpiega(st);
   const riv = st.rivincita ? `<button class="btn giallo fg-riv" data-c="rivincita">🔁 Rivincita</button>` : '';
   if (st.screen === 'lobby' && !st.waitingNext) {
     const g = st.games.find(x => x.id === st.selected), no = st.overlay ? 'disabled' : '';
     const manca = g && !st.puoIniziare && !st.overlay && (g.gm ? 'Serve l\'iPad' : st.giocatori < g.min ? `Servono ${g.min} giocatori` : '');
     return `<div class="fg-ora fg-carta">${testa(g, manca || `${st.giocatori} ${st.giocatori === 1 ? 'giocatore' : 'giocatori'}`, `<button class="fg-caso" data-c="slot" aria-label="Gioco a caso" ${no}>🎰</button>${st.vetrina ? '<button class="fg-caso" data-c="griglia" aria-label="Tutti i giochi sulla TV">📺</button>' : ''}`)}
-        <div class="fg-via">${riv}<button class="btn menta fg-go" data-c="start" ${st.puoIniziare && !st.overlay ? '' : 'disabled'}>▶ Inizia</button></div></div>
+        <div class="fg-via">${riv}${g?.spiega ? `<button class="btn cielo fg-spi" data-c="spiega" ${no}>🗣️ Spiega</button>` : ''}<button class="btn menta fg-go" data-c="start" ${st.puoIniziare && !st.overlay ? '' : 'disabled'}>▶ Inizia</button></div></div>
       <div class="fg-giochi">${st.games.map(x => `<button class="fg-g fg-carta ${x.id === st.selected ? 'on' : ''}" data-g="${x.id}" style="--gc:${x.colore || '#B98BFF'}"><i>${x.icona}</i><small lang="it">${esc(CORTI[x.id] || x.nome)}</small></button>`).join('')}</div>`
       + barra([['torneo', '🏆', 'Torneo', st.torneo === null ? '' : 'acceso'], ['foto-ricordo', '📸', 'Foto', '', no], ['wrapped', '🎁', 'Wrapped', '', no]], 'c')
         .replace('</div>', `${(st.strumenti || []).map(s => `<button data-str="${s.id}" ${s.ok ? '' : 'disabled'}><i>${s.icona}</i>${esc(s.nome)}</button>`).join('')}</div>`);
@@ -109,12 +110,21 @@ function htmlCapo() {
     <div class="fg-ctl ${altri.length > 5 ? 'tanti' : ''}">${altri.map(c => tasto(c)).join('')}${p ? '<button class="btn panna" data-c="next">⏭️ Avanti</button>' : ''}</div>
     ${fine.map(c => `<button class="btn corallo fg-fine" data-fine="${esc(c.id)}">${c.icon ? c.icon + ' ' : ''}${esc(c.label)}</button>`).join('')}</div>${giu}`;
 }
+// 🗣️ Spiega il gioco: la TV mostra le schermate vere, da qui si va avanti e indietro
+function htmlSpiega(st) {
+  const { id, i, voci } = st.spiega, g = st.games.find(x => x.id === id), n = voci.length;
+  return `<div class="fg-gioco"><div class="fg-ora fg-carta">${testa(g, `${i + 1} di ${n}`, '<button class="fg-caso" data-sp="chiudi" aria-label="Chiudi">✕</button>')}</div>
+      <div class="fg-voci">${voci.map(([e, t], k) => `<button class="fg-carta ${k === i ? 'on' : ''}" data-sp="${k}"><i>${e}</i><b>${esc(t)}</b></button>`).join('')}</div>
+      <div class="fg-frecce"><button class="btn panna" data-sp="${i - 1}" ${i ? '' : 'disabled'} aria-label="Indietro">◀</button><button class="btn giallo" data-sp="${i + 1}" ${i < n - 1 ? '' : 'disabled'}>Avanti ▶</button></div></div>
+    <button class="btn menta fg-inizia" data-c="start" ${st.puoIniziare ? '' : 'disabled'}>▶ Inizia a giocare</button>`;
+}
 // nomi più corti solo per le caselle piccole
 const CORTI = { prezzo: 'Prezzo Giusto', onda: 'Stessa onda', tram: 'Trauma del Tram', emoji: 'Indovina Emoji', stage: 'Quiz di Fabio', fuga: 'Fuga dal Pianeta', montagna: 'Sopravvi\u00ADvenza' };
 
 async function toccoCapo(e) {
   const b = e.target.closest('button'); if (!b) return;
-  const { c, g, a, str, fine } = b.dataset, st = H.capo?.stato; if (!st) return;
+  const { c, g, a, str, fine, sp } = b.dataset, st = H.capo?.stato; if (!st) return;
+  if (sp) return H.capoCmd(sp === 'chiudi' ? { cmd: 'spiega', azione: 'chiudi' } : { cmd: 'spiega', azione: 'vai', i: Number(sp) });
   if (g) return H.capoCmd({ cmd: 'select', id: g });
   if (str) return H.capoCmd({ cmd: 'start', id: str });
   if (a) { H.capoCmd({ cmd: 'action', id: a }); return segno(b); }

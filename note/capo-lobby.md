@@ -12,3 +12,10 @@
   - Gusti di Marco: stesso tema chiaro del telefono, NIENTE avvisi "mandato alla TV" (solo ✓ sul tasto, `segno()`), 🏁/🚪 rossi a tutta larghezza in fondo con conferma, liste che sfumano ai bordi.
   - Tasto grande in gioco (`primo()`): comando `menta`, poi quello che si chiama Inizia/Si parte/Arma, poi `lilla`, se no ⏭️ Avanti. Un gioco nuovo deve dare `style: 'menta'` al comando da premere adesso.
   - Si aprono e chiudono da soli (`valutaCapo()`): si chiudono quando sul telefono arriva qualcosa da toccare (`daToccare()`), si aprono quando la TV aspetta Avanti (o c'è un comando `menta` e il telefono è solo in attesa, `soloAttesa` di `js/scuro.js`). Se il capo li chiude non si riaprono fino alla cosa dopo; se sta scrivendo, è nello shop o c'è una finestra, 👑 pulsa e basta. Mai sopra una schermata di gioco con un segreto.
+
+## 🗣️ Spiega il gioco (27/12/2026)
+- In lobby, scelto un gioco: capo (👑 → "🗣️ Spiega" accanto a Inizia) o iPad (in basso) → la TV mostra le schermate VERE del gioco (TV + telefono di un giocatore) una alla volta, e chi comanda va avanti/indietro o tocca una voce per saltarci. "Inizia a giocare" parte da lì. Sulla TV anche frecce, spazio, Esc e tocco (terzo di sinistra = indietro).
+- `js/spiega.js`: elenco `SPIEGA` (quali momenti di `js/momenti.js`, titolo, quale telefono) e il palco sulla TV. Host: `S.spiega`, overlay 'spiega', comando `{cmd:'spiega', azione:'vai'|'chiudi', i}` (senza azione = apre `S.selected`); lo stato di capo e iPad ha `spiega: {id, i, voci}` e ogni gioco `spiega: true/false`.
+- Le schermate stanno in `spiega/<gioco>.json`: copie del DOM (non foto), quindi emoji del Mac e stile del momento. Mostrate da `js/proietta.js` (lo stesso della pellicola del laboratorio).
+- **Cambia la grafica o l'HTML di un gioco, o arriva un gioco nuovo** → riga in `SPIEGA` e `node tools/spiega.mjs <gioco>` (1-3 minuti a gioco). Sarabanda, DJ Guerra e Pavimento vogliono internet: Actions → "Schermate per spiegare i giochi" (`.github/workflows/spiega.yml`).
+- Mai momenti con soluzioni che poi escono in partita (es. il verdetto di Caso Chiuso). Quiz di Fabio: solo il set di prova.

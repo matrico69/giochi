@@ -77,11 +77,12 @@ export const MOMENTI = {
     M('❌', 'Sbagliato', '.bz-pl.fuori', { tasti: ['sbagliato'], dopo: 700 }), M('📋', 'In ordine', '.bz-ordine', { tasti: ['modo'], dopo: 3000 }),
   ],
   meme: con(['via'], [
-    M('🎛️', 'Impostazioni', '.mm-setup'), M('🖼️', 'Il meme del round', '.mm-gioco:not(.scelta)'), M('🗳️', 'Si sceglie la didascalia', '.mm-gioco.scelta'), M('🏅', 'Chi vince il round', '.mm-vince'),
+    M('🎛️', 'Impostazioni', '.mm-setup'), M('🖼️', 'Il meme del round', '.mm-gioco:not(.scelta)'), M('🗳️', 'Si sceglie la didascalia', '.mm-gioco.scelta', { dopo: 300 }), M('🏅', 'Chi vince il round', '.mm-vince'),
   ]),
   party: [
     ...MG.map(([k, e, nome]) => ({ e, nome, gioca: true, dritto: true, gruppo: '🎮 Gioca un minigioco (si ripete)', prima: unMg(k) })),
     M('📜', 'Spiegazione', '.pt-mgintro', { gruppo: 'Schermate dei minigiochi', dritto: true, prima: unMg('auto'), dopo: 2500 }), M('⏳', '3, 2, 1…', '.pt-conto', { fermo: d => d.querySelector('.pt-conto b')?.getAnimations().every(a => a.playState === 'finished'), gruppo: 'Schermate dei minigiochi', dritto: true, prima: unMg('auto'), dopo: 0, vel: 4 }),
+    M('🎈', 'Palloncino in corso', '.pt-mg', { gruppo: 'Schermate dei minigiochi', dritto: true, prima: unMg('palloncino'), dopo: 2500 }), M('💥', 'Autoscontri in corso', '.pt-mg', { gruppo: 'Schermate dei minigiochi', dritto: true, prima: unMg('scontri'), dopo: 9500 }),
     M('🥇', 'Risultati del minigioco', '.pt-ris', { gruppo: 'Schermate dei minigiochi', dritto: true, prima: unMg('palloncino'), dopo: 2200 }), M('⭐', 'Classifica dei minigiochi', '.pt-mcl', { gruppo: 'Schermate dei minigiochi', dritto: true, prima: unMg('palloncino'), dopo: 2000 }),
     M('🎛️', 'Impostazioni', '.pt-setup', { gruppo: TAB }), M('🎲', 'Si tirano i dadi', '.pt-dadi', { gruppo: TAB, dritto: true, prima: tab() }), M('🚶', 'Una pedina si muove', d => !!d.querySelector('.pt-turno') && !d.querySelector('.pt-dadi'), { gruppo: TAB, dritto: true, prima: tab() }),
     M('🚀', 'Casella avanti', testo('.pt-evento', /avanti|\+3/i), { gruppo: TAB, dritto: true, prima: tab({ forza: ['avanti'] }) }), M('🐌', 'Casella indietro', testo('.pt-evento', /indietro|-3|−3/i), { gruppo: TAB, dritto: true, prima: tab({ forza: ['indietro'] }) }),

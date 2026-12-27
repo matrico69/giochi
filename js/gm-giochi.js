@@ -105,7 +105,12 @@ export function centroGioco(q, s, faccia) {
 export const piccolo = x => `<button class="btn ${x.style || 'panna'}" ${tocco(x)}><span>${x.icon || ''} ${esc(x.label)}</span></button>`;
 
 // ---------------- lobby ----------------
+// 🗣️ Spiega il gioco: le schermate sulla TV, si toccano per saltare a quella che serve
+const centroSpiega = st => `<section class="gn-gr ${st.spiega.voci.length > 6 ? 'tre' : 'due'} gn-voci">${st.spiega.voci.map(([e, t], k) => `<button class="btn ${k === st.spiega.i ? 'giallo' : 'panna'}" data-f="spiega-vai" data-v="${k}"><i>${e}</i><span>${esc(t)}</span></button>`).join('')}</section>
+  <section class="gn-pic"><button class="btn panna" data-f="spiega-chiudi"><span>✕ Chiudi</span></button><button class="btn menta" data-f="avvia" data-v="${esc(st.spiega.id)}" ${st.puoIniziare ? '' : 'disabled'}><span>▶️ Inizia a giocare</span></button></section>`;
+
 export function centroLobby(st) {
+  if (st.spiega) return centroSpiega(st);
   if (st.screen === 'title') return '<div class="gn-tv"><b>📺</b>La TV è sul titolo</div>';
   const t = st.torneo, conf = 'data-conf';
   const extra = [...(st.vetrina ? ['<button class="btn cielo" data-f="griglia"><span>▦ Tutti i giochi sulla TV</span></button>'] : []),

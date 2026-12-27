@@ -17,6 +17,7 @@ import { caricaAlbo, registraPartita, contaEmote, contaFusione, look, classiLook
 import { initSerata, slotGiochi, mostraAlbo, wrapped, fotoRicordo } from './serata.js';
 import { ascoltaErrori } from './errori.js';
 import { avvisaAggiornamenti } from './avviso.js';
+import { SPIEGA, schermateDi, htmlSpiega, palcoSpiega } from './spiega.js';
 import * as GH from './github.js';
 
 const MAX_GIOCATORI = 12;
@@ -31,6 +32,7 @@ const S = {
   current: null,        // { meta, handlers, controls, info }
   paused: false,
   overlay: null,        // tipo di overlay aperto
+  spiega: null,         // 🗣️ "Spiega il gioco": { id, i, voci: [[emoji, titolo]], mostra }
   nextWaiters: [],
   rivincita: null, vogliaRivincita: false,   // 🔁 ultimo gioco finito
   ricordi: (() => { try { return JSON.parse(sessionStorage.getItem('caciara-ricordi')) || {}; } catch (e) { return {}; } })(),      // promesse in attesa di "avanti" (l'ultima aperta è la prima a chiudersi)
@@ -939,7 +941,8 @@ function capoSync(now) {
       screen: S.screen, paused: S.paused, overlay: S.overlay, waitingNext: S.nextWaiters.length > 0,
       selected: S.selected, puoIniziare: canStart(), vetrina: vetrinaAperta(),
       giocatori: giocatori().length,
-      games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore, min: x.minGiocatori || 1, gm: !!x.serveGm })),
+      games: S.games.filter(x => !x.presto).map(x => ({ id: x.id, nome: x.nome, icona: x.icona, colore: x.colore, min: x.minGiocatori || 1, gm: !!x.serveGm, spiega: !!SPIEGA[x.id] })),
+      spiega: statoSpiega(),
       strumenti: strumentiMenu(),
       game: g ? { nome: g.meta.nome, icona: g.meta.icona, colore: g.meta.colore, controls: controlliCapo() } : null,
       torneo: S.torneo ? S.torneo.partite.length : null,
@@ -957,12 +960,13 @@ function comandoCapo(pid, m) {
   const ok = {
     next: 1, pause: 1, scores: 1, torneo: 1, 'emote-mute': 1, 'emote-vol': 1, 'musica-vol': 1, griglia: S.screen === 'lobby',
     slot: S.screen === 'lobby' && !S.overlay, 'foto-ricordo': S.screen === 'lobby' && !S.overlay, albo: S.screen === 'lobby', wrapped: S.screen === 'lobby' && !S.overlay,
-    lobby: S.screen === 'game', rivincita: !!S.rivincita, select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && !S.overlay,
+    lobby: S.screen === 'game', rivincita: !!S.rivincita, select: S.screen === 'lobby' && !S.overlay, start: S.screen === 'lobby' && (!S.overlay || S.overlay === 'spiega'),
+    spiega: S.screen === 'lobby' && (!S.overlay || S.overlay === 'spiega'),
     action: S.screen === 'game' && controlliCapo().some(c => c.id === m.id),
   };
   if (!ok[m.cmd]) return;
   if (m.cmd === 'torneo' && !['inizia', 'classifica', 'chiudi'].includes(m.azione)) return;
-  handleGM({ cmd: m.cmd, id: m.id, azione: m.azione, v: m.v });
+  handleGM({ cmd: m.cmd, id: m.id, azione: m.azione, v: m.v, i: m.i });
   capoSync();
 }
 
@@ -1034,19 +1038,45 @@ function bottoneCapo() {
 }
 
 // ------------------------------------------------------------
+//  🗣️ SPIEGA IL GIOCO: le schermate vere sulla TV mentre il capo (o il GM) lo racconta a voce (js/spiega.js)
+// ------------------------------------------------------------
+let spiegaCarica = false;
+async function apriSpiega(id) {
+  const g = S.games.find(x => x.id === id), libero = () => S.screen === 'lobby' && !S.overlay;
+  if (!g || !SPIEGA[id] || !libero() || spiegaCarica) return;
+  spiegaCarica = true;
+  let l;
+  try { l = await schermateDi(id); }
+  catch (e) { console.warn(e); toast('😕 Le schermate non si caricano: riprova'); return; }
+  finally { spiegaCarica = false; }
+  if (!libero()) return;
+  S.spiega = { id, i: 0, voci: l.map(x => [x.e, x.t]) };
+  const o = openOverlay('spiega', htmlSpiega(g, l));
+  o.style.setProperty('--gc', g.colore || '#B98BFF');
+  S.spiega.mostra = palcoSpiega(o, l); S.spiega.mostra(0); sfx.whoosh();
+  // sulla TV touch: a sinistra si torna indietro, dal resto si va avanti
+  $('#overlay .spg').onclick = e => vaiSpiega(S.spiega?.i + (e.clientX < innerWidth * .3 ? -1 : 1));
+}
+function vaiSpiega(i) {
+  const s = S.spiega; if (!s || !Number.isInteger(i) || i === s.i || !s.voci[i]) return;
+  s.i = i; s.mostra(i); sfx.pop(); gmSync();
+}
+const statoSpiega = () => S.spiega && { id: S.spiega.id, i: S.spiega.i, voci: S.spiega.voci };
+
+// ------------------------------------------------------------
 //  Overlay generico
 // ------------------------------------------------------------
 function openOverlay(kind, html) {
   const o = $('#overlay');
   o.innerHTML = html; o.classList.remove('hidden');
-  S.overlay = kind;
+  S.overlay = kind; S.spiega = null;
   gmSync();   // iPad e capo sanno subito che c'è un overlay
   return o;
 }
 function closeOverlay() {
   const o = $('#overlay');
   o.classList.add('hidden'); o.innerHTML = '';
-  S.overlay = null;
+  S.overlay = null; S.spiega = null;
   gmSync();   // (segnalazione 19/12: chiuso il voto del capo, i suoi bottoni restavano spenti)
 }
 
@@ -1610,6 +1640,11 @@ function handleGM(m) {
     case 'emote-mute': setEmoteMute(m.on !== undefined ? !!m.on : !S.emoteMute); break;
     case 'emote-vol': setEmoteVol(m.v); break;
     case 'musica-vol': musica.volume(m.v); gmSync(); break;
+    case 'spiega':
+      if (m.azione === 'chiudi') { if (S.overlay === 'spiega') closeOverlay(); }
+      else if (m.azione === 'vai') vaiSpiega(m.i);
+      else apriSpiega(S.selected);
+      break;
     case 'griglia': if (S.screen === 'lobby') chiudiVetrina(); break;
     case 'slot': if (S.screen === 'lobby' && !S.overlay) slotGiochi(); break;
     case 'wrapped': if (S.screen === 'lobby' && !S.overlay) wrapped(); break;
@@ -1639,7 +1674,8 @@ function gmSync(now) {
       selected: S.selected,
       vetrina: vetrinaAperta(),
       players: playersList().map(pub),
-      games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento })),
+      games: S.games.filter(g => !g.presto).map(g => ({ id: g.id, nome: g.nome, icona: g.icona, colore: g.colore, collegamento: !!g.collegamento, spiega: !!SPIEGA[g.id] })),
+      spiega: statoSpiega(), puoIniziare: canStart(),
       strumenti: strumentiMenu(),
       game: S.current ? { id: S.current.meta.id, nome: S.current.meta.nome, icona: S.current.meta.icona, vista: S.current.vista, controls: S.current.controls, info: S.current.info, question: S.current.question, timerProprio: !!S.current.meta.timerProprio, suo: !!S.current.meta.pannelloNuovo } : null,
       timer: { total: timer.total, remaining: timer.remaining, running: timer.running },
@@ -1693,6 +1729,7 @@ addEventListener('keydown', e => {
   if (e.target.matches('input, textarea')) return;
   const k = e.key.toLowerCase();
   if (S.screen === 'title' && (k === 'enter' || k === ' ')) { e.preventDefault(); audio.unlock(); sfx.whoosh(); lobby(); return; }
+  if (S.spiega && ['arrowleft', 'arrowright', ' ', 'enter'].includes(k)) { e.preventDefault(); vaiSpiega(S.spiega.i + (k === 'arrowleft' ? -1 : 1)); return; }
   if (k === 'f') toggleFullscreen();
   else if (k === 'm') { $('#b-mute').textContent = audio.toggle() ? '🔇' : '🔊'; musica.aggiorna(); }
   else if (k === 't' && !S.overlay) nextTema();

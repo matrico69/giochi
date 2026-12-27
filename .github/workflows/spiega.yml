@@ -1,0 +1,49 @@
+# 🗣️ Rifà le schermate di "Spiega il gioco" (spiega/<gioco>.json) quando la grafica di un gioco è cambiata.
+# Si lancia a mano da Actions. Qui c'è internet: servono canzoni e foto per sarabanda, dj-guerra e pavimento.
+name: Schermate per spiegare i giochi
+
+on:
+  workflow_dispatch:
+    inputs:
+      giochi:
+        description: 'Giochi separati da spazio (es. sarabanda dj-guerra pavimento). Vuoto = tutti'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spiega
+  cancel-in-progress: false
+
+jobs:
+  schermate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepara il browser
+        run: |
+          npm install --no-save --prefix /tmp/pw playwright
+          npx --prefix /tmp/pw playwright install --with-deps chromium
+      - name: Rifà le schermate
+        env:
+          GIOCHI: ${{ inputs.giochi }}
+          NODE_PATH: /tmp/pw/node_modules
+        run: node tools/spiega.mjs $GIOCHI
+      - name: Salva
+        run: |
+          git config user.name "robot-spiega"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add spiega
+          git diff --cached --quiet && exit 0
+          git commit -m "🗣️ Schermate per spiegare i giochi"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((i * 3))
+            git pull --rebase origin main || git rebase --abort
+          done
+          exit 1

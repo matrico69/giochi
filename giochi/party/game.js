@@ -1649,9 +1649,9 @@ export default {
       const rects = []; for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) if (muro[y][x]) rects.push(`<rect x="${x * S}" y="${y * S}" width="${S}" height="${S}" rx="6"/>`);
       vistaMg('🌀 Labirinto: arriva alla 🏁!', `${tempoBar()}<div class="pt-jar pt-lab" style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rects.join('')}</svg>
         <span class="pt-lab-fine" style="left:${EX * S + S / 2}px;top:${EY * S + S / 2}px">🏁</span>
-        ${giocanti.map(p => `<div class="pt-pall" data-id="${p.id}" style="--c:${colore(p)}">${renderBust(p.avatar, { size: 30 })}</div>`).join('')}</div>`);
+        ${giocanti.map(p => `<div class="pt-labp" data-id="${p.id}" style="--c:${colore(p)}">${renderBust(p.avatar, { size: 30 })}</div>`).join('')}</div>`);
       const palla = new Map(giocanti.map((p, i) => [p.id, { x: S * 1.5 + (i % 3 - 1) * 8, y: S * 1.5 + (Math.floor(i / 3) - 1) * 8, vx: 0, vy: 0, fine: null }]));
-      const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-pall[data-id="${p.id}"]`)]));
+      const elOf = new Map(giocanti.map(p => [p.id, ctx.stage.querySelector(`.pt-labp[data-id="${p.id}"]`)]));
       const pieno = (x, y) => muro[y]?.[x] !== false;
       const urta = (b, asse) => {
         const x0 = Math.floor((b.x - RB) / S), x1 = Math.floor((b.x + RB) / S), y0 = Math.floor((b.y - RB) / S), y1 = Math.floor((b.y + RB) / S);

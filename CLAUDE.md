@@ -28,7 +28,7 @@ Pubblicata con GitHub Pages dal branch `main`: sito statico, nessun build step, 
 | Gioco nuovo, regole comuni (ctx, CSS, rivincita, mazzo, veli, spettatori) | `note/giochi-regole-comuni.md` |
 | TV/telefono/iPad, rete, cache, avatar, emote, musica | `note/architettura.md` |
 | Albo d'oro, Wrapped, slot, foto ricordo, 💰, negozio, PIN, creatore/admin | `note/serata-negozio.md` |
-| Capo lobby senza game master | `note/capo-lobby.md` |
+| Capo lobby senza game master, "Spiega il gioco" | `note/capo-lobby.md` |
 | Studio, suoni, fusioni | `note/studio.md` |
 | Laboratorio, robot, "guarda le segnalazioni" | `note/laboratorio-segnalazioni.md` |
 | Collaudo automatico (robot di GitHub, Playwright) | `note/collaudo.md` |

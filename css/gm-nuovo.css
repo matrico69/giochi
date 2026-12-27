@@ -152,3 +152,6 @@ body.da-home .gn-menu { top: 56px; }
   .gn .prow { gap: 5px; padding-inline: 5px; } .gn .prow .avatar { width: 34px; height: 34px; } .gn .prow .nm { font-size: 14px; } .gn .prow .pm { width: 38px; font-size: 15px; } .gn .prow .sc { min-width: 30px; font-size: 17px; } .gn-gt .steps button { padding: .4em .36em; font-size: 13px; }
   .gn .gn-voto .btn { font-size: 24px; } .gn-dom.con-r h2 { font-size: 31px; } .gn-dom em { display: none; } .gn .gn-via { font-size: 20px; } .gn > footer .gn-b { padding: 0 11px; font-size: 15px; }
 }
+/* 🗣️ Spiega il gioco */
+.gn .gn-voci { flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(0, 110px); align-content: center; } .gn-voci i { font-size: 30px; line-height: 1.3; }
+.gn-b:disabled { opacity: .4; }

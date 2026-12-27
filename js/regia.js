@@ -7,6 +7,7 @@
 //  I giochi non sanno niente della regia: qui si guarda solo cosa c'è sulla TV.
 // ============================================================
 import { MOMENTI, VALORI } from './momenti.js';
+import { proietta } from './proietta.js';
 
 const VELOCE = 10, MAX_FOTO = 90;
 const visibile = e => !!e && !e.closest('.hidden') && e.getClientRects().length > 0;
@@ -107,20 +108,6 @@ export function creaRegia({ tv, frames, onStato = () => {}, onPreso = () => {} }
       onStato(st);
     } catch (e) { console.warn('pellicola', e); }
   }
-  // mostra una schermata ricordata dentro un iframe (animazioni ferme dov'erano)
-  function proietta(frame, c) {
-    frame.onload = () => {
-      const w = frame.contentWindow, d = w.document;
-      if (d.documentElement.style.getPropertyValue('--scale')) d.documentElement.style.setProperty('--scale', Math.min(w.innerWidth / 1600, w.innerHeight / 900));
-      d.querySelectorAll('[data-scroll]').forEach(e => { e.scrollTop = e.dataset.scroll; });
-      const t = new Map(c.anim.map(([i, n, p, x]) => [i + n + p, x]));
-      for (const a of d.getAnimations()) { const e = a.effect?.target, k = e?.dataset.mv + a.animationName + (a.effect.pseudoElement || ''); try { const fine = a.effect.getComputedTiming().endTime; if (!t.has(k) || t.get(k) >= fine) a.finish(); else { a.pause(); a.currentTime = t.get(k); } } catch (x) { a.pause(); } }
-      // Chrome a volte lascia bianco ciò che era trasparente quando l'animazione si è fermata: si ridisegna tutto
-      d.body.style.display = 'none'; void d.body.offsetHeight; d.body.style.display = '';
-    };
-    frame.srcdoc = c.html;
-  }
-
   const ivs = [setInterval(() => { controlla(); fermaSeArrivato(); pilota(); if (st.vel) scatta(); }, 25)];
 
   async function prepara(gioco) {
@@ -134,7 +121,7 @@ export function creaRegia({ tv, frames, onStato = () => {}, onPreso = () => {} }
   }
 
   return {
-    st, velocita, proietta, scatta,
+    st, velocita, proietta, scatta, copia,
     momenti: id => [...(MOMENTI[id] || [])],
     // → Promise: true = fermo sul momento, false = non ci è arrivato in tempo
     async vai(gioco, m) {

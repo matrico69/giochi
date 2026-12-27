@@ -13,6 +13,7 @@
 
 ## 🎬 Prova un momento (dicembre 2026)
 - Bottone 🎬 nel laboratorio: si sceglie gioco + schermata e la partita ci corre da sola (robot + "pilota" che fa il game master, a 8-10x), poi si congela. "🎮 Gioca da solo coi robot" = partita normale con i robot e i comandi del game master sotto la TV; nel Party ogni minigioco parte da solo e si ripete.
+- (Le stesse schermate servono a "🗣️ Spiega il gioco": `note/capo-lobby.md`.)
 - **Gioco nuovo o schermata nuova → aggiungere la riga in `js/momenti.js`** (`M(emoji, nome, selettore sulla TV, opzioni)`). Opzioni: `tasti` (azioni da premere), `forza: [selettore, azione]` (azione di prova quando compare il selettore), `prima` (prepara le impostazioni), `dopo` (ms a 1x prima di fermarsi), `fermo` (funzione: schermate lampo), `piano` (selettore: lì si va a 1x), `vel`, `calma`, `max`. Il podio c'è da solo (`caciara.provaPodio`, non per i giochi `senzaPunti`).
 - `js/orologio.js` (primo script di index/play/gm, attivo SOLO con `?lab`): orologio finto per timer, animazioni, audio e video → ⏸ 🐢 ▶️ ⏩. Copre anche `localStorage`: si legge quello vero ma si scrive solo in memoria, quindi dal laboratorio NON si toccano mai monete, statistiche, albo o `caciara-visti` (la chiave GitHub è nascosta a TV e telefoni). Il laboratorio in sé usa ancora quello vero.
 - `js/regia.js`: corsa al momento + pellicola 🎞️ (copie del DOM di TV e "mio telefono" a ogni cambio di schermata: si torna indietro e si fotografa con calma; 🔴 Dal vivo per riprendere).

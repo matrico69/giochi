@@ -192,3 +192,13 @@ button.fg-carta:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6
 .ng-tel u::before { background-image: var(--tt-pat, radial-gradient(rgba(42,24,64,.06) 1.5px, transparent 1.6px)); background-size: var(--tt-size, 26px 26px);
   top: calc(-1 * max(0px, var(--tt-y, 0px))); bottom: min(0px, var(--tt-y, 0px)); left: calc(-1 * max(0px, var(--tt-x, 0px))); right: min(0px, var(--tt-x, 0px)); }
 .fg-tel .ng-tel u { --tt-w: 188px; width: 188px; height: 332px; transform: scale(.5); } .fg-tel .ng-tel u::before { animation: var(--tt-anim, none); }   /* si muove solo quella grande */
+
+/* ---------- 🗣️ Spiega il gioco: il telecomando delle schermate ---------- */
+.foglio .fg-via .fg-spi { flex: 1; font-size: 18px; min-height: 60px; padding: 6px 8px; white-space: nowrap; }
+.fg-voci { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding-bottom: 5px; }
+.fg-voci button { flex: 0 0 auto; min-height: 50px; padding: 4px 16px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.fg-voci i { flex: none; font-style: normal; font-size: 24px; line-height: 1.3; } .fg-voci b { font: 700 18px/1.15 var(--font-title); }
+.fg-voci .on { background: #FFE7A3; }
+.fg-frecce { flex: none; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding-bottom: 6px; }
+.fg-frecce .btn { min-height: 88px; font-size: 28px; border-radius: 24px; } .fg-frecce .btn:disabled { opacity: .45; }
+.foglio .fg-inizia { flex: none; width: 100%; min-height: 58px; font-size: 20px; }

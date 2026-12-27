@@ -77,6 +77,9 @@ export function pannelloNuovo({ cmd, tocca, fmt, manda }) {
     else if (f === 'vecchio') return document.querySelector(v).click();     // tema, aggiorna, codice, schermo intero
     else if (f === 'lobby') { if (!confirm('Tornare alla lobby? Il gioco finisce.')) return; menu = false; return cmd('lobby'); }
     else if (f === 'scegli') return cmd('select', { id: v });
+    else if (f === 'spiega') return cmd('spiega');
+    else if (f === 'spiega-vai') return cmd('spiega', { azione: 'vai', i: +v });
+    else if (f === 'spiega-chiudi') return cmd('spiega', { azione: 'chiudi' });
     else if (f === 'avvia') return cmd('start', { id: v });
     else if (f === 'torneo') return cmd('torneo', { azione: v });
     else if (f === 'via-gioco') { const p = st.players.find(x => x.id === v); if (p && confirm(`Rimuovere ${p.name}?`)) cmd('kick', { pid: v }); return; }
@@ -151,7 +154,7 @@ export function pannelloNuovo({ cmd, tocca, fmt, manda }) {
     root.classList.remove('alte');
     root.querySelector('.gn-st').hidden = false; root.querySelector('.gn-st').textContent = 'Stanza ' + st.code;
     volumi();
-    metti('testa', `<div class="logo mini">CACIARA</div><h1>${lobby ? '' : `${g.icona} ${esc(g.nome)}`}</h1>`);
+    metti('testa', `<div class="logo mini">CACIARA</div><h1>${st.spiega ? (k => `${k.icona} ${esc(k.nome)}`)(st.games.find(x => x.id === st.spiega.id)) : lobby ? '' : `${g.icona} ${esc(g.nome)}`}</h1>`);
     let scegli = false;
     const s = lobby ? null : smista(g.controls || [], st.players), q = g?.question;
     if (lobby) {
@@ -171,10 +174,12 @@ export function pannelloNuovo({ cmd, tocca, fmt, manda }) {
 
     const p = st.screen === 'title' ? { f: 'title', t: '✨ Apri la lobby sulla TV' } : st.paused ? { f: 'pause', t: '▶️ Riprendi' } : st.overlay === 'scores' ? { f: 'scores', t: '✕ Chiudi la classifica' }
       : st.waitingNext ? { f: 'next', t: s?.primo?.id === 'next' ? `${s.primo.icon} ${s.primo.label}` : '▶️ Avanti' }
+      : st.spiega ? st.spiega.i < st.spiega.voci.length - 1 ? { f: 'spiega-vai', v: String(st.spiega.i + 1), t: 'Avanti ▶' } : { t: 'Ultima schermata' }
       : lobby ? (k => k ? { f: 'avvia', v: k.id, t: `▶️ Inizia ${k.nome}` } : { t: '👆 Scegli un gioco' })(st.games.find(x => x.id === st.selected))
       : s.primo ? { [s.primo.id === 'next' ? 'f' : 'a']: s.primo.id, t: `${s.primo.icon || ''} ${s.primo.label}` }
       : s.voto.length ? { t: '👆 Tocca com\'è andata' } : scegli ? { t: '👆 Tocca qui sopra' } : { f: 'next', t: '⏭️ Avanti', calmo: true };      // niente da fare adesso: Avanti c'è lo stesso (salta le attese)
-    piede(p, lobby ? st.screen === 'title' ? '' : '<button class="gn-b" data-f="slot">🎰 A caso</button>' : s.fine ? `<button class="gn-b gn-fine" data-a="end">${s.fine.icon} ${esc(s.fine.label.replace(/ (dal gioco|partita|gioco|quiz)$/, ''))}</button>` : '', lobby, null);
+    piede(p, lobby ? st.screen === 'title' ? '' : st.spiega ? `<button class="gn-b" data-f="spiega-vai" data-v="${st.spiega.i - 1}" ${st.spiega.i ? '' : 'disabled'}>◀ Indietro</button>`
+      : `<button class="gn-b" data-f="slot">🎰 A caso</button>${st.games.find(x => x.id === st.selected)?.spiega ? `<button class="gn-b" data-f="spiega" ${st.overlay ? 'disabled' : ''}>🗣️ Spiega il gioco</button>` : ''}` : s.fine ? `<button class="gn-b gn-fine" data-a="end">${s.fine.icon} ${esc(s.fine.label.replace(/ (dal gioco|partita|gioco|quiz)$/, ''))}</button>` : '', lobby, null);
     disegnaMenu(!lobby);
   }
 
