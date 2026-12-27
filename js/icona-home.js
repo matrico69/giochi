@@ -1,5 +1,5 @@
 // icona.html: mette l'icona scelta nel <link> e lascia nel cookie chi sei.
-// L'iPhone copia i cookie (non il localStorage) nell'app appena aggiunta: da lì li riprende l'inizio di icona.html.
+// L'iPhone copia i cookie (non il localStorage) nell'app appena aggiunta: da lì li riprende js/riprendi.js.
 import { pngIcona, htmlIcona, skinDi, spacchetta, SFONDI } from './icona.js';
 import { PG } from './avatar.js';
 
@@ -10,7 +10,7 @@ const icona = { pg, skin: q.get('skin'), sf: SFONDI[+q.get('sf')] ? +q.get('sf')
 const io = location.hash.length > 1 && spacchetta(decodeURIComponent(location.hash.slice(1)));
 if (io && /^[\w-]{3,40}$/.test(io.pid)) {
   const v = encodeURIComponent(JSON.stringify({ pid: io.pid, profilo: io.profilo, pin: !!io.pin }));
-  document.cookie = `caciara-io=${v}; path=${location.pathname}; max-age=3600; SameSite=Strict${location.protocol === 'https:' ? '; Secure' : ''}`;
+  document.cookie = `caciara-io=${v}; path=${location.pathname.replace(/[^/]*$/, '')}; max-age=3600; SameSite=Strict${location.protocol === 'https:' ? '; Secure' : ''}`;
 }
 history.replaceState(null, '', location.pathname + location.search);   // chi sei non deve finire nell'indirizzo salvato
 

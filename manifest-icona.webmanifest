@@ -1,0 +1,10 @@
+{
+  "name": "Caciara",
+  "short_name": "Caciara",
+  "id": "play.html",
+  "start_url": "play.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7EC",
+  "theme_color": "#FFF7EC"
+}
