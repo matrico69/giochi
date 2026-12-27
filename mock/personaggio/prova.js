@@ -37,7 +37,7 @@ function emote(p) {
 const facce = () => `<div class="vp-facce">${ids.map(id => `<button data-pg="${esc(id)}">${renderBust({ pg: id, skin: scelta[id] || skinDi(id)[0] }, { size: 56, animato: false })}<span class="n">${esc(PG.personaggi[id].nome)}</span></button>`).join('')}</div>`;
 
 function disegna() {
-  $('#vp-prova').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === vista));
+  document.querySelectorAll('#vp-prova button').forEach(b => b.classList.toggle('on', b.dataset.v === vista));
   box.innerHTML = vista === 'scegli'
     ? `<div class="vp-palco"><div class="vp-ped"></div><input class="vp-nome" maxlength="12" value="${esc(nome)}" aria-label="Il tuo nome" autocomplete="off" spellcheck="false"><button class="vp-dado" aria-label="A caso">🎲</button><button class="btn giallo vp-em"></button></div>${facce()}<div class="vp-skin"></div><button class="btn menta vp-ok">Fatto</button>`
     : `<div class="vp-tv"><div class="vp-ped"></div><div class="vp-chi"></div></div>${facce()}<div class="vp-giro"><button class="btn panna" data-gira="-1" aria-label="Skin prima">◀</button><div></div><button class="btn panna" data-gira="1" aria-label="Skin dopo">▶</button></div><button class="btn giallo vp-em grande"></button>`;
