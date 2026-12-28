@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465329353,
+ "aggiornato": 1798465337140,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -787,7 +787,17 @@
      "esulta": 2
     }
    },
-   "fusioni": []
+   "fusioni": [
+    {
+     "id": "sogno-americano",
+     "nome": "Sogno americano",
+     "emoji": "🗽",
+     "chi": [
+      "Pwzyuro3n",
+      "P8w9njxts"
+     ]
+    }
+   ]
   }
  ],
  "record": {
