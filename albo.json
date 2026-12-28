@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465684005,
+ "aggiornato": 1798465864253,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,16 +12,16 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 7,
-   "vittorie": 3,
-   "podi": 5,
+   "partite": 8,
+   "vittorie": 4,
+   "podi": 6,
    "ultimi": 0,
-   "punti": 348,
+   "punti": 350,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1
    },
-   "monete": 2800,
+   "monete": 2825,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -232,12 +232,13 @@
     "nome": "n-scuderia",
     "cornice": "f-scuderia"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "emoteTot": 31,
    "vintePer": {
     "mimo": 1,
-    "stage": 2
+    "stage": 2,
+    "colore": 1
    },
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "titoloLibero": "figa",
@@ -254,13 +255,13 @@
    "telefoni": [
     "P8w9njxts"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 0,
-   "podi": 1,
-   "ultimi": 0,
-   "punti": 0,
+   "podi": 2,
+   "ultimi": 1,
+   "punti": 1,
    "medaglie": {},
-   "monete": 5495,
+   "monete": 5512,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -323,13 +324,13 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 0,
-   "podi": 1,
-   "ultimi": 0,
-   "punti": 0,
+   "podi": 2,
+   "ultimi": 1,
+   "punti": 1,
    "medaglie": {},
-   "monete": 1025,
+   "monete": 1042,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -759,7 +760,7 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798465679004,
+   "ultima": 1798465864251,
    "partite": [
     {
      "id": "colore",
@@ -806,6 +807,53 @@
       "Pwzyuro3n": 25,
       "Pf3v4oed8": 25,
       "P8w9njxts": 25
+     }
+    },
+    {
+     "id": "colore",
+     "nome": "Che colore è?",
+     "icona": "🎨",
+     "quando": 1798465864251,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "maranza"
+       },
+       "punti": 2,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "lemmeborrow20"
+       },
+       "punti": 1,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "2468"
+       },
+       "punti": 1,
+       "pos": 2,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pf3v4oed8": 25,
+      "Pwzyuro3n": 17,
+      "P8w9njxts": 17
      }
     }
    ],
@@ -897,6 +945,18 @@
     "skin": "salisbury"
    },
    "quando": 1798025107809
+  },
+  "punti:colore": {
+   "valore": 2,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "marco",
+    "skin": "maranza"
+   },
+   "gioco": "Che colore è?",
+   "icona": "🎨",
+   "quando": 1798465864251
   }
  }
 }
