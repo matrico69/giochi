@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1798025930105,
+ "aggiornato": 1798452852021,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
-    "pg": "ottini",
-    "skin": "salisbury"
+    "pg": "marco",
+    "skin": "maranza"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
@@ -21,7 +21,7 @@
     "Dito più veloce": 2,
     "Cervellone": 1
    },
-   "monete": 2975,
+   "monete": 2875,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -221,11 +221,12 @@
     "b-arcobaleno2",
     "b-oro2",
     "b-samurai",
-    "h-festaiolo"
+    "h-festaiolo",
+    "h-nero"
    ],
    "indossa": {
     "animale": "a-scheletro",
-    "tema": "h-olimpo",
+    "tema": "h-nero",
     "mossa": "m-trono",
     "podio": "p-trono2",
     "festa": "e-oro",
