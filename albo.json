@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465116838,
+ "aggiornato": 1798465132833,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -234,7 +234,7 @@
    },
    "serie": 2,
    "serieMax": 2,
-   "emoteTot": 18,
+   "emoteTot": 19,
    "vintePer": {
     "mimo": 1,
     "stage": 2
@@ -247,8 +247,8 @@
   "juj": {
    "nome": "juj",
    "avatar": {
-    "pg": "giulia",
-    "skin": "norrisfan"
+    "pg": "luca",
+    "skin": "bordello"
    },
    "pid": "P8w9njxts",
    "telefoni": [
@@ -330,7 +330,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 13
+   "emoteTot": 15
   }
  },
  "serate": [
@@ -754,20 +754,21 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798464985324,
+   "ultima": 1798465132435,
    "partite": [],
    "emote": {
-    "Pf3v4oed8": 1,
-    "Pwzyuro3n": 13,
+    "Pf3v4oed8": 2,
+    "Pwzyuro3n": 15,
     "P8w9njxts": 11
    },
    "emotePreferite": {
     "Pf3v4oed8": {
-     "speciale": 1
+     "speciale": 1,
+     "applausi": 1
     },
     "Pwzyuro3n": {
-     "speciale": 4,
-     "balla": 3,
+     "speciale": 5,
+     "balla": 4,
      "arrabbiato": 1,
      "sorpreso": 1,
      "ride": 1,
