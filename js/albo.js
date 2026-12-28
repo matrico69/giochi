@@ -287,9 +287,9 @@ export const NEGOZIO = [
   TT('neve', '❄️', 'Neve', 90), TT('sakura', '🌸', 'Sakura', 100), TT('quadretti', '🧺', 'Picnic', 100), TT('cuori', '💕', 'Cuoricini', 110),
   TT('stelline', '⭐', 'Stelline', 110), TT('onde', '🌊', 'Onde', 120), TT('pixel', '👾', 'Pixel', 130), TT('pois', '🔴', 'Pois', 120),
   TT('oro', '✨', 'Oro', 180), TT('arcobaleno', '🌈', 'Arcobaleno', 200),
-  // 🌙 temi scuri (css/temi.css + js/tema.js); gli ultimi quattro sono del creatore
+  // 🌙 temi scuri (css/temi.css + js/tema.js); gli ultimi cinque sono del creatore
   ...[['nero', '🖤', 'Nero', 100], ['notte', '🌙', 'Notte', 110], ['rossoscuro', '🍷', 'Rosso scuro', 110], ['lucciole', '🌿', 'Lucciole', 120], ['abissi', '🐙', 'Abissi', 130], ['brace', '🌋', 'Brace', 130], ['pipistrelli', '🦇', 'Pipistrelli', 140], ['neon', '🕹️', 'Neon', 170], ['galassia', '🌌', 'Galassia', 190]].map(x => ({ ...TT(...x), scuro: true })),
-  ...[['oronero', '⚜️', 'Oro nero'], ['matrice', '💻', 'Matrice'], ['boreale', '🌠', 'Aurora boreale'], ['notteregale', '👑', 'Notte regale']].map(x => ({ ...TT(...x, 0), scuro: true, solo: true })),
+  ...[['oronero', '⚜️', 'Oro nero'], ['matrice', '💻', 'Matrice'], ['boreale', '🌠', 'Aurora boreale'], ['notteregale', '👑', 'Notte regale'], ['scuderia', '🏎️', 'Scuderia']].map(x => ({ ...TT(...x, 0), scuro: true, solo: true })),
   // 🎭 set a tema: se indossi TUTTI e 4 i pezzi, sulla TV brilli e il titolo ha le ✨
   C('corsaro', '🏴‍☠️', 'Corsaro', 110), N('corsaro', '🦜', 'Nome corsaro', 90), M('corsaro', '⚓', 'Mare mosso', 90), T('corsaro', '☠️', 'Terrore dei sette mari', 80),
   C('astronauta', '🚀', 'Astronauta', 110), N('astronauta', '🪐', 'Nome stellare', 90), M('astronauta', '🧑‍🚀', 'Gravità zero', 90), T('astronauta', '🛰️', 'Cadetto spaziale', 80),

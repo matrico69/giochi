@@ -1,4 +1,4 @@
 // Versione pubblicata: si cambia INSIEME a ogni modifica al gioco (vedi note/varie.md, "Avviso aggiornamento").
 // v = numero che cresce di 1 · cosa = la novità in poche parole (si legge nell'avviso)
-export const V = 43;
-export const COSA = 'Via la cornice dal tuo avatar in alto sul telefono';
+export const V = 44;
+export const COSA = 'Tema Scuderia 🏎️ per il creatore';

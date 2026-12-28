@@ -1,7 +1,7 @@
 // Mock dei temi scuri (non tocca il gioco): schermate vere del telefono, ferme, con css/temi.css e js/tema.js.
 import { coloraTema } from '../../js/tema.js';
 const TEMI = [['notte', '🌙 Notte'], ['nero', '🖤 Nero'], ['galassia', '🌌 Galassia'], ['abissi', '🐙 Abissi'], ['lucciole', '🌿 Lucciole'], ['brace', '🌋 Brace'], ['rossoscuro', '🍷 Rosso scuro'], ['neon', '🕹️ Neon'], ['pipistrelli', '🦇 Pipistrelli'],
-  ['oronero', '👑 Oro nero'], ['matrice', '👑 Matrice'], ['boreale', '👑 Aurora boreale'], ['notteregale', '👑 Notte regale']];
+  ['oronero', '👑 Oro nero'], ['matrice', '👑 Matrice'], ['boreale', '👑 Aurora boreale'], ['notteregale', '👑 Notte regale'], ['scuderia', '👑 Scuderia']];
 // schermate dei giochi: le stesse copie di "Spiega il gioco"
 const GIOCHI = [['quiz-lampo', 0, '🧠 Quiz Lampo'], ['tabu', 2, '🤐 Tabù'], ['impostore', 3, '🕵️ Impostore'], ['tram', 0, '🚋 Tram'], ['spie', 1, '🕶️ Spie'], ['prezzo', 0, '🏷️ Prezzo'], ['onda', 1, '🌊 Onda'], ['caso-chiuso', 1, '🔍 Caso Chiuso']];
 const q = new URLSearchParams(location.search), $ = s => document.querySelector(s), SITO = new URL('../../', location.href).href;
