@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465301815,
+ "aggiornato": 1798465323005,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -317,7 +317,7 @@
    "nome": "tecnicocarne",
    "avatar": {
     "pg": "fabio",
-    "skin": "manduriacalcio"
+    "skin": "lemmeborrow20"
    },
    "pid": "Pwzyuro3n",
    "telefoni": [
@@ -335,7 +335,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 16
+   "emoteTot": 17
   }
  },
  "serate": [
@@ -759,11 +759,11 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798465147613,
+   "ultima": 1798465324351,
    "partite": [],
    "emote": {
     "Pf3v4oed8": 8,
-    "Pwzyuro3n": 16,
+    "Pwzyuro3n": 17,
     "P8w9njxts": 12
    },
    "emotePreferite": {
@@ -773,7 +773,7 @@
      "scorreggia": 4
     },
     "Pwzyuro3n": {
-     "speciale": 6,
+     "speciale": 7,
      "balla": 4,
      "arrabbiato": 1,
      "sorpreso": 1,
