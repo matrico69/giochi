@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798455496329,
+ "aggiornato": 1798455505767,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -217,7 +217,8 @@
     "t-poleposition",
     "a-monoposto",
     "p-scuderia",
-    "u-scuderia"
+    "u-scuderia",
+    "b-scuderia"
    ],
    "indossa": {
     "animale": "a-monoposto",
@@ -227,7 +228,7 @@
     "festa": "e-oro",
     "titolo": "t-poleposition",
     "aura": "u-scuderia",
-    "sfondo": "b-inferno",
+    "sfondo": "b-scuderia",
     "nome": "n-scuderia",
     "cornice": "f-scuderia"
    },
