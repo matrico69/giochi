@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798464894254,
+ "aggiornato": 1798464904145,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -311,8 +311,8 @@
   "tecnicocarne": {
    "nome": "tecnicocarne",
    "avatar": {
-    "pg": "franci",
-    "skin": "ginnasta"
+    "pg": "ottini",
+    "skin": "batman"
    },
    "pid": "Pwzyuro3n",
    "telefoni": [
@@ -329,7 +329,8 @@
    "indossa": {},
    "serie": 0,
    "serieMax": 0,
-   "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc"
+   "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
+   "emoteTot": 2
   }
  },
  "serate": [
@@ -753,14 +754,18 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798455257778,
+   "ultima": 1798464907226,
    "partite": [],
    "emote": {
-    "Pf3v4oed8": 1
+    "Pf3v4oed8": 1,
+    "Pwzyuro3n": 2
    },
    "emotePreferite": {
     "Pf3v4oed8": {
      "speciale": 1
+    },
+    "Pwzyuro3n": {
+     "speciale": 2
     }
    },
    "fusioni": []
