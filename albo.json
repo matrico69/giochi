@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798455262779,
+ "aggiornato": 1798455364881,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -21,7 +21,7 @@
     "Dito più veloce": 2,
     "Cervellone": 1
    },
-   "monete": 2945,
+   "monete": 2775,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -209,7 +209,8 @@
     "h-oronero",
     "h-matrice",
     "h-boreale",
-    "h-scuderia"
+    "h-scuderia",
+    "f-vulcano"
    ],
    "indossa": {
     "animale": "a-scheletro",
@@ -221,7 +222,7 @@
     "aura": "u-demoni",
     "sfondo": "b-inferno",
     "nome": "n-eclissi",
-    "cornice": "f-vampiro2"
+    "cornice": "f-vulcano"
    },
    "serie": 2,
    "serieMax": 2,
