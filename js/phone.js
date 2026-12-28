@@ -218,7 +218,7 @@ function onMessage(m) {
       break;
     case 'capo': capo = m; disegnaCapo(); break;
     case 'spett-stato': spett = !!m.on; spettDopo = m.dopo; aggiornaPillola(); aggiornaSudoku(); break;
-    case 'portafoglio': borsa = m; aggiornaSudoku(); disegnaBorsa(); disegnaFogli(); break;
+    case 'portafoglio': borsa = m; corniceTestata(); aggiornaSudoku(); disegnaBorsa(); disegnaFogli(); break;
     case 'negozio-esito': if (m.ok && m.scatola?.vinto) apriScatolaTel(m); else { if (!m.ok || m.premi?.length || foglioAperto() !== 'shop') toast(m.msg, m.premi?.length ? 3200 : 1800); vibrate(m.ok ? [30, 30, 60] : 120); } break;
     case 'impresa': vibrate([60, 40, 60, 40, 160]); conferma({ e: '🎯', titolo: 'Impresa completata!', testo: m.lista.map(o => `${o.e} ${o.nome}`).join(', ') + ' è nel tuo armadio: aprilo dal 🛍️ e indossalo!', si: 'Evvai!', no: 'Dopo' }).then(ok => ok && apriShop('guardaroba')); break;
     case 'stats': stats = m.dati || false; disegnaFogli(); break;
@@ -301,10 +301,17 @@ function mostraWrapped(img, titolo = '🎁 CACIARA Wrapped', file = 'caciara-wra
   };
 }
 
+// 🖼️ la cornice che indossi si vede anche sul busto in alto
+function corniceTestata() {
+  const c = borsa?.negozio.find(o => o.id === borsa.indossa?.cornice)?.css;
+  $('#me-av').className = c ? 'cornice-' + c : '';
+}
+
 function drawHeader() {
   if (!me) return;
   $('#me-av').innerHTML = renderBust(me.avatar, { size: 44 });
   $('#me-name').textContent = me.name;
+  corniceTestata();
   const s = $('#me-score');
   if (s.textContent !== String(me.score)) { s.textContent = me.score; s.classList.remove('pop-in'); void s.offsetWidth; s.classList.add('pop-in'); }
 }

@@ -268,6 +268,10 @@ input { font: inherit; }
 .avatar.pg.bust .av-body { transform-origin: 50% 100%; }
 .avatar.pg.bust img { position: absolute; max-width: none; height: auto; -webkit-user-drag: none; }
 .avatar.pg.bust::before { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 calc(var(--s) * .045) #fff; pointer-events: none; z-index: 2; }
+/* con una cornice dello shop il cerchio bianco sparisce: l'anello è la cornice */
+[class*="cornice-"] .avatar.pg.bust::before { display: none; }
+[class*="cornice-"] .avatar.pg.bust .pgb { box-shadow: none; }
+[class*="cornice-"] svg.avatar.bust > circle:last-child { display: none; }
 /* effetti delle emote (emoji iOS vicino alla faccia) */
 /* padding + margin negativo: le emoji Apple sono più alte della riga e, animate, Chrome/Dia le tagliava al bordo */
 .avatar.pg::after { position: absolute; z-index: 3; pointer-events: none; font-size: calc(var(--s) * .16); line-height: 1.3; padding: .2em; margin: -.2em;
@@ -517,7 +521,7 @@ input { font: inherit; }
 /* 🎭 set a tema e 🎯 premi delle imprese */
 .cornice-corsaro { --cor: repeating-conic-gradient(#1A1A1A 0 30deg, #F4F1E6 30deg 34deg, #8B1E1E 34deg 60deg); --cor-glow: rgba(139,30,30,.5); --cor-anim: cor-gira 9s linear infinite; }
 .cornice-astronauta { --cor: conic-gradient(#0B1D51, #4FC3FF, #FFFFFF, #B98BFF, #0B1D51); --cor-glow: rgba(79,195,255,.7); --cor-anim: cor-gira 5s linear infinite; }
-.cornice-vampiro { --cor: conic-gradient(#1A0008, #8B0000, #1A0008, #5A0018, #1A0008); --cor-glow: rgba(180,0,30,.7); --cor-anim: cor-pulsa 2.4s ease-in-out infinite; }
+.cornice-vampiro { --cor: conic-gradient(#7A0A22, #D81B3F, #FF8FA0, #D81B3F, #7A0A22, #D81B3F, #FF8FA0, #D81B3F, #7A0A22); --cor-glow: rgba(216,27,63,.5); --cor-anim: cor-gira 9s linear infinite; }
 .cornice-eroe { --cor: conic-gradient(#E5394F 0 33%, #FFD25C 0 66%, #3F7BFF 0); --cor-glow: rgba(255,210,92,.6); --cor-anim: cor-gira 3s linear infinite; }
 .cornice-veterano { --cor: conic-gradient(#4B5320, #C9A227, #4B5320, #C9A227, #4B5320); --cor-glow: rgba(201,162,39,.55); }
 .cornice-acciaio { --cor: conic-gradient(#5F6B7A, #E6EBF2, #8A96A6, #FFFFFF, #5F6B7A); --cor-glow: rgba(200,215,235,.65); --cor-anim: cor-brilla 3s ease-in-out infinite; }
@@ -978,9 +982,8 @@ input { font: inherit; }
 @keyframes aura-cristalli { 0% { transform: translateY(-6px) scale(.2) rotate(0); opacity: 0; } 20% { transform: translateY(0) scale(1) rotate(90deg); opacity: 1; } 70% { transform: translateY(40px) scale(1) rotate(270deg); opacity: 1; } 71% { transform: translateY(46px) scale(1.5, .4); opacity: .8; } 100% { transform: translateY(46px) scale(2, .1); opacity: 0; } }
 .sfondo-ghiaccio2 { --sfondo: conic-gradient(from 20deg at 30% 40%, #FFFFFF, #7CD4FF, #0B2A55, #BDEBFF, #FFFFFF, #7CD4FF, #FFFFFF), #0B2A55; --sfondo-size: 100% 100%; --sfondo-anim: sf-cristallo 2.4s steps(2) infinite; }
 @keyframes sf-cristallo { 0% { filter: brightness(1); } 50% { filter: brightness(1.5) hue-rotate(-10deg); } 100% { filter: brightness(1); } }
-/* 🧛 vampiro: cuore che pulsa, morso, pipistrelli */
-.cornice-vampiro2 { --cor: conic-gradient(#0A0000 0 250deg, #6B0010 280deg, #E0102E 330deg, #0A0000 360deg); --cor-glow: rgba(196,0,31,.9); --cor-anim: cor-cuore 1.8s ease-in-out infinite; }
-@keyframes cor-cuore { 0% { transform: rotate(0) scale(1); } 10% { transform: rotate(25deg) scale(1.13); filter: brightness(1.8); } 20% { transform: rotate(50deg) scale(1); } 30% { transform: rotate(80deg) scale(1.08); filter: brightness(1.5); } 40%, 100% { transform: rotate(120deg) scale(1); } }
+/* 🧛 vampiro: rubino, morso, pipistrelli */
+.cornice-vampiro2 { --cor: repeating-conic-gradient(#5B1A7A 0, #C2185B 32deg, #FF7A9C 45deg, #C2185B 58deg, #5B1A7A 90deg); --cor-glow: rgba(194,24,91,.6); --cor-anim: cor-gira 10s linear infinite; }
 .nome-vampiro2 { --nome: linear-gradient(90deg, #8B0000, #FF1030, #8B0000); --nome-anim: nome-morso 3.4s linear infinite; --nome-ombra: drop-shadow(0 0 4px rgba(224,16,46,.9)); }
 @keyframes nome-morso { 0%, 100% { opacity: 1; background-position: 0 0; } 86% { opacity: 1; } 88% { opacity: .15; } 90% { opacity: 1; background-position: 100% 0; } 92% { opacity: .3; } 94% { opacity: 1; } }
 .aura-vampiro2 { --aura-e: '🦇'; --aura-anim: aura-pipistrello; --aura-d: 2.8s; }
@@ -1014,11 +1017,9 @@ input { font: inherit; }
 @keyframes aura-orbita { 0% { transform: translate(-24px, -30px) scale(.5); opacity: 0; } 12% { opacity: 1; } 25% { transform: translate(0, -48px) scale(1.1); } 50% { transform: translate(24px, -30px) scale(.7); } 75% { transform: translate(0, -10px) scale(.4); opacity: .6; } 100% { transform: translate(-24px, -30px) scale(.5); opacity: 0; } }
 .sfondo-cosmico2 { --sfondo: radial-gradient(circle, #fff 0 1px, transparent 1.5px) 0 0 / 23px 31px, radial-gradient(circle, #9BE7FF 0 1.3px, transparent 2px) 9px 14px / 37px 29px, radial-gradient(circle at 70% 30%, #6A3DFF 0, transparent 55%), #07002A; --sfondo-size: auto; --sfondo-anim: sf-stelle 4s linear infinite; }
 @keyframes sf-stelle { to { background-position: -23px 31px, -28px 43px, 0 0, 0 0; } }
-/* 🥷 samurai: fendente rosso, petali nel vento, sole nascente */
-.cornice-samurai { --cor: conic-gradient(#0A0A0A 0 320deg, #FFFFFF 335deg, #D10000 350deg, #0A0A0A 360deg); --cor-glow: rgba(209,0,0,.85); --cor-anim: cor-fendente 2.6s cubic-bezier(.9,0,.1,1) infinite; }
-@keyframes cor-fendente { 0%, 55% { transform: rotate(0); filter: brightness(1); } 62% { filter: brightness(2.4); } 70% { transform: rotate(720deg); filter: brightness(1); } 100% { transform: rotate(720deg); } }
-.nome-samurai { --nome: linear-gradient(90deg, #FFFFFF 0, #FFFFFF 30%, #D10000 30.5%, #D10000 100%); --nome-anim: nome-fendente 3s steps(1) infinite; --nome-ombra: drop-shadow(0 0 1px #000) drop-shadow(0 0 4px rgba(209,0,0,.9)); }
-@keyframes nome-fendente { 0% { background-position: 0 0; } 70% { background-position: 18% 0; } 72% { background-position: 45% 0; } 74% { background-position: 75% 0; } 76% { background-position: 100% 0; } 78% { background-position: 0 0; } }
+/* 🥷 samurai: lacca rossa e oro, petali nel vento, sole nascente */
+.cornice-samurai { --cor: repeating-conic-gradient(#D9362B 0 34deg, #A81F1A 34deg 36deg, #F6C65B 36deg 43deg, #A81F1A 43deg 45deg); --cor-glow: rgba(246,198,91,.45); --cor-anim: cor-gira 16s linear infinite; }
+.nome-samurai { --nome: linear-gradient(90deg, #FFD98A, #FF7A52, #FFF0D0, #FF7A52, #FFD98A); --nome-anim: nome-scorri 5s linear infinite; --nome-ombra: drop-shadow(0 2px 0 rgba(90,10,0,.6)); }
 .aura-samurai { --aura-e: '🌸'; --aura-anim: aura-vento; --aura-d: 2.6s; }
 @keyframes aura-vento { 0% { transform: translate(-30px, -10px) scale(.6) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(44px, -34px) scale(.9) rotate(540deg); opacity: 0; } }
 .sfondo-samurai { --sfondo: radial-gradient(circle at 50% 62%, #D10000 0 26%, transparent 27%), repeating-conic-gradient(from 0deg at 50% 62%, #F4EBDD 0 8deg, #E8D9C2 8deg 16deg); --sfondo-size: 100% 100%; --sfondo-anim: sf-sole 3.4s ease-in-out infinite; }
