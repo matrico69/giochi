@@ -54,12 +54,17 @@ function scurisci(radice) {
     if (c.a < .02) return undefined;
     const g = sotto(e.parentElement); return g && sopra(c, g);
   };
+  // sotto c'è la pagina o un riquadro già tinto da noi? (i veli trasparenti non contano)
+  const nostro = e => { for (; e && e !== radice.ownerDocument.body; e = e.parentElement) { if (e.classList.contains('tt-sup')) return true; const s = G(e); if (s.backgroundImage !== 'none' || leggi(s.backgroundColor).a > .95) return false; } return true; };
   const cambi = [];
   for (const e of tutti) {   // dall'esterno verso l'interno
     const s = G(e), stop = s.backgroundImage === 'none' ? [] : /url\(/.test(s.backgroundImage) ? null : (s.backgroundImage.match(COL) || []).map(leggi);
     const c = leggi(s.backgroundColor), tasto = e.classList.contains('btn');
     let nuovo = null;
-    if (!tasto && stop && s.webkitBackgroundClip !== 'text' && (stop.length ? stop.every(x => x.a > .9 && chiaro(x)) : chiaro(c))) {
+    // colori scritti nell'elemento (caselle di "Che colore è?") = dati del gioco, e riquadri dentro una scena già colorata
+    // dal gioco (la bomba, l'astronave): non si toccano MAI, se no si falsano fili, tasti e colori da indovinare
+    const suo = e.style.background || e.style.backgroundColor || e.style.backgroundImage;
+    if (!tasto && !suo && stop && nostro(e.parentElement) && s.webkitBackgroundClip !== 'text' && (stop.length ? stop.every(x => x.a > .9 && chiaro(x)) : chiaro(c))) {
       const x = stop[0] || c, g = sotto(e.parentElement), su = g && g !== base && luce(g) < .25;
       const h = croma(x) > 42 ? tinta(x) : -1;   // il giallino delle scelte accese, scurito, verrebbe verde oliva: usa il colore del tema
       nuovo = h >= 30 && h <= 70 ? 'color-mix(in srgb, var(--tt-acc) 16%, var(--sup2))' : h >= 0 ? `color-mix(in srgb, hsl(${h} 55% 42%) 62%, var(--sup))` : su ? 'var(--sup2)' : 'var(--sup)';
@@ -74,7 +79,7 @@ function scurisci(radice) {
   }
   for (const e of cambi) {
     const s = G(e), t = leggi(s.color), g = sotto(e);
-    if (g && t.a > .1 && luce(g) < .3 && contrasto(sopra(t, g), g) < 3.6) e.classList.add('tt-chiaro');
+    if (g && t.a > .1 && luce(g) < .3 && contrasto(sopra(t, g), g) < (croma(t) < 60 ? 5 : 3.6)) e.classList.add('tt-chiaro');
   }
   if (fermi.length) { void G(fermi[0]).color; fermi.forEach((e, i) => { void G(e).backgroundColor; e.style.transition = prima[i]; }); }
 }

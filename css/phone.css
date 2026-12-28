@@ -34,7 +34,7 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 #velo-scuro small { font-size: .95em; }
 #velo-scuro.acceso { animation: none; opacity: 0; }
 /* anteprime del negozio: ripartono da zero, se no prendevano i pezzi del tema indossato */
-.ng-tel { --tt-w: 34px; --tt-a: initial; --tt-b: initial; --tt-base: initial; --tt-pat: initial; --tt-size: initial; --tt-anim: initial; --tt-x: initial; --tt-y: initial; --tt-fermo: initial; --tt-fermo-size: initial; }
+.ng-tel { --tt-scuro: initial; --tt-acc: initial; --tt-w: 34px; --tt-a: initial; --tt-b: initial; --tt-base: initial; --tt-pat: initial; --tt-size: initial; --tt-anim: initial; --tt-x: initial; --tt-y: initial; --tt-fermo: initial; --tt-fermo-size: initial; }
 .pscreen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
   padding: calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 16px); z-index: 1; }
 

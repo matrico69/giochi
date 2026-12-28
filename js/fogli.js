@@ -225,7 +225,7 @@ function scena(p, extra) {
   const l = { ...lookDi(p), ...extra }, t = p?.tipo, av = H.me?.avatar;
   if (t === 'scatola') { const oro = p.scatola?.max > 1000; return `<div class="fg-box">${p.e}</div><div class="fg-prob">${(oro ? [['comune', 10], ['raro', 35], ['epico', 35], ['leggendario', 20]] : [['comune', 60], ['raro', 30], ['epico', 7], ['leggendario', 3]]).map(([k, n]) => `<span style="--lc:${LIVELLI[k].col}">${LIVELLI[k].nome} ${n}%</span>`).join('')}</div>`; }
   if (t === 'podio' || t === 'festa') return `<div class="fg-podio ${l.podio ? 'podio-' + l.podio : ''}">${t === 'festa' ? `<div class="festa festa-${l.festa}">${'<i></i>'.repeat(9)}</div>` : ''}${renderAvatar(av, { size: 128, emote: 'esulta' })}<div class="fg-blk"><span>1</span></div></div>`;
-  if (t === 'tema') return `<div class="fg-tel"><span class="ng-tel tematel-${p.css}"><u></u></span><div>${renderAvatar(av, { size: 78 })}Sei dentro!</div></div>`;
+  if (t === 'tema') return `<div class="fg-tel"><span class="ng-tel tematel-${p.css} ${p.scuro ? 'scuro' : ''}"><u></u></span><div>${renderAvatar(av, { size: 78 })}Sei dentro!</div></div>`;
   if (t === 'firma') return `<div class="fg-foto"><div><i>${p.e}</i>${renderAvatar(av, { size: 112 })}</div></div>`;
   const d = innerHeight <= 570 ? 66 : innerHeight <= 670 ? 88 : 116;
   return `<div class="fg-pl ${classiLook(l)}">${l.aura ? `<span class="aura aura-${l.aura}">${'<i></i>'.repeat(6)}</span>` : ''}<div class="fg-bub">${renderBust(av, { size: d })}</div>${l.animale ? pet(l.animale) : ''}${l.fumetto ? `<div class="fg-fumetto">${esc(l.fumetto)}</div>` : ''}<div class="fg-nm"><span>${esc(H.me?.name || '')}</span></div><div class="fg-tit">${esc(l.titolo || '')}</div></div>`;
