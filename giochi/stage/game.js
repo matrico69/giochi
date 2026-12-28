@@ -402,6 +402,11 @@ export default {
       ctx.stage.innerHTML = `<div class="st ${classe}"><div class="st-testa">${renderBust(p.avatar, { size: 76 })}<div class="st-nome"><b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small></div><span class="st-stage">${n} · ${esc(s.titolo)}</span>${s.q.length > 1 ? `<span>${i + 1} di ${s.q.length}</span>` : ''}<span class="st-vale">${vale}</span></div>
         <div class="st-corpo">${corpo}</div><div class="st-fabio">${fabio('idle')}</div></div>`;
     }
+    // punti e secondi della domanda: i secondi vanno a tipo di gioco, i punti a stage (la scala degli indizi vale per ogni gioco a indizi)
+    const puntiQ = p => {
+      const D = set.dati.punti, S = D.stage || PUNTI_BASE.stage, x = S[ora.n];
+      return { ...PUNTI_BASE[p], ...D[p], ...(Number.isFinite(x) && { si: x }), scala: Object.values(S).find(Array.isArray) || [30] };
+    };
     const vale = t => { const v = $('.st-vale'); if (v) v.textContent = t; };
     const altTelefono = (title, text, emoji) => ctx.phoneWait(ora.c.pid, { title, text, emoji });
     function dai(n) { if (!n) return; guadagno += n; ctx.addPoints(ora.c.pid, n); }
@@ -431,7 +436,7 @@ export default {
 
     // 1) quattro opzioni: il concorrente dice la lettera, Fabio la segna e poi scopre
     async function opzioni(q, mem) {
-      const P = set.dati.punti[q.p], o = mem.o ||= mescola([q.r, ...q.s]), giusta = o.indexOf(q.r);
+      const P = puntiQ(q.p), o = mem.o ||= mescola([q.r, ...q.s]), giusta = o.indexOf(q.r);
       let scelta = -1;
       const lunga = Math.max(...o.map(x => x.length));
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d)}</h2><div class="st-opz ${lunga > 60 ? 'piccole' : lunga > 26 ? 'medie' : ''}">${o.map((x, i) => `<div><b>${LETTERE[i]}</b><span>${esc(x)}</span></div>`).join('')}</div>`, { vale: `⭐ ${P.si}`, classe: q.foto ? 'opz-foto' : '' });
@@ -461,9 +466,9 @@ export default {
 
     // 2) indizi uno alla volta: prima indovini, più vale
     async function indizi(q, mem) {
-      const P = set.dati.punti.indizi, calo = set.dati.punti.indizio.si;
+      const P = puntiQ('indizi');
       let su = 0, ok = false;
-      const valore = () => Math.max(0, P.si + calo * Math.max(0, su - 1));
+      const valore = () => P.scala[Math.min(Math.max(su, 1), P.scala.length) - 1];
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d || 'Che cos\'è?')}</h2><div class="st-ind ${q.v.length > 5 ? 'due' : ''}">${q.v.map((x, i) => `<div><b>${i + 1}</b><span></span></div>`).join('')}</div>`, { classe: q.foto ? 'con-fig' : '' });
       const mostra = () => { const r = ctx.stage.querySelectorAll('.st-ind > div')[su]; if (!r) return; r.querySelector('span').textContent = q.v[su]; r.classList.add('su'); su++; vale(`⭐ ${valore()}`); };
       do mostra(); while (su < (mem.su || 1)); sfx.pop();
@@ -492,7 +497,7 @@ export default {
 
     // 5) foto (o audio, o video) e risposta a voce
     async function secca(q) {
-      const P = set.dati.punti.foto;
+      const P = puntiQ('foto');
       scena(`${figura(q.foto)}<h2 class="st-dom">${esc(q.d || 'Che cos\'è?')}</h2>`, { vale: `⭐ ${P.si}`, classe: 'con-fig' });
       const ok = await giudizio(q, P); if (!vivo) return;
       soluzioneFoto(q);
@@ -500,19 +505,20 @@ export default {
     }
     // 4) chi l'ha detto (e "com'è morto": un personaggio per volta, con la sua foto se un file si chiama come lui): una frase per volta, risposta a voce (autore, personaggio, opera…)
     async function frase(q) {
-      const P = set.dati.punti.frase || PUNTI_BASE.frase, l = q.f.length;
+      const P = puntiQ('frase'), l = q.f.length;
       const viso = q.morto && indirizzo(q.f) ? figura(q.f) : '';
       scena(`${viso}<h2 class="st-dom">${esc(q.d)}</h2><blockquote class="st-frase ${q.morto ? 'morto' : ''} ${l > 260 ? 'fitta' : l > 120 ? 'media' : ''}">${esc(q.morto ? q.f.toUpperCase() : q.f)}</blockquote>`, { vale: `⭐ ${P.si}`, classe: viso ? 'con-fig viso' : '' });
       const ok = await giudizio(q, P); if (!vivo) return;
       await esito(ok, q.r, q.n, ok ? P.si : P.no);
     }
     // sale o scende: Fabio segna che cosa ha detto, poi la linea della Borsa si allunga dalla parte giusta.
-    // Il grafico cresce da una domanda all'altra: i pezzi già disegnati sono le risposte giuste di prima
+    // Il grafico cresce da una domanda all'altra: i pezzi già disegnati sono le risposte giuste di prima.
+    // Il punto di adesso sta SEMPRE a metà altezza e la scala dipende solo dal passato: così lo spazio sopra e sotto non suggerisce la risposta (Marco, 28/12)
     async function borsa(q) {
-      const P = set.dati.punti.borsa || PUNTI_BASE.borsa, tutte = ora.s.q.filter(x => x.t === 'borsa'), qui = tutte.indexOf(q);
-      const W = 1000, H = 330, somme = tutte.reduce((a, x) => [...a, a.at(-1) + (x.r === 'sale' ? 1 : -1)], [0]);
-      const max = Math.max(...somme), min = Math.min(...somme), passo = Math.min(90, (H - 80) / Math.max(1, max - min));
-      const punto = i => [30 + i * (W - 80) / tutte.length, H / 2 + ((max + min) / 2 - somme[i]) * passo];
+      const P = puntiQ('borsa'), tutte = ora.s.q.filter(x => x.t === 'borsa'), qui = tutte.indexOf(q);
+      const W = 1000, H = 330, somme = tutte.slice(0, qui + 1).reduce((a, x) => [...a, a.at(-1) + (x.r === 'sale' ? 1 : -1)], [0]);
+      const ora0 = somme[qui], passo = Math.min(90, (H / 2 - 30) / Math.max(1, ...somme.slice(0, qui + 1).map(x => Math.abs(x - ora0))));
+      const punto = i => [30 + i * (W - 80) / tutte.length, H / 2 + (ora0 - somme[i]) * passo];
       const tratto = (i, cl = '') => { const [a, b] = punto(i), [c, d] = punto(i + 1); return `<path class="${tutte[i].r} ${cl}" pathLength="1" d="M${a} ${b} L${a + (c - a) * .4} ${b + (d - b) * .55} L${a + (c - a) * .6} ${b + (d - b) * .35} L${c} ${d}"/>`; };
       const [px, py] = punto(qui);
       scena(`<h2 class="st-dom">${esc(q.d)}</h2><div class="st-caso ${q.f.length > 130 ? 'lungo' : ''}">${esc(q.f)}</div>
@@ -559,7 +565,7 @@ export default {
     // 4 e 6) cose da completare: foto con parti nascoste, o articolo col testo oscurato.
     // L'articolo (stage 6) ha il giornale a tutta altezza; alla fine diventa quello intero (`fotoSol`)
     async function buchi(q) {
-      const P = set.dati.punti[q.p] || PUNTI_BASE[q.p], prese = new Set(), giornale = q.p === 'articolo';
+      const P = puntiQ(q.p), prese = new Set(), giornale = q.p === 'articolo';
       let k = 0;
       const lung = (q.testo || '').length;
       const coperte = t => t.split(/(\[[^\]]+\])/).map(x => /^\[[^\]]+\]$/.test(x) ? `<mark data-b="${k}">${++k}</mark>` : esc(x)).join('');
@@ -596,7 +602,7 @@ export default {
 
     // 3) dinne 10 (o quante dice `tot`): Fabio tocca quelle che sente
     async function elenco(q) {
-      const P = set.dati.punti[q.p] || PUNTI_BASE[q.p], dette = [], TOT = q.tot || 10;
+      const P = puntiQ(q.p), dette = [], TOT = q.tot || 10;
       const valide = [...q.v];
       scena(`<h2 class="st-dom">${esc(q.d)}</h2><div class="st-dieci">${Array.from({ length: TOT }, (_, i) => `<div><b>${i + 1}</b><span></span></div>`).join('')}</div>`, { vale: `⭐ ${P.si} l'una` });
       const disegna = () => ctx.stage.querySelectorAll('.st-dieci > div').forEach((r, i) => { r.classList.toggle('su', !!dette[i]); r.querySelector('span').textContent = (dette[i] || '').toUpperCase(); });

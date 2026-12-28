@@ -61,10 +61,12 @@ async function leggiXlsx(buf) {
 }
 
 // ---------------- fogli → domande ----------------
+// `stage`: i punti decisi sul quiz di Chiara (28/12), uguali per tutti: contano lo STAGE, non il tipo di gioco.
+// Nello stage 2 è una scala: 30 col primo indizio, poi 20, 10, 5, 3, 2. Dei tipi qui sotto restano validi i secondi.
 export const PUNTI_BASE = {
+  stage: { 1: 2, 2: [30, 20, 10, 5, 3, 2], 3: 2, 4: 3, 5: 5, 6: 3 },
   secche: { si: 10, no: 0, sec: 30 },
   indizi: { si: 30, no: 0, sec: 0 },
-  indizio: { si: -3, no: 0, sec: 0 },
   foto: { si: 20, no: 0, sec: 60 },
   buchi: { si: 5, no: 0, sec: 90 },
   frase: { si: 10, no: 0, sec: 30 },
@@ -126,12 +128,12 @@ export function daFogli(fogli) {
     for (const n of sei ? [2, 4, 5, 6] : [2, 4, 5]) {
       const lista = s.righe(n, /^\d+$/), t = TIPI[norm(s.get(n, 'tipo')).replace(/’/g, "'").replace(/\?$/, '')], titolo = s.get(n, 'titolo') || 'Stage speciale', morto = norm(s.get(n, 'tipo')).startsWith("com'e") || norm(s.get(n, 'tipo')).startsWith('com’e');
       if (norm(s.get(n, 'tipo')) === 'altro' || (!t && s.get(n, 'come funziona'))) { no(n, 'gioco nuovo, ancora da costruire'); continue; }
-      // prima domanda nelle colonne B-C, seconda e terza (se ci sono) nelle D-E e F-G
-      [0, 2, 4].forEach((k, i) => {
+      // prima domanda nelle colonne B-C, le altre (fino a cinque) nelle coppie dopo: D-E, F-G, H-I, J-K
+      [0, 2, 4, 6, 8].forEach((k, i) => {
         const d = s.get(n, 'domanda', k), r = s.get(n, 'risposta', k), foto = s.get(n, 'foto', k);
         const v = lista.map(x => [x[k] || '', x[k + 1] || '']).filter(x => x[0] || x[1]);
         if (!r && !foto && !v.length && (!d || t)) return;      // il foglio nuovo ha già tipo e domanda: vuoto = ancora da scrivere
-        const quale = `la ${['prima', 'seconda', 'terza'][i]} domanda`;
+        const quale = `la ${['prima', 'seconda', 'terza', 'quarta', 'quinta'][i]} domanda`;
         if (!t) { if (!i) no(n, 'scegli il tipo di gioco'); return; }
         const q = { t, p: t === 'opzioni' ? 'secche' : t, d, r, foto, fotoSol: s.get(n, 'soluzione', k), n: s.get(n, 'curiosita', k) };
         // una riga = una frase, ognuna è una domanda
@@ -195,9 +197,12 @@ export function daFogli(fogli) {
   if (!concorrenti.length) throw new Error('non trovo nessun concorrente: usa il foglio di Fabio e scrivi almeno un nome');
 
   const punti = structuredClone(PUNTI_BASE);
-  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'ogni indizio in piu': 'indizio', 'foto': 'foto', 'completa': 'buchi', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', 'lista': 'lista', 'sale o scende': 'borsa', 'dinne 10': 'dieci', 'finale dinne 10': 'finale10', 'finale domanda': 'finaleq', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
+  const VOCI = { 'domande secche': 'secche', 'indizi': 'indizi', 'foto': 'foto', 'completa': 'buchi', "chi l'ha detto": 'frase', 'completa la strofa': 'strofa', 'lista': 'lista', 'sale o scende': 'borsa', 'dinne 10': 'dieci', 'finale dinne 10': 'finale10', 'finale domanda': 'finaleq', 'articolo': 'articolo', 'mastromat facile': 'facile', 'mastromat media': 'media', 'mastromat difficile': 'difficile' };
   const num = (x, base) => { const n = parseFloat(String(x ?? '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n) : base; };
   for (const r of fogli[Object.keys(fogli).find(n => norm(n) === 'punti')] || []) {
+    // "Stage 3" = punti di quello stage; "Stage 2 · 1 indizio", "Stage 2 · 2 indizi"… = la scala
+    const m = /^stage ([1-6])(?:\D+(\d+) indizi)?/.exec(norm(r?.[0]));
+    if (m) { const n = +m[1]; if (!m[2]) punti.stage[n] = num(r[1], punti.stage[n]); else if (Array.isArray(punti.stage[n])) punti.stage[n][m[2] - 1] = num(r[1], punti.stage[n][m[2] - 1] ?? 0); continue; }
     const p = punti[VOCI[norm(r?.[0])]]; if (!p) continue;
     p.si = num(r[1], p.si); p.no = num(r[2], p.no); p.sec = Math.max(0, num(r[3], p.sec));
   }
