@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465137437,
+ "aggiornato": 1798465141835,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -234,7 +234,7 @@
    },
    "serie": 2,
    "serieMax": 2,
-   "emoteTot": 21,
+   "emoteTot": 25,
    "vintePer": {
     "mimo": 1,
     "stage": 2
@@ -311,8 +311,8 @@
   "tecnicocarne": {
    "nome": "tecnicocarne",
    "avatar": {
-    "pg": "ottini",
-    "skin": "vannacci"
+    "pg": "fabio",
+    "skin": "manduriacalcio"
    },
    "pid": "Pwzyuro3n",
    "telefoni": [
@@ -330,7 +330,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 15
+   "emoteTot": 16
   }
  },
  "serate": [
@@ -754,21 +754,21 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798465140853,
+   "ultima": 1798465143504,
    "partite": [],
    "emote": {
-    "Pf3v4oed8": 4,
-    "Pwzyuro3n": 15,
+    "Pf3v4oed8": 8,
+    "Pwzyuro3n": 16,
     "P8w9njxts": 11
    },
    "emotePreferite": {
     "Pf3v4oed8": {
-     "speciale": 1,
+     "speciale": 3,
      "applausi": 1,
-     "scorreggia": 2
+     "scorreggia": 4
     },
     "Pwzyuro3n": {
-     "speciale": 5,
+     "speciale": 6,
      "balla": 4,
      "arrabbiato": 1,
      "sorpreso": 1,
