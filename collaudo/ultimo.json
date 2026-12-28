@@ -1,7 +1,13 @@
 {
  "firme": [
-  "colore|grafica|tv: sovrapposti: span «WWWWWWWW…»  ⟷  span «MMMMMMMM…»",
-  "stage|grafica|tv: sovrapposti: span «WWWWWWWW…»  ⟷  span «MMMMMMMM…»"
+  "indovina-chi|grafica|gm: sovrapposti: small «Franci Spidey»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Gaia Che Scempio»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Gaia Che Scempio»  ⟷  span «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Giulia Loki»  ⟷  button.gn-b «📊 Classifica»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Luca Thor»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Ottini Giulio Cesare»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Ottini SB*RR*»  ⟷  button.gn-b «⏸️ Pausa»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Ottini SB*RR*»  ⟷  button.gn-b «▶️ Riprendi»"
  ],
- "quando": "2026-12-28T01:04:02"
+ "quando": "2026-12-28T12:14:14"
 }
