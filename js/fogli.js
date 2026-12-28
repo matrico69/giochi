@@ -281,13 +281,13 @@ function htmlShop() {
   } else {
     // tutto in una schermata, senza scorrere: i riquadri si dividono l'altezza che c'è (Marco, 27/12)
     const st = H.stats, pc = n => st.partite ? `<em>${Math.round(n / st.partite * 100)}%</em>` : '';
-    const chi = (x, e, t, sotto, cl) => x ? `<div class="fg-carta ${cl}"><i>${e}</i><div><small>${t}</small><b>${esc(x.nome)}</b><span>${sotto(x)}</span></div></div>` : '';
+    const chi = (t, e, x, sotto) => x ? `<div class="fg-carta"><h4>${t}</h4><p><i>${e}</i><span>${esc(x.nome)}</span></p><small>${sotto(x)}</small></div>` : '';
     h = !st ? `<div class="fg-vuoto fg-alto">${st === false ? 'Ancora niente: gioca una partita e torna qui! 🎲' : 'Carico…'}</div>` : `<div class="fg-tu">
       <div class="tre">${[[st.partite, 'Partite', ''], [st.vittorie, 'Vittorie', pc(st.vittorie)], [st.podi, 'Podi', pc(st.podi)]].map(([n, t, x]) => `<div class="fg-carta"><b>${n}</b><small>${t}${x}</small></div>`).join('')}</div>
       <div class="sei fg-carta">${[[st.punti, 'Punti'], [st.serate, 'Serate'], [st.serieMax, 'Vinte di fila'], [`${st.oggetti}<u>/${st.oggettiTot}</u>`, 'Oggetti'], [`${st.collezioni}<u>/${st.collezioniTot}</u>`, 'Collezioni'], [st.ultimi, 'Volte ultimo']].map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join('')}</div>
-      <div class="chi">${chi(st.preferito, st.preferito?.icona, 'Preferito', x => `${x.n} ${x.n === 1 ? 'partita' : 'partite'}`, 'pre')}${chi(st.migliore, '🏆', 'Il tuo forte', x => `vinte ${x.vinte} su ${x.n}`, 'for')}${chi(st.nemesi, '😈', 'Nemesi', x => `perdi ${x.sopra} a ${x.sotto}`, 'nem')}${chi(st.vittima, '😇', 'Vittima', x => `vinci ${x.sotto} a ${x.sopra}`, 'vit')}</div>
-      ${st.medaglie.length ? `<div class="med fg-carta">${st.medaglie.map(m => `<div><i>🎖️</i><b>${esc(m.nome)}</b><span>×${m.n}</span></div>`).join('')}</div>` : ''}
-      ${st.giochi.length > 1 ? `<div class="gio fg-carta">${st.giochi.map(g => `<div><i>${g.icona}</i><b>${g.n}</b></div>`).join('')}</div>` : ''}</div>`;
+      <div class="chi">${chi('Giochi di più a', st.preferito?.icona, st.preferito, x => `${x.n} ${x.n === 1 ? 'partita' : 'partite'}`)}${chi('Vinci di più a', st.migliore?.icona || '🏆', st.migliore, x => `${x.vinte} su ${x.n}`)}${chi('Perdi spesso con', '😈', st.nemesi, x => `${x.sopra} a ${x.sotto}`)}${chi('Batti spesso', '😇', st.vittima, x => `${x.sotto} a ${x.sopra}`)}</div>
+      ${st.medaglie.length ? `<div class="med fg-carta"><h4>🎖️ Medaglie</h4><div>${st.medaglie.map(m => `<span>${esc(m.nome)} ×${m.n}</span>`).join('')}</div></div>` : ''}
+      ${st.giochi.length > 1 ? `<div class="gio fg-carta"><h4>Partite per gioco</h4><div>${st.giochi.map(g => `<span><i>${g.icona}</i>${g.n}</span>`).join('')}</div></div>` : ''}</div>`;
   }
   return h + barra(Object.entries(TAB).map(([k, [e, t]]) => [k, e, t, k === sh.tab ? 'on' : '']), 'tab');
 }
