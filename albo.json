@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465864253,
+ "aggiornato": 1798466563651,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,16 +12,16 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 8,
+   "partite": 9,
    "vittorie": 4,
-   "podi": 6,
-   "ultimi": 0,
+   "podi": 7,
+   "ultimi": 1,
    "punti": 350,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1
    },
-   "monete": 2825,
+   "monete": 2838,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -232,7 +232,7 @@
     "nome": "n-scuderia",
     "cornice": "f-scuderia"
    },
-   "serie": 1,
+   "serie": 0,
    "serieMax": 2,
    "emoteTot": 31,
    "vintePer": {
@@ -255,13 +255,15 @@
    "telefoni": [
     "P8w9njxts"
    ],
-   "partite": 2,
-   "vittorie": 0,
-   "podi": 2,
+   "partite": 3,
+   "vittorie": 1,
+   "podi": 3,
    "ultimi": 1,
-   "punti": 1,
-   "medaglie": {},
-   "monete": 5512,
+   "punti": 14,
+   "medaglie": {
+    "Gli basta un'emoji": 1
+   },
+   "monete": 5642,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -308,11 +310,14 @@
     "titolo": "t-patatina",
     "sfondo": "b-citta"
    },
-   "serie": 0,
-   "serieMax": 0,
+   "serie": 1,
+   "serieMax": 1,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 26
+   "emoteTot": 26,
+   "vintePer": {
+    "emoji": 1
+   }
   },
   "tecnicocarne": {
    "nome": "tecnicocarne",
@@ -324,13 +329,13 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 2,
+   "partite": 3,
    "vittorie": 0,
-   "podi": 2,
+   "podi": 3,
    "ultimi": 1,
-   "punti": 1,
+   "punti": 6,
    "medaglie": {},
-   "monete": 1042,
+   "monete": 1059,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -760,7 +765,7 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798465864251,
+   "ultima": 1798466563649,
    "partite": [
     {
      "id": "colore",
@@ -854,6 +859,59 @@
       "Pf3v4oed8": 25,
       "Pwzyuro3n": 17,
       "P8w9njxts": 17
+     }
+    },
+    {
+     "id": "emoji",
+     "nome": "Indovina dall'Emoji",
+     "icona": "🤩",
+     "quando": 1798466563649,
+     "classifica": [
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "2468"
+       },
+       "punti": 13,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "lemmeborrow20"
+       },
+       "punti": 5,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "maranza"
+       },
+       "punti": 0,
+       "pos": 3,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P8w9njxts",
+       "emoji": "⚡",
+       "nome": "Gli basta un'emoji"
+      }
+     ],
+     "monete": {
+      "P8w9njxts": 30,
+      "Pwzyuro3n": 17,
+      "Pf3v4oed8": 13
      }
     }
    ],
@@ -957,6 +1015,18 @@
    "gioco": "Che colore è?",
    "icona": "🎨",
    "quando": 1798465864251
+  },
+  "punti:emoji": {
+   "valore": 13,
+   "pid": "P8w9njxts",
+   "nome": "juj",
+   "avatar": {
+    "pg": "giulia",
+    "skin": "2468"
+   },
+   "gioco": "Indovina dall'Emoji",
+   "icona": "🤩",
+   "quando": 1798466563649
   }
  }
 }
