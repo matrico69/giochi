@@ -1,8 +1,8 @@
 // ============================================================
-//  tema-scuro.js — 🌙 temi scuri del telefono: i riquadri chiari di TUTTE le schermate (anche dei giochi)
-//  prendono la tinta del tema e le scritte che finirebbero scure su scuro diventano chiare.
+//  tema.js — 🎨 temi del telefono: i riquadri bianchi di TUTTE le schermate (anche dei giochi)
+//  prendono la tinta del tema; nei temi scuri le scritte che finirebbero scure su scuro diventano chiare.
 //  Vale da solo anche per i giochi nuovi. I tasti e le scelte dai colori pieni restano come sono.
-//  Un tema è scuro se in CSS ha --tt-scuro: 1 (css/scuri.css). Si accende con temaScuro() dopo aver cambiato tema.
+//  Il tema di partenza (nessuna classe tematel-) resta bianco. Un tema è scuro se in CSS ha --tt-scuro: 1 (css/temi.css). Si accende con coloraTema() dopo aver cambiato tema.
 // ============================================================
 const SALTA = '.avatar, svg, canvas, img, video, .fg-scena, .ng-cor, .ng-nome, .ng-mossa, .ng-pod, .ng-tel, .ng-pet, .ng-sfo, .ng-aura, .ng-festa, .ng-firma, .icona-casa';
 const COL = /rgba?\([^)]+\)/g;
@@ -15,14 +15,16 @@ const sopra = (c, sotto) => ({ r: c.r * c.a + sotto.r * (1 - c.a), g: c.g * c.a 
 const chiaro = c => c.a > .5 && luce(c) > .6 && croma(c) < 95;   // bianco, panna, pastelli
 const tinta = c => { const m = Math.max(c.r, c.g, c.b), n = m - Math.min(c.r, c.g, c.b); return Math.round(60 * (((m === c.r ? (c.g - c.b) / n : m === c.g ? 2 + (c.b - c.r) / n : 4 + (c.r - c.g) / n) + 6) % 6)); };
 
-let oss = null, base = null;
-export function temaScuro(doc = document) {
+let oss = null, base = null, scuro = false;
+export function coloraTema(doc = document) {
   const b = doc.body, st = doc.defaultView.getComputedStyle(b), su = st.getPropertyValue('--tt-scuro').trim() === '1';
   oss?.disconnect(); oss = null;
-  b.classList.toggle('tt-scuro', su);
-  doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', su ? st.getPropertyValue('--tt-base').trim() : '#FFF7EC');
-  if (!su) return pulisci(b);
-  base = leggi(doc.defaultView.getComputedStyle(b).backgroundColor);
+  const tema = /(^| )tematel-/.test(b.className), fondoTema = st.getPropertyValue('--tt-base').trim();
+  scuro = su; b.classList.toggle('tt-scuro', su); b.classList.toggle('tt-tinto', tema && !su);
+  doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema && fondoTema || '#FFF7EC');
+  if (!tema) return pulisci(b);
+  // dal CSS e non dal colore che si vede: lo sfondo sfuma da un tema all'altro e si leggerebbe quello di prima
+  base = { r: parseInt(fondoTema.slice(1, 3), 16), g: parseInt(fondoTema.slice(3, 5), 16), b: parseInt(fondoTema.slice(5, 7), 16), a: 1 };
   const vedi = l => {
     const radici = new Set();
     for (const m of l) { const e = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (e?.isConnected && e !== b) radici.add(e); else if (e === b) m.addedNodes?.forEach(n => n.nodeType === 1 && n.isConnected && radici.add(n)); }
@@ -35,7 +37,7 @@ export function temaScuro(doc = document) {
   // i colori che cambiano piano si riguardano alla fine
   if (!b._ttFine) { b._ttFine = true; b.addEventListener('transitionend', e => { if (oss && /color|background/.test(e.propertyName) && e.target !== b) { scurisci(e.target); oss.takeRecords(); } }); }
 }
-function pulisci(r) { for (const e of [r, ...r.querySelectorAll('.tt-sup, .tt-chiaro')]) { e.classList.remove('tt-sup', 'tt-chiaro'); e.style.removeProperty('--tt-f'); e.style.removeProperty('--tt-o'); } }
+function pulisci(r) { for (const e of [r, ...r.querySelectorAll('.tt-sup, .tt-chiaro')]) { e.classList.remove('tt-sup', 'tt-bor', 'tt-chiaro'); e.style.removeProperty('--tt-f'); e.style.removeProperty('--tt-o'); } }
 
 function scurisci(radice) {
   const w = radice.ownerDocument.defaultView, G = e => w.getComputedStyle(e);
@@ -65,17 +67,22 @@ function scurisci(radice) {
     // dal gioco (la bomba, l'astronave): non si toccano MAI, se no si falsano fili, tasti e colori da indovinare
     const suo = e.style.background || e.style.backgroundColor || e.style.backgroundImage;
     if (!tasto && !suo && stop && nostro(e.parentElement) && s.webkitBackgroundClip !== 'text' && (stop.length ? stop.every(x => x.a > .9 && chiaro(x)) : chiaro(c))) {
-      const x = stop[0] || c, g = sotto(e.parentElement), su = g && g !== base && luce(g) < .25;
-      const h = croma(x) > 42 ? tinta(x) : -1;   // il giallino delle scelte accese, scurito, verrebbe verde oliva: usa il colore del tema
-      nuovo = h >= 30 && h <= 70 ? 'color-mix(in srgb, var(--tt-acc) 16%, var(--sup2))' : h >= 0 ? `color-mix(in srgb, hsl(${h} 55% 42%) 62%, var(--sup))` : su ? 'var(--sup2)' : 'var(--sup)';
+      const x = stop[0] || c, cr = croma(x), h = cr > 14 ? tinta(x) : -1, su = e.parentElement.closest('.tt-sup');
+      const base2 = su ? 'var(--sup2)' : 'var(--sup)', panna = h >= 25 && h <= 45 && cr < 35;
+      if (scuro) {   // il giallino delle scelte accese, scurito, verrebbe verde oliva: usa il colore del tema
+        nuovo = cr <= 42 ? base2 : h >= 30 && h <= 70 ? 'color-mix(in srgb, var(--tt-acc) 16%, var(--sup2))' : `color-mix(in srgb, hsl(${h} 55% 42%) 62%, var(--sup))`;
+      } else nuovo = cr < 28 || panna ? base2 : null;   // temi chiari: i pastelli che dicono qualcosa (giusto, scelto…) restano
+      if (nuovo) {
       e.style.setProperty('--tt-f', nuovo);
       const chiaraOmbra = o => o.replace(COL, k => { const y = leggi(k); return luce(y) > .45 && croma(y) < 75 ? 'var(--supb)' : k; });
       e.style.setProperty('--tt-o', s.boxShadow === 'none' ? 'none' : chiaraOmbra(s.boxShadow));
       e.classList.add('tt-sup');
+      const bo = leggi(s.borderTopColor); if (parseFloat(s.borderTopWidth) && luce(bo) > .45 && croma(bo) < 75) e.classList.add('tt-bor');
+      }
     }
     const f = proprio(e, G(e)); if (f !== undefined) fondo.set(e, f);
     const scrive = /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim());
-    if (scrive) cambi.push(e);
+    if (scuro && scrive) cambi.push(e);
   }
   for (const e of cambi) {
     const s = G(e), t = leggi(s.color), g = sotto(e);

@@ -1,5 +1,5 @@
-// Mock dei temi scuri (non tocca il gioco): schermate vere del telefono, ferme, con css/scuri.css e js/tema-scuro.js.
-import { temaScuro } from '../../js/tema-scuro.js';
+// Mock dei temi scuri (non tocca il gioco): schermate vere del telefono, ferme, con css/temi.css e js/tema.js.
+import { coloraTema } from '../../js/tema.js';
 const TEMI = [['notte', '🌙 Notte'], ['nero', '🖤 Nero'], ['galassia', '🌌 Galassia'], ['abissi', '🐙 Abissi'], ['lucciole', '🌿 Lucciole'], ['brace', '🌋 Brace'], ['rossoscuro', '🍷 Rosso scuro'], ['neon', '🕹️ Neon'], ['pipistrelli', '🦇 Pipistrelli'],
   ['oronero', '👑 Oro nero'], ['matrice', '👑 Matrice'], ['boreale', '👑 Aurora boreale'], ['notteregale', '👑 Notte regale']];
 // schermate dei giochi: le stesse copie di "Spiega il gioco"
@@ -18,10 +18,10 @@ const f = $('#tel');
 function vesti() {
   const d = f.contentDocument; if (!d?.body) return;
   [...d.body.classList].filter(c => c.startsWith('tematel-')).forEach(c => d.body.classList.remove(c));
-  d.body.classList.add('tematel-' + tema); temaScuro(d);
+  d.body.classList.add('tematel-' + tema); coloraTema(d);
 }
 async function mostra() {
-  const h = (await pagina(vista)).replace('</head>', '<link rel="stylesheet" href="css/scuri.css"></head>').replace('<body class="', `<body class="tematel-${tema} `);
+  const h = (await pagina(vista)).replace('</head>', '<link rel="stylesheet" href="css/temi.css"></head>').replace('<body class="', `<body class="tematel-${tema} `);
   f.onload = vesti; f.srcdoc = h;
 }
 function tasti() {

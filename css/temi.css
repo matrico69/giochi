@@ -1,6 +1,6 @@
 /* ============================================================
-   scuri.css — 🌙 temi scuri del telefono (si provano tutti anche in mock/temi-scuri/)
-   --tt-scuro accende js/tema-scuro.js, che tinge i riquadri chiari di tutte le schermate · --tt-acc = colore dei tasti e dei dettagli
+   temi.css — 🎨 temi del telefono: i temi scuri e i colori di riquadri e tasti (i temi chiari, solo sfondo e motivo, sono in phone.css)
+   --tt-scuro accende js/tema.js, che tinge i riquadri chiari di tutte le schermate · --tt-acc = colore dei tasti e dei dettagli
    ============================================================ */
 .tematel-notte { --tt-scuro: 1; --tt-acc: #FFD98A; --tt-a: #2E3F86; --tt-b: #4A2F78; --tt-base: #141A38; --tt-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg transform='translate(28 30) rotate(0) scale(0.9)' %3E%3Cpath d='M3-9A9 9 0 1 0 9 4 8 8 0 0 1 3-9Z' fill='%23FFE6A3' fill-opacity='0.8'/%3E%3C/g%3E%3Cg transform='translate(88 22) rotate(0) scale(0.7)' %3E%3Cpath d='M0-7Q.8-.8 7 0 .8.8 0 7-.8.8-7 0-.8-.8 0-7Z' fill='%23fff' fill-opacity='0.7'/%3E%3C/g%3E%3Cg transform='translate(70 82) rotate(0) scale(0.55)' %3E%3Cpath d='M0-7Q.8-.8 7 0 .8.8 0 7-.8.8-7 0-.8-.8 0-7Z' fill='%23fff' fill-opacity='0.5'/%3E%3C/g%3E%3Ccircle cx='56' cy='14' r='1.3' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='104' cy='60' r='1.5' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='14' cy='78' r='1.4' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='40' cy='102' r='1.6' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='98' cy='104' r='1.2' fill='%23fff' fill-opacity='0.5'/%3E%3Ccircle cx='60' cy='48' r='1.2' fill='%23fff' fill-opacity='0.5'/%3E%3C/svg%3E"); --tt-size: 120px 120px; }
 .tematel-nero { --tt-scuro: 1; --tt-acc: #E9E4F2; --tt-a: #1B1B24; --tt-b: #1B1B24; --tt-base: #0B0B0F; --tt-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg transform='translate(13 13) rotate(0) scale(1)' %3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23fff' fill-opacity='0.16'/%3E%3C/g%3E%3Cg transform='translate(39 39) rotate(0) scale(1)' %3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23fff' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E"); --tt-size: 52px 52px; }
@@ -18,23 +18,31 @@
 
 body.tt-scuro { --sup: color-mix(in srgb, color-mix(in srgb, var(--tt-base) 52%, var(--tt-a)) 90%, #fff); --sup2: color-mix(in srgb, color-mix(in srgb, var(--tt-base) 30%, var(--tt-a)) 82%, #fff); --supb: color-mix(in srgb, var(--tt-base) 50%, #000);
   color: #FFF4E4; background: radial-gradient(500px 300px at 0% 0%, var(--tt-a), transparent 70%), radial-gradient(500px 360px at 100% 100%, var(--tt-b), transparent 70%), var(--tt-base); }
-.tt-sup { background: var(--tt-f) !important; box-shadow: var(--tt-o) !important; border-color: rgba(255,255,255,.16) !important; }
-.tt-sup.fg-carta, .tt-sup.phead, .tt-sup.fg-barra { box-shadow: 0 0 0 1.5px rgba(255,255,255,.1), 0 4px 0 1px var(--supb) !important; }
-.tt-scuro #tt-sfondo { opacity: .65; }   /* il motivo resta dietro le scritte */
+/* temi chiari: stessa idea coi pastelli del tema (il tema di partenza, senza classe, resta bianco) */
+body.tt-tinto { --sup: color-mix(in srgb, var(--tt-a) 58%, #fff); --sup2: color-mix(in srgb, var(--tt-a) 24%, #fff); --supb: color-mix(in srgb, color-mix(in srgb, var(--tt-acc) 60%, var(--tt-a)) 72%, #4A3560); --filo: rgba(42,24,64,.12); }
+body.tt-scuro { --filo: rgba(255,255,255,.12); }
+.tt-sup { background: var(--tt-f) !important; box-shadow: var(--tt-o) !important; }
+.tt-bor { border-color: color-mix(in srgb, var(--filo) 80%, transparent) !important; }
+.tt-sup.fg-carta, .tt-sup.phead, .tt-sup.fg-barra { box-shadow: 0 0 0 1.5px var(--filo), 0 4px 0 1px var(--supb) !important; }
+.tt-scuro #tt-sfondo { opacity: .65; }  .tt-tinto #tt-sfondo { opacity: .8; }   /* il motivo resta dietro le scritte */
 .tt-chiaro { color: #FFF4E4 !important; }
 input.tt-chiaro::placeholder { color: rgba(255,244,228,.55); }
 /* i comandi di sempre prendono il colore del tema; verde = vai, rosso = fine, giallo = monete restano */
-.tt-scuro .btn.panna { --c: var(--sup2); --cd: var(--supb); color: #FFF4E4; box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 6px 0 var(--cd); }
-.tt-scuro .btn:is(.lilla, .cielo) { --c: var(--tt-acc); --cd: color-mix(in srgb, var(--tt-acc) 58%, #000); }
-.tt-scuro .phead .score, .tt-scuro .fg-mon { background: var(--tt-acc) !important; box-shadow: 0 3px 0 color-mix(in srgb, var(--tt-acc) 58%, #000); color: #1B1226 !important; }
-.tt-scuro .phead .fsbtn:not(.fg-x) { background: color-mix(in srgb, var(--tt-acc) 26%, var(--sup)) !important; box-shadow: 0 3px 0 var(--supb); }
-.tt-scuro .phead .fsbtn.fg-x { background: var(--tt-acc) !important; color: #1B1226 !important; }
-.tt-scuro .fg-tipi .on { box-shadow: 0 3px 0 color-mix(in srgb, var(--tt-acc) 58%, #000) !important; }
-.tt-scuro .fg-barra .on, .tt-scuro .fg-tipi .on { background: var(--tt-acc) !important; color: #1B1226 !important; }
-.tt-scuro .fg-o.on { outline-color: var(--tt-acc); }
+:is(.tt-scuro, .tt-tinto) .btn.panna { --c: var(--sup2); --cd: var(--supb); box-shadow: 0 0 0 1.5px var(--filo), 0 6px 0 var(--cd); }
+:is(.tt-scuro, .tt-tinto) .btn:is(.lilla, .cielo) { --c: var(--tt-acc); --cd: color-mix(in srgb, var(--tt-acc) 58%, #000); }
+:is(.tt-scuro, .tt-tinto) .phead .score, :is(.tt-scuro, .tt-tinto) .fg-mon { background: var(--tt-acc) !important; box-shadow: 0 3px 0 color-mix(in srgb, var(--tt-acc) 58%, #000); color: #1B1226 !important; }
+:is(.tt-scuro, .tt-tinto) .phead .fsbtn:not(.fg-x) { background: color-mix(in srgb, var(--tt-acc) 26%, var(--sup)) !important; box-shadow: 0 3px 0 var(--supb); }
+:is(.tt-scuro, .tt-tinto) .phead .fsbtn.fg-x { background: var(--tt-acc) !important; color: #1B1226 !important; }
+:is(.tt-scuro, .tt-tinto) .fg-tipi .on { box-shadow: 0 3px 0 color-mix(in srgb, var(--tt-acc) 58%, #000) !important; }
+:is(.tt-scuro, .tt-tinto) .fg-barra .on, :is(.tt-scuro, .tt-tinto) .fg-tipi .on { background: var(--tt-acc) !important; color: #1B1226 !important; }
+:is(.tt-scuro, .tt-tinto) .fg-o.on { outline-color: var(--tt-acc); }
 .tt-scuro .fg-barra button:not(.on):not(.acceso) { color: rgba(255,244,228,.78) !important; }
+.tt-scuro .btn.panna { color: #FFF4E4; }
+.tt-tinto .fg-col u { background: linear-gradient(90deg, var(--tt-acc) var(--p), rgba(42,24,64,.1) 0); }
 .tt-scuro .fg-col u { background: linear-gradient(90deg, var(--tt-acc) var(--p), rgba(255,255,255,.14) 0); }
 .tt-scuro .fg-scena { background: radial-gradient(220px 160px at 50% 55%, color-mix(in srgb, var(--tt-acc) 30%, transparent), transparent 75%), linear-gradient(var(--tt-base), color-mix(in srgb, var(--tt-base) 45%, var(--tt-b))); }
 /* anteprima grande nello shop: scritta e testata del telefonino in tinta */
 .fg-tel:has(.scuro) > div { color: #FFF4E4; }
 .fg-tel:has(.scuro) > div::before { background: rgba(255,255,255,.18); box-shadow: none; }
+/* la scena dello shop resta scura come la TV (è lì che si vede il look), ma nel colore del tema */
+.tt-tinto .fg-scena { background: radial-gradient(220px 160px at 50% 55%, color-mix(in srgb, var(--tt-acc) 45%, transparent), transparent 78%), linear-gradient(color-mix(in srgb, var(--tt-acc) 26%, #1C1230), color-mix(in srgb, var(--tt-acc) 46%, #1C1230)); }

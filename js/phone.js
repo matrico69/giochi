@@ -13,7 +13,7 @@ import { EMOTE, specialeDi } from './emote.js';
 import { ascoltaErrori } from './errori.js';
 import { avvisaAggiornamenti } from './avviso.js';
 import { schermata, pausaScuro, sveglia } from './scuro.js';
-import { temaScuro } from './tema-scuro.js';
+import { coloraTema } from './tema.js';
 import { initFogli, apriFoglio, chiudiFoglio, giraFoglio, foglioAperto, apriShop, anteprima, adminSbagliato, valutaCapo, disegna as disegnaFogli } from './fogli.js';
 import { apriSudoku, chiudiSudoku } from './sudoku.js';
 // 🐞 gli errori del telefono vanno alla TV, che li scrive nelle segnalazioni automatiche (non nel laboratorio)
@@ -257,7 +257,7 @@ function applicaTemaTel(css) {
   if (css ? document.body.classList.contains('tematel-' + css) : !/tematel-/.test(document.body.className)) return;   // è già quello: non si tocca
   [...document.body.classList].filter(c => c.startsWith('tematel-')).forEach(c => document.body.classList.remove(c));
   if (css) document.body.classList.add('tematel-' + css);
-  temaScuro();
+  coloraTema();
 }
 try { applicaTemaTel(store.getItem('caciara-tematel') || ''); } catch (e) {}
 // iPhone: tornando nell'app lo sfondo animato a volte resta congelato → si fa ripartire
