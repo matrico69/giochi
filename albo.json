@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798466932723,
+ "aggiornato": 1798466978948,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -12,16 +12,17 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 10,
-   "vittorie": 4,
-   "podi": 8,
+   "partite": 11,
+   "vittorie": 5,
+   "podi": 9,
    "ultimi": 2,
-   "punti": 354,
+   "punti": 383,
    "medaglie": {
     "Dito più veloce": 2,
-    "Cervellone": 1
+    "Cervellone": 1,
+    "Occhio da commesso": 1
    },
-   "monete": 2855,
+   "monete": 2885,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -233,13 +234,14 @@
     "nome": "n-scuderia",
     "cornice": "f-scuderia"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "emoteTot": 75,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
-    "colore": 1
+    "colore": 1,
+    "prezzo": 1
    },
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "titoloLibero": "figa",
@@ -256,16 +258,16 @@
    "telefoni": [
     "P8w9njxts"
    ],
-   "partite": 4,
+   "partite": 5,
    "vittorie": 2,
-   "podi": 4,
-   "ultimi": 1,
-   "punti": 20,
+   "podi": 5,
+   "ultimi": 2,
+   "punti": 30,
    "medaglie": {
     "Gli basta un'emoji": 1,
     "Sensitivo": 1
    },
-   "monete": 5672,
+   "monete": 5685,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -312,7 +314,7 @@
     "titolo": "t-patatina",
     "sfondo": "b-citta"
    },
-   "serie": 2,
+   "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
@@ -332,13 +334,13 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 4,
+   "partite": 5,
    "vittorie": 0,
-   "podi": 4,
+   "podi": 5,
    "ultimi": 2,
-   "punti": 10,
+   "punti": 26,
    "medaglie": {},
-   "monete": 1076,
+   "monete": 1093,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -768,7 +770,7 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798466927722,
+   "ultima": 1798466978947,
    "partite": [
     {
      "id": "colore",
@@ -969,6 +971,59 @@
       "Pwzyuro3n": 17,
       "Pf3v4oed8": 17
      }
+    },
+    {
+     "id": "prezzo",
+     "nome": "Il Prezzo è Giusto",
+     "icona": "💸",
+     "quando": 1798466978947,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "maranza"
+       },
+       "punti": 29,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "lemmeborrow20"
+       },
+       "punti": 16,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "2468"
+       },
+       "punti": 10,
+       "pos": 3,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🎯",
+       "nome": "Occhio da commesso"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 30,
+      "Pwzyuro3n": 17,
+      "P8w9njxts": 13
+     }
     }
    ],
    "emote": {
@@ -1106,6 +1161,18 @@
    "gioco": "Sulla stessa onda",
    "icona": "📡",
    "quando": 1798466711212
+  },
+  "punti:prezzo": {
+   "valore": 29,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "marco",
+    "skin": "maranza"
+   },
+   "gioco": "Il Prezzo è Giusto",
+   "icona": "💸",
+   "quando": 1798466978948
   }
  }
 }
