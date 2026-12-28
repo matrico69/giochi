@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798455364881,
+ "aggiornato": 1798455374710,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -221,8 +221,7 @@
     "titolo": "t-goat",
     "aura": "u-demoni",
     "sfondo": "b-inferno",
-    "nome": "n-eclissi",
-    "cornice": "f-vulcano"
+    "nome": "n-eclissi"
    },
    "serie": 2,
    "serieMax": 2,
