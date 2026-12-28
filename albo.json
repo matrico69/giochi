@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798466747321,
+ "aggiornato": 1798466762488,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -316,7 +316,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 62,
+   "emoteTot": 69,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -768,7 +768,7 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798466750930,
+   "ultima": 1798466757487,
    "partite": [
     {
      "id": "colore",
@@ -974,7 +974,7 @@
    "emote": {
     "Pf3v4oed8": 58,
     "Pwzyuro3n": 83,
-    "P8w9njxts": 49
+    "P8w9njxts": 56
    },
    "emotePreferite": {
     "Pf3v4oed8": {
@@ -1003,11 +1003,12 @@
     },
     "P8w9njxts": {
      "speciale": 13,
-     "esulta": 2,
+     "esulta": 3,
      "arrabbiato": 31,
      "fuoco": 1,
      "triste": 1,
-     "applausi": 1
+     "applausi": 1,
+     "scorreggia": 6
     }
    },
    "fusioni": [
