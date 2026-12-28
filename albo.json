@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798455395467,
+ "aggiornato": 1798455417989,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -211,7 +211,8 @@
     "h-boreale",
     "h-scuderia",
     "f-vulcano",
-    "f-scuderia"
+    "f-scuderia",
+    "n-scuderia"
    ],
    "indossa": {
     "animale": "a-scheletro",
@@ -222,7 +223,7 @@
     "titolo": "t-goat",
     "aura": "u-demoni",
     "sfondo": "b-inferno",
-    "nome": "n-eclissi",
+    "nome": "n-scuderia",
     "cornice": "f-scuderia"
    },
    "serie": 2,
