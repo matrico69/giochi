@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465260132,
+ "aggiornato": 1798465301815,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -260,7 +260,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 5610,
+   "monete": 5470,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -294,7 +294,8 @@
     "a-gatto-rosso",
     "n-fuoco",
     "p-notte",
-    "h-rossoscuro"
+    "h-rossoscuro",
+    "b-citta"
    ],
    "indossa": {
     "nome": "n-fuoco",
@@ -303,7 +304,8 @@
     "animale": "a-gatto-rosso",
     "tema": "h-rossoscuro",
     "podio": "p-notte",
-    "titolo": "t-patatina"
+    "titolo": "t-patatina",
+    "sfondo": "b-citta"
    },
    "serie": 0,
    "serieMax": 0,
