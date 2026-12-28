@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#141A38">
+  <meta name="robots" content="noindex">
+  <title>Prova: temi scuri</title>
+  <link rel="icon" href="../../icona.png">
+  <link rel="stylesheet" href="../../css/theme.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B0A10; color: #fff; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    nav { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav:first-of-type { padding-top: calc(env(safe-area-inset-top) + 8px); } nav:last-of-type { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
+    nav button { flex: none; height: 40px; padding: 0 13px; border: 0; border-radius: 99px; background: #2A2735; color: #fff; font: 800 14.5px var(--font); white-space: nowrap; }
+    nav button.on { background: #fff; color: #17131F; }
+    iframe { flex: 1; min-height: 0; width: 100%; max-width: 430px; margin: 0 auto; border: 0; border-radius: 22px; background: #000; }
+  </style>
+</head>
+<body>
+  <nav id="temi"></nav>
+  <iframe id="tel" title="telefono"></iframe>
+  <nav id="viste"></nav>
+  <script type="module" src="prova.js"></script>
+</body>
+</html>
