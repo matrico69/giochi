@@ -566,6 +566,8 @@ export default {
     // L'articolo (stage 6) ha il giornale a tutta altezza; alla fine diventa quello intero (`fotoSol`)
     async function buchi(q) {
       const P = puntiQ(q.p), prese = new Set(), giornale = q.p === 'articolo';
+      // nello stage 5 i punti sono della foto intera: con più risposte se ne perde uno per ognuna che manca
+      const intero = ora.n === 5, punti = k => !intero ? k * P.si : k ? Math.max(1, P.si - q.v.length + k) : 0;
       let k = 0;
       const lung = (q.testo || '').length;
       const coperte = t => t.split(/(\[[^\]]+\])/).map(x => /^\[[^\]]+\]$/.test(x) ? `<mark data-b="${k}">${++k}</mark>` : esc(x)).join('');
@@ -573,7 +575,7 @@ export default {
       const art = q.versi ? `<div class="st-strofa ${q.versi.length > 6 ? 'fitta' : ''}">${q.versi.map(x => `<p>${coperte(x)}</p>`).join('')}</div>` : q.testo ? `<div class="st-art ${lung > 420 ? 'fitto' : lung > 220 ? 'medio' : ''}">${q.titolo ? `<h3>${esc(q.titolo)}</h3>` : ''}<p>${coperte(q.testo)}</p></div>` : '';
       const voci = art ? '' : `<div class="st-voci">${q.v.map((x, i) => `<div data-b="${i}"><b>${i + 1}</b><span>${x.e ? `<small>${esc(x.e)}</small>` : ''}<em>?</em></span></div>`).join('')}</div>`;
       const lato = `<div class="st-lato"><h2 class="st-dom">${esc(q.d || (q.versi ? 'Completa la strofa' : 'Completa'))}</h2>${voci}${q.versi ? figura(q.foto) : ''}</div>`;
-      scena(q.versi ? lato + art : (art || figura(q.foto)) + lato, { vale: `⭐ ${P.si} l'una`, classe: q.versi ? 'strofa' : giornale ? 'giornale' : q.foto || art ? 'con-fig' : '' });
+      scena(q.versi ? lato + art : (art || figura(q.foto)) + lato, { vale: intero ? `⭐ ${P.si}` : `⭐ ${P.si} l'una`, classe: q.versi ? 'strofa' : giornale ? 'giornale' : q.foto || art ? 'con-fig' : '' });
       // la foto intera si carica subito, così alla fine compare senza scatti
       const intera = giornale && !art && q.fotoSol && indirizzo(q.fotoSol);
       if (intera) $('.st-fig')?.insertAdjacentHTML('beforeend', `<img class="intera" src="${esc(intera.src)}" alt="">`);
@@ -593,11 +595,12 @@ export default {
         const i = /^b:\d+$/.test(e.id) ? +e.id.slice(2) : -1;
         if (!q.v[i]) continue;
         // ritoccandola si annulla
-        if (prese.delete(i)) { mostra(i, null); dai(-P.si); } else { prese.add(i); mostra(i, 'si'); dai(P.si); sfx.correct(); umore('esulta'); if (prese.size === q.v.length) break; }
+        const prima = punti(prese.size);
+        if (prese.delete(i)) { mostra(i, null); dai(punti(prese.size) - prima); } else { prese.add(i); mostra(i, 'si'); dai(punti(prese.size) - prima); sfx.correct(); umore('esulta'); if (prese.size === q.v.length) break; }
       }
       q.v.forEach((x, i) => prese.has(i) || mostra(i, 'no'));
       if (intera) $('.st-fig')?.classList.add('svelata'); else if (!art) soluzioneFoto(q);
-      await conto(prese.size, q.v.length, q.n, prese.size * P.si);
+      await conto(prese.size, q.v.length, q.n, punti(prese.size));
     }
 
     // 3) dinne 10 (o quante dice `tot`): Fabio tocca quelle che sente
