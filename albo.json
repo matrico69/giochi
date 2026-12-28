@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798457582819,
+ "aggiornato": 1798464894254,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -307,6 +307,29 @@
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
    "emoteTot": 13
+  },
+  "tecnicocarne": {
+   "nome": "tecnicocarne",
+   "avatar": {
+    "pg": "franci",
+    "skin": "ginnasta"
+   },
+   "pid": "Pwzyuro3n",
+   "telefoni": [
+    "Pwzyuro3n"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0,
+   "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc"
   }
  },
  "serate": [
