@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798464927128,
+ "aggiornato": 1798464950525,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -306,7 +306,7 @@
    "serieMax": 0,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 14
+   "emoteTot": 15
   },
   "tecnicocarne": {
    "nome": "tecnicocarne",
@@ -330,7 +330,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 12
+   "emoteTot": 13
   }
  },
  "serate": [
@@ -754,19 +754,19 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798464922127,
+   "ultima": 1798464951876,
    "partite": [],
    "emote": {
     "Pf3v4oed8": 1,
-    "Pwzyuro3n": 12,
-    "P8w9njxts": 1
+    "Pwzyuro3n": 13,
+    "P8w9njxts": 2
    },
    "emotePreferite": {
     "Pf3v4oed8": {
      "speciale": 1
     },
     "Pwzyuro3n": {
-     "speciale": 3,
+     "speciale": 4,
      "balla": 3,
      "arrabbiato": 1,
      "sorpreso": 1,
@@ -776,7 +776,7 @@
      "triste": 1
     },
     "P8w9njxts": {
-     "speciale": 1
+     "speciale": 2
     }
    },
    "fusioni": []
