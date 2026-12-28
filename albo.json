@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798452852021,
+ "aggiornato": 1798452863193,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -222,11 +222,15 @@
     "b-oro2",
     "b-samurai",
     "h-festaiolo",
-    "h-nero"
+    "h-nero",
+    "h-notteregale",
+    "h-oronero",
+    "h-matrice",
+    "h-boreale"
    ],
    "indossa": {
     "animale": "a-scheletro",
-    "tema": "h-nero",
+    "tema": "h-boreale",
     "mossa": "m-trono",
     "podio": "p-trono2",
     "festa": "e-oro",
