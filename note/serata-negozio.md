@@ -18,3 +18,4 @@
 
 - SHOP SUL TELEFONO (27/12/2026): ora è in `js/fogli.js` (`htmlShop`, `anteprima`, `lookDi`), non più in `phone.js`. Toccare = provare sull'avatar in alto, poi Compra/Indossa/Togli. Provando un tema si colora tutto il telefono e poi torna il suo (`provaTema`). Anteprime dei temi `.ng-tel u` (css/fogli.css): il motivo è disegnato su un telefono grande e rimpicciolito, animato solo in quella grande. Il pannello del creatore è lì accanto (`htmlAdmin`, 4 schede). Un tipo nuovo di oggetto va aggiunto in `TIPI`, `anteprima` e `scena`.
 - Scheda 📊 Tu (`.fg-tu`): tutto in una schermata, MAI scorrere; i riquadri si dividono l'altezza. Una riga nuova va provata a 390×664 e 360×560 col profilo pieno.
+- MOCK (28/12/2026) della scheda 📊 Tu: `mock/statistiche/`, versioni A (elenco), B (carte col titolo), C (tabella dei giochi). Marco: colori di base (niente riquadri colorati), bordino sì, titoli che sembrino titoli; prima il mock, poi il gioco.
