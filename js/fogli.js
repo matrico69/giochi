@@ -218,7 +218,7 @@ function lookDi(p) {
   if (t) l.titolo = t.libero ? (H.testi().titolo ? `✍️ ${H.testi().titolo}` : `${t.e} Il Boss`) : `${t.e} ${t.nome}`;
   if (a) l.animale = a; if (f) l.fumetto = frase(f);
   const set = (b.set || []).find(s => s.pezzi.every(x => Object.values(i).includes(x)));
-  if (set) { l.set = set.id; if (l.titolo) l.titolo = `✨ ${l.titolo} ✨`; }
+  if (set) l.set = set.id;
   return l;
 }
 function scena(p, extra) {

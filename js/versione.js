@@ -1,4 +1,4 @@
 // Versione pubblicata: si cambia INSIEME a ogni modifica al gioco (vedi note/varie.md, "Avviso aggiornamento").
 // v = numero che cresce di 1 · cosa = la novità in poche parole (si legge nell'avviso)
-export const V = 44;
-export const COSA = 'Tema Scuderia 🏎️ per il creatore';
+export const V = 45;
+export const COSA = 'Shop rinnovato: cornici nuove, set Discoteca e Calcio, titoli corti';

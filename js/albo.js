@@ -33,7 +33,7 @@ export async function caricaAlbo() {
   A = [loc, rem].filter(ok).sort((a, b) => (b.aggiornato || 0) - (a.aggiornato || 0))[0] || vuoto();
   A.giocatori ||= {}; A.serate ||= []; A.record ||= {};
   migraNickname();
-  rimborsaCappelli();
+  rimborsaRitirati();
   return A;
 }
 
@@ -217,6 +217,7 @@ export function classificaSempre() {
 const C = (id, e, nome, prezzo, css) => ({ id: 'f-' + id, tipo: 'cornice', e, nome, prezzo, css: css || id });
 const N = (id, e, nome, prezzo) => ({ id: 'n-' + id, tipo: 'nome', e, nome, prezzo, css: id });
 const M = (id, e, nome, prezzo) => ({ id: 'm-' + id, tipo: 'mossa', e, nome, prezzo, css: id });
+// titoli: al massimo 2 parole corte, devono stare in 96 px nella lobby piena (12 giocatori)
 const T = (id, e, nome, prezzo) => ({ id: 't-' + id, tipo: 'titolo', e, nome, prezzo });
 const P = (id, e, nome, prezzo) => ({ id: 'p-' + id, tipo: 'podio', e, nome, prezzo, css: id });   // sfondo del tuo gradino sul podio
 const TT = (id, e, nome, prezzo) => ({ id: 'h-' + id, tipo: 'tema', e, nome, prezzo, css: id });   // tema del TUO telefono
@@ -238,21 +239,21 @@ export const NEGOZIO = [
   M('galleggia', '🎈', 'Galleggia', 60), M('dondola', '🎵', 'Dondola', 60), M('saltella', '🐰', 'Saltella', 80),
   M('batticuore', '💓', 'Batticuore', 80), M('giravolta', '🌀', 'Giravolta', 120), M('trema', '🥶', 'Tremarella', 90),
   M('ubriaco', '🥴', 'Ubriaco', 100), M('disco', '🕺', 'Disco', 140),
-  T('caos', '🌪️', 'Re del Caos', 70), T('cervello', '🧠', 'Il Cervellone', 70), T('sfiga', '🐈‍⬛', 'Gatto Nero', 50),
-  T('leggenda', '🐐', 'La Leggenda', 250), T('maranza', '🛵', 'Maranza Ufficiale', 90), T('boomer', '👴', 'Boomer', 40),
-  T('campione', '🏆', 'Campione in carica', 150), T('rosicone', '😤', 'Rosicone', 40), T('furbetto', '🦊', 'Il Furbetto', 60),
-  T('lento', '🐢', 'Sempre in ritardo', 30), T('pantofolaio', '🛋️', 'Pantofolaio', 40), T('drama', '🎭', 'Drama Queen', 60),
-  T('chef', '👨‍🍳', 'Chef stellato', 60), T('nerd', '🤓', 'Nerd di classe', 50), T('dj', '🎧', 'DJ della serata', 70),
-  T('bomber', '⚽', 'Bomber', 60), T('influencer', '📸', 'Influencer', 80), T('mistero', '🕵️', 'Uomo del mistero', 70),
-  T('pagliaccio', '🤡', 'Pagliaccio di corte', 40), T('principe', '👑', 'Sua Maestà', 200), T('fantasma', '👻', 'Il Fantasma', 50),
-  T('dormiglione', '😴', 'Dormiglione', 30), T('fortunato', '🍀', 'Baciato dalla fortuna', 90), T('stratega', '♟️', 'Lo Stratega', 80),
-  T('karaoke', '🎤', 'Re del karaoke', 70), T('bugiardo', '🤥', 'Bugiardo seriale', 60), T('detective', '🔎', 'Detective', 60),
-  T('pizza', '🍕', 'Pizza Lover', 40), T('vichingo', '🪓', 'Vichingo', 80), T('alieno', '👽', 'Venuto da Marte', 90),
+  T('caos', '🌪️', 'Re del Caos', 70), T('cervello', '🧠', 'Cervellone', 70), T('sfiga', '🐈‍⬛', 'Gatto Nero', 50),
+  T('leggenda', '🐐', 'Leggenda', 250), T('maranza', '🛵', 'Maranza', 90), T('boomer', '👴', 'Boomer', 40),
+  T('campione', '🏆', 'Campione', 150), T('rosicone', '😤', 'Rosicone', 40), T('furbetto', '🦊', 'Il Furbetto', 60),
+  T('lento', '🐢', 'Ritardatario', 30), T('pantofolaio', '🛋️', 'Pantofolaio', 40), T('drama', '🎭', 'Drama', 60),
+  T('chef', '👨‍🍳', 'Chef', 60), T('nerd', '🤓', 'Nerd', 50), T('dj', '🎧', 'DJ', 70),
+  T('bomber', '⚽', 'Bomber', 60), T('influencer', '📸', 'Influencer', 80), T('mistero', '🕵️', 'Misterioso', 70),
+  T('pagliaccio', '🤡', 'Pagliaccio', 40), T('principe', '👑', 'Sua Maestà', 200), T('fantasma', '👻', 'Il Fantasma', 50),
+  T('dormiglione', '😴', 'Dormiglione', 30), T('fortunato', '🍀', 'Fortunato', 90), T('stratega', '♟️', 'Stratega', 80),
+  T('karaoke', '🎤', 'Ugola d\'oro', 70), T('bugiardo', '🤥', 'Bugiardo', 60), T('detective', '🔎', 'Detective', 60),
+  T('pizza', '🍕', 'Pizza Lover', 40), T('vichingo', '🪓', 'Vichingo', 80), T('alieno', '👽', 'Marziano', 90),
   // 👑 esclusivi del CREATORE (solo estetica, gratis, visibili solo a lui)
   { ...C('creatore', '👑', 'Creatore', 0), solo: true }, { ...N('creatore', '🌟', 'Nome olografico', 0), solo: true },
   { ...M('trono', '🛸', 'Levitazione', 0), solo: true }, { ...T('creatore', '🧪', 'Il Creatore', 0), solo: true },
   T('saggio', '🧙', 'Il Saggio', 120), T('gattaro', '🐱', 'Gattaro/a', 40), T('palestrato', '💪', 'Palestrato', 60),
-  T('nonno', '🧓', 'Nonno saggio', 50), T('caciarone', '📣', 'Caciarone', 100), T('immortale', '🦄', 'Immortale', 300),
+  T('nonno', '🧓', 'Nonno', 50), T('caciarone', '📣', 'Caciarone', 100), T('immortale', '🦄', 'Immortale', 300),
   // nuovi (dicembre 2026)
   C('sakura', '🌸', 'Sakura', 90), C('tramonto', '🌅', 'Tramonto', 80), C('pizza', '🍕', 'Margherita', 70), C('mimetica', '🪖', 'Mimetica', 80),
   C('orosa', '🌷', 'Oro rosa', 130), C('vapor', '📼', 'Vaporwave', 170), C('aurora', '🌠', 'Aurora boreale', 210), C('stellata', '✨', 'Notte stellata', 190),
@@ -261,11 +262,11 @@ export const NEGOZIO = [
   N('aurora', '🌠', 'Aurora', 140), N('glitch', '📺', 'Glitch', 160),
   M('rimbalzo', '🏀', 'Rimbalzo', 90), M('pendolo', '🕰️', 'Pendolo', 70), M('gelatina', '🍮', 'Gelatina', 110), M('headbang', '🤘', 'Headbang', 120),
   M('fantasma', '👻', 'Fantasmino', 130), M('elicottero', '🚁', 'Elicottero', 160),
-  T('pigiama', '🩳', 'Sempre in pigiama', 40), T('vip', '🎟️', 'VIP', 120), T('genio', '💡', 'Genio incompreso', 80), T('sirena', '🧜', 'Sirena', 70),
+  T('pigiama', '🩳', 'In pigiama', 40), T('vip', '🎟️', 'VIP', 120), T('genio', '💡', 'Genio', 80), T('sirena', '🧜', 'Sirena', 70),
   T('robot', '🤖', 'Mezzo robot', 70), T('tifoso', '📢', 'Ultrà', 60), T('mago', '🪄', 'Il Mago', 90), T('pirata', '🏴‍☠️', 'Pirata', 70),
-  T('cowboy', '🤠', 'Sceriffo', 70), T('panda', '🐼', 'Panda pigro', 40), T('squalo', '🦈', 'Lo Squalo', 110), T('poeta', '🪶', 'Poeta maledetto', 60),
-  T('ninja', '🥷', 'Ninja', 90), T('scienziato', '🔬', 'Scienziato pazzo', 80), T('re-pizza', '🍝', 'Re della carbonara', 50),
-  T('zombie', '🧟', 'Zombie del lunedì', 40), T('leone', '🦁', 'Cuor di leone', 100), T('diva', '💅', 'La Diva', 90),
+  T('cowboy', '🤠', 'Sceriffo', 70), T('panda', '🐼', 'Panda', 40), T('squalo', '🦈', 'Lo Squalo', 110), T('poeta', '🪶', 'Poeta', 60),
+  T('ninja', '🥷', 'Ninja', 90), T('scienziato', '🔬', 'Scienziato', 80), T('re-pizza', '🍝', 'Carbonara', 50),
+  T('zombie', '🧟', 'Zombie', 40), T('leone', '🦁', 'Leone', 100), T('diva', '💅', 'La Diva', 90),
   // 🏆 sfondi del podio
   P('oro', '🥇', 'Podio d\'oro', 100), P('neve', '❄️', 'Neve', 110), P('cuori', '💘', 'Cuoricini', 130), P('pixel', '👾', 'Pixel', 140),
   P('fiamme', '🔥', 'Fiamme', 150), P('arcobaleno', '🌈', 'Arcobaleno', 170), P('spazio', '🚀', 'Spazio', 180), P('fulmini', '⚡', 'Fulmini', 200),
@@ -273,10 +274,10 @@ export const NEGOZIO = [
   SC('base', '🎁', 'Scatola a sorpresa', 60, { max: 140, raro: .07 }), SC('oro', '🌟', 'Scatola d\'oro', 150, { max: 1e9, raro: .3 }),
   // 💎 rari: solo nelle scatole
   { ...C('unicorno', '🦄', 'Unicorno', 0), raro: true }, { ...N('fantasma', '👻', 'Nome fantasma', 0), raro: true },
-  { ...M('moonwalk', '🌙', 'Moonwalk', 0), raro: true }, { ...T('fortunello', '🍀', 'Fortunello della scatola', 0), raro: true },
+  { ...M('moonwalk', '🌙', 'Moonwalk', 0), raro: true }, { ...T('fortunello', '🍀', 'Fortunello', 0), raro: true },
   { ...P('diamanti', '💎', 'Pioggia di diamanti', 0), raro: true },
   // 🏆 premi delle collezioni: arrivano da soli quando completi la collezione
-  { ...C('elementi', '🌀', 'Quattro elementi', 0), premio: 'elementi' }, { ...T('collezionista', '🏅', 'Collezionista di metalli', 0), premio: 'metalli' },
+  { ...C('elementi', '🌀', 'Quattro elementi', 0), premio: 'elementi' }, { ...T('collezionista', '🏅', 'Metallaro', 0), premio: 'metalli' },
   { ...M('breakdance', '🤸', 'Breakdance', 0), premio: 'ballerino' }, { ...N('prisma', '🔮', 'Prisma', 0), premio: 'colori' },
   { ...T('millefacce', '🎭', 'Mille facce', 0), premio: 'facce' }, { ...P('leggenda', '🏛️', 'Podio leggendario', 0), premio: 'podi' },
   { ...C('macedonia', '🍧', 'Macedonia', 0), premio: 'frutta' }, { ...N('gioielliere', '💍', 'Nome del gioielliere', 0), premio: 'gemme' }, { ...M('giungla', '🦍', 'Re della giungla', 0), premio: 'zoo' },
@@ -290,18 +291,18 @@ export const NEGOZIO = [
   // 🌙 temi scuri (css/temi.css + js/tema.js); gli ultimi cinque sono del creatore
   ...[['nero', '🖤', 'Nero', 100], ['notte', '🌙', 'Notte', 110], ['rossoscuro', '🍷', 'Rosso scuro', 110], ['lucciole', '🌿', 'Lucciole', 120], ['abissi', '🐙', 'Abissi', 130], ['brace', '🌋', 'Brace', 130], ['pipistrelli', '🦇', 'Pipistrelli', 140], ['neon', '🕹️', 'Neon', 170], ['galassia', '🌌', 'Galassia', 190]].map(x => ({ ...TT(...x), scuro: true })),
   ...[['oronero', '⚜️', 'Oro nero'], ['matrice', '💻', 'Matrice'], ['boreale', '🌠', 'Aurora boreale'], ['notteregale', '👑', 'Notte regale'], ['scuderia', '🏎️', 'Scuderia']].map(x => ({ ...TT(...x, 0), scuro: true, solo: true })),
-  // 🎭 set a tema: se indossi TUTTI e 4 i pezzi, sulla TV brilli e il titolo ha le ✨
-  C('corsaro', '🏴‍☠️', 'Corsaro', 110), N('corsaro', '🦜', 'Nome corsaro', 90), M('corsaro', '⚓', 'Mare mosso', 90), T('corsaro', '☠️', 'Terrore dei sette mari', 80),
-  C('astronauta', '🚀', 'Astronauta', 110), N('astronauta', '🪐', 'Nome stellare', 90), M('astronauta', '🧑‍🚀', 'Gravità zero', 90), T('astronauta', '🛰️', 'Cadetto spaziale', 80),
-  C('vampiro', '🦇', 'Vampiro', 110), N('vampiro', '🩸', 'Nome del conte', 90), M('vampiro', '🦇', 'Svolazzo', 90), T('vampiro', '🧛', 'Conte Dracula', 80),
-  C('eroe', '🦸', 'Supereroe', 110), N('eroe', '💥', 'Nome eroico', 90), M('eroe', '💪', 'Volo eroico', 90), T('eroe', '🦸', 'Eroe di quartiere', 80),
+  // 🎭 set a tema: se indossi TUTTI e 4 i pezzi, sulla TV brilli e il titolo diventa d'oro
+  C('corsaro', '🏴‍☠️', 'Corsaro', 110), N('corsaro', '🦜', 'Nome corsaro', 90), M('corsaro', '⚓', 'Mare mosso', 90), T('corsaro', '☠️', 'Corsaro', 80),
+  C('astronauta', '🚀', 'Astronauta', 110), N('astronauta', '🪐', 'Nome stellare', 90), M('astronauta', '🧑‍🚀', 'Gravità zero', 90), T('astronauta', '🛰️', 'Cadetto', 80),
+  C('vampiro', '🦇', 'Vampiro', 110), N('vampiro', '🩸', 'Nome del conte', 90), M('vampiro', '🦇', 'Svolazzo', 90), T('vampiro', '🧛', 'Dracula', 80),
+  C('eroe', '🦸', 'Supereroe', 110), N('eroe', '💥', 'Nome eroico', 90), M('eroe', '💪', 'Volo eroico', 90), T('eroe', '🦸', 'Eroe', 80),
   // 🎯 imprese: si sbloccano da sole giocando (`impresa: '<id>'`, non si comprano)
   { ...T('veterano', '🎖️', 'Veterano', 0), impresa: 'partite10' }, { ...C('veterano', '🎖️', 'Veterano', 0), impresa: 'partite50' },
   { ...N('campione', '🏆', 'Nome del campione', 0), impresa: 'vittorie10' }, { ...P('campione', '👑', 'Podio del campione', 0), impresa: 'vittorie30' },
   { ...M('inarrestabile', '🔥', 'Inarrestabile', 0), impresa: 'serie3' }, { ...TT('trofei', '🏆', 'Sala dei trofei', 0), impresa: 'podi20' },
   { ...T('medagliere', '🏅', 'Medagliere', 0), impresa: 'medaglie10' }, { ...C('acciaio', '✂️', 'Acciaio', 0), impresa: 'bomba' },
-  { ...T('capitano', '🧑‍🚀', 'Capitano spaziale', 0), impresa: 'fuga' }, { ...T('enciclopedia', '📚', 'Enciclopedia vivente', 0), impresa: 'quiz5' },
-  { ...M('chiacchierone', '🗣️', 'Chiacchierone', 0), impresa: 'emote100' }, { ...T('cucchiaio', '🥄', 'Cucchiaio di legno', 0), impresa: 'ultimi10' },
+  { ...T('capitano', '🧑‍🚀', 'Capitano', 0), impresa: 'fuga' }, { ...T('enciclopedia', '📚', 'Enciclopedia', 0), impresa: 'quiz5' },
+  { ...M('chiacchierone', '🗣️', 'Chiacchierone', 0), impresa: 'emote100' }, { ...T('cucchiaio', '🥄', 'Cucchiaio', 0), impresa: 'ultimi10' },
   { ...TT('festaiolo', '🎉', 'Festaiolo', 0), impresa: 'serate5' }, { ...N('collezionista', '🗄️', 'Nome del collezionista', 0), impresa: 'collezioni3' },
   // 🛍️ terza ondata per tutti (dicembre 2026)
   C('tigre', '🐯', 'Tigre', 110), C('caffe', '☕', 'Caffè', 50), C('nuvola', '☁️', 'Nuvoletta', 70), C('tropicale', '🌴', 'Tropicale', 120),
@@ -309,11 +310,11 @@ export const NEGOZIO = [
   N('rubino', '❤️', 'Nome rubino', 110), N('smeraldo', '💚', 'Nome smeraldo', 110), N('zaffiro', '💙', 'Nome zaffiro', 110), N('caramello', '🍮', 'Caramello', 70),
   N('pistacchio', '🌰', 'Pistacchio', 60), N('tigre', '🐯', 'Tigrato', 120), N('bubble', '🫧', 'Bubblegum', 90), N('notte', '🌙', 'Notte stellata', 140),
   M('robot', '🤖', 'Robot', 100), M('yoga', '🧘', 'Yoga', 70), M('twist', '🕺', 'Twist', 110), M('molla', '🪀', 'Molla', 90), M('ninja', '🥷', 'Scatto ninja', 130), M('saluto', '👋', 'Saluto', 50),
-  T('rapper', '🎤', 'Rapper di quartiere', 70), T('sushi', '🍣', 'Divoratore di sushi', 50), T('gamer', '🎮', 'Gamer incallito', 60), T('ritardatario', '⏰', 'Sempre in ritardo', 40),
-  T('filosofo', '🤔', 'Filosofo da bar', 60), T('ballerino', '💃', 'Re della pista', 80), T('cuoco', '🍝', 'Mamma della pasta', 50), T('spia', '🕵️', 'Agente segreto', 90),
-  T('surfista', '🏄', 'Surfista', 60), T('astrologo', '🔮', 'Astrologo', 70), T('bradipo', '🦥', 'Bradipo ufficiale', 40), T('unicorno', '🦄', 'Unicorno raro', 150),
+  T('rapper', '🎤', 'Rapper', 70), T('sushi', '🍣', 'Sushi lover', 50), T('gamer', '🎮', 'Gamer', 60),
+  T('filosofo', '🤔', 'Filosofo', 60), T('ballerino', '💃', 'Ballerino', 80), T('spia', '🕵️', 'Spia', 90),
+  T('astrologo', '🔮', 'Astrologo', 70), T('bradipo', '🦥', 'Bradipo', 40), T('unicorno', '🦄', 'Unicorno', 150),
   P('cioccolato', '🍫', 'Podio di cioccolato', 120), P('prato', '🌱', 'Podio prato', 100), P('oceano', '🌊', 'Podio oceano', 140), P('caramelle', '🍬', 'Podio caramelle', 150), P('notte', '🌙', 'Podio notturno', 170),
-  TT('pistacchio', '🌰', 'Pistacchio', 70), TT('ciliegia', '🍒', 'Ciliegia', 80), TT('cotone', '🍭', 'Zucchero filato', 100), TT('albicocca', '🍑', 'Albicocca', 60), TT('ortensia', '💐', 'Ortensia', 90), TT('bosco', '🌲', 'Bosco', 90),
+  TT('ciliegia', '🍒', 'Ciliegia', 80), TT('cotone', '🍭', 'Zucchero filato', 100), TT('ortensia', '💐', 'Ortensia', 90), TT('bosco', '🌲', 'Bosco', 90),
   // 🛍️ quarta ondata per tutti (dicembre 2026)
   C('limone', '🍋', 'Limonata', 60), C('mirtillo', '🫐', 'Mirtillo', 70), C('fragola', '🍓', 'Fragola', 70), C('anguria', '🍉', 'Anguria', 80),
   C('cocco', '🥥', 'Cocco', 60), C('lavanda', '💜', 'Lavanda', 70), C('pesca', '🍑', 'Pesca', 60), C('notte', '🌙', 'Mezzanotte', 110),
@@ -321,43 +322,43 @@ export const NEGOZIO = [
   C('neve', '☃️', 'Pupazzo di neve', 90), C('pirata2', '🦜', 'Pappagallo', 120), C('cyber', '🤖', 'Cyberpunk', 180), C('vinile', '💿', 'Vinile', 130),
   C('foglie', '🍂', 'Autunno', 80), C('perla', '🦪', 'Perla', 150), C('oro-rosso', '🧧', 'Fortuna', 160), C('meduse', '🐙', 'Abisso', 170),
   N('limone', '🍋', 'Nome limone', 50), N('mirtillo', '🫐', 'Nome mirtillo', 60), N('fragola', '🍓', 'Nome fragola', 60), N('lavanda', '💜', 'Nome lavanda', 60),
-  N('pesca', '🍑', 'Nome pesca', 50), N('alba', '🌅', 'Nome alba', 90), N('cyber', '🤖', 'Nome cyberpunk', 150), N('vulcano', '🌋', 'Nome vulcano', 140),
-  N('perla', '🦪', 'Nome perla', 120), N('autunno', '🍂', 'Nome autunno', 70), N('abisso', '🐙', 'Nome abisso', 140), N('fortuna', '🧧', 'Nome fortuna', 130),
-  N('pastello', '🌈', 'Nome pastello', 100), N('cioccolato', '🍫', 'Nome cioccolato', 60), N('menta2', '🌱', 'Nome germoglio', 50), N('pop', '🍿', 'Nome pop art', 110),
+  N('pesca', '🍑', 'Nome pesca', 50), N('alba', '🌅', 'Nome alba', 90), N('cyber', '🤖', 'Nome cyberpunk', 150),
+  N('perla', '🦪', 'Nome perla', 120), N('abisso', '🐙', 'Nome abisso', 140), N('fortuna', '🧧', 'Nome fortuna', 130),
+  N('pastello', '🌈', 'Nome pastello', 100), N('cioccolato', '🍫', 'Nome cioccolato', 60), N('pop', '🍿', 'Nome pop art', 110),
   M('altalena', '🎠', 'Altalena', 70), M('sbadiglio', '🥱', 'Sbadiglio', 50), M('pinguino', '🐧', 'Passo pinguino', 90), M('canguro', '🦘', 'Canguro', 110),
-  M('rap', '🎤', 'Rapper', 100), M('timido', '🙈', 'Timido', 60), M('freddo', '🥶', 'Brrr che freddo', 70), M('mago', '🪄', 'Abracadabra', 130),
+  M('rap', '🎤', 'Rapper', 100), M('timido', '🙈', 'Timido', 60), M('mago', '🪄', 'Abracadabra', 130),
   M('nuoto', '🏊', 'Nuotata', 90), M('zombi', '🧟', 'Zombi', 80), M('farfalla', '🦋', 'Farfalla', 110), M('trottola', '🌀', 'Trottola', 150),
-  T('cuoco2', '🧑‍🍳', 'Masterchef mancato', 60), T('tiktoker', '🤳', 'TikToker in erba', 50), T('sonnambulo', '😴', 'Sonnambulo', 40), T('calciatore', '⚽', 'Bomber di periferia', 60),
-  T('ciclone', '🌪️', 'Ciclone umano', 70), T('rockstar', '🎸', 'Rockstar', 90), T('poeta2', '✒️', 'Poeta di WhatsApp', 50), T('meteo', '🌦️', 'Meteorologo', 40),
-  T('pizzaiolo', '🍕', 'Pizzaiolo', 60), T('sindaco', '🎖️', 'Sindaco della serata', 90), T('tartaruga', '🐢', 'Tartaruga ninja', 70), T('gufo', '🦉', 'Gufo notturno', 50),
-  T('coniglio', '🐰', 'Coniglio fortunato', 60), T('lupo', '🐺', 'Lupo solitario', 70), T('sirena2', '🧜', 'Sirena delle acque', 80), T('pilota', '🏎️', 'Pilota di Formula 1', 110),
-  T('astronomo', '🔭', 'Astronomo', 70), T('chimico', '🧪', 'Chimico pazzo', 80), T('chef3', '🥐', 'Re del cornetto', 40), T('golosone', '🍩', 'Golosone', 40),
-  T('fotografo', '📷', 'Fotografo', 60), T('regista', '🎬', 'Regista', 90), T('pittore', '🎨', 'Picasso del divano', 60), T('tennista', '🎾', 'Tennista', 60),
-  T('cavaliere', '🛡️', 'Cavaliere', 100), T('principessa', '👸', 'Principessa', 100), T('capoclan', '🪓', 'Capo clan', 90), T('drago', '🐲', 'Domatore di draghi', 140),
-  T('gelato', '🍦', 'Gelataio', 40), T('cactus', '🌵', 'Cactus pungente', 50), T('ufo', '🛸', 'Rapito dagli UFO', 80), T('vulcano', '🌋', 'Vulcano attivo', 90),
-  T('torta', '🎂', 'Festeggiato', 50), T('tesoro', '💎', 'Cacciatore di tesori', 120), T('oracolo', '🧙', 'Oracolo', 130), T('ombra', '🌑', 'L\'Ombra', 110),
-  T('re-quiz', '🧠', 'Re del quiz', 100), T('bara', '⚰️', 'Morto di sonno', 40), T('topo', '🐭', 'Topo di biblioteca', 50), T('bebe', '🍼', 'Il piccolo di casa', 30),
-  P('limone', '🍋', 'Podio limonata', 90), P('fragola', '🍓', 'Podio fragola', 100), P('anguria', '🍉', 'Podio anguria', 110), P('lava', '🌋', 'Podio di lava', 170),
+  T('tiktoker', '🤳', 'TikToker', 50),
+  T('rockstar', '🎸', 'Rockstar', 90), T('poeta2', '✒️', 'Poeta social', 50),
+  T('pizzaiolo', '🍕', 'Pizzaiolo', 60), T('sindaco', '🎖️', 'Sindaco', 90),
+  T('lupo', '🐺', 'Lupo', 70), T('pilota', '🏎️', 'Pilota F1', 110),
+  T('astronomo', '🔭', 'Astronomo', 70), T('chef3', '🥐', 'Cornetto', 40), T('golosone', '🍩', 'Golosone', 40),
+  T('fotografo', '📷', 'Fotografo', 60), T('regista', '🎬', 'Regista', 90), T('pittore', '🎨', 'Picasso', 60), T('tennista', '🎾', 'Tennista', 60),
+  T('cavaliere', '🛡️', 'Cavaliere', 100), T('principessa', '👸', 'Principessa', 100), T('capoclan', '🪓', 'Capo clan', 90), T('drago', '🐲', 'Domadraghi', 140),
+  T('gelato', '🍦', 'Gelataio', 40), T('ufo', '🛸', 'Rapito', 80),
+  T('torta', '🎂', 'Festeggiato', 50), T('tesoro', '💎', 'Cercatesori', 120), T('ombra', '🌑', 'L\'Ombra', 110),
+  T('re-quiz', '🧠', 'Re del quiz', 100), T('bara', '⚰️', 'Cotto', 40), T('topo', '🐭', 'Secchione', 50), T('bebe', '🍼', 'Il piccolo', 30),
+  P('limone', '🍋', 'Podio limonata', 90), P('fragola', '🍓', 'Podio fragola', 100), P('anguria', '🍉', 'Podio anguria', 110),
   P('ghiaccio', '🧊', 'Podio di ghiaccio', 130), P('pastello', '🌈', 'Podio pastello', 140), P('cyber', '🤖', 'Podio cyberpunk', 180), P('vinile', '💿', 'Podio vinile', 120),
   P('mare', '🏖️', 'Podio spiaggia', 110), P('fortuna', '🧧', 'Podio fortuna', 160), TT('cocco', '🥥', 'Cocco', 60), TT('mirtillo', '🫐', 'Mirtillo', 70),
-  TT('fragola', '🍓', 'Fragola', 70), TT('mare', '🐚', 'Conchiglie', 80), TT('autunno', '🍂', 'Autunno', 80), TT('nuvole', '☁️', 'Nuvolette', 70),
-  TT('arcobaleno2', '🌈', 'Pastello', 90), TT('righe', '🍬', 'Caramelle a righe', 80), TT('lime', '🍈', 'Lime', 60), TT('gelato', '🍦', 'Gelato', 90),
+  TT('fragola', '🍓', 'Fragola', 70), TT('mare', '🐚', 'Conchiglie', 80), TT('autunno', '🍂', 'Autunno', 80),
+  TT('righe', '🍬', 'Caramelle a righe', 80), TT('lime', '🍈', 'Lime', 60), TT('gelato', '🍦', 'Gelato', 90),
   // 🛍️ quinta ondata per tutti (dicembre 2026)
   C('bubble', '🫧', 'Bolle di sapone', 90), C('cuoricini', '💕', 'Cuoricini', 80), C('ninja', '🥷', 'Ombra ninja', 110), C('mais', '🌽', 'Pop-corn', 60),
   C('pinguino', '🐧', 'Polo Nord', 90), C('cactus', '🌵', 'Deserto', 70), C('carbone', '🪨', 'Carbone', 50), C('elettrico', '⚡', 'Alta tensione', 160),
-  C('bosco2', '🍄', 'Bosco incantato', 120), C('mare2', '⛵', 'Vela', 90), { ...C('cristallo', '🔮', 'Sfera di cristallo', 0), raro: true }, N('bolle', '🫧', 'Nome bolle', 80),
-  N('ciliegia', '🍒', 'Nome ciliegia', 60), N('mare', '⛵', 'Nome marinaio', 70), N('elettrico', '⚡', 'Nome elettrico', 150), N('bosco', '🍄', 'Nome bosco incantato', 90),
-  N('deserto', '🌵', 'Nome deserto', 60), N('pinguino', '🐧', 'Nome polo nord', 80), N('fumo', '🌫️', 'Nome nebbia', 90), { ...N('cristallo', '🔮', 'Nome di cristallo', 0), raro: true },
+  C('bosco2', '🍄', 'Bosco incantato', 120), C('mare2', '⛵', 'Timone', 90), { ...C('cristallo', '🔮', 'Sfera di cristallo', 0), raro: true },
+  N('elettrico', '⚡', 'Nome elettrico', 150), N('bosco', '🍄', 'Nome bosco incantato', 90),
+  N('pinguino', '🐧', 'Nome polo nord', 80), N('fumo', '🌫️', 'Nome nebbia', 90), { ...N('cristallo', '🔮', 'Nome di cristallo', 0), raro: true },
   M('pollo', '🐔', 'Danza del pollo', 80), M('pugile', '🥊', 'Pugile', 110), M('surf', '🏄', 'Surfista', 100), M('gatto', '🐈', 'Stiracchiata', 70),
-  M('lampo', '💡', 'Idea geniale', 90), M('altalena2', '🪁', 'Aquilone', 90), { ...M('stella', '🌟', 'Stella cadente', 0), raro: true }, { ...T('patatina', '🍟', 'Patatina fritta', 0), raro: true },
-  T('spaghetto', '🍝', 'Spaghetto scotto', 30), T('calzino', '🧦', 'Calzino spaiato', 30), T('ascensore', '🛗', 'Musica da ascensore', 40), T('wifi', '📶', 'Senza Wi-Fi', 40),
-  T('ciabatta', '🩴', 'Ciabatta volante', 40), T('motorino', '🛵', 'Motorino truccato', 50), T('tifoso2', '📣', 'Ultrà del divano', 50), T('nonna', '👵', 'Nonna sprint', 60),
-  T('parcheggio', '🅿️', 'Re del parcheggio', 50), T('selfie', '🤳', 'Selfie compulsivo', 50), T('meme', '😂', 'Meme vivente', 60), T('narratore', '📖', 'Narratore', 70),
-  T('esploratore', '🧭', 'Esploratore', 80), T('samurai', '⚔️', 'Samurai', 110), T('vichingo2', '🛶', 'Navigatore', 70), T('aquila', '🦅', 'Occhio d\'aquila', 100),
-  T('volpe', '🦊', 'Volpe astuta', 90), T('tigre', '🐯', 'Tigre della notte', 110), T('panda2', '🐼', 'Panda gigante', 60), { ...T('leggendario', '🌠', 'Leggendario', 0), raro: true },
-  { ...T('miracolato', '🍀', 'Miracolato', 0), raro: true }, P('bolle', '🫧', 'Podio bolle', 110), P('deserto', '🌵', 'Podio deserto', 100), P('polo', '🐧', 'Podio polo nord', 120),
-  P('elettrico', '⚡', 'Podio elettrico', 170), P('bosco', '🍄', 'Podio bosco', 110), { ...P('cristallo', '🔮', 'Podio di cristallo', 0), raro: true }, TT('bolle', '🫧', 'Bolle', 80),
-  TT('polo', '🐧', 'Polo Nord', 90), TT('deserto', '🌵', 'Deserto', 70), TT('funghetti', '🍄', 'Funghetti', 80), TT('confetti', '🎊', 'Coriandoli', 100),
+  M('lampo', '💡', 'Idea geniale', 90), { ...M('stella', '🌟', 'Stella cadente', 0), raro: true }, { ...T('patatina', '🍟', 'Patatina', 0), raro: true },
+  T('spaghetto', '🍝', 'Scotto', 30), T('calzino', '🧦', 'Spaiato', 30), T('ascensore', '🛗', 'Musichetta', 40), T('wifi', '📶', 'Senza Wi-Fi', 40),
+  T('ciabatta', '🩴', 'Ciabatta', 40), T('motorino', '🛵', 'Motorino', 50), T('tifoso2', '📣', 'Da divano', 50), T('nonna', '👵', 'Nonna', 60),
+  T('parcheggio', '🅿️', 'Posteggio', 50), T('selfie', '🤳', 'Selfie mania', 50), T('meme', '😂', 'Un meme', 60),
+  T('esploratore', '🧭', 'Esploratore', 80), T('samurai', '⚔️', 'Samurai', 110),
+  { ...T('leggendario', '🌠', 'Leggendario', 0), raro: true },
+  { ...T('miracolato', '🍀', 'Miracolato', 0), raro: true }, P('bolle', '🫧', 'Podio bolle', 110), P('deserto', '🌵', 'Podio deserto', 100),
+  P('bosco', '🍄', 'Podio bosco', 110), { ...P('cristallo', '🔮', 'Podio di cristallo', 0), raro: true }, TT('bolle', '🫧', 'Bolle', 80),
+  TT('deserto', '🌵', 'Deserto', 70), TT('funghetti', '🍄', 'Funghetti', 80), TT('confetti', '🎊', 'Coriandoli', 100),
   { ...TT('cristallo', '🔮', 'Cristallo', 0), raro: true },
   // 🐾 animali da compagnia (dicembre 2026)
   AN('cagnolino', '🐶', 'Cagnolino', 50), AN('gattino', '🐱', 'Gattino', 50), AN('criceto', '🐹', 'Criceto', 40), AN('coniglio', '🐰', 'Coniglietto', 45),
@@ -371,54 +372,27 @@ export const NEGOZIO = [
   { ...AN('unicorno', '🦄', 'Unicorno', 0, 'fluttua'), raro: true }, { ...AN('drago', '🐉', 'Drago', 0, 'fluttua'), raro: true },
   { ...AN('trex', '🦖', 'T-Rex', 0), raro: true }, { ...AN('mammut', '🦣', 'Mammut', 0), raro: true },
   { ...AN('barboncino', '🐩', 'Barboncino da concorso', 0), premio: 'cuccioli' }, { ...AN('foca', '🦭', 'Foca', 0, 'nuota'), premio: 'abissi' },
-
   // 🆕 settima ondata per tutti (dicembre 2026)
   { ...C('sherbet', '🍧', 'Sorbetto', 70), },
-  { ...C('vulcano7', '🌋', 'Vulcano', 95), },
   { ...C('lagoon', '🏝️', 'Laguna', 80), },
-  { ...C('viola2', '🍇', 'Uva', 90), },
-  { ...C('limonata', '🍋', 'Limonata', 70), },
-  { ...C('carbone7', '⚫', 'Carbone', 60), },
   { ...C('corallo', '🐠', 'Corallo', 85), },
-  { ...C('neve2', '⛄', 'Bufera', 85), },
   { ...C('miele', '🍯', 'Miele', 75), },
   { ...C('lampone', '🍓', 'Lampone', 90), },
   { ...C('bosco27', '🌲', 'Sottobosco', 70), },
   { ...C('tramonto2', '🌆', 'Città al tramonto', 100), },
-  N('sherbet', '🍧', 'Nome sorbetto', 55),
-  N('vulcano7', '🌋', 'Nome vulcano', 65),
-  N('lagoon', '🏝️', 'Nome laguna', 60),
-  N('viola2', '🍇', 'Nome uva', 60),
-  N('limonata', '🍋', 'Nome limonata', 55),
-  N('corallo', '🐠', 'Nome corallo', 60),
-  N('miele', '🍯', 'Nome miele', 55),
-  N('lampone', '🍓', 'Nome lampone', 60),
-  N('bosco2', '🌲', 'Nome bosco', 55),
-  N('tramonto2', '🌆', 'Nome tramonto', 65),
   T('capoufficio', '📎', 'Capoufficio', 40),
   T('nottambulo', '🦉', 'Nottambulo', 50),
-  T('divano', '🛋️', 'Re del divano', 60),
-  T('caffeinomane', '☕', 'Caffeinomane', 70),
-  T('dormiglione7', '😴', 'Dormiglione', 80),
-  T('pizzaiolo7', '🍕', 'Pizzaiolo', 40),
-  T('gelataio', '🍦', 'Gelataio', 50),
+  T('caffeinomane', '☕', 'Caffeina', 70),
   T('sbruffone', '😏', 'Sbruffone', 60),
-  T('perdente', '🥴', 'Perdente seriale', 70),
-  T('fortunato7', '🎰', 'Fortuna sfacciata', 80),
-  T('ninja7', '🥷', 'Ninja silenzioso', 40),
-  T('cuoco7', '👨‍🍳', 'Chef stellato', 50),
-  T('rockstar7', '🎸', 'Rockstar', 60),
-  T('detective7', '🕵️', 'Detective', 70),
-  T('pirata2', '🏴‍☠️', 'Capitan Caciara', 80),
-  T('studente', '🎒', 'Studente fuoricorso', 40),
-  T('turista', '🧳', 'Turista per caso', 50),
-  T('mago2', '🪄', 'Mago dei party', 60),
-  T('influencer7', '🤳', 'Influencer', 70),
-  T('nonno7', '👴', 'Nonno della serata', 80),
+  T('perdente', '🥴', 'Perdente', 70),
+  T('rockstar7', '🎸', 'Chitarrista', 60),
+  T('detective7', '🕵️', 'Sherlock', 70),
+  T('pirata2', '🏴‍☠️', 'Cap. Caciara', 80),
+  T('studente', '🎒', 'Fuoricorso', 40),
+  T('turista', '🧳', 'Turista', 50),
   T('cuccioli2', '🐣', 'Pulcino', 40),
   T('bomber7', '💣', 'Bombarolo', 50),
   T('speedy', '⚡', 'Velocista', 60),
-  T('filosofo7', '🧐', 'Filosofo', 70),
   { id: 'b-arancia', tipo: 'sfondo', e: '🍊', nome: 'Sfondo Arancia', prezzo: 60, css: 'arancia' },
   { id: 'b-uva', tipo: 'sfondo', e: '🍇', nome: 'Sfondo Uva', prezzo: 70, css: 'uva' },
   { id: 'b-anguria', tipo: 'sfondo', e: '🍉', nome: 'Sfondo Anguria', prezzo: 80, css: 'anguria' },
@@ -429,62 +403,45 @@ export const NEGOZIO = [
   { id: 'b-prato', tipo: 'sfondo', e: '🌿', nome: 'Sfondo Prato', prezzo: 90, css: 'prato' },
   { id: 'b-cenere', tipo: 'sfondo', e: '🌫️', nome: 'Sfondo Cenere', prezzo: 60, css: 'cenere' },
   { id: 'b-rubino', tipo: 'sfondo', e: '♦️', nome: 'Sfondo Rubino', prezzo: 70, css: 'rubino' },
-  AN('pinguino2', '🐧', 'Pinguino ballerino', 60, 'dondola'),
-  AN('volpe2', '🦊', 'Volpacchiotto', 65, 'scatta'),
-  AN('panda3', '🐼', 'Pandino', 65, 'rotola'),
-  AN('rana', '🐸', 'Ranocchio', 45, 'balzo'),
-  AN('polpo7', '🐙', 'Polpetto', 70, 'ondeggia'),
-  AN('delfino7', '🐬', 'Delfino', 80, 'arco'),
-  AN('farfalla7', '🦋', 'Farfalla', 70, 'svolazza'),
-  AN('gufo7', '🦉', 'Gufetto', 75, 'inclina'),
-  AN('ape2', '🐝', 'Apina', 55, 'ronza'),
   AN('lama', '🦙', 'Lama', 85, 'trotta'),
-  AN('riccio7', '🦔', 'Riccio', 60, 'pallina'),
-  AN('tartaruga7', '🐢', 'Tartaruga', 50, 'lenta'),
-  AN('pulcino7', '🐥', 'Pulcino', 40, 'becchetta'),
-  AN('koala7', '🐨', 'Koala', 70, 'abbraccia'),
-  AN('fenicottero7', '🦩', 'Fenicottero', 90, 'unazampa'),
-  AN('squalo7', '🦈', 'Squaletto', 100, 'pinna'),
-
   // 👑 settima ondata del creatore: 10 temi completi (dicembre 2026)
   { ...C('angelico', '😇', 'Cornice Angelico', 0), solo: true },
   { ...N('angelico', '😇', 'Nome Angelico', 0), solo: true },
-  { ...T('angelico', '😇', 'Messaggero del Cielo', 0), solo: true },
+  { ...T('angelico', '😇', 'Angelo', 0), solo: true },
   { id: 'u-angelico', tipo: 'aura', e: '🕊️', nome: 'Aura: Angelico', prezzo: 0, css: 'angelico', solo: true },
   { id: 'b-angelico', tipo: 'sfondo', e: '😇', nome: 'Sfondo Angelico', prezzo: 0, css: 'angelico', solo: true },
   { ...C('cyber7', '🤖', 'Cornice Cyber', 0), solo: true },
   { ...N('cyber7', '🤖', 'Nome Cyber', 0), solo: true },
-  { ...T('cyber', '🤖', 'Hacker Supremo', 0), solo: true },
+  { ...T('cyber', '🤖', 'Hacker', 0), solo: true },
   { id: 'u-cyber', tipo: 'aura', e: '💾', nome: 'Aura: Cyber', prezzo: 0, css: 'cyber', solo: true },
   { id: 'b-cyber', tipo: 'sfondo', e: '🤖', nome: 'Sfondo Cyber', prezzo: 0, css: 'cyber', solo: true },
   { ...C('ghiaccio2', '🥶', 'Cornice Re dei Ghiacci', 0), solo: true },
   { ...N('ghiaccio2', '🥶', 'Nome Re dei Ghiacci', 0), solo: true },
-  { ...T('ghiaccio2', '🥶', 'Re dei Ghiacci', 0), solo: true },
+  { ...T('ghiaccio2', '🥶', 'Re Ghiaccio', 0), solo: true },
   { id: 'u-ghiaccio2', tipo: 'aura', e: '🧊', nome: 'Aura: Re dei Ghiacci', prezzo: 0, css: 'ghiaccio2', solo: true },
   { id: 'b-ghiaccio2', tipo: 'sfondo', e: '🥶', nome: 'Sfondo Re dei Ghiacci', prezzo: 0, css: 'ghiaccio2', solo: true },
   { ...C('vampiro2', '🧛', 'Cornice Vampiro', 0), solo: true },
   { ...N('vampiro2', '🧛', 'Nome Vampiro', 0), solo: true },
-  { ...T('vampiro2', '🧛', 'Conte Caciara', 0), solo: true },
+  { ...T('vampiro2', '🧛', 'Il Conte', 0), solo: true },
   { id: 'u-vampiro2', tipo: 'aura', e: '🦇', nome: 'Aura: Vampiro', prezzo: 0, css: 'vampiro2', solo: true },
   { id: 'b-vampiro2', tipo: 'sfondo', e: '🧛', nome: 'Sfondo Vampiro', prezzo: 0, css: 'vampiro2', solo: true },
   { ...C('tossico7', '☢️', 'Cornice Tossico', 0), solo: true },
   { ...N('tossico7', '☢️', 'Nome Tossico', 0), solo: true },
-  { ...T('tossico', '☢️', 'Scorie Viventi', 0), solo: true },
+  { ...T('tossico', '☢️', 'Radioattivo', 0), solo: true },
   { id: 'u-tossico', tipo: 'aura', e: '☣️', nome: 'Aura: Tossico', prezzo: 0, css: 'tossico', solo: true },
   { id: 'b-tossico', tipo: 'sfondo', e: '☢️', nome: 'Sfondo Tossico', prezzo: 0, css: 'tossico', solo: true },
   { ...C('reale2', '👸', 'Cornice Reale', 0), solo: true },
   { ...N('reale2', '👸', 'Nome Reale', 0), solo: true },
-  { ...T('reale2', '👸', 'Sua Maestà', 0), solo: true },
   { id: 'u-reale2', tipo: 'aura', e: '💎', nome: 'Aura: Reale', prezzo: 0, css: 'reale2', solo: true },
   { id: 'b-reale2', tipo: 'sfondo', e: '👸', nome: 'Sfondo Reale', prezzo: 0, css: 'reale2', solo: true },
   { ...C('cosmico2', '👽', 'Cornice Cosmico', 0), solo: true },
   { ...N('cosmico2', '👽', 'Nome Cosmico', 0), solo: true },
-  { ...T('cosmico2', '👽', 'Ospite dallo Spazio', 0), solo: true },
+  { ...T('cosmico2', '👽', 'Alieno', 0), solo: true },
   { id: 'u-cosmico2', tipo: 'aura', e: '🪐', nome: 'Aura: Cosmico', prezzo: 0, css: 'cosmico2', solo: true },
   { id: 'b-cosmico2', tipo: 'sfondo', e: '👽', nome: 'Sfondo Cosmico', prezzo: 0, css: 'cosmico2', solo: true },
   { ...C('samurai', '🥷', 'Cornice Samurai', 0), solo: true },
   { ...N('samurai', '🥷', 'Nome Samurai', 0), solo: true },
-  { ...T('samurai7', '🥷', 'Ultimo Samurai', 0), solo: true },
+  { ...T('samurai7', '🥷', 'Shogun', 0), solo: true },
   { id: 'u-samurai', tipo: 'aura', e: '🌸', nome: 'Aura: Samurai', prezzo: 0, css: 'samurai', solo: true },
   { id: 'b-samurai', tipo: 'sfondo', e: '🥷', nome: 'Sfondo Samurai', prezzo: 0, css: 'samurai', solo: true },
   { ...C('oro2', '🏆', 'Cornice Oro Massiccio', 0), solo: true },
@@ -494,7 +451,7 @@ export const NEGOZIO = [
   { id: 'b-oro2', tipo: 'sfondo', e: '🏆', nome: 'Sfondo Oro Massiccio', prezzo: 0, css: 'oro2', solo: true },
   { ...C('arcobaleno27', '🌈', 'Cornice Prisma', 0), solo: true },
   { ...N('arcobaleno2', '🌈', 'Nome Prisma', 0), solo: true },
-  { ...T('arcobaleno2', '🌈', 'Signore del Prisma', 0), solo: true },
+  { ...T('arcobaleno2', '🌈', 'Prisma', 0), solo: true },
   { id: 'u-arcobaleno2', tipo: 'aura', e: '🦄', nome: 'Aura: Prisma', prezzo: 0, css: 'arcobaleno2', solo: true },
   { id: 'b-arcobaleno2', tipo: 'sfondo', e: '🌈', nome: 'Sfondo Prisma', prezzo: 0, css: 'arcobaleno2', solo: true },
   { ...AN('angioletto', '😇', 'Angioletto', 0, 'aureola'), solo: true },
@@ -504,57 +461,51 @@ export const NEGOZIO = [
   { ...AN('ufo', '🛸', 'Disco volante', 0, 'rapimento'), solo: true },
   { ...AN('scheletro', '💀', 'Scheletrino', 0, 'danza'), solo: true },
   { ...AN('fenice2', '🔥', 'Fiamma viva', 0, 'fiamma'), solo: true },
-  { ...T('c0', '👑', 'Imperatore Supremo', 0), solo: true },
-  { ...T('c1', '🌌', 'Signore dell\'Universo', 0), solo: true },
-  { ...T('c2', '🔱', 'Dio del Tridente', 0), solo: true },
-  { ...T('c3', '🐲', 'Domatore di Draghi', 0), solo: true },
-  { ...T('c4', '💫', 'Stella Assoluta', 0), solo: true },
-  { ...T('c5', '🧨', 'Distruttore di Serate', 0), solo: true },
-  { ...T('c6', '🕶️', 'Il Boss Finale', 0), solo: true },
-  { ...T('c7', '🎖️', 'Generale Caciara', 0), solo: true },
+  { ...T('c2', '🔱', 'Tridente', 0), solo: true },
+  { ...T('c4', '💫', 'La Stella', 0), solo: true },
+  { ...T('c5', '🧨', 'Distruttore', 0), solo: true },
+  { ...T('c7', '🎖️', 'Generale', 0), solo: true },
   // 👑 altri esclusivi del creatore (dicembre 2026)
   { ...C('buconero', '🕳️', 'Buco nero', 0), solo: true }, { ...C('olimpo', '⚡', 'Olimpo', 0), solo: true },
   { ...N('oroliquido', '🥴', 'Oro liquido', 0), solo: true }, { ...M('teletrasporto', '🌀', 'Teletrasporto', 0), solo: true },
-  { ...P('creatore', '👑', 'Podio del Creatore', 0), solo: true }, { ...T('boss', '😎', 'Il Boss', 0), solo: true }, { ...T('dio', '🌩️', 'Dio della Caciara', 0), solo: true }, { ...T('admin', '🛠️', 'Admin supremo', 0), solo: true },
+  { ...P('creatore', '👑', 'Podio del Creatore', 0), solo: true }, { ...T('boss', '😎', 'Il Boss', 0), solo: true }, { ...T('dio', '🌩️', 'Dio Caciara', 0), solo: true }, { ...T('admin', '🛠️', 'Admin', 0), solo: true },
   // 👑 altri esclusivi del creatore (dicembre 2026)
   ...[['supernova', '💥', 'Supernova'], ['matrix', '🟩', 'Matrix'], ['fenice', '🦅', 'Fenice'], ['corona', '👑', 'Corona di stelle'], ['ologramma', '🪩', 'Ologramma']].map(([id, e, n]) => ({ ...C(id, e, n, 0), solo: true })),
   ...[['supernova', '💥', 'Nome supernova'], ['matrix', '🟩', 'Nome Matrix'], ['fenice', '🦅', 'Nome fenice'], ['diamante', '💎', 'Nome di diamante'], ['neonreale', '🌈', 'Neon reale']].map(([id, e, n]) => ({ ...N(id, e, n, 0), solo: true })),
   ...[['vortice', '🌪️', 'Vortice'], ['inchino', '🙇', 'Inchino reale'], ['astronave', '🚀', 'Decollo'], ['glitchreale', '📺', 'Glitch'], ['supereroe', '🦸', 'Posa da eroe']].map(([id, e, n]) => ({ ...M(id, e, n, 0), solo: true })),
-  ...[['viva', '🦄', 'Leggenda vivente'], ['mente', '🧠', 'Mente suprema'], ['designer', '🎮', 'Il Game Designer'], ['imperatore', '🔥', 'Imperatore della Caciara'], ['goat', '🐐', 'Il GOAT'], ['futuro', '🛸', 'Viene dal futuro'], ['padrone', '🏰', 'Padrone di casa'], ['codice', '💻', 'Scrive il codice del gioco']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
+  ...[['viva', '🦄', 'Il Mito'], ['mente', '🧠', 'La Mente'], ['designer', '🎮', 'Designer'], ['imperatore', '🔥', 'Imperatore'], ['goat', '🐐', 'Il GOAT'], ['futuro', '🛸', 'Dal futuro'], ['padrone', '🏰', 'Padrone'], ['codice', '💻', 'Il Codice']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
   ...[['supernova', '💥', 'Podio supernova'], ['matrix', '🟩', 'Podio Matrix'], ['trono', '🪑', 'Trono di velluto']].map(([id, e, n]) => ({ ...P(id, e, n, 0), solo: true })),
   ...[['reale', '👑', 'Tema reale'], ['olografico', '🪩', 'Tema olografico'], ['stelleoro', '⭐', 'Stelle d\'oro']].map(([id, e, n]) => ({ ...TT(id, e, n, 0), solo: true })),
   // 👑 terza ondata del creatore
   ...[['dragone', '🐉', 'Drago'], ['eclissi', '🌑', 'Eclissi'], ['portale', '🌀', 'Portale']].map(([id, e, n]) => ({ ...C(id, e, n, 0), solo: true })),
   ...[['plasma', '⚡', 'Nome al plasma'], ['eclissi', '🌑', 'Nome eclissi'], ['cosmo', '🌌', 'Nome cosmico']].map(([id, e, n]) => ({ ...N(id, e, n, 0), solo: true })),
   ...[['meteora', '☄️', 'Meteora'], ['ologramma', '📡', 'Ologramma'], ['carica', '🔋', 'Supercarica']].map(([id, e, n]) => ({ ...M(id, e, n, 0), solo: true })),
-  ...[['architetto', '📐', 'L\'Architetto'], ['rederere', '👑', 'Re dei Re'], ['fondatore', '🏛️', 'Il Fondatore'], ['mrcaciara', '🎩', 'Mr. Caciara'], ['incognito', '🥸', 'Dev in incognito']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
+  ...[['architetto', '📐', 'L\'Architetto'], ['rederere', '👑', 'Re dei Re'], ['fondatore', '🏛️', 'Il Fondatore'], ['mrcaciara', '🎩', 'Mr. Caciara'], ['incognito', '🥸', 'Incognito']].map(([id, e, n]) => ({ ...T(id, e, n, 0), solo: true })),
   ...[['eclissi', '🌑', 'Podio eclissi'], ['arcobalenoreale', '🌈', 'Arcobaleno reale']].map(([id, e, n]) => ({ ...P(id, e, n, 0), solo: true })),
   ...[['diamante', '💎', 'Tema diamante'], ['aurorareale', '🌠', 'Aurora reale']].map(([id, e, n]) => ({ ...TT(id, e, n, 0), solo: true })),
   // 👑 quarta ondata del creatore
   { ...C('infinito', '♾️', 'Infinito', 0), solo: true }, { ...C('sole', '☀️', 'Sole nero', 0), solo: true }, { ...C('galassia2', '🌌', 'Via Lattea', 0), solo: true }, { ...N('infinito', '♾️', 'Nome infinito', 0), solo: true },
   { ...N('sole', '☀️', 'Nome sole nero', 0), solo: true }, { ...N('vialattea', '🌌', 'Nome Via Lattea', 0), solo: true }, { ...M('regale', '👑', 'Ingresso regale', 0), solo: true }, { ...M('fulmine', '⚡', 'Fulmine', 0), solo: true },
-  { ...M('levita2', '🧞', 'Genio della lampada', 0), solo: true }, { ...T('onnipotente', '🌟', 'L\'Onnipotente', 0), solo: true }, { ...T('sviluppatore', '⌨️', 'Sviluppatore capo', 0), solo: true }, { ...T('sommo', '🎇', 'Sommo Caciarone', 0), solo: true },
-  { ...T('padreterno', '☁️', 'Padre della Caciara', 0), solo: true }, { ...T('patch', '🩹', 'Patch del giorno', 0), solo: true }, { ...P('infinito', '♾️', 'Podio infinito', 0), solo: true }, { ...P('trono2', '💺', 'Podio d\'oro massiccio', 0), solo: true },
+  { ...M('levita2', '🧞', 'Genio della lampada', 0), solo: true }, { ...T('sommo', '🎇', 'Il Sommo', 0), solo: true },
+ { ...T('patch', '🩹', 'Patch', 0), solo: true }, { ...P('infinito', '♾️', 'Podio infinito', 0), solo: true }, { ...P('trono2', '💺', 'Podio d\'oro massiccio', 0), solo: true },
   { ...TT('trono', '👑', 'Sala del trono', 0), solo: true }, { ...TT('cielo-oro', '🌤️', 'Cielo d\'oro', 0), solo: true },
   // 👑 quinta ondata del creatore
   { ...C('re-sole', '🌞', 'Re Sole', 0), solo: true }, { ...C('mondo', '🌍', 'Il mondo è mio', 0), solo: true }, { ...N('re-sole', '🌞', 'Nome Re Sole', 0), solo: true }, { ...N('mondo', '🌍', 'Nome globale', 0), solo: true },
-  { ...M('imperatore', '🏯', 'Passo dell\'imperatore', 0), solo: true }, { ...M('cometa', '☄️', 'Cometa del creatore', 0), solo: true }, { ...T('bigboss', '🦁', 'Il Big Boss', 0), solo: true }, { ...T('caciaraverse', '🪐', 'Signore del Caciaraverse', 0), solo: true },
-  { ...T('fuorilegge', '🤠', 'Fuorilegge del codice', 0), solo: true }, { ...T('mastermind', '🧩', 'Mastermind', 0), solo: true }, { ...P('mondo', '🌍', 'Podio del mondo', 0), solo: true }, { ...TT('olimpo', '🏛️', 'Monte Olimpo', 0), solo: true },
+  { ...M('imperatore', '🏯', 'Passo dell\'imperatore', 0), solo: true }, { ...M('cometa', '☄️', 'Cometa del creatore', 0), solo: true }, { ...T('caciaraverse', '🪐', 'Multiverso', 0), solo: true },
+  { ...T('fuorilegge', '🤠', 'Fuorilegge', 0), solo: true }, { ...P('mondo', '🌍', 'Podio del mondo', 0), solo: true }, { ...TT('olimpo', '🏛️', 'Monte Olimpo', 0), solo: true },
   // 👑 🐾 animali del creatore
   { ...AN('draghetto', '🐲', 'Draghetto reale', 0, 'fluttua'), solo: true }, { ...AN('aquila', '🦅', 'Aquila imperiale', 0, 'vola'), solo: true }, { ...AN('alieno', '👽', 'Alieno domestico', 0, 'fluttua'), solo: true },
   // 👑 sesta ondata del creatore (dicembre 2026): tipi NUOVI, solo estetica
   // ✨ aure (particelle attorno al busto), 🎆 festa sul podio, 🎨 sfondo del cerchio, 💬 fumetti, 👑 firma nelle foto
   ...[['scintille', '✨', 'Scintille'], ['petali', '🌸', 'Pioggia di petali'], ['neve', '❄️', 'Neve'], ['fulmini', '⚡', 'Fulmini'], ['note', '🎵', 'Note musicali'], ['fiamme', '🔥', 'Fiammelle'], ['cuori', '💖', 'Cuoricini'], ['stelle', '⭐', 'Stelle']].map(([id, e, n]) => ({ id: 'u-' + id, tipo: 'aura', e, nome: 'Aura: ' + n, prezzo: 0, css: id, solo: true })),
   ...[['fuochi', '💥', 'Fuochi d\'artificio'], ['oro', '💰', 'Pioggia d\'oro'], ['coriandoli', '🎊', 'Coriandoli'], ['cuori', '💖', 'Cuori in volo']].map(([id, e, n]) => ({ id: 'e-' + id, tipo: 'festa', e, nome: n, prezzo: 0, css: id, solo: true })),
-  ...[['aurora', '🌈', 'Aurora'], ['fuoco', '🔥', 'Fuoco'], ['oceano', '🌊', 'Oceano'], ['galassia', '🌌', 'Galassia'], ['oro', '🏅', 'Oro liquido'], ['arcobaleno', '🦄', 'Arcobaleno'], ['matrix', '🟩', 'Matrix'], ['tramonto', '🌇', 'Tramonto']].map(([id, e, n], i) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: [60, 70, 70, 90, 120, 100, 90, 70][i] || 80, css: id })),
-  ...[['pizza', 'Chi perde paga la pizza 🍕'], ['vinco', 'Oggi vinco io 😎'], ['perdere', 'Pronti a perdere? 😈'], ['rispetto', 'Rispettate il creatore 👑'], ['silenzio', 'Silenzio, si gioca! 🤫'], ['fatto', 'Questo gioco l\'ho fatto io 🛠️']].map(([id, frase]) => ({ id: 'x-' + id, tipo: 'fumetto', e: '💬', nome: frase.replace(/\s*\S+$/, ''), frase, prezzo: 0, solo: true })),
+  ...[['aurora', '🌈', 'Aurora'], ['fuoco', '🔥', 'Fuoco'], ['galassia', '🌌', 'Galassia'], ['oro', '🏅', 'Oro liquido'], ['arcobaleno', '🦄', 'Arcobaleno'], ['matrix', '🟩', 'Matrix'], ['tramonto', '🌇', 'Tramonto']].map(([id, e, n], i) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: [60, 70, 90, 120, 100, 90, 70][i] || 80, css: id })),
   { id: 'x-libero', tipo: 'fumetto', e: '✍️', nome: 'Fumetto a piacere', frase: 'Ciao a tutti!', libero: true, prezzo: 0, solo: true },
   // 🎨 sfondi nuovi per tutti (dicembre 2026)
-  ...[['caramella', '🍬', 'Caramella', 60], ['foresta', '🌲', 'Foresta', 70], ['ghiaccio', '🧊', 'Ghiaccio', 70], ['lava', '🌋', 'Lava', 90], ['notte', '🌙', 'Notte stellata', 80], ['pesca', '🍑', 'Pesca', 60], ['menta', '🍃', 'Menta', 60], ['limone', '🍋', 'Limone', 60], ['viola', '🔮', 'Magia viola', 100], ['sabbia', '🏜️', 'Deserto', 70]].map(([id, e, n, pr]) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: pr, css: id })),
+  ...[['caramella', '🍬', 'Caramella', 60], ['foresta', '🌲', 'Foresta', 70], ['ghiaccio', '🧊', 'Ghiaccio', 70], ['lava', '🌋', 'Lava', 90], ['pesca', '🍑', 'Pesca', 60], ['menta', '🍃', 'Menta', 60], ['limone', '🍋', 'Limone', 60], ['viola', '🔮', 'Magia viola', 100], ['sabbia', '🏜️', 'Deserto', 70]].map(([id, e, n, pr]) => ({ id: 'b-' + id, tipo: 'sfondo', e, nome: 'Sfondo ' + n, prezzo: pr, css: id })),
   // 😈 stile demoniaco, solo creatore
   { ...C('inferno', '😈', 'Cornice infernale', 0), solo: true }, { ...N('demone', '😈', 'Nome demoniaco', 0), solo: true },
-  { ...T('redemoni', '😈', 'Re dei Demoni', 0), solo: true }, { ...T('diavolo', '👹', 'Il Diavolo in persona', 0), solo: true },
-  { id: 'u-demoni', tipo: 'aura', e: '😈', nome: 'Aura: Diavoletti', prezzo: 0, css: 'demoni', solo: true },
+  { ...T('redemoni', '😈', 'Re Demoni', 0), solo: true },  { id: 'u-demoni', tipo: 'aura', e: '😈', nome: 'Aura: Diavoletti', prezzo: 0, css: 'demoni', solo: true },
   { id: 'b-inferno', tipo: 'sfondo', e: '🔥', nome: 'Sfondo Inferno', prezzo: 0, css: 'inferno', solo: true },
   { id: 'b-sangue', tipo: 'sfondo', e: '🩸', nome: 'Sfondo Sangue', prezzo: 0, css: 'sangue', solo: true },
   { ...AN('diavoletto', '👹', 'Diavoletto', 0, 'forcone'), solo: true },
@@ -567,7 +518,16 @@ export const NEGOZIO = [
   { ...AN('gatto-blu', '🐱', 'Gattino blu', 60), tinta: 'hue-rotate(150deg) saturate(1.6)' },
   { ...AN('gatto-rosa', '😺', 'Gattino felice', 55) },
   { ...AN('mutaforma', '🦄', 'Animale mutaforma', 0, 'salta'), solo: true, cicla: ['🐶', '🐱', '🦊', '🐼', '🐸', '🐙', '🦁', '🐧', '🦄', '🐲'] },
-  { ...T('libero', '✍️', 'Titolo a piacere', 0), solo: true, libero: true },
+  { ...T('libero', '✍️', 'A piacere', 0), solo: true, libero: true },
+  // 🆕 28/12/2026: scelti da Marco nella pagina mock/negozio
+  C('disco', '🪩', 'Palla da discoteca', 110), N('disco', '🪩', 'Nome da pista', 90), M('pista', '🕺', 'Mani in alto', 90),
+  C('calcio', '⚽', 'Pallone', 110), N('calcio', '🏟️', 'Nome da stadio', 90), M('calcio', '⚽', 'Palleggio', 90),
+  { ...TT('discoteca', '🪩', 'Discoteca', 170), scuro: true }, { ...TT('stadio', '⚽', 'Stadio', 130), scuro: true },
+  T('arrivo', '🛵', '5 minuti', 50), T('autista', '🚗', 'Autista', 50), T('regole', '📜', 'Regole boh', 50), T('bonifico', '💸', 'Ti bonifico', 70),
+  // 🏎️ Scuderia, solo creatore (il tema è con gli altri temi scuri)
+  ...[C('scuderia', '🏎️', 'Rosso corsa', 0), N('scuderia', '🏁', 'Nome da corsa', 0), M('sgommata', '🛞', 'Sgommata', 0), P('scuderia', '🏁', 'Podio del Gran Premio', 0), AN('monoposto', '🏎️', 'Monoposto', 0, 'scatta'),
+    T('poleposition', '🏁', 'In pole', 0), T('caposcuderia', '🏎️', 'Team boss', 0),
+    { id: 'b-scuderia', tipo: 'sfondo', e: '🏁', nome: 'Bandiera a scacchi', prezzo: 0, css: 'scuderia' }, { id: 'u-scuderia', tipo: 'aura', e: '🏁', nome: 'Aura: Traguardo', prezzo: 0, css: 'scuderia' }].map(o => ({ ...o, solo: true })),
 ];
 // 💎 RARITÀ A LIVELLI (dicembre 2026): comune · raro · epico · leggendario (+ creatore per gli esclusivi)
 // leggendario = solo dalle scatole (raro: true); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
@@ -580,16 +540,17 @@ export function livello(o) {
   return o.prezzo >= 180 ? 'epico' : o.prezzo >= 100 ? 'raro' : 'comune';
 }
 for (const o of NEGOZIO) o.liv = livello(o);
-// cappelli di prima: rimborsati una volta (prezzi di allora)
-const CAPPELLI_VECCHI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160 };
-function rimborsaCappelli() {
+// oggetti tolti dallo shop: chi li aveva riceve indietro le monete, una volta sola (prezzi di allora). 28/12/2026: revisione di Marco
+const RITIRATI = { 'c-cappello': 40, 'c-cappellino': 30, 'c-laurea': 80, 'c-elmetto': 45, 'c-cantiere': 35, 'c-fiocco': 40, 'c-albero': 60, 'c-pizza': 90, 'c-papera': 120, 'c-razzo': 160,
+  't-ritardatario': 40, 't-cuoco': 50, 't-surfista': 60, 'h-pistacchio': 70, 'h-albicocca': 60, 'n-vulcano': 140, 'n-autunno': 70, 'n-menta2': 50, 'm-freddo': 70, 't-cuoco2': 60, 't-sonnambulo': 40, 't-calciatore': 60, 't-ciclone': 70, 't-meteo': 40, 't-tartaruga': 70, 't-gufo': 50, 't-coniglio': 60, 't-sirena2': 80, 't-chimico': 80, 't-cactus': 50, 't-vulcano': 90, 't-oracolo': 130, 'p-lava': 170, 'h-nuvole': 70, 'h-arcobaleno2': 90, 'n-bolle': 80, 'n-ciliegia': 60, 'n-mare': 70, 'n-deserto': 60, 'm-altalena2': 90, 't-narratore': 70, 't-vichingo2': 70, 't-aquila': 100, 't-volpe': 90, 't-tigre': 110, 't-panda2': 60, 'p-polo': 120, 'p-elettrico': 170, 'h-polo': 90, 'f-vulcano7': 95, 'f-viola2': 90, 'f-limonata': 70, 'f-carbone7': 60, 'f-neve2': 85, 'n-sherbet': 55, 'n-vulcano7': 65, 'n-lagoon': 60, 'n-viola2': 60, 'n-limonata': 55, 'n-corallo': 60, 'n-miele': 55, 'n-lampone': 60, 'n-bosco2': 55, 'n-tramonto2': 65, 't-divano': 60, 't-dormiglione7': 80, 't-pizzaiolo7': 40, 't-gelataio': 50, 't-fortunato7': 80, 't-ninja7': 40, 't-cuoco7': 50, 't-mago2': 60, 't-influencer7': 70, 't-nonno7': 80, 't-filosofo7': 70, 'a-pinguino2': 60, 'a-volpe2': 65, 'a-panda3': 65, 'a-rana': 45, 'a-polpo7': 70, 'a-delfino7': 80, 'a-farfalla7': 70, 'a-gufo7': 75, 'a-ape2': 55, 'a-riccio7': 60, 'a-tartaruga7': 50, 'a-pulcino7': 40, 'a-koala7': 70, 'a-fenicottero7': 90, 'a-squalo7': 100, 't-reale2': 0, 't-c0': 0, 't-c1': 0, 't-c3': 0, 't-c6': 0, 't-onnipotente': 0, 't-sviluppatore': 0, 't-padreterno': 0, 't-bigboss': 0, 't-mastermind': 0, 'b-oceano': 70, 'x-pizza': 0, 'x-vinco': 0, 'x-perdere': 0, 'x-rispetto': 0, 'x-silenzio': 0, 'x-fatto': 0, 'b-notte': 80, 't-diavolo': 0 };
+function rimborsaRitirati() {
   let cambiato = false;
   for (const g of Object.values(A.giocatori)) {
-    const vecchi = (g.possiede || []).filter(id => id in CAPPELLI_VECCHI);
+    const vecchi = (g.possiede || []).filter(id => id in RITIRATI);
     if (!vecchi.length && !g.indossa?.cappello) continue;
-    g.monete = (g.monete || 0) + vecchi.reduce((t, id) => t + CAPPELLI_VECCHI[id], 0);
-    g.possiede = g.possiede.filter(id => !(id in CAPPELLI_VECCHI));
-    if (g.indossa) delete g.indossa.cappello;
+    g.monete = (g.monete || 0) + vecchi.reduce((t, id) => t + RITIRATI[id], 0);
+    g.possiede = g.possiede.filter(id => !(id in RITIRATI));
+    if (g.indossa) { delete g.indossa.cappello; for (const t in g.indossa) if (g.indossa[t] in RITIRATI) delete g.indossa[t]; }
     cambiato = true;
   }
   if (cambiato) salvaAlbo();
@@ -612,12 +573,14 @@ export const COLLEZIONI = [
   { id: 'cuccioli', e: '🐾', nome: 'Cuccioli', pezzi: ['a-cagnolino', 'a-gattino', 'a-criceto', 'a-coniglio'], premio: 'a-barboncino' },
   { id: 'abissi', e: '🌊', nome: 'Negli abissi', pezzi: ['a-pesciolino', 'a-polpo', 'a-delfino', 'a-squalo'], premio: 'a-foca' },
 ];
-// 🎭 set a tema: tutti e 4 i pezzi indossati = bonus sulla TV (brillano + ✨ attorno al titolo)
+// 🎭 set a tema: tutti i pezzi indossati = bonus sulla TV (brillano + titolo d'oro)
 export const SET = [
   { id: 'corsaro', e: '🏴‍☠️', nome: 'Corsaro', pezzi: ['f-corsaro', 'n-corsaro', 'm-corsaro', 't-corsaro'] },
   { id: 'astronauta', e: '🚀', nome: 'Astronauta', pezzi: ['f-astronauta', 'n-astronauta', 'm-astronauta', 't-astronauta'] },
   { id: 'vampiro', e: '🦇', nome: 'Vampiro', pezzi: ['f-vampiro', 'n-vampiro', 'm-vampiro', 't-vampiro'] },
   { id: 'eroe', e: '🦸', nome: 'Supereroe', pezzi: ['f-eroe', 'n-eroe', 'm-eroe', 't-eroe'] },
+  { id: 'disco', e: '🪩', nome: 'Discoteca', pezzi: ['f-disco', 'n-disco', 'm-pista'] },
+  { id: 'calcio', e: '⚽', nome: 'Calcio', pezzi: ['f-calcio', 'n-calcio', 'm-calcio'] },
 ];
 // 🎯 imprese: val(g, x) = a che punto sei; ob = obiettivo; il premio è l'oggetto con `impresa: id`
 const serateDi = g => { const t = new Set(g.telefoni || [g.pid]); return (A.serate || []).filter(s => (s.partite || []).some(pa => pa.classifica?.some(r => t.has(r.pid)))).length; };
@@ -714,7 +677,7 @@ export function look(pid) {
   if (i.fumetto) { const o = oggetto(i.fumetto); if (o) l.fumetto = o.libero ? (g.fumettoLibero || o.frase) : o.frase; }
   if (i.animale) { const o = oggetto(i.animale); if (o) l.animale = { e: o.e, anim: o.anim || 'salta', ...(o.cicla ? { cicla: o.cicla } : {}), ...(o.tinta ? { tinta: o.tinta } : {}) }; }
   const set = SET.find(st => st.pezzi.every(id => Object.values(i).includes(id)));
-  if (set) { l.set = set.id; if (l.titolo) l.titolo = `✨ ${l.titolo} ✨`; }
+  if (set) l.set = set.id;   // il titolo diventa d'oro (.set-on): niente ✨ attorno, in lobby non ci starebbe
   return l;
 }
 // classi da mettere sulla riga del giocatore (lobby .pl, barra .sb)

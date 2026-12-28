@@ -400,19 +400,19 @@
 /* ============================================================
    🛍️ look comprato con le monete (cornice, colore del nome, movenza, titolo) — colori in theme.css
    ============================================================ */
-.pl .tit { font-size: 12px; font-weight: 900; opacity: .85; max-width: 116px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -2px; }
+.pl .tit { font-size: 12px; font-weight: 900; opacity: .85; max-width: 98px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -2px; }
 .pd-av { position: relative; display: inline-block; }
 .step .mo { font-family: var(--font-title); font-size: 22px; color: var(--giallo); margin: -6px 0 10px; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
-.pl .bub, .sb .av { position: relative; }
+.pl .bub, .sb .av { position: relative; scale: var(--cor-scala, 1); }   /* con le cornici a forma il busto si stringe un po': in 12 non si toccano */
 /* cornice = anello DIETRO l'avatar, un po' più grande; il bagliore sta in ::after (la maschera dell'anello lo taglierebbe) */
-[class*="cornice-"] > .bub::before, .sb[class*="cornice-"] .av::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -1; background: var(--cor);
-  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px)); animation: var(--cor-anim, none); }
+[class*="cornice-"] > .bub::before, .sb[class*="cornice-"] .av::before { content: ''; position: absolute; inset: var(--cor-in, -6px); border-radius: var(--cor-r, 50%); z-index: -1; background: var(--cor);
+  -webkit-mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px))); mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px))); animation: var(--cor-anim, none); }
 /* ↑ anello più spesso verso l'interno (la parte in più sta sotto l'avatar): quando la cornice pulsa/si ingrandisce non resta più il buco scuro tra busto e anello */
 [class*="cornice-"] > .bub::after, .sb[class*="cornice-"] .av::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -2; box-shadow: 0 0 18px 4px var(--cor-glow, transparent); pointer-events: none; }
 /* colore del nome */
 /* SAFARI: filter e background-clip:text MAI sullo stesso elemento (la scritta spariva): l'ombra sul padre, il colore sullo <span> */
 .pl[class*="nome-"] .nm, .sb[class*="nome-"] .n { font-weight: 900; opacity: 1; filter: var(--nome-ombra, drop-shadow(0 2px 0 rgba(0,0,0,.55))); text-shadow: none; }
-.pl[class*="nome-"] .nm > span, .sb[class*="nome-"] .n > span { background: var(--nome); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pl[class*="nome-"] .nm > span, .sb[class*="nome-"] .n > span { background: var(--nome); background-size: var(--nome-size, 200% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* movenza del busto (lobby e barra punti) */
 .pl[class*="mossa-"] > .bub, .sb[class*="mossa-"] .av { animation: var(--mossa, none); }
 
@@ -536,7 +536,7 @@
 .fo-fila { display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
 .fo-fila.dietro { margin-bottom: -40px; transform: scale(.85); transform-origin: bottom; }
 .fo-p { display: flex; flex-direction: column; align-items: center; animation: slide-up .5s calc(var(--i) * .08s) both; }
-.fo-n { font-family: var(--font-title); font-size: 30px; margin-top: -6px; background: var(--nome, linear-gradient(#fff, #fff)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); filter: var(--nome-ombra, drop-shadow(0 3px 0 rgba(0,0,0,.35))); }
+.fo-n { font-family: var(--font-title); font-size: 30px; margin-top: -6px; background: var(--nome, linear-gradient(#fff, #fff)); background-size: var(--nome-size, 200% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); filter: var(--nome-ombra, drop-shadow(0 3px 0 rgba(0,0,0,.35))); }
 .fo-p small { font-size: 17px; font-weight: 800; opacity: .85; }
 .fo-dida { display: flex; justify-content: space-between; align-items: center; padding: 18px 16px 22px; color: #2A1840; }
 .fo-dida b { font-family: var(--font-title); font-size: 46px; }

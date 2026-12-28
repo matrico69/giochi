@@ -70,11 +70,11 @@ button.fg-carta:active { transform: translateY(3px); box-shadow: 0 1px 0 #EADBC6
 .fg-pl .fg-bub { position: relative; width: var(--d); height: var(--d); display: grid; place-items: center; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
 .fg-pl .fg-nm { margin-top: 10px; font: 900 23px/1.2 var(--font); text-shadow: 0 2px 0 rgba(0,0,0,.4); }
 .fg-pl .fg-tit { height: 20px; font-size: 14.5px; font-weight: 900; opacity: .9; white-space: nowrap; }
-.fg-pl[class*="cornice-"] > .fg-bub::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; z-index: -1; background: var(--cor);
-  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px)); mask: radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px)); animation: var(--cor-anim, none); }
+.fg-pl[class*="cornice-"] > .fg-bub::before { content: ''; position: absolute; inset: var(--cor-in, -8px); border-radius: var(--cor-r, 50%); z-index: -1; background: var(--cor);
+  -webkit-mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px))); mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 15px), #000 calc(100% - 14px))); animation: var(--cor-anim, none); }
 .fg-pl[class*="cornice-"] > .fg-bub::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; z-index: -2; box-shadow: 0 0 22px 5px var(--cor-glow, transparent); }
 .fg-pl[class*="nome-"] .fg-nm { filter: var(--nome-ombra, drop-shadow(0 2px 0 rgba(0,0,0,.55))); text-shadow: none; }
-.fg-pl[class*="nome-"] .fg-nm > span { background: var(--nome); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); }
+.fg-pl[class*="nome-"] .fg-nm > span { background: var(--nome); background-size: var(--nome-size, 200% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); }
 .fg-pl[class*="mossa-"] > .fg-bub { animation: var(--mossa, none); }
 .fg-pl[class*="sfondo-"] .avatar.pg.bust .pgb { background: var(--sfondo) !important; background-size: var(--sfondo-size, 300% 300%) !important; animation: var(--sfondo-anim, none); }
 .fg-pl.set-on > .fg-bub { filter: drop-shadow(0 0 10px rgba(255,229,138,.95)) drop-shadow(0 0 22px rgba(255,210,92,.55)); }
