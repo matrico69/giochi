@@ -408,7 +408,7 @@
 [class*="cornice-"] > .bub::before, .sb[class*="cornice-"] .av::before { content: ''; position: absolute; inset: var(--cor-in, -6px); border-radius: var(--cor-r, 50%); z-index: -1; background: var(--cor);
   -webkit-mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px))); mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 12px), #000 calc(100% - 11px))); animation: var(--cor-anim, none); }
 /* ↑ anello più spesso verso l'interno (la parte in più sta sotto l'avatar): quando la cornice pulsa/si ingrandisce non resta più il buco scuro tra busto e anello */
-[class*="cornice-"] > .bub::after, .sb[class*="cornice-"] .av::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -2; box-shadow: 0 0 18px 4px var(--cor-glow, transparent); pointer-events: none; }
+[class*="cornice-"] > .bub::after, .sb[class*="cornice-"] .av::after { content: ''; position: absolute; inset: var(--cor-alone, -6px); border-radius: 50%; z-index: -2; box-shadow: 0 0 18px 4px var(--cor-glow, transparent); pointer-events: none; }
 /* colore del nome */
 /* SAFARI: filter e background-clip:text MAI sullo stesso elemento (la scritta spariva): l'ombra sul padre, il colore sullo <span> */
 .pl[class*="nome-"] .nm, .sb[class*="nome-"] .n { font-weight: 900; opacity: 1; filter: var(--nome-ombra, drop-shadow(0 2px 0 rgba(0,0,0,.55))); text-shadow: none; }
@@ -519,9 +519,9 @@
 .pioggia-tv span { position: absolute; top: -120px; line-height: 1.3; padding: .2em; margin: -.2em; animation: piove var(--t) cubic-bezier(.4,0,.8,1) var(--d) both; }
 @keyframes piove { to { transform: translateY(1150px) rotate(var(--r)); } }
 
-/* 🏆 sfondo del gradino sul podio (dal negozio): stili in theme.css (.podio-<css>) */
-.step[class*="podio-"] .blk { position: relative; overflow: hidden; background: var(--pod) !important; box-shadow: inset 0 10px 0 rgba(255,255,255,.25), 0 0 46px 6px var(--pod-glow, transparent); }
-.step[class*="podio-"] .blk::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); pointer-events: none; transform-origin: top; }
+/* 🏆 sfondo del gradino sul podio (dal negozio): stili in podi-sfondi.css (.podio-<css>) */
+.step[class*="podio-"] .blk { position: relative; margin-top: 26px; border-radius: 14px 14px 0 0; background: var(--pod) !important; box-shadow: none; }   /* niente alone: dietro si vedeva un rettangolo */
+.step[class*="podio-"] .blk::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); pointer-events: none; transform-origin: top; }
 .step[class*="podio-"] .blk { isolation: isolate; }
 /* il numero SOPRA il motivo del gradino (prima pois/righe/arcobaleno lo coprivano) + ombra per i gradini chiari */
 .step .blk > span { position: relative; z-index: 1; }

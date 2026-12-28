@@ -209,10 +209,12 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .wr-tasti .btn { flex: 1; text-decoration: none; }
 
 /* 🛍️ anteprime nel negozio (classi del look in theme.css) */
-.ng-cor { position: relative; width: 46px; height: 46px; display: grid; place-items: center; margin: 2px 0 4px; border-radius: 50%; background: radial-gradient(circle closest-side, #2A1840 calc(100% - 6px), transparent calc(100% - 5px)); }   /* fondo scuro come la TV: le cornici bianche/pastello prima non si vedevano */
+.ng-cor { position: relative; width: 46px; height: 46px; display: grid; place-items: center; margin: 2px 0 4px; border-radius: 50%; background: radial-gradient(circle closest-side, #2A1840 var(--cor-disco, calc(100% - 6px)), transparent calc(var(--cor-disco, calc(100% - 6px)) + 1px)); }   /* fondo scuro come la TV: le cornici bianche/pastello prima non si vedevano */
 .ng-cor::before { content: ''; position: absolute; inset: var(--cor-ng, 0); border-radius: var(--cor-r, 50%); background: var(--cor);
   -webkit-mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px))); mask: var(--cor-mask, radial-gradient(circle closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px))); animation: var(--cor-anim, none); }
-.ng-cor::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 10px 2px var(--cor-glow, transparent); z-index: -1; }
+.ng-cor::after { content: ''; position: absolute; inset: var(--cor-alone, 0); border-radius: 50%; box-shadow: 0 0 10px 2px var(--cor-glow, transparent); z-index: -1; }
+.ng-cor i { position: relative; z-index: 1; }   /* sopra il disegno della cornice */
+.ng-cor[class*="cornice-"] { flex: none; }
 .ng-cor i, .ng-mossa i { font-style: normal; font-size: 22px; line-height: 1.3; }
 .ng-nome { display: grid; place-items: center; min-height: 46px; width: 100%; margin: 2px 0 4px; border-radius: 12px; background: #2A1840; padding: 0 6px; }
 .ng-nome b { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--nome); background-size: var(--nome-size, 200% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: var(--nome-anim, none); }
@@ -245,8 +247,8 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 
 
 /* anteprima sfondo podio, scatole, collezioni, statistiche */
-.ng-pod { width: 58px; height: 46px; margin: 2px 0 4px; border-radius: 12px 12px 4px 4px; position: relative; overflow: hidden; background: var(--pod); box-shadow: 0 0 10px 1px var(--pod-glow, transparent); display: grid; place-items: center; font-family: var(--font-title, inherit); font-size: 22px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-.ng-pod::after { content: ''; position: absolute; inset: 0; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); }
+.ng-pod { width: 58px; height: 46px; margin: 10px 0 4px; border-radius: 4px; position: relative; isolation: isolate; background: var(--pod); display: grid; place-items: center; font-family: var(--font-title, inherit); font-size: 22px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.ng-pod::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--pod-fx, none); background-size: var(--pod-size, auto); animation: var(--pod-anim, none); }
 /* il numero sta SOPRA il motivo (prima i pois/le righe lo coprivano); ombra forte per i podi chiari */
 .ng-pod b { position: relative; z-index: 1; font-size: inherit; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 8px rgba(42,24,64,.45); }
 
@@ -451,8 +453,8 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
 .ng-festa { overflow: hidden; border-radius: 12px; background: #2A1840; }
 .ng-festa .festa { inset: 0; } .ng-festa .festa i { font-size: 16px; --y: 6%; }
 .ng-festa b { position: relative; z-index: 1; font-size: 22px; opacity: .55; }
-.ng-sfo { width: 46px; height: 46px; margin: 2px 0 4px; border-radius: 50%; display: grid; place-items: center; background: var(--sfondo); background-size: var(--sfondo-size, 300% 300%); animation: var(--sfondo-anim, none); box-shadow: inset 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,.2); }
-.ng-sfo i { font-style: normal; font-size: 22px; line-height: 1.3; }
+.ng-sfo { width: 54px; height: 54px; margin: 2px 0 4px; border-radius: 50%; display: grid; place-items: center; background: var(--sfondo); background-size: var(--sfondo-size, 300% 300%); animation: var(--sfondo-anim, none); box-shadow: 0 0 0 3px #fff, 0 2px 8px 2px rgba(0,0,0,.3); }
+.ng-sfo i { display: var(--sfondo-emo, block); font-style: normal; font-size: 22px; line-height: 1.3; }
 .ng-fum { display: grid; place-items: center; min-height: 46px; width: 100%; margin: 2px 0 4px; }
 .ng-fum i { position: relative; font-style: normal; background: #fff; border: 2px solid #EADCF9; border-radius: 12px; padding: 4px 7px; font-size: 11px; font-weight: 900; line-height: 1.15; max-width: 100%; }
 .ng-firma i { position: absolute; top: -4px; font-style: normal; font-size: 22px; line-height: 1.3; z-index: 1; }

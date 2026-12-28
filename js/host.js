@@ -658,7 +658,7 @@ function renderPlayers(newId) {
     const lk = look(p.id);
     const d = el(`<div data-id="${p.id}" class="pl ${p.id === newId ? 'new' : ''} ${p.connected ? '' : 'off'} ${p.spett ? 'spett' : ''} ${classiLook(lk)}" style="--pc:${lighter(col, .55)}">
       ${auraTag(lk)}<div class="bub">${renderBust(p.avatar, { size: 84 })}</div>${petTag(lk.animale, 'animale da compagnia')}${fumettoTag(lk)}
-      <div class="nm"><span>${esc(corto(p.name))}</span></div>${lk.titolo ? `<div class="tit">${esc(lk.titolo)}</div>` : ''}
+      <div class="nm"><span>${esc(corto(p.name))}</span></div>${lk.titolo ? `<div class="tit"${lk.titolo.length > 15 ? ` style="font-size:${Math.max(9, 186 / lk.titolo.length).toFixed(1)}px"` : ''}>${esc(lk.titolo)}</div>` : ''}
       ${S.torneo ? `<div class="tpt">🏆 ${S.torneo.totali[p.id] || 0}</div>` : ''}
       ${p.local ? '<div class="tag" title="senza telefono">📺</div>' : ''}${p.spett ? '<div class="tag spett-tag" title="spettatore">👀</div>' : ''}
       ${p.id === S.capo && !gmCollegato() ? '<div class="corona" title="capo lobby">👑</div>' : ''}
