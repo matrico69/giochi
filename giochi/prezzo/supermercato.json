@@ -1,6 +1,6 @@
 {
 "fonte": "Open Prices (prices.openfoodfacts.org) · ODbL · foto Open Food Facts",
-"aggiornato": "2026-12-21",
+"aggiornato": "2026-12-28",
 "prodotti": [
 {
 "nome": ".Biraghini",
@@ -91,15 +91,26 @@
 "data": "2024-11-30"
 },
 {
-"nome": "3",
-"marca": "Snickers",
-"qta": "3x50 G",
-"prezzo": 2.15,
-"img": "https://images.openfoodfacts.org/images/products/500/015/956/0061/front_en.108.400.jpg",
+"nome": "2 x Rigatoni n.89",
+"marca": "Barilla",
+"qta": "500 g",
+"prezzo": 1.15,
+"img": "https://images.openfoodfacts.org/images/products/807/680/208/5899/front_en.110.400.jpg",
 "negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "3",
+"marca": "Snickers",
+"qta": "3x50 G",
+"prezzo": 2.2,
+"img": "https://images.openfoodfacts.org/images/products/500/015/956/0061/front_en.108.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "5 cereali",
@@ -111,17 +122,6 @@
 "citta": "St. Michael - San Michele",
 "paese": "IT",
 "data": "2025-01-07"
-},
-{
-"nome": "6 Uova",
-"marca": "Buonovo",
-"qta": "320 g",
-"prezzo": 1.89,
-"img": "https://images.openfoodfacts.org/images/products/405/648/916/1219/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "72 Snickers SNICKERS SNICKERS 4% 100g 2049 kJ/489",
@@ -155,6 +155,17 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "ALPRO sojadrink choco",
+"marca": "alpro",
+"qta": "1L",
+"prezzo": 3.55,
+"img": "https://images.openfoodfacts.org/images/products/541/118/811/5458/front_es.265.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "AVENA + Protein",
@@ -199,17 +210,6 @@
 "citta": "Marore",
 "paese": "IT",
 "data": "2026-08-30"
-},
-{
-"nome": "Acqua",
-"marca": "Pam & Panorama",
-"qta": "",
-"prezzo": 0.5,
-"img": "https://images.openfoodfacts.org/images/products/800/426/367/9128/front_en.7.400.jpg",
-"negozio": "Pam Local",
-"citta": "Bologna",
-"paese": "IT",
-"data": "2025-02-23"
 },
 {
 "nome": "Acqua Fonte Essenziale",
@@ -265,6 +265,17 @@
 "citta": "Verona",
 "paese": "IT",
 "data": "2024-08-28"
+},
+{
+"nome": "Acqua minerale naturale oligominerale leggermente frizzante",
+"marca": "Goccia di Carnia",
+"qta": "1,5 l",
+"prezzo": 2.46,
+"img": "https://images.openfoodfacts.org/images/products/800/180/310/0029/front_it.20.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
 },
 {
 "nome": "Acqua minerales naturale sant'anna sorgente Rebruant",
@@ -575,6 +586,17 @@
 "data": "2024-11-29"
 },
 {
+"nome": "Avena Barista",
+"marca": "PAM",
+"qta": "",
+"prezzo": 1.75,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2477/front_it.4.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Avena Bevanda Vegetale a Base di Avena",
 "marca": "Alce Nero",
 "qta": "500 ml",
@@ -597,11 +619,44 @@
 "data": "2024-11-29"
 },
 {
+"nome": "Avena Drink",
+"marca": "Valsoia",
+"qta": "1000ml",
+"prezzo": 2.95,
+"img": "https://images.openfoodfacts.org/images/products/800/604/049/0001/front_it.37.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Avena bio",
 "marca": "Matt",
 "qta": "1lt",
 "prezzo": 2.6,
 "img": "https://images.openfoodfacts.org/images/products/802/158/118/0716/front_fr.23.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Avena breakfast",
+"marca": "Heaven",
+"qta": "750 ml",
+"prezzo": 2.85,
+"img": "https://images.openfoodfacts.org/images/products/805/193/854/0047/front_it.11.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Avena cremosa",
+"marca": "alpro",
+"qta": "500 ml",
+"prezzo": 1.95,
+"img": "https://images.openfoodfacts.org/images/products/541/118/813/0635/front_it.13.400.jpg",
 "negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
@@ -696,17 +751,6 @@
 "data": "2026-04-27"
 },
 {
-"nome": "Baci di dama",
-"marca": "Grondona",
-"qta": "90 g",
-"prezzo": 3.42,
-"img": "https://images.openfoodfacts.org/images/products/800/574/009/2836/front_it.13.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Backpulver",
 "marca": "Belbake",
 "qta": "15g",
@@ -721,34 +765,34 @@
 "nome": "Baiocchi Pistacchio",
 "marca": "Mulino Bianco",
 "qta": "240g",
-"prezzo": 3.85,
+"prezzo": 3.4,
 "img": "https://images.openfoodfacts.org/images/products/807/680/958/3039/front_it.62.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
 },
 {
-"nome": "Baiocchi nocciola & cacao",
+"nome": "Baiocchi con Crema alla Nocciola e Cacao",
 "marca": "Barilla",
-"qta": "260 g",
-"prezzo": 3.09,
-"img": "https://images.openfoodfacts.org/images/products/807/680/957/3252/front_en.148.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Baiocchi tubo mb 168g",
-"marca": "Mulino Bianco",
-"qta": "168 g",
-"prezzo": 4.12,
-"img": "https://images.openfoodfacts.org/images/products/807/680/957/4969/front_fr.91.400.jpg",
+"qta": "672 g",
+"prezzo": 8.99,
+"img": "https://images.openfoodfacts.org/images/products/807/680/956/9699/front_fr.18.400.jpg",
 "negozio": "Autogrill",
 "citta": "Salbertrand",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "Baiocchi nocciola & cacao",
+"marca": "Barilla",
+"qta": "260 g",
+"prezzo": 2.5,
+"img": "https://images.openfoodfacts.org/images/products/807/680/957/3252/front_en.148.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Balocco il Mandorlato",
@@ -773,15 +817,15 @@
 "data": "2026-07-24"
 },
 {
-"nome": "Barilla Stelline",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/031/5271/front_it.53.400.jpg",
-"negozio": "Carrefour",
+"nome": "Barista Hafer",
+"marca": "alpro",
+"qta": "1 L",
+"prezzo": 3.0,
+"img": "https://images.openfoodfacts.org/images/products/541/118/812/7697/front_de.222.400.jpg",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Barista Oat Drink",
@@ -823,17 +867,6 @@
 "prezzo": 2.4,
 "img": "https://images.openfoodfacts.org/images/products/541/118/811/6998/front_it.63.400.jpg",
 "negozio": "Pam",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Barre lait et céréales",
-"marca": "Lidl",
-"qta": "211.5g",
-"prezzo": 2.45,
-"img": "https://images.openfoodfacts.org/images/products/405/648/972/4186/front_fr.22.400.jpg",
-"negozio": "Lidl",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
@@ -886,12 +919,23 @@
 "nome": "Bevanda 100% Vegetale Gusto Latte Classico Avena",
 "marca": "alpro",
 "qta": "1 l",
-"prezzo": 2.99,
+"prezzo": 3.0,
 "img": "https://images.openfoodfacts.org/images/products/541/118/813/6613/front_it.51.400.jpg",
-"negozio": "Carrefour Market",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
+},
+{
+"nome": "Bevanda Alla Mandorla",
+"marca": "alpro",
+"qta": "",
+"prezzo": 1.95,
+"img": "https://images.openfoodfacts.org/images/products/541/118/813/8877/front_it.20.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Bevanda Avena senza zuccheri",
@@ -910,6 +954,17 @@
 "qta": "1 l",
 "prezzo": 2.18,
 "img": "https://images.openfoodfacts.org/images/products/800/318/000/0145/front_fr.21.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Bevanda Vaniglia",
+"marca": "le Naturelle BON GIORNO",
+"qta": "1 litro",
+"prezzo": 3.0,
+"img": "https://images.openfoodfacts.org/images/products/800/279/001/5532/front_it.4.400.jpg",
 "negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
@@ -938,17 +993,6 @@
 "data": "2026-11-01"
 },
 {
-"nome": "Bevanda di riso",
-"marca": "Lidl",
-"qta": "1 litro",
-"prezzo": 1.19,
-"img": "https://images.openfoodfacts.org/images/products/405/648/946/9520/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Bevanda di soia",
 "marca": "Selezione Per Te",
 "qta": "1 Litro",
@@ -960,23 +1004,23 @@
 "data": "2025-09-05"
 },
 {
-"nome": "Bevanda di soia",
-"marca": "Vemondo",
-"qta": "1l",
-"prezzo": 0.99,
-"img": "https://images.openfoodfacts.org/images/products/405/648/972/0300/front_it.17.400.jpg",
-"negozio": "Lidl",
+"nome": "Bevanda mandorla",
+"marca": "Valsoia",
+"qta": "1000 ml",
+"prezzo": 2.9,
+"img": "https://images.openfoodfacts.org/images/products/800/604/048/0002/front_fr.8.400.jpg",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
 },
 {
-"nome": "Bevanda mandorla",
-"marca": "Lidl",
+"nome": "Bevanda soya zero zucchero",
+"marca": "Valsoia",
 "qta": "",
-"prezzo": 1.59,
-"img": "https://images.openfoodfacts.org/images/products/405/648/946/9544/front_it.3.400.jpg",
-"negozio": "Lidl",
+"prezzo": 2.85,
+"img": "https://images.openfoodfacts.org/images/products/800/604/025/1381/front_it.3.400.jpg",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
@@ -1026,17 +1070,6 @@
 "data": "2025-12-21"
 },
 {
-"nome": "Big Bite Toffee Whole Nut",
-"marca": "Fin Carré",
-"qta": "300 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/405/648/903/0034/front_bg.32.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Bigoli",
 "marca": "Chef Select",
 "qta": "250 g",
@@ -1046,6 +1079,17 @@
 "citta": "San Giovanni la Punta",
 "paese": "IT",
 "data": "2026-11-06"
+},
+{
+"nome": "Bio Bevanda di avena",
+"marca": "Pam & Panorama",
+"qta": "1L",
+"prezzo": 2.1,
+"img": "https://images.openfoodfacts.org/images/products/800/426/368/1039/front_en.16.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Bio Drink Mandorla",
@@ -1079,72 +1123,6 @@
 "citta": "Mazara del Vallo",
 "paese": "IT",
 "data": "2024-08-29"
-},
-{
-"nome": "Bio bevanda mandorla senza zuccheri",
-"marca": "Lidl",
-"qta": "1 L",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/405/648/946/9551/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Bio farina",
-"marca": "Belbake",
-"qta": "",
-"prezzo": 0.99,
-"img": "https://images.openfoodfacts.org/images/products/000/002/082/1791/front_fr.15.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Bio gallette di farro",
-"marca": "Fiorentini",
-"qta": "120 g",
-"prezzo": 2.15,
-"img": "https://images.openfoodfacts.org/images/products/800/288/500/0207/front_it.11.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Bio gallette orzo",
-"marca": "Fiorentini",
-"qta": "",
-"prezzo": 2.75,
-"img": "https://images.openfoodfacts.org/images/products/800/288/500/6049/front_fr.3.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Bio organic 4 uova fresche",
-"marca": "Bio Organic",
-"qta": "",
-"prezzo": 1.29,
-"img": "https://images.openfoodfacts.org/images/products/000/002/016/5536/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Bio-Orangensaft",
-"marca": "Bio Sonne",
-"qta": "1 l",
-"prezzo": 1.69,
-"img": "https://images.openfoodfacts.org/images/products/000/002/016/5741/front_de.12.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Birra",
@@ -1191,6 +1169,17 @@
 "data": "2025-08-15"
 },
 {
+"nome": "Biscocrema",
+"marca": "Pan di stelle",
+"qta": "68 g",
+"prezzo": 2.9,
+"img": "https://images.openfoodfacts.org/images/products/807/680/957/7274/front_it.7.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Biscotti Morbidi Alla Mandorla",
 "marca": "Forno Steno",
 "qta": "250g",
@@ -1219,7 +1208,7 @@
 "prezzo": 1.39,
 "img": "https://images.openfoodfacts.org/images/products/802/591/612/1399/front_it.15.400.jpg",
 "negozio": "Todis",
-"citta": "Ostia Antica",
+"citta": "Sambuceto",
 "paese": "IT",
 "data": "2026-07-14"
 },
@@ -1290,24 +1279,35 @@
 "data": "2026-11-03"
 },
 {
-"nome": "Biscuits Fourrés KINDER Cards Lait et Cacao 2x5 - 128g",
-"marca": "Kinder",
-"qta": "128 g",
-"prezzo": 3.79,
-"img": "https://images.openfoodfacts.org/images/products/800/050/026/9169/front_en.247.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"nome": "Biscuits NUTELLA B-ready Noisettes et Cacao x6 - 132g",
+"marca": "Nutella",
+"qta": "132 g",
+"prezzo": 2.6,
+"img": "https://images.openfoodfacts.org/images/products/800/050/022/7848/front_en.455.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
-"nome": "Biscuits NUTELLA Biscuits Noisettes et Cacao x22 - 304g",
-"marca": "Ferrero Technical Services Srl",
-"qta": "304 g",
-"prezzo": 4.99,
-"img": "https://images.openfoodfacts.org/images/products/800/050/031/0427/front_fr.605.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"nome": "Bière 0.0%",
+"marca": "Chouffe",
+"qta": "0,33 l",
+"prezzo": 2.39,
+"img": "https://images.openfoodfacts.org/images/products/541/076/980/4248/front_fr.24.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
+"nome": "Boisson riz coco",
+"marca": "Carrefour BIO",
+"qta": "",
+"prezzo": 0.79,
+"img": "https://images.openfoodfacts.org/images/products/801/266/605/2196/front_it.4.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
 },
@@ -1332,6 +1332,17 @@
 "citta": "Cinisello Balsamo",
 "paese": "IT",
 "data": "2026-10-12"
+},
+{
+"nome": "Bounty 5x2",
+"marca": "MARS",
+"qta": "285 g (5 x 2 x 28,5 ",
+"prezzo": 3.55,
+"img": "https://images.openfoodfacts.org/images/products/500/015/955/7542/front_es.3.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Bran sticks Bastoncini di crusca",
@@ -1376,17 +1387,6 @@
 "citta": "Mazara del Vallo",
 "paese": "IT",
 "data": "2024-09-28"
-},
-{
-"nome": "Brown cane sugar",
-"marca": "Fairglobe",
-"qta": "undefined undefined",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/405/648/923/2889/front_it.20.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Bueno",
@@ -1442,17 +1442,6 @@
 "citta": "Mostacciano",
 "paese": "IT",
 "data": "2026-10-16"
-},
-{
-"nome": "Burger ai broccoli",
-"marca": "Vemondo",
-"qta": "",
-"prezzo": 1.79,
-"img": "https://images.openfoodfacts.org/images/products/405/648/989/3417/front_en.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Burger con verdure grigliate",
@@ -1565,17 +1554,6 @@
 "data": "2026-12-16"
 },
 {
-"nome": "CUNEESI",
-"marca": "Bisalta",
-"qta": "",
-"prezzo": 6.4,
-"img": "https://images.openfoodfacts.org/images/products/800/834/200/0179/front_fr.4.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Cacao amaro",
 "marca": "Cucina e sapori",
 "qta": "75g",
@@ -1590,7 +1568,7 @@
 "nome": "Cacao amaro",
 "marca": "Altromercato",
 "qta": "75 g",
-"prezzo": 1.39,
+"prezzo": 1.49,
 "img": "https://images.openfoodfacts.org/images/products/801/622/592/9424/front_it.13.400.jpg",
 "negozio": "Poli",
 "citta": "St. Michael - San Michele",
@@ -1672,7 +1650,7 @@
 "negozio": "Carrefour",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2024-11-29"
 },
 {
 "nome": "Caffè 100% Arabica",
@@ -1686,6 +1664,17 @@
 "data": "2024-11-29"
 },
 {
+"nome": "Caffè 100% Arabica Biologico",
+"marca": "Conad",
+"qta": "250 g",
+"prezzo": 6.49,
+"img": "https://images.openfoodfacts.org/images/products/800/317/005/4905/front_it.31.400.jpg",
+"negozio": "Conad",
+"citta": "Roma",
+"paese": "IT",
+"data": "2025-12-07"
+},
+{
 "nome": "Caffè Borbone in grani",
 "marca": "Borbone",
 "qta": "",
@@ -1695,28 +1684,6 @@
 "citta": "Forlì",
 "paese": "IT",
 "data": "2026-07-15"
-},
-{
-"nome": "Caffè Qualità Bar Per Macchine Espresso 250G",
-"marca": "Conad",
-"qta": "250 g",
-"prezzo": 3.59,
-"img": "https://images.openfoodfacts.org/images/products/800/316/052/0052/front_fr.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
-},
-{
-"nome": "Caffè decaffeinato",
-"marca": "Illy",
-"qta": "250 g",
-"prezzo": 7.69,
-"img": "https://images.openfoodfacts.org/images/products/800/375/390/0490/front_it.23.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Calippo Cola",
@@ -1818,15 +1785,15 @@
 "data": "2024-11-29"
 },
 {
-"nome": "Capsule caffè Brasile",
-"marca": "Conad",
-"qta": "50 g",
-"prezzo": 3.15,
-"img": "https://images.openfoodfacts.org/images/products/800/317/008/6333/front_it.7.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "Cappucino",
+"marca": "Nescafé",
+"qta": "280g",
+"prezzo": 5.7,
+"img": "https://images.openfoodfacts.org/images/products/761/303/271/2037/front_it.22.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2024-11-30"
 },
 {
 "nome": "Carciofini a spicchi alla Contadina",
@@ -1838,6 +1805,17 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
+},
+{
+"nome": "Carota viola",
+"marca": "",
+"qta": "",
+"prezzo": 0.99,
+"img": "https://images.openfoodfacts.org/images/products/800/196/072/0108/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
 },
 {
 "nome": "Caserecce integrali",
@@ -2027,6 +2005,17 @@
 "data": "2024-11-30"
 },
 {
+"nome": "Cheese Smaak",
+"marca": "Tuc",
+"qta": "100 g",
+"prezzo": 3.5,
+"img": "https://images.openfoodfacts.org/images/products/762/230/057/1351/front_en.156.400.jpg",
+"negozio": "Autogrill",
+"citta": "Salbertrand",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
 "nome": "Chialvamenta",
 "marca": "",
 "qta": "",
@@ -2058,28 +2047,6 @@
 "citta": "Roma",
 "paese": "IT",
 "data": "2026-05-20"
-},
-{
-"nome": "Chilli",
-"marca": "Doritos",
-"qta": "140 g",
-"prezzo": 3.1,
-"img": "https://images.openfoodfacts.org/images/products/841/019/902/1168/front_es.29.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Chips au citron vert et poivre rouge",
-"marca": "San Carlo",
-"qta": "",
-"prezzo": 3.29,
-"img": "https://images.openfoodfacts.org/images/products/800/313/014/1782/front_it.16.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Chips di ceci al glutine",
@@ -2115,37 +2082,15 @@
 "data": "2025-12-07"
 },
 {
-"nome": "Choco Brownie",
-"marca": "Milka",
-"qta": "150 g ( 6 x 25 g)",
-"prezzo": 5.25,
-"img": "https://images.openfoodfacts.org/images/products/762/221/063/5396/front_en.157.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"nome": "Choco Wafer Milk Chocolate & Hazelnut",
+"marca": "Lindt",
+"qta": "135 g",
+"prezzo": 4.49,
+"img": "https://images.openfoodfacts.org/images/products/800/334/080/6600/front_de.33.400.jpg",
+"negozio": "Poli",
+"citta": "St. Michael - San Michele",
 "paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Choco SUPRÊME",
-"marca": "Milka",
-"qta": "180 g",
-"prezzo": 5.25,
-"img": "https://images.openfoodfacts.org/images/products/762/230/029/2508/front_fr.195.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Choco nussa",
-"marca": "Lidl",
-"qta": "750 g",
-"prezzo": 3.49,
-"img": "https://images.openfoodfacts.org/images/products/000/002/059/3735/front_en.15.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
+"data": "2024-12-21"
 },
 {
 "nome": "Chocolat au lait du pays alpin Milka",
@@ -2170,15 +2115,15 @@
 "data": "2024-08-18"
 },
 {
-"nome": "Chocolate con leche Oreo",
-"marca": "Mondelez Schweiz GmbH",
-"qta": "100 g",
-"prezzo": 1.39,
-"img": "https://images.openfoodfacts.org/images/products/762/230/063/1574/front_es.99.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
+"nome": "Chouffe Lite 4%",
+"marca": "Chouffe",
+"qta": "330 ml",
+"prezzo": 2.39,
+"img": "https://images.openfoodfacts.org/images/products/541/076/980/3258/front_fr.7.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2026-12-26"
 },
 {
 "nome": "Cinnamon Rolls",
@@ -2203,28 +2148,6 @@
 "data": "2025-07-22"
 },
 {
-"nome": "Cioccolata al latte con nocciole intere e uvetta",
-"marca": "",
-"qta": "",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/400/174/371/0689/front_it.3.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
-},
-{
-"nome": "Cioccolato Fondente con le mandorle",
-"marca": "",
-"qta": "",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/400/174/301/3407/front_it.3.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
-},
-{
 "nome": "Cioccolato Fondente e Nocciole",
 "marca": "Gran Cereale",
 "qta": "230g",
@@ -2234,28 +2157,6 @@
 "citta": "Marore",
 "paese": "IT",
 "data": "2026-08-30"
-},
-{
-"nome": "Cioccolato al latte",
-"marca": "",
-"qta": "",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/400/174/375/6137/front_it.3.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
-},
-{
-"nome": "Cioccolato al latte con nocciole intere",
-"marca": "",
-"qta": "",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/400/174/381/0686/front_fr.3.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
 },
 {
 "nome": "Cioccolato al latte ripieno di crema al latte",
@@ -2278,17 +2179,6 @@
 "citta": "Pisa",
 "paese": "IT",
 "data": "2026-09-02"
-},
-{
-"nome": "Cioccolato fondente con nocciole intere",
-"marca": "",
-"qta": "",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/400/174/301/0697/front_it.3.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
 },
 {
 "nome": "Cioccolato latte & nocciole",
@@ -2316,12 +2206,12 @@
 "nome": "Cipster",
 "marca": "Cipster",
 "qta": "85 g",
-"prezzo": 3.49,
+"prezzo": 2.15,
 "img": "https://images.openfoodfacts.org/images/products/800/009/060/0205/front_it.21.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"negozio": "Decò",
+"citta": "Mazara del Vallo",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-10-31"
 },
 {
 "nome": "Clementine",
@@ -2404,12 +2294,12 @@
 "nome": "Coco Sans Sucres",
 "marca": "Danone Belux nv",
 "qta": "1 L",
-"prezzo": 3.39,
+"prezzo": 2.8,
 "img": "https://images.openfoodfacts.org/images/products/541/118/812/8311/front_fr.303.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Coco pops barchette grammi 330",
@@ -2456,50 +2346,6 @@
 "data": "2026-06-28"
 },
 {
-"nome": "Confettura di ciliegie nere",
-"marca": "Maribel",
-"qta": "",
-"prezzo": 1.55,
-"img": "https://images.openfoodfacts.org/images/products/405/648/944/1809/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Confettura extra Amarene",
-"marca": "Maribel",
-"qta": "425 g",
-"prezzo": 1.85,
-"img": "https://images.openfoodfacts.org/images/products/405/648/944/0888/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Confettura extra Frutti di Bosco",
-"marca": "Maribel",
-"qta": "425 g",
-"prezzo": 1.89,
-"img": "https://images.openfoodfacts.org/images/products/405/648/944/0918/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Confettura extra di frutti di bosco",
-"marca": "Conad",
-"qta": "520 g",
-"prezzo": 1.75,
-"img": "https://images.openfoodfacts.org/images/products/800/317/005/9771/front_en.33.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
-},
-{
 "nome": "Confettura extra di pera",
 "marca": "Le conserve della nonna",
 "qta": "400g",
@@ -2509,17 +2355,6 @@
 "citta": "Milano",
 "paese": "IT",
 "data": "2025-02-27"
-},
-{
-"nome": "Cookies Sensations",
-"marca": "Milka",
-"qta": "156 g",
-"prezzo": 5.25,
-"img": "https://images.openfoodfacts.org/images/products/762/221/045/3327/front_pt.18.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Coppa al cacao con panna",
@@ -2635,12 +2470,56 @@
 "nome": "Crema E Gusto Dolce",
 "marca": "Lavazza",
 "qta": "250g",
-"prezzo": 4.69,
+"prezzo": 4.59,
 "img": "https://images.openfoodfacts.org/images/products/800/007/003/7304/front_it.14.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "Crema Pan di Stelle",
+"marca": "Barilla",
+"qta": "380 g",
+"prezzo": 5.11,
+"img": "https://images.openfoodfacts.org/images/products/807/680/958/1202/front_it.50.400.jpg",
+"negozio": "Conad",
+"citta": "Roma",
+"paese": "IT",
+"data": "2025-12-07"
+},
+{
+"nome": "Crema Spalmabile Fondente",
+"marca": "Lindt",
+"qta": "200 g",
+"prezzo": 5.5,
+"img": "https://images.openfoodfacts.org/images/products/800/334/000/5096/front_it.17.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Crema alle Nocciole",
+"marca": "Pam & Panorama",
+"qta": "",
+"prezzo": 1.8,
+"img": "https://images.openfoodfacts.org/images/products/800/426/367/3898/front_it.5.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Crema alle Nocciole",
+"marca": "Pam & Panorama",
+"qta": "",
+"prezzo": 2.15,
+"img": "https://images.openfoodfacts.org/images/products/800/426/366/8719/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Crema bianca spalmabile 50% nocciola",
@@ -2665,6 +2544,17 @@
 "data": "2025-11-29"
 },
 {
+"nome": "Crema di Mandorle Pelate Bio 100%",
+"marca": "Euro Company",
+"qta": "175 g",
+"prezzo": 6.5,
+"img": "https://images.openfoodfacts.org/images/products/800/975/092/3838/front_it.33.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Crema di arachidi 100% Crunchy",
 "marca": "Jolies",
 "qta": "350g",
@@ -2679,20 +2569,9 @@
 "nome": "Crema e gusto classico caffè macinato",
 "marca": "Lavazza",
 "qta": "2x250 g",
-"prezzo": 8.59,
+"prezzo": 7.89,
 "img": "https://images.openfoodfacts.org/images/products/800/007/003/8028/front_it.17.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Crema e gusto classico espresso caffè macinato",
-"marca": "Lavazza",
-"qta": "250 g",
-"prezzo": 4.89,
-"img": "https://images.openfoodfacts.org/images/products/800/007/003/9094/front_it.31.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
@@ -2753,15 +2632,37 @@
 "data": "2025-01-22"
 },
 {
+"nome": "Crema spalmabile al pistacchio",
+"marca": "Tesori dell'arca",
+"qta": "200 g",
+"prezzo": 4.8,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/7398/front_it.13.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "CremaNovi",
 "marca": "Novi",
 "qta": "200 g",
-"prezzo": 4.85,
+"prezzo": 4.4,
 "img": "https://images.openfoodfacts.org/images/products/800/638/022/6001/front_it.138.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
+},
+{
+"nome": "CremaNovi",
+"marca": "Novi",
+"qta": "350 g",
+"prezzo": 7.1,
+"img": "https://images.openfoodfacts.org/images/products/800/638/022/6032/front_it.33.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Cremosa da montare",
@@ -2784,17 +2685,6 @@
 "citta": "Favara",
 "paese": "IT",
 "data": "2026-06-09"
-},
-{
-"nome": "Crespelle ai funghi",
-"marca": "Cucina",
-"qta": "",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/409/920/086/1364/front_it.3.400.jpg",
-"negozio": "ALDI",
-"citta": "Bolzano - Bozen",
-"paese": "IT",
-"data": "2024-05-03"
 },
 {
 "nome": "Croccante al Sesamo",
@@ -2850,17 +2740,6 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
-},
-{
-"nome": "Crock&Gusta",
-"marca": "Riso Scotti",
-"qta": "",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/800/186/018/7773/front_it.3.400.jpg",
-"negozio": "Time Cafe",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
 },
 {
 "nome": "Croissant Crema Pasticcera",
@@ -2940,17 +2819,6 @@
 "data": "2025-12-07"
 },
 {
-"nome": "Crunchy Burger con lenticchie, zucca e pomodori secchi",
-"marca": "Vemondo",
-"qta": "160 g",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/433/561/902/3352/front_en.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Crunchy Croccante ai Frutti di Bosco",
 "marca": "Alpicorn",
 "qta": "600g",
@@ -2971,17 +2839,6 @@
 "citta": "Treviso",
 "paese": "IT",
 "data": "2025-03-15"
-},
-{
-"nome": "Crunchy burger con lenticchie e spinaci",
-"marca": "Vemondo",
-"qta": "160 g",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/433/561/902/3345/front_en.44.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Cruschelle",
@@ -3015,6 +2872,17 @@
 "citta": "Milano",
 "paese": "IT",
 "data": "2024-11-10"
+},
+{
+"nome": "Cuadro quattro",
+"marca": "Novi",
+"qta": "150g",
+"prezzo": 3.99,
+"img": "https://images.openfoodfacts.org/images/products/800/638/033/4256/front_it.8.400.jpg",
+"negozio": "Poli",
+"citta": "St. Michael - San Michele",
+"paese": "IT",
+"data": "2024-12-21"
 },
 {
 "nome": "Cuor di Bosco",
@@ -3138,26 +3006,15 @@
 "data": "2026-11-01"
 },
 {
-"nome": "Ditalini Rigati",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/031/5479/front_it.85.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
+"nome": "Dessert cremoso pistacchio",
+"marca": "Latteria San Salvatore",
+"qta": "120g",
+"prezzo": 1.99,
+"img": "https://images.openfoodfacts.org/images/products/805/156/634/5700/front_it.18.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
 "paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Ditalini rigati con mais e riso integrale",
-"marca": "Conad",
-"qta": "500g",
-"prezzo": 1.79,
-"img": "https://images.openfoodfacts.org/images/products/800/317/008/2557/front_it.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
+"data": "2026-12-26"
 },
 {
 "nome": "Ditalini rigati n. 27",
@@ -3171,24 +3028,13 @@
 "data": "2024-09-30"
 },
 {
-"nome": "Dolcrem Crema Spalmabile Bicolore GR 400 Vaso",
-"marca": "",
-"qta": "400 g",
-"prezzo": 2.69,
-"img": "https://images.openfoodfacts.org/images/products/000/008/017/6527/front_fr.7.400.jpg",
+"nome": "Ditaloni rigati",
+"marca": "Barilla",
+"qta": "500g",
+"prezzo": 1.15,
+"img": "https://images.openfoodfacts.org/images/products/807/680/208/5493/front_it.29.400.jpg",
 "negozio": "Carrefour",
 "citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Doritos BBQ",
-"marca": "Doritos",
-"qta": "140 g",
-"prezzo": 3.1,
-"img": "https://images.openfoodfacts.org/images/products/841/019/902/1175/front_es.3.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
 "paese": "IT",
 "data": "2024-11-29"
 },
@@ -3198,6 +3044,28 @@
 "qta": "1 L",
 "prezzo": 1.69,
 "img": "https://images.openfoodfacts.org/images/products/801/266/604/1244/front_it.8.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
+"nome": "Drink Riso integrale",
+"marca": "Carrefour BIO",
+"qta": "",
+"prezzo": 1.89,
+"img": "https://images.openfoodfacts.org/images/products/801/266/605/2998/front_it.3.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
+"nome": "Drink avena",
+"marca": "Carrefour BIO",
+"qta": "500 ml",
+"prezzo": 0.99,
+"img": "https://images.openfoodfacts.org/images/products/801/266/605/4763/front_it.3.400.jpg",
 "negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
@@ -3215,35 +3083,13 @@
 "data": "2024-11-29"
 },
 {
-"nome": "Drink riso e mandorle",
-"marca": "Carrefour",
-"qta": "",
-"prezzo": 0.79,
-"img": "https://images.openfoodfacts.org/images/products/801/266/605/2202/front_it.3.400.jpg",
+"nome": "Drink riso",
+"marca": "Carrefour BIO",
+"qta": "1 l",
+"prezzo": 1.69,
+"img": "https://images.openfoodfacts.org/images/products/801/266/604/1275/front_it.4.400.jpg",
 "negozio": "Carrefour Market",
 "citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Duo Choco Nussa",
-"marca": "Nussa",
-"qta": "50 g",
-"prezzo": 3.49,
-"img": "https://images.openfoodfacts.org/images/products/000/002/068/2255/front_fr.4.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Duplo Chonut",
-"marca": "Duplo",
-"qta": "",
-"prezzo": 4.79,
-"img": "https://images.openfoodfacts.org/images/products/800/050/016/4297/front_en.3.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
 "paese": "IT",
 "data": "2024-11-29"
 },
@@ -3257,28 +3103,6 @@
 "citta": "Marore",
 "paese": "IT",
 "data": "2026-09-03"
-},
-{
-"nome": "Edulclorante da tavola",
-"marca": "",
-"qta": "",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/405/648/966/4550/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Effervescente con succo di limone",
-"marca": "Lidl",
-"qta": "",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/000/002/053/0136/front_fr.16.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Eldorada l'amica d'oro - Olio di oliva",
@@ -3334,6 +3158,28 @@
 "citta": "Grotta Rossa",
 "paese": "IT",
 "data": "2026-11-27"
+},
+{
+"nome": "Espresso",
+"marca": "Nescafe",
+"qta": "100g",
+"prezzo": 6.79,
+"img": "https://images.openfoodfacts.org/images/products/761/303/706/7446/front_fr.3.400.jpg",
+"negozio": "Carrefour",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
+"nome": "Espresso corposo",
+"marca": "Conad",
+"qta": "117 g",
+"prezzo": 4.79,
+"img": "https://images.openfoodfacts.org/images/products/800/317/007/4767/front_it.3.400.jpg",
+"negozio": "Conad",
+"citta": "Roma",
+"paese": "IT",
+"data": "2025-12-07"
 },
 {
 "nome": "Esselunga — Yogurt greco",
@@ -3512,28 +3358,6 @@
 "data": "2024-11-29"
 },
 {
-"nome": "Falafel con ceci",
-"marca": "Vemondo",
-"qta": "200g",
-"prezzo": 2.29,
-"img": "https://images.openfoodfacts.org/images/products/405/648/979/5810/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Farfalle N° 265",
-"marca": "Barilla",
-"qta": "500 g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/000/0139/front_it.17.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Farina 0 Manitoba",
 "marca": "Primia",
 "qta": "1 kg",
@@ -3543,39 +3367,6 @@
 "citta": "St. Michael - San Michele",
 "paese": "IT",
 "data": "2024-12-28"
-},
-{
-"nome": "Farina Di Grano Tenero Tipo 00",
-"marca": "Belbake",
-"qta": "1 kg",
-"prezzo": 0.89,
-"img": "https://images.openfoodfacts.org/images/products/000/002/004/7948/front_en.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Farina Manitoba di grano tenero tipi \"0\"",
-"marca": "Lidl (Mulino Chiavazza)",
-"qta": "1 kg",
-"prezzo": 0.99,
-"img": "https://images.openfoodfacts.org/images/products/405/648/979/6701/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Farina Tipo \"00\" di Grano Tenero",
-"marca": "Barilla",
-"qta": "1kg",
-"prezzo": 1.09,
-"img": "https://images.openfoodfacts.org/images/products/807/680/279/5019/front_en.26.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Farina di Grano Tenero Tipo \"00\" Antigrumi",
@@ -3616,17 +3407,6 @@
 "qta": "1 kg",
 "prezzo": 0.55,
 "img": "https://images.openfoodfacts.org/images/products/405/648/963/2399/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Farina di grano tenero tipo 1",
-"marca": "Lidl",
-"qta": "",
-"prezzo": 1.39,
-"img": "https://images.openfoodfacts.org/images/products/405/648/952/4311/front_it.3.400.jpg",
 "negozio": "Lidl",
 "citta": "Torino",
 "paese": "IT",
@@ -3710,6 +3490,17 @@
 "data": "2024-09-03"
 },
 {
+"nome": "Fette biscottate integrali",
+"marca": "Gentilini",
+"qta": "175 g",
+"prezzo": 1.79,
+"img": "https://images.openfoodfacts.org/images/products/800/746/514/1110/front_it.54.400.jpg",
+"negozio": "Lidl",
+"citta": "Romanina",
+"paese": "IT",
+"data": "2026-09-05"
+},
+{
 "nome": "Fettuccine all'uovo",
 "marca": "Lidl",
 "qta": "",
@@ -3719,17 +3510,6 @@
 "citta": "San Giovanni la Punta",
 "paese": "IT",
 "data": "2026-11-01"
-},
-{
-"nome": "Fettuccine all'uovo",
-"marca": "Luciana Mosconi",
-"qta": "500 g",
-"prezzo": 3.75,
-"img": "https://images.openfoodfacts.org/images/products/801/420/700/0208/front_it.4.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Fibrextra",
@@ -3886,6 +3666,17 @@
 "data": "2024-11-30"
 },
 {
+"nome": "Fior di frutta Lamponi",
+"marca": "Rigoni di Asiago",
+"qta": "330 g",
+"prezzo": 4.95,
+"img": "https://images.openfoodfacts.org/images/products/800/150/500/1884/front_de.7.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Fior di frutta fragole e fragoline",
 "marca": "Rigoni di Asiago",
 "qta": "330 g",
@@ -3919,6 +3710,17 @@
 "data": "2024-09-22"
 },
 {
+"nome": "Fiordifrutta mirtilli neri di bosco",
+"marca": "Rigoni di asiago",
+"qta": "330 g",
+"prezzo": 4.95,
+"img": "https://images.openfoodfacts.org/images/products/800/150/500/1938/front_it.81.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Fit",
 "marca": "wasa",
 "qta": "275 g",
@@ -3939,28 +3741,6 @@
 "citta": "St. Michael - San Michele",
 "paese": "IT",
 "data": "2024-12-28"
-},
-{
-"nome": "Fondentenero Cioccolato Extra Amaro 72%",
-"marca": "Novi",
-"qta": "100g",
-"prezzo": 1.89,
-"img": "https://images.openfoodfacts.org/images/products/800/638/021/5258/front_it.36.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Fonte Buona Liscia 2x6 l",
-"marca": "Decò",
-"qta": "12 l",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/803/397/648/1193/front_it.3.400.jpg",
-"negozio": "Decò",
-"citta": "Mazara del Vallo",
-"paese": "IT",
-"data": "2025-07-18"
 },
 {
 "nome": "Fonte Buona Liscia 2x6 l",
@@ -4161,6 +3941,17 @@
 "data": "2026-10-02"
 },
 {
+"nome": "Fusili",
+"marca": "Barilla",
+"qta": "1000g",
+"prezzo": 2.09,
+"img": "https://images.openfoodfacts.org/images/products/807/680/010/5988/front_en.255.400.jpg",
+"negozio": "Lidl",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Fusilli",
 "marca": "Massimo Zero",
 "qta": "1000 g",
@@ -4189,17 +3980,6 @@
 "prezzo": 3.65,
 "img": "https://images.openfoodfacts.org/images/products/805/632/686/0035/front_it.3.400.jpg",
 "negozio": "Biraghi",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Fusilli No 98",
-"marca": "Barilla",
-"qta": "1kg",
-"prezzo": 2.09,
-"img": "https://images.openfoodfacts.org/images/products/807/680/010/5988/front_en.255.400.jpg",
-"negozio": "Lidl",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
@@ -4238,28 +4018,6 @@
 "data": "2025-11-02"
 },
 {
-"nome": "Gallette Bio di Grano Saraceno",
-"marca": "Fiorentini",
-"qta": "100 g",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/800/288/500/4212/front_it.69.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Gallette Super Protein",
-"marca": "FIORENTINI",
-"qta": "120 g",
-"prezzo": 2.59,
-"img": "https://images.openfoodfacts.org/images/products/800/288/500/2317/front_it.23.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Gallette di Mais",
 "marca": "Vivo Meglio",
 "qta": "120 g",
@@ -4269,17 +4027,6 @@
 "citta": "Rentsch - Rencio",
 "paese": "IT",
 "data": "2024-12-27"
-},
-{
-"nome": "Gallette di segale",
-"marca": "Fiorentini",
-"qta": "100 g",
-"prezzo": 2.05,
-"img": "https://images.openfoodfacts.org/images/products/800/288/500/4083/front_it.10.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Gambetto di prosciutto crudo stagionato",
@@ -4337,15 +4084,15 @@
 "data": "2024-08-17"
 },
 {
-"nome": "Gelato al caffè Illy",
-"marca": "Greeneoof",
-"qta": "210 g",
-"prezzo": 5.0,
-"img": "https://images.openfoodfacts.org/images/products/805/615/192/0348/front_it.4.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "Gelato artigianale fior di latte",
+"marca": "Yulty",
+"qta": "",
+"prezzo": 3.49,
+"img": "https://images.openfoodfacts.org/images/products/805/173/908/0155/front_it.25.400.jpg",
+"negozio": "Decò",
+"citta": "Mazara del Vallo",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2024-08-17"
 },
 {
 "nome": "Gentilini",
@@ -4359,6 +4106,17 @@
 "data": "2025-12-07"
 },
 {
+"nome": "Geschälte Cashewkerne",
+"marca": "Happy Harvest",
+"qta": "200g",
+"prezzo": 3.49,
+"img": "https://images.openfoodfacts.org/images/products/409/920/002/2598/front_de.64.400.jpg",
+"negozio": "ALDI",
+"citta": "Bolzano - Bozen",
+"paese": "IT",
+"data": "2025-01-29"
+},
+{
 "nome": "Gewürzgurken - Kühne",
 "marca": "Kühne",
 "qta": "670g",
@@ -4370,17 +4128,6 @@
 "data": "2026-03-31"
 },
 {
-"nome": "Ghiaccioli",
-"marca": "Conad",
-"qta": "650 g",
-"prezzo": 2.89,
-"img": "https://images.openfoodfacts.org/images/products/800/317/000/8946/front_it.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
-},
-{
 "nome": "Ghiacciolo alla menta",
 "marca": "Eskigel",
 "qta": "390 g (6 x 65 g)",
@@ -4390,6 +4137,17 @@
 "citta": "Abbazia",
 "paese": "IT",
 "data": "2026-07-19"
+},
+{
+"nome": "Gin & Tonic",
+"marca": "Bombay Sapphire",
+"qta": "250ml",
+"prezzo": 2.45,
+"img": "https://images.openfoodfacts.org/images/products/764/017/574/2461/front_it.10.400.jpg",
+"negozio": "Conad",
+"citta": "Roma",
+"paese": "IT",
+"data": "2025-12-07"
 },
 {
 "nome": "Gin Bombay",
@@ -4434,17 +4192,6 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2026-07-14"
-},
-{
-"nome": "Gnocchetti sardi",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.59,
-"img": "https://images.openfoodfacts.org/images/products/807/680/953/2891/front_it.38.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Gnocchi",
@@ -4546,6 +4293,17 @@
 "data": "2026-09-01"
 },
 {
+"nome": "Gout Bacon",
+"marca": "Tuc",
+"qta": "100 g",
+"prezzo": 3.5,
+"img": "https://images.openfoodfacts.org/images/products/541/004/114/3508/front_de.175.400.jpg",
+"negozio": "Autogrill",
+"citta": "Salbertrand",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
 "nome": "Grana",
 "marca": "Trentingrana",
 "qta": "300 g",
@@ -4568,15 +4326,15 @@
 "data": "2025-02-23"
 },
 {
-"nome": "Granaroma miscela classica macinatura moka",
-"marca": "Caffè Vergnano",
-"qta": "",
-"prezzo": 7.59,
-"img": "https://images.openfoodfacts.org/images/products/800/180/000/1954/front_fr.3.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
+"nome": "Granarolo",
+"marca": "Granarolo",
+"qta": "1l",
+"prezzo": 1.7,
+"img": "https://images.openfoodfacts.org/images/products/800/267/016/9621/front_fr.21.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Granella di nocciole tostate",
@@ -4832,17 +4590,6 @@
 "data": "2024-12-28"
 },
 {
-"nome": "Hoplá",
-"marca": "Trevalli Cooperlat",
-"qta": "500 mL",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/800/000/504/8603/front_en.51.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Huile d'olive",
 "marca": "Fratelli Merano",
 "qta": "750 ml",
@@ -4964,6 +4711,17 @@
 "data": "2026-09-30"
 },
 {
+"nome": "Il pandoro di Verona",
+"marca": "Bauli",
+"qta": "1 kg",
+"prezzo": 4.99,
+"img": "https://images.openfoodfacts.org/images/products/800/172/001/1033/front_it.49.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
 "nome": "Il panettone",
 "marca": "Balocco",
 "qta": "750 g",
@@ -4975,6 +4733,17 @@
 "data": "2024-11-30"
 },
 {
+"nome": "Insalata Mista",
+"marca": "Despar",
+"qta": "",
+"prezzo": 1.99,
+"img": "https://images.openfoodfacts.org/images/products/803/395/455/6653/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
 "nome": "Insalata di mare",
 "marca": "",
 "qta": "200 g",
@@ -4984,17 +4753,6 @@
 "citta": "Roma",
 "paese": "IT",
 "data": "2025-12-07"
-},
-{
-"nome": "Insalata ricca",
-"marca": "",
-"qta": "200 g",
-"prezzo": 0.95,
-"img": "https://images.openfoodfacts.org/images/products/405/648/922/9117/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Insalaton Greca con feta",
@@ -5068,10 +4826,10 @@
 "qta": "",
 "prezzo": 1.59,
 "img": "https://images.openfoodfacts.org/images/products/356/007/148/3357/front_es.23.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2024-11-29"
 },
 {
 "nome": "Kartoffel",
@@ -5105,6 +4863,28 @@
 "citta": "Milano",
 "paese": "IT",
 "data": "2025-04-18"
+},
+{
+"nome": "Kefir bianco naturale",
+"marca": "Granarolo",
+"qta": "480 g",
+"prezzo": 1.39,
+"img": "https://images.openfoodfacts.org/images/products/800/267/001/3122/front_it.36.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
+"nome": "Kefir bio bianco naturale",
+"marca": "milk",
+"qta": "480 g",
+"prezzo": 1.69,
+"img": "https://images.openfoodfacts.org/images/products/803/406/630/7089/front_en.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
 },
 {
 "nome": "Kefir gusto mirtillo",
@@ -5184,28 +4964,6 @@
 "data": "2025-12-07"
 },
 {
-"nome": "Keto",
-"marca": "Enervit",
-"qta": "",
-"prezzo": 2.65,
-"img": "https://images.openfoodfacts.org/images/products/800/764/081/8844/front_it.3.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Kinder Bueno",
-"marca": "Kinder",
-"qta": "43 g (2 pièces)",
-"prezzo": 4.25,
-"img": "https://images.openfoodfacts.org/images/products/301/762/069/0969/front_fr.16.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Kinder Bueno white",
 "marca": "Kinder",
 "qta": "39g x 3",
@@ -5231,21 +4989,21 @@
 "nome": "Kinder Chocolate",
 "marca": "Kinder",
 "qta": "200 g (16 x 12.5 g)",
-"prezzo": 3.29,
+"prezzo": 3.5,
 "img": "https://images.openfoodfacts.org/images/products/800/050/007/1083/front_en.76.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Kinder Kinderini",
 "marca": "Kinder",
 "qta": "250 g",
-"prezzo": 3.99,
+"prezzo": 3.39,
 "img": "https://images.openfoodfacts.org/images/products/800/050/039/1228/front_fr.165.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"negozio": "Carrefour Market",
+"citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
 },
@@ -5253,12 +5011,23 @@
 "nome": "Kinder Maxi",
 "marca": "Kinder",
 "qta": "10 x 21g",
-"prezzo": 3.99,
+"prezzo": 3.8,
 "img": "https://images.openfoodfacts.org/images/products/400/840/022/1021/front_en.180.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
+},
+{
+"nome": "Kinder Maxi 6 Stuks 126 g",
+"marca": "Kinder",
+"qta": "126 gram",
+"prezzo": 2.7,
+"img": "https://images.openfoodfacts.org/images/products/000/008/031/0167/front_fr.43.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Kinder Pingui 6-pack",
@@ -5275,12 +5044,12 @@
 "nome": "Kinder Schokolade",
 "marca": "Kinder",
 "qta": "300 g",
-"prezzo": 4.99,
+"prezzo": 5.25,
 "img": "https://images.openfoodfacts.org/images/products/800/050/011/1581/front_fr.54.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
+"negozio": "Conad",
+"citta": "Roma",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2025-12-07"
 },
 {
 "nome": "Kinder chocolate Milk cocoa",
@@ -5340,6 +5109,17 @@
 {
 "nome": "KitKat",
 "marca": "Nestlé",
+"qta": "",
+"prezzo": 3.6,
+"img": "https://images.openfoodfacts.org/images/products/761/328/711/6819/front_it.18.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "KitKat",
+"marca": "Nestlé",
 "qta": "0.00 1.00",
 "prezzo": 1.59,
 "img": "https://images.openfoodfacts.org/images/products/000/004/005/2410/front_it.30.400.jpg",
@@ -5371,15 +5151,15 @@
 "data": "2026-09-05"
 },
 {
-"nome": "LATTE INTERO UHT",
-"marca": "Lidl",
-"qta": "1000ml",
-"prezzo": 1.35,
-"img": "https://images.openfoodfacts.org/images/products/405/648/942/0477/front_it.3.400.jpg",
-"negozio": "Lidl",
+"nome": "Krumiri",
+"marca": "Motta",
+"qta": "290g",
+"prezzo": 2.29,
+"img": "https://images.openfoodfacts.org/images/products/803/409/787/7131/front_en.3.400.jpg",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2024-11-29"
 },
 {
 "nome": "LISCI CHERATINA Shampoo",
@@ -5413,6 +5193,17 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-12-01"
+},
+{
+"nome": "La crema spalmabile",
+"marca": "Compagnia europea alimenti e natura",
+"qta": "200",
+"prezzo": 3.9,
+"img": "https://images.openfoodfacts.org/images/products/801/117/610/1400/front_en.14.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Lasagne alle verdure",
@@ -5503,6 +5294,17 @@
 "data": "2026-10-01"
 },
 {
+"nome": "Latte UHT",
+"marca": "Carrefour",
+"qta": "1 l",
+"prezzo": 1.29,
+"img": "https://images.openfoodfacts.org/images/products/801/266/600/8933/front_it.18.400.jpg",
+"negozio": "Carrefour",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
 "nome": "Latte UHT (parzialmente scremato)",
 "marca": "Penny",
 "qta": "1000 ml",
@@ -5512,6 +5314,28 @@
 "citta": "Roma",
 "paese": "IT",
 "data": "2025-12-09"
+},
+{
+"nome": "Latte UHT Scremato",
+"marca": "Pam Panorama",
+"qta": "",
+"prezzo": 1.3,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/1716/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Latte UHT intero",
+"marca": "Pam Panorama",
+"qta": "",
+"prezzo": 1.3,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/1730/front_it.13.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Latte UHT parzialmente scremato",
@@ -5525,6 +5349,39 @@
 "data": "2026-11-10"
 },
 {
+"nome": "Latte UHT parzialmente scremato",
+"marca": "Pam Panorama",
+"qta": "",
+"prezzo": 1.25,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/1693/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Latte UHT scremato",
+"marca": "Pam Panorama",
+"qta": "",
+"prezzo": 0.75,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/1723/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Latte avena",
+"marca": "alpro",
+"qta": "500",
+"prezzo": 1.95,
+"img": "https://images.openfoodfacts.org/images/products/541/118/813/8891/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Latte di mandorla",
 "marca": "Valdibella",
 "qta": "250 ml",
@@ -5534,6 +5391,28 @@
 "citta": "Trapani",
 "paese": "IT",
 "data": "2026-06-14"
+},
+{
+"nome": "Latte di mandorla",
+"marca": "Condorelli",
+"qta": "1000 ml",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/800/449/431/0210/front_it.30.400.jpg",
+"negozio": "Poli",
+"citta": "St. Michael - San Michele",
+"paese": "IT",
+"data": "2024-12-21"
+},
+{
+"nome": "Latte di riso e cocco",
+"marca": "Pam & Panorama",
+"qta": "",
+"prezzo": 1.8,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2200/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Latte fresco alta qualità Coop",
@@ -5589,17 +5468,6 @@
 "citta": "Pedara",
 "paese": "IT",
 "data": "2026-11-04"
-},
-{
-"nome": "Latte intero",
-"marca": "Latteria",
-"qta": "1000 ml",
-"prezzo": 1.05,
-"img": "https://images.openfoodfacts.org/images/products/000/002/082/3054/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Latte intero",
@@ -5691,6 +5559,17 @@
 },
 {
 "nome": "Latte parzialmente scremato",
+"marca": "Parmalat",
+"qta": "1 l",
+"prezzo": 1.99,
+"img": "https://images.openfoodfacts.org/images/products/800/258/032/3038/front_it.26.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
+"nome": "Latte parzialmente scremato",
 "marca": "Arborea",
 "qta": "1000",
 "prezzo": 1.69,
@@ -5724,28 +5603,6 @@
 },
 {
 "nome": "Latte parzialmente scremato",
-"marca": "parmalat",
-"qta": "",
-"prezzo": 1.59,
-"img": "https://images.openfoodfacts.org/images/products/800/258/001/7821/front_fr.11.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Latte parzialmente scremato",
-"marca": "Latteria",
-"qta": "1 l",
-"prezzo": 0.95,
-"img": "https://images.openfoodfacts.org/images/products/000/002/082/3061/front_it.7.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Latte parzialmente scremato",
 "marca": "Parmalat",
 "qta": "1000 ml",
 "prezzo": 1.79,
@@ -5761,6 +5618,17 @@
 "qta": "",
 "prezzo": 1.45,
 "img": "https://images.openfoodfacts.org/images/products/800/135/002/0474/front_fr.3.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
+"nome": "Latte parzialmente scremato",
+"marca": "Abit",
+"qta": "1000 ml",
+"prezzo": 2.09,
+"img": "https://images.openfoodfacts.org/images/products/800/384/310/3305/front_it.3.400.jpg",
 "negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
@@ -5822,28 +5690,6 @@
 "data": "2024-12-01"
 },
 {
-"nome": "Latte parzialmente scremato senza lattosio",
-"marca": "Latteria",
-"qta": "250 ml",
-"prezzo": 1.45,
-"img": "https://images.openfoodfacts.org/images/products/405/648/979/6008/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Latte ps",
-"marca": "Lidl",
-"qta": "",
-"prezzo": 1.29,
-"img": "https://images.openfoodfacts.org/images/products/405/648/942/0460/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Latte scremato",
 "marca": "bad griesbacher",
 "qta": "500 ml",
@@ -5891,8 +5737,19 @@
 "nome": "Latte uht parzialmente scremato microfiltrato",
 "marca": "Carrefour",
 "qta": "1L",
-"prezzo": 1.25,
+"prezzo": 0.99,
 "img": "https://images.openfoodfacts.org/images/products/801/266/600/8940/front_it.24.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
+"nome": "Latte uht scremato microfiltrato",
+"marca": "Carrefour Classic",
+"qta": "1",
+"prezzo": 1.25,
+"img": "https://images.openfoodfacts.org/images/products/801/266/600/8926/front_it.9.400.jpg",
 "negozio": "Carrefour",
 "citta": "Torino",
 "paese": "IT",
@@ -5908,17 +5765,6 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
-},
-{
-"nome": "Lavazza Caffe' Oro",
-"marca": "Lavazza",
-"qta": "250g",
-"prezzo": 6.65,
-"img": "https://images.openfoodfacts.org/images/products/000/008/000/7104/front_fr.25.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Le Bio Croccanti Risette 100% Riso",
@@ -5976,17 +5822,6 @@
 "data": "2024-09-03"
 },
 {
-"nome": "Le classiche cottura lenta",
-"marca": "Brets",
-"qta": "",
-"prezzo": 2.39,
-"img": "https://images.openfoodfacts.org/images/products/349/791/700/1973/front_fr.3.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Le farine magiche pancakes",
 "marca": "Le Farine Magiche",
 "qta": "400g",
@@ -6042,17 +5877,6 @@
 "data": "2025-04-18"
 },
 {
-"nome": "Le uova del piemonte",
-"marca": "Eurovo",
-"qta": "",
-"prezzo": 1.89,
-"img": "https://images.openfoodfacts.org/images/products/800/279/006/6282/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Lemon soda Twist",
 "marca": "Fonti di Crodo",
 "qta": "33 cl",
@@ -6073,17 +5897,6 @@
 "citta": "Mazara del Vallo",
 "paese": "IT",
 "data": "2024-08-29"
-},
-{
-"nome": "Lette intero UHT biologico",
-"marca": "Bio",
-"qta": "1L",
-"prezzo": 1.29,
-"img": "https://images.openfoodfacts.org/images/products/906/600/111/0200/front_it.16.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
 },
 {
 "nome": "Limoncello",
@@ -6119,15 +5932,26 @@
 "data": "2024-08-25"
 },
 {
-"nome": "Linguine Nº13",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/019/5132/front_de.177.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
+"nome": "Lindor assortito",
+"marca": "Lindt",
+"qta": "200g",
+"prezzo": 6.9,
+"img": "https://images.openfoodfacts.org/images/products/800/334/007/2968/front_it.25.400.jpg",
+"negozio": "Poli",
+"citta": "St. Michael - San Michele",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-12-21"
+},
+{
+"nome": "Lion",
+"marca": "Nestlé",
+"qta": "3 x 42g",
+"prezzo": 2.1,
+"img": "https://images.openfoodfacts.org/images/products/844/529/003/9781/front_it.39.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Lisa",
@@ -6196,6 +6020,17 @@
 "data": "2026-08-10"
 },
 {
+"nome": "Maionese",
+"marca": "Selex",
+"qta": "",
+"prezzo": 1.6,
+"img": "https://images.openfoodfacts.org/images/products/000/008/032/4522/front_it.3.400.jpg",
+"negozio": "Nino",
+"citta": "Lido di Jesolo",
+"paese": "IT",
+"data": "2025-06-23"
+},
+{
 "nome": "Maionese (-60% di grassi)",
 "marca": "Develey",
 "qta": "248g",
@@ -6205,6 +6040,17 @@
 "citta": "Faugnacco",
 "paese": "IT",
 "data": "2024-11-21"
+},
+{
+"nome": "Maionese Calvé Classica",
+"marca": "Calvé",
+"qta": "250ml",
+"prezzo": 2.1,
+"img": "https://images.openfoodfacts.org/images/products/872/018/238/0777/front_it.17.400.jpg",
+"negozio": "Nino",
+"citta": "Lido di Jesolo",
+"paese": "IT",
+"data": "2025-06-23"
 },
 {
 "nome": "Maionese Classica",
@@ -6229,6 +6075,17 @@
 "data": "2026-09-30"
 },
 {
+"nome": "Mandorla Biologica",
+"marca": "PAM",
+"qta": "",
+"prezzo": 1.8,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2187/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Mandorle salate con miele",
 "marca": "Choceur",
 "qta": "200 g",
@@ -6251,17 +6108,6 @@
 "data": "2025-12-07"
 },
 {
-"nome": "Mansikkahillo",
-"marca": "Maribel",
-"qta": "425g",
-"prezzo": 1.55,
-"img": "https://images.openfoodfacts.org/images/products/405/648/944/0871/front_fi.34.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "ManuSol barrette ai cereali classiche",
 "marca": "MD",
 "qta": "126 g",
@@ -6282,6 +6128,17 @@
 "citta": "Chioggia",
 "paese": "IT",
 "data": "2025-07-08"
+},
+{
+"nome": "Marguerita",
+"marca": "Maison della nocciola",
+"qta": "",
+"prezzo": 8.95,
+"img": "https://images.openfoodfacts.org/images/products/803/270/003/1543/front_fr.3.400.jpg",
+"negozio": "Biraghi",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Marmelata di Arancia Rossa di Sicilia I.G.P.",
@@ -6339,6 +6196,17 @@
 "data": "2025-01-29"
 },
 {
+"nome": "Marroni",
+"marca": "Bio Natura Aldi",
+"qta": "100 g",
+"prezzo": 2.49,
+"img": "https://images.openfoodfacts.org/images/products/406/145/929/8871/front_it.3.400.jpg",
+"negozio": "ALDI",
+"citta": "Bolzano - Bozen",
+"paese": "IT",
+"data": "2025-01-29"
+},
+{
 "nome": "Marroni crema",
 "marca": "Primia",
 "qta": "350 g",
@@ -6350,26 +6218,15 @@
 "data": "2025-01-18"
 },
 {
-"nome": "Mars",
-"marca": "Mars",
-"qta": "225g",
-"prezzo": 3.19,
-"img": "https://images.openfoodfacts.org/images/products/590/095/131/1390/front_en.7.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Mars Minis",
 "marca": "Mars",
 "qta": "227 g",
-"prezzo": 3.29,
+"prezzo": 3.4,
 "img": "https://images.openfoodfacts.org/images/products/500/015/956/2232/front_nl.17.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Mars Repen 7-pack",
@@ -6452,9 +6309,9 @@
 "nome": "Menabrea",
 "marca": "Menabrea",
 "qta": "330 ml",
-"prezzo": 4.0,
+"prezzo": 1.9,
 "img": "https://images.openfoodfacts.org/images/products/800/907/600/0275/front_it.3.400.jpg",
-"negozio": "Brün",
+"negozio": "Biraghi",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
@@ -6480,6 +6337,17 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
+},
+{
+"nome": "Mezze penne rigate n° 70",
+"marca": "Barilla",
+"qta": "500 g",
+"prezzo": 1.15,
+"img": "https://images.openfoodfacts.org/images/products/807/680/208/5707/front_it.68.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
 },
 {
 "nome": "Miele italiano di acacia",
@@ -6526,15 +6394,15 @@
 "data": "2024-08-25"
 },
 {
-"nome": "Mini Burger con ceci e avena",
-"marca": "",
-"qta": "4 x 40g",
-"prezzo": 1.79,
-"img": "https://images.openfoodfacts.org/images/products/000/002/004/7382/front_it.49.400.jpg",
-"negozio": "Lidl",
+"nome": "Mini Farfalle N°64",
+"marca": "Barilla",
+"qta": "500g",
+"prezzo": 1.39,
+"img": "https://images.openfoodfacts.org/images/products/807/680/952/3820/front_fr.18.400.jpg",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2024-11-29"
 },
 {
 "nome": "Mini Mince Pies",
@@ -6592,26 +6460,26 @@
 "data": "2024-11-30"
 },
 {
-"nome": "Mini cookies",
-"marca": "Milka",
-"qta": "110g",
-"prezzo": 3.27,
-"img": "https://images.openfoodfacts.org/images/products/762/220/113/7052/front_it.13.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"nome": "Mini croissant XXL",
+"marca": "Realforno",
+"qta": "250 g",
+"prezzo": 1.29,
+"img": "https://images.openfoodfacts.org/images/products/000/002/056/9938/front_it.10.400.jpg",
+"negozio": "Lidl",
+"citta": "Ivrea",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2026-07-10"
 },
 {
-"nome": "Mini grissini",
-"marca": "Le Veneziane",
-"qta": "250 g",
-"prezzo": 3.55,
-"img": "https://images.openfoodfacts.org/images/products/800/991/500/8905/front_it.11.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "Mint Syrup",
+"marca": "Fabbri",
+"qta": "560 ml",
+"prezzo": 5.29,
+"img": "https://images.openfoodfacts.org/images/products/800/178/015/0239/front_en.31.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2024-11-29"
 },
 {
 "nome": "Mirtilli",
@@ -6783,11 +6651,22 @@
 "marca": "Powerade",
 "qta": "500ml",
 "prezzo": 0.89,
-"img": "https://images.openfoodfacts.org/images/products/500/011/256/7892/front_it.55.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/500/011/256/7892/front_en.40.400.jpg",
 "negozio": "Aldi",
 "citta": "Vercelli",
 "paese": "IT",
 "data": "2026-09-20"
+},
+{
+"nome": "Morbidelli",
+"marca": "Sperlari",
+"qta": "320 g",
+"prezzo": 4.59,
+"img": "https://images.openfoodfacts.org/images/products/801/339/917/7019/front_it.17.400.jpg",
+"negozio": "Poli",
+"citta": "St. Michael - San Michele",
+"paese": "IT",
+"data": "2024-12-21"
 },
 {
 "nome": "More",
@@ -6977,17 +6856,6 @@
 "data": "2026-05-27"
 },
 {
-"nome": "N-Bucatini n°9",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/031/5097/front_fr.48.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Nascondini",
 "marca": "Mulino Bianco",
 "qta": "330 g",
@@ -7046,12 +6914,45 @@
 "nome": "Nescafe' Gran Aroma Decaff. solub. gr. 100",
 "marca": "Nescafé",
 "qta": "100g",
-"prezzo": 5.35,
+"prezzo": 6.0,
 "img": "https://images.openfoodfacts.org/images/products/000/008/000/0815/front_fr.8.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
+},
+{
+"nome": "Nescafe' Gran Aroma Solubile GR. 100",
+"marca": "Nescafé",
+"qta": "100 g",
+"prezzo": 5.95,
+"img": "https://images.openfoodfacts.org/images/products/000/008/000/0839/front_it.19.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nescafé classic decaf",
+"marca": "Nescafé",
+"qta": "100 g",
+"prezzo": 6.6,
+"img": "https://images.openfoodfacts.org/images/products/761/303/704/3914/front_en.11.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nescafé, Gold cappuccino, Cappuccino",
+"marca": "Cappuccino",
+"qta": "140 g",
+"prezzo": 4.0,
+"img": "https://images.openfoodfacts.org/images/products/303/371/004/7765/front_en.158.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Nesquik DUO",
@@ -7069,11 +6970,66 @@
 "marca": "Nestlé",
 "qta": "",
 "prezzo": 3.05,
-"img": "https://images.openfoodfacts.org/images/products/800/030/043/0271/front_en.3.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/800/030/043/0271/front_en.8.400.jpg",
 "negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "Nocciolata - Senza latte",
+"marca": "Rigoni di Asiago",
+"qta": "650 g",
+"prezzo": 9.0,
+"img": "https://images.openfoodfacts.org/images/products/805/257/509/0186/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nocciolata Crunchy",
+"marca": "Rigoni di Asiago",
+"qta": "",
+"prezzo": 5.5,
+"img": "https://images.openfoodfacts.org/images/products/805/257/509/0209/front_it.10.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nocciolata La Dark",
+"marca": "Rigoni di Asiago",
+"qta": "650g",
+"prezzo": 5.3,
+"img": "https://images.openfoodfacts.org/images/products/805/257/509/0179/front_en.26.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nocciolata bianca",
+"marca": "Rigoni di Asiago",
+"qta": "325g",
+"prezzo": 5.4,
+"img": "https://images.openfoodfacts.org/images/products/805/257/509/0223/front_it.19.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nocciolata crema al cacao e nocciolr",
+"marca": "Rigoni di Asiago",
+"qta": "650 g",
+"prezzo": 8.0,
+"img": "https://images.openfoodfacts.org/images/products/805/257/509/0148/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Nocciolata l'originale",
@@ -7187,14 +7143,14 @@
 },
 {
 "nome": "Nutella",
-"marca": "Ferrero",
-"qta": "950 g",
-"prezzo": 7.49,
-"img": "https://images.openfoodfacts.org/images/products/800/050/041/5573/front_it.46.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
+"marca": "Nutella Ferrero",
+"qta": "220g",
+"prezzo": 3.4,
+"img": "https://images.openfoodfacts.org/images/products/000/008/005/1411/front_en.43.400.jpg",
+"negozio": "Nino",
+"citta": "Lido di Jesolo",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2025-06-23"
 },
 {
 "nome": "Nutella",
@@ -7209,36 +7165,58 @@
 },
 {
 "nome": "Nutella",
-"marca": "Nutella Ferrero",
-"qta": "220g",
-"prezzo": 3.25,
-"img": "https://images.openfoodfacts.org/images/products/000/008/005/1411/front_en.43.400.jpg",
-"negozio": "Carrefour",
+"marca": "FERRERO",
+"qta": "750g",
+"prezzo": 7.5,
+"img": "https://images.openfoodfacts.org/images/products/800/050/039/8418/front_en.23.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
+"nome": "Nutella",
+"marca": "Ferrero",
+"qta": "950 g",
+"prezzo": 8.1,
+"img": "https://images.openfoodfacts.org/images/products/800/050/041/5573/front_it.46.400.jpg",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
 },
 {
-"nome": "Nutella",
-"marca": "FERRERO",
-"qta": "750g",
-"prezzo": 6.99,
-"img": "https://images.openfoodfacts.org/images/products/800/050/039/8418/front_en.23.400.jpg",
-"negozio": "Carrefour",
+"nome": "Nutella & Go!",
+"marca": "Ferrero",
+"qta": "",
+"prezzo": 3.49,
+"img": "https://images.openfoodfacts.org/images/products/800/050/030/1609/front_it.8.400.jpg",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "Nutella Monoporzioni",
+"marca": "Nutella",
+"qta": "90 g (6 x 15 g)",
+"prezzo": 1.6,
+"img": "https://images.openfoodfacts.org/images/products/000/008/094/6458/front_it.16.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Nutella Plant-Based",
 "marca": "Ferrero",
 "qta": "350 g",
-"prezzo": 4.85,
+"prezzo": 4.5,
 "img": "https://images.openfoodfacts.org/images/products/800/050/042/6494/front_en.101.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Nutella biscuits",
@@ -7406,6 +7384,17 @@
 "data": "2024-11-29"
 },
 {
+"nome": "Olio extra vergine di oliva italiano litro",
+"marca": "Pantaleo dal 1890",
+"qta": "1 l",
+"prezzo": 8.99,
+"img": "https://images.openfoodfacts.org/images/products/800/340/300/0457/front_it.8.400.jpg",
+"negozio": "Decò",
+"citta": "Mazara del Vallo",
+"paese": "IT",
+"data": "2024-09-16"
+},
+{
 "nome": "Olio extravergine",
 "marca": "Farchioni",
 "qta": "1l",
@@ -7470,17 +7459,6 @@
 "citta": "Portogruaro",
 "paese": "IT",
 "data": "2026-08-08"
-},
-{
-"nome": "Original",
-"marca": "Leerdammer",
-"qta": "160g",
-"prezzo": 3.07,
-"img": "https://images.openfoodfacts.org/images/products/872/180/040/0808/front_en.34.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
 },
 {
 "nome": "Original Tonic Water",
@@ -7549,17 +7527,6 @@
 "data": "2026-09-16"
 },
 {
-"nome": "PESTO SENZAGLIo",
-"marca": "Carrefour",
-"qta": "",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/801/266/603/6837/front_it.5.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Pagnotta con semi",
 "marca": "Lidl",
 "qta": "1x 746g",
@@ -7593,15 +7560,15 @@
 "data": "2025-08-28"
 },
 {
-"nome": "Palline arcobaleno",
-"marca": "Dr. Oetker",
-"qta": "60 g",
-"prezzo": 0.97,
-"img": "https://images.openfoodfacts.org/images/products/800/300/037/3602/front_it.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "Pam Avena e Cacao bevanda vegetale",
+"marca": "",
+"qta": "",
+"prezzo": 1.85,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2484/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2024-11-30"
 },
 {
 "nome": "Pan Bauletto",
@@ -7626,6 +7593,17 @@
 "data": "2026-09-20"
 },
 {
+"nome": "Pan di bacco",
+"marca": "",
+"qta": "",
+"prezzo": 22.0,
+"img": "https://images.openfoodfacts.org/images/products/800/105/820/2103/front_it.3.400.jpg",
+"negozio": "Menchetti",
+"citta": "Perugia",
+"paese": "IT",
+"data": "2026-12-24"
+},
+{
 "nome": "Pancake",
 "marca": "Eurospin",
 "qta": "",
@@ -7635,6 +7613,17 @@
 "citta": "Cisterna di Latina",
 "paese": "IT",
 "data": "2025-11-03"
+},
+{
+"nome": "Pancakes American breakfast",
+"marca": "Gecchele",
+"qta": "240 g",
+"prezzo": 1.95,
+"img": "https://images.openfoodfacts.org/images/products/801/585/412/3777/front_en.26.400.jpg",
+"negozio": "Oasi Tigre",
+"citta": "Mostacciano",
+"paese": "IT",
+"data": "2026-10-16"
 },
 {
 "nome": "Pandorino classico",
@@ -7681,15 +7670,15 @@
 "data": "2025-07-19"
 },
 {
-"nome": "Pane integrale tre cereali",
-"marca": "Gilli",
-"qta": "500 g",
-"prezzo": 4.8,
-"img": "https://images.openfoodfacts.org/images/products/801/267/800/0826/front_fr.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "Pane Proteico con semi di lino, girasole e sesamo",
+"marca": "Jaus",
+"qta": "",
+"prezzo": 1.99,
+"img": "https://images.openfoodfacts.org/images/products/405/807/773/6359/front_en.3.400.jpg",
+"negozio": "MD",
+"citta": "Pescara",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2026-12-27"
 },
 {
 "nome": "Pane morbido Integrale",
@@ -7712,6 +7701,17 @@
 "citta": "Castrolibero",
 "paese": "IT",
 "data": "2024-12-15"
+},
+{
+"nome": "Panettone",
+"marca": "Terre d'Italia",
+"qta": "",
+"prezzo": 12.99,
+"img": "https://images.openfoodfacts.org/images/products/801/266/650/7719/front_it.3.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
 },
 {
 "nome": "Panettone Glassuvetta senza canditi",
@@ -7791,15 +7791,15 @@
 "data": "2024-11-30"
 },
 {
-"nome": "Panettone glassato arancia e pistacchio",
-"marca": "Vergani",
-"qta": "",
-"prezzo": 13.99,
-"img": "https://images.openfoodfacts.org/images/products/800/211/401/8232/front_it.3.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
+"nome": "Panettone pere e cioccolato",
+"marca": "Galup",
+"qta": "750 g",
+"prezzo": 12.9,
+"img": "https://images.openfoodfacts.org/images/products/800/113/000/1709/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Panettone pesca, cioccolato e amaretto",
@@ -7901,28 +7901,6 @@
 "data": "2025-07-18"
 },
 {
-"nome": "Panna da cucina",
-"marca": "Latteria",
-"qta": "200ml",
-"prezzo": 0.79,
-"img": "https://images.openfoodfacts.org/images/products/405/648/989/2694/front_it.6.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Panna da montare",
-"marca": "Lidl",
-"qta": "",
-"prezzo": 1.19,
-"img": "https://images.openfoodfacts.org/images/products/405/648/923/0359/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Pansemì",
 "marca": "Matt",
 "qta": "100 gr",
@@ -7954,6 +7932,17 @@
 "citta": "Tre Fasci",
 "paese": "IT",
 "data": "2025-08-20"
+},
+{
+"nome": "Parmigiano reggiano dop",
+"marca": "Pam Panorama",
+"qta": "",
+"prezzo": 6.9,
+"img": "https://images.openfoodfacts.org/images/products/800/426/368/1886/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Parzialmente secremato",
@@ -8055,17 +8044,6 @@
 "data": "2024-07-24"
 },
 {
-"nome": "Pat. dixi Corn. gr105 S. carlo .",
-"marca": "San Carlo",
-"qta": "",
-"prezzo": 3.19,
-"img": "https://images.openfoodfacts.org/images/products/800/313/033/2753/front_fr.4.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Patate",
 "marca": "Deluxe",
 "qta": "1.5 kg",
@@ -8099,17 +8077,6 @@
 "data": "2024-08-25"
 },
 {
-"nome": "Patatine Rustica",
-"marca": "San Carlo",
-"qta": "",
-"prezzo": 2.95,
-"img": "https://images.openfoodfacts.org/images/products/800/313/014/5506/front_it.3.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Patatine gusto paprika",
 "marca": "Decò",
 "qta": "170 g",
@@ -8130,6 +8097,17 @@
 "citta": "Calenzano",
 "paese": "IT",
 "data": "2026-09-04"
+},
+{
+"nome": "Peanut Butter Creamy",
+"marca": "Fiorentini Alimentari SpA",
+"qta": "350 g",
+"prezzo": 3.85,
+"img": "https://images.openfoodfacts.org/images/products/800/288/500/3406/front_en.41.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Pecorino Romano DOP",
@@ -8187,6 +8165,17 @@
 "data": "2026-10-01"
 },
 {
+"nome": "Penne Rigate",
+"marca": "Combini Lidl",
+"qta": "",
+"prezzo": 0.79,
+"img": "https://images.openfoodfacts.org/images/products/405/648/979/7531/front_it.7.400.jpg",
+"negozio": "Lidl",
+"citta": "Campolessi",
+"paese": "IT",
+"data": "2026-12-22"
+},
+{
 "nome": "Penne Rigate Integrale",
 "marca": "Barilla",
 "qta": "500g",
@@ -8209,15 +8198,15 @@
 "data": "2026-06-29"
 },
 {
-"nome": "Pepe nero",
-"marca": "Ubena",
-"qta": "40 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/594/139/004/2001/front_it.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "Pennette rigate n.72",
+"marca": "Barilla",
+"qta": "500g",
+"prezzo": 1.15,
+"img": "https://images.openfoodfacts.org/images/products/807/680/208/5721/front_fr.27.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2024-11-29"
 },
 {
 "nome": "Peperoncino fiocchi",
@@ -8275,17 +8264,6 @@
 "data": "2025-12-07"
 },
 {
-"nome": "Pesto Genovese",
-"marca": "Barilla",
-"qta": "190 g (190 ml)",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/958/0762/front_de.55.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Pesto Lasagne Tofu",
 "marca": "Vemondo",
 "qta": "400g",
@@ -8341,17 +8319,6 @@
 "data": "2025-10-25"
 },
 {
-"nome": "Pesto alla Calabrese 190g",
-"marca": "Barilla",
-"qta": "190 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/951/7751/front_fr.426.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Pesto alla genovese",
 "marca": "LIDL",
 "qta": "",
@@ -8361,17 +8328,6 @@
 "citta": "San Giovanni la Punta",
 "paese": "IT",
 "data": "2026-11-01"
-},
-{
-"nome": "Pesto con “Pistacchio Verde di Bronte DOP”",
-"marca": "Carrefour",
-"qta": "120 g",
-"prezzo": 7.69,
-"img": "https://images.openfoodfacts.org/images/products/801/266/650/7054/front_it.3.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Pesto di pistacchio",
@@ -8396,17 +8352,6 @@
 "data": "2024-12-27"
 },
 {
-"nome": "Pesto genovese senza aglio 190g",
-"marca": "Barilla",
-"qta": "190 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/958/0724/front_fr.113.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Pesto senza aglio",
 "marca": "Alberti",
 "qta": "170 g",
@@ -8416,6 +8361,17 @@
 "citta": "Roma",
 "paese": "IT",
 "data": "2025-12-07"
+},
+{
+"nome": "Petits toasts aperitifs",
+"marca": "Deluxe",
+"qta": "130 g",
+"prezzo": 1.49,
+"img": "https://images.openfoodfacts.org/images/products/000/002/033/6363/front_en.16.400.jpg",
+"negozio": "Lidl",
+"citta": "Ivrea",
+"paese": "IT",
+"data": "2026-07-10"
 },
 {
 "nome": "Petto di tacchino arrosto",
@@ -8572,6 +8528,17 @@
 "data": "2025-01-10"
 },
 {
+"nome": "Pistacchio crema spalmabile",
+"marca": "Pam panorama",
+"qta": "190 g",
+"prezzo": 3.2,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/5561/front_it.6.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Pistaziencreme",
 "marca": "Deluxe",
 "qta": "190 g",
@@ -8608,12 +8575,12 @@
 "nome": "Più Gusto vivace pomodoro",
 "marca": "San Carlo",
 "qta": "150 g",
-"prezzo": 3.29,
+"prezzo": 1.49,
 "img": "https://images.openfoodfacts.org/images/products/800/313/012/7922/front_it.92.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"negozio": "Coop",
+"citta": "San Nicolò di Villola",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-07-02"
 },
 {
 "nome": "Plant-based chocolate dessert",
@@ -8803,17 +8770,6 @@
 "data": "2026-04-09"
 },
 {
-"nome": "Pralinés selection",
-"marca": "Piasten",
-"qta": "",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/400/028/177/6508/front_de.19.400.jpg",
-"negozio": "In's Mercato",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-12-01"
-},
-{
 "nome": "Preparato per purè",
 "marca": "Esselunga",
 "qta": "500 g",
@@ -8867,28 +8823,6 @@
 "citta": "Marore",
 "paese": "IT",
 "data": "2026-08-30"
-},
-{
-"nome": "Pringles Original",
-"marca": "Pringles",
-"qta": "175 g",
-"prezzo": 2.65,
-"img": "https://images.openfoodfacts.org/images/products/505/399/015/6009/front_fr.288.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Pringles paprika 175 gr",
-"marca": "Pringles",
-"qta": "175 g",
-"prezzo": 2.65,
-"img": "https://images.openfoodfacts.org/images/products/505/399/016/2734/front_it.9.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Pro High proteine crema dessert al cacao",
@@ -9012,6 +8946,17 @@
 "data": "2024-12-21"
 },
 {
+"nome": "Provolone",
+"marca": "PAM",
+"qta": "150 g",
+"prezzo": 2.3,
+"img": "https://images.openfoodfacts.org/images/products/800/426/391/9705/front_fr.10.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
+},
+{
 "nome": "Provolone piccante",
 "marca": "",
 "qta": "",
@@ -9045,28 +8990,6 @@
 "data": "2024-12-02"
 },
 {
-"nome": "Puddingpulver Vanillegeschmack",
-"marca": "Belbake",
-"qta": "38g",
-"prezzo": 0.75,
-"img": "https://images.openfoodfacts.org/images/products/405/648/954/6870/front_it.50.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Puffreis mit Schokolade",
-"marca": "kosta",
-"qta": "200g",
-"prezzo": 2.69,
-"img": "https://images.openfoodfacts.org/images/products/402/170/090/0021/front_en.105.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Puro strutto",
 "marca": "Forma",
 "qta": "220 g",
@@ -9089,26 +9012,15 @@
 "data": "2025-03-25"
 },
 {
-"nome": "Pâte à tartiner aux noisettes",
-"marca": "NussaChoco Nussa",
-"qta": "400g",
-"prezzo": 1.89,
-"img": "https://images.openfoodfacts.org/images/products/000/002/045/7105/front_fr.16.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Pâtes Farfalline",
 "marca": "Barilla",
 "qta": "500 g",
 "prezzo": 1.15,
 "img": "https://images.openfoodfacts.org/images/products/807/680/476/5591/front_it.71.400.jpg",
-"negozio": "Carrefour Express",
-"citta": "Siena",
+"negozio": "Carrefour Market",
+"citta": "Torino",
 "paese": "IT",
-"data": "2024-10-02"
+"data": "2024-11-29"
 },
 {
 "nome": "Pâtes spaghetti n°5 1kg",
@@ -9120,17 +9032,6 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-30"
-},
-{
-"nome": "Qualità Oro",
-"marca": "Lavazza",
-"qta": "2 x 250 g",
-"prezzo": 12.0,
-"img": "https://images.openfoodfacts.org/images/products/800/007/001/2233/front_it.16.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Qualità Rossa",
@@ -9149,7 +9050,7 @@
 "qta": "500g",
 "prezzo": 8.79,
 "img": "https://images.openfoodfacts.org/images/products/800/007/003/6253/front_fr.15.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
@@ -9199,28 +9100,6 @@
 "data": "2026-06-24"
 },
 {
-"nome": "Reginette",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.59,
-"img": "https://images.openfoodfacts.org/images/products/807/680/953/2938/front_it.8.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Ricard",
-"marca": "PERNOD RICARD France",
-"qta": "70 cl",
-"prezzo": 13.6,
-"img": "https://images.openfoodfacts.org/images/products/316/393/701/1000/front_fr.8.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
-},
-{
 "nome": "Ricotta magra",
 "marca": "lattebusche",
 "qta": "250 g",
@@ -9237,21 +9116,21 @@
 "qta": "500 g",
 "prezzo": 1.15,
 "img": "https://images.openfoodfacts.org/images/products/807/680/208/5738/front_en.3506.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
 },
 {
-"nome": "Ringo - Vaniglia",
-"marca": "Ringo",
-"qta": "165g",
-"prezzo": 4.12,
-"img": "https://images.openfoodfacts.org/images/products/801/335/599/9501/front_en.61.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
+"nome": "Riso",
+"marca": "PAM",
+"qta": "",
+"prezzo": 1.25,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2217/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Riso Roma",
@@ -9353,17 +9232,6 @@
 "data": "2024-05-16"
 },
 {
-"nome": "Ritz",
-"marca": "Crackers",
-"qta": "200g",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/500/039/602/1189/front_fr.17.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Ritz crackers",
 "marca": "mondelez",
 "qta": "220g",
@@ -9375,17 +9243,6 @@
 "data": "2025-12-07"
 },
 {
-"nome": "Rizos Sabor",
-"marca": "Cheetos",
-"qta": "100 g",
-"prezzo": 3.1,
-"img": "https://images.openfoodfacts.org/images/products/841/019/915/0905/front_es.57.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Roasted Red Peppers",
 "marca": "Freshona",
 "qta": "650g",
@@ -9395,17 +9252,6 @@
 "citta": "San Giovanni la Punta",
 "paese": "IT",
 "data": "2026-11-01"
-},
-{
-"nome": "Rustica",
-"marca": "San Carlo",
-"qta": "190 g",
-"prezzo": 3.49,
-"img": "https://images.openfoodfacts.org/images/products/800/313/014/4974/front_it.17.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "SALSA CURRY MANGO HEINZ 220ml",
@@ -9529,6 +9375,17 @@
 "data": "2025-12-07"
 },
 {
+"nome": "Salsa alla Taztziki",
+"marca": "Calvé",
+"qta": "257 g",
+"prezzo": 2.4,
+"img": "https://images.openfoodfacts.org/images/products/872/018/262/1634/front_it.3.400.jpg",
+"negozio": "Nino",
+"citta": "Lido di Jesolo",
+"paese": "IT",
+"data": "2025-06-23"
+},
+{
 "nome": "Salsa di soia",
 "marca": "Coop",
 "qta": "150 ml",
@@ -9543,12 +9400,12 @@
 "nome": "Salsa pronta di Datterino",
 "marca": "Agromonte",
 "qta": "330g",
-"prezzo": 1.9,
+"prezzo": 1.5,
 "img": "https://images.openfoodfacts.org/images/products/803/281/724/5185/front_it.45.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"negozio": "Poli",
+"citta": "St. Michael - San Michele",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2025-01-18"
 },
 {
 "nome": "Salsa pronta di Pomodoro datterino",
@@ -9560,17 +9417,6 @@
 "citta": "Rentsch - Rencio",
 "paese": "IT",
 "data": "2024-12-27"
-},
-{
-"nome": "Salsa pronta di ciliegino giallo",
-"marca": "Agromonte",
-"qta": "360 g",
-"prezzo": 2.19,
-"img": "https://images.openfoodfacts.org/images/products/803/281/724/8100/front_it.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
 },
 {
 "nome": "Salsa pronta di pomodoro ciliegino",
@@ -9626,17 +9472,6 @@
 "citta": "Milano",
 "paese": "IT",
 "data": "2026-09-15"
-},
-{
-"nome": "Santa Lucia Tris Mozzarella",
-"marca": "Galbani",
-"qta": "600 g",
-"prezzo": 3.49,
-"img": "https://images.openfoodfacts.org/images/products/800/043/013/5329/front_it.53.400.jpg",
-"negozio": "Decò",
-"citta": "Mazara del Vallo",
-"paese": "IT",
-"data": "2025-07-18"
 },
 {
 "nome": "Santa lucia",
@@ -9727,17 +9562,6 @@
 "data": "2026-09-30"
 },
 {
-"nome": "Schiaccianoci",
-"marca": "Mulino Bianco",
-"qta": "300g",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/807/680/957/8578/front_it.17.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Schoko Bons",
 "marca": "Kinder",
 "qta": "125 g",
@@ -9758,6 +9582,17 @@
 "citta": "Rentsch - Rencio",
 "paese": "IT",
 "data": "2024-05-16"
+},
+{
+"nome": "Sciroppo GRANATINA",
+"marca": "Carrefour",
+"qta": "",
+"prezzo": 2.79,
+"img": "https://images.openfoodfacts.org/images/products/801/266/600/9466/front_fr.8.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
 },
 {
 "nome": "Sciroppo Tamarindo",
@@ -9782,11 +9617,33 @@
 "data": "2024-11-29"
 },
 {
+"nome": "Sciroppo alla menta con menta piemonte",
+"marca": "Carrefour",
+"qta": "",
+"prezzo": 2.79,
+"img": "https://images.openfoodfacts.org/images/products/801/266/600/9459/front_fr.3.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
 "nome": "Sciroppo di latte di mandorle",
 "marca": "Carrefour",
 "qta": "",
 "prezzo": 4.19,
 "img": "https://images.openfoodfacts.org/images/products/801/266/605/8464/front_it.3.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
+"nome": "Sciroppo mandorla Fabbri",
+"marca": "Fabbri",
+"qta": "560ml",
+"prezzo": 6.49,
+"img": "https://images.openfoodfacts.org/images/products/800/178/015/0031/front_fr.13.400.jpg",
 "negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
@@ -9819,7 +9676,7 @@
 "marca": "Vemondo",
 "qta": "200 g",
 "prezzo": 2.29,
-"img": "https://images.openfoodfacts.org/images/products/405/648/923/0403/front_it.59.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/405/648/923/0403/front_en.35.400.jpg",
 "negozio": "Lidl",
 "citta": "Vercelli",
 "paese": "IT",
@@ -9947,17 +9804,6 @@
 "data": "2024-12-28"
 },
 {
-"nome": "Settembrini mb 300g",
-"marca": "Mulino Bianco",
-"qta": "300 g",
-"prezzo": 4.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/958/0694/front_fr.51.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Sfiziosa",
 "marca": "Conad",
 "qta": "100 g",
@@ -9991,6 +9837,17 @@
 "data": "2025-08-09"
 },
 {
+"nome": "Sfoglie croccanti",
+"marca": "Certosa By lidl",
+"qta": "180 g",
+"prezzo": 1.09,
+"img": "https://images.openfoodfacts.org/images/products/000/002/000/2091/front_it.25.400.jpg",
+"negozio": "Lidl",
+"citta": "Ivrea",
+"paese": "IT",
+"data": "2026-07-10"
+},
+{
 "nome": "Shrimp Tails Boiled",
 "marca": "Crustitalia",
 "qta": "",
@@ -10013,15 +9870,15 @@
 "data": "2026-08-22"
 },
 {
-"nome": "Snickers",
-"marca": "Mars",
-"qta": "350 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/590/095/131/1123/front_fr.10.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
+"nome": "Soft Amaretti Virginia 600 GR",
+"marca": "Virginia",
+"qta": "500 g",
+"prezzo": 8.99,
+"img": "https://images.openfoodfacts.org/images/products/800/131/104/3603/front_fr.8.400.jpg",
+"negozio": "Autogrill",
+"citta": "Salbertrand",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2024-11-29"
 },
 {
 "nome": "Soia",
@@ -10038,12 +9895,23 @@
 "nome": "Soia",
 "marca": "alpro",
 "qta": "500 ml",
-"prezzo": 1.69,
+"prezzo": 1.45,
 "img": "https://images.openfoodfacts.org/images/products/541/118/851/3469/front_it.38.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
+},
+{
+"nome": "Soia Bevanda Vegetale - Leche Bebida De Soja",
+"marca": "Pam",
+"qta": "",
+"prezzo": 1.25,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2514/front_it.4.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Soia con calcio",
@@ -10060,12 +9928,12 @@
 "nome": "Soja ohne Zucker",
 "marca": "alpro",
 "qta": "1 l",
-"prezzo": 2.59,
+"prezzo": 2.4,
 "img": "https://images.openfoodfacts.org/images/products/541/118/811/5496/front_en.163.400.jpg",
-"negozio": "Carrefour Market",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-11-29"
+"data": "2024-11-30"
 },
 {
 "nome": "Sojasun Bifidus Limone",
@@ -10128,10 +9996,32 @@
 "qta": "1000 ml",
 "prezzo": 0.99,
 "img": "https://images.openfoodfacts.org/images/products/800/829/500/1940/front_it.30.400.jpg",
-"negozio": "In's Mercato",
+"negozio": "In's Supermercati",
+"citta": "Bra",
+"paese": "IT",
+"data": "2024-08-08"
+},
+{
+"nome": "Soya classico",
+"marca": "Valsoia",
+"qta": "",
+"prezzo": 2.1,
+"img": "https://images.openfoodfacts.org/images/products/800/604/025/0964/front_fr.15.400.jpg",
+"negozio": "Pam",
 "citta": "Torino",
 "paese": "IT",
-"data": "2024-12-01"
+"data": "2024-11-30"
+},
+{
+"nome": "Soya light",
+"marca": "Valsoia",
+"qta": "1000 ml",
+"prezzo": 2.55,
+"img": "https://images.openfoodfacts.org/images/products/800/604/025/1015/front_it.22.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "Soya morbido",
@@ -10200,17 +10090,6 @@
 "data": "2024-09-30"
 },
 {
-"nome": "Spaghettini N°3",
-"marca": "Barilla",
-"qta": "500 g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/019/5033/front_en.158.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Spaghettoni Dedicato Integrale n.110 Granoro",
 "marca": "Granoro",
 "qta": "",
@@ -10227,18 +10106,7 @@
 "qta": "500 g",
 "prezzo": 1.15,
 "img": "https://images.openfoodfacts.org/images/products/807/680/019/5071/front_bg.17.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "Spaghettoni n°",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/019/5088/front_it.10.400.jpg",
-"negozio": "Carrefour",
+"negozio": "Carrefour Market",
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
@@ -10253,17 +10121,6 @@
 "citta": "Roma",
 "paese": "IT",
 "data": "2025-12-07"
-},
-{
-"nome": "Specialità cellentani",
-"marca": "Barilla",
-"qta": "500 g",
-"prezzo": 1.59,
-"img": "https://images.openfoodfacts.org/images/products/807/680/951/8611/front_it.17.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Speck e brie con crostini",
@@ -10390,12 +10247,45 @@
 "nome": "Succo ananas",
 "marca": "Carrefour",
 "qta": "1l",
-"prezzo": 1.55,
+"prezzo": 1.23,
 "img": "https://images.openfoodfacts.org/images/products/801/266/605/6835/front_it.3.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
+"negozio": "Supermercato Carrefour Express",
+"citta": "Roma",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2024-08-21"
+},
+{
+"nome": "Succo di mela, lime e zenzero bio",
+"marca": "Despar",
+"qta": "0,5 l",
+"prezzo": 2.49,
+"img": "https://images.openfoodfacts.org/images/products/800/130/015/2088/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
+"nome": "Succo di mela, mango e passion fruit bio",
+"marca": "Despar",
+"qta": "500 ml",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/800/130/015/2231/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
+"nome": "Succo di pompelmo bio",
+"marca": "Despar premium",
+"qta": "500 ml",
+"prezzo": 2.49,
+"img": "https://images.openfoodfacts.org/images/products/800/130/015/2101/front_it.21.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
 },
 {
 "nome": "Sugo al pomodoro",
@@ -10440,17 +10330,6 @@
 "citta": "Milano",
 "paese": "IT",
 "data": "2026-12-18"
-},
-{
-"nome": "Tagliata vegetale",
-"marca": "Vemondo",
-"qta": "160 g",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/405/648/979/5827/front_it.28.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "Tagliolini",
@@ -10659,7 +10538,7 @@
 "negozio": "Decò",
 "citta": "Mazara del Vallo",
 "paese": "IT",
-"data": "2025-07-18"
+"data": "2024-09-28"
 },
 {
 "nome": "Tonno all'olio d'oliva",
@@ -10728,17 +10607,6 @@
 "data": "2024-12-13"
 },
 {
-"nome": "Tortiglioni - Barilla",
-"marca": "Barilla",
-"qta": "500g",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/807/680/208/5837/front_en.145.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "Tortiglioni No 83",
 "marca": "barilla",
 "qta": "1000g",
@@ -10770,17 +10638,6 @@
 "citta": "Rentsch - Rencio",
 "paese": "IT",
 "data": "2024-12-27"
-},
-{
-"nome": "Tostato classico caffè macinato ideale per moka",
-"marca": "Illy",
-"qta": "250 g",
-"prezzo": 7.69,
-"img": "https://images.openfoodfacts.org/images/products/800/375/391/5050/front_it.59.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "Tramezzini con pomodorini ceci e olive taggiasche",
@@ -10849,6 +10706,17 @@
 "data": "2026-08-27"
 },
 {
+"nome": "Tuc Original",
+"marca": "Mondelēz",
+"qta": "100 gram",
+"prezzo": 3.5,
+"img": "https://images.openfoodfacts.org/images/products/541/004/100/1204/front_en.520.400.jpg",
+"negozio": "Autogrill",
+"citta": "Salbertrand",
+"paese": "IT",
+"data": "2024-11-29"
+},
+{
 "nome": "Tuc original 2 sachets de 75g",
 "marca": "Tuc",
 "qta": "150 g",
@@ -10882,15 +10750,15 @@
 "data": "2024-11-29"
 },
 {
-"nome": "UHT milk 1.5%",
-"marca": "Milbona",
-"qta": "1l",
-"prezzo": 0.89,
-"img": "https://images.openfoodfacts.org/images/products/405/648/910/8122/front_en.62.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
+"nome": "Uova",
+"marca": "Spar",
+"qta": "",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/800/130/064/3753/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
 "paese": "IT",
-"data": "2024-11-30"
+"data": "2026-12-26"
 },
 {
 "nome": "Uova fresche",
@@ -11095,7 +10963,7 @@
 "marca": "",
 "qta": "",
 "prezzo": 1.2,
-"img": "https://images.openfoodfacts.org/images/products/801/584/600/0796/front_it.3.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/801/584/600/0802/front_it.3.400.jpg",
 "negozio": "Nino",
 "citta": "Lido di Jesolo",
 "paese": "IT",
@@ -11106,7 +10974,7 @@
 "marca": "",
 "qta": "",
 "prezzo": 1.2,
-"img": "https://images.openfoodfacts.org/images/products/801/584/600/0802/front_it.3.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/801/584/600/0796/front_it.3.400.jpg",
 "negozio": "Nino",
 "citta": "Lido di Jesolo",
 "paese": "IT",
@@ -11234,6 +11102,17 @@
 "data": "2025-06-23"
 },
 {
+"nome": "Yogurt bianco magro",
+"marca": "Parmalat",
+"qta": "2 x 125 g",
+"prezzo": 1.09,
+"img": "https://images.openfoodfacts.org/images/products/800/258/032/4509/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
+},
+{
 "nome": "Yogurt biologico intero da latte fieno STG - 150g - caffè",
 "marca": "Yogurt",
 "qta": "150 g",
@@ -11289,6 +11168,17 @@
 "data": "2026-09-03"
 },
 {
+"nome": "Yogurt caffè",
+"marca": "",
+"qta": "",
+"prezzo": 1.2,
+"img": "https://images.openfoodfacts.org/images/products/801/584/600/0826/front_it.3.400.jpg",
+"negozio": "Nino",
+"citta": "Lido di Jesolo",
+"paese": "IT",
+"data": "2025-06-23"
+},
+{
 "nome": "Yogurt colato greco 10% grassi",
 "marca": "Bennet",
 "qta": "150 g",
@@ -11320,6 +11210,17 @@
 "citta": "Rentsch - Rencio",
 "paese": "IT",
 "data": "2025-02-06"
+},
+{
+"nome": "Yogurt frutti di bosco",
+"marca": "",
+"qta": "",
+"prezzo": 1.2,
+"img": "https://images.openfoodfacts.org/images/products/801/584/600/0819/front_it.3.400.jpg",
+"negozio": "Nino",
+"citta": "Lido di Jesolo",
+"paese": "IT",
+"data": "2025-06-23"
 },
 {
 "nome": "Yogurt greco",
@@ -11364,6 +11265,17 @@
 "citta": "St. Pauls - San Paolo",
 "paese": "IT",
 "data": "2024-12-16"
+},
+{
+"nome": "Yogurt intero bianco naturale",
+"marca": "Parmalat",
+"qta": "2 x 125 g",
+"prezzo": 1.09,
+"img": "https://images.openfoodfacts.org/images/products/800/258/032/4493/front_it.3.400.jpg",
+"negozio": "Eurospar",
+"citta": "Trieste",
+"paese": "IT",
+"data": "2026-12-26"
 },
 {
 "nome": "Yogurt intero mirtilli neri",
@@ -11498,28 +11410,6 @@
 "data": "2026-08-23"
 },
 {
-"nome": "Zucchero bianco",
-"marca": "Belbake",
-"qta": "1 kg",
-"prezzo": 1.15,
-"img": "https://images.openfoodfacts.org/images/products/405/648/923/3251/front_it.27.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "Zucchero di canna",
-"marca": "Belbake",
-"qta": "",
-"prezzo": 1.19,
-"img": "https://images.openfoodfacts.org/images/products/405/648/952/4274/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Zuppa di farro e legumi",
 "marca": "Colfiorito",
 "qta": "400g",
@@ -11542,17 +11432,6 @@
 "data": "2026-01-20"
 },
 {
-"nome": "Zymil - Latte senza Lattosio",
-"marca": "Zymil",
-"qta": "1 L",
-"prezzo": 1.89,
-"img": "https://images.openfoodfacts.org/images/products/800/258/000/4166/front_en.74.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Zymil Benefit vitamina B12",
 "marca": "Parmalat",
 "qta": "1l",
@@ -11572,7 +11451,7 @@
 "negozio": "Decò",
 "citta": "Mazara del Vallo",
 "paese": "IT",
-"data": "2024-09-28"
+"data": "2024-09-12"
 },
 {
 "nome": "albicocche essiccate al sole",
@@ -11591,17 +11470,6 @@
 "qta": "1 l",
 "prezzo": 14.99,
 "img": "https://images.openfoodfacts.org/images/products/800/971/011/4108/front_fr.9.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
-"nome": "bevanda cocco e riso",
-"marca": "Vemondo",
-"qta": "1 l e",
-"prezzo": 1.59,
-"img": "https://images.openfoodfacts.org/images/products/405/648/946/9568/front_it.42.400.jpg",
 "negozio": "Lidl",
 "citta": "Torino",
 "paese": "IT",
@@ -11652,17 +11520,6 @@
 "data": "2024-12-01"
 },
 {
-"nome": "confettura extra di pesche di Romagna IGP",
-"marca": "Conad",
-"qta": "340 g",
-"prezzo": 2.52,
-"img": "https://images.openfoodfacts.org/images/products/000/008/045/9668/front_it.4.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
-"paese": "IT",
-"data": "2025-12-07"
-},
-{
 "nome": "cornflakes",
 "marca": "fuchs",
 "qta": "500 g",
@@ -11674,17 +11531,6 @@
 "data": "2024-12-27"
 },
 {
-"nome": "decaf",
-"marca": "Lavazza",
-"qta": "",
-"prezzo": 4.15,
-"img": "https://images.openfoodfacts.org/images/products/800/007/001/1281/front_fr.11.400.jpg",
-"negozio": "Carrefour",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
 "nome": "drink riso e cocco",
 "marca": "Carrefour BIO",
 "qta": "1l",
@@ -11694,6 +11540,17 @@
 "citta": "Torino",
 "paese": "IT",
 "data": "2024-11-29"
+},
+{
+"nome": "farro bevanda vegetale",
+"marca": "PAM",
+"qta": "1L",
+"prezzo": 1.85,
+"img": "https://images.openfoodfacts.org/images/products/800/426/392/2491/front_it.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "formaggio",
@@ -11773,15 +11630,15 @@
 "data": "2026-09-05"
 },
 {
-"nome": "latte intero da agricoltura biologica",
-"marca": "Centrale del Latte di Roma",
-"qta": "1 l",
-"prezzo": 2.39,
-"img": "https://images.openfoodfacts.org/images/products/800/166/350/0519/front_it.3.400.jpg",
-"negozio": "Conad",
-"citta": "Roma",
+"nome": "latte intero uht",
+"marca": "Granarolo",
+"qta": "1 litro",
+"prezzo": 1.75,
+"img": "https://images.openfoodfacts.org/images/products/800/267/016/9607/front_it.34.400.jpg",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
-"data": "2025-12-07"
+"data": "2024-11-30"
 },
 {
 "nome": "latte microfiltrato intero biologico",
@@ -11894,17 +11751,6 @@
 "data": "2024-12-01"
 },
 {
-"nome": "panna FreeFrom lidl",
-"marca": "latteria",
-"qta": "200 mL",
-"prezzo": 0.89,
-"img": "https://images.openfoodfacts.org/images/products/405/648/909/8973/front_en.31.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "passata rustica",
 "marca": "Cirio",
 "qta": "680g",
@@ -11914,6 +11760,17 @@
 "citta": "Roma",
 "paese": "IT",
 "data": "2026-01-28"
+},
+{
+"nome": "peanut butter",
+"marca": "Save",
+"qta": "510g",
+"prezzo": 6.45,
+"img": "https://images.openfoodfacts.org/images/products/931/209/133/1811/front_nl.3.400.jpg",
+"negozio": "Pam",
+"citta": "Torino",
+"paese": "IT",
+"data": "2024-11-30"
 },
 {
 "nome": "pesto di carciofi con pistacchi",
@@ -11980,17 +11837,6 @@
 "citta": "Valle Olona",
 "paese": "IT",
 "data": "2026-03-07"
-},
-{
-"nome": "rodeo",
-"marca": "San Carlo",
-"qta": "120g",
-"prezzo": 3.19,
-"img": "https://images.openfoodfacts.org/images/products/800/313/033/2791/front_it.18.400.jpg",
-"negozio": "Autogrill",
-"citta": "Salbertrand",
-"paese": "IT",
-"data": "2024-11-29"
 },
 {
 "nome": "semi di sesamo",
@@ -12070,17 +11916,6 @@
 "data": "2025-08-21"
 },
 {
-"nome": "stracchino",
-"marca": "",
-"qta": "",
-"prezzo": 1.39,
-"img": "https://images.openfoodfacts.org/images/products/800/267/001/0367/front_it.3.400.jpg",
-"negozio": "Lidl",
-"citta": "San Giovanni la Punta",
-"paese": "IT",
-"data": "2026-11-01"
-},
-{
 "nome": "taralli ai semi di finocchio",
 "marca": "Compagnia dei panettieri",
 "qta": "400 g",
@@ -12128,21 +11963,10 @@
 "nome": "twix",
 "marca": "Twix",
 "qta": "150g",
-"prezzo": 2.09,
+"prezzo": 2.2,
 "img": "https://images.openfoodfacts.org/images/products/500/015/955/9362/front_fr.82.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-29"
-},
-{
-"nome": "uova grandi allevate a terra",
-"marca": "terra",
-"qta": "",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/000/002/016/5567/front_it.14.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
+"negozio": "Pam",
+"citta": "Cavoretto",
 "paese": "IT",
 "data": "2024-11-30"
 },
@@ -12156,17 +11980,6 @@
 "citta": "Vercelli",
 "paese": "IT",
 "data": "2026-09-30"
-},
-{
-"nome": "vegan Medaglioni with spinach, broccoli and olives",
-"marca": "Vemondo",
-"qta": "250 g",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/000/002/096/9233/front_hr.49.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
 },
 {
 "nome": "veganer Hirtengenuss",
@@ -12235,17 +12048,6 @@
 "data": "2024-12-10"
 },
 {
-"nome": "Бял шоколад",
-"marca": "Milka",
-"qta": "100g",
-"prezzo": 1.39,
-"img": "https://images.openfoodfacts.org/images/products/402/570/000/1962/front_en.121.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
-},
-{
 "nome": "Оризов бар от кафяв пълнозърнест ориз с бял шоколад",
 "marca": "RiceUp",
 "qta": "18 g",
@@ -12268,15 +12070,15 @@
 "data": "2026-11-06"
 },
 {
-"nome": "Хомогенизирано пълномаслено краве мляко 3.5%",
-"marca": "Milbona",
-"qta": "1 L",
-"prezzo": 0.99,
-"img": "https://images.openfoodfacts.org/images/products/405/648/910/8160/front_hu.44.400.jpg",
-"negozio": "Lidl",
-"citta": "Torino",
-"paese": "IT",
-"data": "2024-11-30"
+"nome": "+proteina skyr style",
+"marca": "alpro",
+"qta": "400 g",
+"prezzo": 2.86,
+"img": "https://images.openfoodfacts.org/images/products/541/118/813/7368/front_es.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "-LIPT.THE NOIR EARL GREY 20S",
@@ -12290,17 +12092,6 @@
 "data": "2026-12-09"
 },
 {
-"nome": "100% ALPINE MILK Chocolat au Lait, 100% au Lait CH",
-"marca": "Milka",
-"qta": "250 g",
-"prezzo": 3.79,
-"img": "https://images.openfoodfacts.org/images/products/762/220/225/7759/front_nl.20.400.jpg",
-"negozio": "Supeco",
-"citta": "Barcelona",
-"paese": "ES",
-"data": "2025-11-08"
-},
-{
 "nome": "180G LT NOISETTE COTE D OR",
 "marca": "Côte d'Or",
 "qta": "180g",
@@ -12310,17 +12101,6 @@
 "citta": "Sceaux",
 "paese": "FR",
 "data": "2026-12-14"
-},
-{
-"nome": "25 cl Red Bull - Energy Drink",
-"marca": "Red Bull GmbH",
-"qta": "250 ml",
-"prezzo": 1.35,
-"img": "https://images.openfoodfacts.org/images/products/900/249/020/5973/front_fr.103.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
 },
 {
 "nome": "300G DRAGÖLO HARIBO",
@@ -12367,17 +12147,6 @@
 "data": "2025-02-26"
 },
 {
-"nome": "ALPRO sojadrink choco",
-"marca": "alpro",
-"qta": "1L",
-"prezzo": 2.17,
-"img": "https://images.openfoodfacts.org/images/products/541/118/811/5458/front_es.265.400.jpg",
-"negozio": "Carrefour",
-"citta": "Berchem-Sainte-Agathe - Sint-A",
-"paese": "BE",
-"data": "2025-02-26"
-},
-{
 "nome": "Activia",
 "marca": "Danone",
 "qta": "4 x 155 g",
@@ -12389,22 +12158,22 @@
 "data": "2026-04-23"
 },
 {
-"nome": "Activia Ballaststoffe - XXL 8er-Pack",
+"nome": "Activia Fibres Multi céréales",
 "marca": "Danone",
-"qta": "920 g (8 x 115 g)",
-"prezzo": 3.33,
-"img": "https://images.openfoodfacts.org/images/products/400/970/004/5058/front_de.5.400.jpg",
-"negozio": "Lidl",
-"citta": "Münster",
-"paese": "DE",
-"data": "2026-09-26"
+"qta": "4 x 120 g",
+"prezzo": 2.27,
+"img": "https://images.openfoodfacts.org/images/products/303/349/206/0532/front_fr.5.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
-"nome": "Activia Kéfir pêche passion",
-"marca": "Danone",
-"qta": "4 x 125 g",
-"prezzo": 2.56,
-"img": "https://images.openfoodfacts.org/images/products/303/349/211/9377/front_fr.6.400.jpg",
+"nome": "Activia Kéfir fraise framboise",
+"marca": "Activia",
+"qta": "4x125g",
+"prezzo": 2.55,
+"img": "https://images.openfoodfacts.org/images/products/303/349/211/9384/front_fr.3.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -12422,11 +12191,11 @@
 "data": "2026-12-09"
 },
 {
-"nome": "Activia bifidus cereales saveur noix 120 g x 4",
+"nome": "Activia bifidus cereales quinoa noisette 120 g x 4",
 "marca": "Activia",
 "qta": "0.48 kg",
-"prezzo": 2.12,
-"img": "https://images.openfoodfacts.org/images/products/303/349/123/5382/front_fr.78.400.jpg",
+"prezzo": 1.95,
+"img": "https://images.openfoodfacts.org/images/products/303/349/123/5405/front_fr.82.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -12452,7 +12221,7 @@
 "negozio": "Delhaize",
 "citta": "Jette",
 "paese": "BE",
-"data": "2026-07-12"
+"data": "2026-09-11"
 },
 {
 "nome": "Advanced Care Go Fresh",
@@ -12530,17 +12299,6 @@
 "citta": "Alacant / Alicante",
 "paese": "ES",
 "data": "2026-05-27"
-},
-{
-"nome": "Alpro Fermentiertes Sojaprodukt, Erdbeere, Skyr style 400g",
-"marca": "Danone Belux nv",
-"qta": "0.4 kg",
-"prezzo": 2.92,
-"img": "https://images.openfoodfacts.org/images/products/541/118/812/8649/front_de.371.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Alpro Fermentiertes Sojaprodukt, Kirsche 500g",
@@ -12631,17 +12389,6 @@
 "data": "2025-01-12"
 },
 {
-"nome": "Avena cremosa",
-"marca": "alpro",
-"qta": "500 ml",
-"prezzo": 1.37,
-"img": "https://images.openfoodfacts.org/images/products/541/118/813/0635/front_it.13.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Balla-Balla",
 "marca": "Haribo",
 "qta": "300g",
@@ -12653,26 +12400,26 @@
 "data": "2026-10-08"
 },
 {
-"nome": "Barilla Collezione Fusilli Nº98 italienisch Nudeln",
-"marca": "Barilla",
-"qta": "500 g",
-"prezzo": 1.69,
-"img": "https://images.openfoodfacts.org/images/products/807/680/208/5981/front_en.44.400.jpg",
-"negozio": "Consum",
-"citta": "València",
-"paese": "ES",
-"data": "2026-02-06"
-},
-{
 "nome": "Barilla sauce pesto rustico basilic & olives 200g",
 "marca": "Barilla",
 "qta": "200 g",
 "prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/958/0458/front_fr.48.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/807/680/958/0458/front_en.62.400.jpg",
 "negozio": "EDEKA",
 "citta": "Hamburg",
 "paese": "DE",
 "data": "2026-12-15"
+},
+{
+"nome": "Barista Haver (new)",
+"marca": "alpro",
+"qta": "750 ml",
+"prezzo": 1.88,
+"img": "https://images.openfoodfacts.org/images/products/541/118/813/9348/front_en.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Barista Not Milk",
@@ -12706,17 +12453,6 @@
 "citta": "Dahme/Mark",
 "paese": "DE",
 "data": "2026-10-02"
-},
-{
-"nome": "Beanz in Tomatensauce ohne Zuckerzusatz",
-"marca": "Heinz",
-"qta": "415g",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/871/570/011/1094/front_de.65.400.jpg",
-"negozio": "Kaufland",
-"citta": "Strausberg",
-"paese": "DE",
-"data": "2026-08-18"
 },
 {
 "nome": "Beanz in a rich tomato sauce",
@@ -12763,15 +12499,26 @@
 "data": "2026-12-09"
 },
 {
-"nome": "Biscuits NUTELLA B-ready Noisettes et Cacao x6 - 132g",
-"marca": "Nutella",
-"qta": "132 g",
-"prezzo": 2.59,
-"img": "https://images.openfoodfacts.org/images/products/800/050/022/7848/front_en.455.400.jpg",
-"negozio": "Kaufland",
-"citta": "Berlin",
-"paese": "DE",
-"data": "2026-08-22"
+"nome": "Beurre Tendre Doux",
+"marca": "Président",
+"qta": "125 g",
+"prezzo": 2.08,
+"img": "https://images.openfoodfacts.org/images/products/322/802/200/0243/front_en.66.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Beurre tendre doux",
+"marca": "Président",
+"qta": "250g",
+"prezzo": 3.16,
+"img": "https://images.openfoodfacts.org/images/products/315/525/120/5524/front_fr.152.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Biscuits Nutella & Go x2 packs - 104g",
@@ -12796,6 +12543,17 @@
 "data": "2026-09-17"
 },
 {
+"nome": "Body Lotion",
+"marca": "Nivea",
+"qta": "400 ml",
+"prezzo": 4.99,
+"img": "https://images.openbeautyfacts.org/images/products/400/600/008/3810/front_en.3.400.jpg",
+"negozio": "EDEKA",
+"citta": "Fellbach",
+"paese": "DE",
+"data": "2026-09-19"
+},
+{
 "nome": "Bohemian Raspberry Vegan",
 "marca": "Ben & Jerry's",
 "qta": "403g",
@@ -12805,17 +12563,6 @@
 "citta": "Winterslag",
 "paese": "BE",
 "data": "2026-02-25"
-},
-{
-"nome": "Bonded",
-"marca": "Jack Daniels",
-"qta": "700ml",
-"prezzo": 49.99,
-"img": "https://images.openfoodfacts.org/images/products/509/987/302/3358/front_de.3.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
 },
 {
 "nome": "Bouillon de poule",
@@ -12928,6 +12675,17 @@
 "data": "2026-12-09"
 },
 {
+"nome": "Cafe PREMIUM D'AROME",
+"marca": "Segafredo",
+"qta": "500 g",
+"prezzo": 12.63,
+"img": "https://images.openfoodfacts.org/images/products/800/341/034/9327/front_fr.21.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "Caffe Verona Ristretto",
 "marca": "Nespresso",
 "qta": "10",
@@ -12961,17 +12719,6 @@
 "data": "2026-12-19"
 },
 {
-"nome": "Camembert l'extra fondant",
-"marca": "Président",
-"qta": "250 g",
-"prezzo": 2.53,
-"img": "https://images.openfoodfacts.org/images/products/322/802/220/0032/front_fr.29.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Capsules NESCAFE DOLCE GUSTO Double Espresso x16",
 "marca": "Nescafé",
 "qta": "136 g",
@@ -12981,6 +12728,28 @@
 "citta": "Saint-Loup",
 "paese": "FR",
 "data": "2026-12-09"
+},
+{
+"nome": "Capsules NESCAFE DOLCE GUSTO NESQUIK x16",
+"marca": "Nescafé",
+"qta": "256 g",
+"prezzo": 4.55,
+"img": "https://images.openfoodfacts.org/images/products/761/303/316/2220/front_fr.396.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Capsules compatibles Nespresso Biodégradable Bio - Caraibes",
+"marca": "Lobodis",
+"qta": "",
+"prezzo": 5.29,
+"img": "https://images.openfoodfacts.org/images/products/337/622/112/1426/front_fr.3.400.jpg",
+"negozio": "Franprix",
+"citta": "Paris",
+"paese": "FR",
+"data": "2026-12-14"
 },
 {
 "nome": "Carré Gourmet",
@@ -13093,6 +12862,17 @@
 "data": "2026-04-17"
 },
 {
+"nome": "Chips saveur poulet rôti",
+"marca": "Lay's",
+"qta": "135g",
+"prezzo": 1.36,
+"img": "https://images.openfoodfacts.org/images/products/316/893/017/5186/front_fr.9.400.jpg",
+"negozio": "Intermarché",
+"citta": "Villeurbanne",
+"paese": "FR",
+"data": "2026-12-23"
+},
+{
 "nome": "Chocapic",
 "marca": "Nestlé",
 "qta": "750 g",
@@ -13107,12 +12887,23 @@
 "nome": "Choco Brookie",
 "marca": "Milka",
 "qta": "152g",
-"prezzo": 3.8,
+"prezzo": 2.88,
 "img": "https://images.openfoodfacts.org/images/products/762/220/152/1059/front_fr.39.400.jpg",
-"negozio": "Shop n Go",
-"citta": "Ixelles - Elsene",
-"paese": "BE",
-"data": "2025-02-02"
+"negozio": "E.Leclerc",
+"citta": "Levallois-Perret",
+"paese": "FR",
+"data": "2026-12-21"
+},
+{
+"nome": "Choco Brownie",
+"marca": "Milka",
+"qta": "150 g ( 6 x 25 g)",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/762/221/063/5396/front_en.157.400.jpg",
+"negozio": "Bayern",
+"citta": "",
+"paese": "DE",
+"data": "2026-10-19"
 },
 {
 "nome": "Choco Fresh",
@@ -13192,39 +12983,6 @@
 "data": "2025-11-08"
 },
 {
-"nome": "Chocolate extrafino con relleno cremoso y galleta Dinosaurus",
-"marca": "Nestlé",
-"qta": "84 g",
-"prezzo": 1.49,
-"img": "https://images.openfoodfacts.org/images/products/844/529/077/1490/front_es.15.400.jpg",
-"negozio": "Supeco",
-"citta": "Barcelona",
-"paese": "ES",
-"data": "2025-11-08"
-},
-{
-"nome": "Chocolate flavour soya",
-"marca": "alpro",
-"qta": "3 x 250 ml",
-"prezzo": 6.49,
-"img": "https://images.openfoodfacts.org/images/products/541/118/812/1954/front_fr.3.400.jpg",
-"negozio": "Carrefour",
-"citta": "Berchem-Sainte-Agathe - Sint-A",
-"paese": "BE",
-"data": "2025-02-26"
-},
-{
-"nome": "Chocolate relleno de galleta TostaRica",
-"marca": "Nestlé",
-"qta": "",
-"prezzo": 1.7,
-"img": "https://images.openfoodfacts.org/images/products/844/529/077/1827/front_es.8.400.jpg",
-"negozio": "Supeco",
-"citta": "Barcelona",
-"paese": "ES",
-"data": "2025-11-08"
-},
-{
 "nome": "Chupa chups Mini",
 "marca": "CHUPA CHUPS",
 "qta": "210g",
@@ -13286,9 +13044,9 @@
 "prezzo": 2.69,
 "img": "https://images.openfoodfacts.org/images/products/544/900/000/0286/front_en.253.400.jpg",
 "negozio": "Hofer",
-"citta": "Brunn am Gebirge",
+"citta": "Mödling",
 "paese": "AT",
-"data": "2024-09-13"
+"data": "2024-06-14"
 },
 {
 "nome": "Coca Cola Original Taste 1.5L",
@@ -13302,6 +13060,17 @@
 "data": "2025-12-20"
 },
 {
+"nome": "Coca Cola Zero Sugar",
+"marca": "Coca Cola",
+"qta": "0.85 l",
+"prezzo": 1.49,
+"img": "https://images.openfoodfacts.org/images/products/500/011/268/2946/front_fr.3.400.jpg",
+"negozio": "Rossmann",
+"citta": "München",
+"paese": "DE",
+"data": "2026-08-27"
+},
+{
 "nome": "Coca cola cherry",
 "marca": "Coca-Cola",
 "qta": "330ml",
@@ -13313,26 +13082,15 @@
 "data": "2024-11-08"
 },
 {
-"nome": "Coca-Cola (format familial, goût original)",
+"nome": "Coca-Cola Classic",
 "marca": "Coca-Cola",
-"qta": "1.75 L ℮",
-"prezzo": 2.44,
-"img": "https://images.openfoodfacts.org/images/products/500/011/261/1861/front_fr.176.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Toulouse",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Coca-Cola Original",
-"marca": "Coca-Cola",
-"qta": "330ml",
-"prezzo": 1.0,
-"img": "https://images.openfoodfacts.org/images/products/544/900/021/4911/front_fr.335.400.jpg",
-"negozio": "Carrefour express",
-"citta": "La Mure",
-"paese": "FR",
-"data": "2026-12-19"
+"qta": "500ml",
+"prezzo": 1.29,
+"img": "https://images.openfoodfacts.org/images/products/500/011/254/8068/front_de.82.400.jpg",
+"negozio": "Netto Marken-Discount",
+"citta": "Berlin",
+"paese": "DE",
+"data": "2026-08-27"
 },
 {
 "nome": "Coca-Cola Original",
@@ -13399,6 +13157,17 @@
 "citta": "Sant Feliu de Llobregat",
 "paese": "ES",
 "data": "2024-01-15"
+},
+{
+"nome": "Coca-Cola Zero",
+"marca": "Coca-Cola",
+"qta": "1.25l",
+"prezzo": 1.59,
+"img": "https://images.openfoodfacts.org/images/products/500/011/257/6009/front_de.108.400.jpg",
+"negozio": "EDEKA",
+"citta": "Fellbach",
+"paese": "DE",
+"data": "2026-09-19"
 },
 {
 "nome": "Coca-Cola Zero Null Zucker",
@@ -13555,26 +13324,15 @@
 "data": "2026-12-07"
 },
 {
-"nome": "Crema al Mascarponee",
-"marca": "Galbani",
-"qta": "250 g, 244ml",
-"prezzo": 5.05,
-"img": "https://images.openfoodfacts.org/images/products/315/525/036/3645/front_fr.38.400.jpg",
+"nome": "Crema E Aroma",
+"marca": "Lavazza",
+"qta": "1000g",
+"prezzo": 15.99,
+"img": "https://images.openfoodfacts.org/images/products/800/007/002/5400/front_de.93.400.jpg",
 "negozio": "Carrefour",
 "citta": "Berchem-Sainte-Agathe - Sint-A",
 "paese": "BE",
 "data": "2025-02-26"
-},
-{
-"nome": "Cruesli Chocolate",
-"marca": "PepsiCo Nederland B.V.",
-"qta": "375 g",
-"prezzo": 6.29,
-"img": "https://images.openfoodfacts.org/images/products/871/010/012/7300/front_en.61.400.jpg",
-"negozio": "Carrefour Express",
-"citta": "Madrid",
-"paese": "ES",
-"data": "2026-10-29"
 },
 {
 "nome": "Crunchy Mandel",
@@ -13597,6 +13355,17 @@
 "citta": "Saint-Loup",
 "paese": "FR",
 "data": "2026-12-09"
+},
+{
+"nome": "Crème lavante mains - Fleur d'oranger Bio",
+"marca": "Le Petit Marseillais",
+"qta": "250ml",
+"prezzo": 1.19,
+"img": "https://images.openbeautyfacts.org/images/products/357/466/170/0878/front_fr.3.400.jpg",
+"negozio": "Carrefour",
+"citta": "Lille",
+"paese": "FR",
+"data": "2026-12-24"
 },
 {
 "nome": "Cuisine soja light",
@@ -13657,23 +13426,23 @@
 "nome": "Côte d'Or - Melk",
 "marca": "Côte d'Or",
 "qta": "300 g",
-"prezzo": 6.85,
+"prezzo": 6.79,
 "img": "https://images.openfoodfacts.org/images/products/762/220/151/1661/front_nl.47.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Bruxelles - Brussel",
+"negozio": "Carrefour",
+"citta": "Berchem-Sainte-Agathe - Sint-A",
 "paese": "BE",
-"data": "2025-02-21"
+"data": "2025-02-26"
 },
 {
 "nome": "Côte d’Or Noir de Noir",
 "marca": "Côte d'Or",
 "qta": "300 g",
-"prezzo": 5.45,
+"prezzo": 4.95,
 "img": "https://images.openfoodfacts.org/images/products/762/220/151/1784/front_en.32.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Bruxelles - Brussel",
+"negozio": "Delhaize",
+"citta": "Jette",
 "paese": "BE",
-"data": "2025-02-21"
+"data": "2025-02-19"
 },
 {
 "nome": "DANONE SKYR FRAISE 4X100G",
@@ -13687,17 +13456,6 @@
 "data": "2026-12-09"
 },
 {
-"nome": "DORITOS sweet chili pepper",
-"marca": "Doritos",
-"qta": "170g",
-"prezzo": 1.79,
-"img": "https://images.openfoodfacts.org/images/products/871/039/816/2045/front_nl.56.400.jpg",
-"negozio": "Alvo",
-"citta": "Ruiselede",
-"paese": "BE",
-"data": "2024-12-07"
-},
-{
 "nome": "Danet vainilla",
 "marca": "DANONE S.A.",
 "qta": "480 g (4 x 120 g)",
@@ -13709,7 +13467,7 @@
 "data": "2024-04-08"
 },
 {
-"nome": "Danette Milkshake Chocolat",
+"nome": "Danette milkshake chocolat",
 "marca": "Danone",
 "qta": "250 ml",
 "prezzo": 1.87,
@@ -13735,7 +13493,7 @@
 "marca": "alpro",
 "qta": "400 g",
 "prezzo": 2.19,
-"img": "https://images.openfoodfacts.org/images/products/541/118/813/8099/front_de.153.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/541/118/813/8099/front_en.183.400.jpg",
 "negozio": "REWE",
 "citta": "Mainz",
 "paese": "DE",
@@ -13758,28 +13516,6 @@
 "qta": "280g",
 "prezzo": 2.21,
 "img": "https://images.openfoodfacts.org/images/products/303/349/122/7097/front_fr.32.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Danonino aboire sav fraise banane abric peche 100gx6",
-"marca": "Danone",
-"qta": "0.6 kg",
-"prezzo": 2.48,
-"img": "https://images.openfoodfacts.org/images/products/303/349/123/3692/front_fr.37.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Danonino gourde fraise banane 70 g x 4",
-"marca": "Danone",
-"qta": "0.28 kg",
-"prezzo": 1.9,
-"img": "https://images.openfoodfacts.org/images/products/303/349/116/1797/front_fr.26.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -13819,17 +13555,6 @@
 "data": "2026-09-10"
 },
 {
-"nome": "Dessert végétal citron vert",
-"marca": "alpro",
-"qta": "500g",
-"prezzo": 1.86,
-"img": "https://images.openfoodfacts.org/images/products/541/118/811/2747/front_fr.54.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Dolca chocolate con leche",
 "marca": "Nestlé",
 "qta": "100g",
@@ -13861,17 +13586,6 @@
 "citta": "Balen",
 "paese": "BE",
 "data": "2026-05-05"
-},
-{
-"nome": "Dos de Cabillaud MSC",
-"marca": "Findus",
-"qta": "440 g",
-"prezzo": 13.2,
-"img": "https://images.openfoodfacts.org/images/products/359/974/100/1911/front_fr.30.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Double concentré de tomates",
@@ -13918,10 +13632,32 @@
 "data": "2026-01-04"
 },
 {
+"nome": "Dove Savon Liquide Mains Nutrition Intense Recharge 500ml",
+"marca": "Dove",
+"qta": "500 ml",
+"prezzo": 2.61,
+"img": "https://images.openbeautyfacts.org/images/products/871/256/138/4261/front_fr.21.400.jpg",
+"negozio": "Carrefour",
+"citta": "Lille",
+"paese": "FR",
+"data": "2026-12-24"
+},
+{
+"nome": "Dove men shower extra fresh",
+"marca": "Unilever",
+"qta": "250 ml",
+"prezzo": 4.59,
+"img": "https://images.openbeautyfacts.org/images/products/872/018/131/3431/front_nl.7.400.jpg",
+"negozio": "Alvo",
+"citta": "Ruiselede",
+"paese": "BE",
+"data": "2024-12-06"
+},
+{
 "nome": "Duplo",
 "marca": "Ferrero",
 "qta": "11 x 18,2 g = 200,2 ",
-"prezzo": 3.63,
+"prezzo": 2.63,
 "img": "https://images.openfoodfacts.org/images/products/400/840/030/1327/front_de.20.400.jpg",
 "negozio": "Netto Marken-Discount",
 "citta": "Strausberg",
@@ -13933,7 +13669,7 @@
 "marca": "Ferrero",
 "qta": "182 g",
 "prezzo": 3.29,
-"img": "https://images.openfoodfacts.org/images/products/800/050/047/7052/front_de.8.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/800/050/047/7052/front_de.11.400.jpg",
 "negozio": "Netto",
 "citta": "Strausberg",
 "paese": "DE",
@@ -14006,15 +13742,26 @@
 "data": "2026-01-30"
 },
 {
-"nome": "Eis Nuii Salted Caramel & Australian Macadamia",
+"nome": "Eis Nuii",
 "marca": "Nestlé",
 "qta": "204g",
 "prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/590/013/003/0678/front_de.40.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/590/013/003/0678/front_en.27.400.jpg",
 "negozio": "Hofer",
 "citta": "Mödling",
 "paese": "AT",
 "data": "2024-09-05"
+},
+{
+"nome": "Energy Absolutely Zero",
+"marca": "Monster Energy Monster",
+"qta": "500ml",
+"prezzo": 1.49,
+"img": "https://images.openfoodfacts.org/images/products/506/033/563/5242/front_de.16.400.jpg",
+"negozio": "REWE",
+"citta": "Neubrandenburg",
+"paese": "DE",
+"data": "2026-09-25"
 },
 {
 "nome": "Erdbeere aus Soja",
@@ -14028,17 +13775,6 @@
 "data": "2026-12-14"
 },
 {
-"nome": "Espresso",
-"marca": "Lavazza",
-"qta": "1kg",
-"prezzo": 23.25,
-"img": "https://images.openfoodfacts.org/images/products/800/007/003/8370/front_de.4.400.jpg",
-"negozio": "Carrefour",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-12"
-},
-{
 "nome": "Espresso Italiano Cremoso",
 "marca": "Lavazza",
 "qta": "1000g",
@@ -14048,6 +13784,17 @@
 "citta": "Berchem-Sainte-Agathe - Sint-A",
 "paese": "BE",
 "data": "2025-02-26"
+},
+{
+"nome": "Espresso Martini Cocktail",
+"marca": "Tails",
+"qta": "500ml",
+"prezzo": 14.53,
+"img": "https://images.openfoodfacts.org/images/products/761/011/301/7302/front_nl.16.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Excellence 70% Cocoa Intense Dark",
@@ -14149,6 +13896,17 @@
 "data": "2025-11-06"
 },
 {
+"nome": "Fusilli n.98",
+"marca": "Barilla",
+"qta": "500 g",
+"prezzo": 1.69,
+"img": "https://images.openfoodfacts.org/images/products/807/680/208/5981/front_en.44.400.jpg",
+"negozio": "Consum",
+"citta": "València",
+"paese": "ES",
+"data": "2026-02-06"
+},
+{
 "nome": "Galbani mozzarella - maxi 250g",
 "marca": "Egidio Galbani Srl",
 "qta": "0.25 kg",
@@ -14158,17 +13916,6 @@
 "citta": "Bruxelles - Brussel",
 "paese": "BE",
 "data": "2026-04-01"
-},
-{
-"nome": "Gelée de Cassis",
-"marca": "Bonne Maman",
-"qta": "370 g",
-"prezzo": 1.92,
-"img": "https://images.openfoodfacts.org/images/products/304/532/000/1709/front_fr.10.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Gelée de Fraise",
@@ -14182,15 +13929,26 @@
 "data": "2026-12-09"
 },
 {
-"nome": "Get 31",
-"marca": "BACARDI-MARTINI",
-"qta": "700ml",
-"prezzo": 15.79,
-"img": "https://images.openfoodfacts.org/images/products/302/088/444/1109/front_fr.25.400.jpg",
-"negozio": "Carrefour",
-"citta": "Lyon",
+"nome": "Gelée de groseilles",
+"marca": "Bonne Maman",
+"qta": "370 g",
+"prezzo": 1.91,
+"img": "https://images.openfoodfacts.org/images/products/304/532/000/1679/front_fr.56.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
 "paese": "FR",
-"data": "2026-12-12"
+"data": "2026-12-09"
+},
+{
+"nome": "Gentleman Jack",
+"marca": "Jack Daniel's",
+"qta": "70 cl",
+"prezzo": 26.9,
+"img": "https://images.openfoodfacts.org/images/products/509/987/303/8758/front_fr.28.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Ginger ale & jenjibre intenso",
@@ -14383,12 +14141,12 @@
 "nome": "Haribo Goldbären 20 Minis",
 "marca": "Haribo",
 "qta": "250 g",
-"prezzo": 3.89,
+"prezzo": 2.49,
 "img": "https://images.openfoodfacts.org/images/products/400/168/630/1524/front_fr.63.400.jpg",
-"negozio": "Interspar",
-"citta": "Vösendorf",
-"paese": "AT",
-"data": "2024-10-19"
+"negozio": "Netto",
+"citta": "Strausberg",
+"paese": "DE",
+"data": "2026-11-25"
 },
 {
 "nome": "Haribo Phantasia Dose",
@@ -14504,12 +14262,23 @@
 "nome": "Heidelbeere",
 "marca": "alpro",
 "qta": "500 g",
-"prezzo": 4.09,
+"prezzo": 1.86,
 "img": "https://images.openfoodfacts.org/images/products/541/118/810/2809/front_de.302.400.jpg",
-"negozio": "Carrefour Express",
-"citta": "Saint-Gilles - Sint-Gillis",
-"paese": "BE",
-"data": "2025-02-05"
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Heinz - Korrean BBQ Style Sauce",
+"marca": "Heinz",
+"qta": "265g",
+"prezzo": 1.73,
+"img": "https://images.openfoodfacts.org/images/products/841/006/613/8906/front_fr.22.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Heinz Ketchup",
@@ -14567,28 +14336,6 @@
 "data": "2026-12-13"
 },
 {
-"nome": "Hipro Saveur Coco",
-"marca": "Danone",
-"qta": "300g",
-"prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/303/349/172/8167/front_fr.41.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Hipro Saveur Myrtille",
-"marca": "Danone",
-"qta": "300g",
-"prezzo": 2.01,
-"img": "https://images.openfoodfacts.org/images/products/303/349/200/9951/front_fr.7.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Honig-Senf Sauce",
 "marca": "Knorr",
 "qta": "250ml",
@@ -14609,17 +14356,6 @@
 "citta": "València",
 "paese": "ES",
 "data": "2025-01-08"
-},
-{
-"nome": "Hypro 25g proteine",
-"marca": "Danone",
-"qta": "300g",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/541/014/642/1907/front_fr.18.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Ice Tea Lemon",
@@ -14644,6 +14380,17 @@
 "data": "2025-02-26"
 },
 {
+"nome": "Indian tonic",
+"marca": "Schweppes",
+"qta": "6 x 25 cl",
+"prezzo": 5.19,
+"img": "https://images.openfoodfacts.org/images/products/312/448/019/5166/front_fr.17.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "Italian Style Roast by Nespresso",
 "marca": "Starbucks",
 "qta": "10 x 56 g",
@@ -14653,17 +14400,6 @@
 "citta": "Bielefeld",
 "paese": "DE",
 "data": "2026-09-24"
-},
-{
-"nome": "Jack Daniel's No.7",
-"marca": "Jack Daniel's",
-"qta": "1 L",
-"prezzo": 29.0,
-"img": "https://images.openfoodfacts.org/images/products/309/987/304/5369/front_fr.3.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Jack Daniels Cola",
@@ -14677,37 +14413,15 @@
 "data": "2026-08-25"
 },
 {
-"nome": "Jack Daniels Tennessee Honey",
+"nome": "Jack daniel’s",
 "marca": "Jack Daniel's",
-"qta": "35 cl",
-"prezzo": 15.85,
-"img": "https://images.openfoodfacts.org/images/products/509/987/306/0704/front_fr.4.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
-},
-{
-"nome": "Jack daniel's pomme",
-"marca": "Jack Daniel's",
-"qta": "700ml",
-"prezzo": 21.95,
-"img": "https://images.openfoodfacts.org/images/products/509/987/301/7623/front_fr.3.400.jpg",
+"qta": "1,5 l",
+"prezzo": 43.13,
+"img": "https://images.openfoodfacts.org/images/products/509/987/304/5305/front_fr.8.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
 "data": "2026-12-09"
-},
-{
-"nome": "Jack daniel’s ils no. 7",
-"marca": "JACK DANIEL'S",
-"qta": "200 g",
-"prezzo": 10.19,
-"img": "https://images.openfoodfacts.org/images/products/509/987/304/6173/front_fr.10.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
 },
 {
 "nome": "Joghurt mit der Ecke - Schoko Balls",
@@ -14715,10 +14429,10 @@
 "qta": "150 g",
 "prezzo": 0.89,
 "img": "https://images.openfoodfacts.org/images/products/000/004/025/5729/front_de.99.400.jpg",
-"negozio": "Netto",
-"citta": "Strausberg",
+"negozio": "Kaufland",
+"citta": "Stollberg/Erzgebirge",
 "paese": "DE",
-"data": "2026-10-23"
+"data": "2026-10-08"
 },
 {
 "nome": "Joghurt mit der Ecke - Schoko Balls + Joghurt Mouse",
@@ -14730,17 +14444,6 @@
 "citta": "Berlin",
 "paese": "DE",
 "data": "2026-11-10"
-},
-{
-"nome": "Joghurt mit der Ecke - Schoko-Flakes",
-"marca": "müller",
-"qta": "150g",
-"prezzo": 0.89,
-"img": "https://images.openfoodfacts.org/images/products/000/004/025/5774/front_de.113.400.jpg",
-"negozio": "Netto",
-"citta": "Strausberg",
-"paese": "DE",
-"data": "2026-10-23"
 },
 {
 "nome": "Joghurt mit der Ecke Mandel Crunch + luftige Joghurt-Mousse",
@@ -14776,6 +14479,17 @@
 "data": "2025-11-08"
 },
 {
+"nome": "KIMBO il Caffè die Napoli CAFFÉ CREMA CLASSICO",
+"marca": "Kimbo",
+"qta": "1000g",
+"prezzo": 27.99,
+"img": "https://images.openfoodfacts.org/images/products/800/220/014/0694/front_de.5.400.jpg",
+"negozio": "EDEKA",
+"citta": "Fellbach",
+"paese": "DE",
+"data": "2026-12-22"
+},
+{
 "nome": "Kaffee - Classic Kräftig - löslicher Kaffee",
 "marca": "Nescafe",
 "qta": "200g",
@@ -14802,7 +14516,7 @@
 "marca": "Heinz",
 "qta": "875g",
 "prezzo": 4.49,
-"img": "https://images.openfoodfacts.org/images/products/871/570/001/6504/front_de.181.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/871/570/001/6504/front_en.139.400.jpg",
 "negozio": "Billa",
 "citta": "Vorderbrühl",
 "paese": "AT",
@@ -14924,21 +14638,10 @@
 "qta": "231g",
 "prezzo": 3.29,
 "img": "https://images.openfoodfacts.org/images/products/400/840/022/1120/front_de.28.400.jpg",
-"negozio": "Netto",
-"citta": "Strausberg",
+"negozio": "Netto Marken-Discount",
+"citta": "Dahme/Mark",
 "paese": "DE",
-"data": "2026-12-14"
-},
-{
-"nome": "Kinder Riegel 18+2er Big Pack",
-"marca": "Kinder",
-"qta": "20 x 21 g = 420 g",
-"prezzo": 5.39,
-"img": "https://images.openfoodfacts.org/images/products/400/840/022/2028/front_de.63.400.jpg",
-"negozio": "Kaufland",
-"citta": "Strausberg",
-"paese": "DE",
-"data": "2026-08-18"
+"data": "2026-12-22"
 },
 {
 "nome": "Kinder Schokolade",
@@ -14994,6 +14697,17 @@
 "citta": "",
 "paese": "DE",
 "data": "2026-11-30"
+},
+{
+"nome": "Kinder-Schokolade",
+"marca": "Ferrero",
+"qta": "100g",
+"prezzo": 1.69,
+"img": "https://images.openfoodfacts.org/images/products/000/004/008/4701/front_en.170.400.jpg",
+"negozio": "Netto Marken-Discount",
+"citta": "Dahme/Mark",
+"paese": "DE",
+"data": "2026-12-22"
 },
 {
 "nome": "KitKat Cereal",
@@ -15107,6 +14821,17 @@
 },
 {
 "nome": "Kéfir",
+"marca": "Activia",
+"qta": "500 g",
+"prezzo": 2.34,
+"img": "https://images.openfoodfacts.org/images/products/303/349/213/9948/front_fr.9.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Kéfir",
 "marca": "Nestlé",
 "qta": "500 g",
 "prezzo": 1.94,
@@ -15128,33 +14853,11 @@
 "data": "2024-10-30"
 },
 {
-"nome": "L'Atelier Poisson Colin d'Alaska Herbes & Pointe d'Ail",
-"marca": "Findus",
-"qta": "225 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/359/974/100/5612/front_fr.38.400.jpg",
-"negozio": "E. Leclerc",
-"citta": "Nancy",
-"paese": "FR",
-"data": "2026-12-12"
-},
-{
 "nome": "L'expresso italiano classico",
 "marca": "Lavazza",
 "qta": "500g",
 "prezzo": 10.9,
 "img": "https://images.openfoodfacts.org/images/products/800/007/001/7719/front_fr.12.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "LANVIN l'Escargot Blanc",
-"marca": "Nestlé",
-"qta": "362 g",
-"prezzo": 15.04,
-"img": "https://images.openfoodfacts.org/images/products/844/529/109/4666/front_en.9.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -15172,15 +14875,37 @@
 "data": "2025-02-05"
 },
 {
-"nome": "LES RECETTES DE L'ATELIER Les bouchées Duo de Pralinés 115g",
+"nome": "LES RECETTES DE L'ATELIER Les Bouchées Noir Fèves de cacao 268g",
 "marca": "Nestlé",
-"qta": "115 g",
-"prezzo": 5.99,
-"img": "https://images.openfoodfacts.org/images/products/844/529/235/2307/front_fr.18.400.jpg",
+"qta": "268 g",
+"prezzo": 10.49,
+"img": "https://images.openfoodfacts.org/images/products/844/529/258/4463/front_fr.21.400.jpg",
 "negozio": "Carrefour",
 "citta": "Lyon",
 "paese": "FR",
 "data": "2026-12-12"
+},
+{
+"nome": "LES RECETTES DE L'ATELIER Les bouchées Duo de Pralinés 115g",
+"marca": "Nestlé",
+"qta": "115 g",
+"prezzo": 5.99,
+"img": "https://images.openfoodfacts.org/images/products/844/529/235/2307/front_fr.20.400.jpg",
+"negozio": "Carrefour",
+"citta": "Lyon",
+"paese": "FR",
+"data": "2026-12-12"
+},
+{
+"nome": "LION Céréales Barres (12x25g)",
+"marca": "Nestlé",
+"qta": "300 g",
+"prezzo": 4.16,
+"img": "https://images.openfoodfacts.org/images/products/590/002/003/1464/front_fr.257.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "LION protéines",
@@ -15192,6 +14917,17 @@
 "citta": "Strausberg",
 "paese": "DE",
 "data": "2026-11-02"
+},
+{
+"nome": "La Brique Fondante",
+"marca": "Président",
+"qta": "200 g",
+"prezzo": 2.45,
+"img": "https://images.openfoodfacts.org/images/products/322/802/117/0077/front_fr.92.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "La Brique Fondante",
@@ -15337,6 +15073,17 @@
 "data": "2024-12-06"
 },
 {
+"nome": "Le viennois",
+"marca": "Nestlé",
+"qta": "400 g e (4x100g)",
+"prezzo": 1.57,
+"img": "https://images.openfoodfacts.org/images/products/302/329/005/0347/front_fr.70.400.jpg",
+"negozio": "E. Leclerc",
+"citta": "Nancy",
+"paese": "FR",
+"data": "2026-12-21"
+},
+{
 "nome": "Leche Fresca Pastoreo Entera",
 "marca": "LIDL",
 "qta": "1",
@@ -15392,6 +15139,17 @@
 "data": "2026-12-11"
 },
 {
+"nome": "Lindor",
+"marca": "Lindt",
+"qta": "",
+"prezzo": 11.99,
+"img": "https://images.openfoodfacts.org/images/products/800/334/080/4422/front_de.4.400.jpg",
+"negozio": "Hafenmarkt",
+"citta": "Münster",
+"paese": "DE",
+"data": "2026-11-11"
+},
+{
 "nome": "Lindt Excellence A Touch of Sea Salt Dark",
 "marca": "LINDT SPRUNGLI SAS",
 "qta": "100 g",
@@ -15407,7 +15165,7 @@
 "marca": "Lindt",
 "qta": "100 g",
 "prezzo": 3.25,
-"img": "https://images.openfoodfacts.org/images/products/304/692/002/8370/front_nl.334.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/304/692/002/8370/front_en.279.400.jpg",
 "negozio": "Ahorramás",
 "citta": "Getafe",
 "paese": "ES",
@@ -15423,6 +15181,17 @@
 "citta": "Grindelwald",
 "paese": "CH",
 "data": "2026-01-01"
+},
+{
+"nome": "Linguine Nº13",
+"marca": "Barilla",
+"qta": "500g",
+"prezzo": 1.69,
+"img": "https://images.openfoodfacts.org/images/products/807/680/019/5132/front_de.177.400.jpg",
+"negozio": "Consum",
+"citta": "València",
+"paese": "ES",
+"data": "2026-02-06"
 },
 {
 "nome": "Lion Kellogs",
@@ -15469,6 +15238,17 @@
 "data": "2026-11-25"
 },
 {
+"nome": "MAISON PERRIER & JUICE Boisson Gazeuse Ananas Mangue 4x25cl",
+"marca": "Maison Perrier",
+"qta": "1000 ml",
+"prezzo": 2.64,
+"img": "https://images.openfoodfacts.org/images/products/844/529/113/5932/front_en.5.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "MAISON PERRIER & JUICE Boisson Gazeuse Citron Goyave 4x25cl",
 "marca": "Maison Perrier",
 "qta": "1000 ml",
@@ -15489,6 +15269,17 @@
 "citta": "Saint-Loup",
 "paese": "FR",
 "data": "2026-12-09"
+},
+{
+"nome": "MARTINI Bellini Peach 8,0%vol",
+"marca": "MARTINI",
+"qta": "75cl",
+"prezzo": 8.3,
+"img": "https://images.openfoodfacts.org/images/products/800/057/008/3306/front_en.31.400.jpg",
+"negozio": "Carrefour",
+"citta": "Lyon",
+"paese": "FR",
+"data": "2026-12-12"
 },
 {
 "nome": "MMMax",
@@ -15601,26 +15392,15 @@
 "data": "2026-07-13"
 },
 {
-"nome": "Martini Bitter",
+"nome": "Martini Fiero",
 "marca": "Martini",
 "qta": "1 L",
-"prezzo": 17.14,
-"img": "https://images.openfoodfacts.org/images/products/800/057/000/6046/front_it.4.400.jpg",
+"prezzo": 10.52,
+"img": "https://images.openfoodfacts.org/images/products/763/004/040/8592/front_fr.3.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
 "data": "2026-12-09"
-},
-{
-"nome": "Martini Fiero",
-"marca": "Martini",
-"qta": "1 L",
-"prezzo": 10.3,
-"img": "https://images.openfoodfacts.org/images/products/763/004/040/8592/front_fr.3.400.jpg",
-"negozio": "Carrefour",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-12"
 },
 {
 "nome": "Mascarpone",
@@ -15643,6 +15423,17 @@
 "citta": "Saint-Josse-ten-Noode - Sint-J",
 "paese": "BE",
 "data": "2025-05-09"
+},
+{
+"nome": "Max heinz tomato ketchup",
+"marca": "Lay's",
+"qta": "185 gram",
+"prezzo": 2.03,
+"img": "https://images.openfoodfacts.org/images/products/871/039/852/4119/front_fr.3.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Bruxelles - Brussel",
+"paese": "BE",
+"data": "2025-02-21"
 },
 {
 "nome": "Max strong hot chicken wings",
@@ -15760,10 +15551,10 @@
 "qta": "350 g",
 "prezzo": 4.65,
 "img": "https://images.openfoodfacts.org/images/products/762/220/140/0958/front_nl.49.400.jpg",
-"negozio": "Carrefour Market",
-"citta": "Bruxelles - Brussel",
+"negozio": "Carrefour",
+"citta": "Berchem-Sainte-Agathe - Sint-A",
 "paese": "BE",
-"data": "2025-02-21"
+"data": "2025-02-26"
 },
 {
 "nome": "Milka favourites",
@@ -15788,17 +15579,6 @@
 "data": "2024-12-14"
 },
 {
-"nome": "Milkshake saveur vanille",
-"marca": "Danone",
-"qta": "250 ml",
-"prezzo": 1.87,
-"img": "https://images.openfoodfacts.org/images/products/303/349/207/4478/front_fr.3.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Mini Mix",
 "marca": "Nestlé",
 "qta": "18 gram",
@@ -15819,6 +15599,17 @@
 "citta": "Mainz",
 "paese": "DE",
 "data": "2026-12-14"
+},
+{
+"nome": "Mini roc",
+"marca": "Côte d'Or",
+"qta": "195 g",
+"prezzo": 8.19,
+"img": "https://images.openfoodfacts.org/images/products/762/220/142/2080/front_fr.27.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Miracoli",
@@ -15931,6 +15722,17 @@
 "data": "2026-06-18"
 },
 {
+"nome": "Monster Energy strawberry shot",
+"marca": "Monster",
+"qta": "50 cl",
+"prezzo": 1.49,
+"img": "https://images.openfoodfacts.org/images/products/505/678/493/2957/front_fr.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "Monster Juiced - Mango Loco",
 "marca": "Monster",
 "qta": "500 ml",
@@ -15997,6 +15799,17 @@
 "data": "2026-12-12"
 },
 {
+"nome": "NESCAFE Farmers Origins Africas 10 capsules",
+"marca": "Farmers Origins",
+"qta": "44 g",
+"prezzo": 4.39,
+"img": "https://images.openfoodfacts.org/images/products/844/529/115/0157/front_fr.118.400.jpg",
+"negozio": "Franprix",
+"citta": "Paris",
+"paese": "FR",
+"data": "2026-12-14"
+},
+{
 "nome": "NESCAFE Farmers Origins India 10 capsules",
 "marca": "Farmers Origins",
 "qta": "44 g",
@@ -16052,17 +15865,6 @@
 "data": "2026-12-12"
 },
 {
-"nome": "NESCAFÉ® Café au Lait, Café Soluble, Boîte 252g",
-"marca": "Nescafé",
-"qta": "252 g",
-"prezzo": 5.16,
-"img": "https://images.openfoodfacts.org/images/products/844/529/096/9743/front_fr.88.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "NESQUIK Poudre cacaotée 12 sticks de 13,5g",
 "marca": "Nestlé",
 "qta": "162 g",
@@ -16074,15 +15876,15 @@
 "data": "2026-12-09"
 },
 {
-"nome": "NESTLE NESQUIK Barres de Céréales 8x25g",
-"marca": "Nesquik",
-"qta": "200 g",
-"prezzo": 2.74,
-"img": "https://images.openfoodfacts.org/images/products/590/002/004/0275/front_en.3.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
+"nome": "NESTLE AFTER EIGHT Chocolade Sinaasappel",
+"marca": "After Eight",
+"qta": "200g",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/844/529/150/5735/front_nl.6.400.jpg",
+"negozio": "Picnic Hub",
+"citta": "Amersfoort",
+"paese": "NL",
+"data": "2026-11-26"
 },
 {
 "nome": "NESTLE NESQUIK Cerealien",
@@ -16129,6 +15931,17 @@
 "data": "2026-12-09"
 },
 {
+"nome": "NESTLÉ DESSERT Corsé 200g",
+"marca": "Nestlé",
+"qta": "200 g",
+"prezzo": 6.55,
+"img": "https://images.openfoodfacts.org/images/products/761/303/589/8646/front_en.100.400.jpg",
+"negozio": "Bagg Cash",
+"citta": "Grand-Bourg",
+"paese": "FR",
+"data": "2026-12-21"
+},
+{
 "nome": "NIVEA Caring Shea Butter & Botanical Oil Douchegel",
 "marca": "NIVEA",
 "qta": "250ml - Normale huid",
@@ -16173,17 +15986,6 @@
 "data": "2026-10-14"
 },
 {
-"nome": "Natur mit Kokosnuss",
-"marca": "alpro",
-"qta": "0,5 kg",
-"prezzo": 1.76,
-"img": "https://images.openfoodfacts.org/images/products/541/118/811/9098/front_de.102.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Naturali Melograno und Arancia",
 "marca": "Nestlé",
 "qta": "330ml",
@@ -16206,6 +16008,17 @@
 "data": "2025-07-04"
 },
 {
+"nome": "Nescafé Dolce Gusto - Ricoré Latte",
+"marca": "Nescafé",
+"qta": "168 g",
+"prezzo": 4.93,
+"img": "https://images.openfoodfacts.org/images/products/761/303/500/1848/front_pt.101.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "Nescafé classic descafeinado",
 "marca": "NESTLÉ ESPAÑA S.A.",
 "qta": "200 g",
@@ -16226,17 +16039,6 @@
 "citta": "Nigrán",
 "paese": "ES",
 "data": "2026-10-21"
-},
-{
-"nome": "Nescafé, Gold cappuccino, Cappuccino",
-"marca": "Cappuccino",
-"qta": "140 g",
-"prezzo": 3.29,
-"img": "https://images.openfoodfacts.org/images/products/303/371/004/7765/front_en.158.400.jpg",
-"negozio": "Carrefour",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-12"
 },
 {
 "nome": "Nesquik",
@@ -16292,6 +16094,17 @@
 "citta": "Vorderbrühl",
 "paese": "AT",
 "data": "2024-12-09"
+},
+{
+"nome": "Nesquik shake",
+"marca": "Nesquik",
+"qta": "240 ml",
+"prezzo": 1.72,
+"img": "https://images.openfoodfacts.org/images/products/841/028/510/2603/front_fr.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Nestea limón",
@@ -16354,10 +16167,10 @@
 "qta": "1 l",
 "prezzo": 2.55,
 "img": "https://images.openfoodfacts.org/images/products/541/118/813/5005/front_de.113.400.jpg",
-"negozio": "Carrefour",
-"citta": "Berchem-Sainte-Agathe - Sint-A",
+"negozio": "Alvo",
+"citta": "Ruiselede",
 "paese": "BE",
-"data": "2025-02-26"
+"data": "2024-11-29"
 },
 {
 "nome": "Nudeln Cannelloni",
@@ -16428,13 +16241,13 @@
 {
 "nome": "Nutella",
 "marca": "Ferrero",
-"qta": "450g",
+"qta": "500g",
 "prezzo": 3.99,
-"img": "https://images.openfoodfacts.org/images/products/400/840/040/1621/front_en.302.400.jpg",
-"negozio": "Netto",
-"citta": "Strausberg",
-"paese": "DE",
-"data": "2026-11-25"
+"img": "https://images.openfoodfacts.org/images/products/400/840/040/2222/front_en.161.400.jpg",
+"negozio": "Carrefour",
+"citta": "Berchem-Sainte-Agathe - Sint-A",
+"paese": "BE",
+"data": "2025-02-26"
 },
 {
 "nome": "Nutella",
@@ -16451,10 +16264,10 @@
 "nome": "Nutella",
 "marca": "Nutella",
 "qta": "825 g",
-"prezzo": 5.99,
+"prezzo": 7.38,
 "img": "https://images.openfoodfacts.org/images/products/301/762/042/9484/front_fr.474.400.jpg",
-"negozio": "ALDI",
-"citta": "Oostburg",
+"negozio": "Jumbo",
+"citta": "Breskens",
 "paese": "NL",
 "data": "2025-05-01"
 },
@@ -16479,6 +16292,17 @@
 "citta": "Wien",
 "paese": "AT",
 "data": "2025-12-29"
+},
+{
+"nome": "Nutelle",
+"marca": "Ferrero",
+"qta": "450g",
+"prezzo": 3.99,
+"img": "https://images.openfoodfacts.org/images/products/400/840/040/1621/front_en.302.400.jpg",
+"negozio": "EDEKA",
+"citta": "Kiel",
+"paese": "DE",
+"data": "2026-12-22"
 },
 {
 "nome": "OATLY AVINE BIO 1L",
@@ -16569,17 +16393,6 @@
 "data": "2024-11-22"
 },
 {
-"nome": "Oeufs au plat P!k",
-"marca": "Haribo",
-"qta": "180 g",
-"prezzo": 1.6,
-"img": "https://images.openfoodfacts.org/images/products/310/322/401/2037/front_fr.3.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Oikos yogur griego natural",
 "marca": "DANONE S.A.",
 "qta": "440 g (4 x 110 g)",
@@ -16632,7 +16445,7 @@
 "negozio": "Supeco",
 "citta": "Barcelona",
 "paese": "ES",
-"data": "2025-11-08"
+"data": "2025-11-07"
 },
 {
 "nome": "Organic Extra Gentle Shower Cream Fleur d'Oranger",
@@ -16644,17 +16457,6 @@
 "citta": "Ruiselede",
 "paese": "BE",
 "data": "2024-12-06"
-},
-{
-"nome": "Original Recipe Tennessee Honey",
-"marca": "Jack Daniel‘s",
-"qta": "700ml",
-"prezzo": 24.9,
-"img": "https://images.openfoodfacts.org/images/products/509/987/300/1370/front_fr.41.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
 },
 {
 "nome": "Original Sparkling Ice Tea",
@@ -16683,7 +16485,7 @@
 "marca": "Lay's",
 "qta": "150 g e",
 "prezzo": 1.75,
-"img": "https://images.openfoodfacts.org/images/products/871/039/816/0829/front_nl.86.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/871/039/816/0829/front_en.60.400.jpg",
 "negozio": "Delhaize",
 "citta": "Sint-Pieters-Leeuw",
 "paese": "BE",
@@ -16779,17 +16581,6 @@
 },
 {
 "nome": "Pastis de Marseille",
-"marca": "Duval",
-"qta": "70 cl",
-"prezzo": 15.01,
-"img": "https://images.openfoodfacts.org/images/products/314/769/912/6578/front_fr.3.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Pastis de Marseille",
 "marca": "Sigale",
 "qta": "50 cL",
 "prezzo": 8.87,
@@ -16869,12 +16660,12 @@
 "nome": "Pates a tartiner noisettes / hazelnootpasta",
 "marca": "Bonne Maman",
 "qta": "1 - 360g",
-"prezzo": 4.99,
+"prezzo": 5.05,
 "img": "https://images.openfoodfacts.org/images/products/360/858/007/0764/front_nl.37.400.jpg",
-"negozio": "Delhaize",
-"citta": "Jette",
+"negozio": "Carrefour",
+"citta": "Berchem-Sainte-Agathe - Sint-A",
 "paese": "BE",
-"data": "2025-02-19"
+"data": "2025-02-26"
 },
 {
 "nome": "Patisserie - Crème Noisette",
@@ -16943,6 +16734,17 @@
 "data": "2026-08-24"
 },
 {
+"nome": "Pepsi Lime Zéro Sucres",
+"marca": "Pepsi",
+"qta": "1,5 l",
+"prezzo": 1.59,
+"img": "https://images.openfoodfacts.org/images/products/316/893/018/0166/front_fr.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "Peroni",
 "marca": "Peroni",
 "qta": "33 cl",
@@ -16958,7 +16760,7 @@
 "marca": "Barilla",
 "qta": "190 g",
 "prezzo": 1.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/958/2643/front_fr.161.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/807/680/958/2643/front_fr.168.400.jpg",
 "negozio": "EDEKA",
 "citta": "Hamburg",
 "paese": "DE",
@@ -17009,6 +16811,17 @@
 "data": "2025-04-18"
 },
 {
+"nome": "Pesto alla Calabrese 190g",
+"marca": "Barilla",
+"qta": "190 g",
+"prezzo": 1.99,
+"img": "https://images.openfoodfacts.org/images/products/807/680/951/7751/front_fr.436.400.jpg",
+"negozio": "EDEKA",
+"citta": "Hamburg",
+"paese": "DE",
+"data": "2026-12-15"
+},
+{
 "nome": "Pesto alla Genovese",
 "marca": "Barilla",
 "qta": "190 g",
@@ -17021,10 +16834,10 @@
 },
 {
 "nome": "Pesto alla genovese",
-"marca": "Barilla G. e R. Fratelli SpA",
-"qta": "190 g",
-"prezzo": 2.99,
-"img": "https://images.openfoodfacts.org/images/products/807/680/957/9346/front_es.40.400.jpg",
+"marca": "Garofalo",
+"qta": "175 g",
+"prezzo": 3.15,
+"img": "https://images.openfoodfacts.org/images/products/841/018/404/2567/front_es.15.400.jpg",
 "negozio": "Consum",
 "citta": "València",
 "paese": "ES",
@@ -17032,10 +16845,10 @@
 },
 {
 "nome": "Pesto alla genovese",
-"marca": "Garofalo",
-"qta": "175 g",
-"prezzo": 3.15,
-"img": "https://images.openfoodfacts.org/images/products/841/018/404/2567/front_es.15.400.jpg",
+"marca": "Barilla G. e R. Fratelli SpA",
+"qta": "190 g",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/807/680/957/9346/front_es.40.400.jpg",
 "negozio": "Consum",
 "citta": "València",
 "paese": "ES",
@@ -17141,6 +16954,17 @@
 "data": "2026-07-15"
 },
 {
+"nome": "Pipe Rigate",
+"marca": "Barilla",
+"qta": "500 g",
+"prezzo": 1.0,
+"img": "https://images.openfoodfacts.org/images/products/807/680/208/5912/front_en.104.400.jpg",
+"negozio": "Centre Commercial E.Leclerc",
+"citta": "Alès",
+"paese": "FR",
+"data": "2026-12-23"
+},
+{
 "nome": "Pizza grande",
 "marca": "Pringles",
 "qta": "165g",
@@ -17152,26 +16976,15 @@
 "data": "2024-12-07"
 },
 {
-"nome": "Pizzasauce Aromatica",
+"nome": "Polpa Tomates concassées fines",
 "marca": "Mutti",
-"qta": "400g",
-"prezzo": 2.69,
-"img": "https://images.openfoodfacts.org/images/products/800/511/055/1215/front_fr.69.400.jpg",
-"negozio": "Delhaize",
-"citta": "Braine-l'Alleud",
-"paese": "BE",
-"data": "2025-02-01"
-},
-{
-"nome": "Postres Blanco",
-"marca": "Nestlé",
-"qta": "170 g",
-"prezzo": 3.75,
-"img": "https://images.openfoodfacts.org/images/products/844/529/090/7691/front_pt.11.400.jpg",
-"negozio": "Supeco",
-"citta": "Barcelona",
-"paese": "ES",
-"data": "2025-11-08"
+"qta": "3 x 400 g = 1200 g",
+"prezzo": 3.52,
+"img": "https://images.openfoodfacts.org/images/products/800/511/017/0300/front_de.70.400.jpg",
+"negozio": "Utile",
+"citta": "Villeurbanne",
+"paese": "FR",
+"data": "2026-12-23"
 },
 {
 "nome": "Postres negro",
@@ -17183,6 +16996,17 @@
 "citta": "Barcelona",
 "paese": "ES",
 "data": "2025-11-08"
+},
+{
+"nome": "Powerade Mountain Blast",
+"marca": "Coca-Cola Company",
+"qta": "500 ml",
+"prezzo": 1.1,
+"img": "https://images.openfoodfacts.org/images/products/000/005/449/2653/front_en.306.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Pralines Collection",
@@ -17212,17 +17036,6 @@
 "qta": "165 g",
 "prezzo": 2.49,
 "img": "https://images.openfoodfacts.org/images/products/505/399/012/7641/front_en.62.400.jpg",
-"negozio": "Alvo",
-"citta": "Ruiselede",
-"paese": "BE",
-"data": "2024-12-07"
-},
-{
-"nome": "Pringles Sour Cream",
-"marca": "Pringles",
-"qta": "165 gram",
-"prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/505/399/012/7740/front_en.207.400.jpg",
 "negozio": "Alvo",
 "citta": "Ruiselede",
 "paese": "BE",
@@ -17262,6 +17075,17 @@
 "data": "2025-02-26"
 },
 {
+"nome": "Pâte à tartiner Nutella noisettes et cacao - 750g",
+"marca": "Ferrero",
+"qta": "750 g",
+"prezzo": 5.25,
+"img": "https://images.openfoodfacts.org/images/products/301/762/042/1006/front_fr.392.400.jpg",
+"negozio": "Carrefour",
+"citta": "Berchem-Sainte-Agathe - Sint-A",
+"paese": "BE",
+"data": "2025-02-26"
+},
+{
 "nome": "Pâte à tartiner noisettes",
 "marca": "Bonne Maman",
 "qta": "580 g",
@@ -17273,11 +17097,22 @@
 "data": "2025-02-19"
 },
 {
+"nome": "Pâtes premium Fusilloni Al Bronzo 500G",
+"marca": "Barilla",
+"qta": "500 g",
+"prezzo": 2.69,
+"img": "https://images.openfoodfacts.org/images/products/807/680/958/5217/front_fr.72.400.jpg",
+"negozio": "Galeria",
+"citta": "Bonn",
+"paese": "DE",
+"data": "2026-12-22"
+},
+{
 "nome": "Pâtes premium Spaghettoni Al Bronzo 500G",
 "marca": "Barilla",
 "qta": "500 g",
 "prezzo": 2.49,
-"img": "https://images.openfoodfacts.org/images/products/807/680/958/5385/front_fr.76.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/807/680/958/5385/front_fr.78.400.jpg",
 "negozio": "Jumbo",
 "citta": "Maastricht",
 "paese": "NL",
@@ -17295,6 +17130,17 @@
 "data": "2026-12-12"
 },
 {
+"nome": "QUESO COTTAGE PROteina Plus",
+"marca": "Président",
+"qta": "200g",
+"prezzo": 1.35,
+"img": "https://images.openfoodfacts.org/images/products/843/187/634/6527/front_de.29.400.jpg",
+"negozio": "C.C. Las Arenas",
+"citta": "Las Palmas de Gran Canaria",
+"paese": "ES",
+"data": "2024-11-17"
+},
+{
 "nome": "QUESO CREMA DE BRIE PRESIDENT",
 "marca": "Président",
 "qta": "125 g",
@@ -17304,39 +17150,6 @@
 "citta": "Sant Feliu de Llobregat",
 "paese": "ES",
 "data": "2024-03-02"
-},
-{
-"nome": "Quetsches",
-"marca": "Bonne Maman",
-"qta": "370g",
-"prezzo": 2.05,
-"img": "https://images.openfoodfacts.org/images/products/304/532/000/1600/front_fr.17.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "RONDELE LAIT DE CHEVRE 125g",
-"marca": "President",
-"qta": "0.125 kg",
-"prezzo": 1.61,
-"img": "https://images.openfoodfacts.org/images/products/322/802/415/0199/front_fr.28.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "RONDELE NOIX DE DORDOGNE 125g",
-"marca": "Président",
-"qta": "125 g",
-"prezzo": 1.69,
-"img": "https://images.openfoodfacts.org/images/products/315/525/035/5084/front_fr.55.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Raclette president tranches facon brasserie 180g",
@@ -17394,15 +17207,15 @@
 "data": "2025-10-10"
 },
 {
-"nome": "Rhum Ambré Agricole Martinique",
-"marca": "Clément Rhum",
-"qta": "75 cl",
-"prezzo": 21.5,
-"img": "https://images.openfoodfacts.org/images/products/310/746/000/9233/front_fr.3.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
+"nome": "Rhum",
+"marca": "Bacardi",
+"qta": "700ml",
+"prezzo": 10.99,
+"img": "https://images.openfoodfacts.org/images/products/761/011/300/4470/front_fr.3.400.jpg",
+"negozio": "EDEKA",
+"citta": "Fellbach",
+"paese": "DE",
+"data": "2026-09-19"
 },
 {
 "nome": "Rhum vieux Agricole - Martinique - AOC",
@@ -17530,7 +17343,7 @@
 "marca": "Ciao",
 "qta": "1320 ml",
 "prezzo": 2.36,
-"img": "https://images.openfoodfacts.org/images/products/800/227/040/6959/front_fr.25.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/800/227/040/6959/front_fr.27.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -17542,6 +17355,17 @@
 "qta": "1320 ml",
 "prezzo": 2.95,
 "img": "https://images.openfoodfacts.org/images/products/800/227/042/6971/front_fr.32.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "SAN PELLEGRINO CIAO boisson gazeuse aromatisée Pêche 4x33cl",
+"marca": "Ciao",
+"qta": "1320 ml",
+"prezzo": 2.86,
+"img": "https://images.openfoodfacts.org/images/products/800/227/041/6965/front_fr.43.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -17636,22 +17460,11 @@
 "data": "2026-08-26"
 },
 {
-"nome": "Salsa Caesar",
-"marca": "Heinz",
-"qta": "450 g",
-"prezzo": 2.51,
-"img": "https://images.openfoodfacts.org/images/products/841/006/611/2845/front_en.59.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Salsa Ketchup",
 "marca": "Heinz",
 "qta": "700 g",
 "prezzo": 3.5,
-"img": "https://images.openfoodfacts.org/images/products/000/008/715/7260/front_es.121.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/000/008/715/7260/front_en.100.400.jpg",
 "negozio": "Supeco",
 "citta": "Barcelona",
 "paese": "ES",
@@ -17680,28 +17493,6 @@
 "data": "2026-12-09"
 },
 {
-"nome": "Sauce pommes frites",
-"marca": "Heinz",
-"qta": "430 g",
-"prezzo": 2.79,
-"img": "https://images.openfoodfacts.org/images/products/871/570/042/2978/front_fr.47.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Savon de Marseille à l'huile d'olive",
-"marca": "Marius Fabre",
-"qta": "400 g",
-"prezzo": 5.69,
-"img": "https://images.openbeautyfacts.org/images/products/329/865/200/0401/front_fr.12.400.jpg",
-"negozio": "Bio C' Bon",
-"citta": "Montreuil",
-"paese": "FR",
-"data": "2026-12-15"
-},
-{
 "nome": "Schokoladenmilch",
 "marca": "Milka",
 "qta": "1pcs",
@@ -17718,6 +17509,17 @@
 "qta": "1, 5 l",
 "prezzo": 1.87,
 "img": "https://images.openfoodfacts.org/images/products/312/448/020/0297/front_fr.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Schweppes Zero Agrumes",
+"marca": "Schweppes",
+"qta": "1L",
+"prezzo": 1.67,
+"img": "https://images.openfoodfacts.org/images/products/312/448/019/1106/front_fr.55.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -17757,6 +17559,17 @@
 "data": "2026-12-03"
 },
 {
+"nome": "Sensations Thai Sweet Chili",
+"marca": "Lay's",
+"qta": "150 g",
+"prezzo": 2.59,
+"img": "https://images.openfoodfacts.org/images/products/871/039/816/0027/front_en.72.400.jpg",
+"negozio": "Jumbo",
+"citta": "Amersfoort",
+"paese": "NL",
+"data": "2026-12-23"
+},
+{
 "nome": "Shredded Wheat",
 "marca": "Nestlé",
 "qta": "370g",
@@ -17768,17 +17581,6 @@
 "data": "2025-06-19"
 },
 {
-"nome": "Signature espresso",
-"marca": "Nescafé",
-"qta": "90 g",
-"prezzo": 4.35,
-"img": "https://images.openfoodfacts.org/images/products/844/529/184/8108/front_fr.66.400.jpg",
-"negozio": "Carrefour",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-12"
-},
-{
 "nome": "Skyr Alternative Heidelbeere Brombeere",
 "marca": "alpro",
 "qta": "400g",
@@ -17788,39 +17590,6 @@
 "citta": "Mainz",
 "paese": "DE",
 "data": "2026-12-14"
-},
-{
-"nome": "Skyr Alternative Natur",
-"marca": "Danone Belux nv",
-"qta": "400 g",
-"prezzo": 2.83,
-"img": "https://images.openfoodfacts.org/images/products/541/118/812/9318/front_en.150.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Skyr L'Onctueux nature",
-"marca": "Danone",
-"qta": "4 x 100g",
-"prezzo": 2.06,
-"img": "https://images.openfoodfacts.org/images/products/303/349/205/6634/front_fr.28.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Skyr L'onctueux",
-"marca": "Danone",
-"qta": "4 x 100 g",
-"prezzo": 2.17,
-"img": "https://images.openfoodfacts.org/images/products/303/349/206/1454/front_en.43.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Skyr mûre myrtille",
@@ -17966,6 +17735,17 @@
 "data": "2026-12-14"
 },
 {
+"nome": "Spaghetti 500g albronzo rev eu",
+"marca": "Barilla",
+"qta": "500 g",
+"prezzo": 2.69,
+"img": "https://images.openfoodfacts.org/images/products/807/680/958/5194/front_fr.25.400.jpg",
+"negozio": "Galeria",
+"citta": "Bonn",
+"paese": "DE",
+"data": "2026-12-22"
+},
+{
 "nome": "Spaghetti Nº5",
 "marca": "Barilla",
 "qta": "500 g",
@@ -18021,6 +17801,17 @@
 "data": "2026-09-02"
 },
 {
+"nome": "Strawberry Zero Sugar",
+"marca": "Monster",
+"qta": "50 cl",
+"prezzo": 1.49,
+"img": "https://images.openfoodfacts.org/images/products/505/678/493/1066/front_fr.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
 "nome": "Sugarfree Red Bull",
 "marca": "",
 "qta": "6 x 250ml cans",
@@ -18041,17 +17832,6 @@
 "citta": "Saint-Loup",
 "paese": "FR",
 "data": "2026-12-09"
-},
-{
-"nome": "Summer Edition Sudachi-Lime",
-"marca": "Red Bull",
-"qta": "250 ml",
-"prezzo": 0.99,
-"img": "https://images.openfoodfacts.org/images/products/000/009/049/3119/front_de.9.400.jpg",
-"negozio": "Lidl",
-"citta": "Hannover",
-"paese": "DE",
-"data": "2026-08-18"
 },
 {
 "nome": "Sweet & Sour Sauce",
@@ -18109,17 +17889,6 @@
 "data": "2025-11-07"
 },
 {
-"nome": "Tales of Napoli",
-"marca": "Lavazza",
-"qta": "450 g",
-"prezzo": 10.01,
-"img": "https://images.openfoodfacts.org/images/products/800/007/008/3882/front_fr.3.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Tales of Napoli Ground Coffee",
 "marca": "Lavazza",
 "qta": "2 x 250 g",
@@ -18129,28 +17898,6 @@
 "citta": "Lyon",
 "paese": "FR",
 "data": "2026-12-12"
-},
-{
-"nome": "Tennessee Fire - Cinnamon Liqueur",
-"marca": "Jack Daniel's",
-"qta": "0.7l",
-"prezzo": 21.93,
-"img": "https://images.openfoodfacts.org/images/products/509/987/300/6504/front_fr.5.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Tennessee whiskey",
-"marca": "Jack Daniel's",
-"qta": "35 cl",
-"prezzo": 15.19,
-"img": "https://images.openfoodfacts.org/images/products/509/987/308/9057/front_en.6.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
 },
 {
 "nome": "Tex-Mex",
@@ -18175,17 +17922,6 @@
 "data": "2024-12-07"
 },
 {
-"nome": "Thé Pamplemousse & Mandarine",
-"marca": "Lipton",
-"qta": "32 g",
-"prezzo": 2.52,
-"img": "https://images.openfoodfacts.org/images/products/872/060/802/5671/front_fr.24.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
 "nome": "Thé noir Citron",
 "marca": "Lipton",
 "qta": "20 sachets (34 g)",
@@ -18197,11 +17933,11 @@
 "data": "2026-12-09"
 },
 {
-"nome": "Thé noir pêche mangue",
+"nome": "Thé vert BIO nature",
 "marca": "Lipton",
-"qta": "20 sachets (34 g)",
-"prezzo": 1.98,
-"img": "https://images.openfoodfacts.org/images/products/506/327/010/5672/front_fr.3.400.jpg",
+"qta": "28 g",
+"prezzo": 2.18,
+"img": "https://images.openfoodfacts.org/images/products/506/327/010/7812/front_fr.3.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -18219,22 +17955,11 @@
 "data": "2026-12-09"
 },
 {
-"nome": "Thé vert fleur de jasmin pêche",
+"nome": "Thé vert fleur d'hibiscus framboise x 20 sachets Pyramid",
 "marca": "Lipton",
-"qta": "30g",
-"prezzo": 1.93,
-"img": "https://images.openfoodfacts.org/images/products/872/060/800/3891/front_fr.34.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
-},
-{
-"nome": "Thé vert fleur d’oranger mandarine🍊",
-"marca": "Lipton",
-"qta": "30g",
+"qta": "30 g",
 "prezzo": 2.55,
-"img": "https://images.openfoodfacts.org/images/products/872/060/800/3884/front_fr.27.400.jpg",
+"img": "https://images.openfoodfacts.org/images/products/872/060/800/3877/front_fr.36.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -18252,11 +17977,33 @@
 "data": "2026-12-19"
 },
 {
-"nome": "Toblerone Assortiment",
+"nome": "Thé vert menthe intense menthe verte & menthe poivrée",
+"marca": "Lipton",
+"qta": "20 sachets (32 g)",
+"prezzo": 1.53,
+"img": "https://images.openfoodfacts.org/images/products/872/060/802/5657/front_fr.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Thé vert myrtille et mûre x 20 sachets",
+"marca": "Lipton",
+"qta": "32 g",
+"prezzo": 2.19,
+"img": "https://images.openfoodfacts.org/images/products/872/060/802/5664/front_fr.42.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "Tiny Toblerone Milk, White & Dark",
 "marca": "Toblerone",
-"qta": "280G",
-"prezzo": 10.45,
-"img": "https://images.openfoodfacts.org/images/products/762/221/043/4739/front_fr.24.400.jpg",
+"qta": "248g",
+"prezzo": 8.54,
+"img": "https://images.openfoodfacts.org/images/products/762/221/041/8821/front_en.27.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -18264,10 +18011,10 @@
 },
 {
 "nome": "Tomate frito",
-"marca": "H.J. HEINZ SPAIN S.L.U.",
-"qta": "630 g (3 x 210 g)",
-"prezzo": 2.29,
-"img": "https://images.openfoodfacts.org/images/products/841/006/611/1459/front_es.36.400.jpg",
+"marca": "Société des Produits Nestlé S.A.",
+"qta": "350 g",
+"prezzo": 1.19,
+"img": "https://images.openfoodfacts.org/images/products/761/303/292/1767/front_es.76.400.jpg",
 "negozio": "DIA&GO",
 "citta": "Madrid",
 "paese": "ES",
@@ -18275,10 +18022,10 @@
 },
 {
 "nome": "Tomate frito",
-"marca": "Société des Produits Nestlé S.A.",
-"qta": "350 g",
-"prezzo": 1.19,
-"img": "https://images.openfoodfacts.org/images/products/761/303/292/1767/front_es.76.400.jpg",
+"marca": "H.J. HEINZ SPAIN S.L.U.",
+"qta": "630 g (3 x 210 g)",
+"prezzo": 2.29,
+"img": "https://images.openfoodfacts.org/images/products/841/006/611/1459/front_es.36.400.jpg",
 "negozio": "DIA&GO",
 "citta": "Madrid",
 "paese": "ES",
@@ -18305,6 +18052,17 @@
 "citta": "Sant Feliu de Llobregat",
 "paese": "ES",
 "data": "2024-01-12"
+},
+{
+"nome": "Tomato Ketchup",
+"marca": "Heinz",
+"qta": "342 g",
+"prezzo": 1.33,
+"img": "https://images.openfoodfacts.org/images/products/000/008/715/7635/front_fr.37.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
 },
 {
 "nome": "Tomato ketchup 50% menos azúcar y sal",
@@ -18360,6 +18118,17 @@
 "citta": "Mödling",
 "paese": "AT",
 "data": "2024-10-11"
+},
+{
+"nome": "Truffes Fantaisie Éclats de fèves de cacao caramélisés",
+"marca": "Carrefour",
+"qta": "250 g",
+"prezzo": 2.99,
+"img": "https://images.openfoodfacts.org/images/products/324/541/295/4467/front_fr.50.400.jpg",
+"negozio": "Carrefour",
+"citta": "Lyon",
+"paese": "FR",
+"data": "2026-12-12"
 },
 {
 "nome": "Truffes fantaisie chocolat",
@@ -18429,7 +18198,7 @@
 },
 {
 "nome": "Ultra Fantasy Ruby Red Zero",
-"marca": "Monster Energy",
+"marca": "Monster",
 "qta": "500ml",
 "prezzo": 1.59,
 "img": "https://images.openfoodfacts.org/images/products/505/678/490/9577/front_de.3.400.jpg",
@@ -18458,7 +18227,7 @@
 "negozio": "E. Leclerc",
 "citta": "Nancy",
 "paese": "FR",
-"data": "2026-12-12"
+"data": "2026-12-21"
 },
 {
 "nome": "Virgin Mojito",
@@ -18470,17 +18239,6 @@
 "citta": "Münster",
 "paese": "DE",
 "data": "2026-09-26"
-},
-{
-"nome": "Whisky Old N°7",
-"marca": "Jack Daniel's",
-"qta": "70 cl",
-"prezzo": 20.66,
-"img": "https://images.openfoodfacts.org/images/products/309/987/304/5864/front_fr.41.400.jpg",
-"negozio": "Centre Commercial E. Leclerc",
-"citta": "Saint-Loup",
-"paese": "FR",
-"data": "2026-12-09"
 },
 {
 "nome": "Wilde Erdbeeren",
@@ -18585,12 +18343,12 @@
 "nome": "beanz in tomato sauce",
 "marca": "Heinz",
 "qta": "415g",
-"prezzo": 2.49,
+"prezzo": 2.99,
 "img": "https://images.openfoodfacts.org/images/products/871/570/013/1139/front_de.207.400.jpg",
-"negozio": "Kaufland",
-"citta": "Strausberg",
-"paese": "DE",
-"data": "2026-08-18"
+"negozio": "Billa",
+"citta": "Vorderbrühl",
+"paese": "AT",
+"data": "2024-09-07"
 },
 {
 "nome": "bitter l’aperitivo",
@@ -18598,6 +18356,28 @@
 "qta": "100 cl",
 "prezzo": 17.14,
 "img": "https://images.openfoodfacts.org/images/products/763/004/040/8974/front_it.3.400.jpg",
+"negozio": "Centre Commercial E. Leclerc",
+"citta": "Saint-Loup",
+"paese": "FR",
+"data": "2026-12-09"
+},
+{
+"nome": "chips",
+"marca": "Lay's",
+"qta": "275 g",
+"prezzo": 2.39,
+"img": "https://images.openfoodfacts.org/images/products/871/039/850/0472/front_en.9.400.jpg",
+"negozio": "Alvo",
+"citta": "Ruiselede",
+"paese": "BE",
+"data": "2024-12-07"
+},
+{
+"nome": "coronna extra pack 6 cans",
+"marca": "Corona",
+"qta": "33cl",
+"prezzo": 8.81,
+"img": "https://images.openfoodfacts.org/images/products/541/022/827/7743/front_fr.3.400.jpg",
 "negozio": "Centre Commercial E. Leclerc",
 "citta": "Saint-Loup",
 "paese": "FR",
@@ -18626,6 +18406,17 @@
 "data": "2025-02-26"
 },
 {
+"nome": "crème lavante main lait",
+"marca": "le Petit Marseillais",
+"qta": "",
+"prezzo": 0.97,
+"img": "https://images.openbeautyfacts.org/images/products/357/466/170/1028/front_fr.7.400.jpg",
+"negozio": "Carrefour",
+"citta": "Lille",
+"paese": "FR",
+"data": "2026-12-24"
+},
+{
 "nome": "czekolada Rafael",
 "marca": "Ferrero",
 "qta": "90 g",
@@ -18635,17 +18426,6 @@
 "citta": "Barcelona",
 "paese": "ES",
 "data": "2025-11-06"
-},
-{
-"nome": "ghgh",
-"marca": "Haribo",
-"qta": "175g",
-"prezzo": 0.77,
-"img": "https://images.openfoodfacts.org/images/products/400/168/632/2840/front_de.39.400.jpg",
-"negozio": "Rewe",
-"citta": "Berlin",
-"paese": "DE",
-"data": "2026-08-25"
 },
 {
 "nome": "kitkat caramelo salgado",
@@ -18681,6 +18461,28 @@
 "data": "2025-08-13"
 },
 {
+"nome": "max pickles flavour",
+"marca": "Lay's",
+"qta": "185 Gram",
+"prezzo": 2.03,
+"img": "https://images.openfoodfacts.org/images/products/871/039/852/4157/front_fr.14.400.jpg",
+"negozio": "Carrefour Market",
+"citta": "Bruxelles - Brussel",
+"paese": "BE",
+"data": "2025-02-21"
+},
+{
+"nome": "milka",
+"marca": "Milka",
+"qta": "1pcs",
+"prezzo": 2.69,
+"img": "https://images.openfoodfacts.org/images/products/571/195/317/9754/front_de.10.400.jpg",
+"negozio": "Carrefour Express",
+"citta": "Saint-Gilles - Sint-Gillis",
+"paese": "BE",
+"data": "2025-02-05"
+},
+{
 "nome": "natural",
 "marca": "DANONE S.A.",
 "qta": "500 g (125 g x 4)",
@@ -18690,17 +18492,6 @@
 "citta": "Granada",
 "paese": "ES",
 "data": "2024-09-12"
-},
-{
-"nome": "nescafé expresso",
-"marca": "Espresso",
-"qta": "45 g",
-"prezzo": 3.95,
-"img": "https://images.openfoodfacts.org/images/products/303/371/007/6789/front_fr.133.400.jpg",
-"negozio": "Monoprix",
-"citta": "Lyon",
-"paese": "FR",
-"data": "2026-12-08"
 },
 {
 "nome": "nivea",
