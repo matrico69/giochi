@@ -30,3 +30,4 @@
 - 🖼️ Cornici: le animazioni non vanno MAI sotto scala 1 (se no spunta lo sfondo dell'avatar). `--cor-disco` = disco scuro nell'anteprima dello shop, `--cor-alone` = quanto rientra l'alone.
 - 💎 RARITÀ = quanto è elaborato (regola di Marco): solo un colore = comune (40-70 💰), disegno o motivo = raro (100-140), disegno ricco o animato = epico (180+), leggendario solo dalle scatole (`raro: true`; se ha un prezzo si può anche comprare, come Patatina fritta a 250 💰). La rarità esce dal prezzo (`livello()`), quindi si cambia il prezzo.
 - ✂️ Prima di pubblicare cornici o podi nuovi: `node tools/controlla-tagli.js` dice quali disegni escono dalla tela e si vedrebbero tagliati (28/12/2026, Cuffie e altre erano mozzate in cima).
+- 👑 Anche tutto quello del creatore è disegnato (28/12/2026): 28 cornici in `tools/cornici.mjs`, 13 sfondi e 27 nomi (`NOMI`, piastrella 100×40 dentro le lettere: colori chiari, se no il nome non si legge) in `tools/podi-sfondi.mjs`.

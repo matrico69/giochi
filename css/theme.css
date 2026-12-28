@@ -405,7 +405,6 @@ input { font: inherit; }
 .cornice-arcobaleno { --cor: conic-gradient(#FF5E5E, #FFD25C, #5ED6A8, #4FA8FF, #B98BFF, #FF5E5E); --cor-glow: rgba(185,139,255,.5); --cor-anim: cor-gira 3s linear infinite; }
 .cornice-glitch { --cor: conic-gradient(#00FFF0, #FF00C8, #00FFF0, #FFFFFF, #FF00C8, #00FFF0); --cor-glow: rgba(0,255,240,.6); --cor-anim: cor-glitch 2.2s steps(1) infinite; }
 @keyframes cor-gira { to { transform: rotate(360deg); } }
-@keyframes cor-scatti { to { transform: rotate(360deg); } }
 @keyframes cor-pulsa { 50% { filter: brightness(1.35); transform: scale(1.04); } }
 @keyframes cor-battito { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.09); } 60% { transform: scale(1.05); } }
 @keyframes cor-glitch { 0%, 100% { transform: none; filter: none; } 30% { transform: translate(2px, -1px); filter: hue-rotate(90deg); } 33% { transform: translate(-2px, 1px); filter: hue-rotate(200deg); } 36% { transform: none; filter: none; } 70% { transform: rotate(8deg); } 72% { transform: none; } }
@@ -467,9 +466,7 @@ input { font: inherit; }
 @keyframes mo-headbang { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(10deg) translateY(4px); } }
 @keyframes mo-fantasma { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .35; transform: translateY(-8px); } }
 @keyframes mo-elicottero { 0%, 20% { transform: rotate(0) translateY(0); } 50% { transform: rotate(720deg) translateY(-12px); } 70%, 100% { transform: rotate(720deg) translateY(0); } }
-.cornice-buconero { --cor: conic-gradient(#000, #2B1055, #000, #7B2FF7, #000, #FF8C00, #000); --cor-glow: rgba(123,47,247,.9); --cor-anim: cor-gira 1.8s linear infinite; }
 @keyframes cor-olimpo { 0%, 100% { filter: brightness(1); } 8% { filter: brightness(2.2); } 12% { filter: brightness(1); } 16% { filter: brightness(1.8); } 20% { filter: brightness(1); } }
-.nome-oroliquido { --nome: linear-gradient(90deg, #8A5A00, #FFE58A, #FFFFFF, #FFC93C, #8A5A00); --nome-anim: nome-scorri 1.6s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,201,60,.95)); }
 .mossa-teletrasporto { --mossa: mo-teletrasporto 4s steps(1) infinite; }
 @keyframes mo-teletrasporto { 0%, 100% { transform: none; opacity: 1; } 70% { opacity: .2; transform: translateX(-10px) scale(.8); } 72% { opacity: .2; transform: translateX(10px) scale(.8); } 74% { transform: none; opacity: 1; } }
 
@@ -504,27 +501,12 @@ input { font: inherit; }
 @keyframes mo-chiacchiera { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-2px); } }
 
 /* 👑 esclusivi del creatore */
-.cornice-creatore { --cor: conic-gradient(#FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A, #FFFFFF, #FFC93C, #FFE58A); --cor-glow: rgba(255,215,120,.95); --cor-anim: cor-creatore 3.5s linear infinite; }
-@keyframes cor-creatore { 0% { transform: rotate(0); filter: brightness(1); } 50% { filter: brightness(1.45) saturate(1.4); } 100% { transform: rotate(360deg); filter: brightness(1); } }
-.nome-creatore { --nome: linear-gradient(90deg, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFE58A); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,215,120,.85)); }
 .mossa-trono { --mossa: mo-trono 3.2s ease-in-out infinite; }
 @keyframes mo-trono { 0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 0 rgba(255,215,120,0)); } 50% { transform: translateY(-10px); filter: drop-shadow(0 0 14px rgba(255,215,120,.9)); } }
 @keyframes fade-out { to { opacity: 0; } }
 
 /* 👑 esclusivi del creatore, seconda ondata (dicembre 2026) */
-.cornice-supernova { --cor: conic-gradient(#fff, #FFE066, #FF6B3D, #FF2E93, #7B2FF7, #2BD9FF, #fff); --cor-glow: rgba(255,120,80,1); --cor-anim: cor-supernova 2.4s ease-in-out infinite; }
-@keyframes cor-supernova { 0% { transform: rotate(0) scale(1); filter: brightness(1); } 45% { transform: rotate(160deg) scale(1.02); filter: brightness(1.2); } 50% { transform: rotate(180deg) scale(1.12); filter: brightness(2.2) saturate(1.5); } 60% { transform: rotate(220deg) scale(1); filter: brightness(1.1); } 100% { transform: rotate(360deg) scale(1); filter: brightness(1); } }
-.cornice-matrix { --cor: repeating-conic-gradient(#00FF66 0 6deg, #002B11 6deg 14deg, #7CFFB0 14deg 17deg, #001A0A 17deg 24deg); --cor-glow: rgba(0,255,102,.9); --cor-anim: cor-scatti 3s steps(24) infinite; }
-.cornice-fenice { --cor: conic-gradient(from 180deg, #FFE066, #FF9A3D, #FF3D3D, #B3122E, #FF3D3D, #FF9A3D, #FFE066); --cor-glow: rgba(255,90,40,1); --cor-anim: cor-fenice 1.2s ease-in-out infinite alternate; }
 @keyframes cor-fenice { from { transform: rotate(-12deg) scale(1); filter: brightness(1); } to { transform: rotate(12deg) scale(1.06); filter: brightness(1.45) saturate(1.3); } }
-.cornice-ologramma { --cor: conic-gradient(#C8FFF4, #D9C8FF, #FFC8F0, #FFF4C8, #C8E6FF, #C8FFF4); --cor-glow: rgba(200,230,255,1); --cor-anim: cor-olo 2.6s linear infinite; }
-@keyframes cor-olo { 0% { transform: rotate(0); filter: hue-rotate(0) brightness(1.1); } 50% { filter: hue-rotate(180deg) brightness(1.5); } 100% { transform: rotate(360deg); filter: hue-rotate(360deg) brightness(1.1); } }
-
-.nome-supernova { --nome: linear-gradient(90deg, #FFE066, #FF6B3D, #FF2E93, #7B2FF7, #2BD9FF, #FFE066); --nome-anim: nome-scorri 1.4s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(255,107,61,.9)); }
-.nome-matrix { --nome: linear-gradient(180deg, #CFFFE0, #00FF66 45%, #00A040); --nome-anim: nome-glitch 2.4s steps(1) infinite; --nome-ombra: drop-shadow(0 0 6px rgba(0,255,102,.9)); }
-.nome-fenice { --nome: linear-gradient(0deg, #B3122E, #FF3D3D, #FF9A3D, #FFE066, #FF9A3D, #B3122E); --nome-anim: nome-scorri 1.8s linear infinite; --nome-ombra: drop-shadow(0 -2px 6px rgba(255,120,40,.95)); }
-.nome-diamante { --nome: linear-gradient(100deg, #9BD9F5, #FFFFFF 30%, #C9A8FF 50%, #FFFFFF 70%, #9BD9F5); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(200,240,255,1)); }
-.nome-neonreale { --nome: linear-gradient(90deg, #FF2E93, #FFE066, #00FF9C, #2BD9FF, #B967FF, #FF2E93); --nome-anim: nome-scorri 2s linear infinite; --nome-ombra: drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 8px rgba(255,46,147,.8)); }
 
 .mossa-vortice { --mossa: mo-vortice 3.2s ease-in-out infinite; }
 @keyframes mo-vortice { 0%, 40%, 100% { transform: rotate(0) scale(1); } 60% { transform: rotate(540deg) scale(.7); } 75% { transform: rotate(720deg) scale(1.15); } 85% { transform: rotate(720deg) scale(1); } }
@@ -564,14 +546,7 @@ input { font: inherit; }
 
 
 /* 👑 terza ondata del creatore */
-@keyframes cor-dragone { 0% { transform: rotate(0) scale(1); } 30% { transform: rotate(120deg) scale(1.03); filter: brightness(1.1); } 40% { transform: rotate(150deg) scale(1.1); filter: brightness(1.8) saturate(1.4); } 100% { transform: rotate(360deg) scale(1); } }
-.cornice-eclissi { --cor: conic-gradient(#000 0 300deg, #FFF6C8 320deg, #FFD23C 340deg, #000 360deg); --cor-glow: rgba(255,214,90,1); --cor-anim: cor-gira 3s linear infinite; }
-.cornice-portale { --cor: repeating-conic-gradient(#7B2FF7 0 20deg, #2BD9FF 20deg 40deg, #FF2E93 40deg 60deg); --cor-glow: rgba(43,217,255,1); --cor-anim: cor-portale 1.2s linear infinite; }
-@keyframes cor-portale { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.08); filter: hue-rotate(90deg) brightness(1.3); } 100% { transform: rotate(360deg) scale(1); } }
-.nome-plasma { --nome: linear-gradient(90deg, #2BD9FF, #FFFFFF, #B967FF, #FFFFFF, #2BD9FF); --nome-anim: nome-plasma .9s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(43,217,255,1)); }
 @keyframes nome-plasma { 0% { background-position: 0 0; } 50% { background-position: 120% 0; } 52% { background-position: 30% 0; } 100% { background-position: 200% 0; } }
-.nome-eclissi { --nome: linear-gradient(90deg, #111, #111 40%, #FFE066 48%, #FFFFFF 50%, #FFE066 52%, #111 60%, #111); --nome-anim: nome-scorri 2.2s linear infinite; --nome-ombra: drop-shadow(0 0 1.2px #FFE066) drop-shadow(0 0 1.2px #FFE066) drop-shadow(0 0 7px rgba(255,214,90,.9)); }
-.nome-cosmo { --nome: linear-gradient(90deg, #7B2FF7, #2BD9FF, #FFFFFF, #FF2E93, #7B2FF7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(123,47,247,.95)); }
 .mossa-meteora { --mossa: mo-meteora 3.4s ease-in infinite; }
 @keyframes mo-meteora { 0%, 55% { transform: none; opacity: 1; } 70% { transform: translate(18px, -24px) rotate(25deg) scale(.7); opacity: 0; } 71% { transform: translate(-18px, -30px) scale(.7); opacity: 0; } 88% { transform: translateY(4px) scale(1.12, .9); opacity: 1; } 100% { transform: none; } }
 .mossa-ologramma { --mossa: mo-ologramma 2.2s steps(1) infinite; }
@@ -582,9 +557,6 @@ input { font: inherit; }
 /* 🛍️ quarta ondata (dicembre 2026, generata) */
 .cornice-pesca { --cor: conic-gradient(#FFB38A, #FFE0C2, #FF8F6B, #FFE0C2, #FFB38A); --cor-glow: rgba(255,179,138,.6); --cor-anim: cor-pulsa 3s ease-in-out infinite; }
 .cornice-notte { --cor: conic-gradient(#0B1440, #3A4FB5, #FFF6C8, #3A4FB5, #0B1440); --cor-glow: rgba(58,79,181,.7); --cor-anim: cor-gira 6s linear infinite; }
-.cornice-infinito { --cor: conic-gradient(#FFFFFF, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFFFFF); --cor-glow: rgba(255,240,200,1); --cor-anim: cor-aurora 2s ease-in-out infinite; }
-.cornice-sole { --cor: conic-gradient(#000, #FFB300, #FFF6C8, #FFB300, #000); --cor-glow: rgba(255,179,0,1); --cor-anim: cor-battito 1.2s ease-in-out infinite; }
-.cornice-galassia2 { --cor: conic-gradient(#0B0620, #7B2FF7, #FFFFFF, #2BD9FF, #FF2E93, #0B0620); --cor-glow: rgba(123,47,247,1); --cor-anim: cor-gira 2.2s linear infinite; }
 .nome-limone { --nome: repeating-linear-gradient(60deg, transparent 0 7px, rgba(255,255,255,.95) 7px 9px), linear-gradient(180deg, #FFF06A, #FFC91F); --nome-size: 100% 100%; }
 .nome-mirtillo { --nome: radial-gradient(circle at 35% 35%, #C9D1FF 0 1.6px, transparent 2.1px) 0 0, linear-gradient(180deg, #8C9AFF, #5A68E0); --nome-size: 8px 9px, 100% 100%; }
 .nome-fragola { --nome: radial-gradient(circle, #FFF0A0 0 1.1px, transparent 1.6px) 0 0, linear-gradient(180deg, #5BC25B 0 24%, #FF4D68 30%, #E0213F); --nome-size: 7px 8px, 100% 100%; }
@@ -598,9 +570,6 @@ input { font: inherit; }
 .nome-pastello { --nome: linear-gradient(90deg, #FFB3B3, #FFE0A3, #B8F2C8, #B3D9FF, #D9C2FF, #FFB3B3); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-cioccolato { --nome: linear-gradient(180deg, #FFF3E0 0 42%, #D08A50 46%, #B57040); --nome-size: 100% 100%; }
 .nome-pop { --nome: linear-gradient(90deg, #FF2E93 0 25%, #FFE600 25% 50%, #00C2FF 50% 75%, #7CF05A 75%); --nome-size: 100% 100%; --nome-ombra: drop-shadow(1.5px 1.5px 0 #fff); }
-.nome-infinito { --nome: linear-gradient(90deg, #FFFFFF, #FFE58A, #FF8FD8, #8FE3FF, #B5FF8F, #FFFFFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,240,200,1)); }
-.nome-sole { --nome: linear-gradient(90deg, #111, #FFB300, #FFF6C8, #FFB300, #111); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(255,179,0,1)); }
-.nome-vialattea { --nome: linear-gradient(90deg, #7B2FF7, #FFFFFF, #2BD9FF, #FF2E93, #7B2FF7); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(123,47,247,1)); }
 .mossa-altalena { --mossa: mo-altalena 3s ease-in-out infinite; }
 @keyframes mo-altalena { 0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(10deg) translateY(-4px)} }
 .mossa-sbadiglio { --mossa: mo-sbadiglio 4s ease-in-out infinite; }
@@ -638,15 +607,11 @@ input { font: inherit; }
 
 /* 🛍️ quinta ondata (dicembre 2026, generata) */
 .cornice-carbone { --cor: conic-gradient(#222, #555, #888, #222); --cor-glow: rgba(120,120,120,.5); --cor-anim: cor-gira 8s linear infinite; }
-.cornice-re-sole { --cor: conic-gradient(#FFF6C8, #FFB300, #FF6B3D, #FFB300, #FFF6C8); --cor-glow: rgba(255,179,0,1); --cor-anim: cor-gira 3s linear infinite; }
-.cornice-mondo { --cor: conic-gradient(#1F6FD9, #2E9E4F, #FFFFFF, #1F6FD9, #E8C07D, #1F6FD9); --cor-glow: rgba(31,111,217,1); --cor-anim: cor-gira 5s linear infinite; }
 .nome-elettrico { --nome: linear-gradient(90deg, #FFE600, #FFFFFF, #2BD9FF, #FFE600); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,230,0,.9)); }
 .nome-bosco { --nome: radial-gradient(circle, #fff 0 1.8px, transparent 2.3px) 0 0, linear-gradient(180deg, #FF4A42 0 58%, #FFE9C9 58%); --nome-size: 9px 9px, 100% 100%; }
 .nome-pinguino { --nome: linear-gradient(180deg, #fff 0 38%, #7FC8F5 44%, #3E8EDB); --nome-size: 100% 100%; }
 .nome-fumo { --nome: linear-gradient(90deg, #FFFFFF, #9AA5B8, #FFFFFF, #9AA5B8); --nome-anim: nome-scorri 3s linear infinite; }
 .nome-cristallo { --nome: linear-gradient(90deg, #E6DBFF, #FFFFFF, #C8FFF4, #B9A0FF, #E6DBFF); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(200,180,255,1)); }
-.nome-re-sole { --nome: linear-gradient(90deg, #FFF6C8, #FFB300, #FF6B3D, #FFB300, #FFF6C8); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 8px rgba(255,179,0,1)); }
-.nome-mondo { --nome: linear-gradient(90deg, #1F6FD9, #2E9E4F, #FFFFFF, #1F6FD9); --nome-anim: nome-scorri 3s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(31,111,217,1)); }
 .mossa-pollo { --mossa: mo-pollo .7s ease-in-out infinite; }
 @keyframes mo-pollo { 0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-8deg) scaleX(1.08)}50%{transform:translateY(0)}75%{transform:translateY(-3px) rotate(8deg) scaleX(1.08)} }
 .mossa-pugile { --mossa: mo-pugile 1s ease-in-out infinite; }
@@ -746,28 +711,8 @@ input { font: inherit; }
 
 /* settima ondata: ogni oggetto ha un suo aspetto e un suo movimento */
 /* ===== CORNICI PER TUTTI ===== */
-@keyframes cor-eruzione { 0%, 70% { transform: rotate(0) scale(1); filter: brightness(1); } 82% { transform: rotate(40deg) scale(1.16); filter: brightness(2.2) saturate(1.5); } 100% { transform: rotate(140deg) scale(1); filter: brightness(1); } }
-@keyframes cor-onda { 0%, 100% { transform: rotate(-35deg) scale(1); } 50% { transform: rotate(35deg) scale(1.05); filter: hue-rotate(25deg); } }
-@keyframes cor-perle { 0% { transform: rotate(0); } 50% { transform: rotate(180deg) scale(1.05); } 100% { transform: rotate(360deg); } }
-@keyframes cor-spremi { 0% { transform: rotate(0) scale(1, 1); } 40% { transform: rotate(120deg) scale(1.1, .9); } 70% { transform: rotate(250deg) scale(.92, 1.08); } 100% { transform: rotate(360deg) scale(1, 1); } }
-@keyframes cor-brace { 0% { transform: rotate(0); filter: brightness(1); } 13% { filter: brightness(1.9); } 20% { filter: brightness(.8); } 41% { transform: rotate(90deg); filter: brightness(1.5); } 55% { filter: brightness(.7); } 78% { transform: rotate(210deg); filter: brightness(2); } 90% { filter: brightness(1); } }
-@keyframes cor-respira { 0%, 100% { transform: scale(.97) rotate(0); } 50% { transform: scale(1.12) rotate(25deg); filter: brightness(1.25); } }
-@keyframes cor-fiocco { to { transform: rotate(360deg); } }
-@keyframes cor-cola { 0% { transform: rotate(0) scale(1, 1); } 30% { transform: rotate(60deg) scale(1, 1.08); } 60% { transform: rotate(80deg) scale(1.06, 1); } 100% { transform: rotate(360deg) scale(1, 1); } }
-@keyframes cor-doppio { 0%, 36%, 100% { transform: scale(1) rotate(0); filter: brightness(1); } 8% { transform: scale(1.14) rotate(8deg); filter: brightness(1.5); } 18% { transform: scale(1.02); } 26% { transform: scale(1.1) rotate(-6deg); filter: brightness(1.4); } }
-@keyframes cor-fronda { 0%, 100% { transform: rotate(-18deg) skewX(0); } 25% { transform: rotate(10deg) skewX(4deg); } 50% { transform: rotate(22deg) skewX(-3deg) scale(1.04); } 75% { transform: rotate(-6deg) skewX(3deg); } }
-@keyframes cor-sole { 0% { transform: rotate(0); filter: hue-rotate(0); } 50% { transform: rotate(180deg); filter: hue-rotate(-40deg) brightness(1.2); } 100% { transform: rotate(360deg); filter: hue-rotate(0); } }
 /* ===== NOMI PER TUTTI ===== */
-@keyframes nome-passi { to { background-position: 200% 0; } }
 @keyframes nome-fuoco { 0% { background-position: 0 0; opacity: 1; } 25% { opacity: .75; } 50% { background-position: 100% 0; opacity: 1; } 75% { opacity: .85; } 100% { background-position: 200% 0; opacity: 1; } }
-@keyframes nome-marea { from { background-position: 0 0; } to { background-position: 200% 0; } }
-@keyframes nome-respira { 0%, 100% { letter-spacing: 0; background-position: 0 0; } 50% { letter-spacing: .08em; background-position: 100% 0; } }
-@keyframes nome-righe { to { background-position: 60px 0; } }
-@keyframes nome-lampeggia { 0%, 100% { opacity: 1; } 50% { opacity: .55; background-position: 100% 0; } }
-@keyframes nome-lento { from { background-position: 0 0; } to { background-position: 150% 0; } }
-@keyframes nome-cuore { 0%, 36%, 100% { opacity: 1; letter-spacing: 0; } 8% { opacity: .6; letter-spacing: .06em; } 16% { opacity: 1; } 24% { opacity: .65; letter-spacing: .05em; } }
-@keyframes nome-foglie { to { background-position: 200% 0; } }
-@keyframes nome-zoom { from { background-size: 200% 100%; background-position: 0 0; } to { background-size: 400% 100%; background-position: 100% 0; } }
 /* ===== SFONDI PER TUTTI ===== */
 .sfondo-arancia { --sfondo: repeating-conic-gradient(from 0deg at 50% 50%, #FFB347 0 15deg, #FF8C1A 15deg 30deg); --sfondo-size: 100% 100%; --sfondo-anim: sf-pulsa 2.4s ease-in-out infinite; }
 @keyframes sf-pulsa { 50% { filter: brightness(1.3) saturate(1.3); } }
@@ -783,103 +728,44 @@ input { font: inherit; }
 .sfondo-rubino { --sfondo: conic-gradient(from 45deg, #FF6B85, #D81B3C, #6A0A1E, #D81B3C, #FF6B85, #D81B3C, #6A0A1E, #D81B3C, #FF6B85); --sfondo-size: 100% 100%; --sfondo-anim: sf-gemma 2.2s ease-in-out infinite; }
 @keyframes sf-gemma { 0%, 100% { filter: brightness(1); } 45% { filter: brightness(1.7) saturate(1.3); } 55% { filter: brightness(.9); } }
 /* ===== DEMONIACO (creatore) ===== */
-@keyframes cor-fiamma { 0% { transform: rotate(0) scale(1.02); } 17% { transform: rotate(11deg) scale(1.1); filter: brightness(1.6); } 34% { transform: rotate(-7deg) scale(1.03); filter: brightness(1); } 52% { transform: rotate(16deg) scale(1.13); filter: brightness(2); } 71% { transform: rotate(4deg) scale(1.05); filter: brightness(1.2); } 88% { transform: rotate(-12deg) scale(1.11); filter: brightness(1.8); } }
-.nome-demone { --nome: linear-gradient(90deg, #5A0000, #FF1A1A 25%, #FF8A00 45%, #FF1A1A 65%, #5A0000); --nome-anim: nome-demone 1.8s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(255,20,20,1)); }
 @keyframes nome-demone { 0% { background-position: 0 0; opacity: 1; } 10% { opacity: .5; } 12% { opacity: 1; } 55% { background-position: 110% 0; } 58% { opacity: .6; } 60% { opacity: 1; } 100% { background-position: 200% 0; } }
 .aura-demoni { --aura-e: '😈'; --aura-anim: aura-diavoletto; --aura-d: 2.2s; }
 @keyframes aura-diavoletto { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 15% { opacity: 1; } 35% { transform: translate(-14px, -26px) scale(1) rotate(-14deg); } 55% { transform: translate(12px, -40px) scale(1.1) rotate(14deg); } 75% { transform: translate(-10px, -56px) scale(1) rotate(-10deg); opacity: 1; } 100% { transform: translate(0, -74px) scale(.6); opacity: 0; } }
-.sfondo-inferno { --sfondo: radial-gradient(ellipse 22px 36px at 50% 100%, #FFC947 0 30%, transparent 70%) 0 0 / 28px 100%, linear-gradient(180deg, #120000, #7A0A0A 60%, #FF3B0F); --sfondo-size: 28px 100%, auto; --sfondo-anim: sf-fiamme .9s steps(6) infinite; }
-@keyframes sf-fiamme { 0% { background-position: 0 0, 0 0; filter: brightness(1); } 50% { background-position: 9px 4px, 0 0; filter: brightness(1.4); } 100% { background-position: 28px 0, 0 0; filter: brightness(1); } }
-.sfondo-sangue { --sfondo: linear-gradient(180deg, #E0102E 0, #E0102E 14px, transparent 15px) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(90deg, #7A0010 0 9px, #3A0008 9px 22px); --sfondo-size: 100% 100%, auto; --sfondo-anim: sf-goccia 2.8s ease-in infinite; }
-@keyframes sf-goccia { 0% { background-position: 0 -40px, 0 0; } 100% { background-position: 0 90px, 0 0; } }
 /* ===== TEMI COMPLETI DEL CREATORE ===== */
 /* 😇 angelico: alone che respira, raggio di luce, piume */
 @keyframes cor-alone { 0%, 100% { transform: scale(.98) rotate(0); filter: brightness(1); } 50% { transform: scale(1.14) rotate(30deg); filter: brightness(1.6); } }
-.nome-angelico { --nome: linear-gradient(100deg, #FFD54F 0, #FFD54F 38%, #FFFFFF 46%, #FFFFFF 54%, #FFD54F 62%, #FFD54F 100%); --nome-anim: nome-raggio 4s ease-in-out infinite; --nome-ombra: drop-shadow(0 0 6px rgba(255,236,150,.95)); }
-@keyframes nome-raggio { 0% { background-position: 150% 0; } 55%, 100% { background-position: -50% 0; } }
 .aura-angelico { --aura-e: '🕊️'; --aura-anim: aura-piuma; --aura-d: 4.6s; }
 @keyframes aura-piuma { 0% { transform: translate(0, 0) scale(.5) rotate(0); opacity: 0; } 15% { opacity: 1; } 30% { transform: translate(14px, -20px) rotate(12deg); } 60% { transform: translate(-14px, -42px) rotate(-12deg); } 100% { transform: translate(6px, -78px) scale(1) rotate(8deg); opacity: 0; } }
-.sfondo-angelico { --sfondo: repeating-linear-gradient(115deg, rgba(255,255,255,.75) 0 7px, transparent 7px 26px), linear-gradient(#BFE9FF, #FFF6C2); --sfondo-size: auto, auto; --sfondo-anim: sf-raggi 4s linear infinite; }
-@keyframes sf-raggi { to { background-position: 52px 0, 0 0; } }
 /* 🤖 cyber: scatti, glitch, griglia */
-.cornice-cyber7 { --cor: repeating-conic-gradient(#00F0FF 0 18deg, #031B2B 18deg 24deg, #FF2BD6 24deg 42deg, #031B2B 42deg 48deg); --cor-glow: rgba(0,240,255,.9); --cor-anim: cor-cyber 1.6s steps(1) infinite; }
-@keyframes cor-cyber { 0% { transform: rotate(0); } 12% { transform: translate(3px, -2px) rotate(30deg); filter: hue-rotate(80deg); } 14% { transform: translate(-3px, 2px) rotate(30deg); filter: hue-rotate(160deg); } 16% { transform: rotate(30deg); filter: none; } 48% { transform: rotate(120deg); } 50% { transform: translate(2px, 0) rotate(120deg); filter: hue-rotate(120deg) brightness(1.6); } 53% { transform: rotate(120deg); filter: none; } 80% { transform: rotate(250deg); } 82% { transform: translate(-3px, 1px) rotate(250deg); filter: hue-rotate(200deg); } 85% { transform: rotate(250deg); filter: none; } }
-.nome-cyber7 { --nome: linear-gradient(90deg, #00F0FF, #00F0FF 45%, #FF2BD6 55%, #FF2BD6); --nome-anim: nome-cyber 2s steps(1) infinite; --nome-ombra: drop-shadow(0 0 5px rgba(0,240,255,1)); }
 @keyframes nome-cyber { 0% { background-position: 0 0; letter-spacing: 0; } 20% { background-position: 80% 0; letter-spacing: .12em; } 22% { background-position: 0 0; letter-spacing: -.03em; } 24% { letter-spacing: 0; } 60% { background-position: 150% 0; } 63% { background-position: 20% 0; opacity: .5; } 65% { opacity: 1; } 90% { background-position: 100% 0; } }
 .aura-cyber { --aura-e: '💾'; --aura-anim: aura-glitch; --aura-d: 2.4s; }
 @keyframes aura-glitch { 0%, 100% { opacity: 0; transform: translate(0, -10px); } 10% { opacity: 1; transform: translate(0, -14px); } 14% { transform: translate(8px, -14px); } 17% { transform: translate(-8px, -15px); } 20% { transform: translate(0, -14px); opacity: .3; } 24% { opacity: 1; } 50% { transform: translate(0, -44px); opacity: 1; } 54% { transform: translate(-10px, -44px); } 58% { transform: translate(0, -46px); } 70% { opacity: 0; transform: translate(0, -60px); } }
-.sfondo-cyber { --sfondo: repeating-linear-gradient(0deg, rgba(0,240,255,.5) 0 1.5px, transparent 1.5px 10px), repeating-linear-gradient(90deg, rgba(255,43,214,.45) 0 1.5px, transparent 1.5px 10px), #031B2B; --sfondo-size: auto, auto, auto; --sfondo-anim: sf-griglia 1.4s linear infinite; }
-@keyframes sf-griglia { to { background-position: 0 10px, 10px 0, 0 0; } }
 /* 🥶 ghiaccio: cristallo che brilla di colpo, gelo che trema */
-.cornice-ghiaccio2 { --cor: conic-gradient(#FFFFFF, #BDEBFF 30deg, #FFFFFF 45deg, #7CD4FF 110deg, #1E6FD9 160deg, #BDEBFF 230deg, #FFFFFF 250deg, #7CD4FF 320deg, #FFFFFF); --cor-glow: rgba(124,212,255,1); --cor-anim: cor-cristallo 3s ease-in-out infinite; }
-@keyframes cor-cristallo { 0%, 70%, 100% { transform: rotate(0); filter: brightness(1); } 78% { transform: rotate(15deg) scale(1.1); filter: brightness(2.6) saturate(.5); } 84% { transform: rotate(30deg) scale(1); filter: brightness(1.2); } }
-.nome-ghiaccio2 { --nome: linear-gradient(90deg, #FFFFFF, #7CD4FF 40%, #FFFFFF 50%, #7CD4FF 60%, #FFFFFF); --nome-anim: nome-gelo 2.6s ease-in-out infinite; --nome-ombra: drop-shadow(0 0 5px rgba(124,212,255,1)); }
-@keyframes nome-gelo { 0%, 100% { letter-spacing: 0; } 10%, 30%, 50% { letter-spacing: .02em; } 20%, 40% { letter-spacing: -.01em; } 60% { letter-spacing: 0; background-position: 100% 0; } 90% { background-position: 200% 0; } }
 .aura-ghiaccio2 { --aura-e: '🧊'; --aura-anim: aura-cristalli; --aura-d: 3.6s; }
 @keyframes aura-cristalli { 0% { transform: translateY(-6px) scale(.2) rotate(0); opacity: 0; } 20% { transform: translateY(0) scale(1) rotate(90deg); opacity: 1; } 70% { transform: translateY(40px) scale(1) rotate(270deg); opacity: 1; } 71% { transform: translateY(46px) scale(1.5, .4); opacity: .8; } 100% { transform: translateY(46px) scale(2, .1); opacity: 0; } }
-.sfondo-ghiaccio2 { --sfondo: conic-gradient(from 20deg at 30% 40%, #FFFFFF, #7CD4FF, #0B2A55, #BDEBFF, #FFFFFF, #7CD4FF, #FFFFFF), #0B2A55; --sfondo-size: 100% 100%; --sfondo-anim: sf-cristallo 2.4s steps(2) infinite; }
-@keyframes sf-cristallo { 0% { filter: brightness(1); } 50% { filter: brightness(1.5) hue-rotate(-10deg); } 100% { filter: brightness(1); } }
 /* 🧛 vampiro: rubino, morso, pipistrelli */
-.cornice-vampiro2 { --cor: repeating-conic-gradient(#5B1A7A 0, #C2185B 32deg, #FF7A9C 45deg, #C2185B 58deg, #5B1A7A 90deg); --cor-glow: rgba(194,24,91,.6); --cor-anim: cor-gira 10s linear infinite; }
-.nome-vampiro2 { --nome: linear-gradient(90deg, #8B0000, #FF1030, #8B0000); --nome-anim: nome-morso 3.4s linear infinite; --nome-ombra: drop-shadow(0 0 4px rgba(224,16,46,.9)); }
-@keyframes nome-morso { 0%, 100% { opacity: 1; background-position: 0 0; } 86% { opacity: 1; } 88% { opacity: .15; } 90% { opacity: 1; background-position: 100% 0; } 92% { opacity: .3; } 94% { opacity: 1; } }
 .aura-vampiro2 { --aura-e: '🦇'; --aura-anim: aura-pipistrello; --aura-d: 2.8s; }
 @keyframes aura-pipistrello { 0% { transform: translate(0, 0) scale(.3, .3); opacity: 0; } 10% { opacity: 1; } 20% { transform: translate(16px, -14px) scale(1, 1); } 30% { transform: translate(-6px, -26px) scale(1, .5); } 40% { transform: translate(18px, -34px) scale(1, 1); } 50% { transform: translate(-14px, -50px) scale(1, .5); } 60% { transform: translate(10px, -58px) scale(1, 1); } 100% { transform: translate(-20px, -90px) scale(.5); opacity: 0; } }
-.sfondo-vampiro2 { --sfondo: radial-gradient(circle at 50% 50%, #E0102E 0, #7A0010 30%, #1A0008 75%); --sfondo-size: 100% 100%; --sfondo-anim: sf-cuore 1.8s ease-in-out infinite; }
-@keyframes sf-cuore { 0%, 40%, 100% { background-size: 100% 100%; filter: brightness(.9); } 10% { background-size: 160% 160%; filter: brightness(1.5); } 30% { background-size: 130% 130%; filter: brightness(1.2); } }
 /* ☢️ tossico: strisce di pericolo, bolle, acido */
-.cornice-tossico7 { --cor: repeating-conic-gradient(#F6FF00 0 12deg, #0E1A00 12deg 24deg); --cor-glow: rgba(157,255,0,.9); --cor-anim: cor-tossico 2s linear infinite; }
-@keyframes cor-tossico { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(90deg) scale(1.06); filter: hue-rotate(-30deg); } 27% { transform: rotate(94deg) scale(1.06); } 50% { transform: rotate(180deg) scale(1); } 75% { transform: rotate(270deg) scale(1.08); filter: brightness(1.5); } 100% { transform: rotate(360deg) scale(1); } }
-.nome-tossico7 { --nome: linear-gradient(90deg, #4C8A00, #9DFF00 30%, #F6FF00 50%, #9DFF00 70%, #4C8A00); --nome-anim: nome-acido 1.1s linear infinite; --nome-ombra: drop-shadow(0 0 6px rgba(157,255,0,1)); }
-@keyframes nome-acido { 0% { background-position: 0 0; letter-spacing: 0; } 33% { background-position: 70% 0; letter-spacing: .05em; } 66% { background-position: 140% 0; letter-spacing: -.02em; } 100% { background-position: 200% 0; letter-spacing: 0; } }
 .aura-tossico { --aura-e: '☣️'; --aura-anim: aura-bolla; --aura-d: 3.4s; }
 @keyframes aura-bolla { 0% { transform: translate(0, 0) scale(.2); opacity: 0; } 15% { opacity: .95; } 40% { transform: translate(10px, -22px) scale(.9); } 70% { transform: translate(-10px, -44px) scale(1.3); opacity: 1; } 90% { transform: translate(4px, -60px) scale(1.7); opacity: .6; } 100% { transform: translate(4px, -64px) scale(2.2); opacity: 0; } }
-.sfondo-tossico { --sfondo: radial-gradient(circle, rgba(246,255,0,.8) 0 3px, transparent 4px) 0 0 / 20px 28px, radial-gradient(circle, rgba(157,255,0,.7) 0 5px, transparent 6px) 10px 14px / 26px 34px, linear-gradient(#0B1A00, #3A5C00); --sfondo-size: 20px 28px, 26px 34px, auto; --sfondo-anim: sf-bolle 3s linear infinite; }
-@keyframes sf-bolle { to { background-position: 0 -28px, 10px -20px, 0 0; } }
 /* 👸 reale: gemme, riflesso dorato, velluto */
-.cornice-reale2 { --cor: repeating-conic-gradient(#FFD54F 0 10deg, #3B0B7A 10deg 16deg, #FF4FA3 16deg 22deg, #3B0B7A 22deg 28deg, #4FD1FF 28deg 34deg, #3B0B7A 34deg 40deg); --cor-glow: rgba(255,213,79,.95); --cor-anim: cor-gemme 6s linear infinite; }
-@keyframes cor-gemme { 0% { transform: rotate(0); filter: brightness(1); } 25% { filter: brightness(1.7); } 40% { filter: brightness(1); } 100% { transform: rotate(360deg); filter: brightness(1); } }
-.nome-reale2 { --nome: linear-gradient(95deg, #B8860B 0, #FFD54F 35%, #FFFFFF 48%, #FFD54F 60%, #B8860B 100%); --nome-anim: nome-regale 3.2s ease-in-out infinite; --nome-ombra: drop-shadow(0 0 4px rgba(255,213,79,.9)); }
-@keyframes nome-regale { 0% { background-position: 200% 0; } 60%, 100% { background-position: -100% 0; } }
 .aura-reale2 { --aura-e: '💎'; --aura-anim: aura-gemma; --aura-d: 2.4s; }
 @keyframes aura-gemma { 0%, 100% { transform: translateY(-12px) scale(0) rotate(0); opacity: 0; } 20% { transform: translateY(-16px) scale(1.4) rotate(40deg); opacity: 1; } 35% { transform: translateY(-16px) scale(.9) rotate(80deg); opacity: 1; } 50% { transform: translateY(-16px) scale(1.2) rotate(120deg); opacity: 1; } 65% { transform: translateY(-16px) scale(0) rotate(180deg); opacity: 0; } }
-.sfondo-reale2 { --sfondo: repeating-linear-gradient(45deg, rgba(255,213,79,.35) 0 2px, transparent 2px 14px), repeating-linear-gradient(-45deg, rgba(255,213,79,.35) 0 2px, transparent 2px 14px), radial-gradient(circle, #6A2FD0, #2A0758); --sfondo-size: auto, auto, auto; --sfondo-anim: sf-velluto 5s linear infinite; }
-@keyframes sf-velluto { to { background-position: 20px 0, -20px 0, 0 0; } }
 /* 👽 cosmico: puntino che orbita, nebulosa, stelle */
-.cornice-cosmico2 { --cor: conic-gradient(rgba(106,61,255,.25) 0 300deg, #6A3DFF 330deg, #00E0FF 350deg, #FFFFFF 360deg); --cor-glow: rgba(0,224,255,.9); --cor-anim: cor-orbita 1.7s linear infinite; }
-@keyframes cor-orbita { 0% { transform: rotate(0) scale(1.04); } 50% { transform: rotate(200deg) scale(1.04); filter: hue-rotate(40deg); } 100% { transform: rotate(360deg) scale(1.04); } }
-.nome-cosmico2 { --nome: linear-gradient(90deg, #6A3DFF, #00E0FF, #FF4FD8, #FFFFFF, #6A3DFF); --nome-anim: nome-nebulosa 7s linear infinite; --nome-ombra: drop-shadow(0 0 7px rgba(106,61,255,1)); }
-@keyframes nome-nebulosa { 0% { background-position: 0 0; opacity: 1; } 25% { opacity: .7; } 28% { opacity: 1; } 60% { opacity: .75; } 63% { opacity: 1; } 100% { background-position: 200% 0; } }
 .aura-cosmico2 { --aura-e: '🪐'; --aura-anim: aura-orbita; --aura-d: 3.2s; }
 @keyframes aura-orbita { 0% { transform: translate(-24px, -30px) scale(.5); opacity: 0; } 12% { opacity: 1; } 25% { transform: translate(0, -48px) scale(1.1); } 50% { transform: translate(24px, -30px) scale(.7); } 75% { transform: translate(0, -10px) scale(.4); opacity: .6; } 100% { transform: translate(-24px, -30px) scale(.5); opacity: 0; } }
-.sfondo-cosmico2 { --sfondo: radial-gradient(circle, #fff 0 1px, transparent 1.5px) 0 0 / 23px 31px, radial-gradient(circle, #9BE7FF 0 1.3px, transparent 2px) 9px 14px / 37px 29px, radial-gradient(circle at 70% 30%, #6A3DFF 0, transparent 55%), #07002A; --sfondo-size: 23px 31px, 37px 29px, auto, auto; --sfondo-anim: sf-stelle 4s linear infinite; }
-@keyframes sf-stelle { to { background-position: -23px 31px, -28px 43px, 0 0, 0 0; } }
 /* 🥷 samurai: lacca rossa e oro, petali nel vento, sole nascente */
-.cornice-samurai { --cor: repeating-conic-gradient(#D9362B 0 34deg, #A81F1A 34deg 36deg, #F6C65B 36deg 43deg, #A81F1A 43deg 45deg); --cor-glow: rgba(246,198,91,.45); --cor-anim: cor-gira 16s linear infinite; }
-.nome-samurai { --nome: linear-gradient(90deg, #FFD98A, #FF7A52, #FFF0D0, #FF7A52, #FFD98A); --nome-anim: nome-scorri 5s linear infinite; --nome-ombra: drop-shadow(0 2px 0 rgba(90,10,0,.6)); }
 .aura-samurai { --aura-e: '🌸'; --aura-anim: aura-vento; --aura-d: 2.6s; }
 @keyframes aura-vento { 0% { transform: translate(-30px, -10px) scale(.6) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(44px, -34px) scale(.9) rotate(540deg); opacity: 0; } }
-.sfondo-samurai { --sfondo: radial-gradient(circle at 50% 62%, #D10000 0 26%, transparent 27%), repeating-conic-gradient(from 0deg at 50% 62%, #F4EBDD 0 8deg, #E8D9C2 8deg 16deg); --sfondo-size: 100% 100%; --sfondo-anim: sf-sole 3.4s ease-in-out infinite; }
-@keyframes sf-sole { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.12) saturate(1.4); } }
 /* 🏆 oro massiccio: lingotto lucido, monete che cadono */
-.cornice-oro2 { --cor: conic-gradient(#6B4A00, #FFD700 40deg, #FFF6B0 60deg, #FFD700 80deg, #6B4A00 160deg, #FFD700 230deg, #FFF6B0 250deg, #FFD700 270deg, #6B4A00); --cor-glow: rgba(255,215,0,.9); --cor-anim: cor-lingotto 4.4s ease-in-out infinite; }
-@keyframes cor-lingotto { 0%, 60%, 100% { transform: rotate(0); filter: brightness(1) saturate(1); } 70% { transform: rotate(8deg) scale(1.05); filter: brightness(2.4) saturate(1.4); } 80% { transform: rotate(16deg); filter: brightness(1.1); } }
-.nome-oro2 { --nome: linear-gradient(90deg, #8B6508, #FFD700 20%, #FFF9C4 28%, #FFD700 36%, #8B6508 60%, #FFD700 80%, #8B6508); --nome-anim: nome-liquido 2.4s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,215,0,1)); }
-@keyframes nome-liquido { to { background-position: 200% 0; } }
 .aura-oro2 { --aura-e: '💰'; --aura-anim: aura-monete; --aura-d: 1.9s; }
 .aura-oro2 i { bottom: auto; top: -6%; }
 @keyframes aura-monete { 0% { transform: translateY(-10px) scaleX(1); opacity: 0; } 12% { opacity: 1; } 30% { transform: translateY(14px) scaleX(-1); } 50% { transform: translateY(34px) scaleX(1); } 75% { transform: translateY(56px) scaleX(-1); opacity: 1; } 100% { transform: translateY(78px) scaleX(1); opacity: 0; } }
-.sfondo-oro2 { --sfondo: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.75) 50%, transparent 60%) 0 0 / 250% 100% no-repeat, repeating-linear-gradient(0deg, #FFD700 0 11px, #B8860B 11px 13px), #FFD700; --sfondo-size: 250% 100%, auto, auto; --sfondo-anim: sf-luccica 2.8s linear infinite; }
-@keyframes sf-luccica { 0% { background-position: 150% 0, 0 0, 0 0; } 60%, 100% { background-position: -50% 0, 0 0, 0 0; } }
 /* 🦄 prisma: tutti i colori, tutto in giro */
-.cornice-arcobaleno27 { --cor: conic-gradient(#FF3B6B, #FFD93B, #5BE37A, #3BD5FF, #B35CFF, #FF3B6B); --cor-glow: rgba(255,255,255,.9); --cor-anim: cor-prisma 2.4s linear infinite; }
-@keyframes cor-prisma { 0% { transform: rotate(0) scale(1); filter: hue-rotate(0); } 50% { transform: rotate(-180deg) scale(1.1); filter: hue-rotate(180deg) brightness(1.2); } 100% { transform: rotate(-360deg) scale(1); filter: hue-rotate(360deg); } }
-.nome-arcobaleno2 { --nome: linear-gradient(90deg, #FF3B6B, #FFD93B, #5BE37A, #3BD5FF, #B35CFF, #FF3B6B, #FFD93B); --nome-anim: nome-prisma .8s linear infinite; --nome-ombra: drop-shadow(0 0 5px rgba(255,255,255,.9)); }
 @keyframes nome-prisma { to { background-position: 200% 0; } }
 .aura-arcobaleno2 { --aura-e: '🦄'; --aura-anim: aura-arcobaleno; --aura-d: 3.6s; }
 @keyframes aura-arcobaleno { 0% { transform: translate(0, 0) scale(.4); opacity: 0; filter: hue-rotate(0); } 15% { opacity: 1; } 50% { transform: translate(14px, -36px) scale(1) rotate(-10deg); filter: hue-rotate(180deg); } 100% { transform: translate(-10px, -76px) scale(.8) rotate(10deg); opacity: 0; filter: hue-rotate(360deg); } }
-.sfondo-arcobaleno2 { --sfondo: repeating-linear-gradient(135deg, #FF3B6B 0 12px, #FFD93B 12px 24px, #5BE37A 24px 36px, #3BD5FF 36px 48px, #B35CFF 48px 60px); --sfondo-size: auto; --sfondo-anim: sf-prisma 1.6s linear infinite; }
-@keyframes sf-prisma { to { background-position: 85px 0; filter: hue-rotate(60deg); } }
 /* ===== ANIMALI: ognuno ha il suo modo di muoversi ===== */
 .pet.pet-dondola { animation: pet-dondola 1.8s ease-in-out infinite; }
 @keyframes pet-dondola { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
@@ -933,11 +819,8 @@ input { font: inherit; }
 .eimg { display: block; flex: none; }
 .eimg.inl { display: inline-block; vertical-align: -.12em; margin-right: .4em; }
 /* 🆕 28/12/2026: oggetti scelti da Marco (Scuderia, Discoteca, Calcio) */
-.cornice-scuderia { --cor: conic-gradient(#E30A18 0 60deg, #FFDD1F 60deg 72deg, #fff 72deg 81deg, #111 81deg 90deg, #fff 90deg 99deg, #111 99deg 108deg, #FFDD1F 108deg 120deg, #E30A18 120deg 240deg, #FFDD1F 240deg 252deg, #fff 252deg 261deg, #111 261deg 270deg, #fff 270deg 279deg, #111 279deg 288deg, #FFDD1F 288deg 300deg, #E30A18 300deg); --cor-glow: rgba(227,10,24,.7); --cor-anim: cor-gira 7s linear infinite; }
-.nome-scuderia { --nome: linear-gradient(90deg, #FF3B30, #FFDD1F, #FF3B30, #FFDD1F, #FF3B30); --nome-anim: nome-scorri 2.4s linear infinite; }
 .mossa-sgommata { --mossa: nv-sgommata 3.2s ease-in-out infinite; }
 @keyframes nv-sgommata { 0%, 30%, 100% { transform: none; } 6%, 14%, 22% { transform: translateX(-3px) rotate(-3deg); } 10%, 18% { transform: translateX(3px) rotate(2deg); } 38% { transform: translateX(-10px) skewX(10deg); } 52% { transform: translateX(22px) skewX(-14deg); } 66% { transform: translateX(16px) rotate(12deg); } 82% { transform: translateX(-4px) rotate(-5deg); } }
-.sfondo-scuderia { --sfondo: linear-gradient(180deg, #E30A18 0 56%, transparent 56%), repeating-conic-gradient(#fff 0 25%, #141414 0 50%) 0 0 / 24px 24px; --sfondo-size: auto, 24px 24px; }
 .aura-scuderia { --aura-e: '🏁'; }
 .cornice-disco { --cor: repeating-conic-gradient(#F4F7FF 0 10deg, #9AA6D8 10deg 20deg, #FF7AE0 20deg 30deg, #DDE4FF 30deg 40deg, #6FE9FF 40deg 50deg, #8D98CC 50deg 60deg); --cor-glow: rgba(200,150,255,.75); --cor-anim: cor-gira 9s linear infinite; }
 .mossa-pista { --mossa: nv-pista 1.2s ease-in-out infinite; }

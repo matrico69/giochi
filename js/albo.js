@@ -530,7 +530,7 @@ export const NEGOZIO = [
   // 🏎️ Scuderia, solo creatore (il tema è con gli altri temi scuri)
   ...[C('scuderia', '🏎️', 'Rosso corsa', 0), N('scuderia', '🏁', 'Nome da corsa', 0), M('sgommata', '🛞', 'Sgommata', 0), P('scuderia', '🏁', 'Podio del Gran Premio', 0), AN('monoposto', '🏎️', 'Monoposto', 0, 'scatta'),
     T('poleposition', '🏁', 'In pole', 0), T('caposcuderia', '🏎️', 'Team boss', 0),
-    { id: 'b-scuderia', tipo: 'sfondo', e: '🏁', nome: 'Bandiera a scacchi', prezzo: 0, css: 'scuderia' }, { id: 'u-scuderia', tipo: 'aura', e: '🏁', nome: 'Aura: Traguardo', prezzo: 0, css: 'scuderia' }].map(o => ({ ...o, solo: true })),
+    { id: 'b-scuderia', tipo: 'sfondo', e: '🏁', nome: 'Sfondo Gran Premio', prezzo: 0, css: 'scuderia' }, { id: 'u-scuderia', tipo: 'aura', e: '🏁', nome: 'Aura: Traguardo', prezzo: 0, css: 'scuderia' }].map(o => ({ ...o, solo: true })),
 ];
 // 💎 RARITÀ A LIVELLI (dicembre 2026): comune · raro · epico · leggendario (+ creatore per gli esclusivi)
 // leggendario = solo dalle scatole (raro: true); se ha anche un prezzo si può pure comprare (Patatina fritta); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
