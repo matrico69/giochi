@@ -117,10 +117,8 @@ const uri = (w, h, s) => `url("data:image/svg+xml,${q(stringi(`<svg xmlns='http:
 const LUCE = 'linear-gradient(115deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%)';
 const podi = Object.entries(POD).map(([k, [b, cima, fx, ac, af]]) => `.podio-${k} { --pod: ${uri(270, 300, b)} top center/100% auto no-repeat; --pod-cima: ${uri(290, 70, cima)};${ac ? ` --pod-cima-anim: ${ac};` : ''}${fx === 'luce' ? ` --pod-fx: ${LUCE}; --pod-size: 250% 100%; --pod-anim: pod-scorri 4s linear infinite;` : fx ? ` --pod-fx: ${uri(270, 300, fx)} top center no-repeat; --pod-size: 100% auto; --pod-anim: ${af || 'pod-brilla 2.4s ease-in-out infinite'};` : ''} }`);
 const MOSSI = ['aurora', 'galassia', 'synth', 'disco', 'lunapark', 'lava', 'fuoco', 'matrix', 'mare'];
-const sfondi = Object.entries(SFO).map(([k, s]) => `.sfondo-${k} { --sfondo: ${uri(120, 120, s)} center/112% no-repeat; --sfondo-size: 112%; --sfondo-emo: none; --sfondo-busto: .84;${MOSSI.includes(k) ? ' --sfondo-anim: sf-scena 5s ease-in-out infinite alternate;' : ''} }`);
+const sfondi = Object.entries(SFO).map(([k, s]) => `.sfondo-${k} { --sfondo: ${uri(120, 120, s)} center/112% no-repeat; --sfondo-size: 112%; --sfondo-emo: none;${MOSSI.includes(k) ? ' --sfondo-anim: sf-scena 5s ease-in-out infinite alternate;' : ''} }`);
 fs.writeFileSync(new URL('../css/podi-sfondi.css', import.meta.url), `/* 🏆 Gradini del podio e 🖼️ sfondi dell'avatar disegnati. File FATTO DA tools/podi-sfondi.mjs: si cambia lì e si rilancia, non qui. */
-/* dietro a una scena il busto si stringe un po', se no la copre tutta */
-[class*="sfondo-"] .avatar.pg.bust .av-body { scale: var(--sfondo-busto, 1); }
 /* il disegno in cima al gradino (neve, fiamme, tetto…) sporge un po' ai lati e sopra */
 .step[class*="podio-"] .blk::before, .fg-podio[class*="podio-"] .fg-blk::before, .ng-pod[class*="podio-"]::before { content: ''; position: absolute; z-index: 0; left: -3.7%; right: -3.7%; top: 0; aspect-ratio: 290 / 70; margin-top: -14.8%; background: var(--pod-cima) center/100% 100% no-repeat; transform-origin: 50% 75%; animation: var(--pod-cima-anim, none); pointer-events: none; }
 @keyframes pod-scorri { from { background-position: 100% 0; } 60%, 100% { background-position: -60% 0; } }

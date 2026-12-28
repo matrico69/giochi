@@ -350,7 +350,7 @@ export const NEGOZIO = [
   N('elettrico', '⚡', 'Nome elettrico', 200), N('bosco', '🍄', 'Nome bosco incantato', 120),
   N('pinguino', '🐧', 'Nome polo nord', 100), N('fumo', '🌫️', 'Nome nebbia', 50), { ...N('cristallo', '🔮', 'Nome di cristallo', 0), raro: true },
   M('pollo', '🐔', 'Danza del pollo', 80), M('pugile', '🥊', 'Pugile', 110), M('surf', '🏄', 'Surfista', 100), M('gatto', '🐈', 'Stiracchiata', 70),
-  M('lampo', '💡', 'Idea geniale', 90), { ...M('stella', '🌟', 'Stella cadente', 0), raro: true }, { ...T('patatina', '🍟', 'Patatina fritta', 0), raro: true },
+  M('lampo', '💡', 'Idea geniale', 90), { ...M('stella', '🌟', 'Stella cadente', 0), raro: true }, { ...T('patatina', '🍟', 'Patatina fritta', 250), raro: true },
   T('spaghetto', '🍝', 'Scotto', 30), T('calzino', '🧦', 'Spaiato', 30), T('ascensore', '🛗', 'Musichetta', 40), T('wifi', '📶', 'Senza Wi-Fi', 40),
   T('ciabatta', '🩴', 'Ciabatta', 40), T('motorino', '🛵', 'Motorino', 50), T('tifoso2', '📣', 'Da divano', 50), T('nonna', '👵', 'Nonna', 60),
   T('parcheggio', '🅿️', 'Posteggio', 50), T('selfie', '🤳', 'Selfie mania', 50), T('meme', '😂', 'Un meme', 60),
@@ -533,7 +533,7 @@ export const NEGOZIO = [
     { id: 'b-scuderia', tipo: 'sfondo', e: '🏁', nome: 'Bandiera a scacchi', prezzo: 0, css: 'scuderia' }, { id: 'u-scuderia', tipo: 'aura', e: '🏁', nome: 'Aura: Traguardo', prezzo: 0, css: 'scuderia' }].map(o => ({ ...o, solo: true })),
 ];
 // 💎 RARITÀ A LIVELLI (dicembre 2026): comune · raro · epico · leggendario (+ creatore per gli esclusivi)
-// leggendario = solo dalle scatole (raro: true); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
+// leggendario = solo dalle scatole (raro: true); se ha anche un prezzo si può pure comprare (Patatina fritta); epico = premi di collezioni/imprese e oggetti cari; raro = prezzo medio
 export const LIVELLI = { comune: { nome: 'Comune', col: '#9AA3B2' }, raro: { nome: 'Raro', col: '#3E8EF7' }, epico: { nome: 'Epico', col: '#A35CFF' }, leggendario: { nome: 'Leggendario', col: '#F5B800' }, creatore: { nome: 'Creatore', col: '#FF5A8A' } };
 export function livello(o) {
   if (o.solo) return 'creatore';
@@ -628,7 +628,7 @@ export function compra(p, id, creatore = false) {
   const o = oggetto(id), g = scheda(p);
   if (!o || (o.solo && !creatore)) return { ok: false, msg: 'Oggetto sconosciuto' };
   if (g.possiede.includes(id)) return indossa(p, id);
-  if (o.raro) return { ok: false, msg: '🎁 Si trova solo nelle scatole a sorpresa' };
+  if (o.raro && !o.prezzo) return { ok: false, msg: '🎁 Si trova solo nelle scatole a sorpresa' };
   if (o.premio) return { ok: false, msg: '🏆 Completa la collezione per averlo' };
   if (o.impresa) return { ok: false, msg: '🎯 Si sblocca con un\'impresa' };
   if (g.monete < o.prezzo) return { ok: false, msg: `Ti mancano ${o.prezzo - g.monete} 💰` };

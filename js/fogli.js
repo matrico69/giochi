@@ -230,7 +230,7 @@ function scena(p, extra) {
   const d = innerHeight <= 570 ? 66 : innerHeight <= 670 ? 88 : 116;
   return `<div class="fg-pl ${classiLook(l)}">${l.aura ? `<span class="aura aura-${l.aura}">${'<i></i>'.repeat(6)}</span>` : ''}<div class="fg-bub">${renderBust(av, { size: d })}</div>${l.animale ? pet(l.animale) : ''}${l.fumetto ? `<div class="fg-fumetto">${esc(l.fumetto)}</div>` : ''}<div class="fg-nm"><span>${esc(H.me?.name || '')}</span></div><div class="fg-tit">${esc(l.titolo || '')}</div></div>`;
 }
-const fonte = o => o.raro ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio di una collezione' : o.impresa ? '🎯 Premio di un\'impresa' : '';
+const fonte = o => o.raro && !o.prezzo ? '💎 Solo nelle scatole' : o.premio ? '🏆 Premio di una collezione' : o.impresa ? '🎯 Premio di un\'impresa' : '';
 const prezzo = o => o.solo ? 'Gratis' : fonte(o) ? fonte(o).split(' ')[0] : o.prezzo + ' 💰';
 function riga(p) {
   if (!p) return '<div><b>Il tuo look</b><small>Tocca qualcosa per provarlo</small></div>';
