@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798466711212,
+ "aggiornato": 1798466747321,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -235,7 +235,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 32,
+   "emoteTot": 75,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -316,7 +316,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 26,
+   "emoteTot": 62,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -344,7 +344,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 20
+   "emoteTot": 83
   }
  },
  "serate": [
@@ -768,7 +768,7 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798466711212,
+   "ultima": 1798466750930,
    "partite": [
     {
      "id": "colore",
@@ -972,32 +972,42 @@
     }
    ],
    "emote": {
-    "Pf3v4oed8": 15,
-    "Pwzyuro3n": 20,
-    "P8w9njxts": 13
+    "Pf3v4oed8": 58,
+    "Pwzyuro3n": 83,
+    "P8w9njxts": 49
    },
    "emotePreferite": {
     "Pf3v4oed8": {
-     "speciale": 5,
-     "applausi": 3,
-     "scorreggia": 5,
-     "esulta": 1,
-     "arrabbiato": 1
+     "speciale": 10,
+     "applausi": 7,
+     "scorreggia": 8,
+     "esulta": 5,
+     "arrabbiato": 9,
+     "triste": 2,
+     "balla": 7,
+     "fuoco": 3,
+     "sorpreso": 5,
+     "ride": 2
     },
     "Pwzyuro3n": {
-     "speciale": 9,
-     "balla": 4,
-     "arrabbiato": 1,
-     "sorpreso": 1,
-     "ride": 1,
-     "esulta": 1,
-     "applausi": 1,
-     "triste": 1,
-     "fuoco": 1
+     "speciale": 16,
+     "balla": 12,
+     "arrabbiato": 17,
+     "sorpreso": 5,
+     "ride": 4,
+     "esulta": 8,
+     "applausi": 8,
+     "triste": 5,
+     "fuoco": 6,
+     "scorreggia": 2
     },
     "P8w9njxts": {
-     "speciale": 11,
-     "esulta": 2
+     "speciale": 13,
+     "esulta": 2,
+     "arrabbiato": 31,
+     "fuoco": 1,
+     "triste": 1,
+     "applausi": 1
     }
    },
    "fusioni": [
