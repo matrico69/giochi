@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465180537,
+ "aggiornato": 1798465222296,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -295,7 +295,7 @@
    ],
    "indossa": {
     "nome": "n-pistacchio",
-    "cornice": "f-corsaro",
+    "cornice": "f-vampiro",
     "mossa": "m-saluto",
     "animale": "a-gatto-rosso",
     "tema": "h-stelline",
@@ -324,7 +324,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 0,
+   "monete": 1000,
    "possiede": [],
    "indossa": {},
    "serie": 0,
