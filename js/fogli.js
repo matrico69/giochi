@@ -350,7 +350,7 @@ function htmlAdmin() {
         <div class="fg-alt">${g.local ? '' : alt('regalo', '🎁', 'Regalo')}${!A.gm && !g.local && !g.capo ? alt('capo', '👑', 'Capo') : ''}${g.pin && !g.local ? alt('sudoku', '🧩', 'Sudoku', g.sudoku ? 'on' : '') : ''}${g.pin ? alt('azzera-pin', '🔑', 'Via PIN') : ''}${g.io ? '' : alt('rimuovi', '🚪', 'Togli', 'rosso')}</div>` : bt('monete-tutti', '+50 💰 a tutti', 'giallo')}</div>`;
   } else if (ad.tab === 'tv') h = `<div class="fg-pag">${sez('📣 Annuncio', `<div class="fg-scr"><input id="ad-ann" maxlength="80" placeholder="Scrivi un messaggio…" autocomplete="off">${bt('annuncio', 'Manda', 'giallo')}</div>`)}
       ${sez('🌧️ Fai piovere', `<div class="fg-emo">${['🎉', '💰', '❤️', '🔥', '😂', '🍕', '⭐', '👑', '💩', '🎈'].map(e => `<button data-a="pioggia" data-e="${e}">${e}</button>`).join('')}</div>`)}
-      ${A.schermo === 'game' ? '' : bt('vetrina', '🕴️ Vetrina dei personaggi', 'menta', 'style="min-height:64px;flex:none"')}
+      ${A.schermo === 'game' ? '' : bt('vetrina', '🌟 Vetrina dei personaggi', 'menta', 'style="min-height:64px;flex:none"')}
       <div class="fg-due">${bt('coriandoli', '🎊 Coriandoli', 'rosa')}${bt('tema', '🎨 Cambia tema', 'lilla')}</div></div>`;
   else if (ad.tab === 'serata') h = `<div class="fg-pag">${sez(A.schermo === 'game' ? '🎮 In gioco' : '🏠 In lobby', `<div class="fg-due">${A.schermo === 'game' ? bt('pausa', A.pausa ? '▶️ Riprendi' : '⏸️ Pausa', 'giallo') + bt('lobby', '🏠 Lobby', 'corallo') : bt('slot', '🎰 Gioco a caso', 'giallo') + bt('foto-ricordo', '📸 Foto ricordo', 'cielo') + bt('wrapped', '🎁 Wrapped', 'lilla')}</div>`)}
       ${sez('🎵 Audio', `<div class="fg-due">${A.musicaMia ? bt('musica-gioco', '🎮 Musica del gioco', 'menta') + bt('apri-music', '🍎 Apri Music') : bt('musica-mia', '🍎 Metto la mia')}${bt('emote-mute', A.emoteMute ? '🔔 Riaccendi emote' : '🔕 Zitte le emote', A.emoteMute ? 'menta' : 'panna')}</div>`)}
@@ -362,7 +362,7 @@ function htmlAdmin() {
 }
 const scenaFrasi = () => scena(null, { titolo: ad.titolo && '✍️ ' + ad.titolo, fumetto: ad.fumetto });
 document.addEventListener('input', e => { const t = e.target.dataset?.t; if (aperto !== 'admin' || !t || !e.target.closest('#fg-admin')) return; ad[t] = e.target.value; $('.fg-scena', box('admin')).innerHTML = scenaFrasi(); });
-// 🕴️ vetrina: il personaggio in grande sulla TV, si comanda da qui (l'emote suona dalla TV)
+// 🌟 vetrina: il personaggio in grande sulla TV, si comanda da qui (l'emote suona dalla TV)
 function adVetrina() {
   const v = $('.fg-vet', box('admin')); if (!v || v.firstChild) return;
   const manda = av => { ad.av = av; H.manda({ t: 'admin', cmd: 'passerella', av }); };

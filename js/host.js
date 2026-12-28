@@ -398,7 +398,7 @@ function annuncio(testo, da) {
   $('#app').appendChild(d); sfx.pop();
   setTimeout(() => d.classList.add('via'), 6000); setTimeout(() => d.remove(), 6600);
 }
-// 🕴️ vetrina del creatore: un personaggio a figura intera su tutta la TV (solo in lobby); senza avatar = si chiude
+// 🌟 vetrina del creatore: un personaggio a figura intera su tutta la TV (solo in lobby); senza avatar = si chiude
 let palcoTV = null;
 function passerella(av) {
   if (!av) { if (S.overlay === 'passerella') closeOverlay(); return; }

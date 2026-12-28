@@ -307,11 +307,6 @@ body.phone:has(> :is(#velo-pausa, .ptp-volfs, #velo-scuro:not(.acceso))) #p-main
   background: radial-gradient(40px 30px at 0 0, var(--tt-a, #FFE3EC), transparent 70%), radial-gradient(40px 36px at 100% 100%, var(--tt-b, #E5DBFF), transparent 70%), var(--tt-base, #FFF7EC); }
 .ng-tel i { position: relative; z-index: 1; font-style: normal; line-height: 1.3; }
 
-/* cornice comprata attorno al busto della testata (al posto del cerchio bianco) */
-#me-av { position: relative; isolation: isolate; display: block; flex: none; width: 44px; height: 44px; }
-#me-av[class*="cornice-"] { margin: 0 3px; }
-#me-av[class*="cornice-"]::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; z-index: -1; background: var(--cor); animation: var(--cor-anim, none); }
-
 /* 👑 temi esclusivi del creatore (sempre chiari) */
 .tematel-reale { --tt-acc: #EDBB3E; --tt-a: #FFE9A8; --tt-b: #F6D9E8; --tt-base: #FFFBF0; --tt-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='76' viewBox='0 0 80 76'%3E%3Cg transform='translate(20 19) rotate(0) scale(0.85)' %3E%3Cpath d='M-9 6-10-5-4.5 0 0-8 4.5 0 10-5 9 6Z' fill='%23E0A800' fill-opacity='0.42'/%3E%3C/g%3E%3Cg transform='translate(60 57) rotate(0) scale(0.75)' %3E%3Cpath d='M-9 6-10-5-4.5 0 0-8 4.5 0 10-5 9 6Z' fill='%238B0F2E' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E"); --tt-size: 80px 76px; --tt-y: -76px; --tt-anim: tt-muovi 6.9s linear infinite; }
 .tematel-olografico { --tt-acc: #C99BFF; --tt-a: #D9FFF6; --tt-b: #F0D9FF; --tt-base: #FFFDFE; --tt-pat: linear-gradient(90deg, rgba(255,200,240,.35), rgba(200,230,255,.35), rgba(255,244,200,.35), rgba(200,255,244,.35), rgba(255,200,240,.35)); --tt-size: calc(var(--tt-w) * 3) 100%; --tt-x: calc(var(--tt-w) * 3); --tt-anim: tt-muovi 3.0s linear infinite; }
