@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798464963798,
+ "aggiornato": 1798464973334,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -306,7 +306,7 @@
    "serieMax": 0,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 15
+   "emoteTot": 18
   },
   "tecnicocarne": {
    "nome": "tecnicocarne",
@@ -754,12 +754,12 @@
   {
    "id": "2026-12-28-65ev",
    "inizio": 1798455257778,
-   "ultima": 1798464951876,
+   "ultima": 1798464976986,
    "partite": [],
    "emote": {
     "Pf3v4oed8": 1,
     "Pwzyuro3n": 13,
-    "P8w9njxts": 2
+    "P8w9njxts": 5
    },
    "emotePreferite": {
     "Pf3v4oed8": {
@@ -776,7 +776,8 @@
      "triste": 1
     },
     "P8w9njxts": {
-     "speciale": 2
+     "speciale": 4,
+     "esulta": 1
     }
    },
    "fusioni": []
