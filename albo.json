@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798465054324,
+ "aggiornato": 1798465069145,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -311,8 +311,8 @@
   "tecnicocarne": {
    "nome": "tecnicocarne",
    "avatar": {
-    "pg": "ottini",
-    "skin": "batman"
+    "pg": "franci",
+    "skin": "spidey"
    },
    "pid": "Pwzyuro3n",
    "telefoni": [
