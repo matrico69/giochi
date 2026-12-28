@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798452898282,
+ "aggiornato": 1798454636350,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -226,11 +226,12 @@
     "h-notteregale",
     "h-oronero",
     "h-matrice",
-    "h-boreale"
+    "h-boreale",
+    "h-scuderia"
    ],
    "indossa": {
     "animale": "a-scheletro",
-    "tema": "h-nero",
+    "tema": "h-scuderia",
     "mossa": "m-trono",
     "podio": "p-trono2",
     "festa": "e-oro",
