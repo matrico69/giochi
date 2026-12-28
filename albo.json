@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798455456878,
+ "aggiornato": 1798455477720,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -214,10 +214,11 @@
     "f-scuderia",
     "n-scuderia",
     "t-caposcuderia",
-    "t-poleposition"
+    "t-poleposition",
+    "a-monoposto"
    ],
    "indossa": {
-    "animale": "a-scheletro",
+    "animale": "a-monoposto",
     "tema": "h-scuderia",
     "mossa": "m-trono",
     "podio": "p-trono2",
