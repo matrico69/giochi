@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798669419966,
+ "aggiornato": 1798669468971,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -266,7 +266,7 @@
    },
    "serie": 2,
    "serieMax": 2,
-   "emoteTot": 178,
+   "emoteTot": 194,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -506,7 +506,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:904b97b5129a9aa0c74364f7711971247984d63b569feef1e19a702e89e57209",
-   "emoteTot": 13
+   "emoteTot": 24
   }
  },
  "serate": [
@@ -1241,7 +1241,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798669414966,
+   "ultima": 1798669463970,
    "partite": [
     {
      "id": "party",
@@ -1591,12 +1591,12 @@
    ],
    "emote": {
     "Pwzyuro3n": 74,
-    "Pf3v4oed8": 103,
+    "Pf3v4oed8": 119,
     "Pb78xx7n1": 253,
     "Pd25ybxni": 508,
     "Pnhgtmkmu": 46,
     "P8w9njxts": 728,
-    "Pjquil71o": 13
+    "Pjquil71o": 24
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1611,14 +1611,14 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 34,
+     "speciale": 36,
      "arrabbiato": 8,
-     "applausi": 4,
-     "scorreggia": 13,
-     "balla": 6,
-     "fuoco": 2,
-     "esulta": 12,
-     "triste": 3,
+     "applausi": 5,
+     "scorreggia": 15,
+     "balla": 14,
+     "fuoco": 3,
+     "esulta": 13,
+     "triste": 4,
      "ride": 18,
      "sorpreso": 3
     },
@@ -1670,10 +1670,12 @@
     "Pjquil71o": {
      "applausi": 1,
      "balla": 4,
-     "scorreggia": 2,
-     "fuoco": 2,
+     "scorreggia": 9,
+     "fuoco": 4,
      "arrabbiato": 2,
-     "sorpreso": 2
+     "sorpreso": 2,
+     "ride": 1,
+     "triste": 1
     }
    },
    "fusioni": [
