@@ -30,3 +30,4 @@
 - 27/12: nel pannello iPad nuovo NIENTE bottoni bianchi (Marco): `.panna` = vetro come le righe dei giocatori; per evidenziare si colora (azzurro, verde, giallo).
 - 28/12: arrivati i quiz veri di tutti (PDF). Nel repo (`quiz-fabio/`) c'è la copia SENZA le domande di Marco; quella completa sta solo nei file del progetto (`quiz-fabio/quiz-completo-per-fabio.zip`): mai copiarla qui. "Chi canta?" di Giulia = tipo Completa la strofa, con i nomi dei cantanti tra [parentesi] nella prima riga.
 - 28/12, Sale o scende: il punto di adesso sta sempre a metà altezza e la scala dipende solo dalle risposte già date, così il grafico non fa capire la prossima (prima lo spazio libero la suggeriva).
+- 30/12: gioca anche Fabio (nono concorrente); nel suo turno conduce Marco. Anche le sue domande stanno SOLO nella copia completa, mai nel repo né in chat. Con nove concorrenti TV e pannello stringono le righe (classe `nove`, regola `:nth-of-type(9)` in `css/gm-nuovo.css`).

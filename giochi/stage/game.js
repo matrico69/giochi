@@ -266,7 +266,7 @@ export default {
       for (;;) {
         const lista = giocabili(), restano = lista.filter(c => !finito(c)), tutti = lista.length > 0 && !restano.length;
         ctx.stage.innerHTML = `<div class="st st-pross"><h1 class="st-logo piccolo">${tutti ? 'Hanno giocato tutti!' : 'Chi è il prossimo?'}</h1>
-          <div class="st-scelta ${lista.length > 4 ? 'tanti' : ''}">${lista.map(c => `<div class="${finito(c) ? 'fatto' : ''}">${renderBust(ctx.player(c.pid).avatar, { size: lista.length > 4 ? 120 : 160 })}<b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small>${finito(c) ? `<em>⭐ ${puntiDi(c)}</em>` : ''}</div>`).join('')}</div>
+          <div class="st-scelta ${lista.length > 4 ? 'tanti' : ''} ${lista.length > 8 ? 'nove' : ''}">${lista.map(c => `<div class="${finito(c) ? 'fatto' : ''}">${renderBust(ctx.player(c.pid).avatar, { size: lista.length > 4 ? 120 : 160 })}<b>${esc(chi(c))}</b><small>${esc(c.categoria || '')}</small>${finito(c) ? `<em>⭐ ${puntiDi(c)}</em>` : ''}</div>`).join('')}</div>
           <div class="st-fabio">${fabio(tutti ? 'esulta' : 'idle')}</div></div>`;
         // si può cambiare solo il set di chi non ha ancora cominciato
         const liberi = conc.filter(c => !stato.fatti[c.nome]);
@@ -300,7 +300,7 @@ export default {
       ctx.phoneWait(null, { title: 'Il Quiz di Fabio 🎙️', text: 'Guarda la TV 📺', emoji: '🎙️' });
       const lista = giocabili(), da = daFare(c), n1 = da[0];
       ctx.stage.innerHTML = `<div class="st st-tab"><h1 class="st-logo piccolo">Il Quiz di Fabio</h1>
-        <div class="st-griglia ${lista.length > 6 ? 'tanti' : ''}">
+        <div class="st-griglia ${lista.length > 6 ? 'tanti' : ''} ${lista.length > 8 ? 'nove' : ''}">
           <div class="st-r testa"><span></span>${STAGE.map(n => `<b>${n}</b>`).join('')}<b>⭐</b></div>
           ${lista.map(k => `<div class="st-r ${k === c ? 'ora' : ''}"><span class="st-chi">${renderBust(ctx.player(k.pid).avatar, { size: 58 })}<span><b>${esc(chi(k))}</b><small>${esc(k.categoria || '')}</small></span></span>
             ${STAGE.map(n => { const f = fatto(k, n); return `<i class="${f !== undefined ? (f < 0 ? 'meno' : f ? 'si' : 'zero') : !k.stage[n] ? 'no' : k === c && n === n1 ? 'pross' : ''}">${f !== undefined ? segno(f) : ''}</i>`; }).join('')}<em>${puntiDi(k)}</em></div>`).join('')}

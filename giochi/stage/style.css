@@ -31,6 +31,9 @@
 .st-r.ora { background: rgba(255,210,92,.2); box-shadow: inset 0 0 0 3px #FFD25C; }
 .st-r > i { height: 58px; display: grid; place-items: center; border-radius: 18px; font: 700 28px var(--font-title); font-style: normal; background: rgba(255,255,255,.12); }
 .st-griglia.tanti { gap: 6px; } .tanti .st-r { padding-block: 4px; } .tanti .st-r > i { height: 46px; } .tanti .avatar { zoom: .8; }
+/* da nove concorrenti in su */
+.st-griglia.nove { gap: 4px; } .nove .st-r { padding-block: 2px; } .nove .st-r > i { height: 40px; } .nove .avatar { zoom: .7; }
+.st-scelta.nove { max-width: 1290px; gap: 18px; } .st-scelta.nove > div { width: 236px; padding: 14px 10px; } .st-scelta.nove b { font-size: 32px; } .st-scelta.nove small { font-size: 18px; }
 .st-r > i.zero { background: rgba(255,255,255,.3); }
 .st-r > i.si { background: #2FA876; } .st-r > i.meno { background: #C93F4E; } .st-r > i.no { opacity: .25; }
 .st-r > i.pross { background: #FFD25C; animation: st-batte 1.2s infinite; }
