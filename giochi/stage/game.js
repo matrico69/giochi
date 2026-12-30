@@ -102,7 +102,8 @@ export default {
     // ============================================================
     //  IMPOSTAZIONI: caricare il foglio, chi è chi
     // ============================================================
-    const ripresa = () => { const s = leggi(K_STATO, null); return s && set && !set.dati.prova && s.id === set.id && Object.keys(s.fatti).length ? s : null; };
+    // si riprende anche con un foglio cambiato (un concorrente in più, una domanda corretta), se c'è ancora chi ha già giocato
+    const ripresa = () => { const s = leggi(K_STATO, null), gia = Object.keys(s?.fatti || {}); return set && !set.dati.prova && gia.length && gia.every(n => set.dati.concorrenti.some(c => c.nome === n)) ? s : null; };
 
     function usa(s) {
       set = s; url.forEach(u => URL.revokeObjectURL(u)); url.clear();
