@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666682324,
+ "aggiornato": 1798666689411,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -451,7 +451,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 3
+   "emoteTot": 4
   },
   "gaia": {
    "nome": "gaia",
@@ -1210,14 +1210,14 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666684408,
+   "ultima": 1798666690283,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 65,
     "Pf3v4oed8": 91,
     "Pb78xx7n1": 161,
     "Pd25ybxni": 229,
-    "Pnhgtmkmu": 3,
+    "Pnhgtmkmu": 4,
     "P8w9njxts": 376,
     "Pjquil71o": 1
    },
@@ -1269,7 +1269,7 @@
      "scorreggia": 57
     },
     "Pnhgtmkmu": {
-     "speciale": 3
+     "speciale": 4
     },
     "P8w9njxts": {
      "speciale": 198,
