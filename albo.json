@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670776666,
+ "aggiornato": 1798670806643,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -405,21 +405,23 @@
     "Mente connessa": 1,
     "Sensitivo": 1
    },
-   "monete": 1333,
+   "monete": 1273,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
     "p-oceano",
     "n-bubble",
     "f-bubble",
-    "m-surf"
+    "m-surf",
+    "b-caramella"
    ],
    "indossa": {
     "mossa": "m-surf",
     "animale": "a-lontra",
     "podio": "p-oceano",
     "nome": "n-bubble",
-    "cornice": "f-bubble"
+    "cornice": "f-bubble",
+    "sfondo": "b-caramella"
    },
    "serie": 0,
    "serieMax": 1,
@@ -448,11 +450,14 @@
     "Primo al traguardo": 1,
     "Mente connessa": 1
    },
-   "monete": 1420,
+   "monete": 1370,
    "possiede": [
-    "m-chiacchierone"
+    "m-chiacchierone",
+    "n-bubble"
    ],
-   "indossa": {},
+   "indossa": {
+    "nome": "n-bubble"
+   },
    "serie": 0,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
