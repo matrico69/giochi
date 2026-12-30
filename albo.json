@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667959180,
+ "aggiornato": 1798668993344,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,13 +12,15 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 2,
+   "partite": 3,
    "vittorie": 0,
    "podi": 1,
    "ultimi": 1,
-   "punti": 26,
-   "medaglie": {},
-   "monete": 68,
+   "punti": 30,
+   "medaglie": {
+    "Vero artista": 1
+   },
+   "monete": 78,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -35,20 +37,21 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 13,
-   "vittorie": 6,
-   "podi": 11,
+   "partite": 14,
+   "vittorie": 7,
+   "podi": 12,
    "ultimi": 2,
-   "punti": 427,
+   "punti": 438,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
     "Occhio da commesso": 1,
     "Re dei minigiochi": 1,
     "Re del Pavimento": 1,
-    "Spadaccino": 1
+    "Spadaccino": 1,
+    "Vero artista": 1
    },
-   "monete": 2992,
+   "monete": 3122,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -261,13 +264,13 @@
     "nome": "n-vampiro2",
     "cornice": "f-inferno"
    },
-   "serie": 1,
+   "serie": 2,
    "serieMax": 2,
    "emoteTot": 178,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
-    "colore": 1,
+    "colore": 2,
     "prezzo": 1,
     "pavimento": 1
    },
@@ -363,13 +366,15 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 7,
+   "partite": 8,
    "vittorie": 0,
    "podi": 5,
    "ultimi": 3,
-   "punti": 50,
-   "medaglie": {},
-   "monete": 1153,
+   "punti": 60,
+   "medaglie": {
+    "Vero artista": 1
+   },
+   "monete": 1163,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -389,13 +394,15 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 2,
-   "vittorie": 0,
-   "podi": 1,
+   "partite": 3,
+   "vittorie": 1,
+   "podi": 2,
    "ultimi": 1,
-   "punti": 22,
-   "medaglie": {},
-   "monete": 488,
+   "punti": 33,
+   "medaglie": {
+    "Vero artista": 1
+   },
+   "monete": 518,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -411,10 +418,13 @@
     "nome": "n-bubble",
     "cornice": "f-bubble"
    },
-   "serie": 0,
-   "serieMax": 0,
+   "serie": 1,
+   "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 253
+   "emoteTot": 253,
+   "vintePer": {
+    "colore": 1
+   }
   },
   "franci": {
    "nome": "franci",
@@ -426,25 +436,26 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 2,
-   "vittorie": 1,
-   "podi": 1,
+   "partite": 3,
+   "vittorie": 2,
+   "podi": 2,
    "ultimi": 1,
-   "punti": 40,
+   "punti": 51,
    "medaglie": {
     "Primo al traguardo": 1
    },
-   "monete": 185,
+   "monete": 210,
    "possiede": [
     "m-chiacchierone"
    ],
    "indossa": {},
-   "serie": 0,
+   "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 506,
    "vintePer": {
-    "party": 1
+    "party": 1,
+    "colore": 1
    }
   },
   "luca": {
@@ -457,15 +468,15 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 2,
+   "partite": 3,
    "vittorie": 0,
    "podi": 1,
-   "ultimi": 0,
-   "punti": 25,
+   "ultimi": 1,
+   "punti": 26,
    "medaglie": {
     "Spadaccino": 1
    },
-   "monete": 77,
+   "monete": 82,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -483,13 +494,13 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 2,
+   "partite": 3,
    "vittorie": 0,
    "podi": 1,
    "ultimi": 0,
-   "punti": 26,
+   "punti": 33,
    "medaglie": {},
-   "monete": 68,
+   "monete": 73,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -1230,7 +1241,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667932016,
+   "ultima": 1798668993342,
    "partite": [
     {
      "id": "party",
@@ -1460,6 +1471,122 @@
       "Pd25ybxni": 5,
       "P8shh07zz": 5
      }
+    },
+    {
+     "id": "colore",
+     "nome": "Che colore è?",
+     "icona": "🎨",
+     "quando": 1798668993342,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "base"
+       },
+       "punti": 11,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 11,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 11,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 10,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "sherlock"
+       },
+       "punti": 7,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "vannacci"
+       },
+       "punti": 4,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "bordello"
+       },
+       "punti": 1,
+       "pos": 7,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "P8shh07zz",
+       "emoji": "🎨",
+       "nome": "Vero artista"
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "emoji": "🎨",
+       "nome": "Vero artista"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🎨",
+       "nome": "Vero artista"
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "emoji": "🎨",
+       "nome": "Vero artista"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 30,
+      "Pb78xx7n1": 30,
+      "Pd25ybxni": 25,
+      "Pwzyuro3n": 10,
+      "Pjquil71o": 5,
+      "P8shh07zz": 10,
+      "Pnhgtmkmu": 5
+     }
     }
    ],
    "emote": {
@@ -1619,16 +1746,16 @@
    "quando": 1798025107809
   },
   "punti:colore": {
-   "valore": 2,
+   "valore": 11,
    "pid": "Pf3v4oed8",
    "nome": "bomber",
    "avatar": {
     "pg": "marco",
-    "skin": "maranza"
+    "skin": "base"
    },
    "gioco": "Che colore è?",
    "icona": "🎨",
-   "quando": 1798465864251
+   "quando": 1798668993342
   },
   "punti:emoji": {
    "valore": 13,
