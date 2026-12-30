@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666074527,
+ "aggiornato": 1798666084855,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 288,
+   "emoteTot": 305,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -373,7 +373,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 143
+   "emoteTot": 144
   },
   "chiara": {
    "nome": "chiara",
@@ -421,13 +421,13 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 28
+   "emoteTot": 36
   },
   "luca": {
    "nome": "Luca",
    "avatar": {
     "pg": "luca",
-    "skin": "bossetti"
+    "skin": "vampirobollito"
    },
    "pid": "Pnhgtmkmu",
    "telefoni": [
@@ -1203,19 +1203,19 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666066265,
+   "ultima": 1798666088799,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 59,
+    "Pwzyuro3n": 60,
     "Pf3v4oed8": 87,
     "Pb78xx7n1": 86,
-    "Pd25ybxni": 28,
+    "Pd25ybxni": 36,
     "Pnhgtmkmu": 3,
-    "P8w9njxts": 217
+    "P8w9njxts": 234
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 42,
+     "speciale": 43,
      "balla": 5,
      "sorpreso": 2,
      "esulta": 3,
@@ -1251,20 +1251,22 @@
     "Pd25ybxni": {
      "speciale": 25,
      "esulta": 1,
-     "ride": 2
+     "ride": 10
     },
     "Pnhgtmkmu": {
      "speciale": 3
     },
     "P8w9njxts": {
-     "speciale": 132,
-     "esulta": 25,
-     "ride": 14,
-     "sorpreso": 29,
-     "arrabbiato": 5,
-     "balla": 8,
-     "applausi": 1,
-     "fuoco": 3
+     "speciale": 137,
+     "esulta": 26,
+     "ride": 15,
+     "sorpreso": 33,
+     "arrabbiato": 6,
+     "balla": 9,
+     "applausi": 2,
+     "fuoco": 4,
+     "triste": 1,
+     "scorreggia": 1
     }
    },
    "fusioni": []
