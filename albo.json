@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798641366975,
+ "aggiornato": 1798641655921,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -236,7 +236,7 @@
    },
    "serie": 1,
    "serieMax": 2,
-   "emoteTot": 92,
+   "emoteTot": 93,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -1178,11 +1178,11 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798641361973,
+   "ultima": 1798641650919,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
-    "Pf3v4oed8": 17,
+    "Pf3v4oed8": 18,
     "Pb78xx7n1": 23,
     "Pd25ybxni": 3,
     "Pnhgtmkmu": 1
@@ -1202,7 +1202,8 @@
      "arrabbiato": 1,
      "applausi": 3,
      "scorreggia": 5,
-     "balla": 1
+     "balla": 1,
+     "fuoco": 1
     },
     "Pb78xx7n1": {
      "speciale": 11,
