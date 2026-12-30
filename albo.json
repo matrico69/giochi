@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670675856,
+ "aggiornato": 1798670684720,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -266,7 +266,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 200,
+   "emoteTot": 206,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -456,7 +456,7 @@
    "serie": 0,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 513,
+   "emoteTot": 518,
    "vintePer": {
     "party": 1,
     "colore": 1
@@ -466,7 +466,7 @@
    "nome": "Luca",
    "avatar": {
     "pg": "luca",
-    "skin": "bordello"
+    "skin": "visinobianco"
    },
    "pid": "Pnhgtmkmu",
    "telefoni": [
@@ -487,7 +487,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 47
+   "emoteTot": 48
   },
   "gaia": {
    "nome": "gaia",
@@ -1249,7 +1249,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670679465,
+   "ultima": 1798670688432,
    "partite": [
     {
      "id": "party",
@@ -1720,10 +1720,10 @@
    ],
    "emote": {
     "Pwzyuro3n": 98,
-    "Pf3v4oed8": 125,
+    "Pf3v4oed8": 131,
     "Pb78xx7n1": 260,
-    "Pd25ybxni": 513,
-    "Pnhgtmkmu": 47,
+    "Pd25ybxni": 518,
+    "Pnhgtmkmu": 48,
     "P8w9njxts": 783,
     "Pjquil71o": 24
    },
@@ -1740,13 +1740,13 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 39,
+     "speciale": 40,
      "arrabbiato": 9,
-     "applausi": 7,
+     "applausi": 11,
      "scorreggia": 15,
      "balla": 14,
      "fuoco": 3,
-     "esulta": 13,
+     "esulta": 14,
      "triste": 4,
      "ride": 18,
      "sorpreso": 3
@@ -1764,18 +1764,18 @@
     },
     "Pd25ybxni": {
      "speciale": 29,
-     "esulta": 18,
+     "esulta": 19,
      "ride": 144,
      "balla": 37,
      "sorpreso": 85,
-     "triste": 26,
+     "triste": 27,
      "applausi": 25,
-     "fuoco": 32,
+     "fuoco": 35,
      "arrabbiato": 30,
      "scorreggia": 87
     },
     "Pnhgtmkmu": {
-     "speciale": 20,
+     "speciale": 21,
      "fuoco": 10,
      "triste": 3,
      "ride": 2,
