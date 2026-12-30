@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670811490,
+ "aggiornato": 1798670822040,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -405,7 +405,7 @@
     "Mente connessa": 1,
     "Sensitivo": 1
    },
-   "monete": 1273,
+   "monete": 1083,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -413,7 +413,8 @@
     "n-bubble",
     "f-bubble",
     "m-surf",
-    "b-caramella"
+    "b-caramella",
+    "h-galassia"
    ],
    "indossa": {
     "mossa": "m-surf",
@@ -421,7 +422,8 @@
     "podio": "p-oceano",
     "nome": "n-bubble",
     "cornice": "f-bubble",
-    "sfondo": "b-caramella"
+    "sfondo": "b-caramella",
+    "tema": "h-galassia"
    },
    "serie": 0,
    "serieMax": 1,
