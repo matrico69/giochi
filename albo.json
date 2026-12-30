@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667014649,
+ "aggiornato": 1798667021478,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -344,7 +344,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 607,
+   "emoteTot": 611,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -374,7 +374,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 153
+   "emoteTot": 154
   },
   "chiara": {
    "nome": "chiara",
@@ -392,12 +392,14 @@
    "ultimi": 1,
    "punti": 21,
    "medaglie": {},
-   "monete": 1055,
+   "monete": 915,
    "possiede": [
-    "m-chiacchierone"
+    "m-chiacchierone",
+    "a-lontra"
    ],
    "indossa": {
-    "mossa": "m-chiacchierone"
+    "mossa": "m-chiacchierone",
+    "animale": "a-lontra"
    },
    "serie": 0,
    "serieMax": 0,
@@ -430,7 +432,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 429,
+   "emoteTot": 431,
    "vintePer": {
     "party": 1
    }
@@ -1216,7 +1218,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667018517,
+   "ultima": 1798667025289,
    "partite": [
     {
      "id": "party",
@@ -1338,17 +1340,17 @@
     }
    ],
    "emote": {
-    "Pwzyuro3n": 69,
+    "Pwzyuro3n": 70,
     "Pf3v4oed8": 101,
     "Pb78xx7n1": 253,
-    "Pd25ybxni": 429,
+    "Pd25ybxni": 431,
     "Pnhgtmkmu": 41,
-    "P8w9njxts": 536,
+    "P8w9njxts": 540,
     "Pjquil71o": 6
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 51,
+     "speciale": 52,
      "balla": 6,
      "sorpreso": 2,
      "esulta": 3,
@@ -1388,7 +1390,7 @@
      "balla": 37,
      "sorpreso": 50,
      "triste": 26,
-     "applausi": 22,
+     "applausi": 24,
      "fuoco": 32,
      "arrabbiato": 29,
      "scorreggia": 65
@@ -1410,7 +1412,7 @@
      "sorpreso": 85,
      "arrabbiato": 32,
      "balla": 28,
-     "applausi": 11,
+     "applausi": 15,
      "fuoco": 15,
      "triste": 19,
      "scorreggia": 4
