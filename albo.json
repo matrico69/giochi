@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667184121,
+ "aggiornato": 1798667199411,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 756,
+   "emoteTot": 758,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -489,7 +489,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:904b97b5129a9aa0c74364f7711971247984d63b569feef1e19a702e89e57209",
-   "emoteTot": 10
+   "emoteTot": 13
   }
  },
  "serate": [
@@ -1224,7 +1224,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667187996,
+   "ultima": 1798667194408,
    "partite": [
     {
      "id": "party",
@@ -1351,8 +1351,8 @@
     "Pb78xx7n1": 253,
     "Pd25ybxni": 493,
     "Pnhgtmkmu": 46,
-    "P8w9njxts": 685,
-    "Pjquil71o": 10
+    "P8w9njxts": 687,
+    "Pjquil71o": 13
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1416,7 +1416,7 @@
      "esulta": 80,
      "ride": 39,
      "sorpreso": 85,
-     "arrabbiato": 33,
+     "arrabbiato": 35,
      "balla": 28,
      "applausi": 17,
      "fuoco": 15,
@@ -1425,14 +1425,24 @@
     },
     "Pjquil71o": {
      "applausi": 1,
-     "balla": 2,
+     "balla": 4,
      "scorreggia": 2,
      "fuoco": 2,
-     "arrabbiato": 1,
+     "arrabbiato": 2,
      "sorpreso": 2
     }
    },
-   "fusioni": []
+   "fusioni": [
+    {
+     "id": "vampiro",
+     "nome": "Il caso del vampiro",
+     "emoji": "🔍",
+     "chi": [
+      "P8w9njxts",
+      "Pnhgtmkmu"
+     ]
+    }
+   ]
   }
  ],
  "record": {
