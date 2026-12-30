@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798671532398,
+ "aggiornato": 1798671885870,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -496,16 +496,18 @@
     "Spadaccino": 1,
     "Sensitivo": 1
    },
-   "monete": 307,
+   "monete": 47,
    "possiede": [
     "t-saggio",
     "n-disco",
-    "m-trema"
+    "m-trema",
+    "a-squalo"
    ],
    "indossa": {
     "titolo": "t-saggio",
     "nome": "n-disco",
-    "mossa": "m-trema"
+    "mossa": "m-trema",
+    "animale": "a-squalo"
    },
    "serie": 0,
    "serieMax": 0,
