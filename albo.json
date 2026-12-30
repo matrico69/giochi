@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798665729392,
+ "aggiornato": 1798666074527,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -421,7 +421,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 27
+   "emoteTot": 28
   },
   "luca": {
    "nome": "Luca",
@@ -1203,13 +1203,13 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798665724392,
+   "ultima": 1798666066265,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 59,
     "Pf3v4oed8": 87,
     "Pb78xx7n1": 86,
-    "Pd25ybxni": 27,
+    "Pd25ybxni": 28,
     "Pnhgtmkmu": 3,
     "P8w9njxts": 217
    },
@@ -1249,7 +1249,7 @@
      "arrabbiato": 1
     },
     "Pd25ybxni": {
-     "speciale": 24,
+     "speciale": 25,
      "esulta": 1,
      "ride": 2
     },
