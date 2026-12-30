@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1798637435953,
+ "aggiornato": 1798637446973,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
    "avatar": {
-    "pg": "marco",
-    "skin": "maranza"
+    "pg": "giulia",
+    "skin": "bobbymalen"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
@@ -236,7 +236,7 @@
    },
    "serie": 1,
    "serieMax": 2,
-   "emoteTot": 76,
+   "emoteTot": 77,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -1081,11 +1081,11 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798637430952,
+   "ultima": 1798637449823,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 9,
-    "Pf3v4oed8": 1
+    "Pf3v4oed8": 2
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1093,7 +1093,7 @@
      "balla": 1
     },
     "Pf3v4oed8": {
-     "speciale": 1
+     "speciale": 2
     }
    },
    "fusioni": []
