@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666084855,
+ "aggiornato": 1798666091506,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -18,7 +18,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 0,
+   "monete": 50,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -45,7 +45,7 @@
     "Cervellone": 1,
     "Occhio da commesso": 1
    },
-   "monete": 2885,
+   "monete": 2935,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -291,7 +291,7 @@
     "Gli basta un'emoji": 1,
     "Sensitivo": 1
    },
-   "monete": 5685,
+   "monete": 5735,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 305,
+   "emoteTot": 321,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -365,7 +365,7 @@
    "ultimi": 2,
    "punti": 26,
    "medaglie": {},
-   "monete": 1093,
+   "monete": 1143,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -391,7 +391,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 0,
+   "monete": 50,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -415,13 +415,13 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 0,
+   "monete": 50,
    "possiede": [],
    "indossa": {},
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 36
+   "emoteTot": 54
   },
   "luca": {
    "nome": "Luca",
@@ -439,7 +439,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 0,
+   "monete": 50,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -463,7 +463,7 @@
    "ultimi": 0,
    "punti": 0,
    "medaglie": {},
-   "monete": 0,
+   "monete": 50,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -1203,15 +1203,15 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666088799,
+   "ultima": 1798666095388,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 60,
     "Pf3v4oed8": 87,
     "Pb78xx7n1": 86,
-    "Pd25ybxni": 36,
+    "Pd25ybxni": 54,
     "Pnhgtmkmu": 3,
-    "P8w9njxts": 234
+    "P8w9njxts": 250
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1250,19 +1250,23 @@
     },
     "Pd25ybxni": {
      "speciale": 25,
-     "esulta": 1,
-     "ride": 10
+     "esulta": 2,
+     "ride": 21,
+     "balla": 1,
+     "sorpreso": 2,
+     "triste": 2,
+     "applausi": 1
     },
     "Pnhgtmkmu": {
      "speciale": 3
     },
     "P8w9njxts": {
-     "speciale": 137,
-     "esulta": 26,
+     "speciale": 148,
+     "esulta": 28,
      "ride": 15,
-     "sorpreso": 33,
+     "sorpreso": 35,
      "arrabbiato": 6,
-     "balla": 9,
+     "balla": 10,
      "applausi": 2,
      "fuoco": 4,
      "triste": 1,
