@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798638395445,
+ "aggiornato": 1798638401179,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -396,7 +396,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 1
+   "emoteTot": 2
   },
   "luca": {
    "nome": "Luca",
@@ -1154,13 +1154,13 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798638396178,
+   "ultima": 1798638404131,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
     "Pf3v4oed8": 5,
     "Pb78xx7n1": 9,
-    "Pd25ybxni": 1
+    "Pd25ybxni": 2
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1182,7 +1182,7 @@
      "ride": 1
     },
     "Pd25ybxni": {
-     "speciale": 1
+     "speciale": 2
     }
    },
    "fusioni": []
