@@ -34,3 +34,4 @@
 - 30/12: con un foglio cambiato il quiz si riprende lo stesso (punti e stage già fatti), se nel foglio nuovo ci sono ancora i nomi di chi ha già giocato. Prima bastava una virgola diversa per ripartire da zero.
 - 30/12: "Vai alla finale" c'è sempre (scelta del concorrente e tabellone), con un sì di conferma; se qualcuno non ha finito ci vanno tutti quelli con un set, con i punti che hanno. I punti corretti a mano sul tabellone si salvano subito e bastano da soli per avere "Riprendi il quiz".
 - 30/12: secondi set "Fabio 2" e "Marco 2" (vuoti nel repo, domande solo nella copia completa). Si danno a mano con "Chi fa quale set": un set già finito lascia il posto al nuovo e i punti restano al giocatore (`chiuso`, `suoi` in `via`).
+- 30/12: altri set "Chiara 2", "Fabio 3", "Marco 3" (vuoti nel repo, domande solo nella copia completa). Con più di dieci set la schermata iniziale sulla TV passa a tre colonne (classe `folla`).
