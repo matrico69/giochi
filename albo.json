@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798637497820,
+ "aggiornato": 1798637506789,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -352,7 +352,7 @@
    "nome": "chiara",
    "avatar": {
     "pg": "chiara",
-    "skin": "demoni"
+    "skin": "base"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
