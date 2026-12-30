@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798638370031,
+ "aggiornato": 1798638387240,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -354,7 +354,7 @@
    "nome": "chiara",
    "avatar": {
     "pg": "chiara",
-    "skin": "base"
+    "skin": "alternative"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
@@ -372,13 +372,13 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 7
+   "emoteTot": 8
   },
   "franci": {
    "nome": "franci",
    "avatar": {
     "pg": "franci",
-    "skin": "spidey"
+    "skin": "base"
    },
    "pid": "Pd25ybxni",
    "telefoni": [
@@ -397,6 +397,28 @@
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 1
+  },
+  "luca": {
+   "nome": "Luca",
+   "avatar": {
+    "pg": "luca",
+    "skin": "vampirobollito"
+   },
+   "pid": "Pnhgtmkmu",
+   "telefoni": [
+    "Pnhgtmkmu"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
   }
  },
  "serate": [
@@ -1131,12 +1153,12 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798638365029,
+   "ultima": 1798638389648,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
     "Pf3v4oed8": 5,
-    "Pb78xx7n1": 7,
+    "Pb78xx7n1": 8,
     "Pd25ybxni": 1
    },
    "emotePreferite": {
@@ -1155,7 +1177,7 @@
      "applausi": 1
     },
     "Pb78xx7n1": {
-     "speciale": 6,
+     "speciale": 7,
      "ride": 1
     },
     "Pd25ybxni": {
