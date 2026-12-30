@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798637454824,
+ "aggiornato": 1798637487964,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -347,6 +347,28 @@
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
    "emoteTot": 93
+  },
+  "chiara": {
+   "nome": "chiara",
+   "avatar": {
+    "pg": "chiara",
+    "skin": "demoni"
+   },
+   "pid": "Pb78xx7n1",
+   "telefoni": [
+    "Pb78xx7n1"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
   }
  },
  "serate": [
