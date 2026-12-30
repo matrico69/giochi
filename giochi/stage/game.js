@@ -103,7 +103,7 @@ export default {
     //  IMPOSTAZIONI: caricare il foglio, chi è chi
     // ============================================================
     // si riprende anche con un foglio cambiato (un concorrente in più, una domanda corretta), se c'è ancora chi ha già giocato
-    const ripresa = () => { const s = leggi(K_STATO, null), gia = Object.keys(s?.fatti || {}); return set && !set.dati.prova && gia.length && gia.every(n => set.dati.concorrenti.some(c => c.nome === n)) ? s : null; };
+    const ripresa = () => { const s = leggi(K_STATO, null), gia = Object.keys(s?.fatti || {}); return set && !set.dati.prova && (gia.length || Object.values(s?.punti || {}).some(Boolean)) && gia.every(n => set.dati.concorrenti.some(c => c.nome === n)) ? s : null; };
 
     function usa(s) {
       set = s; url.forEach(u => URL.revokeObjectURL(u)); url.clear();
@@ -241,10 +241,11 @@ export default {
       stato = r || { id: set.id, fatti: {}, punti: {} };
       if (r) for (const c of inGioco()) ctx.addPoints(c.pid, (r.punti[c.nome] || 0) - puntiDi(c), { silent: true });
       await ctx.intermezzo('via', { titolo: 'Il Quiz di Fabio', sottotitolo: r ? 'Si riprende!' : 'Presenta Fabio' });
+      let subito = false;   // dal tabellone ha chiesto la finale: manca solo il sì
       while (vivo) {
         const c = inCorso();
         if (!c) {
-          const x = await scegli(); if (!vivo) return;
+          const x = await scegli(subito); if (!vivo) return; subito = false;
           if (x === 'finale') return finale();
           if (x === 'classifica') await classifica(null); else stato.ora = x.nome;
           continue;
@@ -252,14 +253,14 @@ export default {
         const n = await tabellone(c); if (!vivo) return;
         if (n === 'classifica') { await classifica(null); continue; }
         if (n === 'modo') { cambiaModo(); continue; }
-        if (n === 'cambia') { stato.ora = null; continue; }
+        if (n === 'cambia' || n === 'finale') { stato.ora = null; subito = n === 'finale'; continue; }
         await stage(c, n); if (!vivo) return;
         if (finito(c)) { stato.ora = null; salva(); await classifica(c); }
       }
     }
 
     // ---------------- chi è il prossimo: lo sceglie Fabio ----------------
-    async function scegli() {
+    async function scegli(sicuro = false) {
       fase = 'scegli'; ora = null; setScelto = null;
       let scambio = false;
       ctx.timer.stop(); ctx.setQuestion(null); salva();
@@ -272,21 +273,24 @@ export default {
         // si può cambiare solo il set di chi non ha ancora cominciato
         const liberi = conc.filter(c => !stato.fatti[c.nome]);
         ctx.setInfo(scambio ? (setScelto ? `Chi fa il set ${setScelto.nome}?` : 'Tocca il set da cambiare') : tutti ? 'Hanno giocato tutti: si va in finale!' : 'Tocca chi gioca adesso');
-        comandi(scambio ? [...cmdSet(liberi), !setScelto && { id: 'fatto', label: 'Fatto', icon: '✅', style: 'giallo' }] : [
+        if (tutti) sicuro = false;
+        if (sicuro) ctx.setInfo('Si va in finale adesso, con i punti che ci sono?');
+        comandi(sicuro ? [{ id: 'finale-si', label: 'Sì, vai alla finale', icon: '🏆', style: 'giallo' }, { id: 'finale-no', label: 'No, torna indietro', icon: '↩️', style: 'panna' }] : scambio ? [...cmdSet(liberi), !setScelto && { id: 'fatto', label: 'Fatto', icon: '✅', style: 'giallo' }] : [
           ...restano.map(c => ({ id: 'p:' + conc.indexOf(c), label: `${chi(c)} · ${c.categoria || 'set ' + c.nome}${stato.fatti[c.nome] ? ' (già iniziato)' : ''}`, icon: '🎤', style: 'giallo' })),
-          tutti && { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'giallo' },
+          { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: tutti ? 'giallo' : 'panna' },
           liberi.length > 0 && { id: 'scambio', label: 'Cambia chi fa quale set', icon: '🔀', style: 'cielo' },
           lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
           cmdModo(),
-          set.dati.prova && !tutti && { id: 'finale', label: 'Prova: salta alla finale', icon: '🧪' },
-        ], { testa: scambio ? 'Chi fa quale set' : tutti ? 'Hanno giocato tutti!' : 'Chi gioca adesso?',
-          carte: !scambio && lista.map(c => ({ c: 'p:' + conc.indexOf(c), pid: c.pid, sotto: finito(c) ? `✅ ⭐ ${puntiDi(c)}` : stato.fatti[c.nome] ? `riprende dallo stage ${daFare(c)[0]}` : c.categoria || 'deve giocare' })) });
+        ], { testa: sicuro ? 'Finale adesso?' : scambio ? 'Chi fa quale set' : tutti ? 'Hanno giocato tutti!' : 'Chi gioca adesso?',
+          carte: !scambio && !sicuro && lista.map(c => ({ c: 'p:' + conc.indexOf(c), pid: c.pid, sotto: finito(c) ? `✅ ⭐ ${puntiDi(c)}` : stato.fatti[c.nome] ? `riprende dallo stage ${daFare(c)[0]}` : c.categoria || 'deve giocare' })) });
         const e = await evento(); if (!vivo) return;
         const id = String(e.id || '');
+        if (sicuro) { if (id === 'finale-si') return 'finale'; if (id === 'finale-no') sicuro = false; continue; }
         if (scambio) { if (id === 'fatto') { scambio = false; setScelto = null; } else if (toccaSet(id, liberi)) sfx.click(); continue; }
         if (id === 'modo') { cambiaModo(); continue; }
         if (id === 'scambio' && liberi.length) { scambio = true; continue; }
-        if ((id === 'finale' && (tutti || set.dati.prova)) || (id === 'next' && tutti)) return 'finale';
+        if (tutti && (id === 'finale' || id === 'next')) return 'finale';
+        if (id === 'finale') { sicuro = true; continue; }
         if (id === 'classifica' && lista.some(finito)) return 'classifica';
         if (id === 'next' && restano.length === 1) return restano[0];
         const c = id.startsWith('p:') && conc[+id.slice(2)];
@@ -312,13 +316,14 @@ export default {
         ...da.slice(1).map(n => ({ id: 's:' + n, label: `${n} · ${c.stage[n].titolo}`, icon: '🎯' })),
         lista.some(finito) && { id: 'classifica', label: 'Classifica', icon: '📊' },
         { id: 'cambia', label: 'Cambia concorrente', icon: '🔀' },
+        { id: 'finale', label: 'Vai alla finale', icon: '🏆', style: 'panna' },
         cmdModo(),
       ], { testa: `Tocca a ${chi(c)}`, passi: STAGE.filter(n => c.stage[n]), fatti: STAGE.filter(n => fatto(c, n) !== undefined), ora: n1 });
       for (;;) {
         const e = await evento(); if (!vivo) return;
         const [k, v] = String(e.id || '').split(':');
         if (k === 'vai' || k === 'next') return n1;
-        if (k === 'cambia' || k === 'modo' || (k === 'classifica' && lista.some(finito))) return k;
+        if (k === 'cambia' || k === 'finale' || k === 'modo' || (k === 'classifica' && lista.some(finito))) return k;
         if (k === 's' && da.includes(+v)) return +v;
       }
     }
@@ -687,8 +692,8 @@ export default {
 
     async function finale() {
       fase = 'finale'; ora = null; ctx.setControls([]); ctx.setQuestion(null); salva();
-      const haGiocato = giocabili().filter(finito);
-      const g = (haGiocato.length ? haGiocato : inGioco()).sort((a, b) => puntiDi(b) - puntiDi(a));
+      // si può andare in finale quando si vuole: se qualcuno non ha finito ci vanno tutti lo stesso, con i punti che hanno
+      const haGiocato = giocabili(), g = (haGiocato.length && haGiocato.every(finito) ? haGiocato : inGioco()).sort((a, b) => puntiDi(b) - puntiDi(a));
       await classifica(null, g); if (!vivo) return;
       fase = 'finale'; ctx.setControls([]);
       if (duello && g.length > 2) { const due = await primiDue(g); if (!vivo) return; fin = { g: due }; } else fin = { g };
@@ -923,7 +928,10 @@ export default {
     impostazioni();
     // l'avviso "Fabio deve collegarsi" va e viene da solo
     let cera = ctx.gm;
-    const tGm = setInterval(() => { if (ctx.gm !== cera) { cera = ctx.gm; if (fase === 'impostazioni') impostazioni(); } }, 1000);
+    const tGm = setInterval(() => {
+      // punti corretti a mano mentre si sta sul tabellone: si salvano subito, così una ricarica non li perde
+      if (vivo && ['scegli', 'tabellone'].includes(fase) && inGioco().some(c => stato.punti[c.nome] !== puntiDi(c))) salva();
+      if (ctx.gm !== cera) { cera = ctx.gm; if (fase === 'impostazioni') impostazioni(); } }, 1000);
     return {
       onAction: azione,
       onFile: carica,              // file mandati dall'iPad di Fabio

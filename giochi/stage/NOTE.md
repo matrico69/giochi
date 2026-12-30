@@ -32,3 +32,4 @@
 - 28/12, Sale o scende: il punto di adesso sta sempre a metà altezza e la scala dipende solo dalle risposte già date, così il grafico non fa capire la prossima (prima lo spazio libero la suggeriva).
 - 30/12: gioca anche Fabio (nono concorrente); nel suo turno conduce Marco. Anche le sue domande stanno SOLO nella copia completa, mai nel repo né in chat. Con nove concorrenti TV e pannello stringono le righe (classe `nove`, regola `:nth-of-type(9)` in `css/gm-nuovo.css`).
 - 30/12: con un foglio cambiato il quiz si riprende lo stesso (punti e stage già fatti), se nel foglio nuovo ci sono ancora i nomi di chi ha già giocato. Prima bastava una virgola diversa per ripartire da zero.
+- 30/12: "Vai alla finale" c'è sempre (scelta del concorrente e tabellone), con un sì di conferma; se qualcuno non ha finito ci vanno tutti quelli con un set, con i punti che hanno. I punti corretti a mano sul tabellone si salvano subito e bastano da soli per avere "Riprendi il quiz".
