@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1798670746147,
+ "aggiornato": 1798670771275,
  "giocatori": {
   "8": {
    "nome": "8",
    "avatar": {
     "pg": "ottini",
-    "skin": "vannacci"
+    "skin": "bdsm"
    },
    "pid": "P8shh07zz",
    "telefoni": [
@@ -20,7 +20,7 @@
    "medaglie": {
     "Vero artista": 1
    },
-   "monete": 683,
+   "monete": 1683,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -405,7 +405,7 @@
     "Mente connessa": 1,
     "Sensitivo": 1
    },
-   "monete": 733,
+   "monete": 1333,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -505,7 +505,7 @@
    "ultimi": 0,
    "punti": 52,
    "medaglie": {},
-   "monete": 698,
+   "monete": 1098,
    "possiede": [],
    "indossa": {},
    "serie": 1,
