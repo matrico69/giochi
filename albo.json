@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670281987,
+ "aggiornato": 1798670307226,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -383,7 +383,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 161
+   "emoteTot": 162
   },
   "chiara": {
    "nome": "chiara",
@@ -1249,7 +1249,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670276987,
+   "ultima": 1798670302224,
    "partite": [
     {
      "id": "party",
@@ -1719,7 +1719,7 @@
     }
    ],
    "emote": {
-    "Pwzyuro3n": 77,
+    "Pwzyuro3n": 78,
     "Pf3v4oed8": 125,
     "Pb78xx7n1": 253,
     "Pd25ybxni": 508,
@@ -1729,7 +1729,7 @@
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 59,
+     "speciale": 60,
      "balla": 6,
      "sorpreso": 2,
      "esulta": 3,
