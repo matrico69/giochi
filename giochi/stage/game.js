@@ -155,19 +155,21 @@ export default {
 
     // chi fa quale set: Fabio tocca il set e poi il giocatore. Se quello ne aveva già un altro, i due si scambiano
     const chi = c => ctx.player(c.pid)?.name || c.nome;
-    function assegna(c, pid) { const altro = pid && conc.find(k => k !== c && k.pid === pid); if (altro) altro.pid = c.pid; c.pid = pid || null; }
+    // un set già finito lascia il posto al nuovo, senza scambio
+    const chiuso = k => { const f = (stato || ripresa())?.fatti[k.nome]; return !!f && STAGE.every(n => !k.stage[n] || f[n] !== undefined); };
+    function assegna(c, pid) { const altro = pid && conc.find(k => k !== c && k.pid === pid); if (altro) altro.pid = chiuso(altro) ? null : c.pid; c.pid = pid || null; }
     function cmdSet(liberi) {
       const c = liberi.includes(setScelto) ? setScelto : null;
       if (!c) return liberi.map(k => ({ id: 'a:' + conc.indexOf(k), pid: k.pid, nome: `Set ${k.nome}`, sotto: k.pid && ctx.player(k.pid) ? 'lo fa ' + chi(k) : 'nessuno', label: `Set ${k.nome}: ${k.pid && ctx.player(k.pid) ? 'lo fa ' + chi(k) : 'nessuno'}`, icon: k.pid ? '📱' : '❓', style: 'panna' }));
       return [
-        ...ctx.players().filter(p => !conc.some(k => k.pid === p.id && !liberi.includes(k))).map(p => { const suo = conc.find(k => k.pid === p.id); return { id: 'g:' + p.id, pid: p.id, nome: p.name, sotto: suo && suo !== c ? `ora ha ${suo.nome}` : '', label: `${p.name}${suo && suo !== c ? ` (ora ha ${suo.nome})` : ''}`, icon: suo === c ? '👉' : '👤', style: suo === c ? 'giallo' : 'cielo' }; }),
+        ...ctx.players().filter(p => !conc.some(k => k.pid === p.id && !liberi.includes(k) && !chiuso(k))).map(p => { const suo = conc.find(k => k.pid === p.id); return { id: 'g:' + p.id, pid: p.id, nome: p.name, sotto: suo && suo !== c ? `ora ha ${suo.nome}` : '', label: `${p.name}${suo && suo !== c ? ` (ora ha ${suo.nome})` : ''}`, icon: suo === c ? '👉' : '👤', style: suo === c ? 'giallo' : 'cielo' }; }),
         c.pid && { id: 'g:', nome: 'Nessuno', label: 'Nessuno', icon: '🚫' }, { id: 'set-no', label: 'Indietro', icon: '↩️' },
       ];
     }
     function toccaSet(id, liberi) {
       if (id.startsWith('a:') && liberi.includes(conc[+id.slice(2)])) { const c = conc[+id.slice(2)]; setScelto = setScelto === c ? null : c; return true; }
       if (id === 'set-no') { setScelto = null; return true; }
-      if (id.startsWith('g:') && liberi.includes(setScelto)) { const pid = id.slice(2); if (pid && (!ctx.player(pid) || conc.some(k => k.pid === pid && !liberi.includes(k)))) return true; assegna(setScelto, pid); setScelto = null; return true; }
+      if (id.startsWith('g:') && liberi.includes(setScelto)) { const pid = id.slice(2); if (pid && (!ctx.player(pid) || conc.some(k => k.pid === pid && !liberi.includes(k) && !chiuso(k)))) return true; assegna(setScelto, pid); setScelto = null; return true; }
       return false;
     }
     const inGioco = () => conc.filter(c => c.pid && ctx.player(c.pid));
@@ -239,7 +241,9 @@ export default {
       fase = 'gioco'; ctx.setControls([]);
       const r = ripresa();
       stato = r || { id: set.id, fatti: {}, punti: {} };
-      if (r) for (const c of inGioco()) ctx.addPoints(c.pid, (r.punti[c.nome] || 0) - puntiDi(c), { silent: true });
+      // i punti seguono il giocatore: chi ha finito il suo set e ne prende un altro riparte da quelli che aveva
+      const suoi = Object.fromEntries(Object.entries(r?.chi || {}).filter(([n, pid]) => pid && n in r.punti).map(([n, pid]) => [pid, r.punti[n]]));
+      if (r) for (const c of inGioco()) ctx.addPoints(c.pid, (suoi[c.pid] ?? r.punti[c.nome] ?? 0) - puntiDi(c), { silent: true });
       await ctx.intermezzo('via', { titolo: 'Il Quiz di Fabio', sottotitolo: r ? 'Si riprende!' : 'Presenta Fabio' });
       let subito = false;   // dal tabellone ha chiesto la finale: manca solo il sì
       while (vivo) {
