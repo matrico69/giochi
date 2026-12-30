@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798638387240,
+ "aggiornato": 1798638395445,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -372,7 +372,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 8
+   "emoteTot": 9
   },
   "franci": {
    "nome": "franci",
@@ -418,7 +418,8 @@
    "possiede": [],
    "indossa": {},
    "serie": 0,
-   "serieMax": 0
+   "serieMax": 0,
+   "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a"
   }
  },
  "serate": [
@@ -1153,12 +1154,12 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798638389648,
+   "ultima": 1798638396178,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
     "Pf3v4oed8": 5,
-    "Pb78xx7n1": 8,
+    "Pb78xx7n1": 9,
     "Pd25ybxni": 1
    },
    "emotePreferite": {
@@ -1177,7 +1178,7 @@
      "applausi": 1
     },
     "Pb78xx7n1": {
-     "speciale": 7,
+     "speciale": 8,
      "ride": 1
     },
     "Pd25ybxni": {
