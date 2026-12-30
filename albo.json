@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670822040,
+ "aggiornato": 1798670834447,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -25,7 +25,8 @@
    "indossa": {},
    "serie": 0,
    "serieMax": 0,
-   "pin": "p1:cc7f2033761f8966a04928409a49d38c6bafd2e18eea5792044dca82ef723037"
+   "pin": "p1:cc7f2033761f8966a04928409a49d38c6bafd2e18eea5792044dca82ef723037",
+   "emoteTot": 23
   },
   "bomber": {
    "nome": "bomber",
@@ -349,7 +350,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 855,
+   "emoteTot": 858,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -383,7 +384,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 182
+   "emoteTot": 183
   },
   "chiara": {
    "nome": "chiara",
@@ -489,9 +490,13 @@
     "Spadaccino": 1,
     "Sensitivo": 1
    },
-   "monete": 704,
-   "possiede": [],
-   "indossa": {},
+   "monete": 584,
+   "possiede": [
+    "t-saggio"
+   ],
+   "indossa": {
+    "titolo": "t-saggio"
+   },
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
@@ -1257,7 +1262,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670741146,
+   "ultima": 1798670838280,
    "partite": [
     {
      "id": "party",
@@ -1727,17 +1732,18 @@
     }
    ],
    "emote": {
-    "Pwzyuro3n": 98,
+    "Pwzyuro3n": 99,
     "Pf3v4oed8": 137,
     "Pb78xx7n1": 260,
     "Pd25ybxni": 522,
     "Pnhgtmkmu": 50,
-    "P8w9njxts": 784,
-    "Pjquil71o": 24
+    "P8w9njxts": 787,
+    "Pjquil71o": 24,
+    "P8shh07zz": 23
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 78,
+     "speciale": 79,
      "balla": 8,
      "sorpreso": 2,
      "esulta": 3,
@@ -1793,13 +1799,13 @@
      "balla": 8
     },
     "P8w9njxts": {
-     "speciale": 362,
-     "esulta": 84,
+     "speciale": 363,
+     "esulta": 85,
      "ride": 41,
      "sorpreso": 86,
      "arrabbiato": 40,
      "balla": 33,
-     "applausi": 22,
+     "applausi": 23,
      "fuoco": 16,
      "triste": 21,
      "scorreggia": 79
@@ -1813,6 +1819,10 @@
      "sorpreso": 2,
      "ride": 1,
      "triste": 1
+    },
+    "P8shh07zz": {
+     "speciale": 1,
+     "scorreggia": 22
     }
    },
    "fusioni": [
