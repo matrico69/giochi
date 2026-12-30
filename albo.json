@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670318674,
+ "aggiornato": 1798670344647,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -349,7 +349,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 800,
+   "emoteTot": 854,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -383,7 +383,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 162
+   "emoteTot": 163
   },
   "chiara": {
    "nome": "chiara",
@@ -1249,7 +1249,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670320254,
+   "ultima": 1798670339645,
    "partite": [
     {
      "id": "party",
@@ -1719,17 +1719,17 @@
     }
    ],
    "emote": {
-    "Pwzyuro3n": 78,
+    "Pwzyuro3n": 79,
     "Pf3v4oed8": 125,
     "Pb78xx7n1": 253,
     "Pd25ybxni": 508,
     "Pnhgtmkmu": 47,
-    "P8w9njxts": 729,
+    "P8w9njxts": 783,
     "Pjquil71o": 24
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 60,
+     "speciale": 61,
      "balla": 6,
      "sorpreso": 2,
      "esulta": 3,
@@ -1785,7 +1785,7 @@
      "balla": 7
     },
     "P8w9njxts": {
-     "speciale": 307,
+     "speciale": 361,
      "esulta": 84,
      "ride": 41,
      "sorpreso": 86,
