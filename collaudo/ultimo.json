@@ -1,18 +1,12 @@
 {
  "firme": [
-  "indovina-chi|grafica|gm: sovrapposti: button «Chiara Piastri Fan»  ⟷  button.btn.cielo «🎲 A caso»",
-  "indovina-chi|grafica|gm: sovrapposti: button «Fabio Manduria Calcio»  ⟷  button.btn.cielo «🎲 A caso»",
-  "indovina-chi|grafica|gm: sovrapposti: button «Gaia Wanda»  ⟷  button.btn.cielo «🎲 A caso»",
-  "indovina-chi|grafica|gm: sovrapposti: button «Giulia #»  ⟷  button.btn.panna «↩️ Indietro»",
-  "indovina-chi|grafica|gm: sovrapposti: button «Luca Vampiro Bollito»  ⟷  button.btn.panna «↩️ Indietro»",
-  "indovina-chi|grafica|gm: sovrapposti: button «Ottini SB*RR*»  ⟷  button.btn.panna «↩️ Indietro»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Chiara Piastri Fan»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Fabio Manduria Calcio»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Gaia Wanda»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Giulia #»  ⟷  button.gn-b «📊 Classifica»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Luca Vampiro Bollito»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Ottini SB*RR*»  ⟷  button.gn-b «⏸️ Pausa»",
-  "indovina-chi|grafica|gm: sovrapposti: small «Ottini SB*RR*»  ⟷  button.gn-b «▶️ Riprendi»"
+  "indovina-chi|grafica|gm: sovrapposti: small «Franci Spidey»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Franci Spidey»  ⟷  span «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Gaia Ginnasta»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Gaia Wanda»  ⟷  button.gn-b «📊 Classifica»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Luca Visino Bianco»  ⟷  button.gn-b «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Marco»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»",
+  "indovina-chi|grafica|gm: sovrapposti: small «Ottini»  ⟷  button.btn.giallo.gn-via «▶️ Riprendi»"
  ],
- "quando": "2026-12-28T16:14:12"
+ "quando": "2026-12-30T18:11:55"
 }
