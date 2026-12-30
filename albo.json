@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798665564023,
+ "aggiornato": 1798665581013,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 248,
+   "emoteTot": 270,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -451,7 +451,7 @@
    "nome": "gaia",
    "avatar": {
     "pg": "gaia",
-    "skin": "chescempio"
+    "skin": "base"
    },
    "pid": "Pjquil71o",
    "telefoni": [
@@ -1203,7 +1203,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798665567717,
+   "ultima": 1798665576012,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 58,
@@ -1211,7 +1211,7 @@
     "Pb78xx7n1": 86,
     "Pd25ybxni": 27,
     "Pnhgtmkmu": 2,
-    "P8w9njxts": 177
+    "P8w9njxts": 199
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1257,14 +1257,14 @@
      "speciale": 2
     },
     "P8w9njxts": {
-     "speciale": 104,
-     "esulta": 23,
-     "ride": 13,
-     "sorpreso": 28,
-     "arrabbiato": 3,
-     "balla": 4,
+     "speciale": 114,
+     "esulta": 25,
+     "ride": 14,
+     "sorpreso": 29,
+     "arrabbiato": 5,
+     "balla": 8,
      "applausi": 1,
-     "fuoco": 1
+     "fuoco": 3
     }
    },
    "fusioni": []
