@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670307226,
+ "aggiornato": 1798670318674,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -282,8 +282,8 @@
   "juj": {
    "nome": "juj",
    "avatar": {
-    "pg": "luca",
-    "skin": "vampirobollito"
+    "pg": "giulia",
+    "skin": "bobbemalle"
    },
    "pid": "P8w9njxts",
    "telefoni": [
@@ -349,7 +349,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 799,
+   "emoteTot": 800,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -1249,7 +1249,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670302224,
+   "ultima": 1798670320254,
    "partite": [
     {
      "id": "party",
@@ -1724,7 +1724,7 @@
     "Pb78xx7n1": 253,
     "Pd25ybxni": 508,
     "Pnhgtmkmu": 47,
-    "P8w9njxts": 728,
+    "P8w9njxts": 729,
     "Pjquil71o": 24
    },
    "emotePreferite": {
@@ -1785,7 +1785,7 @@
      "balla": 7
     },
     "P8w9njxts": {
-     "speciale": 306,
+     "speciale": 307,
      "esulta": 84,
      "ride": 41,
      "sorpreso": 86,
