@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1798673566649,
+ "aggiornato": 1798673631828,
  "giocatori": {
   "8": {
    "nome": "8",
    "avatar": {
     "pg": "ottini",
-    "skin": "bdsm"
+    "skin": "ludopatico"
    },
    "pid": "P8shh07zz",
    "telefoni": [
@@ -21,12 +21,14 @@
     "Vero artista": 1
    },
    "monete": 1801,
-   "possiede": [],
+   "possiede": [
+    "m-chiacchierone"
+   ],
    "indossa": {},
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:cc7f2033761f8966a04928409a49d38c6bafd2e18eea5792044dca82ef723037",
-   "emoteTot": 87
+   "emoteTot": 103
   },
   "bomber": {
    "nome": "bomber",
@@ -268,7 +270,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 232,
+   "emoteTot": 238,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -388,7 +390,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 184
+   "emoteTot": 188
   },
   "chiara": {
    "nome": "chiara",
@@ -1284,7 +1286,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798673566648,
+   "ultima": 1798673633753,
    "partite": [
     {
      "id": "party",
@@ -1996,21 +1998,21 @@
     }
    ],
    "emote": {
-    "Pwzyuro3n": 100,
-    "Pf3v4oed8": 157,
+    "Pwzyuro3n": 104,
+    "Pf3v4oed8": 163,
     "Pb78xx7n1": 260,
     "Pd25ybxni": 522,
     "Pnhgtmkmu": 52,
     "P8w9njxts": 839,
     "Pjquil71o": 30,
-    "P8shh07zz": 87
+    "P8shh07zz": 103
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 80,
-     "balla": 8,
+     "speciale": 81,
+     "balla": 9,
      "sorpreso": 2,
-     "esulta": 3,
+     "esulta": 5,
      "ride": 2,
      "arrabbiato": 1,
      "fuoco": 2,
@@ -2018,7 +2020,7 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 44,
+     "speciale": 50,
      "arrabbiato": 10,
      "applausi": 12,
      "scorreggia": 18,
@@ -2085,8 +2087,9 @@
      "triste": 1
     },
     "P8shh07zz": {
-     "speciale": 55,
-     "scorreggia": 32
+     "speciale": 70,
+     "scorreggia": 32,
+     "ride": 1
     }
    },
    "fusioni": [
