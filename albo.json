@@ -1,7 +1,29 @@
 {
  "v": 2,
- "aggiornato": 1798642583792,
+ "aggiornato": 1798644448799,
  "giocatori": {
+  "8": {
+   "nome": "8",
+   "avatar": {
+    "pg": "ottini",
+    "skin": "vannacci"
+   },
+   "pid": "P8shh07zz",
+   "telefoni": [
+    "P8shh07zz"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
+  },
   "bomber": {
    "nome": "bomber",
    "avatar": {
