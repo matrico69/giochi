@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798638401179,
+ "aggiornato": 1798638409137,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -419,7 +419,8 @@
    "indossa": {},
    "serie": 0,
    "serieMax": 0,
-   "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a"
+   "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
+   "emoteTot": 1
   }
  },
  "serate": [
@@ -1154,13 +1155,14 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798638404131,
+   "ultima": 1798638410971,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
     "Pf3v4oed8": 5,
     "Pb78xx7n1": 9,
-    "Pd25ybxni": 2
+    "Pd25ybxni": 2,
+    "Pnhgtmkmu": 1
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1183,6 +1185,9 @@
     },
     "Pd25ybxni": {
      "speciale": 2
+    },
+    "Pnhgtmkmu": {
+     "speciale": 1
     }
    },
    "fusioni": []
