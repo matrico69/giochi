@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798639123068,
+ "aggiornato": 1798639244831,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -372,7 +372,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 13
+   "emoteTot": 14
   },
   "franci": {
    "nome": "franci",
@@ -1155,12 +1155,12 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798639118064,
+   "ultima": 1798639239828,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
     "Pf3v4oed8": 10,
-    "Pb78xx7n1": 13,
+    "Pb78xx7n1": 14,
     "Pd25ybxni": 3,
     "Pnhgtmkmu": 1
    },
@@ -1181,7 +1181,7 @@
      "scorreggia": 3
     },
     "Pb78xx7n1": {
-     "speciale": 10,
+     "speciale": 11,
      "ride": 1,
      "fuoco": 2
     },
