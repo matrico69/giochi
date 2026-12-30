@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798641225347,
+ "aggiornato": 1798641288541,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -236,7 +236,7 @@
    },
    "serie": 1,
    "serieMax": 2,
-   "emoteTot": 91,
+   "emoteTot": 92,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -372,7 +372,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 20
+   "emoteTot": 21
   },
   "franci": {
    "nome": "franci",
@@ -1178,12 +1178,12 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798641166854,
+   "ultima": 1798641283539,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 18,
-    "Pf3v4oed8": 16,
-    "Pb78xx7n1": 20,
+    "Pf3v4oed8": 17,
+    "Pb78xx7n1": 21,
     "Pd25ybxni": 3,
     "Pnhgtmkmu": 1
    },
@@ -1201,13 +1201,13 @@
      "speciale": 7,
      "arrabbiato": 1,
      "applausi": 3,
-     "scorreggia": 4,
+     "scorreggia": 5,
      "balla": 1
     },
     "Pb78xx7n1": {
      "speciale": 11,
      "ride": 1,
-     "fuoco": 2,
+     "fuoco": 3,
      "applausi": 1,
      "sorpreso": 1,
      "balla": 1,
