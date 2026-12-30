@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798668993344,
+ "aggiornato": 1798669017279,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -402,7 +402,7 @@
    "medaglie": {
     "Vero artista": 1
    },
-   "monete": 518,
+   "monete": 718,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -444,7 +444,7 @@
    "medaglie": {
     "Primo al traguardo": 1
    },
-   "monete": 210,
+   "monete": 610,
    "possiede": [
     "m-chiacchierone"
    ],
