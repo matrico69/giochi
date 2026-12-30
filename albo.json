@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666983916,
+ "aggiornato": 1798666997867,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -344,7 +344,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 542,
+   "emoteTot": 591,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -374,7 +374,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 152
+   "emoteTot": 153
   },
   "chiara": {
    "nome": "chiara",
@@ -430,7 +430,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 415,
+   "emoteTot": 422,
    "vintePer": {
     "party": 1
    }
@@ -438,8 +438,8 @@
   "luca": {
    "nome": "Luca",
    "avatar": {
-    "pg": "luca",
-    "skin": "vampirobollito"
+    "pg": "gaia",
+    "skin": "sherlock"
    },
    "pid": "Pnhgtmkmu",
    "telefoni": [
@@ -1216,7 +1216,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666987772,
+   "ultima": 1798667001107,
    "partite": [
     {
      "id": "party",
@@ -1338,17 +1338,17 @@
     }
    ],
    "emote": {
-    "Pwzyuro3n": 68,
+    "Pwzyuro3n": 69,
     "Pf3v4oed8": 101,
     "Pb78xx7n1": 253,
-    "Pd25ybxni": 415,
+    "Pd25ybxni": 422,
     "Pnhgtmkmu": 40,
-    "P8w9njxts": 471,
+    "P8w9njxts": 520,
     "Pjquil71o": 6
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 50,
+     "speciale": 51,
      "balla": 6,
      "sorpreso": 2,
      "esulta": 3,
@@ -1387,10 +1387,10 @@
      "ride": 124,
      "balla": 37,
      "sorpreso": 48,
-     "triste": 19,
+     "triste": 23,
      "applausi": 22,
-     "fuoco": 30,
-     "arrabbiato": 28,
+     "fuoco": 32,
+     "arrabbiato": 29,
      "scorreggia": 65
     },
     "Pnhgtmkmu": {
@@ -1405,15 +1405,15 @@
     },
     "P8w9njxts": {
      "speciale": 226,
-     "esulta": 69,
-     "ride": 34,
-     "sorpreso": 58,
-     "arrabbiato": 23,
+     "esulta": 71,
+     "ride": 36,
+     "sorpreso": 85,
+     "arrabbiato": 32,
      "balla": 28,
-     "applausi": 9,
-     "fuoco": 12,
-     "triste": 10,
-     "scorreggia": 2
+     "applausi": 10,
+     "fuoco": 15,
+     "triste": 13,
+     "scorreggia": 4
     },
     "Pjquil71o": {
      "applausi": 1,
