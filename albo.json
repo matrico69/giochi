@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667221536,
+ "aggiornato": 1798667330475,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -261,7 +261,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 177,
+   "emoteTot": 178,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -1225,7 +1225,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667216533,
+   "ultima": 1798667325472,
    "partite": [
     {
      "id": "party",
@@ -1348,7 +1348,7 @@
    ],
    "emote": {
     "Pwzyuro3n": 74,
-    "Pf3v4oed8": 102,
+    "Pf3v4oed8": 103,
     "Pb78xx7n1": 253,
     "Pd25ybxni": 493,
     "Pnhgtmkmu": 46,
@@ -1368,7 +1368,7 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 33,
+     "speciale": 34,
      "arrabbiato": 8,
      "applausi": 4,
      "scorreggia": 13,
