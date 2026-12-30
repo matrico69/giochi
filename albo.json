@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798669017279,
+ "aggiornato": 1798669022616,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -298,7 +298,7 @@
     "Gli basta un'emoji": 1,
     "Sensitivo": 1
    },
-   "monete": 5740,
+   "monete": 7540,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -452,7 +452,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 506,
+   "emoteTot": 507,
    "vintePer": {
     "party": 1,
     "colore": 1
@@ -1241,7 +1241,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798668993342,
+   "ultima": 1798669023549,
    "partite": [
     {
      "id": "party",
@@ -1593,7 +1593,7 @@
     "Pwzyuro3n": 74,
     "Pf3v4oed8": 103,
     "Pb78xx7n1": 253,
-    "Pd25ybxni": 506,
+    "Pd25ybxni": 507,
     "Pnhgtmkmu": 46,
     "P8w9njxts": 728,
     "Pjquil71o": 13
@@ -1638,7 +1638,7 @@
      "esulta": 18,
      "ride": 139,
      "balla": 37,
-     "sorpreso": 84,
+     "sorpreso": 85,
      "triste": 26,
      "applausi": 25,
      "fuoco": 32,
