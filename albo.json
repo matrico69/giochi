@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798644467505,
+ "aggiornato": 1798650093059,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -28,8 +28,8 @@
   "bomber": {
    "nome": "bomber",
    "avatar": {
-    "pg": "giulia",
-    "skin": "bobbymalen"
+    "pg": "marco",
+    "skin": "base"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
