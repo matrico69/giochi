@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798669022616,
+ "aggiornato": 1798669030036,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -20,7 +20,7 @@
    "medaglie": {
     "Vero artista": 1
    },
-   "monete": 78,
+   "monete": 678,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -476,7 +476,7 @@
    "medaglie": {
     "Spadaccino": 1
    },
-   "monete": 82,
+   "monete": 682,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -500,7 +500,7 @@
    "ultimi": 0,
    "punti": 33,
    "medaglie": {},
-   "monete": 73,
+   "monete": 673,
    "possiede": [],
    "indossa": {},
    "serie": 0,
