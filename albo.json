@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798673884581,
+ "aggiornato": 1798674062660,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,15 +12,16 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 7,
+   "partite": 8,
    "vittorie": 0,
-   "podi": 2,
+   "podi": 3,
    "ultimi": 3,
-   "punti": 42,
+   "punti": 53,
    "medaglie": {
-    "Vero artista": 1
+    "Vero artista": 1,
+    "Occhio da commesso": 1
    },
-   "monete": 1806,
+   "monete": 1828,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -40,11 +41,11 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 18,
+   "partite": 19,
    "vittorie": 7,
    "podi": 14,
    "ultimi": 3,
-   "punti": 471,
+   "punti": 479,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
@@ -55,7 +56,7 @@
     "Vero artista": 1,
     "Stonato": 1
    },
-   "monete": 3171,
+   "monete": 3176,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -370,18 +371,19 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 12,
+   "partite": 13,
    "vittorie": 0,
-   "podi": 9,
+   "podi": 10,
    "ultimi": 4,
-   "punti": 101,
+   "punti": 112,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
     "Orecchio bionico": 1,
-    "Stonato": 1
+    "Stonato": 1,
+    "Occhio da commesso": 1
    },
-   "monete": 1334,
+   "monete": 1356,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -402,20 +404,21 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 7,
-   "vittorie": 2,
-   "podi": 4,
+   "partite": 8,
+   "vittorie": 3,
+   "podi": 5,
    "ultimi": 1,
-   "punti": 78,
+   "punti": 92,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
     "Sensitivo": 1,
     "Orecchio bionico": 1,
     "Juke-box umano": 1,
-    "Stonato": 1
+    "Stonato": 1,
+    "Occhio da commesso": 1
    },
-   "monete": 1141,
+   "monete": 1171,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -435,13 +438,14 @@
     "sfondo": "b-caramella",
     "tema": "h-galassia"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
    "emoteTot": 260,
    "vintePer": {
     "colore": 1,
-    "sarabanda": 1
+    "sarabanda": 1,
+    "prezzo": 1
    }
   },
   "franci": {
@@ -454,19 +458,19 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 7,
+   "partite": 8,
    "vittorie": 4,
    "podi": 5,
    "ultimi": 2,
-   "punti": 102,
+   "punti": 112,
    "medaglie": {
     "Primo al traguardo": 1,
     "Mente connessa": 1,
     "Juke-box umano": 1,
     "Stonato": 1,
-    "Occhio da commesso": 1
+    "Occhio da commesso": 2
    },
-   "monete": 1428,
+   "monete": 1438,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -477,7 +481,7 @@
     "nome": "n-neon",
     "animale": "a-gattino"
    },
-   "serie": 2,
+   "serie": 0,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 537,
@@ -498,17 +502,17 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 7,
+   "partite": 8,
    "vittorie": 0,
    "podi": 3,
    "ultimi": 2,
-   "punti": 53,
+   "punti": 55,
    "medaglie": {
     "Spadaccino": 1,
     "Sensitivo": 1,
     "Stonato": 1
    },
-   "monete": 62,
+   "monete": 67,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -536,15 +540,15 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 7,
+   "partite": 8,
    "vittorie": 1,
    "podi": 3,
-   "ultimi": 3,
+   "ultimi": 4,
    "punti": 52,
    "medaglie": {
     "Stonato": 1
    },
-   "monete": 1126,
+   "monete": 1131,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -1288,7 +1292,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798673884580,
+   "ultima": 1798674062657,
    "partite": [
     {
      "id": "party",
@@ -2096,6 +2100,122 @@
       "Pb78xx7n1": 5,
       "Pnhgtmkmu": 5,
       "P8shh07zz": 5,
+      "Pjquil71o": 5
+     }
+    },
+    {
+     "id": "prezzo",
+     "nome": "Il Prezzo è Giusto",
+     "icona": "💸",
+     "quando": 1798674062657,
+     "classifica": [
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 14,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 11,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 11,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 10,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 8,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 2,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "sherlock"
+       },
+       "punti": 0,
+       "pos": 7,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "🎯",
+       "nome": "Occhio da commesso"
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "emoji": "🎯",
+       "nome": "Occhio da commesso"
+      },
+      {
+       "pid": "P8shh07zz",
+       "emoji": "🎯",
+       "nome": "Occhio da commesso"
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "emoji": "🎯",
+       "nome": "Occhio da commesso"
+      }
+     ],
+     "monete": {
+      "Pb78xx7n1": 30,
+      "Pwzyuro3n": 22,
+      "P8shh07zz": 22,
+      "Pd25ybxni": 10,
+      "Pf3v4oed8": 5,
+      "Pnhgtmkmu": 5,
       "Pjquil71o": 5
      }
     }
