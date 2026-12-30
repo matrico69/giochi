@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798665538941,
+ "aggiornato": 1798665564023,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 189,
+   "emoteTot": 248,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -373,7 +373,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 114
+   "emoteTot": 142
   },
   "chiara": {
    "nome": "chiara",
@@ -421,7 +421,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 21
+   "emoteTot": 27
   },
   "luca": {
    "nome": "Luca",
@@ -445,13 +445,13 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 1
+   "emoteTot": 2
   },
   "gaia": {
    "nome": "gaia",
    "avatar": {
     "pg": "gaia",
-    "skin": "base"
+    "skin": "chescempio"
    },
    "pid": "Pjquil71o",
    "telefoni": [
@@ -1203,25 +1203,27 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798665542846,
+   "ultima": 1798665567717,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 30,
+    "Pwzyuro3n": 58,
     "Pf3v4oed8": 84,
     "Pb78xx7n1": 86,
-    "Pd25ybxni": 21,
-    "Pnhgtmkmu": 1,
-    "P8w9njxts": 118
+    "Pd25ybxni": 27,
+    "Pnhgtmkmu": 2,
+    "P8w9njxts": 177
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 21,
-     "balla": 3,
-     "sorpreso": 1,
-     "esulta": 2,
-     "ride": 1,
+     "speciale": 41,
+     "balla": 5,
+     "sorpreso": 2,
+     "esulta": 3,
+     "ride": 2,
      "arrabbiato": 1,
-     "fuoco": 1
+     "fuoco": 2,
+     "applausi": 1,
+     "triste": 1
     },
     "Pf3v4oed8": {
      "speciale": 20,
@@ -1247,19 +1249,22 @@
      "arrabbiato": 1
     },
     "Pd25ybxni": {
-     "speciale": 18,
+     "speciale": 24,
      "esulta": 1,
      "ride": 2
     },
     "Pnhgtmkmu": {
-     "speciale": 1
+     "speciale": 2
     },
     "P8w9njxts": {
-     "speciale": 95,
-     "esulta": 7,
-     "ride": 6,
-     "sorpreso": 9,
-     "arrabbiato": 1
+     "speciale": 104,
+     "esulta": 23,
+     "ride": 13,
+     "sorpreso": 28,
+     "arrabbiato": 3,
+     "balla": 4,
+     "applausi": 1,
+     "fuoco": 1
     }
    },
    "fusioni": []
