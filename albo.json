@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798641171855,
+ "aggiornato": 1798641212780,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -421,6 +421,28 @@
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
    "emoteTot": 1
+  },
+  "gaia": {
+   "nome": "gaia",
+   "avatar": {
+    "pg": "gaia",
+    "skin": "base"
+   },
+   "pid": "Pjquil71o",
+   "telefoni": [
+    "Pjquil71o"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
   }
  },
  "serate": [
