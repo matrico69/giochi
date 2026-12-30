@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670694608,
+ "aggiornato": 1798670703700,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -30,8 +30,8 @@
   "bomber": {
    "nome": "bomber",
    "avatar": {
-    "pg": "marco",
-    "skin": "base"
+    "pg": "giulia",
+    "skin": "bobbymalen"
    },
    "pid": "Pf3v4oed8",
    "telefoni": [
@@ -266,7 +266,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 211,
+   "emoteTot": 212,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -1249,7 +1249,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670696900,
+   "ultima": 1798670705790,
    "partite": [
     {
      "id": "party",
@@ -1720,7 +1720,7 @@
    ],
    "emote": {
     "Pwzyuro3n": 98,
-    "Pf3v4oed8": 136,
+    "Pf3v4oed8": 137,
     "Pb78xx7n1": 260,
     "Pd25ybxni": 522,
     "Pnhgtmkmu": 49,
@@ -1740,7 +1740,7 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 40,
+     "speciale": 41,
      "arrabbiato": 10,
      "applausi": 11,
      "scorreggia": 16,
