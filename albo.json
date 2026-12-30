@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667527802,
+ "aggiornato": 1798667632317,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 784,
+   "emoteTot": 797,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -439,7 +439,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 503,
+   "emoteTot": 506,
    "vintePer": {
     "party": 1
    }
@@ -1225,7 +1225,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667522801,
+   "ultima": 1798667627309,
    "partite": [
     {
      "id": "party",
@@ -1350,9 +1350,9 @@
     "Pwzyuro3n": 74,
     "Pf3v4oed8": 103,
     "Pb78xx7n1": 253,
-    "Pd25ybxni": 503,
+    "Pd25ybxni": 506,
     "Pnhgtmkmu": 46,
-    "P8w9njxts": 713,
+    "P8w9njxts": 726,
     "Pjquil71o": 13
    },
    "emotePreferite": {
@@ -1393,7 +1393,7 @@
     "Pd25ybxni": {
      "speciale": 29,
      "esulta": 18,
-     "ride": 136,
+     "ride": 139,
      "balla": 37,
      "sorpreso": 84,
      "triste": 26,
@@ -1413,13 +1413,13 @@
      "balla": 7
     },
     "P8w9njxts": {
-     "speciale": 303,
-     "esulta": 82,
-     "ride": 40,
-     "sorpreso": 85,
-     "arrabbiato": 37,
-     "balla": 30,
-     "applausi": 20,
+     "speciale": 304,
+     "esulta": 84,
+     "ride": 41,
+     "sorpreso": 86,
+     "arrabbiato": 40,
+     "balla": 33,
+     "applausi": 22,
      "fuoco": 16,
      "triste": 21,
      "scorreggia": 79
