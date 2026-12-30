@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666091506,
+ "aggiornato": 1798666104334,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 321,
+   "emoteTot": 332,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -421,7 +421,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 54
+   "emoteTot": 58
   },
   "luca": {
    "nome": "Luca",
@@ -1203,15 +1203,15 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666095388,
+   "ultima": 1798666099331,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 60,
     "Pf3v4oed8": 87,
     "Pb78xx7n1": 86,
-    "Pd25ybxni": 54,
+    "Pd25ybxni": 58,
     "Pnhgtmkmu": 3,
-    "P8w9njxts": 250
+    "P8w9njxts": 261
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1251,7 +1251,7 @@
     "Pd25ybxni": {
      "speciale": 25,
      "esulta": 2,
-     "ride": 21,
+     "ride": 25,
      "balla": 1,
      "sorpreso": 2,
      "triste": 2,
@@ -1262,15 +1262,15 @@
     },
     "P8w9njxts": {
      "speciale": 148,
-     "esulta": 28,
+     "esulta": 29,
      "ride": 15,
-     "sorpreso": 35,
-     "arrabbiato": 6,
-     "balla": 10,
+     "sorpreso": 36,
+     "arrabbiato": 8,
+     "balla": 13,
      "applausi": 2,
-     "fuoco": 4,
-     "triste": 1,
-     "scorreggia": 1
+     "fuoco": 5,
+     "triste": 3,
+     "scorreggia": 2
     }
    },
    "fusioni": []
