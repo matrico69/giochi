@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798637487964,
+ "aggiornato": 1798637497820,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -346,7 +346,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 93
+   "emoteTot": 94
   },
   "chiara": {
    "nome": "chiara",
@@ -368,7 +368,8 @@
    "possiede": [],
    "indossa": {},
    "serie": 0,
-   "serieMax": 0
+   "serieMax": 0,
+   "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38"
   }
  },
  "serate": [
@@ -1103,15 +1104,15 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798637449823,
+   "ultima": 1798637492819,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 9,
+    "Pwzyuro3n": 10,
     "Pf3v4oed8": 2
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 8,
+     "speciale": 9,
      "balla": 1
     },
     "Pf3v4oed8": {
