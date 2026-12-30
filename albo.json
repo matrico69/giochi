@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798672522780,
+ "aggiornato": 1798673566649,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,15 +12,15 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 5,
+   "partite": 6,
    "vittorie": 0,
    "podi": 2,
-   "ultimi": 2,
+   "ultimi": 3,
    "punti": 40,
    "medaglie": {
     "Vero artista": 1
    },
-   "monete": 1796,
+   "monete": 1801,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -38,11 +38,11 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 16,
+   "partite": 17,
    "vittorie": 7,
    "podi": 13,
    "ultimi": 3,
-   "punti": 448,
+   "punti": 456,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
@@ -50,9 +50,10 @@
     "Re dei minigiochi": 1,
     "Re del Pavimento": 1,
     "Spadaccino": 1,
-    "Vero artista": 1
+    "Vero artista": 1,
+    "Stonato": 1
    },
-   "monete": 3144,
+   "monete": 3154,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -367,16 +368,18 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 10,
+   "partite": 11,
    "vittorie": 0,
-   "podi": 7,
+   "podi": 8,
    "ultimi": 4,
-   "punti": 77,
+   "punti": 92,
    "medaglie": {
     "Vero artista": 1,
-    "Mente connessa": 1
+    "Mente connessa": 1,
+    "Orecchio bionico": 1,
+    "Stonato": 1
    },
-   "monete": 1294,
+   "monete": 1321,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -397,19 +400,20 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 5,
+   "partite": 6,
    "vittorie": 2,
-   "podi": 3,
+   "podi": 4,
    "ultimi": 1,
-   "punti": 57,
+   "punti": 71,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
     "Sensitivo": 1,
     "Orecchio bionico": 1,
-    "Juke-box umano": 1
+    "Juke-box umano": 1,
+    "Stonato": 1
    },
-   "monete": 1118,
+   "monete": 1136,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -429,7 +433,7 @@
     "sfondo": "b-caramella",
     "tema": "h-galassia"
    },
-   "serie": 1,
+   "serie": 0,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
    "emoteTot": 260,
@@ -448,16 +452,18 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 5,
-   "vittorie": 2,
-   "podi": 3,
+   "partite": 6,
+   "vittorie": 3,
+   "podi": 4,
    "ultimi": 2,
-   "punti": 65,
+   "punti": 85,
    "medaglie": {
     "Primo al traguardo": 1,
-    "Mente connessa": 1
+    "Mente connessa": 1,
+    "Juke-box umano": 1,
+    "Stonato": 1
    },
-   "monete": 1363,
+   "monete": 1398,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -468,13 +474,14 @@
     "nome": "n-neon",
     "animale": "a-gattino"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 522,
    "vintePer": {
     "party": 1,
-    "colore": 1
+    "colore": 1,
+    "sarabanda": 1
    }
   },
   "luca": {
@@ -487,16 +494,17 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 5,
+   "partite": 6,
    "vittorie": 0,
    "podi": 3,
    "ultimi": 2,
-   "punti": 44,
+   "punti": 47,
    "medaglie": {
     "Spadaccino": 1,
-    "Sensitivo": 1
+    "Sensitivo": 1,
+    "Stonato": 1
    },
-   "monete": 47,
+   "monete": 57,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -524,13 +532,15 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 5,
+   "partite": 6,
    "vittorie": 1,
    "podi": 3,
-   "ultimi": 1,
+   "ultimi": 2,
    "punti": 52,
-   "medaglie": {},
-   "monete": 1111,
+   "medaglie": {
+    "Stonato": 1
+   },
+   "monete": 1121,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -1274,7 +1284,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798672517779,
+   "ultima": 1798673566648,
    "partite": [
     {
      "id": "party",
@@ -1847,6 +1857,142 @@
       "Pjquil71o": 13,
       "P8shh07zz": 13
      }
+    },
+    {
+     "id": "sarabanda",
+     "nome": "Sarabanda",
+     "icona": "🎵",
+     "quando": 1798673566648,
+     "classifica": [
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 20,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 15,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 14,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 8,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "visinobianco"
+       },
+       "punti": 3,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "sherlock"
+       },
+       "punti": 0,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "bdsm"
+       },
+       "punti": 0,
+       "pos": 6,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pwzyuro3n",
+       "emoji": "⚡",
+       "nome": "Orecchio bionico"
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      },
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "🎧",
+       "nome": "Juke-box umano"
+      },
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      },
+      {
+       "pid": "Pjquil71o",
+       "emoji": "🙉",
+       "nome": "Stonato"
+      }
+     ],
+     "monete": {
+      "Pd25ybxni": 35,
+      "Pwzyuro3n": 27,
+      "Pb78xx7n1": 18,
+      "Pf3v4oed8": 10,
+      "Pnhgtmkmu": 10,
+      "Pjquil71o": 10,
+      "P8shh07zz": 5
+     }
     }
    ],
    "emote": {
@@ -2085,16 +2231,16 @@
    "quando": 1798667932016
   },
   "punti:sarabanda": {
-   "valore": 8,
-   "pid": "Pb78xx7n1",
-   "nome": "chiara",
+   "valore": 20,
+   "pid": "Pd25ybxni",
+   "nome": "franci",
    "avatar": {
-    "pg": "chiara",
-    "skin": "tennis"
+    "pg": "franci",
+    "skin": "spidey"
    },
    "gioco": "Sarabanda",
    "icona": "🎵",
-   "quando": 1798671168190
+   "quando": 1798673566648
   }
  }
 }
