@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667894363,
+ "aggiornato": 1798667932018,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,13 +12,13 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 0,
    "podi": 1,
-   "ultimi": 0,
+   "ultimi": 1,
    "punti": 26,
    "medaglie": {},
-   "monete": 63,
+   "monete": 68,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -35,18 +35,20 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 12,
-   "vittorie": 5,
-   "podi": 10,
+   "partite": 13,
+   "vittorie": 6,
+   "podi": 11,
    "ultimi": 2,
-   "punti": 422,
+   "punti": 427,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
     "Occhio da commesso": 1,
-    "Re dei minigiochi": 1
+    "Re dei minigiochi": 1,
+    "Re del Pavimento": 1,
+    "Spadaccino": 1
    },
-   "monete": 2957,
+   "monete": 2992,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -259,14 +261,15 @@
     "nome": "n-vampiro2",
     "cornice": "f-inferno"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "emoteTot": 178,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
     "colore": 1,
-    "prezzo": 1
+    "prezzo": 1,
+    "pavimento": 1
    },
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "titoloLibero": "figa",
@@ -360,13 +363,13 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 6,
+   "partite": 7,
    "vittorie": 0,
    "podi": 5,
-   "ultimi": 2,
+   "ultimi": 3,
    "punti": 50,
    "medaglie": {},
-   "monete": 1148,
+   "monete": 1153,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -386,13 +389,13 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 0,
-   "podi": 0,
+   "podi": 1,
    "ultimi": 1,
-   "punti": 21,
+   "punti": 22,
    "medaglie": {},
-   "monete": 475,
+   "monete": 488,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -423,20 +426,20 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 1,
    "podi": 1,
-   "ultimi": 0,
+   "ultimi": 1,
    "punti": 40,
    "medaglie": {
     "Primo al traguardo": 1
    },
-   "monete": 80,
+   "monete": 185,
    "possiede": [
     "m-chiacchierone"
    ],
    "indossa": {},
-   "serie": 1,
+   "serie": 0,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 506,
@@ -454,13 +457,15 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 0,
-   "podi": 0,
+   "podi": 1,
    "ultimi": 0,
-   "punti": 23,
-   "medaglie": {},
-   "monete": 55,
+   "punti": 25,
+   "medaglie": {
+    "Spadaccino": 1
+   },
+   "monete": 77,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -478,13 +483,13 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 1,
+   "partite": 2,
    "vittorie": 0,
-   "podi": 0,
+   "podi": 1,
    "ultimi": 0,
-   "punti": 25,
+   "punti": 26,
    "medaglie": {},
-   "monete": 55,
+   "monete": 68,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -1225,7 +1230,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667889362,
+   "ultima": 1798667932016,
    "partite": [
     {
      "id": "party",
@@ -1343,6 +1348,117 @@
       "Pnhgtmkmu": 5,
       "P8w9njxts": 5,
       "Pb78xx7n1": 5
+     }
+    },
+    {
+     "id": "pavimento",
+     "nome": "Il Pavimento",
+     "icona": "🟦",
+     "quando": 1798667932016,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "base"
+       },
+       "punti": 5,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "sherlock"
+       },
+       "punti": 2,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 1,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "base"
+       },
+       "punti": 1,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 0,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 0,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "vannacci"
+       },
+       "punti": 0,
+       "pos": 5,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🟦",
+       "nome": "Re del Pavimento"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "⚔️",
+       "nome": "Spadaccino"
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "emoji": "⚔️",
+       "nome": "Spadaccino"
+      }
+     ],
+     "monete": {
+      "Pf3v4oed8": 35,
+      "Pnhgtmkmu": 22,
+      "Pb78xx7n1": 13,
+      "Pjquil71o": 13,
+      "Pwzyuro3n": 5,
+      "Pd25ybxni": 5,
+      "P8shh07zz": 5
      }
     }
    ],
@@ -1561,6 +1677,18 @@
    "gioco": "Caciara Party",
    "icona": "🎲",
    "quando": 1798666968773
+  },
+  "punti:pavimento": {
+   "valore": 5,
+   "pid": "Pf3v4oed8",
+   "nome": "bomber",
+   "avatar": {
+    "pg": "marco",
+    "skin": "base"
+   },
+   "gioco": "Il Pavimento",
+   "icona": "🟦",
+   "quando": 1798667932016
   }
  }
 }
