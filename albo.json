@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670806643,
+ "aggiornato": 1798670811490,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -450,13 +450,14 @@
     "Primo al traguardo": 1,
     "Mente connessa": 1
    },
-   "monete": 1370,
+   "monete": 1300,
    "possiede": [
     "m-chiacchierone",
-    "n-bubble"
+    "n-bubble",
+    "n-neon"
    ],
    "indossa": {
-    "nome": "n-bubble"
+    "nome": "n-neon"
    },
    "serie": 0,
    "serieMax": 1,
