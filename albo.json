@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666949161,
+ "aggiornato": 1798666968775,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,13 +12,13 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 0,
+   "partite": 1,
    "vittorie": 0,
-   "podi": 0,
+   "podi": 1,
    "ultimi": 0,
-   "punti": 0,
+   "punti": 26,
    "medaglie": {},
-   "monete": 50,
+   "monete": 63,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -35,17 +35,18 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 11,
+   "partite": 12,
    "vittorie": 5,
-   "podi": 9,
+   "podi": 10,
    "ultimi": 2,
-   "punti": 383,
+   "punti": 422,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
-    "Occhio da commesso": 1
+    "Occhio da commesso": 1,
+    "Re dei minigiochi": 1
    },
-   "monete": 2935,
+   "monete": 2957,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -258,7 +259,7 @@
     "nome": "n-vampiro2",
     "cornice": "f-inferno"
    },
-   "serie": 1,
+   "serie": 0,
    "serieMax": 2,
    "emoteTot": 175,
    "vintePer": {
@@ -282,16 +283,16 @@
    "telefoni": [
     "P8w9njxts"
    ],
-   "partite": 5,
+   "partite": 6,
    "vittorie": 2,
    "podi": 5,
    "ultimi": 2,
-   "punti": 30,
+   "punti": 53,
    "medaglie": {
     "Gli basta un'emoji": 1,
     "Sensitivo": 1
    },
-   "monete": 5735,
+   "monete": 5740,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -359,13 +360,13 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 5,
+   "partite": 6,
    "vittorie": 0,
    "podi": 5,
    "ultimi": 2,
-   "punti": 26,
+   "punti": 50,
    "medaglie": {},
-   "monete": 1143,
+   "monete": 1148,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -385,13 +386,13 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 0,
+   "partite": 1,
    "vittorie": 0,
    "podi": 0,
-   "ultimi": 0,
-   "punti": 0,
+   "ultimi": 1,
+   "punti": 21,
    "medaglie": {},
-   "monete": 50,
+   "monete": 55,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -413,21 +414,26 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 0,
-   "vittorie": 0,
-   "podi": 0,
+   "partite": 1,
+   "vittorie": 1,
+   "podi": 1,
    "ultimi": 0,
-   "punti": 0,
-   "medaglie": {},
-   "monete": 50,
+   "punti": 40,
+   "medaglie": {
+    "Primo al traguardo": 1
+   },
+   "monete": 80,
    "possiede": [
     "m-chiacchierone"
    ],
    "indossa": {},
-   "serie": 0,
-   "serieMax": 0,
+   "serie": 1,
+   "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 414
+   "emoteTot": 414,
+   "vintePer": {
+    "party": 1
+   }
   },
   "luca": {
    "nome": "Luca",
@@ -439,13 +445,13 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 0,
+   "partite": 1,
    "vittorie": 0,
    "podi": 0,
    "ultimi": 0,
-   "punti": 0,
+   "punti": 23,
    "medaglie": {},
-   "monete": 50,
+   "monete": 55,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -463,13 +469,13 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 0,
+   "partite": 1,
    "vittorie": 0,
    "podi": 0,
    "ultimi": 0,
-   "punti": 0,
+   "punti": 25,
    "medaglie": {},
-   "monete": 50,
+   "monete": 55,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -1210,8 +1216,127 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666944160,
-   "partite": [],
+   "ultima": 1798666968773,
+   "partite": [
+    {
+     "id": "party",
+     "nome": "Caciara Party",
+     "icona": "🎲",
+     "quando": 1798666968773,
+     "classifica": [
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 40,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "base"
+       },
+       "punti": 39,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "ludopatico"
+       },
+       "punti": 26,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "base"
+       },
+       "punti": 25,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 24,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 23,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "2468"
+       },
+       "punti": 23,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 21,
+       "pos": 8,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "🏁",
+       "nome": "Primo al traguardo"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "🎮",
+       "nome": "Re dei minigiochi"
+      }
+     ],
+     "monete": {
+      "Pd25ybxni": 30,
+      "Pf3v4oed8": 22,
+      "P8shh07zz": 13,
+      "Pjquil71o": 5,
+      "Pwzyuro3n": 5,
+      "Pnhgtmkmu": 5,
+      "P8w9njxts": 5,
+      "Pb78xx7n1": 5
+     }
+    }
+   ],
    "emote": {
     "Pwzyuro3n": 67,
     "Pf3v4oed8": 100,
@@ -1396,6 +1521,18 @@
    "gioco": "Il Prezzo è Giusto",
    "icona": "💸",
    "quando": 1798466978948
+  },
+  "punti:party": {
+   "valore": 40,
+   "pid": "Pd25ybxni",
+   "nome": "franci",
+   "avatar": {
+    "pg": "franci",
+    "skin": "spidey"
+   },
+   "gioco": "Caciara Party",
+   "icona": "🎲",
+   "quando": 1798666968773
   }
  }
 }
