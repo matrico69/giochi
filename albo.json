@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670639176,
+ "aggiornato": 1798670660126,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -424,7 +424,7 @@
    "serie": 0,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 253,
+   "emoteTot": 256,
    "vintePer": {
     "colore": 1
    }
@@ -1249,7 +1249,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670634175,
+   "ultima": 1798670663822,
    "partite": [
     {
      "id": "party",
@@ -1721,7 +1721,7 @@
    "emote": {
     "Pwzyuro3n": 98,
     "Pf3v4oed8": 125,
-    "Pb78xx7n1": 253,
+    "Pb78xx7n1": 256,
     "Pd25ybxni": 511,
     "Pnhgtmkmu": 47,
     "P8w9njxts": 783,
@@ -1752,9 +1752,9 @@
      "sorpreso": 3
     },
     "Pb78xx7n1": {
-     "speciale": 20,
+     "speciale": 21,
      "ride": 13,
-     "fuoco": 149,
+     "fuoco": 151,
      "applausi": 6,
      "sorpreso": 3,
      "balla": 7,
