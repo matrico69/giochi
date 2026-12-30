@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798637683006,
+ "aggiornato": 1798637821656,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -232,7 +232,7 @@
     "aura": "u-scuderia",
     "sfondo": "b-scuderia",
     "nome": "n-scuderia",
-    "cornice": "f-scuderia"
+    "cornice": "f-inferno"
    },
    "serie": 1,
    "serieMax": 2,
