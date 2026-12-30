@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667124991,
+ "aggiornato": 1798667146450,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -261,7 +261,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 176,
+   "emoteTot": 177,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -343,7 +343,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 741,
+   "emoteTot": 751,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -391,18 +391,20 @@
    "ultimi": 1,
    "punti": 21,
    "medaglie": {},
-   "monete": 685,
+   "monete": 575,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
     "p-oceano",
-    "n-bubble"
+    "n-bubble",
+    "f-bubble"
    ],
    "indossa": {
     "mossa": "m-chiacchierone",
     "animale": "a-lontra",
     "podio": "p-oceano",
-    "nome": "n-bubble"
+    "nome": "n-bubble",
+    "cornice": "f-bubble"
    },
    "serie": 0,
    "serieMax": 0,
@@ -435,7 +437,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 490,
+   "emoteTot": 493,
    "vintePer": {
     "party": 1
    }
@@ -462,7 +464,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 41
+   "emoteTot": 46
   },
   "gaia": {
    "nome": "gaia",
@@ -1221,7 +1223,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667128939,
+   "ultima": 1798667147711,
    "partite": [
     {
      "id": "party",
@@ -1344,11 +1346,11 @@
    ],
    "emote": {
     "Pwzyuro3n": 74,
-    "Pf3v4oed8": 101,
+    "Pf3v4oed8": 102,
     "Pb78xx7n1": 253,
-    "Pd25ybxni": 490,
-    "Pnhgtmkmu": 41,
-    "P8w9njxts": 670,
+    "Pd25ybxni": 493,
+    "Pnhgtmkmu": 46,
+    "P8w9njxts": 680,
     "Pjquil71o": 6
    },
    "emotePreferite": {
@@ -1364,7 +1366,7 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 32,
+     "speciale": 33,
      "arrabbiato": 8,
      "applausi": 4,
      "scorreggia": 13,
@@ -1391,7 +1393,7 @@
      "esulta": 18,
      "ride": 128,
      "balla": 37,
-     "sorpreso": 79,
+     "sorpreso": 82,
      "triste": 26,
      "applausi": 25,
      "fuoco": 32,
@@ -1399,17 +1401,17 @@
      "scorreggia": 87
     },
     "Pnhgtmkmu": {
-     "speciale": 18,
+     "speciale": 19,
      "fuoco": 10,
-     "triste": 2,
-     "ride": 1,
-     "sorpreso": 1,
+     "triste": 3,
+     "ride": 2,
+     "sorpreso": 2,
      "arrabbiato": 1,
      "scorreggia": 2,
-     "balla": 6
+     "balla": 7
     },
     "P8w9njxts": {
-     "speciale": 279,
+     "speciale": 289,
      "esulta": 80,
      "ride": 38,
      "sorpreso": 85,
