@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666104334,
+ "aggiornato": 1798666157393,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -260,7 +260,7 @@
    },
    "serie": 1,
    "serieMax": 2,
-   "emoteTot": 162,
+   "emoteTot": 163,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 332,
+   "emoteTot": 334,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -373,7 +373,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 144
+   "emoteTot": 147
   },
   "chiara": {
    "nome": "chiara",
@@ -397,7 +397,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 86
+   "emoteTot": 97
   },
   "franci": {
    "nome": "franci",
@@ -1203,20 +1203,20 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666099331,
+   "ultima": 1798666158085,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 60,
-    "Pf3v4oed8": 87,
-    "Pb78xx7n1": 86,
+    "Pwzyuro3n": 63,
+    "Pf3v4oed8": 88,
+    "Pb78xx7n1": 97,
     "Pd25ybxni": 58,
     "Pnhgtmkmu": 3,
-    "P8w9njxts": 261
+    "P8w9njxts": 263
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 43,
-     "balla": 5,
+     "speciale": 45,
+     "balla": 6,
      "sorpreso": 2,
      "esulta": 3,
      "ride": 2,
@@ -1226,7 +1226,7 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 23,
+     "speciale": 24,
      "arrabbiato": 4,
      "applausi": 4,
      "scorreggia": 13,
@@ -1238,9 +1238,9 @@
      "sorpreso": 3
     },
     "Pb78xx7n1": {
-     "speciale": 13,
+     "speciale": 14,
      "ride": 2,
-     "fuoco": 63,
+     "fuoco": 73,
      "applausi": 2,
      "sorpreso": 2,
      "balla": 1,
@@ -1261,7 +1261,7 @@
      "speciale": 3
     },
     "P8w9njxts": {
-     "speciale": 148,
+     "speciale": 150,
      "esulta": 29,
      "ride": 15,
      "sorpreso": 36,
