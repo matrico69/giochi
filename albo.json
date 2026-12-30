@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670858658,
+ "aggiornato": 1798670898625,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -350,7 +350,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 869,
+   "emoteTot": 903,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -492,14 +492,16 @@
     "Spadaccino": 1,
     "Sensitivo": 1
    },
-   "monete": 384,
+   "monete": 294,
    "possiede": [
     "t-saggio",
-    "n-disco"
+    "n-disco",
+    "m-trema"
    ],
    "indossa": {
     "titolo": "t-saggio",
-    "nome": "n-disco"
+    "nome": "n-disco",
+    "mossa": "m-trema"
    },
    "serie": 0,
    "serieMax": 0,
@@ -528,7 +530,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:904b97b5129a9aa0c74364f7711971247984d63b569feef1e19a702e89e57209",
-   "emoteTot": 24,
+   "emoteTot": 30,
    "vintePer": {
     "onda": 1
    }
@@ -1266,7 +1268,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670862157,
+   "ultima": 1798670901397,
    "partite": [
     {
      "id": "party",
@@ -1741,8 +1743,8 @@
     "Pb78xx7n1": 260,
     "Pd25ybxni": 522,
     "Pnhgtmkmu": 50,
-    "P8w9njxts": 798,
-    "Pjquil71o": 24,
+    "P8w9njxts": 832,
+    "Pjquil71o": 30,
     "P8shh07zz": 87
    },
    "emotePreferite": {
@@ -1812,12 +1814,12 @@
      "applausi": 23,
      "fuoco": 16,
      "triste": 21,
-     "scorreggia": 81
+     "scorreggia": 115
     },
     "Pjquil71o": {
      "applausi": 1,
      "balla": 4,
-     "scorreggia": 9,
+     "scorreggia": 15,
      "fuoco": 4,
      "arrabbiato": 2,
      "sorpreso": 2,
