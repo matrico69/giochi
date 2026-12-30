@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798637557827,
+ "aggiornato": 1798637571531,
  "giocatori": {
   "bomber": {
    "nome": "bomber",
@@ -236,7 +236,7 @@
    },
    "serie": 1,
    "serieMax": 2,
-   "emoteTot": 77,
+   "emoteTot": 78,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -341,12 +341,14 @@
    "punti": 26,
    "medaglie": {},
    "monete": 1093,
-   "possiede": [],
+   "possiede": [
+    "m-chiacchierone"
+   ],
    "indossa": {},
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 98
+   "emoteTot": 102
   },
   "chiara": {
    "nome": "chiara",
@@ -1128,11 +1130,11 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798637561725,
+   "ultima": 1798637566530,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 14,
-    "Pf3v4oed8": 2,
+    "Pwzyuro3n": 18,
+    "Pf3v4oed8": 3,
     "Pb78xx7n1": 4
    },
    "emotePreferite": {
@@ -1140,10 +1142,14 @@
      "speciale": 10,
      "balla": 2,
      "sorpreso": 1,
-     "esulta": 1
+     "esulta": 2,
+     "ride": 1,
+     "arrabbiato": 1,
+     "fuoco": 1
     },
     "Pf3v4oed8": {
-     "speciale": 2
+     "speciale": 2,
+     "arrabbiato": 1
     },
     "Pb78xx7n1": {
      "speciale": 4
