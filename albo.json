@@ -1,12 +1,12 @@
 {
  "v": 2,
- "aggiornato": 1798666997867,
+ "aggiornato": 1798667014649,
  "giocatori": {
   "8": {
    "nome": "8",
    "avatar": {
     "pg": "ottini",
-    "skin": "ludopatico"
+    "skin": "vannacci"
    },
    "pid": "P8shh07zz",
    "telefoni": [
@@ -344,7 +344,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 591,
+   "emoteTot": 607,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -392,7 +392,7 @@
    "ultimi": 1,
    "punti": 21,
    "medaglie": {},
-   "monete": 55,
+   "monete": 1055,
    "possiede": [
     "m-chiacchierone"
    ],
@@ -430,7 +430,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 422,
+   "emoteTot": 429,
    "vintePer": {
     "party": 1
    }
@@ -457,7 +457,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 40
+   "emoteTot": 41
   },
   "gaia": {
    "nome": "gaia",
@@ -1216,7 +1216,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667001107,
+   "ultima": 1798667018517,
    "partite": [
     {
      "id": "party",
@@ -1341,9 +1341,9 @@
     "Pwzyuro3n": 69,
     "Pf3v4oed8": 101,
     "Pb78xx7n1": 253,
-    "Pd25ybxni": 422,
-    "Pnhgtmkmu": 40,
-    "P8w9njxts": 520,
+    "Pd25ybxni": 429,
+    "Pnhgtmkmu": 41,
+    "P8w9njxts": 536,
     "Pjquil71o": 6
    },
    "emotePreferite": {
@@ -1383,18 +1383,18 @@
     },
     "Pd25ybxni": {
      "speciale": 25,
-     "esulta": 17,
-     "ride": 124,
+     "esulta": 18,
+     "ride": 125,
      "balla": 37,
-     "sorpreso": 48,
-     "triste": 23,
+     "sorpreso": 50,
+     "triste": 26,
      "applausi": 22,
      "fuoco": 32,
      "arrabbiato": 29,
      "scorreggia": 65
     },
     "Pnhgtmkmu": {
-     "speciale": 17,
+     "speciale": 18,
      "fuoco": 10,
      "triste": 2,
      "ride": 1,
@@ -1405,14 +1405,14 @@
     },
     "P8w9njxts": {
      "speciale": 226,
-     "esulta": 71,
-     "ride": 36,
+     "esulta": 79,
+     "ride": 37,
      "sorpreso": 85,
      "arrabbiato": 32,
      "balla": 28,
-     "applausi": 10,
+     "applausi": 11,
      "fuoco": 15,
-     "triste": 13,
+     "triste": 19,
      "scorreggia": 4
     },
     "Pjquil71o": {
