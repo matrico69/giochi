@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798670842943,
+ "aggiornato": 1798670858658,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -26,7 +26,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:cc7f2033761f8966a04928409a49d38c6bafd2e18eea5792044dca82ef723037",
-   "emoteTot": 65
+   "emoteTot": 87
   },
   "bomber": {
    "nome": "bomber",
@@ -267,7 +267,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 212,
+   "emoteTot": 213,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -350,7 +350,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 864,
+   "emoteTot": 869,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -492,12 +492,14 @@
     "Spadaccino": 1,
     "Sensitivo": 1
    },
-   "monete": 584,
+   "monete": 384,
    "possiede": [
-    "t-saggio"
+    "t-saggio",
+    "n-disco"
    ],
    "indossa": {
-    "titolo": "t-saggio"
+    "titolo": "t-saggio",
+    "nome": "n-disco"
    },
    "serie": 0,
    "serieMax": 0,
@@ -1264,7 +1266,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798670846841,
+   "ultima": 1798670862157,
    "partite": [
     {
      "id": "party",
@@ -1735,13 +1737,13 @@
    ],
    "emote": {
     "Pwzyuro3n": 99,
-    "Pf3v4oed8": 137,
+    "Pf3v4oed8": 138,
     "Pb78xx7n1": 260,
     "Pd25ybxni": 522,
     "Pnhgtmkmu": 50,
-    "P8w9njxts": 793,
+    "P8w9njxts": 798,
     "Pjquil71o": 24,
-    "P8shh07zz": 65
+    "P8shh07zz": 87
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1756,7 +1758,7 @@
      "triste": 1
     },
     "Pf3v4oed8": {
-     "speciale": 41,
+     "speciale": 42,
      "arrabbiato": 10,
      "applausi": 11,
      "scorreggia": 16,
@@ -1801,7 +1803,7 @@
      "balla": 8
     },
     "P8w9njxts": {
-     "speciale": 364,
+     "speciale": 367,
      "esulta": 88,
      "ride": 41,
      "sorpreso": 86,
@@ -1810,7 +1812,7 @@
      "applausi": 23,
      "fuoco": 16,
      "triste": 21,
-     "scorreggia": 79
+     "scorreggia": 81
     },
     "Pjquil71o": {
      "applausi": 1,
@@ -1823,7 +1825,7 @@
      "triste": 1
     },
     "P8shh07zz": {
-     "speciale": 33,
+     "speciale": 55,
      "scorreggia": 32
     }
    },
