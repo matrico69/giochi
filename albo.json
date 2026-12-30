@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798667058293,
+ "aggiornato": 1798667062494,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -344,7 +344,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 687,
+   "emoteTot": 689,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -392,16 +392,18 @@
    "ultimi": 1,
    "punti": 21,
    "medaglie": {},
-   "monete": 735,
+   "monete": 685,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
-    "p-oceano"
+    "p-oceano",
+    "n-bubble"
    ],
    "indossa": {
     "mossa": "m-chiacchierone",
     "animale": "a-lontra",
-    "podio": "p-oceano"
+    "podio": "p-oceano",
+    "nome": "n-bubble"
    },
    "serie": 0,
    "serieMax": 0,
@@ -1220,7 +1222,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798667060093,
+   "ultima": 1798667064584,
    "partite": [
     {
      "id": "party",
@@ -1347,7 +1349,7 @@
     "Pb78xx7n1": 253,
     "Pd25ybxni": 478,
     "Pnhgtmkmu": 41,
-    "P8w9njxts": 616,
+    "P8w9njxts": 618,
     "Pjquil71o": 6
    },
    "emotePreferite": {
@@ -1408,7 +1410,7 @@
      "balla": 6
     },
     "P8w9njxts": {
-     "speciale": 227,
+     "speciale": 229,
      "esulta": 79,
      "ride": 37,
      "sorpreso": 85,
