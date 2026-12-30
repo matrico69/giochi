@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798666163089,
+ "aggiornato": 1798666172699,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -343,7 +343,7 @@
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
    "sudoku": true,
-   "emoteTot": 347,
+   "emoteTot": 348,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -379,7 +379,7 @@
    "nome": "chiara",
    "avatar": {
     "pg": "chiara",
-    "skin": "base"
+    "skin": "tennis"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
@@ -397,7 +397,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 97
+   "emoteTot": 98
   },
   "franci": {
    "nome": "franci",
@@ -1203,15 +1203,15 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798666166944,
+   "ultima": 1798666173760,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 64,
     "Pf3v4oed8": 88,
-    "Pb78xx7n1": 97,
+    "Pb78xx7n1": 98,
     "Pd25ybxni": 58,
     "Pnhgtmkmu": 3,
-    "P8w9njxts": 276
+    "P8w9njxts": 277
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -1238,7 +1238,7 @@
      "sorpreso": 3
     },
     "Pb78xx7n1": {
-     "speciale": 14,
+     "speciale": 15,
      "ride": 2,
      "fuoco": 73,
      "applausi": 2,
@@ -1268,7 +1268,7 @@
      "arrabbiato": 8,
      "balla": 18,
      "applausi": 3,
-     "fuoco": 6,
+     "fuoco": 7,
      "triste": 4,
      "scorreggia": 2
     }
