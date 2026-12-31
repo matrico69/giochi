@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798681577027,
+ "aggiornato": 1798681585059,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,16 +12,16 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 19,
+   "partite": 20,
    "vittorie": 0,
-   "podi": 9,
+   "podi": 10,
    "ultimi": 6,
    "punti": 101,
    "medaglie": {
     "Vero artista": 1,
     "Occhio da commesso": 3
    },
-   "monete": 1977,
+   "monete": 2002,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -42,9 +42,9 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 26,
+   "partite": 27,
    "vittorie": 10,
-   "podi": 19,
+   "podi": 20,
    "ultimi": 3,
    "punti": 532,
    "medaglie": {
@@ -59,7 +59,7 @@
     "Santo": 1,
     "Avvocato del diavolo": 1
    },
-   "monete": 3306,
+   "monete": 3331,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -260,7 +260,8 @@
     "t-veterano",
     "m-chiacchierone",
     "t-medagliere",
-    "n-campione"
+    "n-campione",
+    "h-trofei"
    ],
    "indossa": {
     "animale": "a-monoposto",
@@ -418,9 +419,9 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 19,
+   "partite": 20,
    "vittorie": 5,
-   "podi": 13,
+   "podi": 14,
    "ultimi": 2,
    "punti": 155,
    "medaglie": {
@@ -433,7 +434,7 @@
     "Occhio da commesso": 2,
     "Gli basta un'emoji": 2
    },
-   "monete": 1365,
+   "monete": 1390,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -476,9 +477,9 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 19,
+   "partite": 20,
    "vittorie": 6,
-   "podi": 12,
+   "podi": 13,
    "ultimi": 3,
    "punti": 166,
    "medaglie": {
@@ -489,7 +490,7 @@
     "Occhio da commesso": 2,
     "Gli basta un'emoji": 1
    },
-   "monete": 1066,
+   "monete": 1091,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -512,7 +513,7 @@
     "sfondo": "b-rosa",
     "mossa": "m-batticuore"
    },
-   "serie": 1,
+   "serie": 0,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 559,
@@ -534,9 +535,9 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 19,
+   "partite": 20,
    "vittorie": 1,
-   "podi": 11,
+   "podi": 12,
    "ultimi": 3,
    "punti": 93,
    "medaglie": {
@@ -546,7 +547,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 1
    },
-   "monete": 120,
+   "monete": 145,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -1335,7 +1336,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798681577026,
+   "ultima": 1798681585058,
    "partite": [
     {
      "id": "party",
@@ -3252,6 +3253,77 @@
       "Pf3v4oed8": 13,
       "Pb78xx7n1": 13,
       "P8shh07zz": 5
+     }
+    },
+    {
+     "id": "emoji",
+     "nome": "Indovina dall'Emoji",
+     "icona": "🤩",
+     "quando": 1798681585058,
+     "classifica": [
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "vannacci"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pf3v4oed8": 25,
+      "Pb78xx7n1": 25,
+      "Pd25ybxni": 25,
+      "Pnhgtmkmu": 25,
+      "P8shh07zz": 25
      }
     }
    ],
