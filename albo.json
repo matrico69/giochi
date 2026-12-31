@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798677690002,
+ "aggiornato": 1798677763507,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,16 +12,16 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 15,
+   "partite": 16,
    "vittorie": 0,
-   "podi": 7,
+   "podi": 8,
    "ultimi": 4,
    "punti": 97,
    "medaglie": {
     "Vero artista": 1,
     "Occhio da commesso": 3
    },
-   "monete": 1929,
+   "monete": 1954,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -376,9 +376,9 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 20,
+   "partite": 21,
    "vittorie": 3,
-   "podi": 15,
+   "podi": 16,
    "ultimi": 4,
    "punti": 163,
    "medaglie": {
@@ -390,7 +390,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 2
    },
-   "monete": 1594,
+   "monete": 1619,
    "possiede": [
     "m-chiacchierone",
     "t-veterano",
@@ -416,9 +416,9 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 15,
+   "partite": 16,
    "vittorie": 4,
-   "podi": 9,
+   "podi": 10,
    "ultimi": 2,
    "punti": 132,
    "medaglie": {
@@ -430,7 +430,7 @@
     "Stonato": 1,
     "Occhio da commesso": 2
    },
-   "monete": 1275,
+   "monete": 1300,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -471,9 +471,9 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 15,
+   "partite": 16,
    "vittorie": 5,
-   "podi": 9,
+   "podi": 10,
    "ultimi": 2,
    "punti": 157,
    "medaglie": {
@@ -483,7 +483,7 @@
     "Stonato": 1,
     "Occhio da commesso": 2
    },
-   "monete": 993,
+   "monete": 1018,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -527,9 +527,9 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 15,
+   "partite": 16,
    "vittorie": 1,
-   "podi": 8,
+   "podi": 9,
    "ultimi": 2,
    "punti": 87,
    "medaglie": {
@@ -539,7 +539,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 1
    },
-   "monete": 60,
+   "monete": 85,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -1328,7 +1328,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798677685001,
+   "ultima": 1798677763507,
    "partite": [
     {
      "id": "party",
@@ -2942,6 +2942,77 @@
       "Pd25ybxni": 25,
       "Pnhgtmkmu": 25,
       "Pjquil71o": 25,
+      "P8shh07zz": 25
+     }
+    },
+    {
+     "id": "emoji",
+     "nome": "Indovina dall'Emoji",
+     "icona": "🤩",
+     "quando": 1798677763507,
+     "classifica": [
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "vannacci"
+       },
+       "punti": 0,
+       "pos": 1,
+       "lab": false
+      }
+     ],
+     "medaglie": [],
+     "monete": {
+      "Pwzyuro3n": 25,
+      "Pb78xx7n1": 25,
+      "Pd25ybxni": 25,
+      "Pnhgtmkmu": 25,
       "P8shh07zz": 25
      }
     }
