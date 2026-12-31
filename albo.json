@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753878694,
+ "aggiornato": 1798754073974,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -278,7 +278,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 382,
+   "emoteTot": 383,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1416,
+   "emoteTot": 1489,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -521,7 +521,7 @@
    "serie": 1,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 599,
+   "emoteTot": 603,
    "vintePer": {
     "party": 1,
     "colore": 1,
@@ -4289,16 +4289,16 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753873693,
+   "ultima": 1798754076290,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 8,
-    "Pf3v4oed8": 52,
+    "Pf3v4oed8": 53,
     "Pb78xx7n1": 72,
-    "P8w9njxts": 84,
+    "P8w9njxts": 157,
     "Pnhgtmkmu": 22,
     "Pjquil71o": 23,
-    "Pd25ybxni": 2
+    "Pd25ybxni": 6
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -4308,7 +4308,7 @@
      "speciale": 12,
      "arrabbiato": 12,
      "applausi": 10,
-     "balla": 17,
+     "balla": 18,
      "fuoco": 1
     },
     "Pb78xx7n1": {
@@ -4322,15 +4322,16 @@
      "applausi": 2
     },
     "P8w9njxts": {
-     "speciale": 20,
-     "esulta": 3,
-     "fuoco": 2,
-     "balla": 2,
-     "sorpreso": 10,
-     "arrabbiato": 4,
+     "speciale": 51,
+     "esulta": 17,
+     "fuoco": 6,
+     "balla": 5,
+     "sorpreso": 14,
+     "arrabbiato": 6,
      "scorreggia": 37,
-     "ride": 1,
-     "applausi": 5
+     "ride": 5,
+     "applausi": 14,
+     "triste": 2
     },
     "Pnhgtmkmu": {
      "speciale": 2,
@@ -4342,7 +4343,8 @@
      "speciale": 3
     },
     "Pd25ybxni": {
-     "ride": 2
+     "ride": 2,
+     "speciale": 4
     }
    },
    "fusioni": [
