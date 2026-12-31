@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798722143330,
+ "aggiornato": 1798722310719,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -42,11 +42,11 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 34,
+   "partite": 35,
    "vittorie": 12,
-   "podi": 26,
+   "podi": 27,
    "ultimi": 4,
-   "punti": 669,
+   "punti": 817,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
@@ -60,7 +60,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 4
    },
-   "monete": 3466,
+   "monete": 3479,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -303,16 +303,16 @@
    "telefoni": [
     "P8w9njxts"
    ],
-   "partite": 6,
+   "partite": 7,
    "vittorie": 2,
    "podi": 5,
    "ultimi": 2,
-   "punti": 53,
+   "punti": 119,
    "medaglie": {
     "Gli basta un'emoji": 1,
     "Sensitivo": 1
    },
-   "monete": 7540,
+   "monete": 7545,
    "possiede": [
     "n-tigre",
     "f-rubino",
@@ -420,11 +420,11 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 27,
+   "partite": 28,
    "vittorie": 9,
-   "podi": 20,
+   "podi": 21,
    "ultimi": 3,
-   "punti": 300,
+   "punti": 457,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
@@ -436,7 +436,7 @@
     "Gli basta un'emoji": 5,
     "Campione di Fabio": 1
    },
-   "monete": 1549,
+   "monete": 1566,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -459,7 +459,7 @@
     "sfondo": "b-caramella",
     "tema": "h-galassia"
    },
-   "serie": 2,
+   "serie": 0,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
    "emoteTot": 327,
@@ -481,20 +481,21 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 27,
-   "vittorie": 7,
-   "podi": 17,
+   "partite": 28,
+   "vittorie": 8,
+   "podi": 18,
    "ultimi": 5,
-   "punti": 283,
+   "punti": 454,
    "medaglie": {
     "Primo al traguardo": 1,
     "Mente connessa": 1,
     "Juke-box umano": 1,
     "Stonato": 1,
     "Occhio da commesso": 2,
-    "Gli basta un'emoji": 2
+    "Gli basta un'emoji": 2,
+    "Campione di Fabio": 1
    },
-   "monete": 1187,
+   "monete": 1217,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -517,7 +518,7 @@
     "sfondo": "b-rosa",
     "mossa": "m-batticuore"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 597,
@@ -526,7 +527,8 @@
     "colore": 1,
     "sarabanda": 1,
     "prezzo": 2,
-    "emoji": 2
+    "emoji": 2,
+    "stage": 1
    }
   },
   "luca": {
@@ -539,11 +541,11 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 23,
+   "partite": 24,
    "vittorie": 1,
    "podi": 14,
-   "ultimi": 4,
-   "punti": 113,
+   "ultimi": 5,
+   "punti": 162,
    "medaglie": {
     "Spadaccino": 1,
     "Sensitivo": 1,
@@ -551,7 +553,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 2
    },
-   "monete": 25,
+   "monete": 30,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -587,16 +589,16 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 20,
+   "partite": 21,
    "vittorie": 2,
    "podi": 7,
    "ultimi": 11,
-   "punti": 135,
+   "punti": 262,
    "medaglie": {
     "Stonato": 1,
     "Gli basta un'emoji": 1
    },
-   "monete": 1256,
+   "monete": 1261,
    "possiede": [
     "t-veterano",
     "t-cucchiaio"
@@ -621,13 +623,13 @@
    "telefoni": [
     "Pdnforz14"
    ],
-   "partite": 3,
+   "partite": 4,
    "vittorie": 0,
    "podi": 0,
    "ultimi": 1,
-   "punti": 63,
+   "punti": 194,
    "medaglie": {},
-   "monete": 15,
+   "monete": 120,
    "possiede": [],
    "indossa": {},
    "serie": 0,
@@ -3750,7 +3752,7 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798722138327,
+   "ultima": 1798722310718,
    "partite": [
     {
      "id": "emoji",
@@ -4007,6 +4009,107 @@
       "Pf3v4oed8": 13,
       "Pjquil71o": 5,
       "Pdnforz14": 5,
+      "Pnhgtmkmu": 5
+     }
+    },
+    {
+     "id": "stage",
+     "nome": "Il Quiz di Fabio",
+     "icona": "🎙️",
+     "quando": 1798722310718,
+     "classifica": [
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 171,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "spidey"
+       },
+       "punti": 157,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 148,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "Pdnforz14",
+       "nome": "saura",
+       "avatar": {
+        "pg": "anna",
+        "skin": "shalom"
+       },
+       "punti": 131,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "base"
+       },
+       "punti": 127,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "P8w9njxts",
+       "nome": "juj",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "norrisfan"
+       },
+       "punti": 66,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "bordello"
+       },
+       "punti": 49,
+       "pos": 7,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "🎙️",
+       "nome": "Campione di Fabio"
+      }
+     ],
+     "monete": {
+      "Pd25ybxni": 30,
+      "Pb78xx7n1": 17,
+      "Pf3v4oed8": 13,
+      "Pdnforz14": 5,
+      "Pjquil71o": 5,
+      "P8w9njxts": 5,
       "Pnhgtmkmu": 5
      }
     }
