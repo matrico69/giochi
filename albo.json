@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720674859,
+ "aggiornato": 1798720709853,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -632,7 +632,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:bcd9052117fd6aac97acfb2fb74e2f5007af08350cf7b872acd702b8dd1cf0d3",
-   "emoteTot": 37
+   "emoteTot": 60
   }
  },
  "serate": [
@@ -3749,7 +3749,7 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798720669857,
+   "ultima": 1798720712474,
    "partite": [
     {
      "id": "emoji",
@@ -4014,7 +4014,7 @@
     "P8w9njxts": 194,
     "Pb78xx7n1": 58,
     "Pd25ybxni": 37,
-    "Pdnforz14": 37,
+    "Pdnforz14": 60,
     "Pf3v4oed8": 3,
     "Pnhgtmkmu": 6
    },
@@ -4050,7 +4050,10 @@
      "speciale": 15,
      "balla": 11,
      "esulta": 9,
-     "arrabbiato": 2
+     "arrabbiato": 2,
+     "ride": 1,
+     "sorpreso": 21,
+     "fuoco": 1
     },
     "Pf3v4oed8": {
      "speciale": 1,
