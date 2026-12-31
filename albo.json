@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798714030780,
+ "aggiornato": 1798714102341,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -278,7 +278,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 327,
+   "emoteTot": 329,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1184,
+   "emoteTot": 1225,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -460,7 +460,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 281,
+   "emoteTot": 308,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -472,7 +472,7 @@
    "nome": "franci",
    "avatar": {
     "pg": "franci",
-    "skin": "spidey"
+    "skin": "sainzfan"
    },
    "pid": "Pd25ybxni",
    "telefoni": [
@@ -517,7 +517,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 563,
+   "emoteTot": 589,
    "vintePer": {
     "party": 1,
     "colore": 1,
@@ -3745,31 +3745,48 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798714025776,
+   "ultima": 1798714106114,
    "partite": [],
    "emote": {
-    "P8w9njxts": 92,
-    "Pb78xx7n1": 16,
-    "Pd25ybxni": 4,
-    "Pdnforz14": 7
+    "P8w9njxts": 133,
+    "Pb78xx7n1": 43,
+    "Pd25ybxni": 30,
+    "Pdnforz14": 7,
+    "Pf3v4oed8": 2
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 86,
-     "esulta": 4,
-     "applausi": 1,
-     "sorpreso": 1
+     "speciale": 96,
+     "esulta": 8,
+     "applausi": 6,
+     "sorpreso": 4,
+     "scorreggia": 3,
+     "balla": 2,
+     "ride": 2,
+     "triste": 3,
+     "arrabbiato": 4,
+     "fuoco": 5
     },
     "Pb78xx7n1": {
      "speciale": 3,
-     "fuoco": 13
+     "fuoco": 13,
+     "balla": 2,
+     "sorpreso": 24,
+     "ride": 1
     },
     "Pd25ybxni": {
      "fuoco": 3,
-     "ride": 1
+     "ride": 1,
+     "triste": 2,
+     "scorreggia": 22,
+     "speciale": 2
     },
     "Pdnforz14": {
      "speciale": 7
+    },
+    "Pf3v4oed8": {
+     "speciale": 1,
+     "esulta": 1
     }
    },
    "fusioni": []
