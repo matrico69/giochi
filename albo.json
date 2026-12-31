@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798713015391,
+ "aggiornato": 1798713432554,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1179,
+   "emoteTot": 1180,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -3745,17 +3745,17 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798713010390,
+   "ultima": 1798713427552,
    "partite": [],
    "emote": {
-    "P8w9njxts": 87,
+    "P8w9njxts": 88,
     "Pb78xx7n1": 16,
     "Pd25ybxni": 4,
     "Pdnforz14": 7
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 81,
+     "speciale": 82,
      "esulta": 4,
      "applausi": 1,
      "sorpreso": 1
