@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753492221,
+ "aggiornato": 1798753504055,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -278,7 +278,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 336,
+   "emoteTot": 337,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -297,7 +297,7 @@
    "nome": "juj",
    "avatar": {
     "pg": "giulia",
-    "skin": "norrisfan"
+    "skin": "bobbymalen"
    },
    "pid": "P8w9njxts",
    "telefoni": [
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1333,
+   "emoteTot": 1334,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -373,8 +373,8 @@
   "tecnicocarne": {
    "nome": "tecnicocarne",
    "avatar": {
-    "pg": "fabio",
-    "skin": "manduriacalcio"
+    "pg": "ottini",
+    "skin": "vannacci"
    },
    "pid": "Pwzyuro3n",
    "telefoni": [
@@ -404,7 +404,7 @@
    "serie": 0,
    "serieMax": 3,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 198,
+   "emoteTot": 199,
    "vintePer": {
     "tram": 1,
     "emoji": 2
@@ -4289,20 +4289,20 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753487217,
+   "ultima": 1798753505727,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 2,
-    "Pf3v4oed8": 6,
+    "Pwzyuro3n": 3,
+    "Pf3v4oed8": 7,
     "Pb78xx7n1": 8,
-    "P8w9njxts": 1
+    "P8w9njxts": 2
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 2
+     "speciale": 3
     },
     "Pf3v4oed8": {
-     "speciale": 5,
+     "speciale": 6,
      "arrabbiato": 1
     },
     "Pb78xx7n1": {
@@ -4312,7 +4312,7 @@
      "ride": 1
     },
     "P8w9njxts": {
-     "speciale": 1
+     "speciale": 2
     }
    },
    "fusioni": []
