@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798756340665,
+ "aggiornato": 1798756759612,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,16 +12,16 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 20,
+   "partite": 21,
    "vittorie": 0,
    "podi": 10,
-   "ultimi": 6,
-   "punti": 101,
+   "ultimi": 7,
+   "punti": 106,
    "medaglie": {
     "Vero artista": 1,
     "Occhio da commesso": 3
    },
-   "monete": 2002,
+   "monete": 2007,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -42,11 +42,11 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 36,
+   "partite": 37,
    "vittorie": 12,
    "podi": 27,
-   "ultimi": 5,
-   "punti": 822,
+   "ultimi": 6,
+   "punti": 827,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
@@ -60,7 +60,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 4
    },
-   "monete": 3484,
+   "monete": 3489,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -380,11 +380,11 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 22,
+   "partite": 23,
    "vittorie": 3,
    "podi": 16,
-   "ultimi": 5,
-   "punti": 168,
+   "ultimi": 6,
+   "punti": 173,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
@@ -396,7 +396,7 @@
     "Mimo lampo": 1,
     "Mimo d'oro": 1
    },
-   "monete": 1634,
+   "monete": 1639,
    "possiede": [
     "m-chiacchierone",
     "t-veterano",
@@ -423,11 +423,11 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 29,
-   "vittorie": 10,
-   "podi": 22,
+   "partite": 30,
+   "vittorie": 11,
+   "podi": 23,
    "ultimi": 3,
-   "punti": 466,
+   "punti": 476,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
@@ -439,7 +439,7 @@
     "Gli basta un'emoji": 5,
     "Campione di Fabio": 1
    },
-   "monete": 1411,
+   "monete": 1436,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -464,7 +464,7 @@
     "sfondo": "b-caramella",
     "tema": "h-galassia"
    },
-   "serie": 1,
+   "serie": 2,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
    "emoteTot": 399,
@@ -474,7 +474,7 @@
     "prezzo": 2,
     "emoji": 4,
     "stage": 1,
-    "mimo": 1
+    "mimo": 2
    }
   },
   "franci": {
@@ -487,11 +487,11 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 29,
-   "vittorie": 9,
-   "podi": 19,
+   "partite": 30,
+   "vittorie": 10,
+   "podi": 20,
    "ultimi": 5,
-   "punti": 463,
+   "punti": 473,
    "medaglie": {
     "Primo al traguardo": 1,
     "Mente connessa": 1,
@@ -499,9 +499,10 @@
     "Stonato": 1,
     "Occhio da commesso": 2,
     "Gli basta un'emoji": 2,
-    "Campione di Fabio": 1
+    "Campione di Fabio": 1,
+    "Mimo lampo": 1
    },
-   "monete": 1242,
+   "monete": 1272,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -514,7 +515,11 @@
     "a-gatto-bianco",
     "m-batticuore",
     "p-fragola",
-    "n-zaffiro"
+    "n-zaffiro",
+    "n-campione",
+    "m-inarrestabile",
+    "h-trofei",
+    "t-medagliere"
    ],
    "indossa": {
     "nome": "n-neon",
@@ -524,8 +529,8 @@
     "sfondo": "b-rosa",
     "mossa": "m-batticuore"
    },
-   "serie": 2,
-   "serieMax": 2,
+   "serie": 3,
+   "serieMax": 3,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 609,
    "vintePer": {
@@ -535,7 +540,7 @@
     "prezzo": 2,
     "emoji": 2,
     "stage": 1,
-    "mimo": 1
+    "mimo": 2
    }
   },
   "luca": {
@@ -548,11 +553,11 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 25,
+   "partite": 26,
    "vittorie": 1,
    "podi": 14,
-   "ultimi": 6,
-   "punti": 167,
+   "ultimi": 7,
+   "punti": 172,
    "medaglie": {
     "Spadaccino": 1,
     "Sensitivo": 1,
@@ -560,7 +565,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 2
    },
-   "monete": 35,
+   "monete": 40,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -596,30 +601,30 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 22,
-   "vittorie": 3,
-   "podi": 8,
+   "partite": 23,
+   "vittorie": 4,
+   "podi": 9,
    "ultimi": 11,
-   "punti": 271,
+   "punti": 281,
    "medaglie": {
     "Stonato": 1,
     "Gli basta un'emoji": 1,
-    "Mimo d'oro": 1
+    "Mimo d'oro": 2
    },
-   "monete": 1391,
+   "monete": 1421,
    "possiede": [
     "t-veterano",
     "t-cucchiaio"
    ],
    "indossa": {},
-   "serie": 1,
-   "serieMax": 1,
+   "serie": 2,
+   "serieMax": 2,
    "pin": "p1:904b97b5129a9aa0c74364f7711971247984d63b569feef1e19a702e89e57209",
    "emoteTot": 53,
    "vintePer": {
     "onda": 1,
     "emoji": 1,
-    "mimo": 1
+    "mimo": 2
    }
   },
   "saura": {
@@ -632,21 +637,21 @@
    "telefoni": [
     "Pdnforz14"
    ],
-   "partite": 5,
-   "vittorie": 1,
-   "podi": 1,
+   "partite": 6,
+   "vittorie": 2,
+   "podi": 2,
    "ultimi": 1,
-   "punti": 203,
+   "punti": 213,
    "medaglie": {},
-   "monete": 145,
+   "monete": 270,
    "possiede": [],
    "indossa": {},
-   "serie": 1,
-   "serieMax": 1,
+   "serie": 2,
+   "serieMax": 2,
    "pin": "p1:bcd9052117fd6aac97acfb2fb74e2f5007af08350cf7b872acd702b8dd1cf0d3",
    "emoteTot": 81,
    "vintePer": {
-    "mimo": 1
+    "mimo": 2
    }
   }
  },
@@ -4301,7 +4306,7 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798756335663,
+   "ultima": 1798756759611,
    "partite": [
     {
      "id": "mimo",
@@ -4413,6 +4418,124 @@
       "Pnhgtmkmu": 5,
       "Pwzyuro3n": 15
      }
+    },
+    {
+     "id": "mimo",
+     "nome": "Il Mimo",
+     "icona": "🎭",
+     "quando": 1798756759611,
+     "classifica": [
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "base"
+       },
+       "punti": 10,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "base"
+       },
+       "punti": 10,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pdnforz14",
+       "nome": "saura",
+       "avatar": {
+        "pg": "anna",
+        "skin": "shalom"
+       },
+       "punti": 10,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "ginnasta"
+       },
+       "punti": 10,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "marco",
+        "skin": "base"
+       },
+       "punti": 5,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 5,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "banditomillanista"
+       },
+       "punti": 5,
+       "pos": 5,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "vannacci"
+       },
+       "punti": 5,
+       "pos": 5,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "⚡",
+       "nome": "Mimo lampo"
+      },
+      {
+       "pid": "Pjquil71o",
+       "emoji": "🎭",
+       "nome": "Mimo d'oro"
+      }
+     ],
+     "monete": {
+      "Pb78xx7n1": 25,
+      "Pd25ybxni": 30,
+      "Pdnforz14": 25,
+      "Pjquil71o": 30,
+      "Pf3v4oed8": 5,
+      "Pnhgtmkmu": 5,
+      "Pwzyuro3n": 5,
+      "P8shh07zz": 5
+     }
     }
    ],
    "emote": {
@@ -4504,7 +4627,7 @@
  ],
  "record": {
   "punti:mimo": {
-   "valore": 9,
+   "valore": 10,
    "pid": "Pb78xx7n1",
    "nome": "chiara",
    "avatar": {
@@ -4513,7 +4636,7 @@
    },
    "gioco": "Il Mimo",
    "icona": "🎭",
-   "quando": 1798755092064
+   "quando": 1798756759611
   },
   "punti:buzzer": {
    "valore": 2,
