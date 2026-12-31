@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798685691651,
+ "aggiornato": 1798712892709,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1092,
+   "emoteTot": 1103,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -414,7 +414,7 @@
    "nome": "chiara",
    "avatar": {
     "pg": "chiara",
-    "skin": "tennis"
+    "skin": "bucky"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
@@ -460,7 +460,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 265,
+   "emoteTot": 266,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -3717,6 +3717,25 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-31-2qrg",
+   "inizio": 1798712891108,
+   "ultima": 1798712896696,
+   "partite": [],
+   "emote": {
+    "P8w9njxts": 11,
+    "Pb78xx7n1": 1
+   },
+   "emotePreferite": {
+    "P8w9njxts": {
+     "speciale": 11
+    },
+    "Pb78xx7n1": {
+     "speciale": 1
+    }
+   },
+   "fusioni": []
   }
  ],
  "record": {
