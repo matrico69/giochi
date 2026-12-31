@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720513503,
+ "aggiornato": 1798720607753,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -548,19 +548,20 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 2
    },
-   "monete": 180,
+   "monete": 20,
    "possiede": [
     "t-saggio",
     "n-disco",
     "m-trema",
     "a-squalo",
     "t-veterano",
-    "f-cuori"
+    "f-cuori",
+    "m-elicottero"
    ],
    "indossa": {
     "titolo": "t-saggio",
     "nome": "n-disco",
-    "mossa": "m-trema",
+    "mossa": "m-elicottero",
     "animale": "a-squalo",
     "cornice": "f-cuori"
    },
