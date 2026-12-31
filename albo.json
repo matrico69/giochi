@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753449871,
+ "aggiornato": 1798753464939,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -404,7 +404,7 @@
    "serie": 0,
    "serieMax": 3,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 197,
+   "emoteTot": 198,
    "vintePer": {
     "tram": 1,
     "emoji": 2
@@ -414,7 +414,7 @@
    "nome": "chiara",
    "avatar": {
     "pg": "chiara",
-    "skin": "spidey"
+    "skin": "base"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
@@ -462,7 +462,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 327,
+   "emoteTot": 328,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -4289,18 +4289,22 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753444869,
+   "ultima": 1798753467429,
    "partite": [],
    "emote": {
-    "Pwzyuro3n": 1,
-    "Pf3v4oed8": 3
+    "Pwzyuro3n": 2,
+    "Pf3v4oed8": 3,
+    "Pb78xx7n1": 1
    },
    "emotePreferite": {
     "Pwzyuro3n": {
-     "speciale": 1
+     "speciale": 2
     },
     "Pf3v4oed8": {
      "speciale": 3
+    },
+    "Pb78xx7n1": {
+     "speciale": 1
     }
    },
    "fusioni": []
