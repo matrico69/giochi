@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720807095,
+ "aggiornato": 1798720828718,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1312,
+   "emoteTot": 1323,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -413,8 +413,8 @@
   "chiara": {
    "nome": "chiara",
    "avatar": {
-    "pg": "fabio",
-    "skin": "lemmeborrow20"
+    "pg": "chiara",
+    "skin": "piastrifan"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
@@ -462,7 +462,7 @@
    "serie": 2,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 325,
+   "emoteTot": 326,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -3749,7 +3749,7 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798720810937,
+   "ultima": 1798720830978,
    "partite": [
     {
      "id": "emoji",
@@ -4011,8 +4011,8 @@
     }
    ],
    "emote": {
-    "P8w9njxts": 220,
-    "Pb78xx7n1": 60,
+    "P8w9njxts": 231,
+    "Pb78xx7n1": 61,
     "Pd25ybxni": 37,
     "Pdnforz14": 80,
     "Pf3v4oed8": 3,
@@ -4020,19 +4020,19 @@
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 107,
-     "esulta": 20,
-     "applausi": 7,
+     "speciale": 110,
+     "esulta": 23,
+     "applausi": 8,
      "sorpreso": 8,
-     "scorreggia": 39,
+     "scorreggia": 41,
      "balla": 21,
      "ride": 3,
      "triste": 3,
-     "arrabbiato": 4,
-     "fuoco": 8
+     "arrabbiato": 5,
+     "fuoco": 9
     },
     "Pb78xx7n1": {
-     "speciale": 5,
+     "speciale": 6,
      "fuoco": 27,
      "balla": 3,
      "sorpreso": 24,
