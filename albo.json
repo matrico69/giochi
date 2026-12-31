@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720939411,
+ "aggiornato": 1798720980147,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -4152,6 +4152,15 @@
      "emoji": "🏁",
      "chi": [
       "P8w9njxts",
+      "Pb78xx7n1",
+      "Pd25ybxni"
+     ]
+    },
+    {
+     "id": "nyc",
+     "nome": "Sopravvissute a NYC",
+     "emoji": "🗽",
+     "chi": [
       "Pb78xx7n1",
       "Pd25ybxni"
      ]
