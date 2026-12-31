@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798714190219,
+ "aggiornato": 1798714206698,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -460,7 +460,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 308,
+   "emoteTot": 321,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -517,7 +517,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 593,
+   "emoteTot": 594,
    "vintePer": {
     "party": 1,
     "colore": 1,
@@ -3745,12 +3745,12 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798714121383,
+   "ultima": 1798714210574,
    "partite": [],
    "emote": {
     "P8w9njxts": 133,
-    "Pb78xx7n1": 43,
-    "Pd25ybxni": 34,
+    "Pb78xx7n1": 56,
+    "Pd25ybxni": 35,
     "Pdnforz14": 7,
     "Pf3v4oed8": 3
    },
@@ -3769,8 +3769,8 @@
     },
     "Pb78xx7n1": {
      "speciale": 3,
-     "fuoco": 13,
-     "balla": 2,
+     "fuoco": 25,
+     "balla": 3,
      "sorpreso": 24,
      "ride": 1
     },
@@ -3779,7 +3779,7 @@
      "ride": 1,
      "triste": 2,
      "scorreggia": 22,
-     "speciale": 5,
+     "speciale": 6,
      "applausi": 1
     },
     "Pdnforz14": {
@@ -3809,6 +3809,16 @@
      "chi": [
       "P8w9njxts",
       "Pb78xx7n1"
+     ]
+    },
+    {
+     "id": "paddock",
+     "nome": "Paddock club",
+     "emoji": "🏁",
+     "chi": [
+      "P8w9njxts",
+      "Pb78xx7n1",
+      "Pd25ybxni"
      ]
     },
     {
