@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798722310719,
+ "aggiornato": 1798722431316,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -354,7 +354,7 @@
     "nome": "n-fuoco",
     "cornice": "f-vampiro",
     "mossa": "m-saluto",
-    "animale": "a-gatto-rosso",
+    "animale": "a-gattino",
     "tema": "h-rossoscuro",
     "podio": "p-notte",
     "titolo": "t-patatina",
