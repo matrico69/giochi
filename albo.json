@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798718290690,
+ "aggiornato": 1798718299214,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -530,7 +530,7 @@
    "nome": "Luca",
    "avatar": {
     "pg": "luca",
-    "skin": "vampirobollito"
+    "skin": "bordello"
    },
    "pid": "Pnhgtmkmu",
    "telefoni": [
@@ -567,7 +567,7 @@
    "serie": 0,
    "serieMax": 1,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 61,
+   "emoteTot": 62,
    "vintePer": {
     "tram": 1
    }
@@ -628,7 +628,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:bcd9052117fd6aac97acfb2fb74e2f5007af08350cf7b872acd702b8dd1cf0d3",
-   "emoteTot": 7
+   "emoteTot": 16
   }
  },
  "serate": [
@@ -3745,14 +3745,15 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798714210924,
+   "ultima": 1798718301661,
    "partite": [],
    "emote": {
     "P8w9njxts": 133,
     "Pb78xx7n1": 58,
     "Pd25ybxni": 35,
-    "Pdnforz14": 7,
-    "Pf3v4oed8": 3
+    "Pdnforz14": 16,
+    "Pf3v4oed8": 3,
+    "Pnhgtmkmu": 1
    },
    "emotePreferite": {
     "P8w9njxts": {
@@ -3783,12 +3784,16 @@
      "applausi": 1
     },
     "Pdnforz14": {
-     "speciale": 7
+     "speciale": 11,
+     "balla": 5
     },
     "Pf3v4oed8": {
      "speciale": 1,
      "esulta": 1,
      "applausi": 1
+    },
+    "Pnhgtmkmu": {
+     "speciale": 1
     }
    },
    "fusioni": [
