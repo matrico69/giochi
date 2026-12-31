@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798677473879,
+ "aggiornato": 1798677535070,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -483,7 +483,7 @@
     "Stonato": 1,
     "Occhio da commesso": 2
    },
-   "monete": 1343,
+   "monete": 1283,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -492,11 +492,12 @@
     "t-veterano",
     "p-cuori",
     "f-neonrosa",
-    "b-rosa"
+    "b-rosa",
+    "a-gatto-bianco"
    ],
    "indossa": {
     "nome": "n-neon",
-    "animale": "a-gattino",
+    "animale": "a-gatto-bianco",
     "podio": "p-cuori",
     "cornice": "f-neonrosa",
     "sfondo": "b-rosa"
