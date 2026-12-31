@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798675564078,
+ "aggiornato": 1798675603058,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,16 +12,16 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 11,
+   "partite": 12,
    "vittorie": 0,
    "podi": 5,
    "ultimi": 3,
-   "punti": 93,
+   "punti": 94,
    "medaglie": {
     "Vero artista": 1,
     "Occhio da commesso": 3
    },
-   "monete": 1877,
+   "monete": 1882,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -42,11 +42,11 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 22,
-   "vittorie": 8,
-   "podi": 15,
+   "partite": 23,
+   "vittorie": 9,
+   "podi": 16,
    "ultimi": 3,
-   "punti": 513,
+   "punti": 515,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
@@ -55,9 +55,11 @@
     "Re del Pavimento": 1,
     "Spadaccino": 1,
     "Vero artista": 1,
-    "Stonato": 1
+    "Stonato": 1,
+    "Santo": 1,
+    "Avvocato del diavolo": 1
    },
-   "monete": 3216,
+   "monete": 3251,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -271,7 +273,7 @@
     "nome": "n-vampiro2",
     "cornice": "f-inferno"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "emoteTot": 295,
    "vintePer": {
@@ -279,7 +281,8 @@
     "stage": 2,
     "colore": 2,
     "prezzo": 2,
-    "pavimento": 1
+    "pavimento": 1,
+    "tram": 1
    },
    "pin": "p1:1ba9fafecede9f4ced93fb8735d60c7a96a06c81f00010af655b40b1810137f6",
    "titoloLibero": "figa",
@@ -373,28 +376,32 @@
    "telefoni": [
     "Pwzyuro3n"
    ],
-   "partite": 16,
-   "vittorie": 0,
-   "podi": 11,
+   "partite": 17,
+   "vittorie": 1,
+   "podi": 12,
    "ultimi": 4,
-   "punti": 144,
+   "punti": 146,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
     "Orecchio bionico": 1,
     "Stonato": 1,
-    "Occhio da commesso": 1
+    "Occhio da commesso": 1,
+    "Avvocato del diavolo": 1
    },
-   "monete": 1379,
+   "monete": 1509,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
    ],
    "indossa": {},
-   "serie": 0,
-   "serieMax": 0,
+   "serie": 1,
+   "serieMax": 1,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 193
+   "emoteTot": 193,
+   "vintePer": {
+    "tram": 1
+   }
   },
   "chiara": {
    "nome": "chiara",
@@ -406,10 +413,10 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 11,
+   "partite": 12,
    "vittorie": 4,
    "podi": 6,
-   "ultimi": 1,
+   "ultimi": 2,
    "punti": 124,
    "medaglie": {
     "Vero artista": 1,
@@ -420,7 +427,7 @@
     "Stonato": 1,
     "Occhio da commesso": 2
    },
-   "monete": 1211,
+   "monete": 1216,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -441,7 +448,7 @@
     "sfondo": "b-caramella",
     "tema": "h-galassia"
    },
-   "serie": 1,
+   "serie": 0,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
    "emoteTot": 260,
@@ -461,11 +468,11 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 11,
+   "partite": 12,
    "vittorie": 5,
    "podi": 8,
    "ultimi": 2,
-   "punti": 152,
+   "punti": 153,
    "medaglie": {
     "Primo al traguardo": 1,
     "Mente connessa": 1,
@@ -473,7 +480,7 @@
     "Stonato": 1,
     "Occhio da commesso": 2
    },
-   "monete": 1203,
+   "monete": 1208,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -512,17 +519,18 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 11,
-   "vittorie": 0,
-   "podi": 4,
+   "partite": 12,
+   "vittorie": 1,
+   "podi": 5,
    "ultimi": 2,
-   "punti": 79,
+   "punti": 81,
    "medaglie": {
     "Spadaccino": 1,
     "Sensitivo": 1,
-    "Stonato": 1
+    "Stonato": 1,
+    "Avvocato del diavolo": 1
    },
-   "monete": 90,
+   "monete": 120,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -536,10 +544,13 @@
     "mossa": "m-trema",
     "animale": "a-squalo"
    },
-   "serie": 0,
-   "serieMax": 0,
+   "serie": 1,
+   "serieMax": 1,
    "pin": "p1:2be74468cc1a0e0b232b587b71c1f7cc7a12f45a1c17e427e4b33fed0742285a",
-   "emoteTot": 54
+   "emoteTot": 54,
+   "vintePer": {
+    "tram": 1
+   }
   },
   "gaia": {
    "nome": "gaia",
@@ -551,15 +562,15 @@
    "telefoni": [
     "Pjquil71o"
    ],
-   "partite": 11,
+   "partite": 12,
    "vittorie": 1,
    "podi": 3,
-   "ultimi": 7,
+   "ultimi": 8,
    "punti": 52,
    "medaglie": {
     "Stonato": 1
    },
-   "monete": 1146,
+   "monete": 1151,
    "possiede": [
     "t-veterano"
    ],
@@ -1305,7 +1316,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798675559077,
+   "ultima": 1798675603056,
    "partite": [
     {
      "id": "party",
@@ -2539,6 +2550,122 @@
       "Pf3v4oed8": 5,
       "Pjquil71o": 5
      }
+    },
+    {
+     "id": "tram",
+     "nome": "Il Trauma del Tram",
+     "icona": "🚋",
+     "quando": 1798675603056,
+     "classifica": [
+      {
+       "pid": "Pwzyuro3n",
+       "nome": "tecnicocarne",
+       "avatar": {
+        "pg": "fabio",
+        "skin": "manduriacalcio"
+       },
+       "punti": 2,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 2,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 2,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 1,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "marioroggiero"
+       },
+       "punti": 1,
+       "pos": 4,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 0,
+       "pos": 6,
+       "lab": false
+      },
+      {
+       "pid": "Pjquil71o",
+       "nome": "gaia",
+       "avatar": {
+        "pg": "gaia",
+        "skin": "sherlock"
+       },
+       "punti": 0,
+       "pos": 6,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "😇",
+       "nome": "Santo"
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "emoji": "😈",
+       "nome": "Avvocato del diavolo"
+      },
+      {
+       "pid": "Pwzyuro3n",
+       "emoji": "😈",
+       "nome": "Avvocato del diavolo"
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "emoji": "😈",
+       "nome": "Avvocato del diavolo"
+      }
+     ],
+     "monete": {
+      "Pwzyuro3n": 30,
+      "Pf3v4oed8": 35,
+      "Pnhgtmkmu": 30,
+      "Pd25ybxni": 5,
+      "P8shh07zz": 5,
+      "Pb78xx7n1": 5,
+      "Pjquil71o": 5
+     }
     }
    ],
    "emote": {
@@ -2795,6 +2922,18 @@
    "gioco": "Sarabanda",
    "icona": "🎵",
    "quando": 1798673566648
+  },
+  "punti:tram": {
+   "valore": 2,
+   "pid": "Pwzyuro3n",
+   "nome": "tecnicocarne",
+   "avatar": {
+    "pg": "fabio",
+    "skin": "manduriacalcio"
+   },
+   "gioco": "Il Trauma del Tram",
+   "icona": "🚋",
+   "quando": 1798675603056
   }
  }
 }
