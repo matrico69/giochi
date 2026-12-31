@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753504055,
+ "aggiornato": 1798753515126,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1334,
+   "emoteTot": 1335,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -4289,13 +4289,13 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753505727,
+   "ultima": 1798753510125,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 3,
     "Pf3v4oed8": 7,
     "Pb78xx7n1": 8,
-    "P8w9njxts": 2
+    "P8w9njxts": 3
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -4312,7 +4312,7 @@
      "ride": 1
     },
     "P8w9njxts": {
-     "speciale": 2
+     "speciale": 3
     }
    },
    "fusioni": []
