@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798754385911,
+ "aggiornato": 1798754453576,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -436,7 +436,7 @@
     "Gli basta un'emoji": 5,
     "Campione di Fabio": 1
    },
-   "monete": 1566,
+   "monete": 1386,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -448,13 +448,14 @@
     "h-galassia",
     "t-veterano",
     "t-medagliere",
-    "h-trofei"
+    "h-trofei",
+    "n-glitch"
    ],
    "indossa": {
     "mossa": "m-surf",
     "animale": "a-lontra",
     "podio": "p-oceano",
-    "nome": "n-bubble",
+    "nome": "n-glitch",
     "cornice": "f-bubble",
     "sfondo": "b-caramella",
     "tema": "h-galassia"
@@ -521,7 +522,7 @@
    "serie": 1,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
-   "emoteTot": 605,
+   "emoteTot": 606,
    "vintePer": {
     "party": 1,
     "colore": 1,
@@ -4289,7 +4290,7 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798754380910,
+   "ultima": 1798754452766,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 8,
@@ -4298,7 +4299,7 @@
     "P8w9njxts": 158,
     "Pnhgtmkmu": 22,
     "Pjquil71o": 23,
-    "Pd25ybxni": 8
+    "Pd25ybxni": 9
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -4344,7 +4345,7 @@
     },
     "Pd25ybxni": {
      "ride": 2,
-     "speciale": 6
+     "speciale": 7
     }
    },
    "fusioni": [
