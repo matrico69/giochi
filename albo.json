@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798712929368,
+ "aggiornato": 1798712936939,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -605,6 +605,28 @@
     "onda": 1,
     "emoji": 1
    }
+  },
+  "saura": {
+   "nome": "saura",
+   "avatar": {
+    "pg": "anna",
+    "skin": "dramione"
+   },
+   "pid": "Pdnforz14",
+   "telefoni": [
+    "Pdnforz14"
+   ],
+   "partite": 0,
+   "vittorie": 0,
+   "podi": 0,
+   "ultimi": 0,
+   "punti": 0,
+   "medaglie": {},
+   "monete": 0,
+   "possiede": [],
+   "indossa": {},
+   "serie": 0,
+   "serieMax": 0
   }
  },
  "serate": [
