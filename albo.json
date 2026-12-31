@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720828718,
+ "aggiornato": 1798720842214,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -4115,6 +4115,25 @@
       "P8w9njxts",
       "Pb78xx7n1",
       "Pd25ybxni"
+     ]
+    },
+    {
+     "id": "paddock",
+     "nome": "Paddock club",
+     "emoji": "🏁",
+     "chi": [
+      "P8w9njxts",
+      "Pb78xx7n1",
+      "Pd25ybxni"
+     ]
+    },
+    {
+     "id": "papaya",
+     "nome": "Papaya power",
+     "emoji": "🧡",
+     "chi": [
+      "P8w9njxts",
+      "Pb78xx7n1"
      ]
     },
     {
