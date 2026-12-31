@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720726325,
+ "aggiornato": 1798720796885,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1286,
+   "emoteTot": 1305,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -413,8 +413,8 @@
   "chiara": {
    "nome": "chiara",
    "avatar": {
-    "pg": "chiara",
-    "skin": "piastrifan"
+    "pg": "fabio",
+    "skin": "lemmeborrow20"
    },
    "pid": "Pb78xx7n1",
    "telefoni": [
@@ -462,7 +462,7 @@
    "serie": 2,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 323,
+   "emoteTot": 324,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -632,7 +632,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:bcd9052117fd6aac97acfb2fb74e2f5007af08350cf7b872acd702b8dd1cf0d3",
-   "emoteTot": 65
+   "emoteTot": 80
   }
  },
  "serate": [
@@ -3749,7 +3749,7 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798720721324,
+   "ultima": 1798720800722,
    "partite": [
     {
      "id": "emoji",
@@ -4011,28 +4011,28 @@
     }
    ],
    "emote": {
-    "P8w9njxts": 194,
-    "Pb78xx7n1": 58,
+    "P8w9njxts": 213,
+    "Pb78xx7n1": 59,
     "Pd25ybxni": 37,
-    "Pdnforz14": 65,
+    "Pdnforz14": 80,
     "Pf3v4oed8": 3,
     "Pnhgtmkmu": 6
    },
    "emotePreferite": {
     "P8w9njxts": {
-     "speciale": 97,
-     "esulta": 10,
-     "applausi": 6,
+     "speciale": 106,
+     "esulta": 14,
+     "applausi": 7,
      "sorpreso": 8,
      "scorreggia": 39,
-     "balla": 18,
-     "ride": 2,
+     "balla": 21,
+     "ride": 3,
      "triste": 3,
      "arrabbiato": 4,
-     "fuoco": 7
+     "fuoco": 8
     },
     "Pb78xx7n1": {
-     "speciale": 3,
+     "speciale": 4,
      "fuoco": 27,
      "balla": 3,
      "sorpreso": 24,
@@ -4047,13 +4047,14 @@
      "applausi": 1
     },
     "Pdnforz14": {
-     "speciale": 15,
+     "speciale": 29,
      "balla": 11,
      "esulta": 9,
      "arrabbiato": 2,
      "ride": 1,
      "sorpreso": 21,
-     "fuoco": 6
+     "fuoco": 6,
+     "scorreggia": 1
     },
     "Pf3v4oed8": {
      "speciale": 1,
