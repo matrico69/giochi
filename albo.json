@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753544861,
+ "aggiornato": 1798753552071,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -278,7 +278,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 352,
+   "emoteTot": 362,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -462,7 +462,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 367,
+   "emoteTot": 388,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -583,7 +583,7 @@
    "nome": "gaia",
    "avatar": {
     "pg": "gaia",
-    "skin": "base"
+    "skin": "ginnasta"
    },
    "pid": "Pjquil71o",
    "telefoni": [
@@ -4289,12 +4289,12 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753548802,
+   "ultima": 1798753552908,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 7,
-    "Pf3v4oed8": 22,
-    "Pb78xx7n1": 40,
+    "Pf3v4oed8": 32,
+    "Pb78xx7n1": 61,
     "P8w9njxts": 7
    },
    "emotePreferite": {
@@ -4303,9 +4303,9 @@
     },
     "Pf3v4oed8": {
      "speciale": 8,
-     "arrabbiato": 4,
-     "applausi": 5,
-     "balla": 4,
+     "arrabbiato": 8,
+     "applausi": 6,
+     "balla": 9,
      "fuoco": 1
     },
     "Pb78xx7n1": {
@@ -4314,7 +4314,7 @@
      "sorpreso": 1,
      "ride": 1,
      "balla": 1,
-     "esulta": 12
+     "esulta": 33
     },
     "P8w9njxts": {
      "speciale": 5,
