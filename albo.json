@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798712962607,
+ "aggiornato": 1798712975912,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -460,7 +460,7 @@
    "serie": 1,
    "serieMax": 1,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 268,
+   "emoteTot": 281,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -610,7 +610,7 @@
    "nome": "saura",
    "avatar": {
     "pg": "anna",
-    "skin": "hihihihihi"
+    "skin": "shalom"
    },
    "pid": "Pdnforz14",
    "telefoni": [
@@ -628,7 +628,7 @@
    "serie": 0,
    "serieMax": 0,
    "pin": "p1:bcd9052117fd6aac97acfb2fb74e2f5007af08350cf7b872acd702b8dd1cf0d3",
-   "emoteTot": 3
+   "emoteTot": 6
   }
  },
  "serate": [
@@ -3745,13 +3745,13 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798712962695,
+   "ultima": 1798712976959,
    "partite": [],
    "emote": {
     "P8w9njxts": 82,
-    "Pb78xx7n1": 3,
+    "Pb78xx7n1": 16,
     "Pd25ybxni": 3,
-    "Pdnforz14": 3
+    "Pdnforz14": 6
    },
    "emotePreferite": {
     "P8w9njxts": {
@@ -3760,13 +3760,14 @@
      "applausi": 1
     },
     "Pb78xx7n1": {
-     "speciale": 3
+     "speciale": 3,
+     "fuoco": 13
     },
     "Pd25ybxni": {
      "fuoco": 3
     },
     "Pdnforz14": {
-     "speciale": 3
+     "speciale": 6
     }
    },
    "fusioni": []
