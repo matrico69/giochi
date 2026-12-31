@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798714128606,
+ "aggiornato": 1798714137149,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -3791,7 +3791,18 @@
      "applausi": 1
     }
    },
-   "fusioni": []
+   "fusioni": [
+    {
+     "id": "paddock",
+     "nome": "Paddock club",
+     "emoji": "🏁",
+     "chi": [
+      "P8w9njxts",
+      "Pb78xx7n1",
+      "Pd25ybxni"
+     ]
+    }
+   ]
   }
  ],
  "record": {
