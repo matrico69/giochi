@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798755092066,
+ "aggiornato": 1798755172568,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -542,7 +542,7 @@
    "nome": "Luca",
    "avatar": {
     "pg": "luca",
-    "skin": "bollito"
+    "skin": "vampirobollito"
    },
    "pid": "Pnhgtmkmu",
    "telefoni": [
