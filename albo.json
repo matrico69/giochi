@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753440812,
+ "aggiornato": 1798753449871,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -278,7 +278,7 @@
    },
    "serie": 0,
    "serieMax": 2,
-   "emoteTot": 332,
+   "emoteTot": 333,
    "vintePer": {
     "mimo": 1,
     "stage": 2,
@@ -4289,18 +4289,18 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753435810,
+   "ultima": 1798753444869,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 1,
-    "Pf3v4oed8": 2
+    "Pf3v4oed8": 3
    },
    "emotePreferite": {
     "Pwzyuro3n": {
      "speciale": 1
     },
     "Pf3v4oed8": {
-     "speciale": 2
+     "speciale": 3
     }
    },
    "fusioni": []
