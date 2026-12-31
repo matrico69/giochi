@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798680417170,
+ "aggiornato": 1798681577027,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -12,16 +12,16 @@
    "telefoni": [
     "P8shh07zz"
    ],
-   "partite": 18,
+   "partite": 19,
    "vittorie": 0,
    "podi": 9,
-   "ultimi": 5,
-   "punti": 98,
+   "ultimi": 6,
+   "punti": 101,
    "medaglie": {
     "Vero artista": 1,
     "Occhio da commesso": 3
    },
-   "monete": 1972,
+   "monete": 1977,
    "possiede": [
     "m-chiacchierone",
     "t-veterano"
@@ -42,11 +42,11 @@
    "telefoni": [
     "Pf3v4oed8"
    ],
-   "partite": 25,
+   "partite": 26,
    "vittorie": 10,
-   "podi": 18,
+   "podi": 19,
    "ultimi": 3,
-   "punti": 528,
+   "punti": 532,
    "medaglie": {
     "Dito più veloce": 2,
     "Cervellone": 1,
@@ -59,7 +59,7 @@
     "Santo": 1,
     "Avvocato del diavolo": 1
    },
-   "monete": 3293,
+   "monete": 3306,
    "possiede": [
     "a-draghetto",
     "a-alieno",
@@ -274,7 +274,7 @@
     "nome": "n-vampiro2",
     "cornice": "f-inferno"
    },
-   "serie": 1,
+   "serie": 0,
    "serieMax": 2,
    "emoteTot": 326,
    "vintePer": {
@@ -418,11 +418,11 @@
    "telefoni": [
     "Pb78xx7n1"
    ],
-   "partite": 18,
+   "partite": 19,
    "vittorie": 5,
-   "podi": 12,
+   "podi": 13,
    "ultimi": 2,
-   "punti": 151,
+   "punti": 155,
    "medaglie": {
     "Vero artista": 1,
     "Mente connessa": 1,
@@ -433,7 +433,7 @@
     "Occhio da commesso": 2,
     "Gli basta un'emoji": 2
    },
-   "monete": 1352,
+   "monete": 1365,
    "possiede": [
     "m-chiacchierone",
     "a-lontra",
@@ -476,19 +476,20 @@
    "telefoni": [
     "Pd25ybxni"
    ],
-   "partite": 18,
-   "vittorie": 5,
-   "podi": 11,
+   "partite": 19,
+   "vittorie": 6,
+   "podi": 12,
    "ultimi": 3,
-   "punti": 158,
+   "punti": 166,
    "medaglie": {
     "Primo al traguardo": 1,
     "Mente connessa": 1,
     "Juke-box umano": 1,
     "Stonato": 1,
-    "Occhio da commesso": 2
+    "Occhio da commesso": 2,
+    "Gli basta un'emoji": 1
    },
-   "monete": 1036,
+   "monete": 1066,
    "possiede": [
     "m-chiacchierone",
     "n-bubble",
@@ -511,7 +512,7 @@
     "sfondo": "b-rosa",
     "mossa": "m-batticuore"
    },
-   "serie": 0,
+   "serie": 1,
    "serieMax": 2,
    "pin": "p1:335d9c73aac06d8f8c6542282b2c83f92ca4aead533838ced10330d269819589",
    "emoteTot": 559,
@@ -519,7 +520,8 @@
     "party": 1,
     "colore": 1,
     "sarabanda": 1,
-    "prezzo": 2
+    "prezzo": 2,
+    "emoji": 1
    }
   },
   "luca": {
@@ -532,11 +534,11 @@
    "telefoni": [
     "Pnhgtmkmu"
    ],
-   "partite": 18,
+   "partite": 19,
    "vittorie": 1,
-   "podi": 10,
+   "podi": 11,
    "ultimi": 3,
-   "punti": 88,
+   "punti": 93,
    "medaglie": {
     "Spadaccino": 1,
     "Sensitivo": 1,
@@ -544,7 +546,7 @@
     "Avvocato del diavolo": 1,
     "Gli basta un'emoji": 1
    },
-   "monete": 103,
+   "monete": 120,
    "possiede": [
     "t-saggio",
     "n-disco",
@@ -1333,7 +1335,7 @@
   {
    "id": "2026-12-30-dh9h",
    "inizio": 1798637311563,
-   "ultima": 1798680412168,
+   "ultima": 1798681577026,
    "partite": [
     {
      "id": "party",
@@ -3172,6 +3174,83 @@
       "Pb78xx7n1": 22,
       "Pd25ybxni": 13,
       "Pnhgtmkmu": 5,
+      "P8shh07zz": 5
+     }
+    },
+    {
+     "id": "emoji",
+     "nome": "Indovina dall'Emoji",
+     "icona": "🤩",
+     "quando": 1798681577026,
+     "classifica": [
+      {
+       "pid": "Pd25ybxni",
+       "nome": "franci",
+       "avatar": {
+        "pg": "franci",
+        "skin": "spidey"
+       },
+       "punti": 8,
+       "pos": 1,
+       "lab": false
+      },
+      {
+       "pid": "Pnhgtmkmu",
+       "nome": "Luca",
+       "avatar": {
+        "pg": "luca",
+        "skin": "vampirobollito"
+       },
+       "punti": 5,
+       "pos": 2,
+       "lab": false
+      },
+      {
+       "pid": "Pf3v4oed8",
+       "nome": "bomber",
+       "avatar": {
+        "pg": "giulia",
+        "skin": "bobbymalen"
+       },
+       "punti": 4,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "Pb78xx7n1",
+       "nome": "chiara",
+       "avatar": {
+        "pg": "chiara",
+        "skin": "tennis"
+       },
+       "punti": 4,
+       "pos": 3,
+       "lab": false
+      },
+      {
+       "pid": "P8shh07zz",
+       "nome": "8",
+       "avatar": {
+        "pg": "ottini",
+        "skin": "vannacci"
+       },
+       "punti": 3,
+       "pos": 5,
+       "lab": false
+      }
+     ],
+     "medaglie": [
+      {
+       "pid": "Pd25ybxni",
+       "emoji": "⚡",
+       "nome": "Gli basta un'emoji"
+      }
+     ],
+     "monete": {
+      "Pd25ybxni": 30,
+      "Pnhgtmkmu": 17,
+      "Pf3v4oed8": 13,
+      "Pb78xx7n1": 13,
       "P8shh07zz": 5
      }
     }
