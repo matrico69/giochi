@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798675603058,
+ "aggiornato": 1798675632626,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -530,19 +530,21 @@
     "Stonato": 1,
     "Avvocato del diavolo": 1
    },
-   "monete": 120,
+   "monete": 0,
    "possiede": [
     "t-saggio",
     "n-disco",
     "m-trema",
     "a-squalo",
-    "t-veterano"
+    "t-veterano",
+    "f-cuori"
    ],
    "indossa": {
     "titolo": "t-saggio",
     "nome": "n-disco",
     "mossa": "m-trema",
-    "animale": "a-squalo"
+    "animale": "a-squalo",
+    "cornice": "f-cuori"
    },
    "serie": 1,
    "serieMax": 1,
