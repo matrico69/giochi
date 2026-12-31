@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798720924562,
+ "aggiornato": 1798720939411,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -462,7 +462,7 @@
    "serie": 2,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 326,
+   "emoteTot": 327,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -3749,7 +3749,7 @@
   {
    "id": "2026-12-31-2qrg",
    "inizio": 1798712891108,
-   "ultima": 1798720862800,
+   "ultima": 1798720934408,
    "partite": [
     {
      "id": "emoji",
@@ -4012,7 +4012,7 @@
    ],
    "emote": {
     "P8w9njxts": 233,
-    "Pb78xx7n1": 61,
+    "Pb78xx7n1": 62,
     "Pd25ybxni": 38,
     "Pdnforz14": 81,
     "Pf3v4oed8": 3,
@@ -4032,7 +4032,7 @@
      "fuoco": 9
     },
     "Pb78xx7n1": {
-     "speciale": 6,
+     "speciale": 7,
      "fuoco": 27,
      "balla": 3,
      "sorpreso": 24,
@@ -4152,6 +4152,15 @@
      "emoji": "🏁",
      "chi": [
       "P8w9njxts",
+      "Pb78xx7n1",
+      "Pd25ybxni"
+     ]
+    },
+    {
+     "id": "nyc",
+     "nome": "Sopravvissute a NYC",
+     "emoji": "🗽",
+     "chi": [
       "Pb78xx7n1",
       "Pd25ybxni"
      ]
