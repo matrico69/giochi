@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798722431316,
+ "aggiornato": 1798753398540,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -404,7 +404,7 @@
    "serie": 0,
    "serieMax": 3,
    "pin": "p1:0273c251457dc45e5a2034326ff12a85f6e5b8b997d92b0b1805c9cdfdebeefc",
-   "emoteTot": 196,
+   "emoteTot": 197,
    "vintePer": {
     "tram": 1,
     "emoji": 2
@@ -475,7 +475,7 @@
    "nome": "franci",
    "avatar": {
     "pg": "franci",
-    "skin": "spidey"
+    "skin": "base"
    },
    "pid": "Pd25ybxni",
    "telefoni": [
@@ -4285,6 +4285,21 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-31-vw75",
+   "inizio": 1798753397671,
+   "ultima": 1798753397671,
+   "partite": [],
+   "emote": {
+    "Pwzyuro3n": 1
+   },
+   "emotePreferite": {
+    "Pwzyuro3n": {
+     "speciale": 1
+    }
+   },
+   "fusioni": []
   }
  ],
  "record": {
