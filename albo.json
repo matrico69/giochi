@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798756315357,
+ "aggiornato": 1798756340665,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1491,
+   "emoteTot": 1545,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -4301,7 +4301,7 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798756318396,
+   "ultima": 1798756335663,
    "partite": [
     {
      "id": "mimo",
@@ -4419,7 +4419,7 @@
     "Pwzyuro3n": 8,
     "Pf3v4oed8": 54,
     "Pb78xx7n1": 72,
-    "P8w9njxts": 159,
+    "P8w9njxts": 213,
     "Pnhgtmkmu": 22,
     "Pjquil71o": 23,
     "Pd25ybxni": 12
@@ -4446,16 +4446,16 @@
      "applausi": 2
     },
     "P8w9njxts": {
-     "speciale": 52,
-     "esulta": 17,
-     "fuoco": 6,
-     "balla": 5,
+     "speciale": 74,
+     "esulta": 23,
+     "fuoco": 10,
+     "balla": 9,
      "sorpreso": 14,
-     "arrabbiato": 7,
-     "scorreggia": 37,
-     "ride": 5,
-     "applausi": 14,
-     "triste": 2
+     "arrabbiato": 10,
+     "scorreggia": 39,
+     "ride": 9,
+     "applausi": 21,
+     "triste": 4
     },
     "Pnhgtmkmu": {
      "speciale": 2,
