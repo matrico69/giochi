@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798753557966,
+ "aggiornato": 1798753570628,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -363,7 +363,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:62092ed824043b8ce38875e03a6b61dbc97e7d4c6a7abb2366d08ad32361e662",
-   "emoteTot": 1339,
+   "emoteTot": 1343,
    "vintePer": {
     "emoji": 1,
     "onda": 1
@@ -462,7 +462,7 @@
    "serie": 0,
    "serieMax": 2,
    "pin": "p1:44a23d04fd4835455db6c491f2b9f3f28411fb445b1fd814aff99a2f4f9c3a38",
-   "emoteTot": 389,
+   "emoteTot": 392,
    "vintePer": {
     "colore": 1,
     "sarabanda": 1,
@@ -535,7 +535,7 @@
    "nome": "Luca",
    "avatar": {
     "pg": "luca",
-    "skin": "bordello"
+    "skin": "bollito"
    },
    "pid": "Pnhgtmkmu",
    "telefoni": [
@@ -607,7 +607,7 @@
    "serie": 0,
    "serieMax": 1,
    "pin": "p1:904b97b5129a9aa0c74364f7711971247984d63b569feef1e19a702e89e57209",
-   "emoteTot": 30,
+   "emoteTot": 37,
    "vintePer": {
     "onda": 1,
     "emoji": 1
@@ -4289,14 +4289,15 @@
   {
    "id": "2026-12-31-vw75",
    "inizio": 1798753397671,
-   "ultima": 1798753560095,
+   "ultima": 1798753574510,
    "partite": [],
    "emote": {
     "Pwzyuro3n": 7,
     "Pf3v4oed8": 32,
-    "Pb78xx7n1": 62,
-    "P8w9njxts": 7,
-    "Pnhgtmkmu": 1
+    "Pb78xx7n1": 65,
+    "P8w9njxts": 11,
+    "Pnhgtmkmu": 1,
+    "Pjquil71o": 7
    },
    "emotePreferite": {
     "Pwzyuro3n": {
@@ -4310,23 +4311,38 @@
      "fuoco": 1
     },
     "Pb78xx7n1": {
-     "speciale": 22,
+     "speciale": 23,
      "fuoco": 3,
      "sorpreso": 1,
-     "ride": 2,
+     "ride": 4,
      "balla": 1,
      "esulta": 33
     },
     "P8w9njxts": {
      "speciale": 5,
-     "esulta": 1,
-     "fuoco": 1
+     "esulta": 2,
+     "fuoco": 2,
+     "balla": 1,
+     "sorpreso": 1
     },
     "Pnhgtmkmu": {
      "speciale": 1
+    },
+    "Pjquil71o": {
+     "triste": 2,
+     "scorreggia": 5
     }
    },
    "fusioni": [
+    {
+     "id": "derby",
+     "nome": "Derby!",
+     "emoji": "⚽",
+     "chi": [
+      "P8w9njxts",
+      "Pwzyuro3n"
+     ]
+    },
     {
      "id": "derby",
      "nome": "Derby!",
