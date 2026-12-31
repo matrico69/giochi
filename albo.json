@@ -1,6 +1,6 @@
 {
  "v": 2,
- "aggiornato": 1798712936939,
+ "aggiornato": 1798712942201,
  "giocatori": {
   "8": {
    "nome": "8",
@@ -626,7 +626,8 @@
    "possiede": [],
    "indossa": {},
    "serie": 0,
-   "serieMax": 0
+   "serieMax": 0,
+   "pin": "p1:bcd9052117fd6aac97acfb2fb74e2f5007af08350cf7b872acd702b8dd1cf0d3"
   }
  },
  "serate": [
